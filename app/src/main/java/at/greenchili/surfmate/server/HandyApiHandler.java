@@ -844,6 +844,10 @@ public final class HandyApiHandler {
             case VEHICLE_UNREACHABLE:
                 return fehler("cloud_nicht_erreichbar");   // BYD-Cloud, nicht „Auto offline“
             default:
+                // 0.1.43.24: Kontoart-Ablehnung der BYD-Cloud (z. B. Gast-Konto, 1001) mit klarem Grund samt Text
+                if (at.greenchili.surfmate.byd.cloud.BydKontoArt.istBefehlsGrund(r.grund)) {
+                    return fehler(r.grund).put("text", r.displayMessage);
+                }
                 return fehler("fehlgeschlagen");
         }
     }

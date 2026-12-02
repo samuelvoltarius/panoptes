@@ -280,6 +280,14 @@ public final class VehicleCommandRouter {
         }
 
         /**
+         * 0.1.43.24: Die BYD-Cloud hat den Fernbefehl wegen der Kontoart abgelehnt (1001/8003/1007), z. B.
+         * „Gast-Konto: Fernsteuerung abgelehnt“. Klarer Grund statt generischem „Auto antwortet nicht“.
+         */
+        public static CommandResult cloudKontoAbgelehnt(Path path, String grund, long latencyMs) {
+            return new CommandResult(Outcome.FAILED, path, msg(grund), latencyMs, null, grund);
+        }
+
+        /**
          * 0.1.37 Assistenzsysteme: nichts wurde ans Auto geschickt. {@code hinweis_fehlt} = erst den Haftungshinweis
          * bestätigen ({@link AssistenzHinweis}); {@code nur_einschalten} = Notbremsassistent bleibt nur einschaltbar.
          */
@@ -463,6 +471,8 @@ public final class VehicleCommandRouter {
         public final boolean blockedDriving;
         /** Set when {@link CloudPowerGate} refused at the dispatch boundary; reason key or null. */
         public String gateReason;
+        /** 0.1.43.24: Kontoart-Grund ({@code BydKontoArt.befehlsGrund}) bei 1001/8003/1007, sonst null. */
+        public String grund;
         private CloudOutcome(boolean s, boolean r, boolean u, boolean b) {
             success = s; rateLimited = r; unsupported = u; blockedDriving = b;
         }
@@ -2498,10 +2508,10 @@ public final class VehicleCommandRouter {
                 if (leg.success) return CommandResult.success(Path.CLOUD_THEN_SDK,
                         msg("cloud_unavailable_used_local"), elapsed2);
                 if (leg.blocked) return CommandResult.blocked(msg("blocked_driving"));
-                return CommandResult.failed(Path.CLOUD_THEN_SDK,
-                        msg("both_legs_failed"), elapsed2, cr.error != null ? cr.error : leg.error);
+                return cloudFehler(Path.CLOUD_THEN_SDK,
+                        "both_legs_failed", elapsed2, cr.error != null ? cr.error : leg.error, cr);
             }
-            return CommandResult.failed(Path.CLOUD, msg("cloud_failed"), elapsed, cr.error);
+            return cloudFehler(Path.CLOUD, "cloud_failed", elapsed, cr.error, cr);
         }
 
         // Cloud unavailable; SDK fallback if possible.
@@ -2585,7 +2595,7 @@ public final class VehicleCommandRouter {
         if (cr.outcome == CloudOutcomeKind.UNSUPPORTED) {
             return CommandResult.notSupported(msg("not_supported"));
         }
-        return CommandResult.failed(Path.SDK_THEN_CLOUD, msg("cloud_failed"), elapsed, cr.error);
+        return cloudFehler(Path.SDK_THEN_CLOUD, "cloud_failed", elapsed, cr.error, cr);
     }
 
     private CommandResult mapCloudOnlyResult(CloudCallResult cr, long elapsed) {
@@ -2597,7 +2607,7 @@ public final class VehicleCommandRouter {
             case BLOCKED_DRIVING: return CommandResult.blocked(msg("blocked_driving"));
             case GATED:        return gatedResult(cr);
             case UNSUPPORTED:  return CommandResult.notSupported(msg("not_supported"));
-            default:           return CommandResult.failed(Path.CLOUD, msg("cloud_failed"), elapsed, cr.error);
+            default:           return cloudFehler(Path.CLOUD, "cloud_failed", elapsed, cr.error, cr);
         }
     }
 
@@ -2730,8 +2740,8 @@ public final class VehicleCommandRouter {
         if (cloud.outcome == CloudOutcomeKind.UNSUPPORTED) {
             return CommandResult.notSupported(msg("not_supported"));
         }
-        return CommandResult.failed(cloudPath, msg("both_legs_failed"), elapsed,
-                cloud.error != null ? cloud.error : local.error);
+        return cloudFehler(cloudPath, "both_legs_failed", elapsed,
+                cloud.error != null ? cloud.error : local.error, cloud);
     }
 
     private boolean isTailgateOpenCancelled(long stopGeneration) {
@@ -2830,10 +2840,24 @@ public final class VehicleCommandRouter {
         final Throwable error;
         /** i18n key of the gate reason when {@link CloudOutcomeKind#GATED}. */
         final String gateReason;
+        /** 0.1.43.24: Kontoart-Grund der Cloud-Ablehnung (1001/8003/1007), sonst null. */
+        final String kontoGrund;
         CloudCallResult(CloudOutcomeKind o, Throwable e) { this(o, e, null); }
         CloudCallResult(CloudOutcomeKind o, Throwable e, String gateReason) {
-            outcome = o; error = e; this.gateReason = gateReason;
+            this(o, e, gateReason, null);
         }
+        CloudCallResult(CloudOutcomeKind o, Throwable e, String gateReason, String kontoGrund) {
+            outcome = o; error = e; this.gateReason = gateReason; this.kontoGrund = kontoGrund;
+        }
+    }
+
+    /** Fehlgeschlagener Cloud-Weg: mit Kontoart-Grund klar benannt, sonst die bisherige Meldung. */
+    private static CommandResult cloudFehler(Path path, String msgKey, long elapsed, Throwable err,
+                                             CloudCallResult cr) {
+        if (cr != null && cr.kontoGrund != null) {
+            return CommandResult.cloudKontoAbgelehnt(path, cr.kontoGrund, elapsed);
+        }
+        return CommandResult.failed(path, msg(msgKey), elapsed, err);
     }
 
     /** User-facing result for a cloud leg refused by {@link CloudPowerGate}. */
@@ -3155,6 +3179,9 @@ public final class VehicleCommandRouter {
                 }
                 if (out.rateLimited) return new CloudCallResult(CloudOutcomeKind.RATE_LIMITED, null);
                 if (out.unsupported) return new CloudCallResult(CloudOutcomeKind.UNSUPPORTED, null);
+                if (out.grund != null) {
+                    return new CloudCallResult(CloudOutcomeKind.FAILED, null, null, out.grund);
+                }
                 return new CloudCallResult(CloudOutcomeKind.FAILED, null);
             } catch (TimeoutException te) {
                 // Mark cancellation before interrupting the worker. The transport
@@ -3205,7 +3232,9 @@ public final class VehicleCommandRouter {
             return CloudOutcome.blockedDriving();
         }
         if (CLOUD_CODE_RATE_LIMITED.equals(r.code)) return CloudOutcome.rateLimited();
-        return CloudOutcome.failed();
+        CloudOutcome failed = CloudOutcome.failed();
+        failed.grund = r.grund;   // 0.1.43.24: z. B. Gast-Konto, Fernsteuerung abgelehnt (1001)
+        return failed;
     }
 
     private static boolean isCloudCallCancelled(AtomicBoolean cancelled) {

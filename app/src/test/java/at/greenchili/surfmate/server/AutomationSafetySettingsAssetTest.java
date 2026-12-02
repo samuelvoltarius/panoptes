@@ -162,12 +162,12 @@ public class AutomationSafetySettingsAssetTest {
         assertTrue(cloudClient.indexOf(
                 "String guardKey = drivingSafetyGuardForRemoteCommand(commandType);")
                 < cloudClient.indexOf(
-                        "transport.postSecure(\"/control/remoteControl\", env.outer)"));
+                        "postEinmal(\"/control/remoteControl\", env.outer)"));
         assertTrue(cloudClient.contains(
                 "if (Thread.currentThread().isInterrupted()) {\n"
                         + "            throw new IOException(\"remote command cancelled\");\n"
                         + "        }\n"
-                        + "        JSONObject response = transport.postSecure"));
+                        + "        JSONObject response = postEinmal(\"/control/remoteControl\""));
         assertTrue(cloudClient.contains(
                 "return DrivingSafetyGuard.GUARD_DOOR_LOCKS;"));
         assertTrue(cloudClient.contains(

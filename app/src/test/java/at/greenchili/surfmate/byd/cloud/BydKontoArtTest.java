@@ -189,7 +189,7 @@ public class BydKontoArtTest {
     }
 
     @Test
-    public void nurLeseAbfragen_fernbefehleUnveraendert() throws Exception {
+    public void leseAbfragenMitRueckfall_fernbefehlEinmalMitKontoArt() throws Exception {
         String src = read("app/src/main/java/at/greenchili/surfmate/byd/cloud/BydCloudClient.java")
                 .replace("\r\n", "\n");
         // Realtime-Anfrage und -Ergebnis laufen über die Kontoart
@@ -198,15 +198,22 @@ public class BydKontoArtTest {
         // userType außen nur, wenn gesetzt, und mitsigniert
         assertTrue(src.contains("if (userType != null) outer.put(\"userType\", userType);"));
         assertTrue(src.contains("tokenSignFelder(inner, config.countryCode, s.userId,"));
-        // Fernbefehl-Pfad (remoteControl/remoteControlResult) bleibt ohne userType
+        // 0.1.43.24: Fernbefehl mit Kontoart (Gast signiert "1"), genau ein Versand ohne Rückfall;
+        // nur der lesende Ergebnis-Poll läuft über postFahrzeugLesen (Rückfall erlaubt).
         int start = src.indexOf("private CloudCommandResult executeRemoteCommandIntern(");
+        int poll = src.indexOf("private boolean pollRemoteControlResult(");
         int ende = src.indexOf("public void cancelRequestForThread(");
-        assertTrue(start > 0 && ende > start);
-        String fern = src.substring(start, ende);
-        assertTrue(fern.contains("/control/remoteControl"));
-        assertFalse(fern.contains("postFahrzeugLesen"));
-        assertFalse(fern.contains("USER_TYPE_GAST"));
-        assertFalse(fern.contains("userType"));
+        assertTrue(start > 0 && poll > start && ende > poll);
+        String befehl = src.substring(start, poll);
+        String ergebnis = src.substring(poll, ende);
+        assertTrue(befehl.contains("final boolean gast = gastFuerBefehl(vin);"));
+        assertTrue(befehl.contains("buildTokenOuterEnvelope(nowMs, s, inner, userType)"));
+        assertEquals(1, befehl.split("postEinmal\\(", -1).length - 1);
+        assertFalse(befehl.contains("mitRueckfall"));
+        assertFalse(befehl.contains("postFahrzeugLesen"));
+        assertTrue(befehl.indexOf("ensureSession", befehl.indexOf("postEinmal(")) < 0);
+        assertTrue(ergebnis.contains("\"/control/remoteControlResult\", vin, s, pollInner, 0L, gesendet)"));
+        assertFalse(ergebnis.contains("/control/remoteControl\""));
         // Die Fahrzeugliste liefert die erste Annahme
         assertTrue(src.contains("kontoArt.annahme(vehicle.optString(\"vin\", \"\"), BydKontoArt.gastAusFahrzeug(vehicle));"));
     }

@@ -18,13 +18,45 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>Erste Annahme aus der Fahrzeugliste (empowerType 3 = Besitzer, empowerType -1 mit
  * empowerId = Gast). Ohne Annahme gilt Besitzer. Die Antwort der Cloud berichtigt die Annahme:
  * bei 1001 (ohne userType) einmal mit, bei 8003 (mit userType) einmal ohne wiederholen; das
- * Ergebnis wird je VIN gemerkt. Nur für Lese-Abfragen, nie für Fernbefehle.
+ * Ergebnis wird je VIN gemerkt.
+ *
+ * <p>0.1.43.24: Auch Fernbefehle ({@code /control/remoteControl}) und ihr Ergebnis-Poll
+ * ({@code /control/remoteControlResult}) senden bei Gast {@code userType:"1"} (pyBYD #81/#113, MIT,
+ * nur als Vorlage). Der Fernbefehl selbst nutzt {@link #mitRueckfall} NIE: er wird höchstens einmal
+ * gesendet, die Kontoart muss vorher feststehen ({@link #gemerkt}). Nur der lesende Ergebnis-Poll darf
+ * zurückfallen. Besitzer senden weiter kein {@code userType} ({@code "0"} ist bei pyBYD #113 nur für
+ * Lese-Abfragen am Besitzerkonto belegt, nicht für Fernbefehle).
  */
-final class BydKontoArt {
+public final class BydKontoArt {
 
     static final String USER_TYPE_GAST = "1";
     static final String CODE_GAST_OHNE_KENNUNG = "1001";
     static final String CODE_BESITZER_ALS_GAST = "8003";
+    /** userType gesendet, aber nicht mitsigniert (oder Signatur sonst abgelehnt). */
+    static final String CODE_KENNUNG_NICHT_SIGNIERT = "1007";
+
+    /** Gründe ({@code CommandResult.grund}) für einen von der Cloud abgelehnten Fernbefehl. */
+    public static final String GRUND_GAST_ABGELEHNT = "gast_fernsteuerung_abgelehnt";
+    public static final String GRUND_BERECHTIGUNG_UNGUELTIG = "konto_berechtigung_ungueltig";
+    public static final String GRUND_KENNUNG_ABGELEHNT = "konto_kennung_abgelehnt";
+
+    /**
+     * Klarer Grund zu einem abgelehnten Fernbefehl, oder null, wenn der Code nichts mit der Kontoart zu tun hat.
+     * 1001 = Gast ohne (gültige) Kennung bzw. Steuerung für dieses Konto abgelehnt; 8003 = Berechtigung des
+     * Kontos für das Fahrzeug ungültig; 1007 = Kennung/Signatur abgelehnt.
+     */
+    public static String befehlsGrund(String code) {
+        if (CODE_GAST_OHNE_KENNUNG.equals(code)) return GRUND_GAST_ABGELEHNT;
+        if (CODE_BESITZER_ALS_GAST.equals(code)) return GRUND_BERECHTIGUNG_UNGUELTIG;
+        if (CODE_KENNUNG_NICHT_SIGNIERT.equals(code)) return GRUND_KENNUNG_ABGELEHNT;
+        return null;
+    }
+
+    /** True, wenn {@code grund} einer der Kontoart-Gründe aus {@link #befehlsGrund} ist. */
+    public static boolean istBefehlsGrund(String grund) {
+        return GRUND_GAST_ABGELEHNT.equals(grund) || GRUND_BERECHTIGUNG_UNGUELTIG.equals(grund)
+                || GRUND_KENNUNG_ABGELEHNT.equals(grund);
+    }
 
     /** Sendet eine Lese-Abfrage mit (gast=true) oder ohne userType und gibt die Antwort zurück. */
     interface Sender {

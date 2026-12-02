@@ -33,8 +33,48 @@ public final class BydCloudClient {
     private BydCloudTransport transport;
     private BydCloudSession session;
     private boolean commandsVerified = false;
-    /** Gast/Besitzer je VIN für die Lese-Abfragen (userType, BYD seit ca. 12.11.2026). */
+    /** Gast/Besitzer je VIN für Lese-Abfragen und Fernbefehle (userType, BYD seit ca. 12.11.2026). */
     private final BydKontoArt kontoArt = new BydKontoArt();
+
+    /** Nur für Unit-Tests: ersetzt den Transport (Fake-Cloud). Im Betrieb immer null. */
+    interface TestPost {
+        JSONObject post(String endpoint, JSONObject outer, boolean einmal) throws IOException;
+    }
+    private volatile TestPost testPost;
+    /** Pause zwischen zwei Ergebnis-Abfragen eines Fernbefehls; nur Tests verkürzen sie. */
+    private long ergebnisPauseMs = 1500L;
+
+    /** Nur für Unit-Tests: Fake-Cloud, feste Sitzung, PIN als geprüft, kurze Poll-Pause. */
+    void testZugang(TestPost post, BydCloudSession s, long pauseMs) {
+        this.testPost = post;
+        this.session = s;
+        this.commandsVerified = true;
+        this.ergebnisPauseMs = pauseMs;
+    }
+
+    /** Nur für Unit-Tests: gemerkte Kontoart je VIN setzen (wie aus der Fahrzeugliste). */
+    void testKontoArt(String vin, Boolean gast) {
+        kontoArt.annahme(vin, gast);
+    }
+
+    private JSONObject post(String endpoint, JSONObject outer, long callTimeoutMs) throws IOException {
+        TestPost t = testPost;
+        if (t != null) return t.post(endpoint, outer, false);
+        return callTimeoutMs > 0L
+                ? transport.postSecure(endpoint, outer, callTimeoutMs)
+                : transport.postSecure(endpoint, outer);
+    }
+
+    /**
+     * Ein Fernbefehl geht höchstens einmal über die Leitung: der Rumpf ist „one-shot“, damit OkHttp ihn
+     * nach begonnenem Senden nie selbst wiederholt (Verbindungsabbruch, 408, 503). Ein Verbindungsfehler
+     * VOR dem Senden darf weiter den nächsten Weg (Proxy → direkt) nehmen.
+     */
+    private JSONObject postEinmal(String endpoint, JSONObject outer) throws IOException {
+        TestPost t = testPost;
+        if (t != null) return t.post(endpoint, outer, true);
+        return transport.postSecureEinmal(endpoint, outer);
+    }
 
     private static final long CAPABILITY_CACHE_TTL_MS = 30L * 60L * 1000L;
     private volatile CloudCapabilities cloudCapabilities;
@@ -222,8 +262,8 @@ public final class BydCloudClient {
             try { inner.put("appUiName", ""); } catch (Exception ignored) {}
         }
         TokenEnvelope env = buildTokenOuterEnvelope(nowMs, s, inner);
-        JSONObject response = transport.postSecure(
-                cn ? "/app/auth/getAllListByUserId" : "/app/account/getAllListByUserId", env.outer);
+        JSONObject response = post(
+                cn ? "/app/auth/getAllListByUserId" : "/app/account/getAllListByUserId", env.outer, 0L);
 
         String code = response.optString("code", "");
         if (!"0".equals(code)) {
@@ -1135,11 +1175,37 @@ public final class BydCloudClient {
         public final boolean success;
         public final String code;       // BYD response code, "0" on success
         public final String message;    // BYD response message
+        /** 0.1.43.24: klarer Grund bei Kontoart-Ablehnung (1001/8003/1007), sonst null. */
+        public final String grund;
         public CloudCommandResult(boolean success, String code, String message) {
+            this(success, code, message, null);
+        }
+        public CloudCommandResult(boolean success, String code, String message, String grund) {
             this.success = success;
             this.code = code != null ? code : "";
             this.message = message != null ? message : "";
+            this.grund = grund;
         }
+    }
+
+    /**
+     * Kontoart für einen Fernbefehl, festgelegt VOR dem Senden: gemerkter Wert je VIN (Fahrzeugliste oder
+     * bestätigte Lese-Abfrage). Ist noch nichts bekannt, wird einmal die Fahrzeugliste gelesen
+     * ({@code empowerType}/{@code empowerId}); bleibt es unklar, gilt Besitzer (Verhalten wie bis 0.1.43.23).
+     * CN-Region: immer Besitzer (Umschlag dort ohne userType).
+     */
+    boolean gastFuerBefehl(String vin) {
+        if (config.isChinaRegion()) return false;
+        Boolean g = kontoArt.gemerkt(vin);
+        if (g == null) {
+            try {
+                fetchVehicleList();
+            } catch (IOException e) {
+                logger.warn("Kontoart vor Fernbefehl nicht lesbar (Fahrzeugliste): " + e.getMessage());
+            }
+            g = kontoArt.gemerkt(vin);
+        }
+        return g != null && g;
     }
 
     /**
@@ -1195,6 +1261,13 @@ public final class BydCloudClient {
         }
 
         BydCloudSession s = ensureSession();
+        // 0.1.43.24: Kontoart steht vor dem Senden fest; Gast sendet signiert userType "1". Kein Rückfall
+        // mit der anderen Kontoart beim Befehl selbst: er geht höchstens einmal raus (pyBYD #111).
+        final boolean gast = gastFuerBefehl(vin);
+        final String userType = gast ? BydKontoArt.USER_TYPE_GAST : null;
+        if (Thread.currentThread().isInterrupted()) {
+            throw new IOException("remote command cancelled");
+        }
         long nowMs = System.currentTimeMillis();
 
         // Build remote control request
@@ -1217,7 +1290,7 @@ public final class BydCloudClient {
             throw new IOException("Failed to build command request", e);
         }
 
-        TokenEnvelope env = buildTokenOuterEnvelope(nowMs, s, inner);
+        TokenEnvelope env = buildTokenOuterEnvelope(nowMs, s, inner, userType);
         String guardKey = drivingSafetyGuardForRemoteCommand(commandType);
         if (guardKey != null) {
             boolean blocked;
@@ -1233,10 +1306,11 @@ public final class BydCloudClient {
                         false, DRIVING_SAFETY_BLOCKED_CODE, "blocked while driving");
             }
         }
+        // Genau ein Versand. Ab hier kein erneutes Senden, auch nicht nach Re-Login oder Fehler im Poll.
         if (Thread.currentThread().isInterrupted()) {
             throw new IOException("remote command cancelled");
         }
-        JSONObject response = transport.postSecure("/control/remoteControl", env.outer);
+        JSONObject response = postEinmal("/control/remoteControl", env.outer);
         if (Thread.currentThread().isInterrupted()) {
             throw new IOException("remote command cancelled");
         }
@@ -1245,9 +1319,12 @@ public final class BydCloudClient {
         if (!"0".equals(code)) {
             String msg = response.optString("message", "");
             String detail = decodeRespondDataSafe(response, env.contentKey);
+            String grund = BydKontoArt.befehlsGrund(code);
             logger.warn("Remote command " + commandType + " failed: code=" + code
-                    + " message=" + msg + " respondData=" + detail);
-            return new CloudCommandResult(false, code, msg);
+                    + " message=" + msg + " respondData=" + detail
+                    + (gast ? " (userType=1)" : " (ohne userType)")
+                    + (grund != null ? " grund=" + grund : ""));
+            return new CloudCommandResult(false, code, msg, grund);
         }
 
         // Trigger responses are occasionally already terminal. A waited
@@ -1311,21 +1388,14 @@ public final class BydCloudClient {
 
     private boolean pollRemoteControlResult(String vin, String requestSerial,
                                             String commandType, BydCloudSession s) throws IOException {
-        for (int attempt = 1; attempt <= 10; attempt++) {
-            try {
-                Thread.sleep(1500L);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return false;
-            }
-
-            long nowMs = System.currentTimeMillis();
-            JSONObject inner = new JSONObject();
-            try {
-                // CRITICAL: The result poll must mirror the trigger request structure.
-                // Per pyBYD reference (jkaberg/pyBYD _api/control.py), the poll uses
-                // the same _build_control_inner as the trigger — including commandPwd
-                // and commandType. Without these, the BYD cloud returns 1009.
+        // CRITICAL: The result poll must mirror the trigger request structure.
+        // Per pyBYD reference (jkaberg/pyBYD _api/control.py), the poll uses
+        // the same _build_control_inner as the trigger — including commandPwd
+        // and commandType. Without these, the BYD cloud returns 1009.
+        final InnerBau pollInner = new InnerBau() {
+            @Override
+            public JSONObject bau(long nowMs) throws Exception {
+                JSONObject inner = new JSONObject();
                 inner.put("commandPwd", config.commandPwd);
                 inner.put("commandType", commandType);
                 inner.put("deviceType", "0");
@@ -1336,13 +1406,24 @@ public final class BydCloudClient {
                 inner.put("timeStamp", String.valueOf(nowMs));
                 inner.put("version", config.appInnerVersion);
                 inner.put("vin", vin);
-            } catch (Exception e) {
-                continue;
+                return inner;
+            }
+        };
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            try {
+                Thread.sleep(ergebnisPauseMs);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
             }
 
-            TokenEnvelope env = buildTokenOuterEnvelope(nowMs, s, inner);
             try {
-                JSONObject response = transport.postSecure("/control/remoteControlResult", env.outer);
+                // 0.1.43.24: lesend, daher wie die Realtime-Abfrage mit Kontoart und einmaligem Rückfall
+                // (Gast signiert userType "1"). Nie ein erneuter remoteControl-Versand.
+                final TokenEnvelope[] gesendet = new TokenEnvelope[1];
+                JSONObject response = postFahrzeugLesen(
+                        "/control/remoteControlResult", vin, s, pollInner, 0L, gesendet);
+                TokenEnvelope env = gesendet[0];
                 String code = response.optString("code", "");
                 
                 if (!"0".equals(code)) continue;
@@ -1484,7 +1565,8 @@ public final class BydCloudClient {
     /**
      * Lese-Abfrage am Fahrzeug (Realtime) mit Kontoart: Gast sendet {@code userType:"1"} im äußeren
      * Umschlag (mitsigniert). Bei 1001 bzw. 8003 genau ein Versuch mit der anderen Kontoart, Ergebnis
-     * je VIN gemerkt ({@link BydKontoArt}). CN-Region unverändert. Nicht für Fernbefehle.
+     * je VIN gemerkt ({@link BydKontoArt}). CN-Region unverändert. Auch für den lesenden Ergebnis-Poll
+     * eines Fernbefehls ({@code /control/remoteControlResult}), nie für den Befehl selbst (der geht nur einmal).
      * {@code gesendet[0]} erhält den Umschlag der zurückgegebenen Antwort (Schlüssel zum Entschlüsseln).
      */
     private JSONObject postFahrzeugLesen(
@@ -1524,9 +1606,7 @@ public final class BydCloudClient {
             String endpoint,
             JSONObject outer,
             long callTimeoutMs) throws IOException {
-        return callTimeoutMs > 0L
-                ? transport.postSecure(endpoint, outer, callTimeoutMs)
-                : transport.postSecure(endpoint, outer);
+        return post(endpoint, outer, callTimeoutMs);
     }
 
     private boolean isRealtimeReady(JSONObject vi) {

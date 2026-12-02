@@ -1702,6 +1702,35 @@
         "De prestatiemonitor toont de belasting van processor en grafische chip nauwkeuriger.",
         "Eerlijk gezegd: het nieuwe is gecontroleerd met automatische tests, maar nog niet in de auto. Ziet iets er bij jou anders uit, laat het ons dan weten."
       ]
+    },
+    {
+      "version": "0.1.43.24",
+      "versionCode": 108,
+      "de": [
+        "Vorheizen und andere Befehle über die BYD-Cloud gehen wieder, wenn Panoptes mit einem geteilten Konto (Gast) verbunden ist. Seit Mitte November verlangt BYD dafür eine eigene Kennung, die Panoptes jetzt mitschickt. Ein Befehl wird dabei nie doppelt gesendet.",
+        "Lehnt die BYD-Cloud einen Befehl wegen des Kontos ab, sagt Panoptes das jetzt klar, zum Beispiel „Gast-Konto: Fernsteuerung abgelehnt“, statt nur „Das Auto hat nicht geantwortet“.",
+        "Ehrlich gesagt: Das Neue ist mit automatischen Tests geprüft, im Auto aber noch nicht. Wenn bei dir etwas anders aussieht, sag uns bitte Bescheid."
+      ],
+      "en": [
+        "Pre-heating and other commands via the BYD cloud work again when Panoptes is connected with a shared (guest) account. Since mid-November BYD requires a separate marker for this, which Panoptes now sends. A command is never sent twice.",
+        "If the BYD cloud refuses a command because of the account, Panoptes now says so clearly, for example “Guest account: remote control refused”, instead of just “The car didn't answer”.",
+        "To be honest: the new parts are checked with automated tests, but not yet in the car. If something looks different for you, please let us know."
+      ],
+      "fr": [
+        "Le préchauffage et les autres commandes via le cloud BYD fonctionnent de nouveau quand Panoptes est connecté avec un compte partagé (invité). Depuis mi-novembre, BYD exige pour cela un identifiant propre, que Panoptes envoie désormais. Une commande n'est jamais envoyée deux fois.",
+        "Si le cloud BYD refuse une commande à cause du compte, Panoptes le dit clairement, par exemple « Compte invité : commande à distance refusée », au lieu de seulement « La voiture n'a pas répondu ».",
+        "Pour être honnête : les nouveautés sont vérifiées par des tests automatiques, mais pas encore dans la voiture. Si quelque chose vous paraît différent, dites-le-nous."
+      ],
+      "it": [
+        "Il preriscaldamento e gli altri comandi tramite il cloud BYD funzionano di nuovo quando Panoptes è collegato con un account condiviso (ospite). Da metà novembre BYD richiede un contrassegno apposito, che Panoptes ora invia. Un comando non viene mai inviato due volte.",
+        "Se il cloud BYD rifiuta un comando a causa dell'account, Panoptes ora lo dice chiaramente, per esempio «Account ospite: comando a distanza rifiutato», invece di solo «L'auto non ha risposto».",
+        "Sinceramente: le novità sono verificate con test automatici, ma non ancora in auto. Se da te qualcosa sembra diverso, faccelo sapere."
+      ],
+      "nl": [
+        "Voorverwarmen en andere opdrachten via de BYD-cloud werken weer als Panoptes met een gedeeld account (gast) is verbonden. Sinds half november vraagt BYD hiervoor een eigen kenmerk, dat Panoptes nu meestuurt. Een opdracht wordt nooit twee keer verstuurd.",
+        "Weigert de BYD-cloud een opdracht vanwege het account, dan zegt Panoptes dat nu duidelijk, bijvoorbeeld „Gastaccount: bediening op afstand geweigerd”, in plaats van alleen „De auto antwoordde niet”.",
+        "Eerlijk gezegd: het nieuwe is gecontroleerd met automatische tests, maar nog niet in de auto. Ziet iets er bij jou anders uit, laat het ons dan weten."
+      ]
     }
   ]
 }

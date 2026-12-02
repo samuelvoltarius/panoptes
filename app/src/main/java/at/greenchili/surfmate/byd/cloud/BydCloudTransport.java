@@ -161,6 +161,35 @@ public final class BydCloudTransport {
             String endpoint,
             JSONObject outerPayload,
             long callTimeoutMs) throws IOException {
+        return postSecure(endpoint, outerPayload, callTimeoutMs, false);
+    }
+
+    /**
+     * 0.1.43.24: POST für einen Fernbefehl, der höchstens einmal über die Leitung gehen darf. Der Rumpf ist
+     * „one-shot“: OkHttp wiederholt ihn nach begonnenem Senden nie selbst (Verbindungsabbruch, 408, 503
+     * mit Retry-After 0). Ein Verbindungsfehler vor dem Senden darf weiter den nächsten Weg nehmen
+     * (Proxy → direkt), denn dann hat die Cloud nichts bekommen.
+     */
+    public JSONObject postSecureEinmal(String endpoint, JSONObject outerPayload) throws IOException {
+        return postSecure(endpoint, outerPayload, 0L, true);
+    }
+
+    /** Rumpf, den OkHttp nach begonnenem Senden nicht wiederholt. */
+    static RequestBody einmalRumpf(final String text) {
+        final byte[] bytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        return new RequestBody() {
+            @Override public MediaType contentType() { return JSON_TYPE; }
+            @Override public long contentLength() { return bytes.length; }
+            @Override public void writeTo(okio.BufferedSink sink) throws IOException { sink.write(bytes); }
+            @Override public boolean isOneShot() { return true; }
+        };
+    }
+
+    private JSONObject postSecure(
+            String endpoint,
+            JSONObject outerPayload,
+            long callTimeoutMs,
+            boolean einmal) throws IOException {
         throwIfRequestCancelled();
         // Encode the outer payload into a Bangcle envelope
         String requestEnvelope = codec.encodeEnvelope(outerPayload.toString());
@@ -178,7 +207,9 @@ public final class BydCloudTransport {
 
         Request.Builder requestBuilder = new Request.Builder()
                 .url(url)
-                .post(RequestBody.create(requestBody.toString(), JSON_TYPE))
+                .post(einmal
+                        ? einmalRumpf(requestBody.toString())
+                        : RequestBody.create(requestBody.toString(), JSON_TYPE))
                 .addHeader("accept-encoding", "identity")
                 .addHeader("content-type", "application/json; charset=UTF-8")
                 .addHeader("user-agent", config.getUserAgent());
