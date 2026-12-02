@@ -1486,6 +1486,16 @@
                             <div id="standverlustInhalt" style="width:100%;display:flex;flex-direction:column;"></div>
                         </div>
                     </div>
+                    <!-- 0.1.43.25: Woche im Vergleich laut BYD-Cloud (selfGraph gegen autoModelGraph, höchstens einmal am Tag geholt) -->
+                    <div class="top-row" data-tab="stats">
+                        <div class="radar-card" id="bydWocheKarte" style="align-items:stretch;">
+                            <div class="card-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--brand-primary)"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+                                <span data-i18n="trip.statistik.woche_titel">Woche im Vergleich (BYD)</span>
+                            </div>
+                            <div id="bydWocheInhalt" style="width:100%;display:flex;flex-direction:column;"></div>
+                        </div>
+                    </div>
                     <!-- 0.1.43.20: Verbrauch laut BYD (BYDs eigenes Fahrtenbuch, nur gelesen; still aus, wenn es keines gibt) -->
                     <div class="top-row" data-tab="stats" id="bydVerbrauchZeile" style="display:none;">
                         <div class="radar-card" id="bydVerbrauchKarte" style="align-items:stretch;">
@@ -2134,7 +2144,7 @@
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/ersparnis.js?v=2"></script>
     <script src="../shared/trips.js?v=panoptes10"></script>
-    <script src="../shared/fahrt-statistik.js?v=2"></script>
+    <script src="../shared/fahrt-statistik.js?v=3"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

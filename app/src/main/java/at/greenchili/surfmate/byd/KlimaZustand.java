@@ -28,6 +28,11 @@ public final class KlimaZustand {
         }
     }
 
+    /** Rein: Cloud-Beobachtung liegt vor dem Start der Fern-Sitzung (dann kein Beleg für sie). */
+    static boolean vorDemStart(long beobachtetMs, long startMs) {
+        return startMs > 0L && beobachtetMs < startMs;
+    }
+
     /**
      * @param autoAn       Auto nachweislich an (lokale Klima-Werte gelten) bzw. DiLink 5
      * @param acStartState lokal 1 = an, 0 = aus, sonst −1
@@ -48,6 +53,13 @@ public final class KlimaZustand {
         boolean befohlen = false;
         try {
             befohlen = VehicleCommandRouter.getInstance().isRemoteClimateActive();
+            // 0.1.43.25: ein Cloud-Wert von VOR dem eigenen Fern-Start belegt nichts über diese Sitzung
+            FernKlima.Sitzung s = VehicleCommandRouter.getInstance().fernKlimaSitzung();
+            if (s != null && air >= 0 && airAlter >= 0
+                    && vorDemStart(System.currentTimeMillis() - airAlter, s.startMs)) {
+                air = -1;
+                airAlter = -1;
+            }
         } catch (Throwable ignored) {
             // wie oben
         }

@@ -1731,6 +1731,40 @@
         "Weigert de BYD-cloud een opdracht vanwege het account, dan zegt Panoptes dat nu duidelijk, bijvoorbeeld „Gastaccount: bediening op afstand geweigerd”, in plaats van alleen „De auto antwoordde niet”.",
         "Eerlijk gezegd: het nieuwe is gecontroleerd met automatische tests, maar nog niet in de auto. Ziet iets er bij jou anders uit, laat het ons dan weten."
       ]
+    },
+    {
+      "version": "0.1.43.25",
+      "versionCode": 109,
+      "de": [
+        "Neu in der Fahrten-Statistik: deine Woche im Vergleich. Panoptes holt dafür höchstens einmal am Tag BYDs Wochenkurve und stellt deinen Verbrauch dem Schnitt des gleichen Modells gegenüber.",
+        "Meldet das Auto selbst nichts zu Türen, Haube oder Kofferraum, nimmt Panoptes den Wert aus der BYD-Cloud, wenn er frisch ist. Ladegrenze und Ladeende laut BYD-Cloud stehen jetzt in der App und in Home Assistant.",
+        "Panoptes kann das offizielle Fahrzeugbild von BYD einmal laden und nur im Auto speichern, für die Anzeige auf deinen eigenen Geräten.",
+        "Ehrlich gesagt: Das Neue ist mit automatischen Tests geprüft, im Auto aber noch nicht. Einige BYD-Felder (zum Beispiel Wachmodus und Werkstattmodus) zeigt Panoptes vorerst nur als Rohwert, bis ihre Bedeutung am Auto bestätigt ist."
+      ],
+      "en": [
+        "New in the trip statistics: your week compared. For this, Panoptes fetches BYD's weekly curve at most once a day and compares your consumption with the average of the same model.",
+        "If the car itself reports nothing for doors, bonnet or boot, Panoptes takes the value from the BYD cloud when it is fresh. Charge limit and charge end from the BYD cloud now show up in the app and in Home Assistant.",
+        "Panoptes can load BYD's official vehicle picture once and keep it only in the car, for display on your own devices.",
+        "To be honest: the new parts are checked with automated tests, but not yet in the car. For now Panoptes shows some BYD fields (for example sentry mode and repair mode) only as raw values until their meaning is confirmed in the car."
+      ],
+      "fr": [
+        "Nouveau dans les statistiques de trajet : votre semaine comparée. Pour cela, Panoptes récupère au plus une fois par jour la courbe hebdomadaire de BYD et compare votre consommation à la moyenne du même modèle.",
+        "Si la voiture ne signale rien pour les portes, le capot ou le coffre, Panoptes prend la valeur du cloud BYD quand elle est récente. La limite de charge et la fin de charge selon le cloud BYD apparaissent maintenant dans l’app et dans Home Assistant.",
+        "Panoptes peut charger une fois l’image officielle du véhicule de BYD et la garder uniquement dans la voiture, pour l’affichage sur vos propres appareils.",
+        "Pour être honnête : les nouveautés sont vérifiées par des tests automatiques, mais pas encore dans la voiture. Pour l’instant, Panoptes n’affiche certains champs BYD (par exemple le mode sentinelle et le mode atelier) que comme valeurs brutes, jusqu’à ce que leur signification soit confirmée dans la voiture."
+      ],
+      "it": [
+        "Novità nelle statistiche dei viaggi: la tua settimana a confronto. Per questo Panoptes scarica al massimo una volta al giorno la curva settimanale di BYD e confronta i tuoi consumi con la media dello stesso modello.",
+        "Se l’auto non segnala nulla per porte, cofano o bagagliaio, Panoptes prende il valore dal cloud BYD quando è recente. Limite di carica e fine carica secondo il cloud BYD ora compaiono nell’app e in Home Assistant.",
+        "Panoptes può scaricare una volta l’immagine ufficiale del veicolo di BYD e tenerla solo in auto, per la visualizzazione sui tuoi dispositivi.",
+        "Sinceramente: le novità sono verificate con test automatici, ma non ancora in auto. Per ora Panoptes mostra alcuni campi BYD (per esempio modalità sentinella e modalità officina) solo come valori grezzi, finché il loro significato non è confermato in auto."
+      ],
+      "nl": [
+        "Nieuw in de ritstatistiek: je week vergeleken. Panoptes haalt daarvoor hooguit één keer per dag de weekcurve van BYD op en zet je verbruik naast het gemiddelde van hetzelfde model.",
+        "Meldt de auto zelf niets over deuren, motorkap of kofferbak, dan neemt Panoptes de waarde uit de BYD-cloud als die vers is. Laadlimiet en laadeinde volgens de BYD-cloud staan nu in de app en in Home Assistant.",
+        "Panoptes kan de officiële voertuigafbeelding van BYD één keer laden en alleen in de auto bewaren, voor weergave op je eigen apparaten.",
+        "Eerlijk gezegd: het nieuwe is met automatische tests gecontroleerd, maar nog niet in de auto. Sommige BYD-velden (bijvoorbeeld wachtmodus en werkplaatsmodus) toont Panoptes voorlopig alleen als ruwe waarde, tot hun betekenis in de auto is bevestigd."
+      ]
     }
   ]
 }

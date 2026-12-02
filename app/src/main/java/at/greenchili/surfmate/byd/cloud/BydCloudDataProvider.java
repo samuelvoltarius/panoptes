@@ -191,6 +191,8 @@ public final class BydCloudDataProvider {
             }
 
             snapshot.set(next);
+            // 0.1.43.25: Felder mit offener Bedeutung nur protokollieren (bei Änderung), nie als Hinweis zeigen
+            CloudZusatz.protokolliereRoh(next);
             publishedVehicleInfoUpdateSequence =
                     Math.max(publishedVehicleInfoUpdateSequence, updateSequence);
             if (timestamped) {
@@ -1037,6 +1039,9 @@ public final class BydCloudDataProvider {
                     updateFromVehicleInfo(vehicleInfo, null, updateSequence);
                     logger.info("REST realtime poll: data updated");
                 }
+                // 0.1.43.25: höchstens einmal am Tag Wochenkurve/Fahrzeugbild – hintereinander im selben Thread,
+                // nie parallel zur Realtime-Abfrage (Zwei-Poller-Regel, 6024)
+                tagesAbruf(client, pollVin);
             } catch (Exception e) {
                 logger.warn("REST realtime poll failed: " + e.getMessage());
             } finally {
@@ -1114,6 +1119,68 @@ public final class BydCloudDataProvider {
             logger.warn("On-demand lock-state refresh failed: " + e.getMessage());
         }
         return false;
+    }
+
+    // ── 0.1.43.25 Tagesabruf (Wochenkurve, Fahrzeugbild) ────────────────
+
+    private final java.util.concurrent.atomic.AtomicBoolean tagesAbrufLaeuft =
+            new java.util.concurrent.atomic.AtomicBoolean();
+    /** Anstoß von Seiten/HA höchstens alle 10 min (ohne Cloud-Konto zählt kein Versuch). */
+    static final long TAGES_ANSTOSS_PAUSE_MS = 10L * 60L * 1000L;
+    private volatile long letzterTagesAnstoss;
+
+    /** Nur unter {@link #realtimeRequestLock} aufrufen. */
+    private void tagesAbruf(final BydCloudClient client, final String vin) {
+        try {
+            CloudTagesAbruf t = CloudTagesAbruf.standard();
+            long jetzt = System.currentTimeMillis();
+            if (client == null || vin == null || vin.isEmpty() || !t.faellig(jetzt)) return;
+            t.abrufen(new CloudTagesAbruf.Netz() {
+                @Override public JSONObject energie(String modell) throws java.io.IOException {
+                    return client.fetchEnergyConsumption(vin, modell);
+                }
+                @Override public String[] fahrzeugMeta() throws java.io.IOException {
+                    return client.fetchFahrzeugMeta(vin);
+                }
+                @Override public byte[] bild(String url) throws java.io.IOException {
+                    return FahrzeugBild.laden(url);
+                }
+            }, jetzt);
+        } catch (Throwable e) {
+            logger.warn("Tagesabruf fehlgeschlagen: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Wenn heute noch nichts geholt wurde (z. B. Poller aus): einmal im Hintergrund anstoßen, nur wenn gerade keine
+     * andere Realtime-Abfrage läuft. Kehrt sofort zurück; die Antwort der aufrufenden Seite kommt aus dem Speicher.
+     */
+    public void tagesAbrufAnstossen() {
+        try {
+            long jetzt = System.currentTimeMillis();
+            if (jetzt - letzterTagesAnstoss < TAGES_ANSTOSS_PAUSE_MS && jetzt >= letzterTagesAnstoss) return;
+            if (!CloudTagesAbruf.standard().faellig(jetzt)) return;
+            if (!tagesAbrufLaeuft.compareAndSet(false, true)) return;
+            letzterTagesAnstoss = jetzt;
+            Thread t = new Thread(() -> {
+                try {
+                    BydCloudConfig cfg = BydCloudConfig.fromUnifiedConfig();
+                    if (!cfg.isVerified() || cfg.vin == null || cfg.vin.isEmpty()) return;
+                    if (!realtimeRequestLock.tryLock()) return;
+                    try {
+                        tagesAbruf(getOrCreateClient(), cfg.vin);
+                    } finally {
+                        realtimeRequestLock.unlock();
+                    }
+                } catch (Throwable e) {
+                    logger.warn("Tagesabruf (angestoßen) fehlgeschlagen: " + e.getMessage());
+                } finally {
+                    tagesAbrufLaeuft.set(false);
+                }
+            }, "CloudTagesAbruf");
+            t.setDaemon(true);
+            t.start();
+        } catch (Throwable ignored) { }
     }
 
     private BydCloudClient getOrCreateClient() {

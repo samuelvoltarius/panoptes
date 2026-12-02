@@ -78,15 +78,50 @@ public class StoppKnopfTest {
     }
 
     @Test
-    public void nachDemEndeNochFuenfzehnMinuten() throws Exception {
-        JSONObject vor10 = StoppKnopf.json(ergebnis(false, 0, -1, -1, false), fernBeendetVor(10 * 60_000L), false, T);
-        assertTrue(vor10.getBoolean("zeigen"));
-        assertEquals(StoppKnopf.GRUND_FERN_BEENDET, vor10.getString("grund"));
-        assertEquals(StoppKnopf.WEG_CLOUD, vor10.getString("weg"));
-        JSONObject vor20 = StoppKnopf.json(ergebnis(false, 0, -1, -1, false), fernBeendetVor(20 * 60_000L), false, T);
-        assertFalse("nach 15 Minuten weg", vor20.getBoolean("zeigen"));
+    public void nachDemEndeNurKurzerPuffer() throws Exception {
+        // 0.1.43.25 (Befund 02.12.: Knopf noch da, obwohl die Klima per Timer aus war): Puffer 2 min statt 15 min
+        JSONObject vor1 = StoppKnopf.json(ergebnis(false, 0, -1, -1, false), fernBeendetVor(60_000L), false, T);
+        assertTrue(vor1.getBoolean("zeigen"));
+        assertEquals(StoppKnopf.GRUND_FERN_BEENDET, vor1.getString("grund"));
+        assertEquals(StoppKnopf.WEG_CLOUD, vor1.getString("weg"));
+        assertEquals(StoppKnopf.ZUSTAND_UNKLAR, vor1.getString("zustand"));
+        JSONObject vor3 = StoppKnopf.json(ergebnis(false, 0, -1, -1, false), fernBeendetVor(3 * 60_000L), false, T);
+        assertFalse("nach Laufzeit + Puffer weg", vor3.getBoolean("zeigen"));
+        assertEquals("Laufzeit als Rückfall: aus", StoppKnopf.ZUSTAND_AUS, vor3.getString("zustand"));
         // Akku-Heizung bleibt ein eigener Grund
         assertTrue(StoppKnopf.json(ergebnis(false, 0, -1, -1, false), fernBeendetVor(20 * 60_000L), true, T).getBoolean("zeigen"));
+    }
+
+    @Test
+    public void belegtesAusBeendetAuchLaufendeSitzung_gesperrtesAusVerfaelschtNichts() throws Exception {
+        // Fernklima laut Befehl aktiv, CLOSEAIR wurde gesperrt, frische Cloud meldet airRunState=2 (aus)
+        JSONObject j = StoppKnopf.json(ergebnis(false, 0, 2, 1000, true), fernAktiv(), false,
+                "Zustand des Autos veraltet", T);
+        assertFalse(j.getBoolean("zeigen"));
+        assertEquals(StoppKnopf.ZUSTAND_AUS, j.getString("zustand"));
+        assertEquals("Grund der Sperre steht daneben", "Zustand des Autos veraltet", j.getString("sperre"));
+        // frische Cloud airRunState=1: an
+        JSONObject an = StoppKnopf.json(ergebnis(false, 0, 1, 1000, true), fernAktiv(), false, null, T);
+        assertTrue(an.getBoolean("zeigen"));
+        assertEquals(StoppKnopf.ZUSTAND_LAEUFT, an.getString("zustand"));
+        // ohne Beleg, Sitzung läuft nach der Uhr: laut Befehl
+        JSONObject befehl = StoppKnopf.json(ergebnis(false, 0, -1, -1, true), fernAktiv(), false, T);
+        assertEquals(StoppKnopf.ZUSTAND_LAUT_BEFEHL, befehl.getString("zustand"));
+        // SDK sagt aus (Auto an), Cloud alt: aus
+        JSONObject sdk = StoppKnopf.json(ergebnis(true, 0, 1, KlimaLaeuft.CLOUD_MAX_ALTER_MS + 1, false), null, false, T);
+        assertEquals(StoppKnopf.ZUSTAND_AUS, sdk.getString("zustand"));
+        assertFalse(sdk.getBoolean("zeigen"));
+        // nichts belegt, keine Sitzung: unklar, kein Knopf
+        JSONObject unklar = StoppKnopf.json(ergebnis(false, 0, -1, -1, false), null, false, T);
+        assertEquals(StoppKnopf.ZUSTAND_UNKLAR, unklar.getString("zustand"));
+        assertFalse(unklar.getBoolean("zeigen"));
+    }
+
+    @Test
+    public void cloudWertVorDemStartZaehltNicht() {
+        assertTrue(KlimaZustand.vorDemStart(T - 1000, T));
+        assertFalse(KlimaZustand.vorDemStart(T + 1000, T));
+        assertFalse(KlimaZustand.vorDemStart(T, 0L));
     }
 
     @Test
@@ -100,8 +135,8 @@ public class StoppKnopfTest {
         assertEquals("schläft + Fern-Sitzung: Cloud", StoppKnopf.WEG_CLOUD, StoppKnopf.stoppWeg(true, true));
         assertEquals("schläft, nichts läuft: kein Befehl", StoppKnopf.WEG_NICHTS, StoppKnopf.stoppWeg(true, false));
         assertTrue(StoppKnopf.fernRelevant(fernAktiv(), T));
-        assertTrue(StoppKnopf.fernRelevant(fernBeendetVor(10 * 60_000L), T));
-        assertFalse(StoppKnopf.fernRelevant(fernBeendetVor(20 * 60_000L), T));
+        assertTrue(StoppKnopf.fernRelevant(fernBeendetVor(60_000L), T));   // 0.1.43.25: Puffer 2 min
+        assertFalse(StoppKnopf.fernRelevant(fernBeendetVor(3 * 60_000L), T));
         assertFalse(StoppKnopf.fernRelevant(null, T));
     }
 

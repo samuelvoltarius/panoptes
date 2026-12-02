@@ -389,6 +389,20 @@ public class Actions {
                 new IntType(new Label("temp", "automation.temperature"), 17, 33),
                 REMOTE_CLIMATE_DURATIONS,
                 AC_AUTO_OFF_MINUTES));
+        // 0.1.43.25 „Vorheizen + Entfrosten“: genau ein OPENAIR, erst nach Erfolg (+25 s) Entfrosten vorne lokal;
+        // „aus“ = Entfrosten aus, dann CLOSEAIR. Alle Prüfungen (Power-Gate, Gast-userType) im normalen Router-Weg.
+        addAction(new ApiAction(
+                new Label("preheatDefrost", "automation.preheat_defrost"),
+                "automation.preheat_defrost_description",
+                "POST",
+                "/api/vehicle/climate",
+                "{\"action\":\"${action}\",\"temp\":${temp},"
+                        + "\"remoteDurationMinutes\":${remoteDurationMinutes}}",
+                new EnumType(new Label("action", "automation.action"),
+                        new Label("preheat_defrost_off", "automation.off"),
+                        new Label("preheat_defrost", "automation.on")),
+                new IntType(new Label("temp", "automation.temperature"), 17, 33),
+                REMOTE_CLIMATE_DURATIONS));
         // BOOKINGAIR has no local SDK equivalent. This creates a cloud remote-climate booking
         // for a known future epoch-second time; capability discovery and terminal confirmation
         // remain in the normal router path behind the API handler.

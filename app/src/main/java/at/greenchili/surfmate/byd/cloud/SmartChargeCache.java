@@ -107,6 +107,8 @@ public final class SmartChargeCache {
      */
     public static void updateFromCloud(String vin, JSONObject homePage) {
         if (vin == null || vin.isEmpty() || homePage == null) return;
+        // 0.1.43.25: Ladegrenze (evSocLimit) und Ladeende als Rückfall für API/HA merken (−1 = kein Wert)
+        CloudZusatz.merkeHomePage(homePage, System.currentTimeMillis());
         synchronized (cacheLock) {
             try {
                 JSONObject current = currentSection(vin);

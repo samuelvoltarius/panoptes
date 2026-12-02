@@ -101,6 +101,9 @@ public final class TelemetryFieldCatalog {
         // two unrelated facts that both read as "power". See SignalMqttMap.
         add("power",      "Motor Power",     SENSOR, "power",       MEAS, "kW",   "mdi:flash",              false, 0.1);
         add("target_soc", "Target SOC",      SENSOR, "battery",     MEAS, "%",    "mdi:battery-sync",       false, 1);
+        // 0.1.43.25: laut BYD-Cloud (nur lesend, Rückfall wenn das Auto schläft); getrennt von charge_cap_percent
+        add("charge_limit_cloud", "Charge Limit (BYD cloud)", SENSOR, null, MEAS, "%", "mdi:battery-lock", false, 1);
+        add("charge_end_cloud", "Charge End (BYD cloud)", SENSOR, null, null, null, "mdi:clock-end", false, 0);
         add("charge_power","Charge Power",   SENSOR, "power",       MEAS, "kW",   "mdi:battery-charging",   false, 0.1);
         // 0.1.16: Schätzung aus der SoC-Steigung, wenn kein Messwert da ist (DC am Surf), plus Qualität/Quelle
         add("charge_power_estimated", "Charge Power (estimated)", SENSOR, "power", MEAS, "kW",

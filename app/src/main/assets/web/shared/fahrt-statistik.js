@@ -4,6 +4,7 @@
  *     Fahrten ohne bekannte Außentemperatur zählen nicht mit und werden nur genannt.
  *  2. Verlust im Stand (GET /api/trips/standverlust): % und kWh je Tag, Wächter wach/aus getrennt, wenn belegt.
  *  3. 0.1.43.20 Verbrauch laut BYD (GET /api/trips/byd-verbrauch): BYDs Fahrtenbuch, still aus ohne Datei.
+ *  4. 0.1.43.25 Woche im Vergleich (GET /api/trips/byd-woche): BYD-Wochenkurve gegen den Modellschnitt.
  * Nur Lesen, keine Orte. Lädt erst, wenn eine Karte sichtbar wird.
  */
 (function () {
@@ -183,6 +184,55 @@
             t('trip.statistik.byd_hinweis', 'Aus BYDs eigenem Fahrtenbuch im Auto. Panoptes liest es nur und schickt es nirgendwohin.')));
     }
 
+    // 0.1.43.25 „Woche im Vergleich“ (GET /api/trips/byd-woche): BYDs Wochenkurve gegen den Schnitt des gleichen Modells.
+    // Werte nur, wenn BYD sie liefert; Tage ohne Fahrt bleiben leer, ohne Modellschnitt fehlt der Vergleich.
+    function woche(ziel, d) {
+        ziel.innerHTML = '';
+        var w = d && d.verfuegbar === true ? d.woche : null;
+        if (!w || !w.selbst || !w.selbst.length) {
+            ziel.appendChild(el('div', 'color:var(--text-secondary);font-size:14px;',
+                t('trip.statistik.woche_leer', 'Noch keine Wochenkurve von BYD.')));
+            return;
+        }
+        var modell = w.modell && w.modell.length ? w.modell : null;
+        var kopf = el('div', 'display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 10px;');
+        var a = el('div', '');
+        a.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_mein', 'Dein Schnitt')));
+        a.appendChild(el('div', 'font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;', bydWert(w.selbstSchnitt)));
+        kopf.appendChild(a);
+        var b = el('div', '');
+        b.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_modell', 'Schnitt gleiches Modell')));
+        b.appendChild(el('div', 'font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--text-secondary);',
+            modell ? bydWert(w.modellSchnitt) : t('trip.statistik.woche_ohne_modell', 'Kein Vergleichswert von BYD')));
+        kopf.appendChild(b);
+        ziel.appendChild(kopf);
+
+        var max = 1;
+        w.selbst.concat(modell || []).forEach(function (v) { if (v != null && v > max) max = v; });
+        var balken = el('div', 'display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:4px;');
+        w.selbst.forEach(function (v, i) {
+            var spalte = el('div', 'flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;height:100%;');
+            var mein = el('div', 'width:40%;border-radius:4px 4px 0 0;background:var(--brand-primary);min-height:2px;');
+            mein.style.height = v == null ? '2px' : Math.round(v / max * 100) + '%';
+            if (v == null) mein.style.opacity = '0.25';
+            mein.title = v == null ? '–' : zahl(v, 1);
+            spalte.appendChild(mein);
+            if (modell) {
+                var m = modell[i];
+                var vgl = el('div', 'width:40%;border-radius:4px 4px 0 0;background:var(--text-muted);min-height:2px;');
+                vgl.style.height = m == null ? '2px' : Math.round(m / max * 100) + '%';
+                vgl.title = m == null ? '–' : zahl(m, 1);
+                spalte.appendChild(vgl);
+            }
+            balken.appendChild(spalte);
+        });
+        ziel.appendChild(balken);
+        ziel.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;margin-top:8px;',
+            t('trip.statistik.woche_tage', '{n} von {gesamt} Tagen mit Fahrt', { n: w.tageMitFahrt, gesamt: w.selbst.length })));
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:6px;',
+            t('trip.statistik.woche_hinweis', 'Laut BYD-Cloud, die letzten Tage von links (älter) nach rechts (neuer). Tage ohne Fahrt bleiben leer.')));
+    }
+
     var geladen = false;
     function laden() {
         if (geladen) return;
@@ -193,6 +243,8 @@
         if (v) holen('/api/trips/standverlust?tage=90').then(function (d) { stand(v, d); });
         var b = document.getElementById('bydVerbrauchInhalt');
         if (b) holen('/api/trips/byd-verbrauch?max=10').then(function (d) { byd(b, d); });
+        var wo = document.getElementById('bydWocheInhalt');
+        if (wo) holen('/api/trips/byd-woche').then(function (d) { woche(wo, d); });
     }
 
     function start() {
@@ -210,7 +262,7 @@
         }
     }
 
-    window.FAHRT_STATISTIK = { kurve: kurve, stand: stand, byd: byd };
+    window.FAHRT_STATISTIK = { kurve: kurve, stand: stand, byd: byd, woche: woche };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 })();

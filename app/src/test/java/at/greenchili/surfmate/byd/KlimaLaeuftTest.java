@@ -32,8 +32,8 @@ public class KlimaLaeuftTest {
 
     @Test
     public void cloudSitzungNachUhrIstNurUnbestaetigt() throws Exception {
-        // 0.1.38.7: airRunState 1 = läuft ist gemessen (04.11.2026); ein ungemessener Wert (2, 3 …) ist kein Beleg
-        KlimaLaeuft.Ergebnis e = KlimaLaeuft.bewerte(false, -1, 2, 1000, true);
+        // 0.1.38.7: airRunState 1 = läuft ist gemessen (04.11.2026); ein ungemessener Wert (3 …) ist kein Beleg
+        KlimaLaeuft.Ergebnis e = KlimaLaeuft.bewerte(false, -1, 3, 1000, true);
         assertEquals("ungemessener airRunState ist kein Beleg", KlimaLaeuft.UNBEKANNT, e.zustand);
         assertTrue(e.unbestaetigt());
         JSONObject j = e.json();
@@ -53,11 +53,13 @@ public class KlimaLaeuftTest {
     }
 
     @Test
-    public void airRunStateNurLaeuftGemessen() {
-        assertFalse("„aus“ ist ungemessen (PLAN_0128 §4): cloudGemessen bleibt falsch, bis beide Seiten belegt sind",
-                KlimaLaeuft.cloudGemessen());
+    public void airRunStateLaeuftEinsAusZwei() {
+        // 0.1.43.25: „aus“ = 2 belegt am Surf (02.12.2026, Realtime bei Klima aus; nach Timer-Ende 23:44:10 wieder 2)
+        assertTrue(KlimaLaeuft.cloudGemessen());
         assertEquals("läuft = 1 (gemessen 04.11.2026)", KlimaLaeuft.LAEUFT, KlimaLaeuft.ausCloud(1, 1000));
-        for (int w = 0; w <= 5; w++) if (w != 1) assertNull("nur 1 ist belegt, nie aus dem Rest auf aus schließen: " + w, KlimaLaeuft.ausCloud(w, 1000));
+        assertEquals("aus = 2 (gemessen 02.12.2026)", KlimaLaeuft.AUS, KlimaLaeuft.ausCloud(2, 1000));
+        for (int w = 0; w <= 5; w++) if (w != 1 && w != 2) assertNull("ungemessen, nie raten: " + w, KlimaLaeuft.ausCloud(w, 1000));
+        assertNull("alt", KlimaLaeuft.ausCloud(2, KlimaLaeuft.CLOUD_MAX_ALTER_MS + 1));
     }
 
     @Test

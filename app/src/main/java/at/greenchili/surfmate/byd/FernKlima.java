@@ -64,6 +64,38 @@ public final class FernKlima {
     }
 
     /**
+     * 0.1.43.25 (03.12.: „Klima aus geht ja eh automatisch über den Timer der Cloud“): läuft eine Fern-Sitzung laut
+     * Befehl, endet sie um Start + Dauer von selbst. Für ein gesperrtes oder unklares Klima-Aus und für die Restlaufzeit-Anzeige:
+     * {@code {endetUm, uhrzeit "HH:MM", restMinuten, text}} oder null (keine laufende Sitzung). Das Tor wird dadurch nicht
+     * berührt; es wird nichts gesendet und nichts wiederholt.
+     */
+    public static JSONObject timer(JSONObject fernJson, long jetzt, java.util.TimeZone zone) {
+        if (fernJson == null || !fernJson.optBoolean("aktiv", false)) return null;
+        long bis = fernJson.optLong("bis", 0L);
+        if (bis <= jetzt) return null;
+        try {
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT);
+            f.setTimeZone(zone == null ? java.util.TimeZone.getDefault() : zone);
+            String uhr = f.format(new java.util.Date(bis));
+            long rest = (bis - jetzt + 59_999L) / 60_000L;
+            JSONObject o = new JSONObject().put("endetUm", bis).put("uhrzeit", uhr).put("restMinuten", rest);
+            String t = null;
+            try {
+                t = at.greenchili.surfmate.server.Messages.get("klima_timer.hinweis", uhr);
+            } catch (Throwable ignored) { }
+            o.put("text", t == null || t.startsWith("klima_timer.") ? "Klima geht um " + uhr + " von selbst aus (Timer)." : t);
+            String r = null;
+            try {
+                r = at.greenchili.surfmate.server.Messages.get("klima_timer.rest", rest);
+            } catch (Throwable ignored) { }
+            o.put("restText", r == null || r.startsWith("klima_timer.") ? "Heizt noch " + rest + " min" : r);
+            return o;
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    /**
      * JSON für {@code climate.fern} oder null (keine Sitzung, oder beendet vor mehr als {@link #BEENDET_SICHTBAR_MS}).
      * {@code stufe}/{@code art} nur auf Stufen-Modellen (Surf); sonst {@code tempC} in der SDK-Skala. {@code laut} ist immer
      * {@code befehl}: ein Beleg des Autos ist das nicht.

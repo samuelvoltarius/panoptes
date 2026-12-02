@@ -19,8 +19,15 @@ import org.json.JSONObject;
  */
 public final class StoppKnopf {
 
-    /** So lange nach dem Ende einer Fern-Sitzung bleibt der Knopf noch. */
-    public static final long BEENDET_NOCH_MS = 15L * 60_000L;
+    /**
+     * So lange nach dem Ende einer Fern-Sitzung (Laufzeit um) bleibt der Knopf noch. 0.1.43.25 (Befund 02.12.: Knopf noch
+     * sichtbar, obwohl die Klima per Timer aus war): kleiner Puffer statt 15 min.
+     */
+    public static final long BEENDET_NOCH_MS = 2L * 60_000L;
+
+    /** 0.1.43.25 Feld {@code zustand}: der echte Stand für die Anzeige, nicht der Befehlsverlauf. */
+    public static final String ZUSTAND_LAEUFT = "laeuft", ZUSTAND_AUS = "aus", ZUSTAND_LAUT_BEFEHL = "laeuft_laut_befehl",
+            ZUSTAND_UNKLAR = "unklar";
 
     public static final String GRUND_AUTO = "auto", GRUND_CLOUD = "cloud", GRUND_AKKU = "akku", GRUND_FERN = "fern",
             GRUND_FERN_BEENDET = "fern_beendet", GRUND_KEINER = "keiner";
@@ -64,9 +71,27 @@ public final class StoppKnopf {
      * @param akkuHeizung Akku-Heizung laut Cloud an
      */
     public static JSONObject json(KlimaLaeuft.Ergebnis laeuft, JSONObject fern, boolean akkuHeizung, long jetzt) {
+        return json(laeuft, fern, akkuHeizung, null, jetzt);
+    }
+
+    /**
+     * Wie oben; {@code sperre} = Grund des zuletzt gesperrten Klima-Aus (oder null). Reihenfolge (0.1.43.25): frischester
+     * Beleg (Auto bzw. Cloud, {@link KlimaLaeuft}) gewinnt – ein belegtes „aus“ beendet auch eine Sitzung laut Befehl;
+     * ohne Beleg gilt die Laufzeit (+ {@link #BEENDET_NOCH_MS}); sonst „unklar“ statt „Heizen stoppen“.
+     */
+    public static JSONObject json(KlimaLaeuft.Ergebnis laeuft, JSONObject fern, boolean akkuHeizung, String sperre,
+                                  long jetzt) {
         boolean klimaLaeuft = laeuft != null && KlimaLaeuft.LAEUFT.equals(laeuft.zustand);
-        boolean fernAktiv = fern != null && fern.optBoolean("aktiv", false);
-        boolean fernKurzBeendet = !fernAktiv && fernRelevant(fern, jetzt);
+        boolean belegtAus = laeuft != null && KlimaLaeuft.AUS.equals(laeuft.zustand);
+        boolean fernAktiv = !belegtAus && fern != null && fern.optBoolean("aktiv", false);
+        boolean fernKurzBeendet = !belegtAus && !fernAktiv && fernRelevant(fern, jetzt);
+        String zustand;
+        if (klimaLaeuft) zustand = ZUSTAND_LAEUFT;
+        else if (belegtAus) zustand = ZUSTAND_AUS;
+        else if (fernAktiv) zustand = ZUSTAND_LAUT_BEFEHL;
+        else if (fernKurzBeendet) zustand = ZUSTAND_UNKLAR;   // im Puffer nach der Laufzeit
+        else if (fern != null) zustand = ZUSTAND_AUS;          // Laufzeit + Puffer um, kein Beleg dagegen: Rückfall „aus“
+        else zustand = ZUSTAND_UNKLAR;
         String grund;
         if (klimaLaeuft) grund = KlimaLaeuft.QUELLE_CLOUD.equals(laeuft.quelle) ? GRUND_CLOUD : GRUND_AUTO;
         else if (fernAktiv) grund = GRUND_FERN;
@@ -77,7 +102,16 @@ public final class StoppKnopf {
         boolean cloud = GRUND_CLOUD.equals(grund) || GRUND_FERN.equals(grund) || GRUND_FERN_BEENDET.equals(grund)
                 || (klimaLaeuft && fernAktiv);
         try {
-            return new JSONObject().put("zeigen", zeigen).put("grund", grund).put("weg", cloud ? WEG_CLOUD : WEG_LOKAL);
+            JSONObject o = new JSONObject().put("zeigen", zeigen).put("grund", grund).put("weg", cloud ? WEG_CLOUD : WEG_LOKAL)
+                    .put("zustand", zustand);
+            if (sperre != null) o.put("sperre", sperre);
+            // 0.1.43.25: Restlaufzeit („Heizt noch 6 min“) und Ende laut Timer, solange die Sitzung nach der Uhr läuft
+            if (fernAktiv) {
+                JSONObject t = FernKlima.timer(fern, jetzt, null);
+                if (t != null) o.put("restMinuten", t.optLong("restMinuten")).put("endetUm", t.optLong("endetUm"))
+                        .put("uhrzeit", t.optString("uhrzeit")).put("restText", t.optString("restText"));
+            }
+            return o;
         } catch (JSONException e) {
             return null;
         }

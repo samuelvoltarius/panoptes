@@ -22,6 +22,10 @@ import java.util.TimeZone;
  *       Position kommt ausschließlich mit eigener Einwilligung hinzu; VIN und Kennzeichen nie.</li>
  *   <li>Bei Änderung (SoC ±1 %, Wechsel laedt, Ladeleistung ±1 kW), höchstens alle 5 min; nicht, solange
  *       das Auto schläft (keine frische Messung).</li>
+ *   <li>0.1.43.25 (02.12.): Beim Fahren (ACC an) zusätzlich spätestens alle 5 min auch ohne Änderung. Beim
+ *       Abstellen (ACC an → aus) genau eine Meldung mit {@code abgestellt:true}, {@code zustand:"geparkt"} aus der
+ *       Messung des Abstellens; scheitert sie, höchstens einmal nachsenden. Im Stand sonst nichts (kein Herzschlag,
+ *       kein Auffrischen der Position). Ist ACC unbekannt, gilt die Regel „bei Änderung“ wie bisher.</li>
  *   <li>Netzfehler (DNS/Socket): Backoff 1 → 30 min, ehrlicher Status; 429 → warte_s abwarten.</li>
  *   <li>Einwilligung zurückgenommen → einmal {@link #WIDERRUF_OP} ({@code auto-zustand/loeschen}, Planer d40ec1a)
  *       mit {@code auto}: löscht Zustand und Position am Server, das Gerät bleibt. Nur Position zurückgenommen →
@@ -107,6 +111,12 @@ public final class AutoZustand {
     private int netzFehler;
     private String status = "aus";
     private Boolean letzteAcc;
+    /** 0.1.43.25: offene Abstell-Meldung (Messung beim Abstellen) und ihre Versuche. */
+    private Messung abstellMessung;
+    private long abstellZeitMs;
+    private int abstellVersuche;
+    /** Erster Versand plus höchstens ein Nachsenden. */
+    static final int ABSTELL_VERSUCHE_MAX = 2;
     private String vorliebenGesendet;   // Inhalt der zuletzt gesendeten Vorlieben (Vergleich „geändert“)
 
     public AutoZustand(Netz netz, Umgebung env) {
@@ -194,37 +204,87 @@ public final class AutoZustand {
         }
         if (now < naechsterVersuchMs) return;
         Messung m = env.messung();
-        if (m == null || Double.isNaN(m.soc) || now - m.zeitMs > FRISCH_MS) { status = "auto_schlaeft"; return; }
-        boolean abgestellt = Boolean.TRUE.equals(letzteAcc) && Boolean.FALSE.equals(m.accAn);
-        if (m.accAn != null) letzteAcc = m.accAn;
+        boolean frisch = m != null && !Double.isNaN(m.soc) && now - m.zeitMs <= FRISCH_MS;
+        // 0.1.43.25 (02.12.): Abstellen = ACC an → aus. Genau EINE Meldung „abgestellt“ mit der Messung
+        // dieses Augenblicks; der Server hält sie bis zum nächsten Start. Neue Fahrt (ACC an) verwirft sie.
+        if (m != null && m.accAn != null) {
+            if (Boolean.TRUE.equals(letzteAcc) && Boolean.FALSE.equals(m.accAn) && frisch) {
+                abstellMessung = m;
+                abstellZeitMs = now;
+                abstellVersuche = 0;
+            } else if (Boolean.TRUE.equals(m.accAn)) {
+                abstellMessung = null;
+            }
+            letzteAcc = m.accAn;
+        }
+        if (abstellMessung != null) {
+            abstellenSenden(autoId, token, vorlieben, now);
+            return;
+        }
+        if (!frisch) { status = "auto_schlaeft"; return; }
+        boolean geparkt = Boolean.FALSE.equals(m.accAn);
+        boolean faehrt = Boolean.TRUE.equals(m.accAn);
         boolean frischePosition = env.positionEinwilligung()
                 && gueltig(m.lat, m.lon)
                 && now - m.gpsZeitMs <= GPS_FRISCH_MS;
         boolean positionNeu = frischePosition && !env.hatPositionGesendet();
-        boolean positionAuffrischen = frischePosition && env.hatPositionGesendet()
+        // Im Stand (ACC belegt aus) kein Auffrischen und kein Herzschlag mehr – die Abstell-Meldung genügt.
+        boolean positionAuffrischen = !geparkt && frischePosition && env.hatPositionGesendet()
                 && zuletzt != null && now - letzterVersandMs >= POSITION_AUFFRISCHEN_MS;
-        if (abgestellt) {
-            // Beim Abstellen einmal senden (Server-Bremse 60 s beachten).
+        boolean vorliebenNeu = vorlieben != null && !vorlieben.toString().equals(vorliebenGesendet);
+        if (geparkt) {
+            // Nur eine ausdrückliche Änderung der Nutzerin/des Nutzers (Vorlieben, neue Positions-Einwilligung) geht raus.
+            if (!vorliebenNeu && !positionNeu) { status = "geparkt"; return; }
+            if (zuletzt != null && now - letzterVersandMs < SERVER_BREMSE_MS) return;
+        } else if (vorliebenNeu || positionNeu || positionAuffrischen) {
+            // Einwilligung/Position/Vorlieben: bald senden, aber die Server-Bremse (60 s) beachten.
             if (zuletzt != null && now - letzterVersandMs < SERVER_BREMSE_MS) return;
         } else {
-            boolean vorliebenNeu = vorlieben != null && !vorlieben.toString().equals(vorliebenGesendet);
-            if (vorliebenNeu || positionNeu || positionAuffrischen) {
-                // Einwilligung/Position/Vorlieben: bald senden, aber die Server-Bremse (60 s) beachten.
-                if (zuletzt != null && now - letzterVersandMs < SERVER_BREMSE_MS) return;
-            } else {
-                if (zuletzt != null && now - letzterVersandMs < MIN_ABSTAND_MS) return;
-                if (!geaendert(m, zuletzt)) return;
-            }
+            if (zuletzt != null && now - letzterVersandMs < MIN_ABSTAND_MS) return;
+            // Beim Fahren spätestens alle 5 min, auch ohne Änderung (Herzschlag nur während der Fahrt).
+            if (!faehrt && !geaendert(m, zuletzt)) return;
         }
-        PlanerVerbindung.Antwort a;
-        boolean gesendetMitPosition = false;
+        JSONObject b;
         try {
-            JSONObject b = body(autoId, m, env.positionEinwilligung(), now);
-            gesendetMitPosition = b.has("position");
+            b = body(autoId, m, env.positionEinwilligung(), now);
+        } catch (Exception e) {
+            return;
+        }
+        senden(b, m, vorlieben, now);
+    }
+
+    /** Abstell-Meldung: einmal, bei Fehler höchstens einmal nachsenden (nach dem Backoff). */
+    private void abstellenSenden(String autoId, String[] token, JSONObject vorlieben, long now) {
+        if (zuletzt != null && now - letzterVersandMs < SERVER_BREMSE_MS && letzterVersandMs <= now) return;
+        Messung am = abstellMessung;
+        JSONObject b;
+        try {
+            // Positions-Frische gilt zum Zeitpunkt des Abstellens (auch beim Nachsenden).
+            b = body(autoId, am, env.positionEinwilligung(), abstellZeitMs);
+            b.put("abgestellt", true);
+            b.put("zustand", "geparkt");
+        } catch (Exception e) {
+            abstellMessung = null;
+            return;
+        }
+        abstellVersuche++;
+        boolean ok = senden(b, am, vorlieben, now);
+        if (ok || abstellVersuche >= ABSTELL_VERSUCHE_MAX || "schluessel_ungueltig".equals(status)
+                || status.startsWith("abgelehnt_")) {
+            abstellMessung = null;
+            if (ok) status = "abgestellt_gesendet";
+        }
+    }
+
+    /** Ein Versand an {@code auto-zustand}; true bei 200. Fehlerbehandlung (Backoff, 429, 401) wie bisher. */
+    private boolean senden(JSONObject b, Messung m, JSONObject vorlieben, long now) {
+        PlanerVerbindung.Antwort a;
+        boolean gesendetMitPosition = b.has("position");
+        try {
             if (vorlieben != null) b.put("vorlieben", vorlieben);
             String fz = env.fahrzeug();
             if (fz != null && !fz.isEmpty()) b.put("fahrzeug", fz);   // Planer 3: Modell je auto-Kennung
-            a = netz.post("auto-zustand", token, b);
+            a = netz.post("auto-zustand", env.geraeteToken(), b);
         } catch (Exception e) {
             a = null;
         }
@@ -232,17 +292,17 @@ public final class AutoZustand {
             netzFehler++;
             naechsterVersuchMs = now + Math.min(BACKOFF_MAX_MS, BACKOFF_START_MS << Math.min(netzFehler - 1, 5));
             status = "planer_nicht_erreichbar";
-            return;
+            return false;
         }
         netzFehler = 0;
         if (a.code == 429) {
             long warte = Math.max(60, a.body.optLong("warte_s", 300)) * 1000L;
             naechsterVersuchMs = now + warte;
             status = "gebremst";
-            return;
+            return false;
         }
-        if (a.code == 401) { status = "schluessel_ungueltig"; naechsterVersuchMs = now + BACKOFF_MAX_MS; return; }
-        if (a.code != 200) { status = "abgelehnt_" + a.code; naechsterVersuchMs = now + BACKOFF_MAX_MS; return; }
+        if (a.code == 401) { status = "schluessel_ungueltig"; naechsterVersuchMs = now + BACKOFF_MAX_MS; return false; }
+        if (a.code != 200) { status = "abgelehnt_" + a.code; naechsterVersuchMs = now + BACKOFF_MAX_MS; return false; }
         zuletzt = m;
         letzterVersandMs = now;
         if (!env.hatGesendet()) env.merkeGesendet(true);
@@ -252,6 +312,7 @@ public final class AutoZustand {
             if (!env.hatVorliebenGesendet()) env.merkeVorliebenGesendet(true);
         }
         status = "gesendet";
+        return true;
     }
 
     /** {@code auto-zustand} mit {@code "vorlieben": null} (Planer §14: Widerruf). true bei Erfolg. */

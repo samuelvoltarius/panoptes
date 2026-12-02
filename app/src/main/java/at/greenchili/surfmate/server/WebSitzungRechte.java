@@ -97,7 +97,7 @@ public final class WebSitzungRechte {
     static {
         Map<String, String> m = new LinkedHashMap<>();
         for (String a : new String[]{"klima_an", "klima_aus", "sitzheizung", "akku_heizen", "heizen_stoppen", "tiermodus",
-                "tiermodus_stand"}) {
+                "tiermodus_stand", "vorheizen_entfrosten"}) {
             m.put(a, Kopplungen.RECHT_KLIMA);
         }
         m.put("zusperren", Kopplungen.RECHT_ZUSPERREN);

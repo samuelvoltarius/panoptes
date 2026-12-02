@@ -1227,6 +1227,13 @@
       "byd_vergleich": "Stessi viaggi ({n}): BYD {byd} kWh/100 km, Panoptes {pan} kWh/100 km.",
       "byd_vergleich_leer": "Ancora nessun viaggio noto sia a Panoptes sia a BYD.",
       "byd_hinweis": "Dal registro viaggi di BYD nell’auto. Panoptes lo legge soltanto e non lo invia da nessuna parte.",
+      "woche_titel": "Settimana a confronto (BYD)",
+      "woche_mein": "La tua media",
+      "woche_modell": "Media dello stesso modello",
+      "woche_tage": "{n} giorni su {gesamt} con viaggio",
+      "woche_leer": "Ancora nessuna curva settimanale da BYD. Panoptes la scarica al massimo una volta al giorno quando il cloud BYD è collegato.",
+      "woche_ohne_modell": "Nessun valore di confronto da BYD",
+      "woche_hinweis": "Dal cloud BYD, gli ultimi giorni da sinistra (più vecchi) a destra (più recenti). I giorni senza viaggio restano vuoti.",
       "parkzeiten": "{n} soste, {h} h"
     },
     "tier": {

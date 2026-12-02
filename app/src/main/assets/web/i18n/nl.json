@@ -1227,6 +1227,13 @@
       "byd_vergleich": "Dezelfde ritten ({n}): BYD {byd} kWh/100 km, Panoptes {pan} kWh/100 km.",
       "byd_vergleich_leer": "Nog geen rit die Panoptes en BYD allebei kennen.",
       "byd_hinweis": "Uit het eigen rittenboek van BYD in de auto. Panoptes leest het alleen en stuurt het nergens heen.",
+      "woche_titel": "Week vergeleken (BYD)",
+      "woche_mein": "Jouw gemiddelde",
+      "woche_modell": "Gemiddelde van hetzelfde model",
+      "woche_tage": "{n} van {gesamt} dagen met een rit",
+      "woche_leer": "Nog geen weekcurve van BYD. Panoptes haalt die hooguit één keer per dag op als de BYD-cloud verbonden is.",
+      "woche_ohne_modell": "Geen vergelijkingswaarde van BYD",
+      "woche_hinweis": "Volgens de BYD-cloud, de laatste dagen van links (ouder) naar rechts (nieuwer). Dagen zonder rit blijven leeg.",
       "parkzeiten": "{n} parkeertijden, {h} u"
     },
     "tier": {

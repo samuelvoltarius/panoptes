@@ -332,6 +332,12 @@ public final class VehicleCommandRouter {
         public abstract String name();
 
         /**
+         * 0.1.43.25: Abschalt-/Sicher-Befehl (Klima aus, Akkuheizung aus, Sitzklima aus). Am {@link CloudPowerGate}
+         * wird bei veraltetem Nachweis einmal frisch gelesen statt abzulehnen; EIN-Befehle bleiben streng.
+         */
+        public boolean sicherAus() { return false; }
+
+        /**
          * Whether this command can use the cloud leg.
          * - NONE: no cloud path; SDK is the only option.
          * - AVAILABLE: cloud works; router may pick it or skip it.
@@ -650,6 +656,7 @@ public final class VehicleCommandRouter {
 
     public static final class ClimateOffCommand extends VehicleCommand {
         public String name() { return "climate-off"; }
+        @Override public boolean sicherAus() { return true; }
         public Capability cloudCapability() { return Capability.AVAILABLE; }
         public Capability sdkCapability() { return Capability.AVAILABLE; }
         public RoutePreference defaultPreference() { return RoutePreference.SDK_FIRST; }
@@ -723,6 +730,7 @@ public final class VehicleCommandRouter {
      */
     public static final class ClimateRemoteOffCommand extends VehicleCommand {
         public String name() { return "climate-remote-off"; }
+        @Override public boolean sicherAus() { return true; }
         public Capability cloudCapability() { return Capability.AVAILABLE; }
         public Capability sdkCapability() { return Capability.NONE; }
         public RoutePreference defaultPreference() { return RoutePreference.CLOUD_ONLY; }
@@ -836,6 +844,7 @@ public final class VehicleCommandRouter {
         public final boolean enabled;
         public BatteryHeatCommand(boolean on) { this.enabled = on; }
         public String name() { return "battery-heat"; }
+        @Override public boolean sicherAus() { return !enabled; }
         public Capability cloudCapability() { return Capability.REQUIRED; }
         public RoutePreference defaultPreference() { return RoutePreference.CLOUD_ONLY; }
         public CloudOutcome executeViaCloud(BydCloudClient client, String vin) throws Exception {
@@ -1185,6 +1194,7 @@ public final class VehicleCommandRouter {
             this.cloudFallbackSafe = allowCloudFallback;
         }
         public String name() { return "seat-heat"; }
+        @Override public boolean sicherAus() { return level == 0; }   // 0.1.43.25: Stufe aus
         // 0.1.16.1 (Koordination 23.10.): bei wachem/besetztem Auto NUR lokal – nie der Cloud-Sammelbefehl
         // VENTILATIONHEATING (alle Sitzzonen + Lenkrad). Cloud nur bei nachweislich ausgeschaltetem Auto (CloudPowerGate).
         public boolean localOnlyWhenAwake() { return true; }
@@ -1247,6 +1257,7 @@ public final class VehicleCommandRouter {
             this.cloudFallbackSafe = allowCloudFallback;
         }
         public String name() { return "seat-vent"; }
+        @Override public boolean sicherAus() { return level == 0; }   // 0.1.43.25: Stufe aus
         // 0.1.16.1 (Koordination 23.10.): bei wachem/besetztem Auto NUR lokal – nie der Cloud-Sammelbefehl
         // VENTILATIONHEATING (alle Sitzzonen + Lenkrad). Cloud nur bei nachweislich ausgeschaltetem Auto (CloudPowerGate).
         public boolean localOnlyWhenAwake() { return true; }
@@ -2390,7 +2401,28 @@ public final class VehicleCommandRouter {
         return result;
     }
 
+    /** 0.1.43.25: Grund des zuletzt gesperrten Klima-Aus (für die Anzeige neben dem echten Zustand) und Zeitpunkt. */
+    private String klimaAusSperre;
+    private long klimaAusSperreMs;
+    static final long KLIMA_AUS_SPERRE_SICHTBAR_MS = 30L * 60_000L;
+
+    /** Grund der letzten Sperre eines Klima-Aus, höchstens 30 min alt und nur ohne späteres erfolgreiches Aus; sonst null. */
+    public synchronized String klimaAusSperre() {
+        if (klimaAusSperre == null) return null;
+        if (System.currentTimeMillis() - klimaAusSperreMs > KLIMA_AUS_SPERRE_SICHTBAR_MS) {
+            klimaAusSperre = null;
+            return null;
+        }
+        return klimaAusSperre;
+    }
+
     private synchronized void updateRemoteClimateSession(VehicleCommand cmd, CommandResult result) {
+        if (result != null && result.outcome == Outcome.BLOCKED_DRIVING
+                && (cmd instanceof ClimateOffCommand || cmd instanceof ClimateRemoteOffCommand)) {
+            // Gesperrtes Aus verändert den Zustand nicht; nur der Grund wird gemerkt
+            klimaAusSperre = result.displayMessage != null ? result.displayMessage : "gesperrt";
+            klimaAusSperreMs = System.currentTimeMillis();
+        }
         if (result == null || result.outcome != Outcome.SUCCESS) return;
         long jetzt = System.currentTimeMillis();
         if (cmd instanceof ClimateOnCommand
@@ -2407,6 +2439,7 @@ public final class VehicleCommandRouter {
             fernKlimaSitzung = at.greenchili.surfmate.byd.FernKlima.Sitzung.neu(jetzt, fern.dauerMinuten, fern.tempCelsius);
         } else if (cmd instanceof ClimateOffCommand || cmd instanceof ClimateRemoteOffCommand) {
             remoteClimateActiveUntilMs = 0L;
+            klimaAusSperre = null;
             if (fernKlimaSitzung != null) fernKlimaSitzung = fernKlimaSitzung.beendet(jetzt, at.greenchili.surfmate.byd.FernKlima.ENDE_AUS);
         }
     }
@@ -2867,7 +2900,7 @@ public final class VehicleCommandRouter {
     }
 
     private CloudCallResult checkCloudPowerGate(VehicleCommand cmd) {
-        CloudPowerGate.Decision d = CloudPowerGate.evaluateLive(cmd.name());
+        CloudPowerGate.Decision d = CloudPowerGate.evaluateLive(cmd.name(), cmd.sicherAus());
         if (d.allowed) return null;
         logger.warn("Cloud leg for '" + cmd.name() + "' refused by power gate: " + d);
         return new CloudCallResult(CloudOutcomeKind.GATED, null, d.reasonKey);
@@ -3111,7 +3144,7 @@ public final class VehicleCommandRouter {
                         if (isCloudDispatchBlocked(cmd)) {
                             return CloudOutcome.blockedDriving();
                         }
-                        CloudPowerGate.Decision lateGate = CloudPowerGate.evaluateLive(cmd.name());
+                        CloudPowerGate.Decision lateGate = CloudPowerGate.evaluateLive(cmd.name(), cmd.sicherAus());
                         if (!lateGate.allowed) {
                             logger.warn("Cloud dispatch for '" + cmd.name()
                                     + "' refused by power gate at dispatch: " + lateGate);

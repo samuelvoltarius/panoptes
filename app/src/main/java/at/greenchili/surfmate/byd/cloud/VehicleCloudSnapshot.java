@@ -101,6 +101,27 @@ public final class VehicleCloudSnapshot {
     public final int leftRearDoor;
     public final int rightRearDoor;
     public final int trunkLid;
+    /** 0.1.43.25: Motorhaube/Frunk {@code forehold} (pyBYD DoorOpenState: 0 zu, 1 offen, −1 unbekannt). */
+    public final int forehold;
+
+    // ── 0.1.43.25 Zusatzfelder, nur roh (Bedeutung laut pyBYD, am Surf nicht beobachtet) ─────
+    /** {@code sentryStatus} roh; pyBYD: 2 = an, 4 = aus (nur an einem anderen Modell beobachtet). */
+    public final int sentryStatus;
+    /** {@code upgradeStatus} roh; pyBYD: 0 = kein Update, &gt;0 = läuft (nur dokumentiert). */
+    public final int upgradeStatus;
+    /** {@code repairModeSwitch} roh; pyBYD: 0 = aus, 1 = an (nur dokumentiert). */
+    public final int repairModeSwitch;
+    /** HVAC {@code frontDefrostStatus} roh; pyBYD: 0 = aus, 1 = an (am Surf 1 bei ausgeschalteter Klima gesehen). */
+    public final int frontDefrostStatus;
+    /** HVAC {@code electricDefrostStatus} roh (Heckscheibe); pyBYD: 0 = aus, 1 = an. */
+    public final int electricDefrostStatus;
+    /** HVAC {@code wiperHeatStatus} roh; pyBYD dokumentiert nur 0 = aus. */
+    public final int wiperHeatStatus;
+    /** 0.1.43.25: Ladeende-Uhrzeit {@code chargeEndHour}/{@code chargeEndMinute} roh, −1 = kein Wert. */
+    public final int chargeEndHour;
+    public final int chargeEndMinute;
+    /** 0.1.43.25: Ladegrenze {@code evSocLimit} roh, falls die Echtzeitdaten sie tragen (sonst aus homePage). */
+    public final int evSocLimit;
 
     // ── Windows (snapshot only, not merged) ─────────────────────────────
     public final int leftFrontWindow;        // 1=CLOSED, 2=OPEN
@@ -153,6 +174,16 @@ public final class VehicleCloudSnapshot {
         this.leftRearDoor = b.leftRearDoor;
         this.rightRearDoor = b.rightRearDoor;
         this.trunkLid = b.trunkLid;
+        this.forehold = b.forehold;
+        this.sentryStatus = b.sentryStatus;
+        this.upgradeStatus = b.upgradeStatus;
+        this.repairModeSwitch = b.repairModeSwitch;
+        this.frontDefrostStatus = b.frontDefrostStatus;
+        this.electricDefrostStatus = b.electricDefrostStatus;
+        this.wiperHeatStatus = b.wiperHeatStatus;
+        this.chargeEndHour = b.chargeEndHour;
+        this.chargeEndMinute = b.chargeEndMinute;
+        this.evSocLimit = b.evSocLimit;
         this.leftFrontWindow = b.leftFrontWindow;
         this.rightFrontWindow = b.rightFrontWindow;
         this.leftRearWindow = b.leftRearWindow;
@@ -479,6 +510,18 @@ public final class VehicleCloudSnapshot {
         b.leftRearDoor = vi.optInt("leftRearDoor", SENTINEL_INT);
         b.rightRearDoor = vi.optInt("rightRearDoor", SENTINEL_INT);
         b.trunkLid = vi.optInt("trunkLid", SENTINEL_INT);
+        b.forehold = vi.optInt("forehold", SENTINEL_INT);
+
+        // 0.1.43.25: Zusatzfelder roh (Realtime bzw. HVAC/statusNow, falls mitgeliefert; keine eigene Abfrage)
+        b.sentryStatus = cloudStatusInt(vi, hvac, "sentryStatus");
+        b.upgradeStatus = cloudStatusInt(vi, hvac, "upgradeStatus");
+        b.repairModeSwitch = cloudStatusInt(vi, hvac, "repairModeSwitch");
+        b.frontDefrostStatus = cloudStatusInt(vi, hvac, "frontDefrostStatus");
+        b.electricDefrostStatus = cloudStatusInt(vi, hvac, "electricDefrostStatus");
+        b.wiperHeatStatus = cloudStatusInt(vi, hvac, "wiperHeatStatus");
+        b.chargeEndHour = cloudStatusInt(vi, hvac, "chargeEndHour");
+        b.chargeEndMinute = cloudStatusInt(vi, hvac, "chargeEndMinute");
+        b.evSocLimit = cloudStatusInt(vi, hvac, "evSocLimit");
 
         // Windows
         b.leftFrontWindow = vi.optInt("leftFrontWindow", SENTINEL_INT);
@@ -595,6 +638,16 @@ public final class VehicleCloudSnapshot {
         int leftRearDoor = SENTINEL_INT;
         int rightRearDoor = SENTINEL_INT;
         int trunkLid = SENTINEL_INT;
+        int forehold = SENTINEL_INT;
+        int sentryStatus = SENTINEL_INT;
+        int upgradeStatus = SENTINEL_INT;
+        int repairModeSwitch = SENTINEL_INT;
+        int frontDefrostStatus = SENTINEL_INT;
+        int electricDefrostStatus = SENTINEL_INT;
+        int wiperHeatStatus = SENTINEL_INT;
+        int chargeEndHour = SENTINEL_INT;
+        int chargeEndMinute = SENTINEL_INT;
+        int evSocLimit = SENTINEL_INT;
 
         int leftFrontWindow = SENTINEL_INT;
         int rightFrontWindow = SENTINEL_INT;

@@ -1392,6 +1392,8 @@
     "set_ac_description": "Accende o spegne il climatizzatore. Non funziona con l'auto spenta. Con “Spegni dopo” si ferma da solo dopo il tempo che scegli. Così non può scaricare la batteria se te ne dimentichi, ad esempio quando scaldi o ventili l'auto. “Nessun timer” qui non imposta alcun timer. Per fermare un timer già in corso usa l'azione “Timer di spegnimento clima”.",
     "remote_climate_schedule": "Programma il clima da remoto",
     "remote_climate_schedule_description": "Programma un avvio del clima tramite il cloud per un momento futuro, indicato in secondi epoch.",
+    "preheat_defrost": "Preriscaldamento + sbrinamento",
+    "preheat_defrost_description": "Avvia il clima a distanza tramite il cloud BYD e attiva lo sbrinamento del parabrezza solo dopo l’avvio confermato. Spegnimento: prima lo sbrinamento, poi il clima.",
     "remote_climate_schedule_update": "Modifica il clima programmato",
     "remote_climate_schedule_update_description": "Modifica un avvio del clima programmato nel cloud. Serve l'ID esatto della prenotazione.",
     "remote_climate_schedule_delete": "Elimina il clima programmato",
@@ -3116,5 +3118,19 @@
       "tacho": "Quadro",
       "route": "Percorso"
     }
+  },
+  "byd_cloud": {
+    "energie_hinweis": "Dal cloud BYD, scaricato al massimo una volta al giorno. Confrontato con la media dello stesso modello. I giorni senza viaggio restano vuoti.",
+    "roh_hinweis": "Valori grezzi dal cloud BYD. Il loro significato non è ancora confermato in auto, quindi Panoptes non mostra alcun avviso.",
+    "bild_hinweis": "Immagine ufficiale del veicolo di BYD, solo per la visualizzazione sui tuoi dispositivi.",
+    "quelle_cloud": "dal cloud BYD"
+  },
+  "vorheizen_entfrosten": {
+    "openair_fehlgeschlagen": "Il preriscaldamento non è riuscito, quindi lo sbrinamento non è stato attivato.",
+    "werte": "Temperatura o durata non valida (durata 10, 15, 20, 25 o 30 minuti)."
+  },
+  "klima_timer": {
+    "hinweis": "Il clima si spegne da solo alle {0} (timer).",
+    "rest": "Riscalda ancora {0} min"
   }
 }

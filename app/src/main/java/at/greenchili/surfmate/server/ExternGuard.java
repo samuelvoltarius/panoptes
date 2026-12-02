@@ -42,6 +42,8 @@ public final class ExternGuard {
             "/api/trips/summary",
             "/api/trips/range",       // 0.1.20 Handy-App: Reichweiten-Schätzung, keine Koordinaten
             "/api/trips/datei",       // 0.1.28 P9: Fahrtenbuch als Datei (CSV/Druck), keine Orte – geht nur ans Gerät
+            "/api/trips/byd-woche",   // 0.1.43.25 Wochenkurve laut BYD-Cloud (nur Verbrauchswerte, keine Orte)
+            "/api/vehicle/fahrzeugbild",   // 0.1.43.25 offizielles BYD-Fahrzeugbild aus dem Speicher (nur lesen)
             "/api/wallbox/status",    // 0.1.20 Handy-App/Cockpit: Wallbox-Zustand, NUR lesen (Steuern bleibt gesperrt)
             "/api/planer/identitaet",
             "/api/einstellungen",

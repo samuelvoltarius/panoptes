@@ -103,6 +103,11 @@ public class TripApiHandler {
                 return handleBydVerbrauch(params);
             }
 
+            // 0.1.43.25: GET /api/trips/byd-woche – Wochenkurve laut BYD-Cloud gegen den Modellschnitt (aus dem Speicher)
+            if (path.equals("/api/trips/byd-woche") && "GET".equals(method)) {
+                return handleBydWoche();
+            }
+
             // 03.11.2026: GET /api/trips/standverlust?tage=90 – Verlust im Stand, Wächter an/aus getrennt
             if (path.equals("/api/trips/standverlust") && "GET".equals(method)) {
                 return handleStandverlust(params);
@@ -219,6 +224,23 @@ public class TripApiHandler {
      * 0.1.43.20 „Verbrauch laut BYD“: BYDs Fahrtenbuch (/sdcard/energydata, nur gelesen) je Fahrt, Tag, Woche, Monat
      * und gegen die eigenen Fahrten der letzten 90 Tage. Fehlt die Datei oder ist das Schema fremd: verfuegbar=false.
      */
+    /**
+     * 0.1.43.25: Wochenkurve aus dem Speicher; ist heute noch nichts geholt, wird der tägliche Abruf im Hintergrund
+     * angestoßen (höchstens einmal am Tag, nie parallel zu einer anderen Cloud-Abfrage). Antwort sofort.
+     */
+    static JSONObject handleBydWoche() throws Exception {
+        try {
+            at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().tagesAbrufAnstossen();
+        } catch (Throwable ignored) { }
+        JSONObject w = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().kurve(System.currentTimeMillis());
+        JSONObject o = new JSONObject();
+        o.put("success", true);
+        o.put("verfuegbar", w != null);
+        o.put("woche", w == null ? JSONObject.NULL : w);
+        o.put("hinweis", at.greenchili.surfmate.server.Messages.get("byd_cloud.energie_hinweis"));
+        return o;
+    }
+
     private JSONObject handleBydVerbrauch(Map<String, String> params) throws Exception {
         int max = 50;
         try {

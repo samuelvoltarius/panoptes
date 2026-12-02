@@ -1386,6 +1386,8 @@
     "set_ac_description": "Turns the climate control on or off. Does not work while the car is switched off. With “Turn off after” it stops by itself after the time you pick. That way it can't drain the battery if you forget, for example when warming up or airing out the car. “No countdown” sets no timer here. To stop a timer that is already running, use the “AC off timer” action.",
     "remote_climate_schedule": "Plan remote climate",
     "remote_climate_schedule_description": "Plans a climate start through the cloud for a time in the future, given in epoch seconds.",
+    "preheat_defrost": "Pre-heat + defrost",
+    "preheat_defrost_description": "Starts remote climate via the BYD cloud and only switches on the windscreen defrost after the start is confirmed. Off: defrost off first, then climate off.",
     "remote_climate_schedule_update": "Change planned climate",
     "remote_climate_schedule_update_description": "Changes a planned cloud climate start. You need the exact booking ID.",
     "remote_climate_schedule_delete": "Delete planned climate",
@@ -3110,5 +3112,19 @@
       "tacho": "Cluster",
       "route": "Route"
     }
+  },
+  "byd_cloud": {
+    "energie_hinweis": "From the BYD cloud, fetched at most once a day. Compared with the average of the same model. Days without a drive stay empty.",
+    "roh_hinweis": "Raw values from the BYD cloud. Their meaning has not been confirmed in the car yet, so Panoptes shows no notice for them.",
+    "bild_hinweis": "Official vehicle picture from BYD, only for display on your own devices.",
+    "quelle_cloud": "from the BYD cloud"
+  },
+  "vorheizen_entfrosten": {
+    "openair_fehlgeschlagen": "Pre-heating did not work, so the defrost was not switched on.",
+    "werte": "Invalid temperature or duration (duration 10, 15, 20, 25 or 30 minutes)."
+  },
+  "klima_timer": {
+    "hinweis": "Climate switches off by itself at {0} (timer).",
+    "rest": "Heating for another {0} min"
   }
 }

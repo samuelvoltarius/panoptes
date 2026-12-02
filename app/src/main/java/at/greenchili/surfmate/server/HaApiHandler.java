@@ -186,10 +186,27 @@ public final class HaApiHandler {
             d.put("meldungen", teil(() -> MELDUNGEN.aktualisieren(at.greenchili.surfmate.byd.AutoMeldungen.stand(jetzt),
                     jetzt, s -> at.greenchili.surfmate.ha.HaDaten.text(katalog, "auto_meldungen.typ." + s))));
             d.put("byd_verbrauch", teil(() -> bydVerbrauch(jetzt, tz)));
+            d.put("byd_cloud", teil(HaApiHandler::bydCloud));   // 0.1.43.25
         } catch (Exception ignored) { }
         datenLetzte = d;
         datenZeit = jetzt;
         return d;
+    }
+
+    /**
+     * 0.1.43.25: BYD-Cloud-Zusatz wie der Block {@code bydCloud} im Fahrzeugzustand: Ladegrenze/Ladeende (Quelle
+     * cloud), Wochenkurve, Felder mit offener Bedeutung nur roh, ob ein Fahrzeugbild da ist; dazu die Hinweistexte.
+     * Holt nichts aus dem Netz; stößt höchstens den täglichen Abruf im Hintergrund an.
+     */
+    static JSONObject bydCloud() throws Exception {
+        at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().tagesAbrufAnstossen();
+        JSONObject o = VehicleControlApiHandler.bydCloudBlock();
+        JSONObject h = new JSONObject();
+        h.put("energie", Messages.get("byd_cloud.energie_hinweis"));
+        h.put("roh", Messages.get("byd_cloud.roh_hinweis"));
+        h.put("bild", Messages.get("byd_cloud.bild_hinweis"));
+        o.put("hinweise", h);
+        return o;
     }
 
     /** Ladekosten: letzte Ladung, dieser Monat, dieses Jahr (abgerechnet wie die Kachel „Ø Kosten“). */

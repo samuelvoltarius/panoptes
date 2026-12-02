@@ -1392,6 +1392,8 @@
     "set_ac_description": "Zet de klimaatregeling aan of uit. Werkt niet zolang de auto is uitgeschakeld. Met “Uitschakelen na” stopt hij na de gekozen tijd vanzelf. Zo leegt hij de accu niet als je het vergeet, bijvoorbeeld bij voorverwarmen of luchten. “Geen timer” zet hier geen timer. Een timer die al loopt stop je met de actie “Timer klimaat uit”.",
     "remote_climate_schedule": "Klimaat op afstand plannen",
     "remote_climate_schedule_description": "Plant via de cloud een klimaatstart op een tijdstip in de toekomst, opgegeven in epoch-seconden.",
+    "preheat_defrost": "Voorverwarmen + ontdooien",
+    "preheat_defrost_description": "Start de klimaatregeling op afstand via de BYD-cloud en zet het ontdooien van de voorruit pas aan na de bevestigde start. Uit: eerst ontdooien uit, dan klimaat uit.",
     "remote_climate_schedule_update": "Gepland klimaat wijzigen",
     "remote_climate_schedule_update_description": "Wijzigt een geplande klimaatstart in de cloud. Je hebt de exacte boekings-ID nodig.",
     "remote_climate_schedule_delete": "Gepland klimaat verwijderen",
@@ -3116,5 +3118,19 @@
       "tacho": "Dashboard",
       "route": "Route"
     }
+  },
+  "byd_cloud": {
+    "energie_hinweis": "Volgens de BYD-cloud, hooguit één keer per dag opgehaald. Vergeleken met het gemiddelde van hetzelfde model. Dagen zonder rit blijven leeg.",
+    "roh_hinweis": "Ruwe waarden uit de BYD-cloud. Hun betekenis is in de auto nog niet bevestigd, daarom toont Panoptes er geen melding voor.",
+    "bild_hinweis": "Officiële voertuigafbeelding van BYD, alleen voor weergave op je eigen apparaten.",
+    "quelle_cloud": "volgens de BYD-cloud"
+  },
+  "vorheizen_entfrosten": {
+    "openair_fehlgeschlagen": "Voorverwarmen is niet gelukt, daarom is het ontdooien niet ingeschakeld.",
+    "werte": "Ongeldige temperatuur of duur (duur 10, 15, 20, 25 of 30 minuten)."
+  },
+  "klima_timer": {
+    "hinweis": "Klimaat gaat om {0} vanzelf uit (timer).",
+    "rest": "Verwarmt nog {0} min"
   }
 }

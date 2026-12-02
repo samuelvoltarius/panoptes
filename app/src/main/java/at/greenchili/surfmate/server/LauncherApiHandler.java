@@ -624,6 +624,7 @@ public final class LauncherApiHandler {
         root.put("launcherLayout", buildLauncherLayout());
         root.put("koerper",   buildKoerper());   // 0.1.44 (D1): Türen, Fenster, Dach für die Fahrzeug-Ansicht
         root.put("gurt",      buildGurt());      // 0.1.43.4 (Rang 4): Gurt nur lesen, für die Warnplaketten
+        root.put("bydCloud",  buildBydCloud());  // 0.1.43.25: Ladegrenze/-ende, Wochenschnitt, Fahrzeugbild (nur Speicher)
         // 0.1.44 (P3): Tempolimit nur belegt und frisch (TempolimitStand), sonst null; leise Warnung ab Werk aus
         Object limit = at.greenchili.surfmate.navmap.nav.TempolimitStand.json(System.currentTimeMillis());
         root.put("tempolimit", limit == null ? JSONObject.NULL : limit);
@@ -773,6 +774,20 @@ public final class LauncherApiHandler {
             JSONObject fenster = vd == null ? new JSONObject() : VehicleControlApiHandler.fensterStand(c, vd)[0];
             return koerper(tueren, fenster);
         } catch (Throwable t) {
+            return JSONObject.NULL;
+        }
+    }
+
+    /** 0.1.43.25: Cloud-Zusatz für den Launcher, nur belegte Werte, nie Roh-Felder; holt nichts aus dem Netz. */
+    private static Object buildBydCloud() {
+        try {
+            long jetzt = System.currentTimeMillis();
+            at.greenchili.surfmate.byd.cloud.CloudTagesAbruf t =
+                    at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard();
+            return at.greenchili.surfmate.byd.cloud.CloudZusatz.launcherBlock(
+                    at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getSnapshot(),
+                    t.kurve(jetzt), t.bildDa(), jetzt);
+        } catch (Throwable e) {
             return JSONObject.NULL;
         }
     }

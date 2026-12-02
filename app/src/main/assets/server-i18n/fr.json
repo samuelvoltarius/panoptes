@@ -1392,6 +1392,8 @@
     "set_ac_description": "Active ou désactive la climatisation. Ne fonctionne pas quand la voiture est éteinte. Avec « Arrêter après », elle s'arrête toute seule après la durée choisie. Elle ne peut ainsi pas vider la batterie si vous oubliez, par exemple pour préchauffer ou aérer la voiture. « Sans minuterie » ne règle aucune minuterie ici. Pour arrêter une minuterie déjà en cours, utilisez l'action « Minuterie d'arrêt de la clim ».",
     "remote_climate_schedule": "Programmer la clim à distance",
     "remote_climate_schedule_description": "Programme un démarrage de la clim via le cloud pour une heure future, exprimée en secondes epoch.",
+    "preheat_defrost": "Préchauffage + dégivrage",
+    "preheat_defrost_description": "Démarre la climatisation à distance via le cloud BYD et n’active le dégivrage du pare-brise qu’après la confirmation du démarrage. Arrêt : d’abord le dégivrage, puis la climatisation.",
     "remote_climate_schedule_update": "Modifier la clim programmée",
     "remote_climate_schedule_update_description": "Modifie un démarrage de clim programmé dans le cloud. Il vous faut l'ID exact de la réservation.",
     "remote_climate_schedule_delete": "Supprimer la clim programmée",
@@ -3116,5 +3118,19 @@
       "tacho": "Tableau de bord",
       "route": "Itinéraire"
     }
+  },
+  "byd_cloud": {
+    "energie_hinweis": "Selon le cloud BYD, récupéré au plus une fois par jour. Comparé à la moyenne du même modèle. Les jours sans trajet restent vides.",
+    "roh_hinweis": "Valeurs brutes du cloud BYD. Leur signification n’est pas encore confirmée dans la voiture, Panoptes n’affiche donc aucun avertissement.",
+    "bild_hinweis": "Image officielle du véhicule par BYD, uniquement pour l’affichage sur vos propres appareils.",
+    "quelle_cloud": "selon le cloud BYD"
+  },
+  "vorheizen_entfrosten": {
+    "openair_fehlgeschlagen": "Le préchauffage n’a pas fonctionné, le dégivrage n’a donc pas été activé.",
+    "werte": "Température ou durée non valide (durée 10, 15, 20, 25 ou 30 minutes)."
+  },
+  "klima_timer": {
+    "hinweis": "La climatisation s’arrête d’elle-même à {0} (minuterie).",
+    "rest": "Chauffe encore {0} min"
   }
 }

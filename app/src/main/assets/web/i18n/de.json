@@ -1227,6 +1227,13 @@
       "byd_vergleich": "Gleiche Fahrten ({n}): BYD {byd} kWh/100 km, Panoptes {pan} kWh/100 km.",
       "byd_vergleich_leer": "Noch keine Fahrt, die Panoptes und BYD beide kennen.",
       "byd_hinweis": "Aus BYDs eigenem Fahrtenbuch im Auto. Panoptes liest es nur und schickt es nirgendwohin.",
+      "woche_titel": "Woche im Vergleich (BYD)",
+      "woche_mein": "Dein Schnitt",
+      "woche_modell": "Schnitt gleiches Modell",
+      "woche_tage": "{n} von {gesamt} Tagen mit Fahrt",
+      "woche_leer": "Noch keine Wochenkurve von BYD. Panoptes holt sie höchstens einmal am Tag, wenn die BYD-Cloud verbunden ist.",
+      "woche_ohne_modell": "Kein Vergleichswert von BYD",
+      "woche_hinweis": "Laut BYD-Cloud, die letzten Tage von links (älter) nach rechts (neuer). Tage ohne Fahrt bleiben leer.",
       "parkzeiten": "{n} Parkzeiten, {h} h"
     },
     "tier": {

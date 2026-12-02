@@ -714,14 +714,16 @@
             var heizt = acOn || d.batteryHeat === true;
             var stopp = $('hStopp');
             // 0.1.38.8: der Kern entscheidet (climate.stopp): nur zeigen, wenn etwas laufen könnte (Auto, frische Cloud-Rückmeldung,
-            // Akku-Heizung, Fern-Sitzung laut Befehl oder vor < 15 min beendet). „Unbekannt“ ohne Fern-Sitzung: versteckt.
+            // Akku-Heizung, Fern-Sitzung laut Befehl oder vor < 2 min beendet, 0.1.43.25). „Unbekannt“ ohne Fern-Sitzung: versteckt.
             // Älterer Kern ohne climate.stopp: wie bisher.
             this.stoppWeg = cl.stopp && cl.stopp.weg === 'cloud' ? 'cloud' : 'lokal';
             if (stopp) {
                 if (cl.stopp && typeof cl.stopp.zeigen === 'boolean') {
                     stopp.hidden = !cl.stopp.zeigen;
                     stopp.classList.remove('leise');
-                    setText('hStoppLabel', t('home.heat_stop', 'Heizen stoppen'));
+                    // 0.1.43.25: Restlaufzeit laut Cloud-Timer („Heizt noch 6 min“), solange die Sitzung nach der Uhr läuft
+                    setText('hStoppLabel', t('home.heat_stop', 'Heizen stoppen')
+                        + (cl.stopp.restText ? ' · ' + cl.stopp.restText : ''));
                 } else {
                     stopp.hidden = !heizt && klimaBekannt;
                     stopp.classList.toggle('leise', !heizt);
@@ -1111,7 +1113,9 @@
                     if ((klima && klima.success) || (akku && akku.success)) {
                         // ehrlich sagen, wohin der Stopp ging
                         var ueberCloud = klima && klima.success && klima.path && String(klima.path).indexOf('cloud') === 0;
-                        toast(ueberCloud ? t('home.stop_cloud', 'Stopp an die BYD-Cloud gesendet') : t('home.heat_stopped', 'Heizen gestoppt'), true);
+                        // 0.1.43.25: Klima-Aus gesperrt, die Cloud schaltet per Timer selbst ab – Hinweis statt Fehler
+                        if (klima && klima.timer && klima.timer.text) toast(klima.timer.text, true);
+                        else toast(ueberCloud ? t('home.stop_cloud', 'Stopp an die BYD-Cloud gesendet') : t('home.heat_stopped', 'Heizen gestoppt'), true);
                     } else {
                         var meldung = (klima && (klima.message || klima.error)) || t('home.failed', 'Hat nicht geklappt');
                         if (klima && klima.nichtsZuStoppen) meldung = t('home.stop_nichts', 'Das Auto schläft, nichts zu stoppen');

@@ -300,8 +300,69 @@ public final class BydCloudClient {
             if (vehicle == null) continue;
             kontoArt.annahme(vehicle.optString("vin", ""), BydKontoArt.gastAusFahrzeug(vehicle));
         }
+        // 0.1.43.25: Modellname (Energy-Vergleich) und Fahrzeugbild nebenbei merken – kein eigener Abruf.
+        merkeFahrzeugMeta(list, config.vin);
 
         return list;
+    }
+
+    /** Modellname und Bildadresse des konfigurierten (sonst ersten) Fahrzeugs merken; nie die VIN. */
+    static String[] merkeFahrzeugMeta(JSONArray list, String vin) {
+        JSONObject passend = null;
+        for (int i = 0; list != null && i < list.length(); i++) {
+            JSONObject v = list.optJSONObject(i);
+            if (v == null) continue;
+            if (passend == null) passend = v;
+            if (vin != null && !vin.isEmpty() && vin.equals(v.optString("vin", ""))) {
+                passend = v;
+                break;
+            }
+        }
+        String[] meta = CloudTagesAbruf.metaAus(passend);
+        CloudTagesAbruf.merkeMeta(meta[0], meta[1]);
+        return meta;
+    }
+
+    /** 0.1.43.25: Fahrzeugliste einmal holen und Modellname/Bildadresse liefern (nur im Tagesabruf). */
+    public String[] fetchFahrzeugMeta(String vin) throws IOException {
+        return merkeFahrzeugMeta(fetchVehicleList(), vin);
+    }
+
+    /**
+     * 0.1.43.25: Wochenverbrauch {@code /vehicleInfo/vehicle/getEnergyConsumption} (pyBYD 0.0.91 {@code _api/energy.py}):
+     * {@code powerType "0"} (E-Auto-Sicht), {@code requestType 0}, {@code autoModelNameOut} nur mit Modellnamen. Nur
+     * lesend; Gast-Konto mit signiertem {@code userType} wie die Realtime-Abfrage ({@link #postFahrzeugLesen}).
+     * Nur aus dem Tagesabruf ({@link CloudTagesAbruf}), höchstens einmal am Tag.
+     */
+    public JSONObject fetchEnergyConsumption(final String vin, final String modellName) throws IOException {
+        if (vin == null || vin.isEmpty()) throw new IOException("vin required");
+        BydCloudSession s = ensureSession();
+        final TokenEnvelope[] gesendet = new TokenEnvelope[1];
+        JSONObject response = postFahrzeugLesen(ENERGY_ENDPOINT, vin, s, new InnerBau() {
+            @Override
+            public JSONObject bau(long nowMs) throws Exception {
+                return energieInner(buildInner(nowMs), vin, modellName);
+            }
+        }, 0L, gesendet);
+        String code = response.optString("code", "");
+        if (!"0".equals(code)) {
+            throw new IOException("Energy fetch failed: code=" + code
+                    + (kontoArt.istGast(vin) ? " (userType=1)" : ""));
+        }
+        String respondData = response.optString("respondData", "");
+        if (respondData.isEmpty() || gesendet[0] == null) throw new IOException("Energy: empty respondData");
+        return BydCloudTransport.decryptRespondData(respondData, gesendet[0].contentKey);
+    }
+
+    static final String ENERGY_ENDPOINT = "/vehicleInfo/vehicle/getEnergyConsumption";
+
+    /** Inneres Paket der Energy-Abfrage (wie pyBYD); rein für den Test. */
+    static JSONObject energieInner(JSONObject basis, String vin, String modellName) throws Exception {
+        basis.put("vin", vin);
+        basis.put("powerType", "0");
+        basis.put("requestType", 0);
+        if (modellName != null && !modellName.trim().isEmpty()) basis.put("autoModelNameOut", modellName.trim());
+        return basis;
     }
 
     /** Return cached capability data when it still belongs to {@code vin}. */
@@ -365,6 +426,9 @@ public final class BydCloudClient {
         if (perVin == null) {
             throw new IOException("Latest-config response missing requested VIN");
         }
+        // 0.1.43.25: Latest Config trägt cfPic (Fahrzeugbild) – nebenbei merken.
+        String[] metaConfig = CloudTagesAbruf.metaAus(perVin);
+        CloudTagesAbruf.merkeMeta(null, metaConfig[1]);
         CloudCapabilities parsed = CloudCapabilities.fromResponses(
                 vin, perVin, vehicle, System.currentTimeMillis());
         cloudCapabilities = parsed;

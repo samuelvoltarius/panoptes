@@ -1227,6 +1227,13 @@
       "byd_vergleich": "Same trips ({n}): BYD {byd} kWh/100 km, Panoptes {pan} kWh/100 km.",
       "byd_vergleich_leer": "No trip yet that both Panoptes and BYD know.",
       "byd_hinweis": "From BYD’s own trip log in the car. Panoptes only reads it and never sends it anywhere.",
+      "woche_titel": "Week compared (BYD)",
+      "woche_mein": "Your average",
+      "woche_modell": "Average of the same model",
+      "woche_tage": "{n} of {gesamt} days with a drive",
+      "woche_leer": "No weekly curve from BYD yet. Panoptes fetches it at most once a day when the BYD cloud is connected.",
+      "woche_ohne_modell": "No comparison value from BYD",
+      "woche_hinweis": "From the BYD cloud, the last days from left (older) to right (newer). Days without a drive stay empty.",
       "parkzeiten": "{n} parking times, {h} h"
     },
     "tier": {

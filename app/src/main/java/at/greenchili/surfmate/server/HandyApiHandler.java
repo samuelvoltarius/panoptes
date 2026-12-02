@@ -100,6 +100,11 @@ public final class HandyApiHandler {
             return f != null && f.optBoolean("aktiv", false);
         }
 
+        /** 0.1.43.25: {@code climate.fern} (laut Befehl) für den Timer-Hinweis bei gesperrtem Klima-Aus. */
+        default JSONObject fernJson() {
+            return at.greenchili.surfmate.byd.KlimaZustand.fernJson();
+        }
+
         /** 0.1.38.8: Auto schläft nachweislich (Zündung aus, Wert bekannt)? Dann geht kein lokaler Befehl hin. */
         default boolean autoSchlaeft() {
             at.greenchili.surfmate.byd.BydVehicleData d = at.greenchili.surfmate.byd.BydDataCollector.getInstance().getData();
@@ -515,7 +520,11 @@ public final class HandyApiHandler {
                 return ergebnis(u, aktion, new VehicleCommandRouter.ClimateOnCommand(t, min));
             }
             case "klima_aus":
-                return ergebnis(u, aktion, new VehicleCommandRouter.ClimateOffCommand());
+                at.greenchili.surfmate.byd.VorheizenEntfrosten.vorKlimaAusFallsAktiv();   // 0.1.43.25: Entfrosten zuerst aus
+                return timerStattFehler(ergebnis(u, aktion, new VehicleCommandRouter.ClimateOffCommand()),
+                        u.fernJson(), jetzt);
+            case "vorheizen_entfrosten":
+                return vorheizenEntfrosten(req);
             case "sitzheizung":
                 return sitzheizung(req, u);
             case "akku_heizen":
@@ -787,7 +796,20 @@ public final class HandyApiHandler {
      * {@code {ok, klima:{…}, akku:{…}}}; {@code ok}, sobald einer der beiden Befehle durchging, sonst der Grund des
      * Klimas (samt {@code einrichten}).
      */
+    /**
+     * 0.1.43.25 {@code {aktion:"vorheizen_entfrosten", stufe|tempC, minuten 10–30}} bzw. {@code {…, was:"aus"}}: genau ein
+     * OPENAIR, erst nach Erfolg und 25 s Entfrosten vorne lokal; scheitert OPENAIR, kein Entfrosten (Grund im Feld
+     * {@code fehler}). Aus: Entfrosten aus, dann CLOSEAIR. Recht „klima“ wie {@code klima_an}.
+     */
+    static JSONObject vorheizenEntfrosten(JSONObject req) throws Exception {
+        at.greenchili.surfmate.byd.VorheizenEntfrosten v = at.greenchili.surfmate.byd.VorheizenEntfrosten.laufzeit();
+        if ("aus".equals(req.optString("was", ""))) return v.stoppen();
+        double t = at.greenchili.surfmate.byd.KlimaStufe.sdkAusAnfrage(req, "tempC", Double.NaN);
+        return v.starten(t, req.optInt("minuten", 20));
+    }
+
     static JSONObject heizenStoppen(Umgebung u) throws Exception {
+        at.greenchili.surfmate.byd.VorheizenEntfrosten.vorKlimaAusFallsAktiv();   // 0.1.43.25: Entfrosten zuerst aus
         // 0.1.38.8: bei laufender Fern-Sitzung muss der Stopp über die Cloud gehen (lokal schläft das Auto und nimmt ihn nicht an)
         String weg = at.greenchili.surfmate.byd.StoppKnopf.stoppWeg(u.autoSchlaeft(), u.fernKlimaAktiv());
         // schläft das Auto und läuft keine Fern-Sitzung: kein lokaler Befehl (weckt Auto und Display), nichts zu stoppen
@@ -795,11 +817,27 @@ public final class HandyApiHandler {
                 : u.fernKlimaAktiv() || at.greenchili.surfmate.byd.StoppKnopf.WEG_CLOUD.equals(weg)
                 ? new VehicleCommandRouter.ClimateRemoteOffCommand() : new VehicleCommandRouter.ClimateOffCommand();
         JSONObject klima = aus == null ? fehler("nichts_zu_stoppen").put("weg", "nichts") : mitGate(u, "klima_aus", aus);
+        klima = timerStattFehler(klima, u.fernJson(), u.jetzt());
         JSONObject akku = mitGate(u, "akku_heizen", new VehicleCommandRouter.BatteryHeatCommand(false));
         JSONObject o = klima.optBoolean("ok") || akku.optBoolean("ok")
                 ? new JSONObject().put("ok", true)
                 : new JSONObject(klima.toString());
         return o.put("klima", klima).put("akku", akku);
+    }
+
+    /**
+     * 0.1.43.25: Scheitert ein Klima-Aus (Tor zu, Zustand unklar) während eine Fern-Sitzung laut Befehl läuft, ist das kein
+     * Fehler: die Cloud schaltet zum Ende der Laufzeit von selbst ab. Statt der Fehlermeldung {@code ok:true,
+     * gesendet:false, timer:{uhrzeit, restMinuten, text}} – kein Fehlerton, kein Wiederholversuch. Das Tor bleibt unverändert.
+     */
+    static JSONObject timerStattFehler(JSONObject r, JSONObject fern, long jetzt) throws Exception {
+        if (r == null || r.optBoolean("ok", false)) return r;
+        JSONObject t = at.greenchili.surfmate.byd.FernKlima.timer(fern, jetzt, null);
+        if (t == null) return r;
+        JSONObject o = new JSONObject().put("ok", true).put("gesendet", false).put("timer", t)
+                .put("text", t.optString("text"));
+        if (r.has("fehler")) o.put("gesperrt", r.opt("fehler"));
+        return o;
     }
 
     /** Router ausführen; sperrt das Gate den Cloud-Weg, dessen Grund (z. B. auto_laeuft) statt „gate“. */

@@ -1153,6 +1153,19 @@ public class MqttConnectionManager {
                 }
             }
 
+            // 0.1.43.25: Ladegrenze und Ladeende laut BYD-Cloud, nur lesend und getrennt vom steuerbaren charge_cap
+            // (−1 = kein Wert → Schlüssel fehlt). Kein Cloud-Abruf: nur der Speicher der ohnehin geholten Daten.
+            try {
+                at.greenchili.surfmate.byd.cloud.VehicleCloudSnapshot cs =
+                        at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getSnapshot();
+                JSONObject ziel = at.greenchili.surfmate.byd.cloud.CloudZusatz.ladezielJson(cs, now);
+                if (ziel != null) payload.put("charge_limit_cloud", ziel.getInt("wert"));
+                JSONObject ende = at.greenchili.surfmate.byd.cloud.CloudZusatz.ladeEndeJson(cs, now);
+                if (ende != null) payload.put("charge_end_cloud", ende.getString("zeit"));
+            } catch (Throwable ignored) {
+                // nur Telemetrie
+            }
+
             // capacity (remaining kWh) — single source of truth (SOC×nominal×SOH on
             // PHEV; gated raw on BEV). NEVER raw vd.remainKwh, which on PHEV is the
             // unreliable/frozen getter and would diverge ~35% from the UI.

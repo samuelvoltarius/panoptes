@@ -1386,6 +1386,8 @@
     "set_ac_description": "Schaltet die Klimaanlage ein oder aus. Geht nicht, solange das Auto aus ist. Mit „Ausschalten nach“ geht sie nach der gewählten Zeit von selbst aus. So leert sie den Akku nicht, wenn du sie vergisst, etwa beim Vorheizen oder Lüften. „Kein Timer“ setzt hier keinen Timer. Einen laufenden Timer stoppst du mit der Aktion „Klima-Ausschalt-Timer“.",
     "remote_climate_schedule": "Fernklima planen",
     "remote_climate_schedule_description": "Plant über die Cloud einen Klima-Start für eine Zeit in der Zukunft, angegeben in Epoch-Sekunden.",
+    "preheat_defrost": "Vorheizen + Entfrosten",
+    "preheat_defrost_description": "Startet die Fernklima über die BYD-Cloud und schaltet erst nach dem bestätigten Start das Entfrosten der Frontscheibe ein. Aus: erst Entfrosten aus, dann Klima aus.",
     "remote_climate_schedule_update": "Geplantes Klima ändern",
     "remote_climate_schedule_update_description": "Ändert einen geplanten Klima-Start in der Cloud. Du brauchst dafür die genaue Buchungs-ID.",
     "remote_climate_schedule_delete": "Geplantes Klima löschen",
@@ -3110,5 +3112,19 @@
       "tacho": "Tacho",
       "route": "Route"
     }
+  },
+  "byd_cloud": {
+    "energie_hinweis": "Laut BYD-Cloud, höchstens einmal am Tag geholt. Verglichen mit dem Schnitt des gleichen Modells. Tage ohne Fahrt bleiben leer.",
+    "roh_hinweis": "Rohwerte aus der BYD-Cloud. Ihre Bedeutung ist am Auto noch nicht bestätigt, deshalb zeigt Panoptes dazu keinen Hinweis.",
+    "bild_hinweis": "Offizielles Fahrzeugbild von BYD, nur zur Anzeige auf deinen eigenen Geräten.",
+    "quelle_cloud": "laut BYD-Cloud"
+  },
+  "vorheizen_entfrosten": {
+    "openair_fehlgeschlagen": "Vorheizen hat nicht geklappt, deshalb wurde das Entfrosten nicht eingeschaltet.",
+    "werte": "Temperatur oder Dauer ungültig (Dauer 10, 15, 20, 25 oder 30 Minuten)."
+  },
+  "klima_timer": {
+    "hinweis": "Klima geht um {0} von selbst aus (Timer).",
+    "rest": "Heizt noch {0} min"
   }
 }

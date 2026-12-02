@@ -91,7 +91,7 @@ public class CloudPowerGateTest {
         int gate = src.indexOf("checkCloudPowerGate(cmd)", fn);
         int lock = src.indexOf("synchronized (cloudLock)", fn);
         assertTrue("gate must run before the cloud lock", gate > fn && gate < lock);
-        int late = src.indexOf("CloudPowerGate.evaluateLive(cmd.name())", lock);
+        int late = src.indexOf("CloudPowerGate.evaluateLive(cmd.name(), cmd.sicherAus())", lock);
         int dispatch = src.indexOf("return cmd.executeViaCloud(cloudClient, vin);", lock);
         assertTrue("gate must be rechecked right before dispatch", late > lock && late < dispatch);
         int seat = src.indexOf("cloudClient.setSeatClimate(", lock);

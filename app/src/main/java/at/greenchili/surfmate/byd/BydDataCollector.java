@@ -8376,6 +8376,20 @@ public class BydDataCollector {
         }
     }
 
+    /**
+     * 0.1.43.25: powerLevel einmal live vom Gerät (für Abschalt-Befehle am CloudPowerGate), ohne den Speicher zu
+     * ändern. {@link BydVehicleData#UNAVAILABLE}, wenn das Gerät fehlt oder nichts liefert.
+     */
+    public int readPowerLevelLive() {
+        try {
+            Object pl = BydDeviceHelper.callGetter(bodyworkDevice, "getPowerLevel");
+            if (pl instanceof Number) return ((Number) pl).intValue();
+        } catch (Throwable ignored) {
+            // nicht lesbar
+        }
+        return BydVehicleData.UNAVAILABLE;
+    }
+
     /** Read the SOC target without polling the rest of the display-only settings. */
     private void collectSocTarget(BydVehicleData.Builder b) {
         if (settingDevice == null) return;

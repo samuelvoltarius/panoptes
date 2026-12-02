@@ -127,6 +127,12 @@ public class VehicleControlApiHandler {
             return true;
         }
 
+        // 0.1.43.25: GET /api/vehicle/fahrzeugbild – offizielles BYD-Bild aus dem lokalen Speicher (nie aus dem Netz)
+        if (cleanPath.equals(at.greenchili.surfmate.byd.cloud.FahrzeugBild.API_PFAD) && method.equals("GET")) {
+            handleFahrzeugBild(out);
+            return true;
+        }
+
         // GET /api/vehicle/state
         if (cleanPath.equals("/api/vehicle/state") && method.equals("GET")) {
             handleGetState(out);
@@ -760,8 +766,11 @@ public class VehicleControlApiHandler {
         // Door/lid OPEN state (distinct from lock state above). Live SDK/manager read that
         // works parked; each key is present only when the state is known (open/closed),
         // omitted when the trim doesn't report it — never guessed. Mirrors `windowOpen`.
-        JSONObject doorOpen = tuerOffenStand(collector);
+        // 0.1.43.25: fehlt ein SDK-Wert, gilt ein frischer Cloud-Wert (Tür, Haube, Kofferraum); Quelle wird genannt.
+        java.util.List<String> tuerenAusCloud = new java.util.ArrayList<>();
+        JSONObject doorOpen = tuerOffenStand(collector, tuerenAusCloud);
         response.put("doorOpen", doorOpen);
+        if (!tuerenAusCloud.isEmpty()) response.put("doorOpenCloud", new JSONArray(tuerenAusCloud));
 
         // Exact local percentage stays authoritative. If it is unavailable, use the local
         // open/closed getter and then a fresh cloud snapshot. A coarse OPEN never becomes 100%.
@@ -787,6 +796,10 @@ public class VehicleControlApiHandler {
             trunk.put("open", doorOpen.getBoolean("trunk"));
         }
         response.put("trunk", trunk);
+
+        // 0.1.43.25: Cloud-Zusatz (Ladegrenze/Ladeende als Rückfall, Felder mit offener Bedeutung nur roh,
+        // Wochenkurve und Fahrzeugbild aus dem Speicher) – holt nichts aus dem Netz
+        response.put("bydCloud", bydCloudBlock());
 
         // Sunroof
         JSONObject sunroof = new JSONObject();
@@ -958,8 +971,10 @@ public class VehicleControlApiHandler {
                     data.acStartState == BydVehicleData.UNAVAILABLE ? -1 : data.acStartState);
             climate.put("laeuft", laeuft.json());
             // 0.1.38.8: eine Entscheidung für den roten Stopp-Knopf (Web, Handy-App): nur zeigen, wenn etwas laufen könnte
+            String sperre = null;
+            try { sperre = VehicleCommandRouter.getInstance().klimaAusSperre(); } catch (Throwable ignored) { }
             JSONObject stopp = at.greenchili.surfmate.byd.StoppKnopf.json(laeuft, fern,
-                    response.optBoolean("batteryHeat", false), System.currentTimeMillis());
+                    response.optBoolean("batteryHeat", false), sperre, System.currentTimeMillis());
             if (stopp != null) climate.put("stopp", stopp);
         } catch (Exception e) {
             logger.debug("climate run state failed: " + e.getMessage());
@@ -1401,6 +1416,27 @@ public class VehicleControlApiHandler {
             if (action == null) action = "";
             VehicleCommand cmd;
             Integer powerOnAutoOffMinutes = null;
+            // 0.1.43.25 Knopf „Vorheizen + Entfrosten“ (auch für Automationen): OPENAIR, nach Erfolg Entfrosten vorne
+            if ("preheat_defrost".equals(action) || "preheat_defrost_off".equals(action)) {
+                at.greenchili.surfmate.byd.VorheizenEntfrosten v =
+                        at.greenchili.surfmate.byd.VorheizenEntfrosten.laufzeit();
+                JSONObject r;
+                if ("preheat_defrost_off".equals(action)) {
+                    r = v.stoppen();
+                } else {
+                    double tw = at.greenchili.surfmate.byd.KlimaStufe.sdkAusAnfrage(req, "temp", 25);
+                    Integer dauer = req.has("remoteDurationMinutes")
+                            ? jsonInteger(req, "remoteDurationMinutes") : Integer.valueOf(20);
+                    r = v.starten(tw, dauer == null ? -1 : dauer.intValue());
+                }
+                r.put("success", r.optBoolean("ok", false));
+                logger.info("Climate: " + action + " ok=" + r.optBoolean("ok") + " fehler=" + r.optString("fehler", ""));
+                HttpResponse.sendJson(out, r.toString());
+                return;
+            }
+            if ("power_off".equals(action)) {
+                at.greenchili.surfmate.byd.VorheizenEntfrosten.vorKlimaAusFallsAktiv();   // Entfrosten zuerst aus
+            }
             // 0.1.38.8: ein Stopp ohne ausdrücklichen Weg schickt bei schlafendem Auto nie einen lokalen Befehl (weckt Auto und
             // Display): mit Fern-Sitzung über die Cloud, sonst „nichts zu stoppen“ ohne jeden Befehl
             if ("power_off".equals(action) && !req.optBoolean("remote", false)) {
@@ -1448,6 +1484,22 @@ public class VehicleControlApiHandler {
                 }
                 at.greenchili.surfmate.byd.routing.CloudPowerGate.Decision g =
                         at.greenchili.surfmate.byd.routing.CloudPowerGate.evaluateLive(fern.name());
+                // 0.1.43.25: gesperrtes Klima-Aus bei laufender Fern-Sitzung = Hinweis auf den Timer, kein Fehler
+                JSONObject timer = !g.allowed && "power_off".equals(action)
+                        ? at.greenchili.surfmate.byd.FernKlima.timer(
+                                at.greenchili.surfmate.byd.KlimaZustand.fernJson(), System.currentTimeMillis(), null)
+                        : null;
+                if (timer != null) {
+                    logger.info("Climate remote power_off gesperrt (" + g.reasonKey + "), Timer endet um "
+                            + timer.optString("uhrzeit"));
+                    response.put("success", true);
+                    response.put("gesendet", false);
+                    response.put("timer", timer);
+                    response.put("gesperrt", g.reasonKey);
+                    response.put("message", timer.optString("text"));
+                    HttpResponse.sendJson(out, response.toString());
+                    return;
+                }
                 if (!g.allowed) {
                     logger.warn("Climate remote " + action + " abgelehnt: " + g);
                     response.put("success", false);
@@ -3926,8 +3978,41 @@ public class VehicleControlApiHandler {
         return doors;
     }
 
+    /** 0.1.43.25: Block {@code bydCloud} für state (und HA): nur Speicher, kein Netz. */
+    public static JSONObject bydCloudBlock() {
+        try {
+            long jetzt = System.currentTimeMillis();
+            VehicleCloudSnapshot s = at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getSnapshot();
+            at.greenchili.surfmate.byd.cloud.CloudTagesAbruf t =
+                    at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard();
+            return at.greenchili.surfmate.byd.cloud.CloudZusatz.apiBlock(s, t.kurve(jetzt), t.bildDa(), jetzt);
+        } catch (Throwable e) {
+            logger.debug("bydCloud block failed: " + e.getMessage());
+            return new JSONObject();
+        }
+    }
+
+    private static void handleFahrzeugBild(OutputStream out) throws Exception {
+        Object[] bild = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().bild();
+        if (bild == null) {
+            HttpResponse.sendJson(out, 404, new JSONObject().put("success", false)
+                    .put("error", "kein_bild").toString());
+            return;
+        }
+        HttpResponse.sendImageBytes(out, (byte[]) bild[0], (String) bild[1], "private, max-age=86400", null);
+    }
+
     /** 0.1.15: Türen/Klappen offen (lf, rf, lr, rr, hood, trunk, fuelCap), nur bekannte – wie die API. */
     public static JSONObject tuerOffenStand(BydDataCollector collector) throws Exception {
+        return tuerOffenStand(collector, null);
+    }
+
+    /**
+     * 0.1.43.25: wie oben; fehlt ein SDK-Wert (Auto schläft, Trim liefert ihn nicht), gilt ein frischer Cloud-Wert
+     * (online, höchstens 2 min alt – dieselbe Regel wie beim Fenster-Rückfall). {@code ausCloud} bekommt deren Schlüssel.
+     */
+    public static JSONObject tuerOffenStand(BydDataCollector collector, java.util.List<String> ausCloud)
+            throws Exception {
             JSONObject doorOpen = new JSONObject();
             try {
                 int[] ds = collector.readAllDoorOpenStates();
@@ -3937,6 +4022,17 @@ public class VehicleControlApiHandler {
                 }
             } catch (Exception e) {
                 logger.debug("doorOpen read failed: " + e.getMessage());
+            }
+            try {
+                VehicleCloudSnapshot snapshot =
+                        at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getSnapshot();
+                if (snapshot != null && snapshot.isWindowStateFresh()) {
+                    java.util.List<String> k =
+                            at.greenchili.surfmate.byd.cloud.CloudZusatz.tuerenErgaenzen(doorOpen, snapshot);
+                    if (ausCloud != null) ausCloud.addAll(k);
+                }
+            } catch (Exception e) {
+                logger.debug("door cloud overlay failed: " + e.getMessage());
             }
         return doorOpen;
     }

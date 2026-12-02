@@ -26,7 +26,10 @@ public final class KlimaLaeuft {
      * sah die Heizung laufen); „aus“ ist ungemessen und bleibt leer, bis ein Lauf aus PLAN_0128 §4 es mit Datum belegt – nie raten.
      */
     static final int[] AIR_RUN_LAEUFT = {1};   // gemessen 04.11.2026 16:52:10: Fernklima Heizen Stufe 3 lief, Log „Cloud-Klima (nach Befehl) airRunState=1“
-    static final int[] AIR_RUN_AUS = {};       // „aus“ ist NOCH NICHT gemessen: nie aus dem Fehlen von 1 oder aus 0 schließen
+    // 0.1.43.25: „aus“ = 2, belegt am Surf am 02.12.2026: Realtime-Abgleich bei ausgeschalteter Klima airRunState=2, und nach dem
+    // Ende eines Fernklimas über den Timer meldete die Cloud um 23:44:10 wieder 2 (vorher 1); pyBYD 0.0.91 AirRunState OFF=2.
+    // Andere Werte (0, 3 …) bleiben ungemessen: nie aus dem Fehlen von 1 auf „aus“ schließen.
+    static final int[] AIR_RUN_AUS = {2};
 
     /** Cloud-Wert älter als das gilt nicht als Beleg (BYD liefert bei schlafendem Auto alte Stände). */
     public static final long CLOUD_MAX_ALTER_MS = 5 * 60_000L;

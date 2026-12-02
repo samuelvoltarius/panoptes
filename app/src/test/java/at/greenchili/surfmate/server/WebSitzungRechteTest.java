@@ -227,7 +227,8 @@ public class WebSitzungRechteTest {
     @Test
     public void handyAktionenAusDerselbenQuelle() {
         String[][] erwartet = {{"klima_an", "klima"}, {"klima_aus", "klima"}, {"sitzheizung", "klima"}, {"akku_heizen", "klima"},
-                {"heizen_stoppen", "klima"}, {"tiermodus", "klima"}, {"tiermodus_stand", "klima"}, {"zusperren", "zusperren"},
+                {"heizen_stoppen", "klima"}, {"tiermodus", "klima"}, {"tiermodus_stand", "klima"}, {"vorheizen_entfrosten", "klima"},
+                {"zusperren", "zusperren"},
                 {"aufsperren", "aufsperren"}, {"auto_finden", "signal"}, {"licht", "signal"}, {"warnblinker", "signal"},
                 {"wallbox", "wallbox"}, {"route", "route"}, {"route_stand", "route"}, {"plan_vorschau", "route"},
                 {"plan_vorschau_stand", "route"}, {"update_starten", "update"}};

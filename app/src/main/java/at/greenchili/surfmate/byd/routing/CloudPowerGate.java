@@ -73,8 +73,50 @@ public final class CloudPowerGate {
         return new Decision(true, null, age);
     }
 
+    /**
+     * 0.1.43.25 (Befund 02.12., CLOSEAIR blockiert mit 63 s altem Zustand, Klima lief weiter): Für Abschalt-Befehle
+     * ({@code sicherAus}) wird bei veraltetem oder fehlendem Nachweis genau einmal live vom Gerät gelesen und dann mit
+     * dieser frischen Lesung entschieden. Die Regel selbst bleibt: nur bei belegtem {@code powerLevel == 0} und ACC
+     * nicht an (Vorfall 13.10.: CLOSEAIR schaltete ein laufendes Auto ab). EIN-Befehle lesen nicht nach.
+     */
+    public interface LiveLeser {
+        /** powerLevel jetzt vom Gerät, sonst {@link BydVehicleData#UNAVAILABLE}. */
+        int powerLevelJetzt();
+    }
+
+    private static final LiveLeser ECHT = () -> BydDataCollector.getInstance().readPowerLevelLive();
+    private static volatile LiveLeser liveLeser = ECHT;
+
+    /** Nur für Tests; null = echter Leser. */
+    public static void fuerTest(LiveLeser l) {
+        liveLeser = l == null ? ECHT : l;
+    }
+
+    /**
+     * Rein: hat {@code alt} nur wegen veraltetem/fehlendem Nachweis abgelehnt und ist der Befehl ein Abschalt-Befehl,
+     * wird mit einer frischen Lesung (Zeit {@code nowMs}) neu entschieden. Scheitert das Lesen, bleibt {@code alt}.
+     */
+    public static Decision mitFrischerLesung(String commandName, Decision alt, boolean sicherAus,
+                                             boolean accAuthoritative, boolean accOn, LiveLeser leser, long nowMs) {
+        if (alt == null || alt.allowed || !sicherAus || leser == null) return alt;
+        if (!REASON_STATE_STALE.equals(alt.reasonKey) && !REASON_STATE_UNKNOWN.equals(alt.reasonKey)) return alt;
+        int level;
+        try {
+            level = leser.powerLevelJetzt();
+        } catch (Throwable e) {
+            level = BydVehicleData.UNAVAILABLE;
+        }
+        if (level == BydVehicleData.UNAVAILABLE) return alt;
+        return evaluate(commandName, level, nowMs, accAuthoritative, accOn, nowMs);
+    }
+
     /** Decision against the live collector snapshot and ACC monitor of this process. */
     public static Decision evaluateLive(String commandName) {
+        return evaluateLive(commandName, isClimateOff(commandName));
+    }
+
+    /** Wie oben; {@code sicherAus} = Abschalt-Befehl (CLOSEAIR, Akkuheizung aus, Sitzklima aus). */
+    public static Decision evaluateLive(String commandName, boolean sicherAus) {
         int level = BydVehicleData.UNAVAILABLE;
         long readAt = 0L;
         try {
@@ -94,7 +136,16 @@ public final class CloudPowerGate {
         } catch (Throwable ignored) {
             // the power reading alone still has to prove "off"
         }
-        return evaluate(commandName, level, readAt, authoritative, accOn, System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        Decision d = evaluate(commandName, level, readAt, authoritative, accOn, now);
+        Decision neu = mitFrischerLesung(commandName, d, sicherAus, authoritative, accOn, liveLeser, now);
+        if (neu != d) {
+            try {
+                at.greenchili.surfmate.logging.DaemonLogger.getInstance("CloudPowerGate").info(
+                        "Abschalt-Befehl '" + commandName + "': " + d + " → frisch gelesen: " + neu);
+            } catch (Throwable ignored) { }
+        }
+        return neu;
     }
 
     /** Befehle, deren Cloud-Seite CLOSEAIR ist. */
