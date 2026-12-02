@@ -356,16 +356,22 @@ public class HttpServer {
     }
 
     private void handleClient(Socket client) {
+        OutputStream out = null;
+        BefehlsLog.Mitschnitt mitschnitt = null;
+        // 0.1.43.23 (Upstream #1493): nur eine geroutete HTTP-Anfrage bekommt im Fehlerfall eine JSON-Antwort;
+        // leere oder per WebSocket übernommene Verbindungen nicht.
+        boolean routed = false;
         try {
             client.setSoTimeout(15000);
-            // Force UTF-8 so the body byte-count loop below is deterministic.
-            // The platform default on Android is UTF-8 anyway, but pinning it
-            // here removes the implicit dependency on the JVM property.
-            BufferedReader reader = new BufferedReader(new InputStreamReader(client.getInputStream(), "UTF-8"));
+            // 0.1.43.23 (Upstream #688): Anfragezeile und Kopfzeilen als begrenzte Bytes lesen. Ein
+            // BufferedReader liest in den Body vor und sein readLine() hat keine Längengrenze, beides vor
+            // jeder Anmeldung. Derselbe gepufferte Strom liefert danach den Body, es geht nichts verloren.
+            java.io.BufferedInputStream input = new java.io.BufferedInputStream(client.getInputStream(), 8192);
+            HttpRequestHead head = new HttpRequestHead(input);
             // 0.1.34 Befehls-Log: Status und Anfang der Antwort mitschneiden (für „ok / abgelehnt + Grund“)
-            OutputStream out = new BefehlsLog.Mitschnitt(new BufferedOutputStream(client.getOutputStream()));
+            out = mitschnitt = new BefehlsLog.Mitschnitt(new BufferedOutputStream(client.getOutputStream()));
 
-            String requestLine = reader.readLine();
+            String requestLine = head.readRequestLine();
             if (requestLine == null) {
                 client.close();
                 return;
@@ -390,7 +396,7 @@ public class HttpServer {
                     return;
                 }
                 hasProxyProtocol = true;
-                requestLine = reader.readLine();
+                requestLine = head.readRequestLine();
                 if (requestLine == null) {
                     client.close();
                     return;
@@ -410,7 +416,8 @@ public class HttpServer {
 
             // Parse headers
             String line;
-            int contentLength = 0;
+            // 0.1.43.23 (Upstream #688): doppelte/widersprüchliche Content-Length bzw. Transfer-Encoding → 400
+            HttpRequestHead.Framing framing = new HttpRequestHead.Framing();
             String websocketKey = null;
             String upgradeHeader = null;
             String websocketProtocolHeader = null;
@@ -436,11 +443,10 @@ public class HttpServer {
             // X-Forwarded-Host. Captured here so isPwaOrigin can match it.
             String forwardedHostHeader = null;
 
-            while ((line = reader.readLine()) != null && !line.isEmpty()) {
-                String lower = line.toLowerCase();
-                if (lower.startsWith("content-length:")) {
-                    contentLength = Integer.parseInt(line.substring(15).trim());
-                } else if (lower.startsWith("sec-websocket-key:")) {
+            while (!(line = head.readHeaderLine()).isEmpty()) {
+                framing.accept(line);
+                String lower = line.toLowerCase(java.util.Locale.ROOT);
+                if (lower.startsWith("sec-websocket-key:")) {
                     websocketKey = line.substring(18).trim();
                 } else if (lower.startsWith("upgrade:")) {
                     upgradeHeader = line.substring(8).trim();
@@ -514,6 +520,7 @@ public class HttpServer {
             // The body is still buffered then decoded (peak ~200 MB transient for a
             // 48 MB clip), which is safe on this head unit; a materially larger limit
             // would require a stream-to-disk upload rewrite rather than this bump.
+            final int contentLength = framing.contentLength();
             final int maxBodyBytes = maxBodyBytesForRequestLine(requestLine);
             String body = null;
             if (contentLength > maxBodyBytes) {
@@ -521,35 +528,29 @@ public class HttpServer {
                 client.close();
                 return;
             }
-            if (contentLength > 0) {
-                // Content-Length is in BYTES per RFC 7230. BufferedReader is a
-                // character stream — UTF-8 multi-byte chars (e.g. "₹" = U+20B9
-                // = 3 bytes but 1 char) decode 1:1 into Java chars, so reading
-                // `contentLength` chars on a body containing non-ASCII would
-                // block forever waiting for chars that will never come (the
-                // browser already sent the full byte count, but it represents
-                // fewer chars). Loop until the UTF-8 byte count of what we've
-                // accumulated equals the declared Content-Length.
-                //
-                // Headers are guaranteed ASCII (HTTP/1.1 spec) so the
-                // BufferedReader.readLine() loop above is unaffected.
+            if (framing.isChunked()) {
+                // Tunnels (z. B. cloudflared) schicken Bodys auch chunked; begrenzt auf maxBodyBytes.
+                body = HttpRequestHead.readChunkedUtf8Body(input, maxBodyBytes);
+            } else if (contentLength > 0) {
+                // Content-Length is in BYTES per RFC 7230. 0.1.43.23 (#688): der Leser liefert genau
+                // contentLength Bytes als UTF-8 und meldet dann EOF; Mehrbyte-Zeichen über Blockgrenzen
+                // decodiert er selbst, ohne Bytes einer Folgenachricht zu lesen.
                 int CHUNK = Math.min(contentLength, 4096);
                 char[] bodyChars = new char[CHUNK];
                 // 0.1.43.22 (Upstream OverDrive #412, MIT): nur den begrenzten Lese-Block reservieren.
                 // Content-Length ist unbestätigt (vor Login); der Puffer wächst mit den echten Zeichen.
                 StringBuilder sb = new StringBuilder(CHUNK);
-                int bytesAccumulated = 0;
-                while (bytesAccumulated < contentLength) {
+                HttpRequestHead.BodyReader reader = HttpRequestHead.utf8BodyReader(input, contentLength);
+                while (true) {
                     int read = reader.read(bodyChars, 0, CHUNK);
-                    if (read == -1) break;  // EOF
+                    if (read == -1) break;  // EOF = Content-Length erreicht oder Verbindung zu
                     sb.append(bodyChars, 0, read);
-                    // Encode just the chars read this iteration to count their
-                    // UTF-8 byte length. Cheaper than re-encoding the whole
-                    // accumulator each tick.
-                    bytesAccumulated += new String(bodyChars, 0, read).getBytes("UTF-8").length;
                 }
+                // Weniger Bytes als angekündigt → 400 statt eines stillschweigend abgeschnittenen Bodys
+                reader.requireComplete();
                 body = sb.toString();
             }
+            routed = true;
 
             String[] parts = requestLine.split(" ");
             if (parts.length < 2) {
@@ -580,6 +581,7 @@ public class HttpServer {
                     || wsPathOnly.equals(RemoteDevViewWebSocketStream.PATH))
                     && websocketKey != null
                     && "websocket".equalsIgnoreCase(upgradeHeader)) {
+                routed = false;   // die Verbindung gehört ab hier dem WebSocket, keine JSON-Fehlerantwort
                 if (GenAiRequestSecurity.isGenAiPath(wsPathOnly)
                         && !GenAiRequestSecurity.isAllowedOrigin(
                                 originHeader, hostHeader, forwardedHostHeader)) {
@@ -1070,8 +1072,22 @@ public class HttpServer {
             } else {
                 HttpResponse.sendError(out, 404, "Not Found");
             }
+        } catch (HttpRequestHead.HeadException e) {
+            // 0.1.43.23 (#688): vor Anmeldung und Routing abgelehnt. Antwort nur mit unserem festen Text,
+            // nie mit Kopfzeilen oder Pfad des Clients.
+            CameraDaemon.log("HTTP: rejected request head " + e.status + " " + e.getMessage());
+            if (out != null && mitschnitt != null && mitschnitt.status() == 0) {
+                try { HttpResponse.sendError(out, e.status, e.getMessage()); }
+                catch (Exception ignored) { /* Gegenstelle schon weg */ }
+            }
         } catch (Exception e) {
             CameraDaemon.log("HTTP error: " + e.getMessage());
+            // 0.1.43.23 (Upstream #1493): JSON-Fehler statt abgebrochener Verbindung, falls noch nichts
+            // gesendet wurde. Fester Text, nie der Ausnahmetext.
+            if (routed && mitschnitt != null && mitschnitt.status() == 0) {
+                try { HttpResponse.sendJsonError(out, "Internal server error"); }
+                catch (Exception ignored) { /* Gegenstelle schon weg */ }
+            }
         } finally {
             BefehlsLog.abschliessen();
             at.greenchili.surfmate.gewohnheiten.Herkunft.setze(null);

@@ -680,23 +680,103 @@ public class SentryDaemon {
     }
     
     // ==================== SHELL EXECUTION ====================
-    
+
+    // 0.1.43.23 (Upstream OverDrive #881, MIT): jeder Shell-Aufruf des Daemons hat ein Zeitlimit. Vorher
+    // wartete waitFor() ohne Grenze und las erst danach die Ausgabe: Ein hängender system_server-Binder
+    // (am/pm/dumpsys/service call) oder eine volle Pipe blockierte den Daemon unbegrenzt.
+    static final long EXEC_SHELL_TIMEOUT_MS = 15_000L;
+
+    interface ProcessStarter {
+        Process start(String[] command) throws java.io.IOException;
+    }
+
+    private static final ProcessStarter DEFAULT_PROCESS_STARTER =
+            command -> new ProcessBuilder(command).redirectErrorStream(true).start();
+
     private static String execShell(String cmd) {
+        return execShell(DEFAULT_PROCESS_STARTER, cmd, EXEC_SHELL_TIMEOUT_MS);
+    }
+
+    static String execShell(ProcessStarter starter, String cmd, long timeoutMs) {
+        if (starter == null || cmd == null) return "ERROR: invalid command";
+        Process process = null;
+        Thread drain = null;
         try {
-            Process process = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
-            process.waitFor();
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            StringBuilder output = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                output.append(line).append("\n");
+            process = starter.start(new String[]{"sh", "-c", cmd});
+            if (process == null) return "ERROR: failed to start process";
+            try {
+                java.io.OutputStream stdin = process.getOutputStream();
+                if (stdin != null) stdin.close();
+            } catch (Exception ignored) {}
+            final Process proc = process;
+            final StringBuilder output = new StringBuilder();
+            // Drain stdout/stderr concurrently while waiting so neither a full pipe buffer
+            // nor a wedged system_server Binder call can block this daemon indefinitely.
+            drain = new Thread(() -> {
+                readStreamInto(proc.getInputStream(), output);
+                readStreamInto(proc.getErrorStream(), output);
+            }, "SentryExecDrain");
+            drain.setDaemon(true);
+            drain.start();
+
+            boolean finished = process.waitFor(timeoutMs, java.util.concurrent.TimeUnit.MILLISECONDS);
+            if (!finished) {
+                // Nur der Programmname ins Log, nie der ganze Befehl (Skripte, Werte)
+                log("execShell timed out after " + timeoutMs + "ms — killing child: " + befehlsName(cmd));
+                process.destroyForcibly();
+                try { process.waitFor(500, java.util.concurrent.TimeUnit.MILLISECONDS); }
+                catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+                try { drain.join(250); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+                return "ERROR: command timed out after " + timeoutMs + "ms";
             }
-            return output.toString().trim();
+            try { drain.join(1_000); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+            synchronized (output) {
+                return output.toString().trim();
+            }
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            if (process != null) {
+                try { process.destroyForcibly(); } catch (Exception ignored) {}
+            }
+            return "ERROR: interrupted";
         } catch (Exception e) {
+            if (process != null) {
+                try { process.destroyForcibly(); } catch (Exception ignored) {}
+            }
             return "ERROR: " + e.getMessage();
         }
     }
-    
+
+    private static void readStreamInto(java.io.InputStream stream, StringBuilder target) {
+        if (stream == null) return;
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                synchronized (target) {
+                    target.append(line).append("\n");
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** 0.1.43.23: erstes Wort des Befehls ohne Pfad, fürs Log (keine Argumente, Werte oder Skripte). */
+    static String befehlsName(String cmd) {
+        if (cmd == null) return "?";
+        String t = cmd.trim();
+        int sp = 0;
+        while (sp < t.length() && !Character.isWhitespace(t.charAt(sp))) sp++;
+        String erstes = t.substring(0, sp);
+        if (!erstes.matches("[A-Za-z0-9._/-]{1,128}")) return "sh";
+        int slash = erstes.lastIndexOf('/');
+        if (slash >= 0) erstes = erstes.substring(slash + 1);
+        return erstes.matches("[A-Za-z0-9._-]{1,32}") ? erstes : "sh";
+    }
+
+    static boolean isExecTimeout(String output) {
+        return output != null && output.startsWith("ERROR: command timed out");
+    }
+
     // ==================== DAEMON CONTROL (KILL HANDLING) ====================
     
     private static final int CONTROL_PORT = 19979;  // SentryDaemon control (19976=CameraDaemon, 19977=Surveillance IPC, 19978=BydEventDaemon, 19980=TelegramBot)
@@ -1007,25 +1087,51 @@ public class SentryDaemon {
             "-f 0x10800000 " +
             "2>&1");
         log("Location restart (silent activity): " + result);
-        
+        // 0.1.43.23 (#881): Stufen nacheinander, dazwischen prüfen; nach einem Zeitlimit (system_server
+        // hängt) keine weiteren Versuche stapeln, sonst summieren sich mehrere 15-s-Grenzen.
+        if (isExecTimeout(result)) {
+            log("Location Monitor: skipping fallback launches because system_server timed out");
+            return;
+        }
+
+        try { Thread.sleep(1000); } catch (Exception e) {}
+        if (isLocationServiceRunning()) {
+            log("Location Monitor: Location service restarted successfully!");
+            return;
+        }
+
         // Method 2: Start foreground service directly (backup)
-        execShell("am start-foreground-service -n " + APP_PKG() + "/.services.LocationSidecarService 2>&1");
-        
-        // Method 3: Send broadcast to boot receiver (backup)
+        String fgResult = execShell("am start-foreground-service -n " + APP_PKG() + "/.services.LocationSidecarService 2>&1");
+        if (isExecTimeout(fgResult)) {
+            log("Location Monitor: skipping broadcast fallback because foreground start timed out");
+            return;
+        }
+
+        try { Thread.sleep(1000); } catch (Exception e) {}
+        if (isLocationServiceRunning()) {
+            log("Location Monitor: Location service restarted successfully!");
+            return;
+        }
+
+        // Method 3: Send broadcast to boot receiver (last-resort backup)
         execShell("am broadcast -a android.intent.action.BOOT_COMPLETED " +
             "-n " + APP_PKG() + "/.receiver.LocationBootReceiver 2>&1");
-        
+
         // Wait and verify
-        try { Thread.sleep(3000); } catch (Exception e) {}
-        
-        String verify = execShell("dumpsys activity services " + LOCATION_SERVICE_NAME + " 2>/dev/null");
-        if (verify.contains("ServiceRecord") && !verify.contains("app=null")) {
+        try { Thread.sleep(1500); } catch (Exception e) {}
+
+        if (isLocationServiceRunning()) {
             log("Location Monitor: Location service restarted successfully!");
         } else {
             log("Location Monitor: Location service restart pending");
         }
     }
-    
+
+    private static boolean isLocationServiceRunning() {
+        String verify = execShell("dumpsys activity services " + LOCATION_SERVICE_NAME + " 2>/dev/null");
+        return verify.contains("ServiceRecord") && !verify.contains("app=null");
+    }
+
     /**
      * Send stop command to running daemon.
      * Call this from app to kill the daemon cleanly.

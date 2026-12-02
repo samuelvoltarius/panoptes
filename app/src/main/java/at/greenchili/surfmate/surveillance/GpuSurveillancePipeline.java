@@ -2152,6 +2152,11 @@ public class GpuSurveillancePipeline {
             logger.warn("Failed to wire encoder writing probe: " + e.getMessage());
         }
 
+        // Upstream #1521: nothing reaches this encoder before start() (the recorder
+        // binds it there), so its drainer waits for start() instead of polling an idle
+        // codec, e.g. after a daemon restart with ACC OFF. The codec/quality reinit
+        // (reinitializeEncoder) keeps starting it at once, as upstream.
+        encoder.setDeferDrainerStart(true);
         encoder.init();
 
         // Seed the clip segment length from the shared recording config so the
@@ -2683,6 +2688,10 @@ public class GpuSurveillancePipeline {
             // Reinitialize if stopped (encoder/recorder were released)
             if (!initialized) {
                 init();
+            }
+            HardwareEventRecorderGpu startEncoder = encoder;
+            if (startEncoder != null) {
+                startEncoder.startDeferredDrainer();
             }
             requireCurrentCameraStartEpoch(startEpoch, "pipeline initialization");
             
@@ -10635,7 +10644,9 @@ public class GpuSurveillancePipeline {
             // GpuMosaicRecorder.setRecordingLayout early-returns when unchanged.
             recorder.setRecordingLayout(layout);
         }
-        applyWindshieldToCamera(useWindshield);
+        // Only the Dashcam layout (1) composes the windshield frame; the 2x2 grid
+        // would open the camera and drop every frame. A layout change re-applies this.
+        applyWindshieldToCamera(useWindshield && layout == 1);
     }
 
     /**

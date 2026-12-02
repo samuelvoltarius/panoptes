@@ -1653,6 +1653,55 @@
         "Bij contact aan geeft Panoptes de camera sneller door aan de BYD-app. De ritopname begint pas met verse beelden, dus zonder zwart begin en zonder oude beelden van het parkeren.",
         "Eerlijk gezegd: het nieuwe is gecontroleerd met automatische tests, maar nog niet in de auto. Ziet iets er bij jou anders uit, laat het ons dan weten."
       ]
+    },
+    {
+      "version": "0.1.43.23",
+      "versionCode": 107,
+      "de": [
+        "Das Passwort deines Hotspots wird nicht mehr bei jedem Öffnen der Netzwerk-Seite mitgeschickt. Du siehst es erst nach einem Tipp auf „Zeigen“, nach einer Minute verschwindet es wieder.",
+        "Mehr Sicherheit beim Zugang über den Browser: Panoptes weist kaputte oder übergroße Anfragen gleich am Anfang ab und nimmt bei der Anmeldung nur noch die richtige Art von Schlüssel an. Geht bei einer Anfrage etwas schief, kommt eine klare Fehlermeldung statt eines Abbruchs.",
+        "Hängt ein Systembefehl oder das Melden neuer Videos an Android, bricht Panoptes nach kurzer Zeit ab, statt endlos zu warten. Die Verbindung zu Telegram nutzt eine aktualisierte Netzwerk-Bibliothek.",
+        "Die Wächter-KI läuft mit einer neueren, sparsameren Version der Erkennungs-Software. Ist der Wächter aus, gibt Panoptes ihren Speicher nach einigen Minuten frei, im Stand und in der Fahrt, und lädt sie vor dem Scharfschalten wieder.",
+        "Aufnahmen: Ist das Verzeichnis der Aufnahmen beschädigt, repariert Panoptes es selbst, die Liste hängt nicht mehr. Der Speicher für den Vorlauf wird freigegeben, solange ihn keiner braucht, und die Frontscheibenkamera wird nur noch geöffnet, wenn das Dashcam-Layout sie zeigt.",
+        "Der Leistungsmonitor zeigt die Auslastung von Prozessor und Grafik genauer an.",
+        "Ehrlich gesagt: Das Neue ist mit automatischen Tests geprüft, im Auto aber noch nicht. Wenn bei dir etwas anders aussieht, sag uns bitte Bescheid."
+      ],
+      "en": [
+        "Your hotspot password is no longer sent every time the network page opens. You only see it after tapping “Show”, and it disappears again after one minute.",
+        "Better security for access from the browser: Panoptes rejects broken or oversized requests right at the start and only accepts the right kind of key when you sign in. If something goes wrong with a request, you get a clear error message instead of a dropped connection.",
+        "If a system command or reporting new videos to Android hangs, Panoptes gives up after a short time instead of waiting forever. The connection to Telegram uses an updated network library.",
+        "The sentry AI runs on a newer, more economical version of the detection software. While the sentry is off, Panoptes frees its memory after a few minutes, parked and while driving, and loads it again before arming.",
+        "Recordings: if the recordings index is damaged, Panoptes repairs it by itself and the list no longer hangs. The memory for the pre-recording is freed while nobody needs it, and the windshield camera is only opened when the dashcam layout shows it.",
+        "The performance monitor shows processor and graphics load more accurately.",
+        "To be honest: the new parts are checked with automated tests, but not yet in the car. If something looks different for you, please let us know."
+      ],
+      "fr": [
+        "Le mot de passe de votre point d’accès n’est plus envoyé à chaque ouverture de la page réseau. Vous ne le voyez qu’après avoir touché « Afficher », et il disparaît au bout d’une minute.",
+        "Plus de sécurité pour l’accès depuis le navigateur : Panoptes rejette d’emblée les requêtes cassées ou trop grandes et n’accepte plus que le bon type de clé à la connexion. Si une requête échoue, vous recevez un message d’erreur clair au lieu d’une coupure.",
+        "Si une commande système ou l’annonce de nouvelles vidéos à Android se bloque, Panoptes abandonne au bout de peu de temps au lieu d’attendre sans fin. La connexion à Telegram utilise une bibliothèque réseau mise à jour.",
+        "L’IA de surveillance tourne avec une version plus récente et plus économe du logiciel de détection. Quand la surveillance est désactivée, Panoptes libère sa mémoire au bout de quelques minutes, à l’arrêt comme en roulant, et la recharge avant l’armement.",
+        "Enregistrements : si l’index des enregistrements est endommagé, Panoptes le répare lui-même et la liste ne se bloque plus. La mémoire du pré-enregistrement est libérée tant que personne n’en a besoin, et la caméra de pare-brise n’est ouverte que si la disposition dashcam l’affiche.",
+        "Le moniteur de performances affiche plus précisément la charge du processeur et du graphisme.",
+        "Pour être honnête : les nouveautés sont vérifiées par des tests automatiques, mais pas encore dans la voiture. Si quelque chose vous semble différent, dites-le-nous."
+      ],
+      "it": [
+        "La password del tuo hotspot non viene più inviata a ogni apertura della pagina di rete. La vedi solo dopo aver toccato «Mostra», e dopo un minuto sparisce di nuovo.",
+        "Più sicurezza per l’accesso dal browser: Panoptes respinge subito le richieste difettose o troppo grandi e all’accesso accetta solo il tipo giusto di chiave. Se una richiesta va storta, ricevi un messaggio di errore chiaro invece di un’interruzione.",
+        "Se un comando di sistema o la segnalazione di nuovi video ad Android si blocca, Panoptes rinuncia dopo poco tempo invece di aspettare all’infinito. La connessione a Telegram usa una libreria di rete aggiornata.",
+        "L’IA della sorveglianza gira con una versione più recente e più parsimoniosa del software di riconoscimento. Quando la sorveglianza è spenta, Panoptes libera la sua memoria dopo alcuni minuti, da fermo e in marcia, e la ricarica prima dell’attivazione.",
+        "Registrazioni: se l’indice delle registrazioni è danneggiato, Panoptes lo ripara da solo e l’elenco non si blocca più. La memoria per la pre-registrazione viene liberata finché nessuno ne ha bisogno, e la telecamera del parabrezza si apre solo se il layout dashcam la mostra.",
+        "Il monitor delle prestazioni mostra con più precisione il carico del processore e della grafica.",
+        "A dire il vero: le novità sono verificate con test automatici, ma non ancora in auto. Se da te qualcosa sembra diverso, faccelo sapere."
+      ],
+      "nl": [
+        "Het wachtwoord van je hotspot wordt niet meer bij elk openen van de netwerkpagina meegestuurd. Je ziet het pas na een tik op „Tonen”, en na een minuut verdwijnt het weer.",
+        "Meer veiligheid bij toegang via de browser: Panoptes weigert kapotte of te grote verzoeken meteen aan het begin en accepteert bij het aanmelden alleen nog het juiste soort sleutel. Gaat er bij een verzoek iets mis, dan krijg je een duidelijke foutmelding in plaats van een afgebroken verbinding.",
+        "Blijft een systeemopdracht of het melden van nieuwe video’s aan Android hangen, dan stopt Panoptes na korte tijd in plaats van eindeloos te wachten. De verbinding met Telegram gebruikt een bijgewerkte netwerkbibliotheek.",
+        "De AI van de bewaking draait op een nieuwere, zuinigere versie van de herkenningssoftware. Staat de bewaking uit, dan geeft Panoptes het geheugen ervan na een paar minuten vrij, bij stilstand en tijdens het rijden, en laadt het weer voor het inschakelen.",
+        "Opnames: is het register van de opnames beschadigd, dan herstelt Panoptes het zelf en blijft de lijst niet meer hangen. Het geheugen voor de vooropname wordt vrijgegeven zolang niemand het nodig heeft, en de voorruitcamera wordt alleen nog geopend als de dashcam-indeling hem toont.",
+        "De prestatiemonitor toont de belasting van processor en grafische chip nauwkeuriger.",
+        "Eerlijk gezegd: het nieuwe is gecontroleerd met automatische tests, maar nog niet in de auto. Ziet iets er bij jou anders uit, laat het ons dan weten."
+      ]
     }
   ]
 }

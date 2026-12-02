@@ -273,6 +273,10 @@ class YoloDetector @JvmOverloads constructor(private val context: Context, priva
             // versus the encoder/drainer (nice -2) keeps the encoder fed
             // even when YOLO threads happen to land on the same physical
             // core.
+            // Upstream #1473: setNumThreads reaches only the kernels XNNPACK leaves out (33 of
+            // 435 nodes on yolo26n with LiteRT 1.4). The default XNNPACK delegate itself runs
+            // on one thread, the cheapest choice measured on DiLink 3 at the 500 ms AI cadence:
+            // 2-4 threads cut latency but raise CPU by 60-140%.
             try {
                 val cpuOptions = Interpreter.Options()
                 cpuOptions.setNumThreads(cpuThreads.coerceIn(1, 4))
@@ -1120,6 +1124,24 @@ class YoloDetector @JvmOverloads constructor(private val context: Context, priva
         return if (unionArea > 0) interArea.toFloat() / unionArea else 0f
     }
     
+    /**
+     * Upstream #1401: drop the Java-heap input/output scratch (input tensor image, shaped
+     * input buffer, float output copy, box and NMS scratch) while keeping the interpreter.
+     * Every buffer is re-created lazily inside detect() under interpLock before it is used.
+     */
+    fun releaseScratchBuffers() {
+        synchronized(interpLock) {
+            if (interpreter == null) return
+            inputImageBuffer = TensorImage(DataType.UINT8)
+            shapedBuffer = null
+            shapedBufferW = -1
+            shapedBufferH = -1
+            floatOutput = null
+            boxesScratch = null
+            nmsScratch = null
+        }
+    }
+
     /**
      * Clean up resources
      */

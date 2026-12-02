@@ -712,6 +712,21 @@ public class SurveillanceEngineGpu {
     // FIX (A8/B3): volatile so the AI executor sees writes from the UI thread
     // without a torn read. The lambda still snapshots into a local before use.
     private volatile YoloDetector yoloDetector = null;
+    // Upstream #1501 (with the arm-reload core of #1401): parked with sentry disarmed
+    // nothing runs YOLO until the next arm. After YOLO_IDLE_RELEASE_MS unused the
+    // interpreter is closed (DiLink 3.0: native heap 77-86 MB -> 28-33 MB) and
+    // enable() reloads it before active=true. Upstream #1401 (Block B): the same
+    // during a drive, YOLO only runs while armed with ACC off, so after
+    // YOLO_IDLE_RELEASE_MS of ACC on (disarmed) the interpreter is closed as well.
+    // All guarded by yoloLifecycleLock.
+    private final Object yoloLifecycleLock = new Object();
+    private boolean yoloReleased = false;
+    static final long YOLO_IDLE_RELEASE_MS = 5 * 60_000L;
+    private java.util.concurrent.ScheduledFuture<?> yoloIdleCheck = null;
+    private boolean yoloClosedIdle = false;
+    // elapsedRealtime since when the loaded detector has been unused (engine
+    // disarmed); 0 while armed.
+    private long yoloIdleSinceMs = 0L;
     // FIX (Bug B): retain context references so we can lazily re-init the YOLO detector
     // when the user re-enables object detection after disabling all classes.
     private volatile android.content.Context yoloContext = null;
@@ -1928,6 +1943,7 @@ public class SurveillanceEngineGpu {
         }
         
         logger.info("Initialized surveillance engine (buffer=" + FRAME_SIZE + " bytes)");
+        scheduleYoloIdleCheck(YOLO_IDLE_RELEASE_MS);
 
         // Sweep orphan recordings: any .mp4 without a sibling hero .jpg is
         // either pre-fix legacy or a daemon-killed-mid-finalizer victim.
@@ -8239,9 +8255,17 @@ public class SurveillanceEngineGpu {
             }
             boolean ok = candidate.init();
             if (ok) {
-                yoloDetector = candidate;
+                synchronized (yoloLifecycleLock) {
+                    if (yoloReleased) {
+                        candidate.close();
+                        return;
+                    }
+                    yoloDetector = candidate;
+                    yoloClosedIdle = false;
+                }
                 useObjectDetection = true;
                 logger.info("YOLO detector reloaded (object detection re-enabled)");
+                scheduleYoloIdleCheck(YOLO_IDLE_RELEASE_MS);
             } else {
                 logger.warn("YOLO reload failed");
             }
@@ -8250,6 +8274,143 @@ public class SurveillanceEngineGpu {
         }
     }
     
+    /** (Re)arms the one-shot parked-idle check. No-op when nothing is loaded. */
+    private void scheduleYoloIdleCheck(long delayMs) {
+        synchronized (yoloLifecycleLock) {
+            if (yoloIdleCheck != null) yoloIdleCheck.cancel(false);
+            yoloIdleCheck = null;
+            if (yoloReleased || yoloDetector == null) return;
+            // A detector loaded at boot while parked (sentry never armed) starts its idle window here.
+            if (!active && yoloIdleSinceMs == 0L) {
+                yoloIdleSinceMs = android.os.SystemClock.elapsedRealtime();
+            }
+            try {
+                yoloIdleCheck = aiScheduler.schedule(this::yoloIdleCheckTick,
+                        Math.max(60_000L, delayMs), java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (java.util.concurrent.RejectedExecutionException ignored) {
+                // Engine released.
+            }
+        }
+    }
+
+    /**
+     * ACC on and disarmed (upstream #1401): drop the heap scratch (first tick, >=60 s),
+     * close the interpreter once ACC has been on for YOLO_IDLE_RELEASE_MS. Parked and
+     * disarmed (upstream #1501): close it once unused for YOLO_IDLE_RELEASE_MS. Armed:
+     * keep it (disable() re-arms the check). Under stateTransitionLock so it can never
+     * close the detector between enable()'s reload and active=true.
+     */
+    private void yoloIdleCheckTick() {
+        synchronized (stateTransitionLock) {
+            synchronized (yoloLifecycleLock) {
+                yoloIdleCheck = null;
+                final YoloDetector det = yoloDetector;
+                if (yoloReleased || det == null || active) return;
+                long nextDelay = YOLO_IDLE_RELEASE_MS;
+                if (at.greenchili.surfmate.monitor.AccMonitor.isAccOn()) {
+                    long onSince = at.greenchili.surfmate.monitor.AccMonitor.lastAccOnEdgeElapsedMs();
+                    long onFor = onSince > 0
+                            ? android.os.SystemClock.elapsedRealtime() - onSince : 0;
+                    if (onSince > 0 && onFor >= YOLO_IDLE_RELEASE_MS) {
+                        try {
+                            det.close();
+                        } catch (Throwable t) {
+                            logger.warn("YoloDetector close failed: " + t.getMessage());
+                        }
+                        yoloDetector = null;
+                        yoloClosedIdle = true;
+                        logger.info("YOLO detector closed: ACC on for " + (onFor / 1000)
+                                + " s with sentry disarmed (reloaded before next arm)");
+                        return;
+                    }
+                    try {
+                        det.releaseScratchBuffers();
+                    } catch (Throwable t) {
+                        logger.warn("YOLO scratch release failed: " + t.getMessage());
+                    }
+                    if (onSince > 0) nextDelay = YOLO_IDLE_RELEASE_MS - onFor;
+                } else {
+                    long now = android.os.SystemClock.elapsedRealtime();
+                    long idleFor = yoloIdleSinceMs > 0L ? now - yoloIdleSinceMs : 0L;
+                    if (parkedYoloIdleExpired(yoloIdleSinceMs, now)) {
+                        try {
+                            det.close();
+                        } catch (Throwable t) {
+                            logger.warn("YoloDetector close failed: " + t.getMessage());
+                        }
+                        yoloDetector = null;
+                        yoloClosedIdle = true;
+                        logger.info("YOLO detector closed: parked with sentry disarmed for "
+                                + (idleFor / 1000) + " s (reloaded before next arm)");
+                        return;
+                    }
+                    if (yoloIdleSinceMs > 0L) nextDelay = YOLO_IDLE_RELEASE_MS - idleFor;
+                }
+                scheduleYoloIdleCheck(nextDelay);
+            }
+        }
+    }
+
+    /** True once a parked, disarmed engine has left YOLO unused for YOLO_IDLE_RELEASE_MS. */
+    static boolean parkedYoloIdleExpired(long idleSinceMs, long nowMs) {
+        return idleSinceMs > 0L && nowMs - idleSinceMs >= YOLO_IDLE_RELEASE_MS;
+    }
+
+    private boolean yoloNeedsArmReload() {
+        synchronized (yoloLifecycleLock) {
+            return yoloClosedIdle && yoloDetector == null && !yoloReleased;
+        }
+    }
+
+    /**
+     * Loads an idle-unloaded detector BEFORE enable() takes stateTransitionLock, so the
+     * load never blocks a concurrent disable()/reacquire. Smart mode only (cached config
+     * read; enableLocked re-checks with the latched mode). Returns true when a load was
+     * attempted.
+     */
+    private boolean preloadYoloForArm() {
+        if (active || !aiEnabled || at.greenchili.surfmate.monitor.AccMonitor.isAccOn()
+                || !yoloNeedsArmReload()) return false;
+        try {
+            org.json.JSONObject surv = at.greenchili.surfmate.config.UnifiedConfigManager.getSurveillance();
+            if (surv != null && "continuous".equals(surv.optString("accOffMode", "smart"))) return false;
+        } catch (Throwable ignored) {}
+        long t0 = android.os.SystemClock.elapsedRealtime();
+        reloadYoloDetectorIfPossible();
+        if (yoloDetector != null) {
+            logger.info("YOLO reloaded for arming in "
+                    + (android.os.SystemClock.elapsedRealtime() - t0) + " ms");
+        }
+        return true;
+    }
+
+    /**
+     * Smart-mode arm path, after the mode latch and before active=true / any baseline
+     * seed: the idle-unloaded detector must be back. Loads here only if the pre-lock
+     * load did not run (stale mode cache). A failed reload leaves the existing fail-open
+     * path (kiAusMelden: warning + self-heal reload) in charge, as after a failed cold start.
+     */
+    private void ensureYoloForArm(boolean preloadTried) {
+        synchronized (yoloLifecycleLock) {
+            if (yoloIdleCheck != null) yoloIdleCheck.cancel(false);
+            yoloIdleCheck = null;
+            yoloIdleSinceMs = 0L;
+        }
+        if (continuousMode || !aiEnabled || !yoloNeedsArmReload()) return;
+        if (!preloadTried) {
+            long t0 = android.os.SystemClock.elapsedRealtime();
+            reloadYoloDetectorIfPossible();
+            if (yoloDetector != null) {
+                logger.info("YOLO reloaded for arming in "
+                        + (android.os.SystemClock.elapsedRealtime() - t0) + " ms");
+                return;
+            }
+        }
+        if (yoloDetector == null) {
+            logger.error("YOLO reload before arming failed - fail-open path takes over");
+        }
+    }
+
     /**
      * Publish a motion notification onto the cross-cutting NotificationBus.
      *
@@ -11988,12 +12149,13 @@ public class SurveillanceEngineGpu {
         // second enable() can no longer observe (or mutate) the partially
         // initialized session between entry and the publication at the end.
         // See stateTransitionLock's field doc for the lock-order analysis.
+        final boolean yoloPreloadTried = preloadYoloForArm();
         synchronized (stateTransitionLock) {
-            enableLocked();
+            enableLocked(yoloPreloadTried);
         }
     }
 
-    private void enableLocked() {
+    private void enableLocked(boolean yoloPreloadTried) {
         // Leerlauf sofort beim Parken (0.1.9, #7): Flanken-Merker neu scharf machen, damit der erste
         // Wächter-Takt nach dem Scharfschalten immer einen Abgleich der Kamera-Rate anstößt. Sonst blieb
         // „0 = keine Bewegung“ vom letzten Parken stehen, die erste (gleiche) Flanke fiel aus und die Kamera
@@ -12042,6 +12204,7 @@ public class SurveillanceEngineGpu {
         } catch (Throwable t) {
             continuousMode = false;
         }
+        ensureYoloForArm(yoloPreloadTried);
 
         if (continuousMode) {
             // Plain rolling 4-cam recording: skip motion + YOLO + baseline
@@ -12305,6 +12468,15 @@ public class SurveillanceEngineGpu {
     }
 
     private void disableLocked() {
+        synchronized (yoloLifecycleLock) {
+            // A real disarm, or the first stamp; a repeated disable() keeps the window.
+            if (active || yoloIdleSinceMs == 0L) {
+                yoloIdleSinceMs = android.os.SystemClock.elapsedRealtime();
+            }
+        }
+        // ACC-on disarm: drop YOLO scratch within a minute, unload it after the drive
+        // delay (upstream #1401). Parked disarm: unload it after the same delay (#1501).
+        scheduleYoloIdleCheck(at.greenchili.surfmate.monitor.AccMonitor.isAccOn() ? 0 : YOLO_IDLE_RELEASE_MS);
         // Sentry disarmed → publish surveillanceArmed=off (before the continuous-mode
         // early return so both modes emit it). try/catch — never blocks teardown.
         try {
@@ -13290,9 +13462,14 @@ public class SurveillanceEngineGpu {
         latestMosaicJpeg = null;
 
         // Clean up YOLO detector
-        if (yoloDetector != null) {
-            yoloDetector.close();
-            yoloDetector = null;
+        synchronized (yoloLifecycleLock) {
+            yoloReleased = true;
+            if (yoloIdleCheck != null) yoloIdleCheck.cancel(false);
+            yoloIdleCheck = null;
+            if (yoloDetector != null) {
+                yoloDetector.close();
+                yoloDetector = null;
+            }
         }
 
         currentFrame = null;

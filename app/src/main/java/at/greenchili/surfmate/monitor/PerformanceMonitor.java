@@ -1,9 +1,9 @@
 package at.greenchili.surfmate.monitor;
 
-import android.app.ActivityManager;
 import android.content.Context;
 import android.os.Debug;
 import android.os.Process;
+import android.os.SystemClock;
 
 import at.greenchili.surfmate.logging.DaemonLogger;
 
@@ -53,9 +53,7 @@ public class PerformanceMonitor {
     private static final long CLIENT_TIMEOUT_MS = 10_000;  // 10 seconds heartbeat timeout
     private static final long CLEANUP_INTERVAL_MS = 5_000;  // Check for stale clients every 5s
     
-    // Context
-    private Context context;
-    private ActivityManager activityManager;
+    // Process identity
     private int pid;
     private int uid;
     
@@ -65,8 +63,9 @@ public class PerformanceMonitor {
     
     // CPU tracking
     private long lastCpuTime = 0;
-    private long lastAppCpuTime = 0;
-    private long lastCpuTimeForApp = 0;  // Tracks CPU time baseline for app CPU calculation
+    private long lastAppCpuTime = -1;
+    private long lastCpuTimeForApp = 0;
+    private long lastIdleTimeForApp = 0;
     private long lastIdleTime = 0;
 
     // GPU busy tracking — kgsl exposes "busy total" cumulative ticks on most
@@ -106,6 +105,7 @@ public class PerformanceMonitor {
     private final Object samplingLock = new Object();
     
     // SOTA: Client connection tracking for on-demand polling
+    // Last heartbeat in elapsed realtime milliseconds, not epoch time.
     private final java.util.concurrent.ConcurrentHashMap<String, Long> activeClients = new java.util.concurrent.ConcurrentHashMap<>();
     private ScheduledExecutorService clientCleanupScheduler;
     
@@ -125,10 +125,6 @@ public class PerformanceMonitor {
     // ==================== LIFECYCLE ====================
     
     public void init(Context context) {
-        this.context = context;
-        if (context != null) {
-            this.activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
-        }
         this.pid = Process.myPid();
         this.uid = Process.myUid();
         logger.info("PerformanceMonitor initialized (PID: " + pid + ", UID: " + uid + ")");
@@ -178,7 +174,7 @@ public class PerformanceMonitor {
         }
         
         boolean wasEmpty = activeClients.isEmpty();
-        activeClients.put(clientId, System.currentTimeMillis());
+        activeClients.put(clientId, SystemClock.elapsedRealtime());
         
         logger.debug("Client connected: " + clientId + " (total: " + activeClients.size() + ")");
         
@@ -196,7 +192,7 @@ public class PerformanceMonitor {
      */
     public void clientHeartbeat(String clientId) {
         if (clientId != null && activeClients.containsKey(clientId)) {
-            activeClients.put(clientId, System.currentTimeMillis());
+            activeClients.put(clientId, SystemClock.elapsedRealtime());
         } else if (clientId != null) {
             // New client via heartbeat - register it
             clientConnected(clientId);
@@ -253,7 +249,7 @@ public class PerformanceMonitor {
      * Remove clients that haven't sent a heartbeat within the timeout period.
      */
     private void cleanupStaleClients() {
-        long now = System.currentTimeMillis();
+        long now = SystemClock.elapsedRealtime();
         java.util.List<String> staleClients = new java.util.ArrayList<>();
         
         for (java.util.Map.Entry<String, Long> entry : activeClients.entrySet()) {
@@ -300,8 +296,9 @@ public class PerformanceMonitor {
                 // Jiffy-Differenzen gelten nur innerhalb einer Sitzung; nie über die Pause mitteln.
                 lastCpuTime = 0;
                 lastIdleTime = 0;
-                lastAppCpuTime = 0;
+                lastAppCpuTime = -1;
                 lastCpuTimeForApp = 0;
+                lastIdleTimeForApp = 0;
                 lastGpuBusy = -1;
                 lastGpuTotal = -1;
                 sampledEpoch = epoch;
@@ -365,7 +362,7 @@ public class PerformanceMonitor {
                     long idleDelta = totalIdle - lastIdleTime;
                     
                     if (cpuDelta > 0) {
-                        snapshot.cpuUsagePercent = 100.0 * (cpuDelta - idleDelta) / cpuDelta;
+                        snapshot.cpuUsagePercent = cpuUsageForDelta(cpuDelta, idleDelta);
                     }
                 }
                 
@@ -386,52 +383,32 @@ public class PerformanceMonitor {
                     long stime = Long.parseLong(parts[14]);
                     long appCpuTime = utime + stime;
                     
-                    if (lastAppCpuTime > 0 && lastCpuTime > 0) {
-                        long appDelta = appCpuTime - lastAppCpuTime;
-                        long cpuDelta = lastCpuTime - lastCpuTimeForApp;
-
-                        if (cpuDelta > 0) {
-                            // TOP-STYLE app CPU %: 100% = one fully-busy core,
-                            // ceiling = numCores × 100 (e.g. 800% on 8 cores).
-                            // This matches what `top`/Android profilers report
-                            // in their per-process %CPU column, so the dashboard
-                            // and a live `top` agree.
-                            //
-                            // cpuDelta is the AGGREGATE /proc/stat jiffy delta
-                            // (summed across all cores), so appDelta/cpuDelta is
-                            // the WHOLE-DEVICE fraction (0..1). Multiplying by
-                            // numCores rescales it to per-core units.
-                            //
-                            // THE ORIGINAL BUG was NOT this multiply — it was the
-                            // clamp below comparing this per-core number against
-                            // cpuUsagePercent (a whole-device 0..100 value).
-                            // 37%-per-core clamped against an 80%-whole-device
-                            // system reading collapsed to ≈system%. The fix is to
-                            // clamp in MATCHING units: app-per-core must be ≤
-                            // system-per-core (= cpuUsagePercent × numCores), the
-                            // honest sanity bound. It only corrects sampling skew
-                            // between the two separate /proc reads.
-                            int numCores = Runtime.getRuntime().availableProcessors();
-                            snapshot.appCpuUsagePercent = 100.0 * appDelta / cpuDelta * numCores;
-                            double systemPerCore = snapshot.cpuUsagePercent * numCores;
-                            snapshot.appCpuUsagePercent = Math.min(systemPerCore,
-                                Math.max(0.0, snapshot.appCpuUsagePercent));
-                        }
+                    if (lastAppCpuTime >= 0 && lastCpuTimeForApp > 0) {
+                        // All three deltas must cover the same interval, even if a
+                        // previous process-stat read failed while system CPU succeeded.
+                        snapshot.appCpuUsagePercent = appCpuUsageForDeltas(
+                                appCpuTime - lastAppCpuTime,
+                                lastCpuTime - lastCpuTimeForApp,
+                                lastIdleTime - lastIdleTimeForApp,
+                                Runtime.getRuntime().availableProcessors());
                     }
                     lastAppCpuTime = appCpuTime;
                     lastCpuTimeForApp = lastCpuTime;
+                    lastIdleTimeForApp = lastIdleTime;
                 }
             }
             
-            // CPU frequency (current + static hardware max, for throttle detection)
-            snapshot.cpuFreqMhz = readCpuFrequency();
-            snapshot.cpuMaxFreqMhz = readCpuMaxFrequency();
-
-            // CPU temperature
-            snapshot.cpuTempCelsius = readCpuTemperature();
-            
         } catch (Exception e) {
             logger.debug("CPU metrics error: " + e.getMessage());
+        }
+
+        // Sysfs telemetry remains useful if either procfs CPU-stat read failed.
+        try {
+            snapshot.cpuFreqMhz = readCpuFrequency();
+            snapshot.cpuMaxFreqMhz = readCpuMaxFrequency();
+            snapshot.cpuTempCelsius = readCpuTemperature();
+        } catch (Exception e) {
+            logger.debug("CPU sysfs metrics error: " + e.getMessage());
         }
     }
 
@@ -462,17 +439,25 @@ public class PerformanceMonitor {
             snapshot.memUsedMb = (memTotal - memAvailable) / 1024.0;
             snapshot.memUsagePercent = 100.0 * (memTotal - memAvailable) / memTotal;
             
-            // App memory via Debug API
-            Debug.MemoryInfo memInfo = new Debug.MemoryInfo();
-            Debug.getMemoryInfo(memInfo);
-            
-            snapshot.appMemoryMb = memInfo.getTotalPss() / 1024.0;  // PSS in KB -> MB
-            snapshot.appNativeHeapMb = Debug.getNativeHeapAllocatedSize() / (1024.0 * 1024.0);
-            snapshot.appJavaHeapMb = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024.0 * 1024.0);
-            
         } catch (Exception e) {
             logger.debug("Memory metrics error: " + e.getMessage());
         }
+
+        // App memory does not depend on the system meminfo file being readable.
+        try {
+            Debug.MemoryInfo memInfo = new Debug.MemoryInfo();
+            Debug.getMemoryInfo(memInfo);
+            snapshot.appMemoryMb = memInfo.getTotalPss() / 1024.0;  // PSS in KB -> MB
+        } catch (Exception e) {
+            logger.debug("App PSS metrics error: " + e.getMessage());
+        }
+        try {
+            snapshot.appNativeHeapMb = Debug.getNativeHeapAllocatedSize() / (1024.0 * 1024.0);
+        } catch (Exception e) {
+            logger.debug("Native heap metrics error: " + e.getMessage());
+        }
+        Runtime runtime = Runtime.getRuntime();
+        snapshot.appJavaHeapMb = (runtime.totalMemory() - runtime.freeMemory()) / (1024.0 * 1024.0);
     }
     
     private void collectGpuMetrics(PerformanceSnapshot snapshot) {
@@ -484,35 +469,7 @@ public class PerformanceMonitor {
             if (devfreqDir.exists() && devfreqDir.isDirectory()) {
                 java.io.File[] devices = devfreqDir.listFiles();
                 if (devices != null) {
-                    for (java.io.File device : devices) {
-                        String name = device.getName().toLowerCase();
-                        if (name.contains("kgsl") ||   // Adreno (Qualcomm)
-                            name.contains("mali") ||   // Mali (ARM)
-                            name.contains("gpu")  ||   // Generic
-                            name.contains("g3d")) {    // PowerVR/Other
-
-                            long freq = readLongFromFile(new java.io.File(device, "cur_freq"));
-                            if (freq > 0) {
-                                snapshot.gpuFreqMhz = normalizeFrequency(freq);
-                            }
-
-                            long load = readLongFromFile(new java.io.File(device, "load"));
-                            if (load >= 0 && load <= 100) {
-                                snapshot.gpuUsagePercent = load;
-                                snapshot.gpuUsageSource = "devfreq_load";
-                                break;
-                            }
-
-                            long busyPercent = readLongFromFile(new java.io.File(device, "gpu_busy_percentage"));
-                            if (busyPercent >= 0 && busyPercent <= 100) {
-                                snapshot.gpuUsagePercent = busyPercent;
-                                snapshot.gpuUsageSource = "devfreq_load";
-                                break;
-                            }
-
-                            if (snapshot.gpuFreqMhz > 0) break;
-                        }
-                    }
+                    collectDevfreqMetrics(devices, snapshot);
                 }
             }
 
@@ -603,6 +560,48 @@ public class PerformanceMonitor {
         }
     }
     
+    /** TOP-style process CPU percentage, bounded by system busy time over the same interval. */
+    static double appCpuUsageForDeltas(long appDelta, long totalDelta, long idleDelta, int cores) {
+        if (totalDelta <= 0 || appDelta <= 0) return 0.0;
+        double processPercent = 100.0 * appDelta / totalDelta * cores;
+        return Math.min(processPercent, cpuUsageForDelta(totalDelta, idleDelta) * cores);
+    }
+
+    /**
+     * Prefer a measured load over a frequency-only devfreq candidate (upstream #1710).
+     * Before, the first GPU-like device with only a clock ended the scan, and a later
+     * device with a real load was never read.
+     */
+    static void collectDevfreqMetrics(java.io.File[] devices, PerformanceSnapshot snapshot) {
+        for (java.io.File device : devices) {
+            String name = device.getName().toLowerCase(java.util.Locale.ROOT);
+            if (!name.contains("kgsl") && !name.contains("mali")
+                    && !name.contains("gpu") && !name.contains("g3d")) continue;
+            long freq = readLongFromFile(new java.io.File(device, "cur_freq"));
+            long load = readLongFromFile(new java.io.File(device, "load"));
+            if (load < 0 || load > 100) {
+                load = readLongFromFile(new java.io.File(device, "gpu_busy_percentage"));
+            }
+            if (load >= 0 && load <= 100) {
+                // A measured load wins. Keep its frequency when available.
+                if (freq > 0) snapshot.gpuFreqMhz = normalizeFrequency(freq);
+                snapshot.gpuUsagePercent = load;
+                snapshot.gpuUsageSource = "devfreq_load";
+                return;
+            }
+            if (freq > 0 && snapshot.gpuFreqMhz == 0) {
+                snapshot.gpuFreqMhz = normalizeFrequency(freq);
+            }
+        }
+    }
+
+    /** Keep the reported load in range even when kernel idle/iowait counters regress. */
+    static double cpuUsageForDelta(long totalDelta, long idleDelta) {
+        if (totalDelta <= 0) return 0.0;
+        return Math.max(0.0, Math.min(100.0,
+                100.0 * (totalDelta - (double) idleDelta) / totalDelta));
+    }
+
     /**
      * Read GPU max frequency for load estimation. Returns 650 MHz as a
      * conservative Adreno default if no sysfs path resolves.
@@ -690,7 +689,7 @@ public class PerformanceMonitor {
     /**
      * Normalize frequency to MHz - handles Hz, KHz, MHz inputs
      */
-    private double normalizeFrequency(long val) {
+    private static double normalizeFrequency(long val) {
         if (val > 1_000_000) return val / 1_000_000.0;  // Hz -> MHz
         if (val > 1_000) return val / 1_000.0;          // KHz -> MHz
         return val;                                      // Already MHz
@@ -699,7 +698,7 @@ public class PerformanceMonitor {
     /**
      * Robust single-line file reader - strips non-numeric chars for parsing
      */
-    private long readLongFromFile(java.io.File file) {
+    private static long readLongFromFile(java.io.File file) {
         if (!file.exists() || !file.canRead()) return -1;
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line = br.readLine();
@@ -719,7 +718,6 @@ public class PerformanceMonitor {
             snapshot.threadCount = Thread.activeCount();
             
             // GC stats
-            Runtime runtime = Runtime.getRuntime();
             snapshot.gcCount = 0;  // Would need to track via GC callbacks
             
             // File descriptors

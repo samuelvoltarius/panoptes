@@ -236,6 +236,37 @@ tasks.register("downloadFastCam") {
 }
 
 
+// 0.1.43.23 Wächter: Unit-Tests dürfen kein Android-Wurzelverzeichnis /storage auf dem Testlaufwerk anlegen.
+// Unter Windows landet ein mkdirs("/storage/emulated/0/...") (etwa über StorageManager.getInstance()) im
+// Wurzelverzeichnis des Laufwerks, danach löst VolumeAliasTest seine Pfade dorthin auf und wird rot.
+// storageWurzelWaechter läuft nach jedem Unit-Testlauf, auch wenn Tests rot sind (finalizedBy), und schlägt
+// fehl, wenn der Ordner vorher fehlte und nachher da ist. Lag er schon vorher da, gibt es nur eine Warnung.
+// Am App-Code ändert das nichts.
+val storageWurzel: File = projectDir.toPath().root.resolve("storage").toFile()
+val storageVorTestlauf = mutableMapOf<String, Boolean>()
+val storageWurzelWaechter = tasks.register("storageWurzelWaechter") {
+    description = "Schlägt fehl, wenn ein Unit-Test /storage im Wurzelverzeichnis des Testlaufwerks angelegt hat"
+    doLast {
+        val neu = storageVorTestlauf.filterValues { vorher: Boolean -> !vorher }.keys
+        if (neu.isNotEmpty() && storageWurzel.exists()) {
+            throw GradleException(
+                "Ein Unit-Test (${neu.joinToString()}) hat ${storageWurzel} angelegt (Android-Pfad /storage auf " +
+                    "dem Testlaufwerk). Den Test so ändern, dass er nicht den echten StorageManager-Singleton baut " +
+                    "(Muster: testutil.StorageManagerAttrappe).")
+        }
+    }
+}
+tasks.withType<Test>().configureEach {
+    doFirst {
+        val vorher = storageWurzel.exists()
+        storageVorTestlauf[name] = vorher
+        if (vorher) {
+            logger.warn("WARNUNG: ${storageWurzel} liegt schon vor dem Testlauf da; VolumeAliasTest kann deshalb rot werden.")
+        }
+    }
+    finalizedBy(storageWurzelWaechter)
+}
+
 // Task to extract web assets to /data/local/tmp/web on device
 // Run: ./gradlew :app:extractWebAssets
 tasks.register("extractWebAssets") {
@@ -317,8 +348,8 @@ android {
         // value (e.g. `-PsurfmateVersionName=27.4 -PsurfmateVersionCode=12`)
         // without a source edit per release; the defaults track the current
         // rolling head so a plain local build is still accurate.
-        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 106
-        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.22"
+        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 107
+        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.23"
         // The public release identity is separate from Android's versionName:
         // versionName intentionally stays semver-only for compatibility, while
         // users must still be able to distinguish stable and test artifacts.
@@ -628,11 +659,15 @@ dependencies {
     // producing 200–300 ms eglSwapBuffers stalls during recording. CPU
     // inference is the only physical bypass for the bandwidth contention.
     // See YoloDetector.kt for the full mechanism comment.
-    implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
+    // Upstream #1473: LiteRT 1.x is the same runtime under its new coordinates (package
+    // org.tensorflow.lite unchanged, also for the OCR in parking/signage). From this line on,
+    // XNNPACK also runs convolutions with INT8 weights and float activations, which is what
+    // the shipped yolo26n is made of (DiLink 3.0: 93-98 % instead of 182-190 % of one core).
+    implementation("com.google.ai.edge.litert:litert:1.4.2")
+    implementation("com.google.ai.edge.litert:litert-support:1.4.2")
     
-    // OkHttp for Telegram HTTP client with proxy support
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // OkHttp for Telegram HTTP client with proxy support (0.1.43.23, upstream #1515: 4.12.1, Zertifikats-Sperrliste)
+    implementation("com.squareup.okhttp3:okhttp:4.12.1")
     
     // Encrypted SharedPreferences for secure token/owner storage
     implementation("androidx.security:security-crypto:1.1.0-alpha06")

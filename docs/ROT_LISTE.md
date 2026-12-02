@@ -3,7 +3,7 @@
 Diese Liste gehört zu den Release-Notizen („So wurde geprüft“). Sie nennt die Tests, die beim Freigabestand
 fehlschlagen, und warum. Maßstab für eine Freigabe ist: kein Test ist neu rot gegenüber dem Vorgänger.
 
-## Stand 0.1.43.22
+## Stand 0.1.43.23
 
 | Bereich | Rot | Übersprungen |
 |---|---:|---:|
@@ -15,6 +15,7 @@ unter Windows), und meldet sich deshalb ab statt rot zu werden. Auf Linux und An
 
 ## Verlauf
 
+- 0.1.43.23: 6213 Tests in der App (88 neu: 44 aus Sicherheit, 44 aus Aufnahme, Speicher und KI) und 342 im Launcher, keiner rot. Übersprungen sind wieder 24 (Windows). Ein Zwischenstand war unter Windows bei `storage.VolumeAliasTest` rot: `RecordingsIndexLostIndexEntryTest` und `RecordingsIndexVolumeMutationTest` bauten über `RecordingsIndex.upsert` den echten `StorageManager`, der `/storage/emulated/0/Panoptes/…` im Wurzelverzeichnis des Testlaufwerks anlegte. Beide setzen jetzt `testutil.StorageManagerAttrappe` ein, und der Gradle-Wächter `:app:storageWurzelWaechter` lässt jeden künftigen Fall fehlschlagen. Am App-Code liegt es nicht. Der Launcher ist unverändert (0.1.43.12).
 - 0.1.43.22: 6125 Tests in der App (74 neu: 26 aus Sicherheit, 27 aus Automationen und Lüfter, 21 aus Kamera und Wächter) und 342 im Launcher, keiner rot. Übersprungen sind wieder 24 (Windows), wie in 0.1.43.21. Der Launcher ist unverändert (0.1.43.12).
 - 0.1.43.21: 6051 Tests in der App (58 neu: 46 aus HA-API mit Extras, 12 aus Daemon) und 342 im Launcher, keiner rot. Übersprungen sind wieder 24 (Windows), wie in 0.1.43.20. Der Launcher ist unverändert (0.1.43.12).
 - 0.1.43.20: 5993 Tests in der App (121 neu) und 342 im Launcher, keiner rot. Übersprungen sind wieder 24 (Windows), wie in 0.1.43.19. Der Launcher ist unverändert (0.1.43.12).

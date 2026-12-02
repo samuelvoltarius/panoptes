@@ -103,14 +103,14 @@ contained three files derived from [FAST_CAM_CAPTURE](https://github.com/frances
 |-----------|----------|---------|
 | OpenCV | https://github.com/opencv/opencv | Apache-2.0 |
 | OpenH264 | https://github.com/cisco/openh264 | BSD-2-Clause |
-| TensorFlow Lite | https://github.com/tensorflow/tensorflow | Apache-2.0 |
+| LiteRT (formerly TensorFlow Lite; `libtensorflowlite_jni.so`, from `com.google.ai.edge.litert:litert`, since 0.1.43.23) | https://github.com/google-ai-edge/LiteRT | Apache-2.0 |
 | Vosk (`libvosk.so`, from `com.alphacephei:vosk-android`) | https://github.com/alphacep/vosk-api | Apache-2.0; bundles Kaldi (Apache-2.0), OpenFst (Apache-2.0), OpenBLAS (BSD-3-Clause) |
 | JNA (`libjnidispatch.so`, from `net.java.dev.jna:jna`) | https://github.com/java-native-access/jna | dual-licensed LGPL-2.1-or-later / Apache-2.0 – **used under Apache-2.0** |
 
 ## Java/Kotlin libraries (Gradle dependencies)
 
 Including AndroidX and Material Components (Apache-2.0), MapLibre Native Android (BSD-2-Clause),
-dadb (Apache-2.0), OkHttp (Apache-2.0), ZXing (Apache-2.0), TensorFlow Lite Java (Apache-2.0),
+dadb (Apache-2.0), OkHttp (Apache-2.0), ZXing (Apache-2.0), LiteRT Java and LiteRT Support, formerly TensorFlow Lite (Apache-2.0),
 Eclipse Paho MQTT (EPL-2.0 / EDL-1.0), H2 Database (MPL-2.0 / EPL-1.0), Java-WebSocket (MIT), Vosk (Apache-2.0)
 and JNA (used under Apache-2.0).
 The exact list and versions are in `app/build.gradle.kts` and `gradle/libs.versions.toml`.

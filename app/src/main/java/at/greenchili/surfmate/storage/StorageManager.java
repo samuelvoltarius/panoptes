@@ -17,6 +17,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -70,24 +71,24 @@ public class StorageManager {
         if (useDaemonLogger && daemonLogger != null) {
             daemonLogger.info(msg);
         } else {
-            Log.i(TAG, msg);
-        }
+            try { Log.i(TAG, msg); } catch (RuntimeException ignored) {}
+}
     }
     
     private static void logWarn(String msg) {
         if (useDaemonLogger && daemonLogger != null) {
             daemonLogger.warn(msg);
         } else {
-            Log.w(TAG, msg);
-        }
+            try { Log.w(TAG, msg); } catch (RuntimeException ignored) {}
+}
     }
     
     private static void logError(String msg) {
         if (useDaemonLogger && daemonLogger != null) {
             daemonLogger.error(msg);
         } else {
-            Log.e(TAG, msg);
-        }
+            try { Log.e(TAG, msg); } catch (RuntimeException ignored) {}
+}
     }
 
     /**
@@ -121,8 +122,8 @@ public class StorageManager {
         if (useDaemonLogger && daemonLogger != null) {
             daemonLogger.debug(msg);
         } else {
-            Log.d(TAG, msg);
-        }
+            try { Log.d(TAG, msg); } catch (RuntimeException ignored) {}
+}
     }
 
     /** Result of {@link #readProcessLinesBounded}: drained output lines,
@@ -589,6 +590,49 @@ public class StorageManager {
             t.setPriority(Thread.MIN_PRIORITY);
             return t;
         });
+
+    // 0.1.43.23 (Upstream OverDrive #881, MIT): Alle MediaScanner-Indizierungen (Start-Nachlauf und
+    // onFileSaved) laufen hier, ein Befehl nach dem anderen: `am broadcast` hält einen system_server-
+    // Binder-Thread, bis der Empfänger fertig ist. Ungewartete Schübe erschöpfen den Binder-Pool.
+    private final java.util.concurrent.ExecutorService mediaScanExecutor =
+        Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(() -> {
+                try {
+                    android.os.Process.setThreadPriority(
+                            android.os.Process.THREAD_PRIORITY_BACKGROUND);
+                } catch (Throwable ignored) {}
+                r.run();
+            }, "StorageMediaScan");
+            t.setDaemon(true);
+            t.setPriority(Thread.MIN_PRIORITY);
+            return t;
+        });
+    private final Object broadcastMarkerLock = new Object();
+    private volatile long lastBroadcastTimestampCache = 0L;
+
+    interface ScanProcessStarter {
+        Process start(String[] command) throws java.io.IOException;
+    }
+
+    private static final ScanProcessStarter DEFAULT_SCAN_PROCESS_STARTER =
+        command -> new ProcessBuilder(command).redirectErrorStream(true).start();
+
+    interface MediaScanAction {
+        boolean scan(File file);
+    }
+
+    interface WatermarkCheckpoint {
+        void accept(long timestampMs);
+    }
+
+    private void enqueueMediaScan(Runnable task) {
+        if (task == null || mediaScanExecutor.isShutdown()) return;
+        try {
+            mediaScanExecutor.execute(task);
+        } catch (RejectedExecutionException ignored) {
+            // shutdown race: media indexing is best-effort
+        }
+    }
 
     // Deferred-cleanup queue: when a save event fires while encoder is mid-
     // write, instead of running the delete burst we mark the directory as
@@ -4067,96 +4111,197 @@ public class StorageManager {
         makeFilesReadable(proximityDir);
         makeFilesReadable(tripsDir);
         
-        // SOTA: Incremental MediaScanner broadcast — only broadcast files created
-        // since the last successful broadcast. Uses a marker file to track the
-        // timestamp of the last full scan. On first run (no marker), broadcasts
-        // everything once, then subsequent startups only broadcast new files.
-        //
-        // Additionally, broadcasts are throttled (50ms between each shell exec)
-        // to avoid saturating the I/O bus during camera pipeline startup.
-        // The old approach spawned 2 shell processes per file × hundreds of files
-        // = hundreds of concurrent process forks competing with the GPU pipeline.
-        new Thread(() -> {
+        // 0.1.43.23 (#881): Incremental MediaScanner catch-up on mediaScanExecutor: the newest files
+        // since the watermark, capped, one bounded command at a time.
+        enqueueMediaScan(() -> {
             long lastScanTimestamp = loadLastBroadcastTimestamp();
             long scanStartTime = System.currentTimeMillis();
-            
-            int count = 0;
-            count += broadcastFilesSince(recordingsDir, lastScanTimestamp);
-            count += broadcastFilesSince(surveillanceDir, lastScanTimestamp);
-            count += broadcastFilesSince(proximityDir, lastScanTimestamp);
-            
-            saveLastBroadcastTimestamp(scanStartTime);
-            
-            if (count > 0) {
-                logInfo("MediaScanner broadcast complete: " + count + " new files indexed");
-            } else {
-                logDebug("MediaScanner: no new files to broadcast since last scan");
+
+            List<File> pending = selectStartupMediaScanBatch(
+                    java.util.Arrays.asList(recordingsDir, surveillanceDir, proximityDir),
+                    lastScanTimestamp,
+                    scanStartTime,
+                    MAX_STARTUP_MEDIA_SCAN_FILES,
+                    STARTUP_MISSING_MARKER_WINDOW_MS);
+
+            int count = broadcastStartupBatch(
+                    pending,
+                    this::broadcastFile,
+                    this::saveLastBroadcastTimestampIfNewer,
+                    BROADCAST_THROTTLE_MS,
+                    MAX_CONSECUTIVE_SCAN_TIMEOUTS);
+
+            if (count >= 0) {
+                saveLastBroadcastTimestampIfNewer(scanStartTime);
+                if (count > 0) {
+                    logInfo("MediaScanner broadcast complete: " + count + " new files indexed");
+                } else {
+                    logDebug("MediaScanner: no new files to broadcast since last scan");
+                }
             }
-        }, "MediaScannerBroadcast").start();
+        });
     }
-    
+
     /** Marker file that stores the epoch millis of the last successful broadcast scan. */
     private static final String BROADCAST_MARKER_FILE = at.greenchili.surfmate.util.DaemonStorage.rebase("/data/user_de/0/com.android.shell/surfmate/surfmate_last_mediascan");
-    
-    /** Throttle delay between individual file broadcasts (ms). */
+
+    /** Throttle delay between serialized file scans (ms). */
     private static final long BROADCAST_THROTTLE_MS = 50;
-    
+    static final long MEDIA_SCAN_EXEC_TIMEOUT_MS = 5_000L;
+    static final int MAX_STARTUP_MEDIA_SCAN_FILES = 50;
+    static final long STARTUP_MISSING_MARKER_WINDOW_MS = 24L * 60L * 60L * 1000L;
+    static final int MAX_CONSECUTIVE_SCAN_TIMEOUTS = 2;
+
     /**
      * Load the timestamp of the last successful MediaScanner broadcast.
-     * Returns 0 if no marker exists (first run — will broadcast everything).
+     * Returns 0 if no marker exists (first run — bounded by the missing-marker window).
      */
     private long loadLastBroadcastTimestamp() {
-        try {
-            File marker = new File(BROADCAST_MARKER_FILE);
-            if (marker.exists()) {
-                String content = new java.util.Scanner(marker).useDelimiter("\\A").next().trim();
-                return Long.parseLong(content);
-            }
-        } catch (Exception e) {
-            logDebug("No broadcast marker found, will do full scan");
+        synchronized (broadcastMarkerLock) {
+            return loadLastBroadcastTimestampLocked();
         }
-        return 0;
     }
-    
-    /**
-     * Save the timestamp of the current broadcast scan.
-     */
-    private void saveLastBroadcastTimestamp(long timestamp) {
-        try {
-            java.io.FileWriter fw = new java.io.FileWriter(BROADCAST_MARKER_FILE);
-            fw.write(String.valueOf(timestamp));
-            fw.close();
+
+    private long loadLastBroadcastTimestampLocked() {
+        long parsed = readTimestampMarker(new File(BROADCAST_MARKER_FILE));
+        if (parsed == 0L) {
+            logDebug("No broadcast marker found, will run bounded catch-up scan");
+        }
+        return parsed;
+    }
+
+    static long readTimestampMarker(File marker) {
+        if (marker == null || !marker.isFile()) return 0L;
+        try (java.util.Scanner scanner = new java.util.Scanner(marker)) {
+            if (!scanner.useDelimiter("\\A").hasNext()) return 0L;
+            String content = scanner.next().trim();
+            return content.isEmpty() ? 0L : Math.max(0L, Long.parseLong(content));
+        } catch (Exception e) {
+            return 0L;
+        }
+    }
+
+    static boolean writeTimestampMarkerIfNewer(File marker, long candidateTimestamp) {
+        if (marker == null || candidateTimestamp <= 0L) return false;
+        if (candidateTimestamp <= readTimestampMarker(marker)) return false;
+        try (java.io.Writer fw = new java.io.OutputStreamWriter(
+                new java.io.FileOutputStream(marker), java.nio.charset.StandardCharsets.UTF_8)) {
+            fw.write(String.valueOf(candidateTimestamp));
+            return true;
         } catch (Exception e) {
             logWarn("Failed to save broadcast marker: " + e.getMessage());
+            return false;
         }
     }
-    
+
+    /** Advances the watermark monotonically so files already indexed are not re-broadcast at the next start. */
+    private void saveLastBroadcastTimestampIfNewer(long timestamp) {
+        if (timestamp <= 0L) return;
+        synchronized (broadcastMarkerLock) {
+            if (lastBroadcastTimestampCache == 0L) {
+                lastBroadcastTimestampCache = loadLastBroadcastTimestampLocked();
+            }
+            if (timestamp <= lastBroadcastTimestampCache) return;
+            if (writeTimestampMarkerIfNewer(new File(BROADCAST_MARKER_FILE), timestamp)) {
+                lastBroadcastTimestampCache = timestamp;
+            }
+        }
+    }
+
     /**
-     * Broadcast only files modified after the given timestamp.
-     * Throttled to avoid I/O contention with the GPU pipeline.
-     * @return number of files broadcast
+     * Up to {@code maxFiles} of the newest {@code .mp4} files in {@code dirs} modified after the
+     * watermark (or within {@code missingMarkerWindowMs} when there is none), oldest first.
      */
-    private int broadcastFilesSince(File dir, long sinceTimestamp) {
-        if (dir == null || !dir.exists()) return 0;
-        
-        File[] files = dir.listFiles((d, name) -> name.endsWith(".mp4"));
-        if (files == null || files.length == 0) return 0;
-        
-        int count = 0;
-        for (File f : files) {
-            if (f.lastModified() > sinceTimestamp) {
-                broadcastFile(f);
-                count++;
-                
-                // Throttle: yield between broadcasts to avoid saturating I/O
-                if (count % 5 == 0) {
-                    try { Thread.sleep(BROADCAST_THROTTLE_MS); } catch (InterruptedException e) { break; }
+    static List<File> selectStartupMediaScanBatch(
+            List<File> dirs,
+            long lastScanTimestamp,
+            long scanStartTimeMs,
+            int maxFiles,
+            long missingMarkerWindowMs) {
+        List<File> eligible = new ArrayList<>();
+        if (dirs == null || maxFiles <= 0) return eligible;
+
+        long cutoff = (lastScanTimestamp > 0L)
+                ? lastScanTimestamp
+                : Math.max(0L, scanStartTimeMs - Math.max(0L, missingMarkerWindowMs));
+
+        final java.util.Map<File, Long> mtimes = new java.util.HashMap<>();
+        for (File dir : dirs) {
+            if (dir == null || !dir.exists()) continue;
+            File[] files = dir.listFiles((d, name) -> name.endsWith(".mp4"));
+            if (files == null || files.length == 0) continue;
+            for (File f : files) {
+                if (f == null) continue;
+                long mtime = f.lastModified();
+                if (mtime > cutoff && f.isFile()) {
+                    eligible.add(f);
+                    mtimes.put(f, mtime);
                 }
             }
         }
-        return count;
+        if (eligible.isEmpty()) return eligible;
+
+        // One stat per file above; oldest-to-newest so checkpoints only move forward.
+        eligible.sort((a, b) -> Long.compare(mtimes.get(b), mtimes.get(a)));
+        List<File> batch = eligible.size() > maxFiles
+                ? new ArrayList<>(eligible.subList(0, maxFiles))
+                : eligible;
+        Collections.reverse(batch);
+        return batch;
     }
-    
+
+    /**
+     * Scans {@code batch} in order, checkpointing the watermark every 5 indexed files.
+     * @return files indexed, or -1 after {@code maxConsecutiveTimeouts} failures in a row
+     */
+    static int broadcastStartupBatch(
+            List<File> batch,
+            MediaScanAction scanAction,
+            WatermarkCheckpoint checkpoint,
+            long throttleMs,
+            int maxConsecutiveTimeouts) {
+        if (batch == null || batch.isEmpty() || scanAction == null) return 0;
+
+        int indexed = 0;
+        int consecutiveTimeouts = 0;
+        for (int i = 0; i < batch.size(); i++) {
+            File f = batch.get(i);
+            if (i > 0 && throttleMs > 0L) {
+                try {
+                    Thread.sleep(throttleMs);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return -1;
+                }
+            }
+
+            boolean ok = false;
+            try {
+                ok = scanAction.scan(f);
+            } catch (Exception e) {
+                logWarn("Startup scan failed for " + f.getName() + ": " + e.getMessage());
+            }
+
+            if (ok) {
+                consecutiveTimeouts = 0;
+                indexed++;
+                if (checkpoint != null && indexed % 5 == 0) {
+                    long mtime = f.lastModified();
+                    if (mtime > 0L) checkpoint.accept(mtime);
+                }
+            } else {
+                consecutiveTimeouts++;
+                if (maxConsecutiveTimeouts > 0 && consecutiveTimeouts >= maxConsecutiveTimeouts) {
+                    logWarn("MediaScanner startup catch-up aborted after "
+                            + consecutiveTimeouts + " consecutive timeouts ("
+                            + indexed + "/" + batch.size() + " indexed)");
+                    return -1;
+                }
+            }
+        }
+        return indexed;
+    }
+
     // ==================== Limit Getters/Setters ====================
     
     public long getRecordingsLimitMb() {
@@ -8766,33 +8911,108 @@ public class StorageManager {
      * - `content insert` directly inserts into MediaStore for cross-UID visibility
      *   (needed for the UI app running as a different UID).
      */
-    private void broadcastFile(File file) {
-        if (file == null || !file.exists()) return;
-        
+    private boolean broadcastFile(File file) {
+        return broadcastFile(file, android.os.Build.VERSION.SDK_INT, DEFAULT_SCAN_PROCESS_STARTER);
+    }
+
+    static boolean broadcastFile(File file, int sdkInt, ScanProcessStarter starter) {
+        if (file == null || !file.exists()) return true;
+
         String path = file.getAbsolutePath();
-        
-        try {
-            // Method 1: FUSE cache refresh via MediaScanner intent
-            // Required for File.listFiles() to work on SD card FUSE paths
-            Runtime.getRuntime().exec(new String[]{
+
+        // Method 1: FUSE cache refresh via MediaScanner intent
+        // Required for File.listFiles() to work on SD card FUSE paths
+        if (!runBoundedScanCommand(starter, new String[]{
                 "am", "broadcast",
                 "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
                 "-d", "file://" + path
-            });
-            
-            // Method 2: Direct MediaStore insert for cross-UID visibility
-            Runtime.getRuntime().exec(new String[]{
+            }, MEDIA_SCAN_EXEC_TIMEOUT_MS, "am-broadcast(" + file.getName() + ")")) {
+            return false;
+        }
+
+        // Method 2: Direct MediaStore insert for cross-UID visibility (Android 10 only;
+        // API 30+ MediaProvider indexes the file from the broadcast itself)
+        if (sdkInt < 30 && !runBoundedScanCommand(starter, new String[]{
                 "content", "insert",
                 "--uri", "content://media/external/video/media",
                 "--bind", "_data:s:" + path
-            });
-            
-            logDebug("Broadcast file to MediaScanner: " + file.getName());
+            }, MEDIA_SCAN_EXEC_TIMEOUT_MS, "content-insert(" + file.getName() + ")")) {
+            return false;
+        }
+
+        logDebug("Broadcast file to MediaScanner: " + file.getName());
+        return true;
+    }
+
+    /**
+     * Runs one media-scan helper, draining its output on a daemon thread.
+     * @return true if it exited within {@code timeoutMs}; on timeout the child is killed
+     */
+    static boolean runBoundedScanCommand(
+            ScanProcessStarter starter,
+            String[] command,
+            long timeoutMs,
+            String label) {
+        if (starter == null || command == null || command.length == 0) return false;
+        Process p = null;
+        Thread drain = null;
+        try {
+            p = starter.start(command);
+            if (p == null) return false;
+            try {
+                java.io.OutputStream stdin = p.getOutputStream();
+                if (stdin != null) stdin.close();
+            } catch (Exception ignored) {}
+            final Process proc = p;
+            drain = new Thread(() -> {
+                drainAndCloseStream(proc.getInputStream());
+                drainAndCloseStream(proc.getErrorStream());
+            }, label + "-drain");
+            drain.setDaemon(true);
+            drain.start();
+
+            if (!proc.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) {
+                logWarn(label + ": timed out after " + timeoutMs + "ms — killing child");
+                proc.destroyForcibly();
+                try { proc.waitFor(500, TimeUnit.MILLISECONDS); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+                try { drain.join(250); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
+                return false;
+            }
+            try {
+                drain.join(250);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+            return true;
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            if (p != null) {
+                try { p.destroyForcibly(); } catch (Exception ignored) {}
+            }
+            return false;
         } catch (Exception e) {
-            logWarn("Failed to broadcast file: " + e.getMessage());
+            logWarn("Failed scan helper " + label + ": " + e.getMessage());
+            if (p != null) {
+                try { p.destroyForcibly(); } catch (Exception ignored) {}
+            }
+            return false;
         }
     }
-    
+
+    private static void drainAndCloseStream(java.io.InputStream in) {
+        if (in == null) return;
+        try {
+            byte[] buf = new byte[512];
+            while (in.read(buf) != -1) {
+                // discard: a full pipe must not block the child
+            }
+        } catch (Exception ignored) {
+        } finally {
+            try { in.close(); } catch (Exception ignored) {}
+        }
+    }
+
     /**
      * SOTA: Fix permissions and broadcast a single file after it's saved.
      * Call this immediately after closing a video file.
@@ -8818,20 +9038,20 @@ public class StorageManager {
         // 1. Make file readable by all (chmod 666)
         makeFileReadable(file);
 
-        // 2. Broadcast to MediaScanner. This spawns shell processes
-        // (am broadcast + content insert) which compete for I/O bandwidth.
-        // While the encoder is mid-write, defer to the background cleanup
-        // executor so the disk writer keeps priority. (Audit P2.)
-        if (isEncoderWriting()) {
-            final File f = file;
-            asyncCleanupExecutor.execute(() -> {
-                try { broadcastFile(f); } catch (Exception e) {
-                    logWarn("Deferred broadcastFile error: " + e.getMessage());
+        // 2. 0.1.43.23 (#881): Index in MediaStore on the background media-scan thread (one bounded
+        // command at a time, low priority so the disk writer keeps precedence), then advance the
+        // startup watermark so the clip is not re-broadcast.
+        final File f = file;
+        enqueueMediaScan(() -> {
+            try {
+                if (broadcastFile(f)) {
+                    long mtime = f.lastModified();
+                    if (mtime > 0L) saveLastBroadcastTimestampIfNewer(mtime);
                 }
-            });
-        } else {
-            broadcastFile(file);
-        }
+            } catch (Exception e) {
+                logWarn("Async broadcastFile error: " + e.getMessage());
+            }
+        });
 
         // 3. Trigger appropriate cleanup based on directory
         String path = file.getAbsolutePath();
@@ -8843,25 +9063,6 @@ public class StorageManager {
             onProximityFileSaved();
         } else if (path.contains(TRIPS_SUBDIR)) {
             onTripFileSaved();
-        }
-    }
-    
-    /**
-     * Broadcast all recent files in a directory to MediaScanner.
-     * @param dir Directory to scan
-     * @param maxAgeMs Only broadcast files modified within this time (ms)
-     */
-    private void broadcastRecentFiles(File dir, long maxAgeMs) {
-        if (dir == null || !dir.exists()) return;
-        
-        File[] files = dir.listFiles((d, name) -> name.endsWith(".mp4"));
-        if (files != null) {
-            long now = System.currentTimeMillis();
-            for (File f : files) {
-                if (now - f.lastModified() < maxAgeMs) {
-                    broadcastFile(f);
-                }
-            }
         }
     }
     
@@ -11036,7 +11237,9 @@ public class StorageManager {
         } catch (InterruptedException e) {
             asyncCleanupExecutor.shutdownNow();
         }
-        
+        // 0.1.43.23 (#881): best-effort indexing; an interrupted scan is retried by the next start's catch-up.
+        mediaScanExecutor.shutdownNow();
+
         logInfo("StorageManager shutdown complete");
     }
 }

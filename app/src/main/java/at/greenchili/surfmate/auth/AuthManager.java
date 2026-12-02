@@ -575,6 +575,13 @@ public class AuthManager {
                 return JwtValidation.failure("Invalid signature");
             }
 
+            // 0.1.43.23 (aus upstream #1729, ohne Shortcut-Tokens): Mit demselben Gerätegeheimnis
+            // signiert auch signThumbToken (typ "THM"). Als Sitzung gilt nur typ "JWT"; Bilder-Token
+            // prüft allein validateThumbToken auf ihrem eigenen Weg (AuthMiddleware, ?t=).
+            if (!istSitzungsToken(parts[0])) {
+                return JwtValidation.failure("Invalid token type");
+            }
+
             String payloadJson = new String(base64UrlDecode(parts[1]), StandardCharsets.UTF_8);
             JSONObject payload = new JSONObject(payloadJson);
 
@@ -595,6 +602,27 @@ public class AuthManager {
 
         } catch (Exception e) {
             return JwtValidation.failure("Token validation error: " + e.getMessage());
+        }
+    }
+
+    /** Sitzungs-Token tragen {@code typ "JWT"} ({@link #generateJwt}); jeder andere Typ ist keine Sitzung. */
+    static boolean isSessionTokenType(String typ) {
+        return "JWT".equals(typ);
+    }
+
+    /**
+     * 0.1.43.23: true, wenn der (Base64url-)Header eines Tokens {@code typ "JWT"} trägt. Fehlender, anderer
+     * oder unlesbarer Header → false (fail closed). Erst nach der Signaturprüfung aufrufen.
+     */
+    static boolean istSitzungsToken(String headerB64) {
+        if (headerB64 == null || headerB64.isEmpty()) return false;
+        try {
+            byte[] roh = java.util.Base64.getUrlDecoder().decode(headerB64);
+            JSONObject header = new JSONObject(new String(roh, StandardCharsets.UTF_8));
+            Object typ = header.opt("typ");
+            return typ instanceof String && isSessionTokenType((String) typ);
+        } catch (Exception e) {
+            return false;
         }
     }
 

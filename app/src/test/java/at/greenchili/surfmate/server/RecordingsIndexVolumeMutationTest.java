@@ -5,8 +5,11 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
+import at.greenchili.surfmate.testutil.StorageManagerAttrappe;
+
 import org.json.JSONObject;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 import java.io.File;
@@ -23,10 +26,18 @@ import java.util.List;
 
 public class RecordingsIndexVolumeMutationTest {
     private Connection connection;
+    private final StorageManagerAttrappe storage = new StorageManagerAttrappe();
+
+    /** {@code upsert} erreicht {@code StorageManager.getInstance()}; ohne Attrappe entstünde unter Windows {@code \storage} (siehe {@link StorageManagerAttrappe}). */
+    @Before
+    public void storageAttrappe() throws Exception {
+        storage.einsetzen();
+    }
 
     @After
     public void closeConnection() throws Exception {
         if (connection != null) connection.close();
+        storage.zuruecksetzen();
     }
 
     @Test

@@ -36,6 +36,8 @@ public class AccMonitor {
     private static volatile long accStateUpdatedAtElapsedMs;
     /** 0.1.28.1: seit wann ACC aus ist (elapsedRealtime), 0 = an bzw. noch nie gelesen. Nur bei echter Aus-Flanke gesetzt. */
     private static volatile long accAusSeitElapsedMs;
+    /** Upstream #1401: since when ACC is on (elapsedRealtime), 0 = off or never read. */
+    private static volatile long accAnSeitElapsedMs;
     private static final long DILINK5_SAFETY_STATE_MAX_AGE_MS = 15_000L;
 
     // DiLink 5 car_service power-mode dump source: ACC-OFF admission dampener.
@@ -134,7 +136,23 @@ public class AccMonitor {
 
     /** Vor jedem Setzen von {@code accOn}: an → 0; aus und bisher an oder unbekannt → jetzt. */
     private static void merkeAusFlanke(boolean an) {
-        accAusSeitElapsedMs = naechstesAusSeit(accAusSeitElapsedMs, an, android.os.SystemClock.elapsedRealtime());
+        long jetzt = android.os.SystemClock.elapsedRealtime();
+        accAusSeitElapsedMs = naechstesAusSeit(accAusSeitElapsedMs, an, jetzt);
+        accAnSeitElapsedMs = naechstesAnSeit(accAnSeitElapsedMs, an, jetzt);
+    }
+
+    /** Aus → 0; an und bisher aus oder unbekannt → jetzt; an und schon an → unverändert. */
+    static long naechstesAnSeit(long bisher, boolean an, long jetzt) {
+        if (!an) return 0L;
+        return bisher > 0L ? bisher : Math.max(1L, jetzt);
+    }
+
+    /**
+     * Upstream #1401: elapsedRealtime of the latest OFF→ON edge, or of the first ON report
+     * (0 = ACC off or not read yet in this process).
+     */
+    public static long lastAccOnEdgeElapsedMs() {
+        return accAnSeitElapsedMs;
     }
 
     static long naechstesAusSeit(long bisher, boolean an, long jetzt) {

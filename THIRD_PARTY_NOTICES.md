@@ -9,6 +9,8 @@ and permission notice is retained in [LICENSE](LICENSE) and in the app (`app/src
 
 Since 0.1.43.22 Panoptes also carries later fixes from the OverDrive repository (https://github.com/yash-srivastava/Overdrive-release), contributed there under the same MIT License: pull requests #594, #595, #598, #627, #648, #649, #650, #651, #652, #653, #654, #656, #657, #689, #708, #771, #776, #788, #818 and #823 (the last two in the final form of the upstream main branch), and #674 together with the maintainer's revision of it in commit `d50b89966`. They were adapted to Panoptes' package names; the OverDrive copyright and permission notice above covers them.
 
+Since 0.1.43.23 it also carries OverDrive pull requests #1404, #1466, #1492, #1496, #1501, #1511, #1527, #1704, #1708, #1710, #1715, #1724, #1726 and #1759 (from the final form of the upstream main branch; #1404, #1501 and #1710 ported by hand, #1501 together with the arm-reload part of #1401), and pull requests #1401, #1473, #1506 and #1521 (#1401 and #1521 ported by hand), under the same MIT License and the OverDrive notice above.
+
 The OEM navigation-payload layout, BYD cluster icon mapping and AutoContainer message contract are
 derived from **BYD DashCast** by Cedric Carre (https://github.com/Kiroha/byd-dashcast,
 reviewed commit `174fcf89a2ec22a5cdfa11b844d240e001b1f6c3`), MIT License. The inactive multi-app
@@ -55,14 +57,14 @@ contained three files derived from [FAST_CAM_CAPTURE](https://github.com/frances
 |-----------|----------|---------|
 | OpenCV | https://github.com/opencv/opencv | Apache-2.0 |
 | OpenH264 | https://github.com/cisco/openh264 | BSD-2-Clause |
-| TensorFlow Lite | https://github.com/tensorflow/tensorflow | Apache-2.0 |
+| LiteRT (formerly TensorFlow Lite; `libtensorflowlite_jni.so`, from `com.google.ai.edge.litert:litert`, since 0.1.43.23) | https://github.com/google-ai-edge/LiteRT | Apache-2.0 |
 | Vosk (`libvosk.so`, from `com.alphacephei:vosk-android`) | https://github.com/alphacep/vosk-api | Apache-2.0; bundles Kaldi (Apache-2.0), OpenFst (Apache-2.0), OpenBLAS (BSD-3-Clause) |
 | JNA (`libjnidispatch.so`, from `net.java.dev.jna:jna`) | https://github.com/java-native-access/jna | dual-licensed LGPL-2.1-or-later / Apache-2.0 – **used under Apache-2.0** |
 
 ## Java/Kotlin libraries (Gradle dependencies)
 
 Including AndroidX and Material Components (Apache-2.0), FlatBuffers Java (Apache-2.0), MapLibre Native Android (BSD-2-Clause),
-dadb (Apache-2.0), OkHttp (Apache-2.0), ZXing (Apache-2.0, auch im Launcher für den Datei-QR), TensorFlow Lite Java (Apache-2.0),
+dadb (Apache-2.0), OkHttp (Apache-2.0), ZXing (Apache-2.0, auch im Launcher für den Datei-QR), LiteRT Java and LiteRT Support, formerly TensorFlow Lite (Apache-2.0),
 Eclipse Paho MQTT (EPL-2.0 / EDL-1.0), H2 Database (MPL-2.0 / EPL-1.0), Java-WebSocket (MIT), Vosk (Apache-2.0)
 and JNA (used under Apache-2.0).
 The exact list and versions are in `app/build.gradle.kts` and `gradle/libs.versions.toml`.
@@ -139,6 +141,17 @@ from the fixed official source and only with the fixed SHA-256 below; a mismatch
   `bindHotspot`, never the wildcard), PR #412 (bounded initial request-body buffer), PR #1126 (auto-start switch
   read fresh and only when checkable, `STILL_ON`, automatic attempt only when parked with the screen on, last
   verified state per install; adapted to Panoptes' own post-update flow).
+- **OverDrive upstream changes ported in 0.1.43.23** (Yash Srivastava and contributors, MIT License, the same
+  OverDrive notice as above; [yash-srivastava/Overdrive-release](https://github.com/yash-srivastava/Overdrive-release)),
+  each in the final form of the upstream main branch:
+  PR #688 (`server/HttpRequestHead.java` taken over: bounded request line, header and body reading, strict
+  Content-Length/Transfer-Encoding framing; Panoptes adds `utf8BodyReader` so the PR #412 body block stays),
+  PR #1493 (JSON error instead of a dropped connection, without exception text; the surveillance part does not apply),
+  PR #881 (serialized and time-limited MediaScanner indexing in `storage/StorageManager.java`, time-limited shell
+  calls and staged location restart in `daemon/SentryDaemon.java`; the updater part was not taken over),
+  PR #1729 (only the check that `validateJwt` accepts `typ` "JWT", written by hand; the Shortcut tokens were not
+  taken over) and PR #1515 (OkHttp 4.12.1, Apache-2.0). The upstream unit tests for #688 and #881 were adapted to
+  Panoptes' package names.
 - **Bangcle / white-box AES port**: derived from reverse-engineering work by [Niek/BYD-re](https://github.com/Niek/BYD-re) and [jkaberg/pyBYD](https://github.com/jkaberg/pyBYD).
 - **OverDrive changes ported after the fork** (MIT, Copyright (c) Yash Srivastava and OverDrive contributors, notice retained in [LICENSE](LICENSE)); each ported file names its source PR in a header comment:
   - PR #733 (merge `8310103`) and its follow-up in the v65.0 sync (`4aba33b`): isolated evaluation of each automation rule, the bounded execution history `automation/AutomationExecutionHistory.java`, and per-signal workers with health records in `automation/condition/ConditionalPoller.java`. Service Mode parts of that sync were not taken over.

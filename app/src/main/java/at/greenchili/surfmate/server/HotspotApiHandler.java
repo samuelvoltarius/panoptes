@@ -18,7 +18,10 @@ import java.io.OutputStream;
  * Routes use exact {@code path.equals} so a suffix can never shadow a sibling.
  *
  * Endpoints:
- * - GET  /api/hotspot          - status + settings snapshot
+ * - GET  /api/hotspot          - status + settings snapshot (never the AP key itself,
+ *                                only {@code activePasswordSet})
+ * - POST /api/hotspot/password - 0.1.43.23: AP key in clear text, only after an explicit
+ *                                click ({@code {"zeigen":true}}), same-origin, no-store
  * - POST /api/hotspot/enable   - request hotspot on
  * - POST /api/hotspot/disable  - request hotspot off
  * - POST /api/hotspot/settings - persist settings (ssid/password/cap/toggles)
@@ -33,11 +36,17 @@ public class HotspotApiHandler {
     private static final String BRIDGE_SERVICE =
             APP_PACKAGE + "/.services.HotspotBridgeService";
 
+    /** 0.1.43.23: the only route that ever answers with the AP key in clear text. */
+    static final String PFAD_PASSWORT = "/api/hotspot/password";
+
     public static boolean handle(String method, String path, String body, OutputStream out)
             throws Exception {
 
         if (path.equals("/api/hotspot") && method.equals("GET")) {
             return handleStatus(out);
+        }
+        if (path.equals(PFAD_PASSWORT) && method.equals("POST")) {
+            return handlePassword(body, out);
         }
         if (path.equals("/api/hotspot/enable") && method.equals("POST")) {
             return handleToggle(true, out);
@@ -156,26 +165,16 @@ public class HotspotApiHandler {
 
             // Vehicle-owned credentials, mirrored by the app process; the persisted
             // ssid is only a request and is normally empty on this firmware.
-            String activeSsid = state.optString("activeSsid", "");
-            String activePassword = state.optString("activePassword", "");
-            // The app process publishes these, but it only runs once the Network
-            // screen is opened or the hotspot is used. Read the OEM properties
-            // directly as a fallback so the web page can always show what to join
-            // (the daemon is UID 2000, so getprop is available to it).
-            if (activeSsid.isEmpty()) activeSsid = readProp("persist.sys.ap.ssid");
-            if (activePassword.isEmpty()) activePassword = readProp("persist.sys.ap.password");
-            if (activeSsid.isEmpty() || activePassword.isEmpty()) {
-                String[] frameworkCredentials = readFrameworkCredentials();
-                if (activeSsid.isEmpty()) activeSsid = frameworkCredentials[0];
-                if (activePassword.isEmpty()) activePassword = frameworkCredentials[1];
-            }
+            // 0.1.43.23: the status never carries the AP key. It is polled every 5 s and
+            // lands in caches, HAR files and screenshots; only a flag goes out here and
+            // the key itself needs an explicit click on POST /api/hotspot/password.
+            String[] creds = resolveCredentials(state);
+            String activeSsid = creds[0];
             // Live value wins: the persisted `ssid` is only what was requested and is
             // never applied on this firmware, so preferring it showed a stale name.
             status.put("ssid", !activeSsid.isEmpty() ? activeSsid : cfg.optString("ssid", ""));
             status.put("activeSsid", activeSsid);
-            status.put("activePassword", activePassword);
-            status.put("hasPassword", !activePassword.isEmpty()
-                    || cfg.optString("password", "").length() > 0);
+            putPasswordFlags(status, creds[1], cfg);
             status.put("dataCapMb", cfg.optLong("dataCapMb", 0L));
             status.put("dataUsedBytes", cfg.optLong("dataUsedBytes", 0L));
             status.put("proxyForClients", cfg.optBoolean("proxyForClients", false));
@@ -197,6 +196,77 @@ public class HotspotApiHandler {
         }
         HttpResponse.sendJson(out, resp.toString());
         return true;
+    }
+
+    /**
+     * Resolve the vehicle-owned AP name and key: app-process mirror first, then the OEM
+     * properties, then the framework's saved SoftAP config. Returns {ssid, key}, never null.
+     * The app process publishes these, but it only runs once the Network screen is opened
+     * or the hotspot is used, so the daemon (UID 2000, getprop available) reads the OEM
+     * properties directly as a fallback.
+     */
+    static String[] resolveCredentials(JSONObject state) {
+        String activeSsid = state == null ? "" : state.optString("activeSsid", "");
+        String activePassword = state == null ? "" : state.optString("activePassword", "");
+        if (activeSsid.isEmpty()) activeSsid = readProp("persist.sys.ap.ssid");
+        if (activePassword.isEmpty()) activePassword = readProp("persist.sys.ap.password");
+        if (activeSsid.isEmpty() || activePassword.isEmpty()) {
+            String[] frameworkCredentials = readFrameworkCredentials();
+            if (activeSsid.isEmpty()) activeSsid = frameworkCredentials[0];
+            if (activePassword.isEmpty()) activePassword = frameworkCredentials[1];
+        }
+        return new String[] {activeSsid, activePassword};
+    }
+
+    /**
+     * 0.1.43.23: password fields of the status. Only flags, never the key, its length or
+     * any of its characters.
+     */
+    static void putPasswordFlags(JSONObject status, String activePassword, JSONObject cfg)
+            throws org.json.JSONException {
+        boolean liveSet = activePassword != null && !activePassword.isEmpty();
+        status.put("activePasswordSet", liveSet);
+        status.put("hasPassword", liveSet
+                || (cfg != null && cfg.optString("password", "").length() > 0));
+    }
+
+    /**
+     * POST /api/hotspot/password with {@code {"zeigen":true}}: the AP key in clear text,
+     * for the "Zeigen" button only. The route sits under /api/hotspot, so the login,
+     * ExternGuard (allow list, not opened) and WebHandyGuard (blocked prefix) apply
+     * exactly as for the status. Same-origin JSON with no-store; nothing is logged.
+     */
+    private static boolean handlePassword(String body, OutputStream out) throws Exception {
+        JSONObject resp = new JSONObject();
+        if (!zeigenBestaetigt(body)) {
+            resp.put("success", false);
+            resp.put("error", "zeigen_bestaetigen");
+            HttpResponse.sendJsonNoCors(out, 400, resp.toString());
+            return true;
+        }
+        try {
+            String[] creds = resolveCredentials(UnifiedConfigManager.getHotspotState());
+            resp.put("success", true);
+            resp.put("activePasswordSet", !creds[1].isEmpty());
+            resp.put("password", creds[1]);
+        } catch (Throwable t) {
+            logger.warn("password read failed: " + t.getClass().getSimpleName());
+            resp = new JSONObject();
+            resp.put("success", false);
+            resp.put("error", "nicht_lesbar");
+        }
+        HttpResponse.sendJsonNoCors(out, resp.toString());
+        return true;
+    }
+
+    /** true only for a JSON body {"zeigen":true}; anything else is not an explicit click. */
+    static boolean zeigenBestaetigt(String body) {
+        if (body == null || body.trim().isEmpty()) return false;
+        try {
+            return new JSONObject(body).optBoolean("zeigen", false);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**

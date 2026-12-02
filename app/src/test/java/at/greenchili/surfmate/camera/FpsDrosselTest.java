@@ -157,7 +157,7 @@ public class FpsDrosselTest {
     @Test
     public void leerlaufSofortBeimParken() throws Exception {
         String s = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/surveillance/SurveillanceEngineGpu.java"));
-        int en = s.indexOf("private void enableLocked() {");
+        int en = s.indexOf("private void enableLocked(boolean yoloPreloadTried) {");
         assertTrue(en > 0);
         int reset = s.indexOf("lastReconciledActiveState = -1;", en);
         int guard = s.indexOf("AccMonitor.isAccOn()", en);

@@ -243,9 +243,10 @@ object HotspotManager {
         // change it. The AP name is owned by the OEM unless the write is permitted,
         // so the UI must show the real name rather than an intent we couldn't apply.
         out.put("activeSsid", liveSsid ?: "")
-        // The OEM's own key, readable even though it cannot be written. Surfaced so
-        // the user can actually join the AP instead of guessing.
-        out.put("activePassword", cachedApPassword ?: "")
+        // The OEM's own key, readable even though it cannot be written. 0.1.43.23: a
+        // snapshot never carries the key itself, only whether one is known. The clear
+        // text goes out solely via POST /api/hotspot/password after an explicit click.
+        out.put("activePasswordSet", !cachedApPassword.isNullOrEmpty())
         synchronized(lock) {
             apConfigWritable?.let { out.put("ssidWritable", it) }
         }
@@ -1050,6 +1051,9 @@ object HotspotManager {
                     // The daemon is a different process and cannot read the radio or
                     // the OEM props, so the credentials must travel through here or
                     // the web page shows a blank name/password.
+                    // 0.1.43.23: this is the daemon's private mirror for
+                    // POST /api/hotspot/password. Config reads mask it (Geheimnisse,
+                    // key matches *password); GET /api/hotspot only reports a flag.
                     "activeSsid" to (cachedSsid ?: ""),
                     "activePassword" to (cachedApPassword ?: ""),
                     "updatedAt" to System.currentTimeMillis(),

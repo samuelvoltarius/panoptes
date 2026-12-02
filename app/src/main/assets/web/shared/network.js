@@ -22,6 +22,8 @@ const NetworkPage = {
     _revealed: false,
     _ssid: '',
     _password: '',
+    _passwordSet: false,
+    _hideTimer: null,
     // Suppresses onchange while restoring persisted values so restoration is
     // never mistaken for a user action.
     binding: false,
@@ -70,8 +72,11 @@ const NetworkPage = {
             if (desc && s.lastError && !on) desc.textContent = s.lastError;
 
             // Vehicle-owned credentials: always safe to repaint, nothing editable.
+            // 0.1.43.23: the status only says whether a key exists; the key itself
+            // comes from POST /api/hotspot/password after a tap on "Zeigen".
             this._ssid = s.activeSsid || s.ssid || '';
-            this._password = s.activePassword || '';
+            this._passwordSet = !!s.activePasswordSet;
+            if (!this._passwordSet) { this._password = ''; this._revealed = false; }
             this.renderCreds();
 
             // Seed the cap input ONCE: an "is it focused" check is not enough, the
@@ -197,32 +202,64 @@ const NetworkPage = {
         this.binding = false;
     },
 
-    /** Mask all but the last two characters, so a glance confirms the value. */
+    /** Fixed-length mask: neither the length nor any character of the key leaks. */
     renderCreds() {
         const ssidEl = document.getElementById('hsSsidValue');
         if (ssidEl) ssidEl.textContent = this._ssid || '—';
         const pwEl = document.getElementById('hsPasswordValue');
-        if (!pwEl) return;
-        const pw = this._password || '';
-        if (!pw) { pwEl.textContent = '—'; return; }
-        pwEl.textContent = this._revealed
-            ? pw
-            : '•'.repeat(Math.max(0, pw.length - 2)) + pw.slice(-2);
-    },
-
-    toggleReveal() {
-        this._revealed = !this._revealed;
         const btn = document.getElementById('hsRevealBtn');
         if (btn) {
             btn.textContent = this._revealed
                 ? this.t('network.hide', 'Ausblenden')
                 : this.t('network.reveal', 'Zeigen');
+            btn.disabled = !this._passwordSet;
         }
+        if (!pwEl) return;
+        if (!this._passwordSet) { pwEl.textContent = '—'; return; }
+        pwEl.textContent = (this._revealed && this._password) ? this._password : '••••••••';
+    },
+
+    /** Only an explicit tap fetches the key; it is dropped again on hide or after 60 s. */
+    async fetchPassword() {
+        try {
+            const resp = await fetch('/api/hotspot/password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ zeigen: true }),
+                cache: 'no-store'
+            });
+            const data = await resp.json();
+            if (data && data.success && data.password) return data.password;
+        } catch (e) {
+            /* handled below */
+        }
+        BYD.core.toast(this.t('common.error', 'Fehler'), 'error');
+        return '';
+    },
+
+    hidePassword() {
+        this._revealed = false;
+        this._password = '';
+        if (this._hideTimer) { clearTimeout(this._hideTimer); this._hideTimer = null; }
+        this.renderCreds();
+    },
+
+    async toggleReveal() {
+        if (this._revealed) { this.hidePassword(); return; }
+        const pw = await this.fetchPassword();
+        if (!pw) return;
+        this._password = pw;
+        this._revealed = true;
+        if (this._hideTimer) clearTimeout(this._hideTimer);
+        this._hideTimer = setTimeout(() => this.hidePassword(), 60000);
         this.renderCreds();
     },
 
     copyCred(which) {
-        const value = which === 'password' ? this._password : this._ssid;
+        // The key is only copyable while it is shown, i.e. after "Zeigen".
+        const value = which === 'password'
+            ? (this._revealed ? this._password : '')
+            : this._ssid;
         if (!value) return;
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {

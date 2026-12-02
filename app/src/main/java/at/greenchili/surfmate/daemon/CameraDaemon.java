@@ -569,6 +569,9 @@ public class CameraDaemon {
         initFileLogging();
         // 0.1.20: Context/Assets für Stellen, die DaemonBootstrap fragen (i18n, HA-mDNS, Fahrzeugeinstellungen, Cloud-Tabellen)
         DaemonBootstrap.setDaemonQuellen(CameraDaemon::getAppContext, CameraDaemon::getApkAssets);
+        // Upstream #1401: lift a small heap growth limit once, before the singleton lock.
+        String heapLine = DaemonHeap.liftSmallGrowthLimit();
+        if (heapLine != null) log(heapLine);
 
         // CRITICAL: Acquire singleton lock FIRST - exit if another instance is running
         if (!acquireSingletonLock()) {
@@ -2664,9 +2667,9 @@ public class CameraDaemon {
             long nativeSizeMB = android.os.Debug.getNativeHeapSize() / 1024 / 1024;
 
             log(String.format(
-                "MEM: heap=%d/%dMB (max=%d), native=%d/%dMB%s",
+                "MEM: heap=%d/%dMB (max=%d), native=%d/%dMB%s%s",
                 heapUsedMB, heapTotalMB, heapMaxMB,
-                nativeHeapMB, nativeSizeMB, sysLine));
+                nativeHeapMB, nativeSizeMB, sysLine, DaemonHeap.gcStats()));
         } catch (Throwable t) {
             log("logMemoryStatus error: " + t.getMessage());
         }
