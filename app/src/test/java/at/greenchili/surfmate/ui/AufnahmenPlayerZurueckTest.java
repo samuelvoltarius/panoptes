@@ -102,7 +102,7 @@ public class AufnahmenPlayerZurueckTest {
         String css = lies("src/main/assets/web/shared/anzeige.css");
         assertTrue("über dem Player (z-index 10000)", css.contains("z-index: 10050"));
         String shell = lies("src/main/assets/web/shared/app-shell.js");
-        assertTrue(shell.contains("anzeige.js?v=5") && shell.contains("anzeige.css?v=6"));
+        assertTrue(shell.contains("anzeige.js?v=6") && shell.contains("anzeige.css?v=6"));
     }
 
     private static String lies(String rel) throws Exception {

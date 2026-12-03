@@ -83,7 +83,7 @@ public class DarstellungSyncTest {
         String shell = quelle("app/src/main/assets/web/shared/app-shell.js");
         assertTrue(shell.contains("/api/einstellungen/anzeige"));
         assertTrue("alle 8 s", shell.contains("setInterval(anzeigeAbfragen, 8000)"));
-        assertTrue("nur bei sichtbarer Seite", shell.contains("if (document.hidden || !window.fetch) return;"));
+        assertTrue("nur bei sichtbarer Seite (0.1.43.27: auch nicht bei pnPausiert)", shell.contains("if (document.hidden || window.pnPausiert || !window.fetch) return;"));
         assertTrue(shell.contains("function dstSetzen(v, ziel)"));
         assertTrue("am Handy/PC auch den Kern lesen", shell.contains("function dstKernLesen(allen)"));
         assertTrue("PC/Handy: Kern-Schreiben ändert den lokalen Spiegel nicht",

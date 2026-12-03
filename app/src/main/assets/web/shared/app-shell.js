@@ -260,7 +260,7 @@
         document.documentElement.setAttribute('data-anzeige', 'auto');
         anzeigeCss();
         var sa = document.createElement('script');
-        sa.src = '../shared/anzeige.js?v=5';
+        sa.src = '../shared/anzeige.js?v=6';
         document.head.appendChild(sa);
         // Display spät erkannt: Darstellung (Standard leicht) und Kern-Wert nachziehen
         dstAnwenden();
@@ -661,7 +661,8 @@
 
     var anzeigeTaktId = null;
     function anzeigeAbfragen() {
-        if (document.hidden || !window.fetch) return;
+        // 0.1.43.27 (Speicher): pnPausiert = App im Hintergrund (WebView 74 meldet hidden nicht sicher)
+        if (document.hidden || window.pnPausiert || !window.fetch) return;
         fetch('/api/einstellungen/anzeige', { cache: 'no-store', credentials: 'same-origin' })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) {
@@ -1345,6 +1346,8 @@
             var core = window.BYD && BYD.core;
             var coreRunning = core && (core.deviceId || core.tickInFlight || core.pollInterval);
             if (coreRunning) return;
+            // 0.1.43.27 (Speicher): im Hintergrund nur weiterticken, nicht fragen
+            if (document.hidden || window.pnPausiert) { setTimeout(tick, 30000); return; }
             fetch('/status', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
                 .then(apply).catch(function () {});
             setTimeout(tick, 30000);

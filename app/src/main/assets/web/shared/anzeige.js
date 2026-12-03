@@ -100,7 +100,8 @@
     // ---- Fahrt und Erreichbarkeit aus /status (nur lesen)
     var fehler = 0;
     function pruefen() {
-        if (document.hidden) return;
+        // 0.1.43.27 (Speicher): auch bei pnPausiert (App minimiert) ruhen, alte WebViews melden hidden nicht sicher.
+        if (document.hidden || window.pnPausiert) return;
         fetch('/status', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
             if (!r.ok) throw new Error('http ' + r.status);
             return r.json();

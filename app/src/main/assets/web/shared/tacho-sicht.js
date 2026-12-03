@@ -75,6 +75,14 @@
 
     function pruefen() {
         if (aus) return;
+        // 0.1.43.27 (Speicher): Im Hintergrund (App minimiert, Bildschirm aus) nicht fragen. Die App-WebView läuft
+        // am Auto ab dem Boot minimiert weiter; ohne diese Sperre ging alle 4 s eine Anfrage an den Kamera-Daemon,
+        // rund um die Uhr. Der Takt läuft leer weiter und fragt beim Zurückkommen spätestens nach 4 s wieder.
+        if (document.hidden || window.pnPausiert) {
+            clearTimeout(timer);
+            timer = setTimeout(pruefen, 4000);
+            return;
+        }
         fetch('/api/tacho/sicht', { cache: 'no-store' })
             .then(function (r) {
                 if (r.status === 403 || r.status === 404) { aus = true; return null; }   // Handy-Web/alt: nichts tun

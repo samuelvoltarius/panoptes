@@ -24,8 +24,8 @@
   "v": "6"
  },
  "anzeige.js": {
-  "sha256": "6f0370ecfff69c29343207e72ee27b9f06f1e3340275e34f2ba91072d28f1f8a",
-  "v": "5"
+  "sha256": "8cfb1342a2c44a82bce0acc308ec979115dc736259828a00448e9ab878c3c7dc",
+  "v": "6"
  },
  "app-collapse.css": {
   "sha256": "4b5fca31f11751d1df40f9bdaae4feca34824660926f84cd91eb8b6138e339bf",
@@ -40,8 +40,8 @@
   "v": "pn11"
  },
  "app-shell.js": {
-  "sha256": "99a3e7ab93c3e2cd73e286cce75765280da9c41b997b3a9bdf50ef2383507946",
-  "v": "pn40"
+  "sha256": "1b06e10344a9b95f4a9d542627fad5dfc8922fc1b637ef630bf3735cb353bec7",
+  "v": "pn41"
  },
  "app-tabs.css": {
   "sha256": "27e60dceef92b7966fbf30e9dd95fb1d274b597dd77bfd015911446f7591d081",
@@ -412,8 +412,8 @@
   "v": "1"
  },
  "tacho-sicht.js": {
-  "sha256": "2e20dfcc8fb8ae4a1cd26714cd5fe19449407e6fa553fac224392b81d39cc133",
-  "v": "1"
+  "sha256": "84a06c5d75ec185260ab8b9d6ad815a43aa27701d94e09d80aee492443f48cf7",
+  "v": "2"
  },
  "theme.js": {
   "sha256": "0e0e39f8baa957875cc4b1a97f5fd0fe157c418fb54977caf37472ea55c971b7",

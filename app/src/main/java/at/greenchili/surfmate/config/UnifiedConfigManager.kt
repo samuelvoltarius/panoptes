@@ -1315,7 +1315,7 @@ object UnifiedConfigManager {
     /** {crc, mtime} der Datei unmittelbar vor einem vollen Neuladen (null bei Lesefehler). */
     private fun contentCrcForPendingStamp(configFile: File): LongArray? = try {
         val mtime = configFile.lastModified()
-        longArrayOf(ConfigInhalt.crc(configFile.readBytes()), mtime)
+        longArrayOf(ConfigInhalt.crc(configFile), mtime)
     } catch (_: Exception) {
         null
     }
@@ -1341,7 +1341,7 @@ object UnifiedConfigManager {
         if (configFile.lastModified() != stamped) return false
         if ((System.currentTimeMillis() / 1000L) <= (stamped / 1000L)) return false
         return try {
-            val crc = ConfigInhalt.crc(configFile.readBytes())
+            val crc = ConfigInhalt.crc(configFile)
             if (ConfigInhalt.unveraendert(crc, contentCrc.get()) && configFile.lastModified() == stamped) {
                 lastFreshnessCheckNanos.set(System.nanoTime())
                 true

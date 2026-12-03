@@ -1,6 +1,6 @@
 # Codekarte Panoptes
 
-**Stand: Version 0.1.43.26, Commit d669ebd2**
+**Stand: Version 0.1.43.27, Commit e1219cc3**
 
 Wegweiser durch den Code. Zuerst hier suchen, dann gezielt die genannte Datei öffnen.
 Die Karte nennt Dateien und Klassen, keine Zeilennummern. Kurze Pfade gelten ab
@@ -80,7 +80,7 @@ Jedes Paket steht hier, auch Unterpakete. Pfade ab dem Wurzelpaket. Lose Dateien
 | `fahrtenbuch/` | Fahrtenbuch verschlüsselt abholen (Postfach) |
 | `genai/` | „Frag Panoptes“ (KI-Assistent) |
 | `geo/` | Geokodierung, Orts-Zwischenspeicher |
-| `gesundheit/` | Gesundheitswächter |
+| `gesundheit/` | Gesundheitswächter; 0.1.43.27 `AppSpeicherProtokoll` (Zeile `MEM-APP` im App-Log: RSS/HWM/Swap, PSS-Aufteilung inkl. Grafik, nach 5 s/30 s/2 min/10 min, dann 30 min und bei Trim) |
 | `gewohnheiten/` | Gewohnheiten erkennen, Regel vorschlagen |
 | `ha/` | Home Assistant |
 | `handy/` | Handy-Signatur, Ratenlimit, Push |
@@ -381,7 +381,7 @@ auch Ablehnungen mitkommen; die Zeile schreibt `BefehlsLog.abschliessen` im `fin
 | `app/build.gradle.kts` | Debug-Build ist der Auslieferungs-Build, nicht debuggable. `ENTWICKLUNG` statt `BuildConfig.DEBUG`. | `NichtDebuggableTest` prüft. |
 | Java-Quelltext allgemein, `assets/web` | Auto = Android 10, minSdk 28. Instanzmethoden wie `InputStream.readAllBytes()` fehlen dort. **Web-UI-Ziel = Chrome 74** (Firmware-WebView, kein Update): kein `?.`, `??`, `replaceAll`, `inset`, `:is()`, Selektorliste mit `:focus-visible`; `min()`, `clamp()`, `color-mix()`, `appearance` nur mit Rückfall davor; dünnes Glas (`backdrop-filter`, Hintergrund unter 0,9) braucht direkt danach einen `@supports not (backdrop-filter …)`-Block mit dichterer Fläche. | `MinSdkApiTest` verbietet sie; `Chromium74WebTest`, `CssInsetRueckfallTest` und `BackdropErsatzTest` prüfen alle Web-Dateien. |
 | `surveillance/` | Fehlalarme vermeiden hat Vorrang, Änderungen brauchen die Invarianten. | `DETECTION-INVARIANTS.md` |
-| `Einstellungen` | Texte im Schema kommen aus den Katalogen. | `SchemaTexteAlleSprachenTest` |
+| `Einstellungen` | Texte im Schema kommen aus den Katalogen. 0.1.43.27: Kataloge je Anfrage nur einmal parsen (innere Klasse KatalogTexte in `EinstellungenApiHandler`), sonst ~220 MB Müll je Schema-Aufruf. | `SchemaTexteAlleSprachenTest`, `EinstellungenTexteTest` |
 | `DaemonLauncher.kt` | Watchdog-Skripte stecken als Zeichenketten im Code; Pfade sind am Auto heikel. Ein Log nie mit `>` öffnen oder auf null kürzen. | Nicht nebenbei umbauen. Logs über `LogArchiv` (`LogArchivWatchdogTest`). Skripte nie direkt ins Ziel schreiben: eigene Temp-Datei, `sh -n` + Zeilenzahl, dann `mv` (`buildSkriptEinsetzenCommand`, `SkriptAtomarSchreibenTest`). |
 | `BefehlsLog.java` | Liest aus dem Rumpf nur Felder der Erlaubnisliste. Ein neues Feld kann Werte, Schlüssel oder Orte ins Log bringen. | Nur Kennwörter und Namen, nie Werte; `BefehlsLogTest` prüft Geheimnisse und Koordinaten. |
 | Interne Namen | Paket, Config-Schlüssel, API-Pfade, Ports nie umbenennen. | Sonst Update- und Aussperr-Gefahr. |

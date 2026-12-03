@@ -41,6 +41,35 @@ public class ConfigInhaltTest {
         assertTrue(s.contains("lastModified.get() == vorher[1]"));
     }
 
+    /** 0.1.43.27: gestreamte Datei-CRC = CRC der ganzen Bytes (auch über Puffergrenzen und leer). */
+    @Test
+    public void dateiCrcGleichBytesCrc() throws Exception {
+        java.util.Random r = new java.util.Random(14327);
+        for (int laenge : new int[] {0, 1, 8 * 1024 - 1, 8 * 1024, 8 * 1024 + 1, 300 * 1024 + 17}) {
+            byte[] b = new byte[laenge];
+            r.nextBytes(b);
+            java.io.File f = java.io.File.createTempFile("cfg", ".json");
+            try {
+                Files.write(f.toPath(), b);
+                assertTrue("Länge " + laenge, ConfigInhalt.unveraendert(ConfigInhalt.crc(f), ConfigInhalt.crc(b)));
+            } finally {
+                assertTrue(f.delete());
+            }
+        }
+    }
+
+    /** 0.1.43.27: Die sekündliche Prüfung legt nicht mehr die ganze Config als byte[] auf den Heap. */
+    @Test
+    public void revalidierungOhneReadBytes() throws Exception {
+        String s = lies("app/src/main/java/at/greenchili/surfmate/config/UnifiedConfigManager.kt");
+        int m = s.indexOf("private fun revalidateByContent(");
+        String r = s.substring(m, s.indexOf("\n    }", m));
+        assertTrue(r.contains("ConfigInhalt.crc(configFile)"));
+        assertFalse(r.contains("readBytes()"));
+        int p = s.indexOf("private fun contentCrcForPendingStamp(");
+        assertFalse(s.substring(p, s.indexOf("\n    }", p)).contains("readBytes()"));
+    }
+
     private static String lies(String rel) throws Exception {
         Path p = Paths.get(System.getProperty("user.dir")).toAbsolutePath().normalize();
         while (p != null) {

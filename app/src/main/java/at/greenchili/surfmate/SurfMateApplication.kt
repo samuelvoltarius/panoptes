@@ -64,6 +64,15 @@ class SurfMateApplication : Application() {
         // Initialize PreferencesManager before any ViewModel is created
         PreferencesManager.init(this)
 
+        // 0.1.43.27 (SPEICHER_ANLAUF_014327): Speicherzeile im App-Log (5 s/30 s/2 min/10 min, dann 30 min, bei Trim).
+        if (packageName == android.app.Application.getProcessName()) {
+            try {
+                at.greenchili.surfmate.gesundheit.AppSpeicherProtokoll.starten(this)
+            } catch (error: Throwable) {
+                Log.w("SurfMateApplication", "AppSpeicher nicht gestartet: ${error.message}")
+            }
+        }
+
         // Apply persisted theme mode (Auto / Light / Dark) before any Activity
         // is created so the first paint matches the user's choice.
         AppCompatDelegate.setDefaultNightMode(PreferencesManager.getThemeMode())
@@ -132,6 +141,17 @@ class SurfMateApplication : Application() {
                 at.greenchili.surfmate.services.BluetoothStateMonitor.start(this)
             } catch (ignored: Throwable) {
                 // Guard only: the a11y hook calls start() again if it ever binds.
+            }
+        }
+    }
+
+    /** 0.1.43.27: Trim-Stufe ins Speicherprotokoll (zeigt, ob das System die App zurückgedrängt hat). */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (packageName == android.app.Application.getProcessName()) {
+            try {
+                at.greenchili.surfmate.gesundheit.AppSpeicherProtokoll.beiTrim(this, level)
+            } catch (_: Throwable) {
             }
         }
     }

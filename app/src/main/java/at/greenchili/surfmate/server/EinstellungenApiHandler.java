@@ -660,19 +660,65 @@ public final class EinstellungenApiHandler {
         return LocaleManager.get();
     }
 
-    private static Einstellungen.Texte texte(String lang) {
-        return new Einstellungen.Texte() {
-            public String text(String key) {
-                String s = Messages.get(key);
-                if (s != null && !s.equals(key)) return s;
-                String w = webText(lang, key);
-                return w != null ? w : "";
+    /**
+     * 0.1.43.27 (Speicher, SPEICHER_ANLAUF_014327): Die Kataloge werden je Anfrage einmal geparst und dann gemerkt.
+     * Vorher las und parste jede fehlende Übersetzung den ganzen Web-Katalog (de.json ~470 KB) neu: ein Aufruf von
+     * GET /api/einstellungen/schema allokierte im Emulator ~220 MB und trieb beim App-Start die Heap-Spitze des
+     * Kamera-Daemons. Pro Anfrage gemerkt (nicht prozessweit), damit ein neuer Stand nach einem Update sofort gilt.
+     */
+    static Einstellungen.Texte texte(String lang) {
+        return new KatalogTexte(lang);
+    }
+
+    static final class KatalogTexte implements Einstellungen.Texte {
+        private final String lang;
+        private JSONObject web;
+        private boolean webGeladen;
+        private final java.util.Map<String, JSONObject> server = new java.util.HashMap<>();
+        int ladeVorgaenge;   // für Tests: wie oft eine Datei geparst wurde
+
+        KatalogTexte(String lang) { this.lang = lang; }
+
+        private JSONObject web() {
+            if (!webGeladen) {
+                web = webKatalog(lang);
+                webGeladen = true;
+                ladeVorgaenge++;
             }
-            public JSONObject unter(String praefix) {
-                JSONObject w = webUnter(lang, praefix);
-                return w.length() > 0 ? w : serverUnter(lang, praefix);
+            return web;
+        }
+
+        private JSONObject server(String l) {
+            if (!server.containsKey(l)) {
+                server.put(l, serverKatalog(l));
+                ladeVorgaenge++;
             }
-        };
+            return server.get(l);
+        }
+
+        public String text(String key) {
+            String s = Messages.get(key);
+            if (s != null && !s.equals(key)) return s;
+            Object o = walk(web(), key);
+            return o instanceof String ? (String) o : "";
+        }
+
+        public JSONObject unter(String praefix) {
+            JSONObject w = webUnter(web(), praefix);
+            if (w.length() > 0) return w;
+            JSONObject res = new JSONObject();
+            for (String l : new String[] {lang, "de", "en"}) {
+                try {
+                    Object nested = walk(server(l), praefix);
+                    if (nested instanceof JSONObject && ((JSONObject) nested).length() > 0) {
+                        flatten((JSONObject) nested, "", res);
+                        return res;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+            return res;
+        }
     }
 
     // ---------------------------------------------------------------- Web-Texte (guardLegal.* u. a.)
@@ -702,34 +748,21 @@ public final class EinstellungenApiHandler {
         return cur;
     }
 
-    private static String webText(String lang, String key) {
-        Object o = walk(webKatalog(lang), key);
-        return o instanceof String ? (String) o : null;
-    }
-
-    /** Rückfall für Bestätigungstexte aus server-i18n (gleiches Format wie der Web-Katalog). */
-    private static JSONObject serverUnter(String lang, String praefix) {
-        JSONObject res = new JSONObject();
+    /** Rückfall für Bestätigungstexte aus server-i18n (gleiches Format wie der Web-Katalog); null, wenn sie fehlt. */
+    private static JSONObject serverKatalog(String l) {
         String base = at.greenchili.surfmate.util.DaemonStorage.rebase(
                 "/data/user_de/0/com.android.shell/surfmate/web/server-i18n/");
-        for (String l : new String[] {lang, "de", "en"}) {
-            try {
-                File f = new File(base + l + ".json");
-                if (!f.isFile()) continue;
-                Object nested = walk(new JSONObject(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)), praefix);
-                if (nested instanceof JSONObject && ((JSONObject) nested).length() > 0) {
-                    flatten((JSONObject) nested, "", res);
-                    return res;
-                }
-            } catch (Exception ignored) {
-            }
+        try {
+            File f = new File(base + l + ".json");
+            if (!f.isFile()) return null;
+            return new JSONObject(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
+        } catch (Exception ignored) {
+            return null;
         }
-        return res;
     }
 
-    private static JSONObject webUnter(String lang, String praefix) {
+    private static JSONObject webUnter(JSONObject cat, String praefix) {
         JSONObject res = new JSONObject();
-        JSONObject cat = webKatalog(lang);
         if (cat == null) return res;
         try {
             Object nested = walk(cat, praefix);

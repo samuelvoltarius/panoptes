@@ -25,7 +25,7 @@ public class WebStandTest {
     @Test
     public void zaehlerAusDenAusgeliefertenSeiten() {
         Map<String, String> z = WebStand.auslesen(new File(basis(), WEB));
-        assertEquals("pn40", z.get("app-shell.js"));
+        assertEquals("pn41", z.get("app-shell.js"));
         assertEquals("0.1.43.8 H3: @import aus styles.css", "pn11", z.get("app-shell.css"));
         assertEquals("14", z.get("theme.js"));
         assertEquals("aus theme.js geladen", "1", z.get("stil-launcher.css"));
@@ -34,7 +34,7 @@ public class WebStandTest {
         assertTrue(k, k.matches("[0-9a-f]{12}"));
         assertEquals("gleiche Liste, gleiche Kennung", k, WebStand.kennung(new TreeMap<>(z)));
         Map<String, String> neu = new TreeMap<>(z);
-        neu.put("app-shell.js", "pn41");
+        neu.put("app-shell.js", "pn42");
         assertNotEquals("neuer Zähler, neue Kennung", k, WebStand.kennung(neu));
     }
 

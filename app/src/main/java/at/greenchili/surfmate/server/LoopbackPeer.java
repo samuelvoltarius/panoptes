@@ -19,14 +19,21 @@ import java.util.Locale;
  *
  * Fails closed: when the client socket cannot be found, the caller is treated as
  * relayed and has to present a JWT like any remote client.
+ *
+ * Several tailscaled may run at once (Notzugang and Panoptes Weg 1, or a user's
+ * own); a socket owned by any of them counts as relayed.
  */
 final class LoopbackPeer {
 
     private static final String TAILSCALED_COMM = "tailscaled";
     private static final Path PROC = Paths.get("/proc");
 
-    // Cached tailscaled pid; revalidated through /proc/<pid>/comm on every use.
-    private static volatile int cachedTailscaledPid = -1;
+    /**
+     * 0.1.43.27 (Speicher, SPEICHER_ANLAUF_014327): erste Android-App-UID (Process.FIRST_APPLICATION_UID). tailscaled
+     * läuft nur als shell (2000) bzw. root – nie unter einer App-UID (IpcAufrufer prüft tailscaled ebenso nur bei
+     * SHELL_UID). Gehört der Client-Socket einer App-UID (App-WebView, Launcher), ist er nicht von tailscaled.
+     */
+    static final int ERSTE_APP_UID = 10000;
 
     private LoopbackPeer() {}
 
@@ -36,16 +43,98 @@ final class LoopbackPeer {
      * @return true unless the client socket is positively owned by another process
      */
     static boolean isRelayedByTailscaled(int clientPort, int serverPort) {
-        long inode = -1;
+        long[] zeile = null;
         for (String table : new String[] {"/proc/net/tcp", "/proc/net/tcp6"}) {
-            inode = findClientInode(readOrEmpty(Paths.get(table)), clientPort, serverPort);
-            if (inode > 0) break;
+            zeile = findClientRow(readOrEmpty(Paths.get(table)), clientPort, serverPort);
+            if (zeile != null) break;
         }
-        if (inode <= 0) {
+        return weitergereicht(zeile, ECHTES_PROC);
+    }
+
+    /**
+     * Sicht auf die Prozesse, austauschbar für Tests (dort gibt es kein /proc und unter Windows keine fd-Symlinks).
+     */
+    interface Prozesse {
+        /** PID-Verzeichnisnamen, null wenn /proc nicht lesbar ist. */
+        String[] pids();
+        boolean istTailscaled(String pid);
+        boolean besitztSocket(String pid, long inode);
+    }
+
+    /**
+     * 0.1.43.27 (Sicherheit, SICHERHEIT_TAILSCALED_014327): Entscheidung zu einer Zeile aus {@link #findClientRow}.
+     * <ul>
+     *   <li>keine Zeile: weitergereicht (fail-closed, JWT nötig);</li>
+     *   <li>Client-UID ab {@link #ERSTE_APP_UID}: nicht weitergereicht, ohne /proc-Scan (Schnellweg aus dem Speicher-Fix);</li>
+     *   <li>sonst weitergereicht, sobald IRGENDEIN tailscaled den Socket besitzt. Vorher prüfte diese Methode nur den
+     *       ersten gefundenen tailscaled (zwischengespeicherte PID). Laufen Notzugang und Weg 1 gleichzeitig, galt ein
+     *       Roh-Relay über den zweiten als lokal und kam ohne JWT durch.</li>
+     * </ul>
+     */
+    static boolean weitergereicht(long[] zeile, Prozesse p) {
+        if (zeile == null) {
             return true;
         }
-        int pid = tailscaledPid();
-        return pid > 0 && ownsSocket(PROC.resolve(Integer.toString(pid)).resolve("fd"), inode);
+        // 0.1.43.27: Schnellweg für App-UIDs. Vorher suchte jede Anfrage der App-WebView (zweimal: checkAuth und
+        // BefehlsLog/isDirektAmAuto) ganz /proc nach tailscaled ab, wenn keiner lief (Fernzugang aus = Standard):
+        // im Emulator 5,5 MB Allokation je Anfrage, egal welcher Endpunkt.
+        if (zeile[1] >= ERSTE_APP_UID) {
+            return false;
+        }
+        return irgendeinTailscaledBesitzt(zeile[0], p);
+    }
+
+    /**
+     * Besitzt irgendein laufender tailscaled den Socket mit diesem Inode? Prüft ALLE tailscaled, nicht nur den ersten.
+     * Fail-closed: ist /proc nicht lesbar, gilt der Socket als von tailscaled.
+     */
+    static boolean irgendeinTailscaledBesitzt(long inode, Prozesse p) {
+        String[] pids = p.pids();
+        if (pids == null) return true;
+        for (String pid : pids) {
+            if (pid.isEmpty() || !Character.isDigit(pid.charAt(0))) continue;
+            if (p.istTailscaled(pid) && p.besitztSocket(pid, inode)) return true;
+        }
+        return false;
+    }
+
+    private static final Prozesse ECHTES_PROC = new Prozesse() {
+        @Override public String[] pids() { return PROC.toFile().list(); }
+        @Override public boolean istTailscaled(String pid) {
+            return istName(KOMM_PUFFER.get(), "/proc/" + pid + "/comm", TAILSCALED_COMM);
+        }
+        @Override public boolean besitztSocket(String pid, long inode) {
+            return ownsSocket(PROC.resolve(pid).resolve("fd"), inode);
+        }
+    };
+
+    /**
+     * 0.1.43.27: Inode und UID des Client-Endes in einem Durchgang ({@code {inode, uid}}), null ohne passende Zeile.
+     * Gleiche Zeilenwahl wie {@link #findClientInode}; die UID ist -1, wenn die Spalte fehlt oder kaputt ist.
+     */
+    static long[] findClientRow(String table, int clientPort, int serverPort) {
+        String[] lines = table.split("\n");
+        for (int i = 1; i < lines.length; i++) {
+            String[] f = lines[i].trim().split("\\s+");
+            if (f.length < 10) continue;
+            if (isLoopbackEndpoint(f[1], clientPort) && isLoopbackEndpoint(f[2], serverPort)) {
+                long inode;
+                try {
+                    inode = Long.parseLong(f[9]);
+                } catch (NumberFormatException ignored) {
+                    continue;   // malformed row
+                }
+                if (inode <= 0) continue;
+                long uid;
+                try {
+                    uid = Long.parseLong(f[7]);
+                } catch (NumberFormatException ignored) {
+                    uid = -1;
+                }
+                return new long[] {inode, uid};
+            }
+        }
+        return null;
     }
 
     /**
@@ -94,19 +183,7 @@ final class LoopbackPeer {
             if (inode > 0) break;
         }
         if (inode <= 0) return true;
-        File[] entries = PROC.toFile().listFiles();
-        if (entries == null) return true;
-        for (File entry : entries) {
-            String name = entry.getName();
-            if (name.isEmpty() || !Character.isDigit(name.charAt(0))) continue;
-            try {
-                int pid = Integer.parseInt(name);
-                if (isTailscaled(pid) && ownsSocket(entry.toPath().resolve("fd"), inode)) return true;
-            } catch (NumberFormatException ignored) {
-                // not a pid directory
-            }
-        }
-        return false;
+        return irgendeinTailscaledBesitzt(inode, ECHTES_PROC);
     }
 
     /** Wie {@link #findClientInode}, liefert aber die uid-Spalte; -1 ohne passende Zeile. */
@@ -164,34 +241,32 @@ final class LoopbackPeer {
         return false;
     }
 
-    private static int tailscaledPid() {
-        int cached = cachedTailscaledPid;
-        if (cached > 0 && isTailscaled(cached)) {
-            return cached;
+    // 0.1.43.27: comm ist höchstens 16 Bytes. Vorher Files.readAllBytes je PID (Pfad-Objekte + 8-KB-Puffer).
+    private static final ThreadLocal<byte[]> KOMM_PUFFER = new ThreadLocal<byte[]>() {
+        @Override protected byte[] initialValue() { return new byte[64]; }
+    };
+
+    /** Datei beginnt mit genau {@code name} (danach Zeilenende oder Ende). Liest höchstens {@code puffer.length} Bytes. */
+    static boolean istName(byte[] puffer, String pfad, String name) {
+        int n = 0;
+        try (java.io.FileInputStream in = new java.io.FileInputStream(pfad)) {
+            int r;
+            while (n < puffer.length && (r = in.read(puffer, n, puffer.length - n)) > 0) n += r;
+        } catch (Exception e) {
+            return false;
         }
-        File[] entries = PROC.toFile().listFiles();
-        if (entries != null) {
-            for (File entry : entries) {
-                String name = entry.getName();
-                if (name.isEmpty() || !Character.isDigit(name.charAt(0))) continue;
-                try {
-                    int pid = Integer.parseInt(name);
-                    if (isTailscaled(pid)) {
-                        cachedTailscaledPid = pid;
-                        return pid;
-                    }
-                } catch (NumberFormatException ignored) {
-                    // not a pid directory
-                }
-            }
-        }
-        cachedTailscaledPid = -1;
-        return -1;
+        return stimmt(puffer, n, name);
     }
 
-    private static boolean isTailscaled(int pid) {
-        return TAILSCALED_COMM.equals(
-                readOrEmpty(PROC.resolve(Integer.toString(pid)).resolve("comm")).trim());
+    /** Rein: Inhalt {@code puffer[0..n)} ist {@code name}, höchstens mit Leerraum dahinter. */
+    static boolean stimmt(byte[] puffer, int n, String name) {
+        int ende = n;
+        while (ende > 0 && puffer[ende - 1] <= ' ') ende--;
+        if (ende != name.length()) return false;
+        for (int i = 0; i < ende; i++) {
+            if (puffer[i] != (byte) name.charAt(i)) return false;
+        }
+        return true;
     }
 
     private static String readOrEmpty(Path path) {

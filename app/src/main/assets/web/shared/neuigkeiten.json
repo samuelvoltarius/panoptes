@@ -1804,6 +1804,35 @@
         "De knop „Verwarmen stoppen” toont de resterende tijd. Kan Panoptes de klimaatregeling niet uitschakelen, dan zegt het hoe laat de timer die vanzelf uitzet in plaats van een fout te melden.",
         "Het tabblad „Statistiek” op de rittenpagina laadt weer (in 0.1.43.25 bleef het leeg)."
       ]
+    },
+    {
+      "version": "0.1.43.27",
+      "versionCode": 111,
+      "de": [
+        "Panoptes braucht beim Start und im geparkten Auto deutlich weniger Arbeitsspeicher.",
+        "Die Tacho-Ansicht ruht, solange sie im Hintergrund ist, und fragt dann keine Daten ab.",
+        "Sicherheitskorrektur beim Fernzugang: Anfragen über das Tailnet brauchen jetzt immer eine Anmeldung, auch wenn mehrere Fernzugänge gleichzeitig laufen."
+      ],
+      "en": [
+        "Panoptes now uses much less memory at start-up and while the car is parked.",
+        "The speedometer view rests while it is in the background and does not request any data then.",
+        "Security fix for remote access: requests over the tailnet now always need a sign-in, even when several remote accesses run at the same time."
+      ],
+      "fr": [
+        "Panoptes utilise nettement moins de mémoire au démarrage et quand la voiture est garée.",
+        "La vue du compteur se met en pause tant qu’elle est en arrière-plan et ne demande alors aucune donnée.",
+        "Correctif de sécurité pour l’accès à distance : les requêtes via le tailnet demandent désormais toujours une connexion, même si plusieurs accès à distance fonctionnent en même temps."
+      ],
+      "it": [
+        "Panoptes usa molta meno memoria all’avvio e con l’auto parcheggiata.",
+        "La vista del tachimetro si ferma finché è in background e in quel momento non richiede dati.",
+        "Correzione di sicurezza per l’accesso remoto: le richieste tramite la tailnet richiedono ora sempre un accesso, anche se sono attivi più accessi remoti contemporaneamente."
+      ],
+      "nl": [
+        "Panoptes gebruikt bij het starten en in de geparkeerde auto veel minder geheugen.",
+        "De snelheidsmeterweergave rust zolang ze op de achtergrond staat en vraagt dan geen gegevens op.",
+        "Beveiligingscorrectie voor toegang op afstand: verzoeken via het tailnet vragen nu altijd om aanmelding, ook als er meerdere toegangen op afstand tegelijk actief zijn."
+      ]
     }
   ]
 }
