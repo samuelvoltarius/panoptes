@@ -1765,6 +1765,45 @@
         "Panoptes kan de officiële voertuigafbeelding van BYD één keer laden en alleen in de auto bewaren, voor weergave op je eigen apparaten.",
         "Eerlijk gezegd: het nieuwe is met automatische tests gecontroleerd, maar nog niet in de auto. Sommige BYD-velden (bijvoorbeeld wachtmodus en werkplaatsmodus) toont Panoptes voorlopig alleen als ruwe waarde, tot hun betekenis in de auto is bevestigd."
       ]
+    },
+    {
+      "version": "0.1.43.26",
+      "versionCode": 110,
+      "de": [
+        "Das offizielle Fahrzeugbild von BYD erscheint jetzt auf der Startkarte, und im Launcher zeigt die Fahrzeug-Kachel es, wenn das 3D-Modell nicht lädt. Das Bild bleibt im Auto; fehlt es, sieht alles aus wie bisher.",
+        "Neuer Knopf „Vorheizen + Entfrosten“: Panoptes startet das Vorheizen über die BYD-Cloud und schaltet erst danach das Entfrosten der Frontscheibe ein. Klappt das Vorheizen nicht, wird nichts entfrostet.",
+        "Beim Ausschalten liest Panoptes den Zustand des Autos einmal frisch aus, statt an einem veralteten Stand zu scheitern. Die Sicherheitsregel bleibt gleich streng: Über die Cloud geht nur, was bei ausgeschaltetem Auto belegt ist.",
+        "Der Knopf „Heizen stoppen“ zeigt die Restlaufzeit. Kann Panoptes die Klima nicht ausschalten, sagt es, um wie viel Uhr sie über den Timer von selbst ausgeht, statt einen Fehler zu melden.",
+        "Der Reiter „Statistik“ auf der Fahrten-Seite lädt wieder (in 0.1.43.25 blieb er leer)."
+      ],
+      "en": [
+        "BYD's official vehicle picture now appears on the start card, and in the launcher the vehicle tile shows it when the 3D model does not load. The picture stays in the car; if it is missing, everything looks as before.",
+        "New button “Pre-heat + defrost”: Panoptes starts pre-heating via the BYD cloud and only then switches on the windscreen defrost. If pre-heating does not work, nothing is defrosted.",
+        "When switching off, Panoptes reads the car’s state once more instead of failing on an outdated state. The safety rule stays just as strict: only what is confirmed with the car switched off goes via the cloud.",
+        "The “Stop heating” button shows the remaining time. If Panoptes cannot switch the climate off, it says at what time the timer switches it off by itself instead of reporting an error.",
+        "The “Statistics” tab on the trips page loads again (it stayed empty in 0.1.43.25)."
+      ],
+      "fr": [
+        "L’image officielle du véhicule de BYD apparaît désormais sur la carte d’accueil, et dans le lanceur la tuile du véhicule l’affiche quand le modèle 3D ne se charge pas. L’image reste dans la voiture ; si elle manque, tout reste comme avant.",
+        "Nouveau bouton « Préchauffage + dégivrage » : Panoptes lance le préchauffage via le cloud BYD et n’active qu’ensuite le dégivrage du pare-brise. Si le préchauffage échoue, rien n’est dégivré.",
+        "À l’arrêt, Panoptes relit une fois l’état de la voiture au lieu d’échouer sur un état périmé. La règle de sécurité reste aussi stricte : seul ce qui est confirmé avec la voiture éteinte passe par le cloud.",
+        "Le bouton « Arrêter le chauffage » affiche le temps restant. Si Panoptes ne peut pas arrêter la climatisation, il indique à quelle heure la minuterie l’arrête d’elle-même au lieu de signaler une erreur.",
+        "L’onglet « Statistiques » de la page des trajets se charge de nouveau (il restait vide en 0.1.43.25)."
+      ],
+      "it": [
+        "L’immagine ufficiale del veicolo di BYD ora compare nella scheda iniziale, e nel launcher il riquadro del veicolo la mostra quando il modello 3D non si carica. L’immagine resta in auto; se manca, tutto resta come prima.",
+        "Nuovo pulsante «Preriscaldamento + sbrinamento»: Panoptes avvia il preriscaldamento tramite il cloud BYD e solo dopo attiva lo sbrinamento del parabrezza. Se il preriscaldamento non riesce, non viene sbrinato nulla.",
+        "Allo spegnimento, Panoptes rilegge una volta lo stato dell’auto invece di fallire su uno stato non aggiornato. La regola di sicurezza resta altrettanto rigorosa: tramite il cloud passa solo ciò che è confermato ad auto spenta.",
+        "Il pulsante «Ferma riscaldamento» mostra il tempo rimanente. Se Panoptes non riesce a spegnere il clima, indica a che ora il timer lo spegne da solo invece di segnalare un errore.",
+        "La scheda «Statistiche» della pagina dei viaggi si carica di nuovo (in 0.1.43.25 restava vuota)."
+      ],
+      "nl": [
+        "De officiële voertuigafbeelding van BYD verschijnt nu op de startkaart, en in de launcher toont de voertuigtegel haar als het 3D-model niet laadt. De afbeelding blijft in de auto; ontbreekt ze, dan blijft alles zoals voorheen.",
+        "Nieuwe knop „Voorverwarmen + ontdooien”: Panoptes start het voorverwarmen via de BYD-cloud en zet pas daarna het ontdooien van de voorruit aan. Lukt het voorverwarmen niet, dan wordt er niets ontdooid.",
+        "Bij het uitschakelen leest Panoptes de toestand van de auto nog één keer vers uit in plaats van te falen op een verouderde stand. De veiligheidsregel blijft even streng: via de cloud gaat alleen wat met uitgeschakelde auto bevestigd is.",
+        "De knop „Verwarmen stoppen” toont de resterende tijd. Kan Panoptes de klimaatregeling niet uitschakelen, dan zegt het hoe laat de timer die vanzelf uitzet in plaats van een fout te melden.",
+        "Het tabblad „Statistiek” op de rittenpagina laadt weer (in 0.1.43.25 bleef het leeg)."
+      ]
     }
   ]
 }

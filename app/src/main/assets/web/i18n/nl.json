@@ -7431,6 +7431,8 @@
     "hinweis_spaeter": "Later"
   },
   "launcherlayout": {
+    "bild_titel": "Voertuigafbeelding van BYD",
+    "bild_hinweis": "De voertuigtegel toont deze afbeelding als het 3D-model niet laadt. Ze blijft in de auto en wordt nergens naartoe gestuurd.",
     "titel": "Launcher instellen",
     "lead": "Zo ziet het startscherm in de auto eruit. Tik op een tegel en dan op een vrij vak, of sleep hem. Elke wijziging wordt meteen opgeslagen en is na een paar seconden in de auto te zien.",
     "seite": "Pagina {n}",

@@ -89,6 +89,14 @@
                 <div class="card-header"><div class="card-title" data-i18n="launcherlayout.anzeige_titel">Anzeige</div></div>
                 <div class="card-body" id="llSchalter"></div>
             </div>
+            <!-- 0.1.43.25: offizielles BYD-Fahrzeugbild (nur wenn im Auto gespeichert); sonst unsichtbar -->
+            <div class="card" id="llBildKarte" hidden>
+                <div class="card-header"><div class="card-title" data-i18n="launcherlayout.bild_titel">Fahrzeugbild von BYD</div></div>
+                <div class="card-body">
+                    <img id="llBild" alt="" style="display:block;max-width:100%;max-height:180px;margin:0 auto;object-fit:contain">
+                    <p class="setting-desc" style="margin-top:10px" data-i18n="launcherlayout.bild_hinweis">Die Fahrzeug-Kachel zeigt dieses Bild, wenn das 3D-Modell nicht lädt. Es bleibt im Auto und wird nirgendwohin geschickt.</p>
+                </div>
+            </div>
             <div class="card">
                 <div class="card-body">
                     <button class="btn" id="llStandard" type="button" style="min-height:56px;font-size:16px" data-i18n="launcherlayout.standard_knopf">Auf Standard zurücksetzen</button>
@@ -112,6 +120,14 @@
     KACHELN.push('umgebung');   // 0.1.44 (L1): Live-Umgebung
     var PROJEKTION = ['com.byd.androidauto', 'com.byd.carplay.ui'];
     var API = '/api/launcher/v1/layout';
+    // 0.1.43.25: Fahrzeugbild nur zeigen, wenn es wirklich lädt (fehlt es: Karte bleibt unsichtbar, kein Fehler)
+    (function () {
+        var img = document.getElementById('llBild'), karte = document.getElementById('llBildKarte');
+        if (!img || !karte) return;
+        img.onload = function () { karte.hidden = false; };
+        img.onerror = function () { karte.hidden = true; };
+        img.src = '/api/vehicle/fahrzeugbild';
+    })();
 
     var stand = null, basis = 0, apps = [], namen = {}, seite = 0, gewaehlt = null, timer = null, laeuft = false, wieder = false, stufe = 0;
     var el = function (id) { return document.getElementById(id); };

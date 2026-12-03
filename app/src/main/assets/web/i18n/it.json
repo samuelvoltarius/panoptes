@@ -7431,6 +7431,8 @@
     "hinweis_spaeter": "Più tardi"
   },
   "launcherlayout": {
+    "bild_titel": "Immagine del veicolo di BYD",
+    "bild_hinweis": "Il riquadro del veicolo mostra questa immagine quando il modello 3D non si carica. Resta in auto e non viene inviata da nessuna parte.",
     "titel": "Configura il launcher",
     "lead": "Così appare la schermata iniziale in auto. Tocca un riquadro, poi una casella libera, oppure trascinalo. Ogni modifica viene salvata subito e appare in auto in pochi secondi.",
     "seite": "Pagina {n}",

@@ -7431,6 +7431,8 @@
     "hinweis_spaeter": "Plus tard"
   },
   "launcherlayout": {
+    "bild_titel": "Image du véhicule par BYD",
+    "bild_hinweis": "La tuile du véhicule affiche cette image quand le modèle 3D ne se charge pas. Elle reste dans la voiture et n’est envoyée nulle part.",
     "titel": "Configurer le lanceur",
     "lead": "Voici l’écran d’accueil dans la voiture. Touchez une tuile, puis une case libre, ou faites-la glisser. Chaque modification est enregistrée aussitôt et apparaît dans la voiture en quelques secondes.",
     "seite": "Page {n}",

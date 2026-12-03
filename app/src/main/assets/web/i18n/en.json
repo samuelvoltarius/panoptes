@@ -7431,6 +7431,8 @@
     "hinweis_spaeter": "Later"
   },
   "launcherlayout": {
+    "bild_titel": "Vehicle picture from BYD",
+    "bild_hinweis": "The vehicle tile shows this picture when the 3D model does not load. It stays in the car and is not sent anywhere.",
     "titel": "Set up launcher",
     "lead": "This is how the home screen in the car looks. Tap a tile, then tap a free spot or drag it. Every change is saved right away and shows in the car within a few seconds.",
     "seite": "Page {n}",

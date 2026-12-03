@@ -30,6 +30,9 @@
         .c-7 { grid-column: span 7; } .c-5 { grid-column: span 5; } .c-12 { grid-column: span 12; }
 
         /* Pegel (Ladestand) */
+        /* 0.1.43.25: offizielles BYD-Fahrzeugbild (aus dem Speicher des Autos), nur wenn vorhanden */
+        .h-bild { display: block; max-width: 100%; max-height: 110px; margin: 0 0 8px auto; object-fit: contain; }
+        .h-bild[hidden] { display: none; }
         .c-hero { display: grid; grid-template-columns: 180px minmax(0, 1fr); grid-gap: 26px; align-items: center; padding: 26px;
                   background: linear-gradient(135deg, rgba(11, 92, 102, .45), rgba(10, 34, 56, .35)); }
         .gauge { width: 180px; height: 220px; border-radius: 90px 90px 34px 34px; position: relative; overflow: hidden;
@@ -316,6 +319,7 @@
                     <div class="val"><b id="hSoc">--<small>%</small></b><span id="hKwh">&nbsp;</span></div>
                 </div>
                 <div class="hero-txt">
+                    <img class="h-bild" id="hBydBild" alt="" hidden>
                     <div class="h-state"><i class="pn-dot" id="hStateDot"></i><span id="hState" data-i18n="home.waiting">Warte auf das Auto …</span></div>
                     <div class="h-range"><span id="hRange">--</span><small id="hRangeUnit">km</small></div>
                     <div class="h-band" id="hBand">&nbsp;</div>
@@ -657,10 +661,25 @@
         },
 
         // ---------------- Türen, Fenster, Klima, Reifen
+        // 0.1.43.25: Fahrzeugbild laut BYD-Cloud (GET /api/vehicle/fahrzeugbild). Fehlt es oder lädt es nicht: unsichtbar,
+        // die Startkarte bleibt wie bisher. Nur einmal je Adresse setzen (kein Neuladen bei jedem Abruf).
+        fahrzeugBild: function (pfad) {
+            var img = $('hBydBild');
+            if (!img) return;
+            var ok = typeof pfad === 'string' && pfad.indexOf('/api/vehicle/fahrzeugbild') === 0;
+            if (!ok) { img.hidden = true; return; }
+            if (img.getAttribute('data-pfad') === pfad) return;
+            img.setAttribute('data-pfad', pfad);
+            img.onload = function () { img.hidden = false; };
+            img.onerror = function () { img.hidden = true; };
+            img.src = pfad;
+        },
+
         fromVehicleState: function (d) {
             if (!d || d.success !== true) return;
             this.vehicleStateFailureCount = 0;
             this.vstate = d;
+            this.fahrzeugBild(d.bydCloud && d.bydCloud.fahrzeugBild);
             var doors = d.doors || {}, open = d.doorOpen || {};
             var openNames = [];
             var names = { lf: t('home.door_lf', 'Fahrer'), rf: t('home.door_rf', 'Beifahrer'), lr: t('home.door_lr', 'hinten links'),

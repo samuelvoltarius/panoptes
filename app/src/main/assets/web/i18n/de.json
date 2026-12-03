@@ -7431,6 +7431,8 @@
     "hinweis_spaeter": "Später"
   },
   "launcherlayout": {
+    "bild_titel": "Fahrzeugbild von BYD",
+    "bild_hinweis": "Die Fahrzeug-Kachel zeigt dieses Bild, wenn das 3D-Modell nicht lädt. Es bleibt im Auto und wird nirgendwohin geschickt.",
     "titel": "Launcher einrichten",
     "lead": "So sieht der Startbildschirm im Auto aus. Kachel antippen, dann auf ein freies Feld tippen oder ziehen. Jede Änderung wird sofort gespeichert und ist am Auto nach wenigen Sekunden zu sehen.",
     "seite": "Seite {n}",

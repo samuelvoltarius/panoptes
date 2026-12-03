@@ -198,11 +198,11 @@
         var kopf = el('div', 'display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 10px;');
         var a = el('div', '');
         a.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_mein', 'Dein Schnitt')));
-        a.appendChild(el('div', 'font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;', bydWert(w.selbstSchnitt)));
+        a.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:26px;font-weight:700;', bydWert(w.selbstSchnitt)));
         kopf.appendChild(a);
         var b = el('div', '');
         b.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_modell', 'Schnitt gleiches Modell')));
-        b.appendChild(el('div', 'font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--text-secondary);',
+        b.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:26px;font-weight:700;color:var(--text-secondary);',
             modell ? bydWert(w.modellSchnitt) : t('trip.statistik.woche_ohne_modell', 'Kein Vergleichswert von BYD')));
         kopf.appendChild(b);
         ziel.appendChild(kopf);

@@ -10,14 +10,20 @@
         zeichnet nur bei Bedarf (keine Dauerschleife, also weit unter 30 Bildern/s; pausiert, wenn nicht sichtbar),
         durchsichtiger Hintergrund, kein Text,
         keine Daten außer Modell und Farbe aus der Adresse.
+        0.1.43.25: Lädt das 3D-Modell nicht, zeigt die Seite stattdessen das offizielle BYD-Fahrzeugbild aus dem Speicher
+        des Autos (GET /api/vehicle/fahrzeugbild) und meldet „bereit“. Fehlt auch das, bleibt es bei „fehler“ wie bisher
+        (der Launcher zeigt dann sein ruhiges Standbild).
     -->
     <style>
         html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
         canvas { display: block; width: 100%; height: 100%; }
+        img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        img[hidden], canvas[hidden] { display: none; }
     </style>
 </head>
 <body>
 <canvas id="auto" aria-hidden="true"></canvas>
+<img id="bild" alt="" aria-hidden="true" hidden>
 <script src="../shared/fahrzeug-foto.js?v=2"></script>
 <script src="../shared/ev-card-3d.js?v=2"></script>
 <script>
@@ -28,10 +34,24 @@
             if (i > 0) q[decodeURIComponent(t.slice(0, i))] = decodeURIComponent(t.slice(i + 1));
         });
         var modell = /^[a-z0-9_-]{1,40}$/.test(q.modell || '') ? q.modell : null;
+        // 0.1.43.25: Rückfall aufs BYD-Fahrzeugbild, einmal; ohne Bild bleibt „fehler“
+        var rueckfallLaeuft = false;
+        function bildStatt() {
+            if (rueckfallLaeuft || document.title === 'bereit') return;
+            rueckfallLaeuft = true;
+            var img = document.getElementById('bild');
+            img.onload = function () {
+                document.getElementById('auto').hidden = true;
+                img.hidden = false;
+                document.title = 'bereit';
+            };
+            img.onerror = function () { document.title = 'fehler'; };
+            img.src = '/api/vehicle/fahrzeugbild';
+        }
         var farbe = /^#[0-9A-Fa-f]{6}$/.test(q.farbe || '') ? q.farbe : '#E8E8EC';
         // 0.1.38.1: Rückmeldung an den Launcher über den Seitentitel (kein JS-Bridge): „bereit“ erst, wenn das
         // Modell wirklich gezeichnet ist, sonst „fehler“ – dann bleibt dort das ruhige Standbild stehen.
-        if (!modell || typeof window.SurfMateEvCard3D !== 'function') { document.title = 'fehler'; return; }
+        if (!modell || typeof window.SurfMateEvCard3D !== 'function') { bildStatt(); return; }
         // ansicht=front: Front-Dreiviertel nur für den Launcher; der gemeinsame Renderer bleibt sonst unverändert
         var karte = new window.SurfMateEvCard3D(document.getElementById('auto'),
             { view: 'three-quarter', front: q.ansicht === 'front' });
@@ -43,9 +63,10 @@
                 var p = (karte.renderer && karte.renderer.info && karte.renderer.info.programs) || [];
                 for (var i = 0; i < p.length; i++) if (p[i].diagnostics && p[i].diagnostics.runnable === false) gut = false;
             } catch (e) { gut = false; }
-            document.title = gut ? 'bereit' : 'fehler';
+            if (gut) document.title = 'bereit';
+            else bildStatt();
         });
-        setTimeout(function () { if (document.title !== 'bereit') document.title = 'fehler'; }, 20000);
+        setTimeout(function () { if (document.title !== 'bereit') bildStatt(); }, 20000);
         karte.setColor(farbe);
         karte.setModel(modell);
         window.addEventListener('pagehide', function () { try { karte.dispose(); } catch (e) {} });
