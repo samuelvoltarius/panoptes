@@ -50,9 +50,9 @@ public class VehicleControlAvailabilityAssetTest {
         String css = readRepositoryFile("app/src/main/assets/web/shared/vehicle-control.css");
         String script = readRepositoryFile("app/src/main/assets/web/shared/vehicle-control.js");
 
-        // 8 original cloud tiles + the two remote-preconditioning buttons. Vent
-        // is deliberately absent because it now has a working local 15% leg.
-        assertEquals(10, count(html, "data-requires-cloud=\"true\""));
+        // 8 original cloud tiles + the two remote-preconditioning buttons + (0.1.43.28) „Vorheizen + Entfrosten“ und
+        // dessen Stopp (beide nur über die BYD-Cloud). Vent is deliberately absent because it now has a working local 15% leg.
+        assertEquals(12, count(html, "data-requires-cloud=\"true\""));
         assertFalse("steering heat is dual-path — marking it dashes out a working control",
                 html.contains("id=\"btnSteeringHeat\" title=\"Steering wheel heater\""
                         + " data-i18n-attr=\"title:vehicle.steering_heat\""

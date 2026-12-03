@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=14"></script>
     <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn41"></script>
+    <script src="../shared/app-shell.js?v=pn43"></script>
     <script src="../shared/home-layout.js?v=2"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
     <style>
@@ -31,7 +31,8 @@
 
         /* Pegel (Ladestand) */
         /* 0.1.43.25: offizielles BYD-Fahrzeugbild (aus dem Speicher des Autos), nur wenn vorhanden */
-        .h-bild { display: block; max-width: 100%; max-height: 110px; margin: 0 0 8px auto; object-fit: contain; }
+        /* 0.1.43.28: mittig in der Textspalte (vorher margin-left:auto = rechtsbündig, 03.12.) */
+        .h-bild { display: block; max-width: 100%; max-height: 110px; margin: 0 auto 8px; object-fit: contain; }
         .h-bild[hidden] { display: none; }
         .c-hero { display: grid; grid-template-columns: 180px minmax(0, 1fr); grid-gap: 26px; align-items: center; padding: 26px;
                   background: linear-gradient(135deg, rgba(11, 92, 102, .45), rgba(10, 34, 56, .35)); }
@@ -86,6 +87,8 @@
         .act.primary { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
         .act.primary svg { color: #1d2a00; }
         .act.pending { opacity: .5; pointer-events: none; }
+        .act[hidden] { display: none; }
+        .act.on { border-color: var(--sm-aqua); background: rgba(67, 201, 219, .16); }
         .act:active { transform: scale(.97); }
         .acts.custom { margin-top: 10px; }
 
@@ -277,6 +280,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-defrost" viewBox="0 0 24 24"><path d="M3 17c2.5-5 5.5-7.5 9-7.5s6.5 2.5 9 7.5M8 6c-.6.8-.6 1.7 0 2.5M12 4c-.6.8-.6 1.7 0 2.5M16 6c-.6.8-.6 1.7 0 2.5M9 15v5M12 14v6M15 15v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-trunk" viewBox="0 0 24 24"><path d="M4 18V9l3-4h10l3 4v9H4zM4 9h16M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -340,6 +344,8 @@
                 <div class="acts">
                     <button class="act primary" type="button" onclick="Home.command(this,'/api/vehicle/lock',null,'home.confirm_lock')"><svg><use href="#i-lock"/></svg><span data-i18n="home.lock">Zusperren</span></button>
                     <button class="act" type="button" id="hClimateBtn" onclick="Home.climate(this)"><svg><use href="#i-snow"/></svg><span id="hClimateLabel" data-i18n="home.climate_on">Vorklimatisieren</span></button>
+                    <!-- 0.1.43.28: Vorheizen + Entfrosten; der Pfad im onclick lässt app-shell.js den Knopf ohne Recht „klima“ ausblenden -->
+                    <button class="act" type="button" id="hPreheatDefrostBtn" onclick="Home.preheatDefrost(this,'/api/vehicle/climate')"><svg><use href="#i-defrost"/></svg><span id="hPreheatDefrostLabel" data-i18n="home.preheat_defrost">Vorheizen + Entfrosten</span></button>
                     <button class="act" type="button" onclick="Home.command(this,'/api/vehicle/flash',{bestaetigt:true},'home.confirm_flash')"><svg><use href="#i-flash"/></svg><span data-i18n="home.flash">Blinken</span></button>
                     <button class="act" type="button" onclick="Home.command(this,'/api/vehicle/find-car',{bestaetigt:true},'home.confirm_find')"><svg><use href="#i-pin"/></svg><span data-i18n="home.find">Finden</span></button>
                     <button class="act" type="button" onclick="Home.command(this,'/api/vehicle/trunk',{action:'open'},'home.confirm_trunk')"><svg><use href="#i-trunk"/></svg><span data-i18n="home.trunk">Kofferraum</span></button>
@@ -421,7 +427,7 @@
 <script src="../shared/tacho-sicht.js?v=2"></script>
 <script src="../shared/ladeverlust-hinweis.js?v=2"></script>
 <script src="../shared/klima-stufe.js?v=2"></script>
-<script src="../shared/panoptes-map.js?v=12"></script>
+<script src="../shared/panoptes-map.js?v=13"></script>
 <script src="../shared/laden-nachfrage.js?v=2"></script>
 <script src="../shared/gewohnheit-karte.js?v=1"></script>
 <script src="../shared/start-karte.js?v=1"></script>
@@ -753,6 +759,24 @@
             this.fernBis = cl.fern && cl.fern.aktiv && typeof cl.fern.bis === 'number' ? cl.fern.bis : null;
             setText('hClimateLabel', acOn ? t('home.climate_off', 'Klima aus') : t('home.climate_on', 'Vorklimatisieren'));
             $('hClimateLabel').removeAttribute('data-i18n');
+            // 0.1.43.28 Vorheizen + Entfrosten: läuft → „Entfrosten stoppen · noch X min“ (laut Befehl), Fehlschlag sichtbar
+            var pd = cl.vorheizenEntfrosten || null;
+            this.vorheizenEntfrosten = pd;
+            var pdBtn = $('hPreheatDefrostBtn');
+            if (pdBtn) {
+                pdBtn.hidden = !pd;   // älterer Kern ohne den Weg: kein Knopf
+                var pdText = t('home.preheat_defrost', 'Vorheizen + Entfrosten'), pdTitel = '';
+                if (pd && pd.aktiv) {
+                    pdText = t('home.pd_stop', 'Entfrosten stoppen') + (typeof pd.restMinuten === 'number'
+                        ? ' · ' + t('home.pd_rest', 'noch {n} min', { n: pd.restMinuten }) : '');
+                } else if (pd && pd.fehler) {
+                    pdTitel = t('home.pd_failed', 'Letzter Versuch fehlgeschlagen: Das Auto hat das Vorheizen nicht angenommen, deshalb wurde nicht entfrostet.');
+                }
+                pdBtn.classList.toggle('on', !!(pd && pd.aktiv));
+                pdBtn.title = pdTitel;
+                setText('hPreheatDefrostLabel', pdText + (pdTitel ? ' · ' + t('home.pd_failed_short', 'fehlgeschlagen') : ''));
+                $('hPreheatDefrostLabel').removeAttribute('data-i18n');
+            }
 
             var ty = d.tyres || {};
             if (ty.available) {
@@ -1075,7 +1099,8 @@
                 'home.confirm_climate_off': 'Klima ausschalten?',
                 'home.confirm_climate': 'Klima jetzt für 20 Minuten einschalten ({klima})?',
                 'home.confirm_preheat': 'Vorheizen mit {klima}?',
-                'home.confirm_precool': 'Vorkühlen mit {klima}?'
+                'home.confirm_precool': 'Vorkühlen mit {klima}?',
+                'home.confirm_preheat_defrost': 'Vorheizen + Entfrosten für {min} Minuten starten? Erst heizt das Auto über die BYD-Cloud, nach 25 Sekunden wird die Frontscheibe entfrostet.'
             };
             var key = confirmKey || 'home.confirm_generic';
             var vars = { name: name || '' };
@@ -1112,6 +1137,29 @@
             var frage = !ks || !ks.stufen() ? 'home.confirm_climate'
                 : ks.art(sdk) === 'kuehlen' ? 'home.confirm_precool' : 'home.confirm_preheat';
             this.command(btn, '/api/vehicle/climate', { action: 'power_on', temp: sdk, remoteDurationMinutes: 20 }, frage, null, { klima: klima });
+        },
+
+        // 0.1.43.28 Vorheizen + Entfrosten (Kern VorheizenEntfrosten): Start nur nach Rückfrage, Stopp ohne (Stoppen ist sicher).
+        // Genau ein OPENAIR, erst nach Erfolg Entfrosten vorne; der Kern prüft Recht und CloudPowerGate.
+        preheatDefrost: function (btn, url) {
+            var pd = this.vorheizenEntfrosten;
+            if (pd && pd.aktiv) {
+                if (!btn || btn.classList.contains('pending')) return;
+                btn.classList.add('pending');
+                fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'preheat_defrost_off' }) })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) {
+                        var ok = !!(d && d.success);
+                        toast((d && d.text) || (ok ? t('home.pd_stopped', 'Vorheizen + Entfrosten gestoppt') : t('home.failed', 'Hat nicht geklappt')), ok);
+                        setTimeout(function () { Home.loadVehicleState(); }, 800);
+                    })
+                    .catch(function () { toast(t('home.failed', 'Hat nicht geklappt'), false); })
+                    .then(function () { btn.classList.remove('pending'); });
+                return;
+            }
+            var ks = window.PanoptesKlimaStufe;
+            this.command(btn, url, { action: 'preheat_defrost', temp: ks ? ks.vorklimaSdk(0) : 28, remoteDurationMinutes: 20 },
+                'home.confirm_preheat_defrost', null, { min: 20 });
         },
 
         // 0.1.26 Heizen stoppen: Klima aus, dann Akku heizen aus – immer beide, ohne Rückfrage. Gut, sobald einer durchging.

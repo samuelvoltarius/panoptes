@@ -63,7 +63,17 @@ public final class NeueKopplungMeldung {
      * Einmal-Griff wie [Entfernen]) und zusätzlich Push an die Besitzer-Handys.
      */
     public static void melden(String name, String kid, boolean pc) {
-        String n = anzeigeName(name);
+        melden(name, kid, pc, null);
+    }
+
+    /**
+     * 0.1.43.28 „Alles verbinden“: {@code zusatz} = Art und Rechte („Home Assistant (nur lesen)“), hinter dem gekürzten
+     * Namen, damit der Besitzer sieht, wer mit welchen Rechten kam (Koordination 03.12.).
+     */
+    public static void melden(String name, String kid, boolean pc, String zusatz) {
+        String z = zusatz == null ? "" : zusatz.replaceAll("[\\r\\n\\t*_`\\[\\]]", " ").trim();
+        if (z.length() > 160) z = z.substring(0, 160) + "…";
+        String n = anzeigeName(name) + (z.isEmpty() ? "" : " · " + z);
         try {
             String ref = kid == null ? null : griff(kid, System.currentTimeMillis());
             at.greenchili.surfmate.telegram.TelegramNotifier.notifyNeueKopplung(ref, n, pc);

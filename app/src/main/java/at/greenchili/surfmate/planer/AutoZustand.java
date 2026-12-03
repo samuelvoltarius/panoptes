@@ -32,7 +32,10 @@ import java.util.TimeZone;
  *       {@code "nur":"position"}. Bei Netzfehler später wiederholen.
  *       NIE {@code geraet/abmelden} – das entfernt laut Planer (21.10.) auch das Gerät selbst.</li>
  *   <li>Nachtrag Position: nur mit eigener Einwilligung {@code planner.positionSenden} (Standard AUS) zusätzlich
- *       {@code "position":{"lat","lon"}}; beim Abstellen einmal senden. Server hält sie nur 15 min im RAM.</li>
+ *       {@code "position":{"lat","lon"}}; beim Abstellen einmal senden. Server hält sie nur 15 min im RAM, eine
+ *       abgestellte bis zur nächsten Fahrt.</li>
+ *   <li>0.1.43.28: „frisch“ heißt echter GPS-Fix ≤ 2 min ({@link #fixZeitMs}), nicht Empfangszeit; im Stand trägt jede
+ *       Meldung {@code abgestellt:true}, damit keine Park-Position zur verfallenden Fahrt-Position wird.</li>
  * </ul>
  * Rein bis auf {@link #laufzeit()}; Netz, Messung, Einwilligung und Uhr kommen von außen.
  */
@@ -157,6 +160,20 @@ public final class AutoZustand {
         return b;
     }
 
+    /**
+     * 0.1.43.28 (EV-Seite „Auto hat seit 16 min keine Position gemeldet“, 03.12.): Wanduhr-Zeit des echten GPS-Fixes,
+     * 0 = unbekannt (gilt nie als frisch). {@code GpsMonitor.lastUpdate} ist die <i>Empfangszeit</i>: der Sidecar
+     * schickt den letzten Fix jede Sekunde neu und nach einem App-Neustart auch den aus seinem Cache, jeweils mit
+     * {@code time = jetzt}. Daran gemessen war jede alte Position „frisch“ – nach dem Neustart ging die Park-Position
+     * ohne {@code abgestellt} als Fahrt-Position an den Planer, der sie nach 15 min verwarf. Gemessen wird deshalb an
+     * der monotonen Fix-Zeit (seit Systemstart): aus dem Daemon-Cache geladen, ohne Stempel oder aus einem früheren
+     * Systemstart (größer als die Laufzeit) = unbekannt.
+     */
+    static long fixZeitMs(long jetztMs, long laufzeitMs, long fixLaufzeitMs, boolean ausCache) {
+        if (ausCache || fixLaufzeitMs <= 0 || fixLaufzeitMs > laufzeitMs) return 0L;
+        return jetztMs - (laufzeitMs - fixLaufzeitMs);
+    }
+
     static boolean gueltig(double lat, double lon) {
         return !Double.isNaN(lat) && !Double.isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180
                 && !(lat == 0 && lon == 0);
@@ -247,6 +264,10 @@ public final class AutoZustand {
         JSONObject b;
         try {
             b = body(autoId, m, env.positionEinwilligung(), now);
+            // 0.1.43.28: Im Stand (ACC belegt aus) sagt jede Meldung „geparkt“. Sonst macht der Planer aus der
+            // Park-Position eine Fahrt-Position, die nach 15 min verfällt – z. B. nach einem App-Neustart, wenn die
+            // Abstell-Meldung (nur im Speicher) schon vorbei ist. Ohne neue Position behält er die gemeldete.
+            if (geparkt) b.put("abgestellt", true).put("zustand", "geparkt");
         } catch (Exception e) {
             return;
         }
@@ -461,8 +482,13 @@ public final class AutoZustand {
                 double kw = v.chargingPowerKw > 0 ? v.chargingPowerKw : (v.chargePowerKw > 0 ? v.chargePowerKw : Double.NaN);
                 Messung m = new Messung(soc, rw, laedt, kw, v.timestamp);
                 try {
-                    at.greenchili.surfmate.monitor.GpsMonitor g = at.greenchili.surfmate.monitor.GpsMonitor.getInstance();
-                    if (g.getLastUpdate() > 0) m.mitPosition(g.getLatitude(), g.getLongitude(), g.getLastUpdate());
+                    // 0.1.43.28: Frische am echten Fix messen, nicht an lastUpdate (= Empfangszeit, siehe fixZeitMs)
+                    at.greenchili.surfmate.monitor.GpsMonitor.GpsFixSnapshot f =
+                            at.greenchili.surfmate.monitor.GpsMonitor.getInstance().getFixSnapshot();
+                    if (f != null && f.lastUpdate > 0 && f.hasLocation()) {
+                        m.mitPosition(f.latitude, f.longitude, fixZeitMs(System.currentTimeMillis(),
+                                android.os.SystemClock.elapsedRealtime(), f.fixElapsedMs, f.loadedFromCache));
+                    }
                 } catch (Throwable ignored) {
                 }
                 try {

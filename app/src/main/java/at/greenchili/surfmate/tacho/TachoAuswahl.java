@@ -30,6 +30,7 @@ public final class TachoAuswahl {
             case TachoAnsicht.HORIZONT: return "Horizont";
             case TachoAnsicht.ROUTE: return "Route";
             case TachoEigen.NAME: return "Eigenes";
+            case TachoAbschnitte.NAME: return "3 Abschnitte";
             // 0.1.42 (T2): Galerie-Designs (Oberfläche übersetzt über vehicle_control.cluster_design_<name>)
             case "analog": return "Analog";
             case "retro": return "Retro";
@@ -56,7 +57,8 @@ public final class TachoAuswahl {
 
     /** Aktuelle Auswahl. Nur lesend. */
     public static JSONObject liste() throws Exception {
-        return liste(TachoNaviApp.status(), TachoAnsicht.design(), TachoEigen.gespeichert() != null);
+        return liste(TachoNaviApp.status(), TachoAnsicht.design(), TachoEigen.gespeichert() != null,
+                TachoAbschnitte.gespeichert() != null);
     }
 
     static JSONObject liste(JSONObject status, String design) throws Exception {
@@ -68,6 +70,11 @@ public final class TachoAuswahl {
      * sind oder freigegeben wurden; alle anderen bleiben in der Freigabe-Verwaltung.
      */
     static JSONObject liste(JSONObject status, String design, boolean eigenDa) throws Exception {
+        return liste(status, design, eigenDa, false);
+    }
+
+    /** 0.1.43.28: {@code abschnitteDa} = „3 Abschnitte“ gespeichert; dann steht es als weitere Kachel da. */
+    static JSONObject liste(JSONObject status, String design, boolean eigenDa, boolean abschnitteDa) throws Exception {
         String aktiv = status.isNull("aktiv") ? "" : status.optString("aktiv", "");
         boolean angeboten = status.optBoolean("angeboten", false);
         JSONArray apps = status.optJSONArray("apps");
@@ -86,6 +93,7 @@ public final class TachoAuswahl {
         // 0.1.41: das eigene Design steht als sechste Kachel da, sobald eines gespeichert ist.
         java.util.List<String> designs = new java.util.ArrayList<>(TachoAnsicht.DESIGNS);
         if (eigenDa || TachoEigen.NAME.equals(dsg)) designs.add(TachoEigen.NAME);
+        if (abschnitteDa || TachoAbschnitte.NAME.equals(dsg)) designs.add(TachoAbschnitte.NAME);
         for (String d : designs) {
             JSONObject e = new JSONObject()
                     .put("id", DESIGN + d).put("art", "design").put("design", d).put("name", designName(d))

@@ -97,13 +97,18 @@ public final class WebSitzungRechte {
     static {
         Map<String, String> m = new LinkedHashMap<>();
         for (String a : new String[]{"klima_an", "klima_aus", "sitzheizung", "akku_heizen", "heizen_stoppen", "tiermodus",
-                "tiermodus_stand", "vorheizen_entfrosten"}) {
+                "tiermodus_stand", "vorheizen_entfrosten", "komfort"}) {
             m.put(a, Kopplungen.RECHT_KLIMA);
         }
         m.put("zusperren", Kopplungen.RECHT_ZUSPERREN);
         m.put("aufsperren", Kopplungen.RECHT_AUFSPERREN);
         for (String a : new String[]{"auto_finden", "licht", "warnblinker"}) m.put(a, Kopplungen.RECHT_SIGNAL);
         m.put("wallbox", Kopplungen.RECHT_WALLBOX);
+        // 0.1.43.28 (03.12.): Fenster eigenes Recht, Kofferraum wie Aufsperren (signiert, Zweck „kofferraum“),
+        // Ladegrenze unter „laden“. Komfort (Lenkrad, Sitzlüftung, Umluft, Entfrosten …) unter „klima“, siehe oben.
+        m.put("fenster", Kopplungen.RECHT_FENSTER);
+        m.put("kofferraum", Kopplungen.RECHT_AUFSPERREN);
+        m.put("ladegrenze", Kopplungen.RECHT_LADEN);
         for (String a : new String[]{"route", "route_stand", "plan_vorschau", "plan_vorschau_stand"}) {
             m.put(a, Kopplungen.RECHT_ROUTE);
         }

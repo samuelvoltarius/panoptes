@@ -428,6 +428,19 @@ public class SystemApiHandler {
             c.put("aufsperren", new JSONObject().put("webauthn", 1)
                     .put("rpId", at.greenchili.surfmate.handy.WebAuthn.RP_ID));
         } catch (Exception ignored) { }
+        // 0.1.43.28 (03.12.): neue Handy-Aktionen – die Apps zeigen die Knöpfe nur, wenn sie hier stehen.
+        // Ob das Handy sie nutzen darf, entscheidet weiter das Recht der Kopplung (Auto prüft jede Anfrage).
+        try {
+            c.put("handyAktionen", new JSONObject().put("komfort", 1).put("fenster", 1).put("kofferraum", 1)
+                    .put("ladegrenze", 1).put("statistik", 1));
+            int[] b = HandyApiHandler.umgebungLadegrenze();
+            Boolean geht = null;
+            try {
+                geht = at.greenchili.surfmate.byd.BydDataCollector.getInstance().isChargeCapSupported();
+            } catch (Throwable ignored) { }
+            c.put("ladegrenze", new JSONObject().put("min", b[0]).put("max", b[1])
+                    .put("unterstuetzt", geht == null ? JSONObject.NULL : (Object) geht));
+        } catch (Exception ignored) { }
         // 0.1.26.1 (HANDY_API_VERTRAG §4): öffentlicher VAPID-Schlüssel für UnifiedPush mit FCM-Verteiler.
         // Eigener Block, damit ein Fehler oben das Feld nicht verschluckt. Nie der private Teil.
         try {

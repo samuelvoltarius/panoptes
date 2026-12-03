@@ -21,9 +21,13 @@ import java.util.concurrent.TimeUnit;
  *   <li>Auslösung → {@link ManualClipService#requestEreignisClip} (20 s davor, 20 s danach). Ist der
  *       Ring gerade belegt (Replay läuft), wird bis {@link #NACHHER_WARTEN_S} s nachgefasst, mit
  *       verschobenem Fenster, damit der Zeitpunkt gleich bleibt.</li>
- *   <li>Danach: kurze Meldung „Ereignis gesichert“ am Display (ohne Ton, ohne Licht, verschwindet von selbst),
- *       optional Telegram nur als Text. 0.1.43.19: keine Frage „Behalten?“ mehr (nach einem Unfall kann niemand
- *       tippen); der Clip bleibt 30 Tage, länger nur mit „Behalten“ in der Clip-Liste.</li>
+ *   <li>Danach: kurze Meldung „Ereignis gesichert“ am Display (ohne Ton, ohne Licht, verschwindet von selbst).
+ *       0.1.43.19: keine Frage „Behalten?“ mehr (nach einem Unfall kann niemand tippen); der Clip bleibt 30 Tage,
+ *       länger nur mit „Behalten“ in der Clip-Liste.</li>
+ *   <li>0.1.43.28 (03.12.): Unfall-Clips sofort an den eigenen Telegram-Chat ({@link UnfallVersand},
+ *       Schalter {@code recording.unfallTelegram}, Standard an): beim Erkennen gleich eine Meldung mit Ort und
+ *       Zeit, nach dem Sichern das Video (Kernstück um den Auslöser zuerst). Ist der Schalter aus, bleibt es beim
+ *       optionalen Text ohne Ort ({@code recording.ereignisTelegram}).</li>
  * </ul>
  * Am Auto wird nichts geschaltet; es entsteht nur eine Videodatei im eigenen Ordner.
  */
@@ -240,8 +244,12 @@ public final class EreignisMonitor {
                         ? String.format(java.util.Locale.ROOT, ", Stoß %.1f m/s²", erkenner.letzteSpitze()) : ""));
         EreignisErkenner.Details det = erkenner.letzteDetails();
         if (det != null) logger.info("Auslöser: " + det.regel + " (" + det.quelle + ")");
+        final double kmhJetzt = erkenner.letzteKmh();
         Thread t = new Thread(() -> {
             try {
+                // 0.1.43.28: sofort, noch vor dem Sichern – kommt auch an, wenn die Einheit danach ausfällt.
+                // Hier auf dem eigenen Thread, nicht auf dem Sensor-/IPC-Lesethread (Config lesen, GPS).
+                UnfallVersand.vorab(g.name(), ereignisMs, kmhJetzt);
                 sichern(g, ereignisMs, ausloeser);
             } finally {
                 sichertGerade = false;
@@ -303,6 +311,7 @@ public final class EreignisMonitor {
             }
         };
         boolean angenommen = false;
+        int nachherS = EreignisClip.NACHHER_S;
         while (!angenommen) {
             int verzug = (int) ((System.currentTimeMillis() - ereignisMs) / 1000L);
             if (verzug > NACHHER_WARTEN_S) break;
@@ -313,6 +322,7 @@ public final class EreignisMonitor {
                 letzter = r.status;
                 if (r.isAccepted()) {
                     angenommen = true;
+                    nachherS = f[1];
                     logger.info("Ereignis-Clip angenommen: " + f[0] + " s davor, " + f[1] + " s danach");
                     break;
                 }
@@ -346,10 +356,11 @@ public final class EreignisMonitor {
             datei = ergebnis[0];
         }
         if (datei == null) return;
-        gesichert(g, datei, ereignisMs, ausloeser);
+        gesichert(g, datei, ereignisMs, ausloeser, nachherS);
     }
 
-    private void gesichert(EreignisErkenner.Grund g, File datei, long ereignisMs, org.json.JSONObject ausloeser) {
+    private void gesichert(EreignisErkenner.Grund g, File datei, long ereignisMs, org.json.JSONObject ausloeser,
+                           int nachherS) {
         logger.info("Ereignis gesichert (" + g + "): " + datei.getName());
         if (!AusloeserInfo.schreibe(datei, ausloeser)) logger.warn("Auslöser-Datei nicht geschrieben: " + datei.getName());
         else logger.info("Auslöser: " + AusloeserInfo.lies(datei));
@@ -358,13 +369,19 @@ public final class EreignisMonitor {
         logger.info("Ereignis-Clip gesichert (ohne Rückfrage, " + EreignisClip.LOESCHEN_TAGE + " Tage): " + datei.getName());
         EreignisAblage.pflege();
         meldungAmDisplay(ereignisMs);
-        try {
-            // 0.1.28 P1: eigene Kategorie „Ereignisse“ (vorher CRITICAL → mit „Alarme aus“ verschwunden).
-            // Schalter prüft TelegramNotifier frisch; nur Text, ohne Video und ohne Ort (Rechtslage Nr. 8).
-            at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage(
-                    EreignisMeldung.telegramText(ereignisMs), EreignisMeldung.TELEGRAM_KATEGORIE);
-        } catch (Throwable t) {
-            logger.debug("Telegram-Text nicht gesendet: " + t.getMessage());
+        if (UnfallTelegram.an()) {
+            // 0.1.43.28 (03.12.): das Video an den eigenen Telegram-Chat; die Meldung mit Ort ging schon
+            // beim Erkennen raus, deshalb hier kein zweiter Text.
+            UnfallVersand.video(g.name(), datei, ereignisMs, nachherS);
+        } else {
+            try {
+                // 0.1.28 P1: eigene Kategorie „Ereignisse“ (vorher CRITICAL → mit „Alarme aus“ verschwunden).
+                // Schalter prüft TelegramNotifier frisch; nur Text, ohne Video und ohne Ort (Rechtslage Nr. 8).
+                at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage(
+                        EreignisMeldung.telegramText(ereignisMs), EreignisMeldung.TELEGRAM_KATEGORIE);
+            } catch (Throwable t) {
+                logger.debug("Telegram-Text nicht gesendet: " + t.getMessage());
+            }
         }
         try {
             // Handy-Push (Kategorie ereignis.gesichert, je Gerät abschaltbar). TelegramSink lässt sie aus.

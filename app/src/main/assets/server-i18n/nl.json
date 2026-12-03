@@ -31,6 +31,7 @@
     "launcher_recht_fehlt": "Launcher-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "route_recht_fehlt": "Route-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "geraete_recht_fehlt": "Apparaten-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
+    "support_recht_fehlt": "Support-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "web_link_expired": "Deze link is verlopen. Open hem opnieuw in de app.",
     "invalid_request_with_detail": "Het verzoek is niet geldig: {0}",
     "bydcloud_not_configured": "BYD-account is niet ingesteld",
@@ -281,6 +282,11 @@
     "blitzer_titel": "Flitspaal over {0} m",
     "blitzer_tempo": "Maximumsnelheid {0} km/h",
     "kopplung_titel_ha": "Home Assistant “{0}” wil verbinding maken",
+    "buendel_titel": "Verbinden vanaf de pc: {0}",
+    "buendel_text": "Controlegetal {0}. Alleen toestaan als de pc hetzelfde getal toont.",
+    "buendel_art_handy": "Telefoon",
+    "buendel_cockpit_planer": "Cockpit van je planneraccount",
+    "buendel_nur_lesen": "alleen lezen",
     "hotspot_limit_title": "Datalimiet van de hotspot bereikt",
     "hotspot_limit_body": "De hotspot heeft zijn limiet van {0} MB verbruikt en is uitgezet.",
     "test_title": "Testmelding",
@@ -977,6 +983,8 @@
       "aufsperren_ok": "🔓 *Ontgrendeld* via telefoon ‘{0}’.",
       "aufsperren_unbestaetigt": "🔓 Ontgrendelopdracht via telefoon ‘{0}’ verzonden – bevestiging van de auto ontbreekt.",
       "aufsperren_abgelehnt": "🔒 Ontgrendelen via telefoon ‘{0}’ geweigerd ({1}).",
+      "kofferraum_ok": "🧳 *Kofferbak geopend* via telefoon ‘{0}’.",
+      "kofferraum_abgelehnt": "🧳 Kofferbak openen via telefoon ‘{0}’ geweigerd ({1}).",
       "wallbox": "🔌 Laadpaal bediend vanaf telefoon „{0}”: {1}",
       "tiermodus_an": "🐾 Huisdiermodus ingeschakeld via telefoon „{0}”.",
       "tiermodus_aus": "🐾 Huisdiermodus uitgeschakeld via telefoon „{0}”.",
@@ -1021,6 +1029,19 @@
     },
     "ereignis": {
       "gesichert": "Panoptes: gebeurtenis om {0} opgeslagen (alleen in de auto)."
+    },
+    "unfall": {
+      "vorab": "🚨 Panoptes: {0} op {1}\nLocatie: {2}\nSnelheid: {3} km/h\nDe video volgt.",
+      "video": "🎥 Panoptes: {0} op {1}",
+      "teil": "Deel {0}/{1} ({2}–{3} s)",
+      "teil_kern": "Deel {0}/{1} (rond de trigger, {2}–{3} s)",
+      "ort_unbekannt": "onbekend (geen gps)",
+      "art": {
+        "bremsen": "Hard remmen",
+        "stoss": "Aanrijding",
+        "schleudern": "Slippen",
+        "ueberschlag": "Over de kop"
+      }
     },
     "menu": {
       "title": "🧭 *Wat wil je doen?*\nTik gewoon op een knop.",
@@ -2713,7 +2734,11 @@
       },
       "ereignisTelegram": {
         "title": "Telegram-bericht bij gebeurtenis",
-        "help": "Alleen een korte tekst met de tijd. Geen video, geen locatie."
+        "help": "Alleen een korte tekst met de tijd, zonder video en zonder locatie. Geldt alleen als “Ongevalsclips meteen naar Telegram” uit staat."
+      },
+      "unfallTelegram": {
+        "title": "Ongevalsclips meteen naar Telegram",
+        "help": "Bij hard remmen of een aanrijding komt meteen een bericht met locatie en tijd, daarna de video (lange clips in delen, eerst het deel rond de trigger). Zonder netwerk wordt het tot 7 dagen later ingehaald. Alleen naar je eigen Telegram-chat. Standaard: aan."
       }
     },
     "fahrzeugAktionen": {
@@ -3086,6 +3111,7 @@
     "waechter_an": "Bewaker ingeschakeld door telefoon {0}.",
     "waechter_aus": "Bewaker uitgeschakeld door telefoon {0}.",
     "rechte_selbst": "Eigenaar-telefoon {0} heeft zijn rechten gewijzigd: {1}.",
+    "rechte_geraet": "Rechten van {0} gewijzigd door eigenaar-telefoon {1}: {2}.",
     "frage_telegram": "Welk apparaat is je telefoon? Kies het in de auto onder Instellingen → Alle instellingen → Gekoppelde apparaten – pas dan is er een eigenaar-telefoon.",
     "frage_telegram_bestaetigen": "Bij de update is automatisch een eigenaar-telefoon gekozen. Controleer in de auto onder Instellingen → Alle instellingen → Gekoppelde apparaten of het echt je telefoon is.",
     "telegram_gewaehlt": "{0} is nu je eigenaar-telefoon.",

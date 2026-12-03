@@ -594,6 +594,9 @@ public final class Kopplungen {
             // 0.1.38.8 Hupe/Licht/Warnblinker/„Auto finden“ vom Handy (FahrzeugAktionen): Standard AUS, nie automatisch
             // (auch nicht für Bestand), nur der Besitzer schaltet es ein. Wirkt nur, wenn der Schalter der Funktion an ist.
             RECHT_SIGNAL = "signal",
+            // 0.1.43.28 Fenster vom Handy (03.12.): Seitenfenster und Dach auf/zu, nur im Stand (Gang P bzw. Zündung
+            // aus), Öffnen nur mit Rückfrage. Standard AUS, nie automatisch (auch nicht für Bestand), nur das Display vergibt es.
+            RECHT_FENSTER = "fenster",
             // 0.1.38.8 HA-Geräte Stufe 2: Home Assistant darf freigegebene Tore und Schlösser schalten (Befehle über den
             // SSE-Stream, Echo /api/ha/v1/geraete/echo). Getrennt vom Lese-Recht, nur Art homeassistant, Standard AUS.
             RECHT_GERAETE_STEUERN = "geraete_steuern",
@@ -603,12 +606,16 @@ public final class Kopplungen {
             RECHT_BESITZER = "besitzer",
             // 0.1.38.8 Einstellungen über die Kopplung schreiben (/api/einstellungen): Standard AUS für neue Kopplungen
             // (Regel Nr. 2); Kopplungen von vor 0.1.38.8 behalten es (einstellungenBestand).
-            RECHT_EINSTELLUNGEN = "einstellungen";
+            RECHT_EINSTELLUNGEN = "einstellungen",
+            // 0.1.43.28 Support-Paket (/api/support/paket): fertige Pakete über die Web-Sitzung ansehen, laden, an den
+            // eigenen Bot schicken. Standard AUS, nie automatisch (auch nicht für Bestand und nicht im Besitzer-Bündel),
+            // nur der Besitzer schaltet es ein. Bildschirmfotos nimmt trotzdem nur der Autobildschirm auf.
+            RECHT_SUPPORT = "support";
     public static final java.util.List<String> RECHTE = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KLIMA, RECHT_ZUSPERREN, RECHT_AUFSPERREN, RECHT_PUSH, RECHT_WEB, RECHT_KAMERA,
                     RECHT_WALLBOX, RECHT_LADEN, RECHT_ROUTE, RECHT_UPDATE, RECHT_EREIGNISCLIP, RECHT_STANDBILD,
-                    RECHT_PROTOKOLL, RECHT_DATEIEN, RECHT_TACHO, RECHT_LAUNCHER, RECHT_SIGNAL, RECHT_BESITZER,
-                    RECHT_EINSTELLUNGEN));
+                    RECHT_PROTOKOLL, RECHT_DATEIEN, RECHT_TACHO, RECHT_LAUNCHER, RECHT_SIGNAL, RECHT_FENSTER, RECHT_BESITZER,
+                    RECHT_EINSTELLUNGEN, RECHT_SUPPORT));
     /**
      * 0.1.38.8: Rechte, die {@code besitzer} mit einschließt. Nie Fahrzeug-Aktionen (klima, zusperren, aufsperren,
      * wallbox und die Aktionen aus Paket B) und nie die Rechte, die nie automatisch kommen dürfen
@@ -625,7 +632,7 @@ public final class Kopplungen {
      */
     public static final java.util.List<String> NUR_DISPLAY_RECHTE = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KLIMA, RECHT_ZUSPERREN, RECHT_AUFSPERREN, RECHT_WALLBOX, RECHT_LADEN,
-                    RECHT_SIGNAL, RECHT_GERAETE_STEUERN));
+                    RECHT_SIGNAL, RECHT_FENSTER, RECHT_GERAETE_STEUERN));
 
     /** Die Rechte aus {@code neu}, die nur das Display vergibt und die {@code id} noch nicht hat (leer = nichts dergleichen). */
     public synchronized java.util.List<String> neueDisplayRechte(String id, java.util.Collection<String> neu) {
@@ -638,7 +645,7 @@ public final class Kopplungen {
     /** 0.1.38.8: darf das Besitzer-Handy für sich selbst ein- und ausschalten (mit Rückfrage), nie automatisch. */
     public static final java.util.List<String> BESITZER_SELBST = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KAMERA, RECHT_STANDBILD, RECHT_EREIGNISCLIP, RECHT_PROTOKOLL, RECHT_DATEIEN,
-                    RECHT_TACHO, RECHT_LAUNCHER));
+                    RECHT_TACHO, RECHT_LAUNCHER, RECHT_SUPPORT));
     /**
      * 0.1.30 Kern Sicherheit: Rechte, die auch Kopplungen ohne Handy-Rechte (cockpit, homeassistant, dienst) tragen
      * können. Standard AUS, nie automatisch gesetzt (auch nicht bei der Umstellung); nur der Besitzer schaltet sie ein.
@@ -673,11 +680,12 @@ public final class Kopplungen {
 
     /**
      * Home Assistant: wie {@link #FREMD_RECHTE} (0.1.38.8 mit {@code einstellungen}), dazu {@code geraete} und
-     * {@code geraete_steuern} (Standard AUS).
+     * {@code geraete_steuern} (Standard AUS). 0.1.43.28 (03.12.): {@code klima} nur für „Vorheizen + Entfrosten“
+     * über {@code /api/ha/v1/aktion}; Standard AUS, nur das Display vergibt es ({@link #NUR_DISPLAY_RECHTE}).
      */
     public static final java.util.List<String> HA_RECHTE = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KAMERA, RECHT_STANDBILD, RECHT_TACHO, RECHT_EINSTELLUNGEN, RECHT_GERAETE,
-                    RECHT_GERAETE_STEUERN));
+                    RECHT_GERAETE_STEUERN, RECHT_KLIMA));
 
     /**
      * 0.1.39 (PLAN_ENTFLECHTEN_0139, Fernzugang): die EINE Quelle „Art → Rechte, die sie tragen kann“ – für Kopplungen,
@@ -687,16 +695,26 @@ public final class Kopplungen {
         return ART_HANDY.equals(art) ? RECHTE : fremdRechte(art);
     }
 
+    /**
+     * 0.1.43.28 (03.12.): Browser per Telegram-Anmeldung (Art {@code web}) trägt vorerst nur {@code route}
+     * (Säulen in der Nähe, {@code /api/navi/umkreis} in der Web-Sitzung). Standard AUS, nie automatisch; sonst bleibt
+     * die Telegram-Web-Sitzung ohne Sicherheitsrechte (WebHandyGuard).
+     */
+    public static final java.util.List<String> WEB_RECHTE = java.util.Collections.unmodifiableList(
+            java.util.Arrays.asList(RECHT_ROUTE));
+
     /** Rechte, die eine Nicht-Handy-Art tragen kann. */
     static java.util.List<String> fremdRechte(String art) {
         if ("homeassistant".equals(art)) return HA_RECHTE;
         if (ART_PC.equals(art)) return PC_RECHTE;
+        if (ART_WEB.equals(art)) return WEB_RECHTE;
         return "cockpit".equals(art) ? COCKPIT_RECHTE : FREMD_RECHTE;
     }
 
-    /** Arten, die {@link #FREMD_RECHTE} tragen können (web und Alt-Kopplungen ohne Art nie). */
+    /** Arten, die Rechte außer den Handy-Rechten tragen können (Alt-Kopplungen ohne Art nie). 0.1.43.28: auch web. */
     static boolean traegtFremdRechte(String art) {
-        return "cockpit".equals(art) || "homeassistant".equals(art) || ART_DIENST.equals(art) || ART_PC.equals(art);
+        return "cockpit".equals(art) || "homeassistant".equals(art) || ART_DIENST.equals(art) || ART_PC.equals(art)
+                || ART_WEB.equals(art);
     }
     /** Standard bei neuer Handy-Kopplung: aufsperren, kamera und wallbox AUS, bis der Besitzer sie mit Login einschaltet. */
     static final java.util.List<String> HANDY_STANDARD = java.util.Collections.unmodifiableList(
@@ -850,6 +868,57 @@ public final class Kopplungen {
             for (int j = 0; j < r.length(); j++) if (recht.equals(r.optString(j))) return true;
         }
         return false;
+    }
+
+    /**
+     * 0.1.43.28 (Support-Paket, Abstimmung 03.12.): Rechte, die das Besitzer-Handy anderen Geräten NIE geben darf, auch
+     * wenn die Art sie tragen kann. {@code support} (Protokollauszug, Bildschirmfoto = personenbezogen) vergibt nur das
+     * Display oder der Login; der Besitzer schaltet es nur für sich selbst ein. Als Text, damit es auch vor dem
+     * Zusammenführen mit dem Support-Zweig greift.
+     */
+    public static final java.util.List<String> NIE_FUER_ANDERE = java.util.Collections.unmodifiableList(
+            java.util.Arrays.asList("support"));
+
+    /** Ergebnis von {@link #besitzerGeraetRechte}. */
+    public static final int GERAET_OK = 0, GERAET_NICHT_BESITZER = 1, GERAET_UNBEKANNT = 2, GERAET_SELBST = 3,
+            GERAET_BESITZER_ZIEL = 4, GERAET_RECHT = 5, GERAET_NUR_DISPLAY = 6, GERAET_ART = 7, GERAET_FEHLER = 8;
+
+    /**
+     * 0.1.43.28 (03.12.): das Besitzer-Handy setzt die Rechte EINES ANDEREN Geräts (volle Liste, wie
+     * {@code /api/kopplung/rechte}). Signatur und Bestätigung prüft {@code BesitzerApiHandler}; hier die Regeln:
+     * <ul>
+     *   <li>{@code von} ist Besitzer (Art handy), {@code ziel} ist eine andere, bekannte Kopplung mit Art, die Rechte
+     *       tragen kann, und selbst kein Besitzer (eigene Rechte nur über {@link #besitzerSelbstRechte}).</li>
+     *   <li>nur Rechte der Art des Ziels ({@link #rechteDerArt}), nie {@code besitzer}, nie neue
+     *       {@link #NUR_DISPLAY_RECHTE} (Entziehen geht).</li>
+     * </ul>
+     * Befehls-Log: {@code kopplung.rechte=…} (Ziel) aus {@link #rechteSetzen} plus {@code besitzer.geraeterechte} (Auslöser).
+     */
+    public synchronized int besitzerGeraetRechte(String von, String ziel, java.util.Collection<String> rechte) {
+        if (!istBesitzer(von)) return GERAET_NICHT_BESITZER;
+        if (ziel == null || ziel.isEmpty()) return GERAET_UNBEKANNT;
+        if (ziel.equals(von)) return GERAET_SELBST;
+        JSONObject g = finde(ziel);
+        if (g == null) return GERAET_UNBEKANNT;
+        if (istBesitzer(ziel)) return GERAET_BESITZER_ZIEL;
+        String art = g.optString("art", "");
+        if (!ART_HANDY.equals(art) && !traegtFremdRechte(art)) return GERAET_ART;
+        java.util.List<String> erlaubt = rechteDerArt(art);
+        java.util.List<String> neu = new java.util.ArrayList<>();
+        if (rechte != null) {
+            for (String x : rechte) {
+                if (x == null || RECHT_BESITZER.equals(x) || !erlaubt.contains(x)) return GERAET_RECHT;
+                // wie Nur-Display-Rechte: neu vergeben nie, ein schon vorhandenes darf bleiben (sonst ginge es nebenbei weg)
+                if (NIE_FUER_ANDERE.contains(x) && !hatRecht(ziel, x)) return GERAET_RECHT;
+                if (!neu.contains(x)) neu.add(x);
+            }
+        }
+        if (!neueDisplayRechte(ziel, neu).isEmpty()) return GERAET_NUR_DISPLAY;
+        boolean ok = rechteSetzen(ziel, neu);
+        // Auslöser (Besitzer) steht als „wer“ in derselben Zeile des Befehls-Logs, Ziel als „ziel“
+        at.greenchili.surfmate.server.BefehlsLog.ereignis("besitzer.geraeterechte", ok ? "gesetzt" : "fehler",
+                ziel, anzeigeName(ziel));
+        return ok ? GERAET_OK : GERAET_FEHLER;
     }
 
     /** Rechte setzen (nur aus Panoptes-Web mit Login). Unbekannte Rechte werden verworfen. */

@@ -34,8 +34,19 @@
             var d = PanoptesTacho.demo((Date.now() - start) / 1000 + Number(q.t || 0));
             d.design = q.design;
             if (q.ohneNavi) d.navi = null;
+            // 0.1.43.28: ?warn=1 zeigt die Warnhervorhebung (Reifen vorne links niedrig, Tempo über Limit)
+            if (q.warn) {
+                d.reifen = [1.7, 2.4, 2.3, 2.4]; d.kmh = 63; d.limit = 50;
+                d.warn = { reifen: true, akku: false, tempo: true, raeder: [true, false, false, false], hinweis: 'reifen' };
+            }
             t.setze(d);
         };
+        // 0.1.43.28: ?abschnitte=karte,tempo,medien zeigt den Kachel-Modus „3 Abschnitte“ mit dieser Wahl
+        if (q.abschnitte) {
+            var ab = q.abschnitte.split(',');
+            t.abschnitte({ links: ab[0], mitte: ab[1], rechts: ab[2] });
+            q.design = 'abschnitte';
+        }
         tick();
         if (q.standbild) t.jetztZeichnen(); else setInterval(tick, 250);
     }

@@ -747,6 +747,76 @@ public class TelegramNotifier {
         });
     }
     
+    // ---------------------------------------------------------------- 0.1.43.28 Unfall-Clips
+
+    /**
+     * 0.1.43.28 (03.12.): Vorab-Meldung zu einem Unfall-Clip (Art, Zeit, Ort, „Video folgt“).
+     * Critical-Lane, gepuffert, wenn der Telegram-Dienst nicht läuft; der Dienst puffert selbst nach, wenn das
+     * Netz fehlt. Schalter {@code recording.unfallTelegram} (Standard an), Ruhezeit gilt nicht.
+     */
+    public static void sendUnfallText(String text, long ereignisMs) {
+        criticalExecutor.execute(() -> {
+            try {
+                if (!at.greenchili.surfmate.recording.UnfallTelegram.an()) {
+                    Log.d(TAG, "sendUnfallText skipped — unfallTelegram aus");
+                    return;
+                }
+                sendIpc(at.greenchili.surfmate.recording.UnfallTelegram.textBefehl(text, ereignisMs),
+                        /*spoolOnDaemonDown=*/true);
+            } catch (Exception e) {
+                Log.e(TAG, "sendUnfallText IPC error", e);
+            }
+        });
+    }
+
+    /**
+     * 0.1.43.28: Unfall-Video (ein Befehl mit allen Teilen in Sendefolge) über die Critical-Lane, gepuffert,
+     * wenn der Dienst nicht läuft. Läuft er, sendet er die Teile nacheinander und puffert selbst, was ohne Netz
+     * nicht ankommt. Die Antwort kommt erst nach dem Hochladen; ein Lese-Timeout hier heißt „Dienst arbeitet“
+     * und wird bewusst nicht gepuffert (sonst doppelt).
+     */
+    public static void sendUnfallVideo(JSONObject befehl) {
+        if (befehl == null) return;
+        criticalExecutor.execute(() -> {
+            try {
+                if (!at.greenchili.surfmate.recording.UnfallTelegram.an()) {
+                    Log.d(TAG, "sendUnfallVideo skipped — unfallTelegram aus");
+                    return;
+                }
+                sendIpc(befehl, /*spoolOnDaemonDown=*/true);
+            } catch (Exception e) {
+                Log.e(TAG, "sendUnfallVideo IPC error", e);
+            }
+        });
+    }
+
+    /**
+     * 0.1.43.28 Support-Paket an den eigenen Bot (Besitzer-Chat). Nur auf Knopfdruck, nie gespoolt (kein Nachsenden
+     * später). Antwort: {@code ok}, {@code aus} (Bot nicht eingerichtet), {@code nicht_erreichbar}, {@code unbestaetigt}
+     * (keine Antwort, kann trotzdem angekommen sein), {@code fehler}.
+     */
+    public static String sendeSupportPaket(String pfad, String caption) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new java.net.InetSocketAddress("127.0.0.1", IPC_PORT), CONNECT_TIMEOUT_MS);
+            socket.setSoTimeout(90_000);
+            PrintWriter w = new PrintWriter(socket.getOutputStream(), true);
+            BufferedReader r = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            w.println(new JSONObject().put("cmd", "sendSupportPaket").put("path", pfad)
+                    .put("caption", caption == null ? "" : caption).toString());
+            String antwort = r.readLine();
+            String st = antwort == null ? "" : new JSONObject(antwort).optString("status", "");
+            return "ok".equals(st) ? "ok" : "aus".equals(st) ? "aus" : "fehler";
+        } catch (java.net.ConnectException e) {
+            return "nicht_erreichbar";
+        } catch (java.net.SocketTimeoutException e) {
+            // Verbindungsaufbau zu langsam = nicht erreichbar; Antwort zu langsam = vielleicht doch gesendet
+            return e.getMessage() != null && e.getMessage().toLowerCase(java.util.Locale.ROOT).contains("connect")
+                    ? "nicht_erreichbar" : "unbestaetigt";
+        } catch (Exception e) {
+            return "fehler";
+        }
+    }
+
     /** Default send: no spooling (response-bearing / non-spoolable callers). */
     private static JSONObject sendIpc(JSONObject command) {
         return sendIpc(command, /*spoolOnDaemonDown=*/false);

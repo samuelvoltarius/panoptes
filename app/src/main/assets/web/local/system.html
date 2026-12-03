@@ -7,7 +7,7 @@
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
     <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn41"></script>
+    <script src="../shared/app-shell.js?v=pn43"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
     <style>
         .sys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -319,6 +319,39 @@
                     </div>
                 </div>
 
+                <!-- ===== 0.1.43.28 Alles verbinden: ein Knopf für Handy, EV-Cockpit, Home Assistant (shared/alles-verbinden.js) ===== -->
+                <div class="card" id="allesVerbinden" style="display:none;">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+                            <span data-i18n="allesVerbinden.titel">Alles verbinden</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="allesAnfrage" class="alles-pruef" style="display:none;margin-bottom:14px;"></div>
+                        <div class="sys-note" style="margin-top:0;" data-i18n="allesVerbinden.lead">Hake an, was du nutzt. Ein Knopf richtet alles ein. Jedes Gerät bekommt eine eigene Verbindung mit sparsamen Rechten, die du einzeln trennen kannst.</div>
+                        <div id="allesWahl" style="margin:12px 0;"></div>
+                        <div class="sys-warn" id="allesFehler" style="display:none;"></div>
+                        <div class="sys-actions">
+                            <button class="btn btn-primary" id="allesKnopf" type="button" data-i18n="allesVerbinden.knopf">Alles verbinden</button>
+                        </div>
+                        <div id="allesAus" style="display:none;margin-top:14px;"></div>
+                    </div>
+                </div>
+                <style>
+                    #allesVerbinden .alles-zeile { padding: 10px 0; border-bottom: 1px solid var(--outline-variant, rgba(127,127,127,.25)); }
+                    #allesVerbinden .alles-haken { display: flex; gap: 10px; align-items: center; font-size: 18px; }
+                    #allesVerbinden .alles-haken input { width: 24px; height: 24px; }
+                    #allesVerbinden .alles-rechte summary { cursor: pointer; margin-top: 6px; color: var(--primary, #0b57d0); }
+                    #allesVerbinden .alles-zahl { font: 700 40px/1.2 var(--family-display, monospace); letter-spacing: .2em; margin: 8px 0; }
+                    #allesVerbinden .alles-pruef { padding: 12px 14px; border-radius: 12px; background: var(--surface-container, rgba(127,127,127,.08)); }
+                    #allesVerbinden .alles-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+                    #allesVerbinden .alles-code { padding: 10px 12px; border-radius: 12px; background: var(--surface-container, rgba(127,127,127,.08)); }
+                    #allesVerbinden .alles-wert { font: 700 24px/1.3 var(--family-display, monospace); letter-spacing: .15em; margin: 4px 0; }
+                    #allesVerbinden .alles-ok { font-size: 14px; opacity: .8; }
+                    #allesVerbinden .alles-ok.ja { color: var(--success, #1e8e3e); opacity: 1; font-weight: 700; }
+                </style>
+
                 <!-- ===== Gerät koppeln (Kopplungs-Code, getrennt vom Login) ===== -->
                 <div class="card" id="kopplung">
                     <div class="card-header">
@@ -369,6 +402,8 @@
                                 <a id="pairLink" href="#" rel="noopener"></a>
                             </div>
                         </div>
+                        <!-- 0.1.43.28: in einer Web-Sitzung (Browser per Telegram, Weboberfläche der App) ist die Geräteliste gesperrt -->
+                        <div class="sys-note" id="pairNurLogin" style="display:none;margin-top:16px;" data-i18n="system.paired_nur_login">Rechte gekoppelter Geräte änderst du am Autobildschirm, im Browser mit dem Zugangscode oder in der Handy-App des Besitzers.</div>
                         <div id="pairList" style="display:none;margin-top:16px;">
                             <div class="sys-name" data-i18n="system.paired_title">Gekoppelte Geräte</div>
                             <div id="pairRows"></div>
@@ -670,10 +705,11 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/system.js?v=4"></script>
-    <script src="../shared/system-overview.js?v=12"></script>
+    <script src="../shared/system.js?v=5"></script>
+    <script src="../shared/system-overview.js?v=13"></script>
     <script src="../shared/zugangscode.js?v=1"></script>
     <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
+    <script src="../shared/alles-verbinden.js?v=1"></script>
     <script src="../shared/einstellungen.js?v=pn9"></script>
     <script src="../shared/home-layout.js?v=2"></script>
     <script src="../shared/app-updates.js?v=8"></script>
@@ -959,9 +995,18 @@
                 this.laden = function () {
                     var h = location.hostname, lokal = !h || h === '127.0.0.1' || h === 'localhost' || h === '::1';
                     var adresse = lokal ? Kopplung.adresse() : Promise.resolve(location.origin);
+                    // 0.1.43.28: 403 = diese Sitzung darf die Kopplungen nicht lesen (Web-Sitzung, WebHandyGuard) –
+                    // dann nicht „Nicht verbunden“ behaupten, sondern sagen, dass der Stand hier nicht sichtbar ist.
                     var geraete = fetch('/api/kopplungen', { cache: 'no-store' })
-                        .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; });
+                        .then(function (r) { return r.status === 403 ? { gesperrt: true } : r.ok ? r.json() : null; }, function () { return null; });
                     return Promise.all([adresse, geraete]).then(function (x) {
+                        if (x[1] && x[1].gesperrt) {
+                            badge.textContent = t('system.nicht_sichtbar', 'Hier nicht sichtbar');
+                            status.textContent = t('system.ha_nicht_sichtbar', 'Ob Home Assistant verbunden ist, siehst du nur am Autobildschirm oder mit Login.');
+                            inp.value = x[0] || '';
+                            btn.disabled = !x[0];
+                            return;
+                        }
                         var a = x[0], liste = x[1] && Array.isArray(x[1].geraete) ? x[1].geraete : [];
                         var verbunden = liste.filter(function (g) { return g.art === 'homeassistant' && !g.abgelaufen; }).length;
                         inp.value = a || '';
@@ -1087,8 +1132,11 @@
             },
             liste: function () {
                 var self = this;
-                fetch('/api/kopplungen', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+                // 0.1.43.28: 403 = Web-Sitzung (z. B. Browser per Telegram) – Hinweis, wo die Rechte änderbar sind
+                fetch('/api/kopplungen', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : (r.status === 403 ? 'gesperrt' : null); }).catch(function () { return null; }).then(function (d) {
                     var box = document.getElementById('pairList');
+                    var hinweis = document.getElementById('pairNurLogin');
+                    if (hinweis) hinweis.style.display = d === 'gesperrt' ? '' : 'none';
                     if (!d || !Array.isArray(d.geraete)) { box.style.display = 'none'; return; }
                     box.style.display = '';
                     var rows = document.getElementById('pairRows');
@@ -1118,7 +1166,7 @@
                                 + (g.abgelaufen ? ' · ' + self.esc(self.t('system.paired_expired', 'abgelaufen')) : '') + '</div>'
                                 + '<div class="sys-meta">' + self.esc(self.t('system.paired_meta', 'Gekoppelt {a} · zuletzt {z}', { a: self.datum(g.angelegt), z: self.datum(g.zuletzt) })) + '</div>'
                                 + (g.art === 'handy' ? self.handyBlock(g) : (!g.art ? self.altBlock(g)
-                                    : (['cockpit', 'homeassistant', 'dienst'].indexOf(g.art) >= 0 ? self.fremdBlock(g) : ''))) + '</div>'
+                                    : (['cockpit', 'homeassistant', 'dienst', 'web'].indexOf(g.art) >= 0 ? self.fremdBlock(g) : ''))) + '</div>'
                                 + '<button class="btn" type="button" data-id="' + self.esc(g.id) + '" data-name="' + self.esc(g.name || '') + '">'
                                 + self.esc(self.t('system.paired_remove', 'Entfernen')) + '</button></div>';
                         }).join('');
@@ -1171,25 +1219,30 @@
                     ereignisclip: self.t('system.handy_wort_ereignisclip', 'Unfall-Clips'),
                     protokoll: self.t('system.handy_wort_protokoll', 'Protokoll'),
                     dateien: self.t('dateien.recht_wort', 'Dateien'),
+                    support: self.t('supportPaket.recht_wort', 'Support-Paket'),
                     tacho: self.t('system.handy_wort_tacho', 'Tacho'),
                     signal: self.t('system.handy_wort_signal', 'Hupe & Licht'),
+                    fenster: self.t('system.handy_wort_fenster', 'Fenster'),
                     launcher: self.t('system.recht_wort_launcher', 'Launcher'),
                     besitzer: self.t('system.handy_wort_besitzer', 'Besitzer'),
                     einstellungen: self.t('system.handy_wort_einstellungen', 'Einstellungen') };
-                var namen = { klima: self.t('system.handy_recht_klima', 'Klima'), zusperren: self.t('system.handy_recht_zusperren', 'Zusperren'),
-                    aufsperren: self.t('system.handy_recht_aufsperren', 'Aufsperren (mit Fingerabdruck/Face ID)'), push: self.t('system.handy_recht_push', 'Benachrichtigungen'),
+                var namen = { klima: self.t('system.handy_recht_klima', 'Klima, Sitzheizung, Lenkrad, Entfrosten'), zusperren: self.t('system.handy_recht_zusperren', 'Zusperren'),
+                    aufsperren: self.t('system.handy_recht_aufsperren', 'Aufsperren und Kofferraum öffnen (mit Fingerabdruck/Face ID)'), push: self.t('system.handy_recht_push', 'Benachrichtigungen'),
                     web: self.t('system.handy_recht_web', 'Weboberfläche in der App (ohne PIN, Kopplungen, Netz, Updates)'),
                     kamera: self.t('system.handy_recht_kamera', 'Kamerabilder und Aufnahmen unterwegs'),
                     wallbox: self.t('system.handy_recht_wallbox', 'Wallbox starten, stoppen, Ladestrom'),
                     // 0.1.38.10 Laden im Auto aus der Weboberfläche (getrennt von der Wallbox), Standard aus
-                    laden: self.t('system.handy_recht_laden', 'Laden starten, Ladeplan, Ladegrenze und Ladestrom im Auto (Weboberfläche)'),
+                    laden: self.t('system.handy_recht_laden', 'Laden starten, Ladeplan, Ladegrenze und Ladestrom im Auto (Handy-App und Weboberfläche)'),
                     route: self.t('system.handy_recht_route', 'Route ins Auto schicken (startet nichts von selbst)'),
                     update: self.t('system.handy_recht_update', 'Panoptes und Launcher aktualisieren (nur geparkt)'),
                     ereignisclip: self.t('system.handy_recht_ereignisclip', 'Unfall-Clips aufs Handy erlauben (nur auf Knopfdruck am Handy)'),
                     protokoll: self.t('system.handy_recht_protokoll', 'Sieht, was andere Geräte am Auto gemacht haben'),
                     dateien: self.t('dateien.recht_info', 'Dateien zwischen Handy und Auto austauschen (höchstens 200 MB, keine Apps)'),
+                    support: self.t('supportPaket.recht_info', 'Support-Pakete zusammenstellen, herunterladen und an den eigenen Bot schicken (Bildschirmfoto nur am Auto)'),
                     tacho: self.t('system.handy_recht_tacho', 'Wählen, was der Tacho zeigt, und „Zurück zur BYD-Anzeige“'),
                     signal: self.t('system.handy_recht_signal', 'Auto finden, Lichthupe, Warnblinker (nur mit Rückfrage, nur wenn unter Fahrzeug eingeschaltet)'),
+                    // 0.1.43.28 Fenster vom Handy: nur im Stand, Öffnen nur mit Rückfrage, Standard aus
+                    fenster: self.t('system.handy_recht_fenster', 'Fenster und Dach auf und zu (nur wenn das Auto steht, Öffnen nur mit Rückfrage)'),
                     launcher: self.t('system.recht_info_launcher', 'Startbildschirm im Auto einrichten (nur der Aufbau, keine Befehle ans Auto)'),
                     // 0.1.38.8 Besitzer-Handy: alles einstellen und koppeln wie am Display (nie Zugang, nie Fahrzeug-Aktionen)
                     besitzer: self.t('system.handy_recht_besitzer', 'Besitzer-Handy: alles einstellen, Geräte koppeln, Wächter schalten – ohne Fernzugang und ohne Fahrzeug-Aktionen'),
@@ -1200,7 +1253,7 @@
                         + '<span class="toggle-switch"><input type="checkbox" data-handy-recht="' + k + '" data-id="' + self.esc(g.id) + '"'
                         + (an ? ' checked' : '') + ' aria-label="' + self.esc(wort[k]) + '"><span class="toggle-slider"></span></span></label>';
                 }
-                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'launcher', 'protokoll', 'dateien', 'tacho'];
+                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'fenster', 'launcher', 'support', 'protokoll', 'dateien', 'tacho'];
                 var hat = alle.filter(function (k) { return r.indexOf(k) >= 0; });
                 var fehlt = alle.filter(function (k) { return r.indexOf(k) < 0; });
                 var html = '<div class="pn-rechte">';
@@ -1281,14 +1334,21 @@
                     geraete: [self.t('system.fremd_wort_geraete', 'Smarte Geräte'),
                         self.t('system.fremd_recht_geraete', 'Home Assistant darf seine Geräte (Schalter, Licht, Klima) an Panoptes melden. Panoptes zeigt sie nur an; Steuern schaltest du je Gerät einzeln ein.')],
                     geraete_steuern: [self.t('system.fremd_wort_geraete_steuern', 'Tor & Schloss steuern'),
-                        self.t('system.fremd_recht_geraete_steuern', 'Home Assistant darf Tore und Schlösser schalten, die du unten einzeln freigibst. Alarmanlagen und Sirenen nie.')]
+                        self.t('system.fremd_recht_geraete_steuern', 'Home Assistant darf Tore und Schlösser schalten, die du unten einzeln freigibst. Alarmanlagen und Sirenen nie.')],
+                    // 0.1.43.28 Browser per Telegram (Art web): Säulen in der Nähe der Auto-Position, Standard aus
+                    route: [self.t('system.handy_wort_route', 'Route'),
+                        self.t('system.web_recht_route', 'Ladesäulen in der Nähe des Autos auf der Karte zeigen (dafür sieht der Browser die ungefähre Position des Autos)')],
+                    klima: [self.t('system.fremd_wort_klima', 'Vorheizen + Entfrosten'),
+                        self.t('system.fremd_recht_klima', 'Home Assistant darf „Vorheizen + Entfrosten“ starten und stoppen. Sonst keine Befehle ans Auto. Einschalten nur hier am Autobildschirm.')]
                 };
                 var html = '<div class="pn-rechte">';
                 // 0.1.37: „tacho“, „launcher“ (0.1.38) und „update“ (0.1.38.2) nur für das Cockpit (Home Assistant und Dienste nie)
                 // 0.1.39: „geraete“ nur für Home Assistant (HA_VERTRAG v1.1 Teil D), Standard aus
                 // 0.1.38.8: „geraete_steuern“ getrennt davon, erst sichtbar mit „geraete“, Standard aus
+                // 0.1.43.28: „klima“ nur für Home Assistant (Vorheizen + Entfrosten), Standard aus, nur am Display
                 (g.art === 'cockpit' ? ['kamera', 'standbild', 'tacho', 'launcher', 'update']
-                    : g.art === 'homeassistant' ? ['kamera', 'standbild', 'geraete'].concat(r.indexOf('geraete') >= 0 ? ['geraete_steuern'] : [])
+                    : g.art === 'homeassistant' ? ['kamera', 'standbild', 'geraete'].concat(r.indexOf('geraete') >= 0 ? ['geraete_steuern'] : []).concat(['klima'])
+                    : g.art === 'web' ? ['route']   // 0.1.43.28: Browser per Telegram, vorerst nur „Route“
                     : ['kamera', 'standbild']).forEach(function (k) {
                     html += '<label class="pn-recht"><span class="pn-recht-text"><span class="pn-recht-wort">' + self.esc(texte[k][0])
                         + '</span><span class="pn-recht-info">' + self.esc(texte[k][1]) + '</span></span>'
@@ -1454,6 +1514,16 @@
                     cb.checked = false;
                     return;
                 }
+                if (cb.checked && k === 'route'
+                    && !window.confirm(self.t('system.web_route_confirm', 'Dieser Browser sieht dann auf der Karte Ladesäulen in der Nähe des Autos und damit ungefähr, wo das Auto steht. Einschalten?'))) {
+                    cb.checked = false;
+                    return;
+                }
+                if (cb.checked && k === 'klima'
+                    && !window.confirm(self.t('system.fremd_klima_confirm', 'Home Assistant kann dann „Vorheizen + Entfrosten“ starten und stoppen, auch durch seine Regeln. Jeder Start steht im Befehlsprotokoll. Einschalten?'))) {
+                    cb.checked = false;
+                    return;
+                }
                 if (cb.checked && k === 'standbild'
                     && !window.confirm(self.t('system.fremd_standbild_confirm', 'Fotos können Passanten zeigen. Dieses Gerät darf dann bei jedem Wächter-Ereignis ein Foto holen – kein Video, nichts Älteres als 15 Minuten. Einschalten?'))) {
                     cb.checked = false;
@@ -1522,6 +1592,18 @@
                 // 0.1.38.8 Hupe/Licht/Warnblinker vom Handy: eigene Rückfrage, Standard aus
                 if (cb.getAttribute('data-handy-recht') === 'signal' && cb.checked
                     && !window.confirm(self.t('system.handy_signal_confirm', 'Dieses Handy darf dann von überall hupen, blinken und den Warnblinker einschalten – nur nach einer Rückfrage am Handy, nur für die Funktionen, die du unter Fahrzeug eingeschaltet hast, nie während der Fahrt. Das ist außen am Auto zu sehen und zu hören. Du bekommst bei jeder Auslösung eine Telegram-Nachricht. Einschalten?'))) {
+                    cb.checked = false;
+                    return;
+                }
+                // 0.1.43.28 Support-Paket: eigene Rückfrage, Standard aus (Protokollauszug und Bildschirmfoto sind personenbezogen)
+                if (cb.getAttribute('data-handy-recht') === 'support' && cb.checked
+                    && !window.confirm(self.t('supportPaket.recht_confirm', 'Dieses Gerät darf dann Support-Pakete zusammenstellen, die fertigen Pakete herunterladen und an deinen Bot schicken. Darin können ein bereinigter Protokollauszug und ein Bildschirmfoto stecken. Jede Aktion steht im Protokoll. Einschalten?'))) {
+                    cb.checked = false;
+                    return;
+                }
+                // 0.1.43.28 Fenster vom Handy: eigene Rückfrage, Standard aus
+                if (cb.getAttribute('data-handy-recht') === 'fenster' && cb.checked
+                    && !window.confirm(self.t('system.handy_fenster_confirm', 'Dieses Handy darf dann von überall die Fenster und das Dach öffnen und schließen – nur wenn das Auto steht, Öffnen nur nach einer Rückfrage am Handy. Jeder Befehl landet im Protokoll. Erlauben?'))) {
                     cb.checked = false;
                     return;
                 }

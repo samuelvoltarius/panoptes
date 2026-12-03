@@ -59,8 +59,10 @@ public class KopplungenFremdRechteTest {
     public void webUndAlteKopplungenTragenKeineRechte() {
         Kopplungen k = neu();
         String web = k.anlegen("Browser", "web", 1L);
-        assertFalse(k.rechteSetzen(web, Arrays.asList("kamera")));
+        // 0.1.43.28: web trägt nur „route“ (WEB_RECHTE); Kamera & Co. werden verworfen, nie gesetzt
+        assertTrue(k.rechteSetzen(web, Arrays.asList("kamera")));
         assertFalse(k.hatRecht(web, Kopplungen.RECHT_KAMERA));
+        assertTrue(k.rechte(web).isEmpty());
         String alt = k.anlegen("alt", null, 1L);
         assertFalse(k.rechteSetzen(alt, Arrays.asList("kamera")));
         assertFalse(k.hatRecht(alt, Kopplungen.RECHT_KAMERA));

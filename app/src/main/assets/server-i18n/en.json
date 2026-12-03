@@ -25,6 +25,7 @@
     "launcher_recht_fehlt": "Launcher permission missing – switch it on in Panoptes under Paired devices.",
     "route_recht_fehlt": "Route permission missing – switch it on in Panoptes under Paired devices.",
     "geraete_recht_fehlt": "Device permission missing – switch it on in Panoptes under Paired devices.",
+    "support_recht_fehlt": "Support permission missing – switch it on in Panoptes under Paired devices.",
     "web_link_expired": "This link has expired. Please open it again in the app.",
     "invalid_request_with_detail": "The request isn't valid: {0}",
     "bydcloud_not_configured": "BYD account isn't set up",
@@ -275,6 +276,11 @@
     "blitzer_titel": "Speed camera in {0} m",
     "blitzer_tempo": "Speed limit {0} km/h",
     "kopplung_titel_ha": "Home Assistant “{0}” wants to connect",
+    "buendel_titel": "Connect from PC: {0}",
+    "buendel_text": "Check number {0}. Only allow if the PC shows the same number.",
+    "buendel_art_handy": "Phone",
+    "buendel_cockpit_planer": "Cockpit of your planner account",
+    "buendel_nur_lesen": "read only",
     "hotspot_limit_title": "Hotspot data limit reached",
     "hotspot_limit_body": "The hotspot used its {0} MB limit and has been turned off.",
     "test_title": "Test notification",
@@ -971,6 +977,8 @@
       "aufsperren_ok": "🔓 *Unlocked* via phone “{0}”.",
       "aufsperren_unbestaetigt": "🔓 Unlock command sent via phone “{0}” – confirmation from the car is missing.",
       "aufsperren_abgelehnt": "🔒 Unlock via phone “{0}” refused ({1}).",
+      "kofferraum_ok": "🧳 *Boot opened* via phone “{0}”.",
+      "kofferraum_abgelehnt": "🧳 Opening the boot via phone “{0}” refused ({1}).",
       "wallbox": "🔌 Wallbox controlled from phone “{0}”: {1}",
       "tiermodus_an": "🐾 Pet mode switched on from phone “{0}”.",
       "tiermodus_aus": "🐾 Pet mode switched off from phone “{0}”.",
@@ -1015,6 +1023,19 @@
     },
     "ereignis": {
       "gesichert": "Panoptes: event at {0} saved (stored in the car only)."
+    },
+    "unfall": {
+      "vorab": "🚨 Panoptes: {0} on {1}\nLocation: {2}\nSpeed: {3} km/h\nThe video follows.",
+      "video": "🎥 Panoptes: {0} on {1}",
+      "teil": "Part {0}/{1} ({2}–{3} s)",
+      "teil_kern": "Part {0}/{1} (around the trigger, {2}–{3} s)",
+      "ort_unbekannt": "unknown (no GPS fix)",
+      "art": {
+        "bremsen": "Hard braking",
+        "stoss": "Impact",
+        "schleudern": "Skid",
+        "ueberschlag": "Rollover"
+      }
     },
     "menu": {
       "title": "🧭 *What would you like to do?*\nJust tap a button.",
@@ -2707,7 +2728,11 @@
       },
       "ereignisTelegram": {
         "title": "Telegram message on event",
-        "help": "Only a short text with the time. No video, no location."
+        "help": "Only a short text with the time, no video and no location. Applies only when “Send crash clips to Telegram right away” is off."
+      },
+      "unfallTelegram": {
+        "title": "Send crash clips to Telegram right away",
+        "help": "On hard braking or an impact you get a message with location and time right away, then the video (long clips in parts, the part around the trigger first). Without network it is sent up to 7 days later. Only to your own Telegram chat. Default: on."
       }
     },
     "fahrzeugAktionen": {
@@ -3080,6 +3105,7 @@
     "waechter_an": "Guard switched on by phone {0}.",
     "waechter_aus": "Guard switched off by phone {0}.",
     "rechte_selbst": "Owner phone {0} changed its rights: {1}.",
+    "rechte_geraet": "Rights of {0} changed by owner phone {1}: {2}.",
     "frage_telegram": "Which device is your phone? Please choose it in the car under Settings → All settings → Paired devices – only then is there an owner phone.",
     "frage_telegram_bestaetigen": "An owner phone was chosen automatically during the update. Please check in the car under Settings → All settings → Paired devices that it really is your phone.",
     "telegram_gewaehlt": "{0} is now your owner phone.",

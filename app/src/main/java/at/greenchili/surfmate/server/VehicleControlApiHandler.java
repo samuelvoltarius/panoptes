@@ -958,6 +958,9 @@ public class VehicleControlApiHandler {
         // 0.1.38.7: der letzte Fern-Start laut Befehl (läuft noch / beendet), nie ein Messwert des Autos
         JSONObject fern = at.greenchili.surfmate.byd.KlimaZustand.fernJson();
         if (fern != null) climate.put("fern", fern);
+        // 0.1.43.28: Rückmeldung des Knopfs „Vorheizen + Entfrosten“ (läuft, Restzeit laut Befehl, fehlgeschlagen)
+        JSONObject vorheizenEntfrosten = at.greenchili.surfmate.byd.VorheizenEntfrosten.standJson();
+        if (vorheizenEntfrosten != null) climate.put("vorheizenEntfrosten", vorheizenEntfrosten);
         Boolean remoteClimateActive = remoteClimateActive();
         if (remoteClimateActive != null) {
             // Nur Uhr nach einem Cloud-Befehl, kein Beleg – Anzeige über „laeuft“ (0.1.28 P3)

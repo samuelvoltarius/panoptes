@@ -5720,7 +5720,8 @@ public class BydDataCollector {
     }
 
     static boolean isPlausibleElectricRange(int value) {
-        return value >= 0 && value <= 2_000;
+        // 0.1.43.28: 1023/2046/2047 sind Schienen-Platzhalter, keine Reichweite (dann Feature-ID-Rückfall bzw. alter Wert)
+        return value >= 0 && value <= 2_000 && !BydVehicleData.reichweitePlatzhalter(value);
     }
 
     static boolean isPlausibleWaterTemperature(int value, boolean diLink5) {

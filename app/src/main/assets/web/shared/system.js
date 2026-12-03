@@ -75,6 +75,14 @@ const SystemPage = {
         const badge = document.getElementById('tsBadge');
         try {
             const resp = await fetch('/api/system/tailscale');
+            // 0.1.43.28: Eine Web-Sitzung (z. B. per Telegram angemeldeter Browser) darf den Fernzugang nicht lesen
+            // (WebHandyGuard, 403). Dann nicht „Aus“ behaupten, sondern sagen, dass es hier nicht sichtbar ist.
+            if (resp.status === 403) {
+                const hier = BYD.i18n.t('system.nicht_sichtbar');
+                badge.textContent = hier && hier !== 'system.nicht_sichtbar' ? hier : 'Hier nicht sichtbar';
+                ['tsIp', 'tsDns', 'tsPeers'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '--'; });
+                return;
+            }
             const ts = await resp.json();
             if (!ts.success) {
                 badge.textContent = BYD.i18n.t('system.off');

@@ -25,6 +25,7 @@
     "launcher_recht_fehlt": "Launcher-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "route_recht_fehlt": "Route-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "geraete_recht_fehlt": "Geräte-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
+    "support_recht_fehlt": "Support-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "web_link_expired": "Der Link ist abgelaufen. Bitte in der App noch einmal öffnen.",
     "invalid_request_with_detail": "Die Anfrage passt nicht: {0}",
     "bydcloud_not_configured": "BYD-Konto ist nicht eingerichtet",
@@ -275,6 +276,11 @@
     "blitzer_titel": "Blitzer in {0} m",
     "blitzer_tempo": "Tempolimit {0} km/h",
     "kopplung_titel_ha": "Home Assistant „{0}“ will sich verbinden",
+    "buendel_titel": "Verbinden vom PC: {0}",
+    "buendel_text": "Prüfzahl {0}. Nur erlauben, wenn am PC dieselbe Zahl steht.",
+    "buendel_art_handy": "Handy",
+    "buendel_cockpit_planer": "Cockpit deines Planer-Kontos",
+    "buendel_nur_lesen": "nur lesen",
     "hotspot_limit_title": "Hotspot-Datenlimit erreicht",
     "hotspot_limit_body": "Der Hotspot hat sein Limit von {0} MB verbraucht und wurde ausgeschaltet.",
     "test_title": "Testmeldung",
@@ -971,6 +977,8 @@
       "aufsperren_ok": "🔓 *Aufgesperrt* über Handy „{0}“.",
       "aufsperren_unbestaetigt": "🔓 Aufsperr-Befehl über Handy „{0}“ gesendet – die Bestätigung vom Auto fehlt.",
       "aufsperren_abgelehnt": "🔒 Aufsperren über Handy „{0}“ abgelehnt ({1}).",
+      "kofferraum_ok": "🧳 *Kofferraum geöffnet* über Handy „{0}“.",
+      "kofferraum_abgelehnt": "🧳 Kofferraum öffnen über Handy „{0}“ abgelehnt ({1}).",
       "wallbox": "🔌 Wallbox vom Handy „{0}“ gesteuert: {1}",
       "tiermodus_an": "🐾 Tiermodus eingeschaltet über Handy „{0}“.",
       "tiermodus_aus": "🐾 Tiermodus ausgeschaltet über Handy „{0}“.",
@@ -1015,6 +1023,19 @@
     },
     "ereignis": {
       "gesichert": "Panoptes: Ereignis um {0} gesichert (nur im Auto gespeichert)."
+    },
+    "unfall": {
+      "vorab": "🚨 Panoptes: {0} am {1}\nOrt: {2}\nTempo: {3} km/h\nDas Video folgt.",
+      "video": "🎥 Panoptes: {0} am {1}",
+      "teil": "Teil {0}/{1} ({2}–{3} s)",
+      "teil_kern": "Teil {0}/{1} (um den Auslöser, {2}–{3} s)",
+      "ort_unbekannt": "unbekannt (kein GPS)",
+      "art": {
+        "bremsen": "Starkes Bremsen",
+        "stoss": "Aufprall/Stoß",
+        "schleudern": "Schleudern",
+        "ueberschlag": "Überschlag"
+      }
     },
     "menu": {
       "title": "🧭 *Was möchtest du tun?*\nTipp einfach auf einen Knopf.",
@@ -2707,7 +2728,11 @@
       },
       "ereignisTelegram": {
         "title": "Telegram-Nachricht bei Ereignis",
-        "help": "Nur ein kurzer Text mit der Uhrzeit. Kein Video, kein Ort."
+        "help": "Nur ein kurzer Text mit der Uhrzeit, ohne Video und ohne Ort. Gilt nur, wenn „Unfall-Clips sofort an Telegram“ aus ist."
+      },
+      "unfallTelegram": {
+        "title": "Unfall-Clips sofort an Telegram",
+        "help": "Bei starkem Bremsen oder einem Aufprall kommt sofort eine Nachricht mit Ort und Zeit, danach das Video (lange Clips in Teilen, zuerst das Stück um den Auslöser). Ohne Netz wird es bis 7 Tage später nachgeholt. Nur an deinen eigenen Telegram-Chat. Standard: an."
       }
     },
     "fahrzeugAktionen": {
@@ -3080,6 +3105,7 @@
     "waechter_an": "Wächter eingeschaltet vom Handy {0}.",
     "waechter_aus": "Wächter ausgeschaltet vom Handy {0}.",
     "rechte_selbst": "Besitzer-Handy {0} hat seine Rechte geändert: {1}.",
+    "rechte_geraet": "Rechte von {0} geändert vom Besitzer-Handy {1}: {2}.",
     "frage_telegram": "Welches Gerät ist dein Handy? Bitte am Auto unter Einstellungen → Alle Einstellungen → Gekoppelte Geräte auswählen – erst dann gibt es ein Besitzer-Handy.",
     "frage_telegram_bestaetigen": "Beim Update wurde automatisch ein Besitzer-Handy gewählt. Bitte am Auto unter Einstellungen → Alle Einstellungen → Gekoppelte Geräte prüfen, ob es wirklich dein Handy ist.",
     "telegram_gewaehlt": "{0} ist jetzt dein Besitzer-Handy.",

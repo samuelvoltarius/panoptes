@@ -44,13 +44,24 @@ public final class VorheizenEntfrosten {
         default JSONObject fern() {
             return KlimaZustand.fernJson();
         }
+        /** 0.1.43.28: Uhr für Restzeit und Fehler-Anzeige. */
+        default long jetzt() {
+            return System.currentTimeMillis();
+        }
     }
+
+    /** 0.1.43.28: wie lange ein gescheiterter Start in der Rückmeldung sichtbar bleibt. */
+    public static final long FEHLER_SICHTBAR_MS = 10 * 60_000L;
 
     private final Umgebung u;
     /** Jede neue Sitzung bzw. jedes Aus erhöht die Nummer; geplante Schritte einer alten Sitzung verfallen. */
     private long sitzung;
     private boolean entfrostenAn;
     private String zustand = "aus";
+    /** 0.1.43.28: Ende der laufenden Sitzung (0 = keine) und der letzte Fehlschlag für die Knöpfe in Web und Handy. */
+    private long bisMs;
+    private String letzterFehler;
+    private long fehlerUm;
 
     public VorheizenEntfrosten(Umgebung u) {
         this.u = u;
@@ -69,11 +80,17 @@ public final class VorheizenEntfrosten {
         synchronized (this) {
             id = ++sitzung;   // eine laufende alte Sitzung verfällt (ihr Entfrosten-Aus bleibt Sache von vorKlimaAus)
             zustand = "openair";
+            bisMs = 0;
+            letzterFehler = null;
         }
         CommandResult r = u.ausfuehren(open);   // genau einmal
         if (r == null || r.outcome != VehicleCommandRouter.Outcome.SUCCESS) {
             synchronized (this) {
-                if (sitzung == id) zustand = "aus";
+                if (sitzung == id) {
+                    zustand = "aus";
+                    letzterFehler = GRUND_OPENAIR;
+                    fehlerUm = u.jetzt();
+                }
             }
             logger.info("OPENAIR nicht erfolgreich – kein Entfrosten: " + (r == null ? "null" : r.outcome));
             return fehler(GRUND_OPENAIR, r);
@@ -81,6 +98,7 @@ public final class VorheizenEntfrosten {
         synchronized (this) {
             if (sitzung != id) return fehler(GRUND_OPENAIR, r);   // inzwischen abgebrochen
             zustand = "warte_entfrosten";
+            bisMs = u.jetzt() + minuten * 60_000L;
         }
         u.spaeter(WARTE_MS, () -> entfrostenEin(id));
         u.spaeter(minuten * 60_000L, () -> laufzeitEnde(id));
@@ -112,6 +130,7 @@ public final class VorheizenEntfrosten {
             if (sitzung != id) return;
             sitzung++;
             zustand = "aus";
+            bisMs = 0;
             if (!entfrostenAn) return;
             entfrostenAn = false;
         }
@@ -129,6 +148,7 @@ public final class VorheizenEntfrosten {
         synchronized (this) {
             sitzung++;
             zustand = "aus";
+            bisMs = 0;
             aus = entfrostenAn;
             entfrostenAn = false;
         }
@@ -155,8 +175,24 @@ public final class VorheizenEntfrosten {
         return o;
     }
 
+    /**
+     * Rückmeldung für die Knöpfe (0.1.43.28 auch {@code climate.vorheizenEntfrosten} in {@code /api/vehicle/state}):
+     * {@code zustand} aus/openair/warte_entfrosten/laeuft/entfrosten_abgelehnt, {@code aktiv}, {@code bis} und
+     * {@code restMinuten} laut Befehl (kein Messwert des Autos), {@code fehler} eines gescheiterten Starts für
+     * {@link #FEHLER_SICHTBAR_MS}.
+     */
     public synchronized JSONObject stand() throws Exception {
-        return new JSONObject().put("zustand", zustand).put("entfrostenAn", entfrostenAn);
+        long jetzt = u.jetzt();
+        boolean aktiv = !"aus".equals(zustand);
+        JSONObject o = new JSONObject().put("zustand", zustand).put("entfrostenAn", entfrostenAn).put("aktiv", aktiv);
+        if (aktiv && bisMs > 0) {
+            o.put("bis", bisMs);
+            o.put("restMinuten", Math.max(0L, (bisMs - jetzt + 59_999L) / 60_000L));
+        }
+        if (!aktiv && letzterFehler != null && jetzt - fehlerUm <= FEHLER_SICHTBAR_MS) {
+            o.put("fehler", letzterFehler).put("fehlerUm", fehlerUm);
+        }
+        return o;
     }
 
     private static JSONObject fehler(String grund, CommandResult r) throws Exception {
@@ -201,6 +237,20 @@ public final class VorheizenEntfrosten {
                 });
             }
             return laufzeit;
+        }
+    }
+
+    /**
+     * 0.1.43.28: Stand für {@code /api/vehicle/state}, ohne die Laufzeit anzulegen; nie null (zeigt den Oberflächen
+     * auch, dass dieses Panoptes den Knopf kennt).
+     */
+    public static JSONObject standJson() {
+        try {
+            VorheizenEntfrosten v = laufzeit;
+            return v != null ? v.stand() : new JSONObject().put("zustand", "aus").put("entfrostenAn", false)
+                    .put("aktiv", false);
+        } catch (Exception e) {
+            return null;
         }
     }
 

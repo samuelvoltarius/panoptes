@@ -95,6 +95,32 @@ public class BefehlsLogTest {
     }
 
     @Test
+    public void haVorheizenEntfrostenMitHerkunftHomeAssistant() throws Exception {
+        // 0.1.43.28: „Vorheizen + Entfrosten“ aus Home Assistant steht mit Art und Aktion im Befehlsprotokoll
+        BefehlsLog.Mitschnitt m = antwort();
+        BefehlsLog.beginne("POST", "/api/ha/v1/aktion", "{\"aktion\":\"preheat_defrost\"}", "kHa",
+                "homeassistant", "Home Assistant", false, false, m, jetzt);
+        assertEquals("preheat_defrost", BefehlsLog.aktion());
+        BefehlsLog.fahrzeug("climate_remote_on", "SUCCESS", "CLOUD");
+        sende(m, 200, "{\"ok\":true}");
+        BefehlsLog.abschliessen();
+        JSONObject e = eintraege().getJSONObject(0);
+        assertEquals("homeassistant", e.getString("art"));
+        assertEquals("/api/ha/v1/aktion", e.getString("pfad"));
+        assertEquals("preheat_defrost", e.getString("aktion"));
+        assertEquals("ok", e.getString("ergebnis"));
+
+        // anderer Name aus HA: nie der Freitext, nur „unbekannt“
+        m = antwort();
+        BefehlsLog.beginne("POST", "/api/ha/v1/aktion", "{\"aktion\":\"klima_an GEHEIM\"}", "kHa",
+                "homeassistant", "Home Assistant", false, false, m, jetzt + 1);
+        assertEquals("unbekannt", BefehlsLog.aktion());
+        sende(m, 400, "{\"ok\":false,\"grund\":\"unbekannt\"}");
+        BefehlsLog.abschliessen();
+        assertFalse(alles().contains("GEHEIM"));
+    }
+
+    @Test
     public void abgelehnterBefehlMitGrund() throws Exception {
         BefehlsLog.Mitschnitt m = antwort();
         BefehlsLog.beginne("POST", "/api/handy/v1/aktion", "{\"aktion\":\"aufsperren\"}", "k2", "handy", "Pixel",

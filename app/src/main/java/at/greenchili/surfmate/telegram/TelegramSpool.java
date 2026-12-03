@@ -80,7 +80,21 @@ public final class TelegramSpool {
 
     /** Höchstalter eines Eintrags beim Nachholen. */
     static long maxAlterMs(JSONObject cmd) {
+        if (at.greenchili.surfmate.recording.UnfallTelegram.istUnfallBefehl(cmd)) {
+            return at.greenchili.surfmate.recording.UnfallTelegram.NACHHOLEN_MS;
+        }
         return istPark(cmd) ? MAX_AGE_PARK_MS : MAX_AGE_MS;
+    }
+
+    /**
+     * 0.1.43.28: Ist der Eintrag zu alt? Unfall-Meldungen zählen ab dem Ereignis (nicht ab dem letzten Puffern,
+     * sie werden bei jedem Netzausfall neu gepuffert) und haben eine Versuchsgrenze; alle anderen ab dem Puffern.
+     */
+    static boolean zuAlt(JSONObject cmd, long stamped, long now) {
+        if (at.greenchili.surfmate.recording.UnfallTelegram.istUnfallBefehl(cmd)) {
+            return !at.greenchili.surfmate.recording.UnfallTelegram.nochNachholen(cmd, now);
+        }
+        return stamped > 0 && now - stamped > maxAlterMs(cmd);
     }
 
     /** Verspätete Park-Meldung kennzeichnen: Hinweis vor den Text (sendMessage) bzw. den Titel (notifyParking). */
@@ -224,6 +238,7 @@ public final class TelegramSpool {
                 // mid-write. A real write completes in ms, so only reap a
                 // .writing temp that's clearly an orphan (older than the guard);
                 // never delete one a living emitter is actively writing.
+                if (o.getName().endsWith(INFLIGHT_SUFFIX) && unfallWiederherstellen(dir, o, reapNow)) continue;
                 if (o.getName().endsWith(WRITING_SUFFIX)) {
                     long age = reapNow - o.lastModified();
                     // age < guard → too fresh to reap. A FUTURE-dated temp
@@ -272,7 +287,15 @@ public final class TelegramSpool {
             // backlogs). A rare forward-correction false-drop is far less harmful
             // than delivering hours-old alerts on park as if fresh.
             long age = now - stamped;
-            if (stamped > 0 && age > maxAlterMs(cmd)) {
+            if (at.greenchili.surfmate.recording.UnfallTelegram.istUnfallBefehl(cmd)) {
+                // 0.1.43.28: Unfall-Meldungen zählen ab dem Ereignis (siehe zuAlt), nicht ab dem Puffern.
+                if (zuAlt(cmd, stamped, now)) {
+                    Log.w(TAG, "Dropping stale spooled cmd " + f.getName() + " '" + cmd.optString("cmd", "?")
+                            + "' (Unfall: älter als Nachholfrist oder zu viele Versuche)");
+                    safeDelete(f);
+                    continue;
+                }
+            } else if (stamped > 0 && age > maxAlterMs(cmd)) {
                 Log.w(TAG, "Dropping stale spooled cmd " + f.getName() + " '" + cmd.optString("cmd", "?")
                         + "' (age " + (age / 1000) + "s > " + (maxAlterMs(cmd) / 1000) + "s)");
                 safeDelete(f);
@@ -314,6 +337,28 @@ public final class TelegramSpool {
         }
         if (replayed > 0) Log.w(TAG, "Drained " + replayed + " spooled Telegram cmd(s)");
         return replayed;
+    }
+
+    /**
+     * 0.1.43.28: Ein Unfall-Eintrag, dessen Senden abgebrochen wurde (Dienst beendet), wird nicht verworfen,
+     * sondern wieder eingereiht. Lieber ein Unfall-Video doppelt als gar nicht.
+     */
+    static boolean unfallWiederherstellen(File dir, File inflight, long now) {
+        try {
+            JSONObject cmd = read(inflight);
+            if (!at.greenchili.surfmate.recording.UnfallTelegram.istUnfallBefehl(cmd)
+                    || !at.greenchili.surfmate.recording.UnfallTelegram.nochNachholen(cmd, now)) {
+                return false;
+            }
+            String name = inflight.getName();
+            File json = new File(dir, name.substring(0, name.length() - INFLIGHT_SUFFIX.length()));
+            boolean ok = inflight.renameTo(json);
+            Log.w(TAG, "Unfall-Eintrag nach Abbruch " + (ok ? "wieder eingereiht: " : "nicht wiederherstellbar: ")
+                    + json.getName());
+            return ok;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static void safeDelete(File f) {
@@ -358,6 +403,8 @@ public final class TelegramSpool {
         if (files == null || files.length < MAX_ENTRIES) return;
         List<File> list = new ArrayList<>(Arrays.asList(files));
         list.sort(Comparator.comparing(File::getName));  // oldest-first
+        // 0.1.43.28: Unfall-Einträge zuletzt verdrängen (stabile Sortierung: sonst älteste zuerst).
+        list.sort(Comparator.comparing(TelegramSpool::istUnfallDatei));
         // Evict down to MAX_ENTRIES-1 so the incoming write fits under the cap.
         // Chronological (oldest-first) eviction is intentional/simple — but log
         // each drop at WARN so a full-spool loss is observable in logcat (it was
@@ -369,6 +416,14 @@ public final class TelegramSpool {
                     + "); evicting oldest unsent entry " + victim.getName());
             try { //noinspection ResultOfMethodCallIgnored
                 victim.delete(); } catch (Exception ignored) {}
+        }
+    }
+
+    private static boolean istUnfallDatei(File f) {
+        try {
+            return at.greenchili.surfmate.recording.UnfallTelegram.istUnfallBefehl(read(f));
+        } catch (Throwable t) {
+            return false;
         }
     }
 

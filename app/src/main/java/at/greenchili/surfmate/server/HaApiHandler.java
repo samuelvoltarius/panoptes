@@ -24,9 +24,12 @@ import java.util.Map;
  *   <li>{@code GET /api/ha/v1/zustand[?position=1]} – Schnappschuss, nie VIN, Koordinaten nur mit ha.positionTeilen</li>
  *   <li>{@code GET /api/ha/v1/ereignisse} – SSE (zustand, waechter, ereignis, ankunft, abfahrt; ping 25 s)</li>
  *   <li>{@code GET /api/ha/v1/regeln} – Regeln mit ausloesbar</li>
- *   <li>{@code POST /api/ha/v1/aktion} – Erlaubnisliste waechter, ruhezeit, ziel, regel; sonst 400 unbekannt</li>
+ *   <li>{@code GET /api/ha/v1/fahrzeugbild} – 0.1.43.28 offizielles BYD-Bild aus dem Speicher (404 ohne Bild)</li>
+ *   <li>{@code POST /api/ha/v1/aktion} – Erlaubnisliste waechter, ruhezeit, ziel, regel; 0.1.43.28 preheat_defrost(_off)
+ *       nur mit Recht klima; sonst 400 unbekannt</li>
  * </ul>
- * Regel A: keine Fahrzeugbefehle. Eine Regel mit Fahrzeugaktion (oder im Zweifel) wird nie ausgelöst.
+ * Regel A: keine Fahrzeugbefehle. Eine Regel mit Fahrzeugaktion (oder im Zweifel) wird nie ausgelöst. Einzige Ausnahme
+ * (03.12.2026): „Vorheizen + Entfrosten“ an/aus mit Recht klima, über {@code VorheizenEntfrosten}.
  */
 public final class HaApiHandler {
 
@@ -42,11 +45,20 @@ public final class HaApiHandler {
         String query = path.contains("?") ? path.substring(path.indexOf('?') + 1) : "";
         if (pathOnly.equals("/api/ha/v1/zustand") && method.equals("GET")) {
             boolean pos = query.matches("(^|.*&)position=1(&.*|$)");
-            HttpResponse.sendJson(out, zustand(pos).toString());
+            JSONObject z = zustand(pos);
+            // 0.1.43.28: Rechte der anfragenden Kopplung (nur Namen), damit HA z. B. den Knopf „Vorheizen + Entfrosten“
+            // nur mit Recht klima anlegt. Nie im geteilten SSE-Zustand (der gehört allen Streams).
+            String kid = AuthMiddleware.isExternRequest() ? AuthMiddleware.requestKopplungsId() : null;
+            if (kid != null) z.put("rechte", new org.json.JSONArray(Kopplungen.get().rechte(kid)));
+            HttpResponse.sendJson(out, z.toString());
             return true;
         }
         if (pathOnly.equals(DATEN_PFAD) && method.equals("GET")) {
             HttpResponse.sendJson(out, daten().toString());
+            return true;
+        }
+        if (pathOnly.equals(FAHRZEUGBILD_PFAD) && method.equals("GET")) {
+            fahrzeugBild(out);
             return true;
         }
         if (pathOnly.equals("/api/ha/v1/regeln") && method.equals("GET")) {
@@ -54,7 +66,7 @@ public final class HaApiHandler {
             return true;
         }
         if (pathOnly.equals("/api/ha/v1/aktion") && method.equals("POST")) {
-            JSONObject[] r = aktion(body);
+            JSONObject[] r = aktion(body, AuthMiddleware.isExternRequest() ? AuthMiddleware.requestKopplungsId() : null);
             HttpResponse.sendJson(out, r[1].optInt("_status", 200), entferneStatus(r[1]).toString());
             return true;
         }
@@ -206,7 +218,30 @@ public final class HaApiHandler {
         h.put("roh", Messages.get("byd_cloud.roh_hinweis"));
         h.put("bild", Messages.get("byd_cloud.bild_hinweis"));
         o.put("hinweise", h);
+        return bildPfadFuerHa(o);
+    }
+
+    /**
+     * 0.1.43.28: Home Assistant ruft nach Regel A nie Fahrzeug-Pfade auf. Ist ein Bild da, zeigt der Block
+     * deshalb auf den HA-eigenen Pfad mit denselben Daten; ohne Bild bleibt {@code null}.
+     */
+    static JSONObject bildPfadFuerHa(JSONObject o) throws Exception {
+        if (o != null && !o.optString("fahrzeugBild", "").isEmpty() && !o.isNull("fahrzeugBild")) {
+            o.put("fahrzeugBild", FAHRZEUGBILD_PFAD);
+        }
         return o;
+    }
+
+    /** 0.1.43.28: {@code GET /api/ha/v1/fahrzeugbild}, nur lesen, holt nichts aus dem Netz. */
+    static final String FAHRZEUGBILD_PFAD = "/api/ha/v1/fahrzeugbild";
+
+    private static void fahrzeugBild(OutputStream out) throws Exception {
+        Object[] bild = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().bild();
+        if (bild == null) {
+            HttpResponse.sendJson(out, 404, "{\"ok\":false,\"grund\":\"kein_bild\"}");
+            return;
+        }
+        HttpResponse.sendImageBytes(out, (byte[]) bild[0], (String) bild[1], "private, max-age=86400", null);
     }
 
     /** Ladekosten: letzte Ladung, dieser Monat, dieses Jahr (abgerechnet wie die Kachel „Ø Kosten“). */
@@ -562,8 +597,42 @@ public final class HaApiHandler {
         }
     }
 
-    /** {_, antwort mit optional _status}. Auch vom Webhook-Weg nutzbar. */
+    /** {_, antwort mit optional _status}. Auch vom Webhook-Weg nutzbar (ohne Kopplung: nie Klima). */
     public static JSONObject[] aktion(String body) {
+        return aktion(body, null);
+    }
+
+    /** 0.1.43.28: einzige Fahrzeugaktion aus HA (03.12.): „Vorheizen + Entfrosten“ an/aus. */
+    static final String VORHEIZEN = "preheat_defrost", VORHEIZEN_AUS = "preheat_defrost_off";
+    /** Höchstens ein Start je Minute aus HA (Automationen, Doppelklick). Aus ist immer erlaubt. */
+    static final long VORHEIZEN_ABSTAND_MS = 60_000L;
+    private static long letzterVorheizStart;
+
+    /**
+     * Darf diese Anfrage „Vorheizen + Entfrosten“ auslösen? null = ja, sonst Grund. Nur eine Kopplung der Art
+     * homeassistant mit Recht klima (vergibt nur das Display); Webhook-Weg und Login nie.
+     */
+    static String vorheizenGrund(String kid, String art, boolean recht) {
+        if (kid == null) return "nicht_erlaubt";
+        if (!"homeassistant".equals(art)) return "nicht_erlaubt";
+        return recht ? null : "nicht_erlaubt";
+    }
+
+    /** Ratenlimit für Starts; true = erlaubt (und gemerkt). */
+    static synchronized boolean vorheizStartErlaubt(long jetzt) {
+        if (letzterVorheizStart > 0 && jetzt >= letzterVorheizStart && jetzt - letzterVorheizStart < VORHEIZEN_ABSTAND_MS) {
+            return false;
+        }
+        letzterVorheizStart = jetzt;
+        return true;
+    }
+
+    static synchronized void vorheizLimitZuruecksetzen() {
+        letzterVorheizStart = 0L;
+    }
+
+    /** {_, antwort mit optional _status}; {@code kid} = Kopplung der Anfrage oder null. */
+    static JSONObject[] aktion(String body, String kid) {
         JSONObject res = new JSONObject();
         try {
             JSONObject req;
@@ -608,6 +677,28 @@ public final class HaApiHandler {
                     JSONObject r = at.greenchili.surfmate.camping.Camping.rueckmeldung(req.optString("art", ""));
                     if (!r.optBoolean("ok", false)) return fehler(400, r.optString("fehler", "art"));
                     res.put("ok", true).put("uebernommen", r.optBoolean("uebernommen", false));
+                    return new JSONObject[]{null, res};
+                }
+                case VORHEIZEN:
+                case VORHEIZEN_AUS: {
+                    // Gleicher Einstieg wie der Knopf in Web und Handy (VorheizenEntfrosten: genau ein OPENAIR, Entfrosten
+                    // nach Erfolg; Aus über den Router mit CloudPowerGate). HA schickt keine Werte: Temperatur wie die
+                    // Vorklima-Regel des Autos, Dauer 20 min wie der Knopf.
+                    String g = vorheizenGrund(kid, kid == null ? null : Kopplungen.get().art(kid),
+                            kid != null && Kopplungen.get().hatRecht(kid, Kopplungen.RECHT_KLIMA));
+                    if (g != null) return fehler(403, g);
+                    boolean an = VORHEIZEN.equals(art);
+                    if (an && !vorheizStartErlaubt(System.currentTimeMillis())) return fehler(429, "ratenlimit");
+                    at.greenchili.surfmate.byd.VorheizenEntfrosten v = at.greenchili.surfmate.byd.VorheizenEntfrosten.laufzeit();
+                    JSONObject r = an
+                            ? v.starten(at.greenchili.surfmate.byd.KlimaStufe.vorklimaSdkJetzt(), 20)
+                            : v.stoppen();
+                    if (r == null || !r.optBoolean("ok", false)) {
+                        return fehler(409, r == null ? "fehler" : r.optString("fehler", "abgelehnt"));
+                    }
+                    res.put("ok", true);
+                    if (r.has("gesendet")) res.put("gesendet", r.optBoolean("gesendet", true));
+                    if (r.has("text")) res.put("text", r.optString("text"));
                     return new JSONObject[]{null, res};
                 }
                 case "ziel":

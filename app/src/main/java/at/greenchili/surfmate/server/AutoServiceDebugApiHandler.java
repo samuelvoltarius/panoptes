@@ -175,6 +175,14 @@ public final class AutoServiceDebugApiHandler {
             return true;
         }
 
+        // 0.1.43.28 (HA-Prüfung: window_open_lr fehlt): genau die Fenster-Getter mit Fensternummer 1–6, nur lesend
+        Integer bereich = parseIntParam(q, "area");
+        if (bereich != null && (!MIT_BEREICH.contains(methodName) || bereich < 1 || bereich > 6)) {
+            HttpResponse.sendJson(out, 400, new JSONObject().put("ok", false).put("error", "nur_fenster_getter")
+                    .put("method", methodName).toString());
+            return true;
+        }
+
         at.greenchili.surfmate.byd.BydDataCollector collector =
             at.greenchili.surfmate.byd.BydDataCollector.getInstance();
         Object device;
@@ -201,10 +209,12 @@ public final class AutoServiceDebugApiHandler {
         r.put("class", klass);
         r.put("deviceClass", device.getClass().getName());
         r.put("method", methodName);
+        if (bereich != null) r.put("area", bereich);
         try {
-            java.lang.reflect.Method m = device.getClass().getMethod(methodName);
+            java.lang.reflect.Method m = bereich == null ? device.getClass().getMethod(methodName)
+                    : device.getClass().getMethod(methodName, int.class);
             long t0 = System.nanoTime();
-            Object result = m.invoke(device);
+            Object result = bereich == null ? m.invoke(device) : m.invoke(device, bereich.intValue());
             long latencyMs = (System.nanoTime() - t0) / 1_000_000;
             r.put("ok", true);
             r.put("latencyMs", latencyMs);
@@ -647,6 +657,10 @@ public final class AutoServiceDebugApiHandler {
      * Großbuchstabe oder eine Ziffer ({@code getDoorLock} ja, {@code start}, {@code setX}, {@code lock},
      * {@code factoryReset}, {@code getaway} nein).
      */
+    /** 0.1.43.28: Getter, die {@code sdk-getter} mit {@code area} aufrufen darf (nur lesend, nur Fensterstand). */
+    static final java.util.Set<String> MIT_BEREICH = java.util.Collections.unmodifiableSet(
+            new java.util.HashSet<>(java.util.Arrays.asList("getWindowOpenPercent", "getWindowState")));
+
     static boolean nurLesend(String methodName) {
         return methodName != null && LESEND.matcher(methodName).matches();
     }

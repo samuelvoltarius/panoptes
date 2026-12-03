@@ -100,6 +100,38 @@ public final class HandyApiHandler {
             return f != null && f.optBoolean("aktiv", false);
         }
 
+        /**
+         * 0.1.43.28 Komfort (Recht „klima“): dieselbe enge Liste wie der Launcher ({@link LauncherKlimaBefehl}), Antwort
+         * {@code {status, json}}. Eigenes Kennwort im Befehls-Log.
+         */
+        default Object[] komfort(String body, long jetzt) throws Exception {
+            return LauncherKlimaBefehl.ausfuehren(body, jetzt, "handy.komfort.");
+        }
+
+        /** 0.1.43.28 Fenster (Recht „fenster“): wie der Launcher ({@link LauncherFensterBefehl}), nur im Stand. */
+        default Object[] fenster(String body, long jetzt) {
+            return LauncherFensterBefehl.ausfuehren(body, jetzt, "handy.fenster.");
+        }
+
+        /** 0.1.43.28: steht das Auto (Tempo ≤ 0,5 km/h und Gang P bzw. Zündung aus)? Wie {@link LauncherFensterBefehl#imStand}. */
+        default boolean imStand() {
+            LauncherFensterBefehl.Auto a = LauncherFensterBefehl.auto;
+            return LauncherFensterBefehl.imStand(a.gang(), a.zuendungAn(), a.tempo());
+        }
+
+        /**
+         * 0.1.43.28 Ladegrenze: Bereich, den das Auto meldet ({@code {min, max}}, innerhalb 50–100), sonst 50–100 wie
+         * {@code /api/vehicle/charge-cap}. Nie außerhalb des BYD-Bereichs.
+         */
+        default int[] ladegrenzeBereich() {
+            try {
+                BydDataCollector c = BydDataCollector.getInstance();
+                int min = c.getChargeCapMinimumPercent(), max = c.getChargeCapMaximumPercent();
+                if (min >= LADEGRENZE_MIN && max >= min && max <= LADEGRENZE_MAX) return new int[]{min, max};
+            } catch (Throwable ignored) { }
+            return new int[]{LADEGRENZE_MIN, LADEGRENZE_MAX};
+        }
+
         /** 0.1.43.25: {@code climate.fern} (laut Befehl) für den Timer-Hinweis bei gesperrtem Klima-Aus. */
         default JSONObject fernJson() {
             return at.greenchili.surfmate.byd.KlimaZustand.fernJson();
@@ -464,6 +496,8 @@ public final class HandyApiHandler {
         Umgebung u = umgebung;
         long jetzt = u.jetzt();
         boolean aufsperren = "aufsperren".equals(aktion);
+        // 0.1.43.28: Kofferraum öffnen ist ein Zugang zum Auto – Schalter, Ratenlimit und Signatur wie beim Aufsperren
+        boolean zugang = aufsperren || "kofferraum".equals(aktion);
         // 0.1.38.8 Fahrzeug-Aktionen: Stand lesen und sofort abschalten geht für jede Handy-Kopplung, ohne Recht und
         // ohne Ratenlimit (Abschalten muss immer gehen)
         if ("aktionen_stand".equals(aktion)) {
@@ -499,14 +533,14 @@ public final class HandyApiHandler {
             return tiermodus(req, kid, u);
         }
         // 0.1.38.8: Schalter der Funktion zuerst – ist er aus, wird nichts gezählt und nichts geprüft
-        if (aufsperren && !u.aktionAn(FahrzeugAktionen.AUFSPERREN)) {
+        if (zugang && !u.aktionAn(FahrzeugAktionen.AUFSPERREN)) {
             u.telegram("handy.aufsperren_abgelehnt", k().anzeigeName(kid), FahrzeugAktionen.GRUND_AUS);
             return fehler(FahrzeugAktionen.GRUND_AUS);
         }
         String signal = FahrzeugAktionen.ausHandyAktion(aktion);
         if (signal != null && !u.aktionAn(signal)) return fehler(FahrzeugAktionen.GRUND_AUS);
-        if (!LIMIT.erlauben(kid, aufsperren, jetzt)) {
-            if (aufsperren) u.telegram("handy.aufsperren_abgelehnt", k().anzeigeName(kid), "ratenlimit");
+        if (!LIMIT.erlauben(kid, zugang, jetzt)) {
+            if (zugang) u.telegram("handy.aufsperren_abgelehnt", k().anzeigeName(kid), "ratenlimit");
             return fehler("ratenlimit");
         }
         switch (aktion) {
@@ -549,6 +583,14 @@ public final class HandyApiHandler {
             case "licht":
             case "warnblinker":
                 return signal(req, kid, u, aktion);
+            case "komfort":
+                return komfort(req, u, jetzt);
+            case "fenster":
+                return fenster(req, u, jetzt);
+            case "kofferraum":
+                return kofferraum(req, kid, u, jetzt);
+            case "ladegrenze":
+                return ladegrenze(req, u);
             case "zusperren": {
                 VehicleCommandRouter.LockCommand cmd = new VehicleCommandRouter.LockCommand();
                 CloudPowerGate.Decision d = u.gate(cmd.name());
@@ -679,6 +721,142 @@ public final class HandyApiHandler {
         return r;
     }
 
+    // ------------------------------------------------------------------ 0.1.43.28 Komfort, Fenster, Kofferraum, Ladegrenze
+
+    /** Ladegrenze: äußerster Bereich wie {@code /api/vehicle/charge-cap} (BYD charge-stop, 50–100 %). */
+    static final int LADEGRENZE_MIN = 50, LADEGRENZE_MAX = 100;
+
+    /** Bereich der Ladegrenze für {@code /api/system/capabilities} (dieselbe Quelle wie die Prüfung). */
+    public static int[] umgebungLadegrenze() {
+        return umgebung.ladegrenzeBereich();
+    }
+
+    /** Komfort-Aktionen fürs Handy: die Launcher-Liste ohne Klima an/aus (die laufen über klima_an/klima_aus). */
+    static final java.util.Set<String> KOMFORT;
+    static {
+        java.util.Set<String> m = new java.util.HashSet<>(LauncherKlimaBefehl.AKTIONEN);
+        m.remove("an");
+        m.remove("aus");
+        KOMFORT = java.util.Collections.unmodifiableSet(m);
+    }
+
+    /** Antwort {@code {status, json}} der Launcher-Wege in den Handy-Vertrag: {@code {ok, weg}} bzw. {@code {ok:false, grund}}. */
+    static JSONObject alsHandy(Object[] r) throws Exception {
+        JSONObject j = r == null || r.length < 2 || !(r[1] instanceof JSONObject) ? null : (JSONObject) r[1];
+        if (j == null) return fehler("fehlgeschlagen");
+        if (j.optBoolean("ok", false)) {
+            JSONObject o = new JSONObject().put("ok", true).put("weg", "cloud".equals(j.optString("weg")) ? "cloud" : "lokal")
+                    .put("bestaetigt", false);
+            for (String k : new String[]{"fenster", "ziel", "aktion"}) if (j.has(k)) o.put(k, j.get(k));
+            return o;
+        }
+        String g = j.optString("grund", "fehlgeschlagen");
+        if ("blocked_driving".equals(g) || "fahrt".equals(g)) g = "nicht_im_stand";
+        else if ("not_supported".equals(g)) g = "nicht_unterstuetzt";
+        else if ("rate_limited".equals(g)) g = "ratenlimit_cloud";
+        else if ("auth_required".equals(g)) g = "kein_cloud_konto";
+        else if ("vehicle_unreachable".equals(g)) g = "cloud_nicht_erreichbar";
+        else if ("failed".equals(g) || "error".equals(g)) g = "fehlgeschlagen";
+        return fehler(g);
+    }
+
+    /**
+     * 0.1.43.28 {@code {aktion:"komfort", was}} (Recht „klima“): Sitzheizung/-lüftung je Sitz, Lenkradheizung, Umluft,
+     * Auto-Modus, Entfrosten vorn/hinten, Nur-Gebläse, Temperatur und Gebläse ±1 – genau die Launcher-Liste
+     * ({@link LauncherKlimaBefehl}), dort alle Sperren des Routers (Fahrsperren, CloudPowerGate). Nie Klima an/aus.
+     */
+    static JSONObject komfort(JSONObject req, Umgebung u, long jetzt) throws Exception {
+        String was = req.optString("was", "");
+        if (!KOMFORT.contains(was)) return fehler("werte");
+        JSONObject o = alsHandy(u.komfort(new JSONObject().put("aktion", was).toString(), jetzt));
+        return o.put("was", was);
+    }
+
+    /**
+     * 0.1.43.28 {@code {aktion:"fenster", fenster:vl|vr|hl|hr|dach, ziel:auf|zu, bestaetigt}} (Recht „fenster“): wie der
+     * Launcher nur im Stand (Tempo ≤ 0,5 km/h und P bzw. Zündung aus), Öffnen nur nach der Rückfrage in der App.
+     */
+    static JSONObject fenster(JSONObject req, Umgebung u, long jetzt) throws Exception {
+        String f = req.optString("fenster", ""), ziel = req.optString("ziel", "");
+        if (!LauncherFensterBefehl.FENSTER.contains(f) || !LauncherFensterBefehl.ZIELE.contains(ziel)) return fehler("werte");
+        if ("auf".equals(ziel) && !req.optBoolean("bestaetigt", false)) return fehler(FahrzeugAktionen.GRUND_BESTAETIGUNG);
+        if (!u.imStand()) {
+            BefehlsLog.grund("fahrt");
+            return fehler("nicht_im_stand");
+        }
+        return alsHandy(u.fenster(new JSONObject().put("fenster", f).put("ziel", ziel).toString(), jetzt));
+    }
+
+    /**
+     * 0.1.43.28 {@code {aktion:"kofferraum", bestaetigt, signatur|webauthn}} (Recht „aufsperren“, Schalter Aufsperren):
+     * nur Öffnen, nur im Stand, nur nach der Rückfrage und mit frischer Signatur des Geräteschlüssels bzw. Passkeys für
+     * den eigenen Zweck {@link WebSitzungRechte#KOFFERRAUM} (gilt nie als Aufsperren und umgekehrt). Befehl wie
+     * {@code /api/vehicle/trunk} (SDK zuerst, Cloud nur durch das CloudPowerGate). Telegram wie beim Aufsperren.
+     */
+    static JSONObject kofferraum(JSONObject req, String kid, Umgebung u, long jetzt) throws Exception {
+        String name = k().anzeigeName(kid);
+        if (!req.optBoolean("bestaetigt", false)) return fehler(FahrzeugAktionen.GRUND_BESTAETIGUNG);
+        if (!u.imStand()) {
+            BefehlsLog.grund("fahrt");
+            return fehler("nicht_im_stand");
+        }
+        String schluessel = k().schluessel(kid);
+        boolean passkey = k().istPasskey(kid);
+        if (schluessel == null || (k().nurPasskey(kid) && !passkey)) {
+            u.telegram("handy.kofferraum_abgelehnt", name, HandySignatur.GRUND_KEIN_GERAET);
+            return fehler(HandySignatur.GRUND_KEIN_GERAET);
+        }
+        JSONObject s = req.optJSONObject("signatur"), w = req.optJSONObject("webauthn");
+        String g;
+        long zaehler = 0;
+        if (passkey && w != null && !req.has("signatur")) {
+            HandySignatur.Ergebnis e = SIGNATUR.pruefeWebauthn(WebSitzungRechte.KOFFERRAUM, schluessel,
+                    k().credentialId(kid), k().zaehler(kid), kid, w.optLong("zeit", -1), w.optString("nonce", ""),
+                    w.optString("credentialId", ""), w.optString("clientDataJSON", ""),
+                    w.optString("authenticatorData", ""), w.optString("signature", ""), name, jetzt);
+            g = e.grund;
+            zaehler = e.zaehler;
+        } else if (!passkey && s != null && !req.has("webauthn")) {
+            g = SIGNATUR.pruefe(schluessel, WebSitzungRechte.KOFFERRAUM, kid, s.optLong("zeit", -1),
+                    s.optString("nonce", ""), s.optString("sig", ""), jetzt);
+        } else {
+            g = HandySignatur.GRUND_SIGNATUR;
+        }
+        if (g != null) {
+            u.telegram("handy.kofferraum_abgelehnt", name, g);
+            return fehler(g);
+        }
+        if (passkey && zaehler > 0 && !k().zaehlerSetzen(kid, zaehler)) return fehler("speichern");
+        BefehlsLog.ereignis("handy.kofferraum_signiert", null, null, null);
+        VehicleCommandRouter.TrunkOpenCommand cmd = new VehicleCommandRouter.TrunkOpenCommand();
+        CloudPowerGate.Decision d = u.gate(cmd.name());
+        if (!d.allowed) {
+            u.telegram("handy.kofferraum_abgelehnt", name, d.reasonKey);
+            return gateFehler(d);
+        }
+        JSONObject r = abbilden(u.ausfuehren(cmd), () -> BydDataCollector.ECHO_UNBEKANNT);
+        if (r.optBoolean("ok")) u.telegram("handy.kofferraum_ok", name);
+        else u.telegram("handy.kofferraum_abgelehnt", name, r.optString("grund"));
+        return r;
+    }
+
+    /**
+     * 0.1.43.28 {@code {aktion:"ladegrenze", prozent}} (Recht „laden“): nur ganze Prozent im Bereich, den das Auto
+     * meldet (höchstens 50–100 wie {@code /api/vehicle/charge-cap}); Befehl {@code charge-cap-percent}, nur lokal (SDK).
+     */
+    static JSONObject ladegrenze(JSONObject req, Umgebung u) throws Exception {
+        Object roh = req.opt("prozent");
+        int[] b = u.ladegrenzeBereich();
+        if (!(roh instanceof Integer || roh instanceof Long)) return fehler("werte");
+        long p = ((Number) roh).longValue();
+        if (p < b[0] || p > b[1] || p < LADEGRENZE_MIN || p > LADEGRENZE_MAX) {
+            return fehler("werte").put("min", b[0]).put("max", b[1]);
+        }
+        JSONObject o = abbilden(u.ausfuehren(new VehicleCommandRouter.ChargeCapPercentCommand((int) p)),
+                () -> BydDataCollector.ECHO_UNBEKANNT);
+        return o.put("prozent", (int) p);
+    }
+
     /** Höchste Gültigkeit eines Nähe-Schlüssels. */
     static final int NAEHE_MAX_TAGE = 90;
 
@@ -803,9 +981,24 @@ public final class HandyApiHandler {
      */
     static JSONObject vorheizenEntfrosten(JSONObject req) throws Exception {
         at.greenchili.surfmate.byd.VorheizenEntfrosten v = at.greenchili.surfmate.byd.VorheizenEntfrosten.laufzeit();
-        if ("aus".equals(req.optString("was", ""))) return v.stoppen();
+        if ("aus".equals(req.optString("was", ""))) return mitHandyGrund(v.stoppen(), GRUND_PD_AUS);
         double t = at.greenchili.surfmate.byd.KlimaStufe.sdkAusAnfrage(req, "tempC", Double.NaN);
-        return v.starten(t, req.optInt("minuten", 20));
+        return mitHandyGrund(v.starten(t, req.optInt("minuten", 20)), null);
+    }
+
+    /** 0.1.43.28: Stopp von „Vorheizen + Entfrosten“ ging nicht durch (kein Timer-Hinweis, kein genauerer Grund). */
+    static final String GRUND_PD_AUS = "aus_fehlgeschlagen";
+
+    /**
+     * 0.1.43.28: Die Handy-Apps lesen bei {@code ok:false} das Feld {@code grund} (Vertrag wie {@link #fehler}). Der Kern
+     * von „Vorheizen + Entfrosten“ meldet {@code fehler}; der genauere Router-Grund (z. B. Gast abgelehnt) bleibt vorn.
+     */
+    static JSONObject mitHandyGrund(JSONObject r, String ersatz) throws Exception {
+        if (r == null || r.optBoolean("ok", false) || r.has("grund")) return r;
+        String g = r.optString("fehler", "");
+        if (g.isEmpty()) g = ersatz;
+        if (g != null && !g.isEmpty()) r.put("grund", g);
+        return r;
     }
 
     static JSONObject heizenStoppen(Umgebung u) throws Exception {

@@ -27,6 +27,12 @@ public class VorheizenEntfrostenTest {
         final List<long[]> plan = new ArrayList<>();
         final List<Runnable> schritte = new ArrayList<>();
         boolean openairOk = true, entfrostenOk = true;
+        long uhr = 1_000_000L;
+
+        @Override
+        public long jetzt() {
+            return uhr;
+        }
 
         @Override
         public CommandResult ausfuehren(VehicleCommand cmd) {
@@ -151,5 +157,60 @@ public class VorheizenEntfrostenTest {
         assertEquals(VorheizenEntfrosten.GRUND_WERTE, v.starten(25, 12).getString("fehler"));
         assertEquals(VorheizenEntfrosten.GRUND_WERTE, v.starten(25, 45).getString("fehler"));
         assertTrue(u.befehle.isEmpty());
+    }
+
+    // ---------------------------------------------------------------- 0.1.43.28 Rückmeldung für die Knöpfe
+
+    @Test
+    public void stand_laeuftMitRestzeit_undAusNachStopp() throws Exception {
+        Umg u = new Umg();
+        VorheizenEntfrosten v = new VorheizenEntfrosten(u);
+        assertFalse(v.stand().getBoolean("aktiv"));
+        v.starten(25, 20);
+        JSONObject s = v.stand();
+        assertTrue(s.getBoolean("aktiv"));
+        assertEquals("warte_entfrosten", s.getString("zustand"));
+        assertEquals(20, s.getInt("restMinuten"));
+        assertEquals(u.uhr + 20 * 60_000L, s.getLong("bis"));
+        u.uhr += 5 * 60_000L + 1;
+        assertEquals(15, v.stand().getInt("restMinuten"));
+        v.stoppen();
+        s = v.stand();
+        assertFalse(s.getBoolean("aktiv"));
+        assertFalse(s.has("restMinuten"));
+        assertFalse(s.has("fehler"));
+    }
+
+    @Test
+    public void stand_fehlerSichtbarDannWeg() throws Exception {
+        Umg u = new Umg();
+        u.openairOk = false;
+        VorheizenEntfrosten v = new VorheizenEntfrosten(u);
+        v.starten(25, 20);
+        JSONObject s = v.stand();
+        assertFalse(s.getBoolean("aktiv"));
+        assertEquals(VorheizenEntfrosten.GRUND_OPENAIR, s.getString("fehler"));
+        u.uhr += VorheizenEntfrosten.FEHLER_SICHTBAR_MS + 1;
+        assertFalse(v.stand().has("fehler"));
+    }
+
+    @Test
+    public void stand_neuerStartLoeschtAltenFehler() throws Exception {
+        Umg u = new Umg();
+        u.openairOk = false;
+        VorheizenEntfrosten v = new VorheizenEntfrosten(u);
+        v.starten(25, 20);
+        u.openairOk = true;
+        v.starten(25, 10);
+        JSONObject s = v.stand();
+        assertTrue(s.getBoolean("aktiv"));
+        assertFalse(s.has("fehler"));
+        assertEquals(10, s.getInt("restMinuten"));
+    }
+
+    @Test
+    public void standJson_ohneLaufzeit_aus() throws Exception {
+        JSONObject s = VorheizenEntfrosten.standJson();
+        assertEquals("aus", s.getString("zustand"));
     }
 }

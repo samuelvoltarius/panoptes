@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0A2238">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Panoptes">
+    <title data-i18n="supportPaket.titel">Support-Paket</title>
+    <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
+    <script src="../shared/theme.js?v=14"></script>
+    <script src="../shared/app-shell.js?v=pn43"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        .sp-body { max-width: 760px; margin: 0 auto; }
+        .sp-karte {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .sp-label { display: block; font-size: 20px; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
+        .sp-leise { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 8px 0 0; }
+        .sp-text, .sp-zeit {
+            width: 100%; box-sizing: border-box; padding: 14px;
+            font: inherit; font-size: 18px; line-height: 1.4;
+            color: var(--text-primary); background: var(--bg-primary, transparent);
+            border: 1px solid var(--border-subtle); border-radius: 10px;
+        }
+        .sp-text { min-height: 130px; resize: vertical; }
+        .sp-reihe { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+        .sp-knopf {
+            width: 100%; min-height: 60px; border: 0; border-radius: 12px; cursor: pointer;
+            font: inherit; font-size: 19px; font-weight: 700;
+            color: #06202f; background: var(--brand-primary);
+        }
+        .sp-knopf:disabled { opacity: 0.5; cursor: default; }
+        .sp-knopf.zweit { color: var(--text-primary); background: var(--bg-hover); margin-top: 12px; }
+        .sp-klein {
+            min-height: 48px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer;
+            font: inherit; font-size: 16px; font-weight: 600; color: var(--text-primary); background: var(--bg-hover);
+            text-decoration: none; display: inline-flex; align-items: center;
+        }
+        .sp-teil { border-top: 1px solid var(--border-subtle); padding: 14px 0; }
+        .sp-teil:first-of-type { border-top: 0; }
+        .sp-haken { display: flex; align-items: center; gap: 14px; min-height: 52px; font-size: 18px; font-weight: 600; cursor: pointer; }
+        .sp-haken input { width: 28px; height: 28px; flex-shrink: 0; }
+        .sp-marke { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+            background: rgba(255, 170, 0, 0.18); color: var(--text-primary); margin-left: 6px; }
+        .sp-inhalt {
+            max-height: 260px; overflow: auto; margin: 10px 0 0; padding: 12px;
+            font-family: var(--family-mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+            background: var(--bg-hover); border-radius: 8px;
+        }
+        .sp-bild { max-width: 100%; margin-top: 10px; border: 1px solid var(--border-subtle); border-radius: 8px; }
+        .sp-meldung { font-size: 18px; line-height: 1.5; margin: 14px 0 0; }
+        .sp-meldung:empty { display: none; }
+        .sp-paket { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+            padding: 12px 0; border-top: 1px solid var(--border-subtle); }
+        .sp-paket:first-child { border-top: 0; }
+        .sp-paket-name { font-family: var(--family-mono); font-size: 14px; overflow-wrap: anywhere; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="app-shell-mount"></div>
+        <main class="main-content">
+            <div class="mobile-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+                <span style="font-weight:600;" data-i18n="supportPaket.titel">Support-Paket</span>
+                <div style="width:40px;"></div>
+            </div>
+            <header class="page-header">
+                <h1 class="page-title" data-i18n="supportPaket.titel">Support-Paket</h1>
+            </header>
+            <div class="page-body">
+                <div class="sp-body">
+                    <div class="sp-karte">
+                        <p style="font-size:18px;line-height:1.5;margin:0;" data-i18n="supportPaket.intro">Stell ein Paket für eine Fehlermeldung zusammen. Du siehst jeden Teil und wählst selbst, was hineinkommt.</p>
+                        <p class="sp-leise" data-i18n="supportPaket.wohin">Das Paket bleibt im Auto. Panoptes lädt es nirgends hoch. Danach kannst du es am PC oder Handy herunterladen oder an deinen eigenen Telegram-Bot schicken.</p>
+                    </div>
+
+                    <div class="sp-karte" id="spFahrt" hidden>
+                        <p class="sp-label" data-i18n="supportPaket.nur_stand">Nur im Stand: Gang P und 0 km/h.</p>
+                    </div>
+
+                    <div class="sp-karte" id="spForm" hidden>
+                        <label class="sp-label" for="spZeit" data-i18n="supportPaket.zeit_frage">Wann ist der Fehler passiert?</label>
+                        <input class="sp-zeit" type="datetime-local" id="spZeit">
+                        <div class="sp-reihe">
+                            <button class="sp-klein" type="button" data-vor="0" data-i18n="supportPaket.jetzt">Gerade eben</button>
+                            <button class="sp-klein" type="button" data-vor="15" data-i18n="supportPaket.vor15">Vor 15 Minuten</button>
+                            <button class="sp-klein" type="button" data-vor="60" data-i18n="supportPaket.vor60">Vor einer Stunde</button>
+                        </div>
+                        <p class="sp-leise" id="spFensterHinweis" data-i18n="supportPaket.fenster">Ins Protokoll kommen nur Zeilen von 10 Minuten vorher bis 5 Minuten danach.</p>
+
+                        <label class="sp-label" for="spText" style="margin-top:18px;" data-i18n="supportPaket.text_frage">Was ist passiert? (kurz)</label>
+                        <textarea class="sp-text" id="spText" maxlength="1000" data-i18n-placeholder="supportPaket.text_platzhalter" placeholder="Zum Beispiel: Die Rückfahrkamera blieb schwarz."></textarea>
+                        <p class="sp-leise" data-i18n="supportPaket.kein_name">Bitte keine Namen, Adressen oder Kennzeichen eintragen.</p>
+                        <button class="sp-knopf" type="button" id="spErstellen" style="margin-top:14px;" data-i18n="supportPaket.erstellen">Paket zusammenstellen</button>
+                    </div>
+
+                    <div class="sp-karte" id="spVorschau" hidden>
+                        <div class="sp-label" data-i18n="supportPaket.vorschau_titel">Das kann ins Paket. Wähle selbst aus.</div>
+                        <p class="sp-leise" data-i18n="supportPaket.bereinigt">Panoptes hat im Auto Token, Schlüssel, Passwörter, Telefonnummern, E-Mail-Adressen, IP-Adressen, Tailnet-Namen, die Fahrgestellnummer und genaue Koordinaten ersetzt.</p>
+                        <div id="spTeile"></div>
+                        <p class="sp-leise" id="spZusammenfassung"></p>
+                        <button class="sp-knopf" type="button" id="spFreigeben" data-i18n="supportPaket.freigeben">Auswahl freigeben und Paket ablegen</button>
+                        <button class="sp-knopf zweit" type="button" id="spVerwerfen" data-i18n="supportPaket.verwerfen">Verwerfen</button>
+                    </div>
+
+                    <p class="sp-meldung" id="spMeldung" role="status"></p>
+
+                    <div class="sp-karte" id="spPaketeKarte" hidden>
+                        <div class="sp-label" data-i18n="supportPaket.pakete_titel">Fertige Pakete im Auto</div>
+                        <div id="spPakete"></div>
+                        <p class="sp-leise" data-i18n="supportPaket.telegram_hinweis">„An meinen Bot“ schickt das Paket nur an deinen eigenen Telegram-Bot (Besitzer-Chat). Telegram ist ein fremder Dienst.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa-init.js?v=index2"></script>
+    <script src="../shared/core.js?v=pn6"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
+        (function () {
+            'use strict';
+            var API = '/api/support/paket';
+            var stand = null;
+            var entwurf = null;
+            var bildErlaubt = false;
+            function $(id) { return document.getElementById(id); }
+            function tx(key, fb) {
+                try {
+                    if (window.BYD && BYD.i18n && typeof BYD.i18n.t === 'function') {
+                        var v = BYD.i18n.t(key);
+                        if (v && v !== key) return v;
+                    }
+                } catch (e) { /* Rückfall */ }
+                return fb;
+            }
+            function meldung(text) { $('spMeldung').textContent = text || ''; }
+            function json(r) {
+                return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; });
+            }
+            function senden(pfad, koerper) {
+                return fetch(API + pfad, {
+                    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+                    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(koerper || {})
+                }).then(json);
+            }
+            function zwei(n) { return (n < 10 ? '0' : '') + n; }
+            function setzeZeit(minutenVor) {
+                var d = new Date(Date.now() - minutenVor * 60000);
+                $('spZeit').value = d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate())
+                    + 'T' + zwei(d.getHours()) + ':' + zwei(d.getMinutes());
+            }
+            function leseZeit() {
+                var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec($('spZeit').value || '');
+                if (!m) return 0;
+                return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+            }
+            function groesse(b) {
+                if (b >= 1048576) return (b / 1048576).toFixed(1) + ' MB';
+                return Math.max(1, Math.round(b / 1024)) + ' KB';
+            }
+            var NAMEN = {
+                software: ['supportPaket.t_software', 'Softwarestand', 'supportPaket.t_software_info', 'Panoptes, Launcher, DiLink, Firmware, Modell, Android. Ohne Fahrgestellnummer.'],
+                beschreibung: ['supportPaket.t_beschreibung', 'Fehlerzeitpunkt und Beschreibung', 'supportPaket.t_beschreibung_info', 'Dein Text und der gewählte Zeitpunkt.'],
+                protokoll: ['supportPaket.t_protokoll', 'Protokollauszug', 'supportPaket.t_protokoll_info', 'App-Log, Dienst-Logs und passende Systemzeilen rund um den Zeitpunkt, bereinigt. Kann zeigen, welche Funktionen du genutzt hast.'],
+                bildschirm: ['supportPaket.t_bildschirm', 'Bildschirmfoto', 'supportPaket.t_bildschirm_info', 'Panoptes-Seiten werden mit dem Datenschutz-Modus geschwärzt. Andere Apps wie die BYD-Karte nicht – dort kann dein Standort zu sehen sein.']
+            };
+            function teilKarte(t) {
+                var n = NAMEN[t.teil];
+                var box = document.createElement('div');
+                box.className = 'sp-teil';
+                var lab = document.createElement('label');
+                lab.className = 'sp-haken';
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.setAttribute('data-teil', t.teil);
+                cb.checked = !!t.vorausgewaehlt && !!t.da;
+                cb.disabled = !t.da;
+                cb.addEventListener('change', zusammenfassen);
+                var span = document.createElement('span');
+                span.textContent = tx(n[0], n[1]);
+                lab.appendChild(cb);
+                lab.appendChild(span);
+                if (t.sensibel) {
+                    var mk = document.createElement('span');
+                    mk.className = 'sp-marke';
+                    mk.textContent = tx('supportPaket.sensibel', 'personenbezogen, nicht vorausgewählt');
+                    span.appendChild(mk);
+                }
+                box.appendChild(lab);
+                var info = document.createElement('p');
+                info.className = 'sp-leise';
+                info.textContent = tx(n[2], n[3]);
+                box.appendChild(info);
+                if (t.teil === 'bildschirm') {
+                    bildBereich(box, t);
+                } else if (t.da) {
+                    var pre = document.createElement('pre');
+                    pre.className = 'sp-inhalt';
+                    pre.textContent = t.inhalt || '';
+                    box.appendChild(pre);
+                } else {
+                    var leer = document.createElement('p');
+                    leer.className = 'sp-leise';
+                    leer.textContent = t.teil === 'protokoll'
+                        ? tx('supportPaket.protokoll_leer', 'Für diesen Zeitpunkt gibt es keine Protokollzeilen.')
+                        : tx('supportPaket.beschreibung_leer', 'Kein Text eingegeben.');
+                    box.appendChild(leer);
+                }
+                return box;
+            }
+            function bildBereich(box, t) {
+                if (t.da) {
+                    var img = document.createElement('img');
+                    img.className = 'sp-bild';
+                    img.alt = tx('supportPaket.t_bildschirm', 'Bildschirmfoto');
+                    img.src = API + '/bildschirm?t=' + Date.now();
+                    box.appendChild(img);
+                    var gr = document.createElement('p');
+                    gr.className = 'sp-leise';
+                    gr.textContent = groesse(t.bytes || 0) + ' · ' + tx('supportPaket.bild_pruefen', 'Schau dir das Bild genau an, bevor du es auswählst.');
+                    box.appendChild(gr);
+                }
+                if (!bildErlaubt) {
+                    var nur = document.createElement('p');
+                    nur.className = 'sp-leise';
+                    nur.textContent = tx('supportPaket.bild_nur_auto', 'Ein Bildschirmfoto nimmt nur der Autobildschirm selbst auf.');
+                    box.appendChild(nur);
+                    return;
+                }
+                if (t.grund) {
+                    var f = document.createElement('p');
+                    f.className = 'sp-leise';
+                    f.textContent = tx('supportPaket.bild_fehler', 'Das Bildschirmfoto hat nicht geklappt.');
+                    box.appendChild(f);
+                }
+                var k = document.createElement('button');
+                k.className = 'sp-klein';
+                k.type = 'button';
+                k.style.marginTop = '10px';
+                k.textContent = t.da ? tx('supportPaket.bild_neu', 'Neues Bildschirmfoto in 10 Sekunden')
+                    : tx('supportPaket.bild_aufnehmen', 'Bildschirmfoto in 10 Sekunden aufnehmen');
+                k.addEventListener('click', function () { bildAufnehmen(k); });
+                box.appendChild(k);
+                var h = document.createElement('p');
+                h.className = 'sp-leise';
+                h.textContent = tx('supportPaket.bild_hilfe', 'Wechsle in den 10 Sekunden zu der Anzeige mit dem Fehler. Danach kommst du hierher zurück und entscheidest.');
+                box.appendChild(h);
+            }
+            function bildAufnehmen(knopf) {
+                knopf.disabled = true;
+                var rest = 10;
+                knopf.textContent = tx('supportPaket.bild_countdown', 'Aufnahme in {s} s …').replace('{s}', rest);
+                var uhr = setInterval(function () {
+                    rest = Math.max(0, rest - 1);
+                    knopf.textContent = tx('supportPaket.bild_countdown', 'Aufnahme in {s} s …').replace('{s}', rest);
+                }, 1000);
+                senden('/bildschirm', { verzoegerung: 10 }).then(function (d) {
+                    clearInterval(uhr);
+                    if (!d.ok) meldung(grundText(d.grund));
+                    return laden();
+                }).catch(function () {
+                    clearInterval(uhr);
+                    meldung(tx('supportPaket.fehler', 'Das hat nicht geklappt. Bitte versuche es noch einmal.'));
+                    knopf.disabled = false;
+                });
+            }
+            function gewaehlt() {
+                var l = document.querySelectorAll('#spTeile input[data-teil]');
+                var out = [];
+                for (var i = 0; i < l.length; i++) if (l[i].checked && !l[i].disabled) out.push(l[i].getAttribute('data-teil'));
+                return out;
+            }
+            function zusammenfassen() {
+                var g = gewaehlt();
+                var namen = g.map(function (k) { return tx(NAMEN[k][0], NAMEN[k][1]); });
+                $('spZusammenfassung').textContent = g.length
+                    ? tx('supportPaket.drin', 'Ins Paket kommt: {liste}. Es bleibt im Auto, bis du es herunterlädst oder an deinen Bot schickst.').replace('{liste}', namen.join(', '))
+                    : tx('supportPaket.nichts', 'Nichts ausgewählt.');
+                $('spFreigeben').disabled = !g.length || !(stand && stand.imStand);
+            }
+            function grundText(g) {
+                var m = {
+                    nicht_im_stand: ['supportPaket.nur_stand', 'Nur im Stand: Gang P und 0 km/h.'],
+                    zeit: ['supportPaket.g_zeit', 'Bitte einen Zeitpunkt aus den letzten 7 Tagen wählen.'],
+                    voll: ['supportPaket.g_voll', 'Es liegen schon 10 Pakete im Auto. Bitte erst ein altes löschen.'],
+                    zu_gross: ['supportPaket.g_gross', 'Das Paket wäre zu groß (höchstens 4 MB).'],
+                    entwurf_alt: ['supportPaket.g_alt', 'Der Entwurf ist abgelaufen. Bitte neu zusammenstellen.'],
+                    nichts_gewaehlt: ['supportPaket.nichts', 'Nichts ausgewählt.'],
+                    nur_am_auto: ['supportPaket.bild_nur_auto', 'Ein Bildschirmfoto nimmt nur der Autobildschirm selbst auf.']
+                };
+                var e = m[g];
+                return e ? tx(e[0], e[1]) : tx('supportPaket.fehler', 'Das hat nicht geklappt. Bitte versuche es noch einmal.');
+            }
+            function zeigePakete(l) {
+                var box = $('spPakete');
+                box.innerHTML = '';
+                $('spPaketeKarte').hidden = !l.length;
+                l.forEach(function (p) {
+                    var z = document.createElement('div');
+                    z.className = 'sp-paket';
+                    var n = document.createElement('div');
+                    n.className = 'sp-paket-name';
+                    n.textContent = p.name + ' · ' + groesse(p.bytes);
+                    var r = document.createElement('div');
+                    r.className = 'sp-reihe';
+                    r.style.marginTop = '0';
+                    var a = document.createElement('a');
+                    a.className = 'sp-klein';
+                    a.href = API + '/datei/' + encodeURIComponent(p.name);
+                    a.setAttribute('download', p.name);
+                    a.textContent = tx('supportPaket.laden', 'Herunterladen');
+                    var tg = document.createElement('button');
+                    tg.className = 'sp-klein';
+                    tg.type = 'button';
+                    tg.textContent = tx('supportPaket.an_bot', 'An meinen Bot');
+                    tg.addEventListener('click', function () {
+                        if (!window.confirm(tx('supportPaket.an_bot_frage', 'Dieses Paket an deinen eigenen Telegram-Bot schicken? Telegram ist ein fremder Dienst.'))) return;
+                        tg.disabled = true;
+                        senden('/telegram', { name: p.name }).then(function (d) {
+                            tg.disabled = false;
+                            var s = {
+                                ok: ['supportPaket.bot_ok', 'An deinen Bot geschickt.'],
+                                aus: ['supportPaket.bot_aus', 'Telegram ist nicht eingerichtet.'],
+                                nicht_erreichbar: ['supportPaket.bot_weg', 'Der Telegram-Dienst läuft gerade nicht.'],
+                                unbestaetigt: ['supportPaket.bot_unklar', 'Keine Bestätigung. Bitte in Telegram nachsehen.']
+                            }[d.stand];
+                            meldung(s ? tx(s[0], s[1]) : tx('supportPaket.fehler', 'Das hat nicht geklappt. Bitte versuche es noch einmal.'));
+                        });
+                    });
+                    var del = document.createElement('button');
+                    del.className = 'sp-klein';
+                    del.type = 'button';
+                    del.textContent = tx('supportPaket.loeschen', 'Löschen');
+                    del.addEventListener('click', function () {
+                        if (!window.confirm(tx('supportPaket.loeschen_frage', 'Dieses Paket im Auto löschen? Das lässt sich nicht rückgängig machen.'))) return;
+                        senden('/loeschen', { name: p.name }).then(laden);
+                    });
+                    r.appendChild(a);
+                    r.appendChild(tg);
+                    r.appendChild(del);
+                    z.appendChild(n);
+                    z.appendChild(r);
+                    box.appendChild(z);
+                });
+            }
+            function anzeigen(d) {
+                stand = d;
+                bildErlaubt = !!d.bildErlaubt;
+                entwurf = d.entwurf || null;
+                $('spFahrt').hidden = !!d.imStand;
+                $('spForm').hidden = !d.imStand || !!entwurf;
+                $('spVorschau').hidden = !entwurf;
+                if (entwurf) {
+                    var box = $('spTeile');
+                    box.innerHTML = '';
+                    entwurf.teile.forEach(function (t) { box.appendChild(teilKarte(t)); });
+                    zusammenfassen();
+                }
+                zeigePakete(d.pakete || []);
+            }
+            function laden() {
+                return fetch(API, { credentials: 'same-origin', cache: 'no-store' }).then(json).then(function (d) {
+                    if (d._status === 403) {
+                        $('spForm').hidden = true;
+                        meldung(d.text || tx('supportPaket.kein_recht', 'Dafür fehlt diesem Gerät das Recht „Support“.'));
+                        return;
+                    }
+                    anzeigen(d);
+                }).catch(function () {
+                    meldung(tx('supportPaket.fehler', 'Das hat nicht geklappt. Bitte versuche es noch einmal.'));
+                });
+            }
+            Array.prototype.forEach.call(document.querySelectorAll('[data-vor]'), function (b) {
+                b.addEventListener('click', function () { setzeZeit(+b.getAttribute('data-vor')); });
+            });
+            $('spErstellen').addEventListener('click', function () {
+                meldung('');
+                var zeit = leseZeit();
+                if (!zeit) { meldung(grundText('zeit')); return; }
+                $('spErstellen').disabled = true;
+                senden('/entwurf', { zeit: zeit, text: $('spText').value || '' }).then(function (d) {
+                    $('spErstellen').disabled = false;
+                    if (!d.ok) { meldung(grundText(d.grund)); return; }
+                    return laden();
+                }).catch(function () {
+                    $('spErstellen').disabled = false;
+                    meldung(tx('supportPaket.fehler', 'Das hat nicht geklappt. Bitte versuche es noch einmal.'));
+                });
+            });
+            $('spFreigeben').addEventListener('click', function () {
+                if (!entwurf) return;
+                var g = gewaehlt();
+                if (!g.length) return;
+                $('spFreigeben').disabled = true;
+                senden('/freigeben', { id: entwurf.id, teile: g }).then(function (d) {
+                    if (!d.ok) { meldung(grundText(d.grund)); $('spFreigeben').disabled = false; return; }
+                    meldung(tx('supportPaket.abgelegt', 'Paket abgelegt: {name}. Es ist nirgends hochgeladen.').replace('{name}', d.name));
+                    $('spText').value = '';
+                    return laden();
+                });
+            });
+            $('spVerwerfen').addEventListener('click', function () {
+                senden('/verwerfen', {}).then(laden);
+            });
+            setzeZeit(0);
+            laden();
+        })();
+    </script>
+</body>
+</html>

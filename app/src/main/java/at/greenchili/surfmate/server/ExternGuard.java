@@ -58,6 +58,7 @@ public final class ExternGuard {
             "/api/bericht/monat",
             "/api/ha/v1/zustand",
             "/api/ha/v1/daten",   // 0.1.43.21 Ladekosten, Ersparnis, Clips, Meldungen (nur lesen, nur Summen)
+            "/api/ha/v1/fahrzeugbild",   // 0.1.43.28 dasselbe BYD-Bild wie /api/vehicle/fahrzeugbild, für HA (Regel A)
             "/api/ha/v1/regeln",
             "/api/ha/v1/ereignisse",
             "/api/camping",   // 0.1.16: Camping-Status (Panoptes-Funktion, keine Innentemperatur)
@@ -169,6 +170,10 @@ public final class ExternGuard {
             "/api/handy/v1/update",
             "/api/handy/v1/clips",
             "/api/handy/v1/protokoll",   // 0.1.34 Befehls-Log: eigene Einträge, alle nur mit Recht „protokoll“
+            // 0.1.43.28 (03.12., A6): Fahrten-Statistik am Handy – nur Summen je 5 °C bzw. je Tag, keine Orte, keine
+            // einzelnen Fahrten. Das BYD-Fahrtenbuch (/api/trips/byd-verbrauch) bleibt im Auto.
+            "/api/trips/verbrauch-temperatur",
+            "/api/trips/standverlust",
             "/api/orte"   // 0.1.38.10 (= ORTE): nur Favoriten, ohne Koordinaten (OrteApiHandler), nur mit Recht „route“
     )));
 
@@ -353,6 +358,11 @@ public final class ExternGuard {
             boolean route = at.greenchili.surfmate.auth.Kopplungen.RECHT_ROUTE.equals(recht);
             boolean geraete = at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE.equals(recht)
                     || at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE_STEUERN.equals(recht);
+            if (at.greenchili.surfmate.auth.Kopplungen.RECHT_SUPPORT.equals(recht)) {
+                o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", Messages.text(
+                        "errors.support_recht_fehlt", "Support-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten."));
+                return o;
+            }
             if (geraete) {
                 o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", Messages.text(
                         "errors.geraete_recht_fehlt", "Geräte-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten."));

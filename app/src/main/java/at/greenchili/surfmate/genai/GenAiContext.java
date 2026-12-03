@@ -1223,6 +1223,11 @@ public final class GenAiContext {
                 || lower.contains("start_stufe");
     }
 
+    /** 0.1.43.28 Support-Paket: dieselbe Zeilen-Schwärzung wie „Frag Panoptes“ und „Fehler melden“. */
+    public static String schwaerzeZeile(String line) {
+        return line == null ? "" : redactDiagnosticLine(line);
+    }
+
     private static String redactDiagnosticLine(String line) {
         String value = line;
         value = value.replaceAll(

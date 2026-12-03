@@ -25,7 +25,7 @@ public class WebStandTest {
     @Test
     public void zaehlerAusDenAusgeliefertenSeiten() {
         Map<String, String> z = WebStand.auslesen(new File(basis(), WEB));
-        assertEquals("pn41", z.get("app-shell.js"));
+        assertEquals("pn43", z.get("app-shell.js"));   // 0.1.43.28 Support-Paket (pn42 = Standort-Zweig)
         assertEquals("0.1.43.8 H3: @import aus styles.css", "pn11", z.get("app-shell.css"));
         assertEquals("14", z.get("theme.js"));
         assertEquals("aus theme.js geladen", "1", z.get("stil-launcher.css"));

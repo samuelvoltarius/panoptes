@@ -1190,7 +1190,23 @@ public class TelegramBotDaemon {
     /** Heavy file uploads (clip/document) — the slow lane. */
     private static boolean isMediaIpcCommand(String action) {
         return "sendVideo".equals(action)
-                || "sendDocument".equals(action);
+                || "sendDocument".equals(action)
+                || at.greenchili.surfmate.recording.UnfallTelegram.CMD_VIDEO.equals(action)
+                || "sendSupportPaket".equals(action);
+    }
+
+    /** 0.1.43.28: nur {@code panoptes-support-*.zip} direkt im Support-Ordner, keine Links. */
+    static boolean supportPaketPfadOk(String pfad) {
+        try {
+            if (pfad == null || pfad.isEmpty()) return false;
+            File f = new File(pfad);
+            if (!at.greenchili.surfmate.rueckmeldung.SupportPaket.NAME.matcher(f.getName()).matches()) return false;
+            if (!f.isFile() || java.nio.file.Files.isSymbolicLink(f.toPath())) return false;
+            File dir = new File(at.greenchili.surfmate.util.DaemonStorage.path("support")).getCanonicalFile();
+            return dir.equals(f.getCanonicalFile().getParentFile());
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** The finalized hero PHOTO — its own lane, isolated from clips and text. */
@@ -1471,6 +1487,23 @@ public class TelegramBotDaemon {
             freshSnapshotForIpc();
 
             switch (action) {
+                case "sendSupportPaket": {
+                    // 0.1.43.28 Support-Paket: nur auf Knopfdruck des Fahrers, nur an den Besitzer-Chat (nie eine
+                    // chatId aus dem Befehl), nur ein ZIP aus dem eigenen Support-Ordner. Keine Stille-Zeiten-Regel:
+                    // der Fahrer hat es gerade selbst ausgelöst.
+                    String sp = cmd.optString("path", "");
+                    if (!supportPaketPfadOk(sp)) {
+                        response.put("status", "error").put("message", "pfad");
+                        break;
+                    }
+                    if (ownerChatId <= 0 || botToken == null || botToken.isEmpty()) {
+                        response.put("status", "aus");
+                        break;
+                    }
+                    boolean ok = sendDocument(ownerChatId, sp, cmd.optString("caption", ""));
+                    response.put("status", ok ? "ok" : "error");
+                    break;
+                }
                 case "sendMessage":
                     // Engine-issued ad-hoc messages (proximity alerts, manual
                     // sends from app code). Default to the criticalAlerts
@@ -1523,6 +1556,14 @@ public class TelegramBotDaemon {
                         response.put("status", "error");
                         response.put("message", "Missing chatId or path");
                     }
+                    break;
+
+                case at.greenchili.surfmate.recording.UnfallTelegram.CMD_TEXT:
+                    unfallText(cmd, response);
+                    break;
+
+                case at.greenchili.surfmate.recording.UnfallTelegram.CMD_VIDEO:
+                    unfallVideo(cmd, response);
                     break;
 
                 case "notifyTunnel":
@@ -3855,10 +3896,143 @@ public class TelegramBotDaemon {
 
     public static boolean sendVideo(long chatId, String videoPath, String caption) {
         if (at.greenchili.surfmate.recording.EreignisClip.istEreignisPfad(videoPath)) {
-            // Ereignis-Clips (0.1.27) bleiben im Auto: nie an Telegram.
+            // Ereignis-Clips (0.1.27) gehen nie über diesen allgemeinen Weg. Einziger Weg an Telegram ist
+            // seit 0.1.43.28 der Unfall-Befehl (unfallVideo) an den eigenen Chat, mit eigenem Schalter.
             log("Ereignis-Clip wird nicht gesendet: " + videoPath);
             return false;
         }
+        return ladeVideoHoch(chatId, videoPath, caption);
+    }
+
+    // ---------------------------------------------------------------- 0.1.43.28 Unfall-Clips
+
+    /** Schalter recording.unfallTelegram (Standard an); Lesefehler = an (lieber senden als verlieren). */
+    static boolean unfallTelegramAn() {
+        try {
+            return at.greenchili.surfmate.recording.UnfallTelegram.an(
+                    at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig());
+        } catch (Throwable t) {
+            return at.greenchili.surfmate.recording.UnfallTelegram.STANDARD;
+        }
+    }
+
+    /**
+     * Vorab-Meldung zu einem Unfall-Clip: nur an den Besitzer, Ruhezeit gilt nicht. Ohne Netz wird sie gepuffert
+     * und beim nächsten Netz nachgeholt, auch wenn das hier schon ein Nachholversuch war (bis
+     * {@link at.greenchili.surfmate.recording.UnfallTelegram#NACHHOLEN_MS}).
+     */
+    private static void unfallText(JSONObject cmd, JSONObject response) throws Exception {
+        if (!unfallTelegramAn()) {
+            log("sendUnfallText skipped - unfallTelegram aus");
+            response.put("status", "skipped");
+            return;
+        }
+        if (ownerChatId <= 0) {
+            response.put("status", "error");
+            response.put("message", "Owner not set");
+            return;
+        }
+        String text = cmd.optString("text", "");
+        if (text.isEmpty()) {
+            response.put("status", "error");
+            response.put("message", "Missing text");
+            return;
+        }
+        lastSendUndelivered.set(Boolean.FALSE);
+        boolean ok = sendMessage(ownerChatId, text);
+        if (!ok && Boolean.TRUE.equals(lastSendUndelivered.get())) {
+            response.put("status", unfallNachholen(cmd) ? "spooled" : "error");
+            lastSendUndelivered.set(Boolean.FALSE);   // nicht noch einmal über den allgemeinen Weg puffern
+            return;
+        }
+        response.put("status", ok ? "ok" : "error");
+    }
+
+    /**
+     * Unfall-Video: alle Teile nacheinander an den Besitzer (Kernstück um den Auslöser zuerst). Nur Dateien im
+     * Ereignis-Ordner. Fällt das Netz weg, werden der fehlgeschlagene und alle folgenden Teile gepuffert und
+     * nachgeholt; ein Teil, das Telegram ablehnt (HTTP-Fehler), wird übersprungen. Geschnittene Teile
+     * ({@code temp}) werden nach dem Senden gelöscht.
+     */
+    private static void unfallVideo(JSONObject cmd, JSONObject response) throws Exception {
+        if (!unfallTelegramAn()) {
+            log("sendUnfallVideo skipped - unfallTelegram aus");
+            response.put("status", "skipped");
+            return;
+        }
+        if (ownerChatId <= 0) {
+            response.put("status", "error");
+            response.put("message", "Owner not set");
+            return;
+        }
+        org.json.JSONArray teile = cmd.optJSONArray("teile");
+        org.json.JSONArray rest = new org.json.JSONArray();
+        int gesendet = 0;
+        boolean netzWeg = false;
+        for (int i = 0; teile != null && i < teile.length(); i++) {
+            JSONObject t = teile.optJSONObject(i);
+            if (t == null) continue;
+            if (netzWeg) {
+                rest.put(t);
+                continue;
+            }
+            String pfad = t.optString("path", "");
+            if (!at.greenchili.surfmate.recording.UnfallTelegram.erlaubterPfad(pfad)) {
+                log("Unfall-Video: Pfad nicht erlaubt, übersprungen: " + pfad);
+                continue;
+            }
+            File f = new File(pfad);
+            if (!f.isFile()) {
+                log("Unfall-Video: Datei fehlt, übersprungen: " + pfad);
+                continue;
+            }
+            lastSendUndelivered.set(Boolean.FALSE);
+            boolean ok = ladeVideoHoch(ownerChatId, pfad, t.optString("caption", ""));
+            if (ok) {
+                gesendet++;
+                if (t.optBoolean("temp", false) && !f.delete()) log("Unfall-Teil nicht gelöscht: " + pfad);
+            } else if (Boolean.TRUE.equals(lastSendUndelivered.get())) {
+                netzWeg = true;
+                rest.put(t);
+            } else {
+                log("Unfall-Video: Teil abgelehnt, übersprungen: " + f.getName());
+            }
+        }
+        lastSendUndelivered.set(Boolean.FALSE);
+        if (rest.length() > 0) {
+            JSONObject n = new JSONObject(cmd.toString());
+            n.put("teile", rest);
+            response.put("status", unfallNachholen(n) ? "spooled" : "error");
+            log("Unfall-Video: " + gesendet + " Teil(e) gesendet, " + rest.length() + " ohne Netz gepuffert");
+            return;
+        }
+        log("Unfall-Video: " + gesendet + " Teil(e) gesendet");
+        response.put("status", gesendet > 0 ? "ok" : "error");
+    }
+
+    /** Unfall-Befehl puffern (Zähler hoch, Ziel immer der aktuelle Besitzer) und Nachholen beim Netz scharf machen. */
+    static boolean unfallNachholen(JSONObject cmd) {
+        try {
+            JSONObject n = new JSONObject(cmd.toString());
+            n.remove("chatId");
+            n.put("versuch", n.optInt("versuch", 0) + 1);
+            if (!at.greenchili.surfmate.recording.UnfallTelegram.nochNachholen(n, System.currentTimeMillis())) {
+                log("Unfall-Meldung nicht mehr nachgeholt (zu alt oder zu viele Versuche): " + n.optString("cmd"));
+                return false;
+            }
+            boolean ok = at.greenchili.surfmate.telegram.TelegramSpool.offer(n);
+            if (ok) connectivityWasDown = true;
+            log("Unfall-Meldung " + (ok ? "gepuffert, wird nachgeholt" : "konnte nicht gepuffert werden")
+                    + ": " + n.optString("cmd") + " (Versuch " + n.optInt("versuch") + ")");
+            return ok;
+        } catch (Exception e) {
+            log("Unfall-Meldung puffern: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /** Hochladen ohne Ereignis-Sperre (nur über sendVideo bzw. den Unfall-Weg erreichbar). */
+    private static boolean ladeVideoHoch(long chatId, String videoPath, String caption) {
         try {
             File videoFile = new File(videoPath);
             if (!videoFile.exists()) {
@@ -3925,6 +4099,11 @@ public class TelegramBotDaemon {
             }
             return false;
         } catch (Exception e) {
+            // 0.1.43.28: Netz weg (DNS/Verbindung) = sicher nicht angekommen → der Aufrufer darf puffern.
+            if (isDefinitivelyUndelivered(e)) {
+                onHttpFailure();
+                markSendUndelivered();
+            }
             log("sendVideo error: " + e.getMessage());
             return false;
         }

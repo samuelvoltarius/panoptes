@@ -95,10 +95,13 @@ public final class TachoAnsicht {
         return stand.equals(cmd.optString("eigenStand", "")) ? cmd.optJSONArray("flaeche") : null;
     }
 
-    /** Gueltiges Design (die fuenf oder 0.1.41 {@link TachoEigen#NAME}), sonst {@link #KLAR}. */
+    /**
+     * Gueltiges Design (die fuenf, 0.1.41 {@link TachoEigen#NAME} oder 0.1.43.28 {@link TachoAbschnitte#NAME}),
+     * sonst {@link #KLAR}.
+     */
     public static String design(String wert) {
         String d = wert == null ? "" : wert.trim().toLowerCase(Locale.ROOT);
-        return DESIGNS.contains(d) || TachoEigen.NAME.equals(d) ? d : KLAR;
+        return DESIGNS.contains(d) || TachoEigen.NAME.equals(d) || TachoAbschnitte.NAME.equals(d) ? d : KLAR;
     }
 
     public static String design() {
@@ -107,7 +110,7 @@ public final class TachoAnsicht {
 
     public static boolean setzeDesign(String wert) {
         String d = wert == null ? "" : wert.trim().toLowerCase(Locale.ROOT);
-        if (!DESIGNS.contains(d) && !TachoEigen.NAME.equals(d)) return false;
+        if (!DESIGNS.contains(d) && !TachoEigen.NAME.equals(d) && !TachoAbschnitte.NAME.equals(d)) return false;
         java.util.Map<String, Object> w = new java.util.HashMap<>();
         w.put(DESIGN_KEY, d);
         try {
@@ -176,6 +179,13 @@ public final class TachoAnsicht {
 
     /** Wie oben; 0.1.42: {@code cmd.bereich} = freies Feld der Ansicht fuer Kamera/Video (sonst keins). */
     public static JSONObject daten(JSONObject cmd) throws Exception {
+        // 0.1.43.28 (Punkt 4): Ansicht am Mittelbildschirm nur, wenn eingeschaltet (Standard aus); sonst schliesst sie sich.
+        boolean mitte = cmd != null && cmd.optBoolean("mitte", false);
+        TachoOptionen opt = TachoOptionen.jetzt();
+        if (mitte && !opt.mitteAn) return new JSONObject().put("status", "aus");
+        long jetzt = System.currentTimeMillis();
+        int[] reifenKpa = null;
+        double verbrauchAuto = Double.NaN;
         boolean aktiv = false;
         try {
             aktiv = at.greenchili.surfmate.launcher.ClusterCast.isActive()
@@ -196,14 +206,19 @@ public final class TachoAnsicht {
                 aussen = v.outsideTempC;
                 if (v.totalMileageKm != at.greenchili.surfmate.byd.BydVehicleData.UNAVAILABLE)
                     km = v.totalMileageKm;
+                reifenKpa = v.tyrePressure;
+                verbrauchAuto = v.avgElecConPer100Km;
             }
         } catch (Throwable ignored) { }
         JSONObject r = antwort(aktiv, kmh, soc, rw, design(), kw, gang, aussen, km);
         JSONObject eigenDesign = null;
         String eigenKennung = "";
+        // 0.1.43.28 (Punkt 3): „3 Abschnitte“ ist fuer die Seite ein ganz normales eigenes Design (Version 2).
+        boolean abschnitte = TachoAbschnitte.NAME.equals(r.optString("design"));
+        if (abschnitte) r.put("design", TachoEigen.NAME).put("abschnitte", true);
         // 0.1.41: Eigenes Design (geprueft, nur Farben und Anordnung) geht mit, wenn es gewaehlt ist.
         if (TachoEigen.NAME.equals(r.optString("design"))) {
-            JSONObject e = TachoEigen.gespeichert();
+            JSONObject e = abschnitte ? TachoAbschnitte.design(TachoAbschnitte.aktuell()) : TachoEigen.gespeichert();
             if (e == null) e = TachoEigen.standard();
             eigenDesign = e;
             // 0.1.44 (E1): Das Design (bis 40000 Zeichen) geht nur mit, wenn die Ansicht es noch nicht hat.
@@ -211,6 +226,16 @@ public final class TachoAnsicht {
             eigenKennung = stand;
             r.put("eigenStand", stand);
             if (cmd == null || !stand.equals(cmd.optString("eigenStand", ""))) r.put("eigen", e);
+        }
+        // 0.1.43.28 (Punkt 1/2/5b): neue Werte, Warnungen, Kartenstil.
+        werte(r, eigenDesign, reifenKpa, verbrauchAuto, kmh, kw, soc, opt, jetzt);
+        if (mitte) {
+            // Mittelbildschirm: nie Kamera, Video oder App-Fenster (die gehoeren nur zur Projektion), Karte und Werte ja.
+            r.put("mitte", true).put("kombi", kombiErreichbar(jetzt));
+            r.put("kamera", "").put("video", false).put("videoId", "");
+            r.put("appFenster", new JSONObject().put("zustand", TachoAppFenster.AUS));
+            karteNacht(r, cmd, opt, jetzt);
+            return r;
         }
         // 0.1.42 (T3): Kamera-/Video-Ansicht nach den Regeln in TachoKameraAnsicht (ab Werk aus).
         try {
@@ -221,16 +246,7 @@ public final class TachoAnsicht {
         } catch (Throwable ignored) {
             r.put("kamera", "").put("video", false).put("videoId", "");
         }
-        // 0.1.43.9 (T3): Position nur auf Anfrage der Ansicht (Karte im Design, Quelle gewaehlt), nur an die Activity.
-        if (cmd != null && cmd.optBoolean("karte", false)) {
-            try {
-                at.greenchili.surfmate.monitor.GpsMonitor.GpsFixSnapshot f =
-                        at.greenchili.surfmate.monitor.GpsMonitor.getInstance().getFixSnapshot();
-                JSONObject p = f == null ? null : TachoKachelKarte.position(f.latitude, f.longitude,
-                        f.speed > 0.5f ? f.heading : Double.NaN, f.lastUpdate, System.currentTimeMillis());
-                if (p != null) r.put("kartePos", p);
-            } catch (Throwable ignored) { }
-        }
+        karteNacht(r, cmd, opt, jetzt);
         // 0.1.43.9 (T2): App-Fenster aus dem eigenen Design (Regeln in TachoAppFenster); cmd.flaeche = Lage der Seite,
         // 0.1.43.9 (F, B2) nur mit Bestaetigung, dass die Seite genau dieses Design zeigt.
         try {
@@ -240,5 +256,110 @@ public final class TachoAnsicht {
             r.put("appFenster", new JSONObject().put("zustand", TachoAppFenster.AUS));
         }
         return r;
+    }
+
+    /**
+     * 0.1.43.9 (T3): Position nur auf Anfrage der Ansicht (Karte im Design, Quelle gewaehlt), nur an die Activity.
+     * 0.1.43.28 (Punkt 5b): dazu {@code karteNacht} = Kartenstil nach Sonnenstand bzw. Einstellung ({@link TachoNacht}).
+     */
+    private static void karteNacht(JSONObject r, JSONObject cmd, TachoOptionen opt, long jetzt) throws Exception {
+        double lat = Double.NaN, lon = Double.NaN;
+        if (cmd != null && cmd.optBoolean("karte", false)) {
+            try {
+                at.greenchili.surfmate.monitor.GpsMonitor.GpsFixSnapshot f =
+                        at.greenchili.surfmate.monitor.GpsMonitor.getInstance().getFixSnapshot();
+                JSONObject p = f == null ? null : TachoKachelKarte.position(f.latitude, f.longitude,
+                        f.speed > 0.5f ? f.heading : Double.NaN, f.lastUpdate, jetzt);
+                if (p != null) {
+                    r.put("kartePos", p);
+                    lat = f.latitude;
+                    lon = f.longitude;
+                }
+            } catch (Throwable ignored) { }
+        }
+        r.put("karteNacht", TachoNacht.kern(opt.karteStil, lat, lon, jetzt));
+    }
+
+    /** Reifendruck kPa → bar (eine Nachkommastelle), unplausibel oder unbekannt = NaN. */
+    static double[] reifenBar(int[] kpa) {
+        double[] b = {Double.NaN, Double.NaN, Double.NaN, Double.NaN};
+        if (kpa == null || kpa.length < 4) return b;
+        for (int i = 0; i < 4; i++) if (kpa[i] >= 50 && kpa[i] <= 600) b[i] = Math.round(kpa[i] / 10.0) / 10.0;
+        return b;
+    }
+
+    /** Hat das Design ein Element dieses Typs? */
+    static boolean hatTyp(JSONObject eigen, String typ) {
+        org.json.JSONArray el = eigen == null ? null : eigen.optJSONArray("elemente");
+        for (int i = 0; el != null && i < el.length(); i++) {
+            JSONObject e = el.optJSONObject(i);
+            if (e != null && typ.equals(e.optString("typ"))) return true;
+        }
+        return false;
+    }
+
+    /** Text fuer die Ansicht: hoechstens {@code max} Zeichen, ohne Steuerzeichen. */
+    static String kurz(String s, int max) {
+        if (s == null) return null;
+        String t = s.replaceAll("[\\p{Cntrl}]", " ").trim();
+        if (t.isEmpty()) return null;
+        return t.length() <= max ? t : t.substring(0, max - 1) + "…";
+    }
+
+    /**
+     * 0.1.43.28: neue Werte fuer die Ansicht. {@code reifen} [4] in bar, {@code verbrauch} {fahrt, gleitend, auto}
+     * in kWh/100 km, {@code limit} km/h (nur belegt, {@code TempolimitStand}), {@code medien} {titel, interpret} nur,
+     * wenn das Design ein Medienfeld hat (gelesen wie die Launcher-Musikkarte, {@code dumpsys media_session}), und
+     * {@code warn} ({@link TachoWarnung}, Hysterese 10 s).
+     */
+    static void werte(JSONObject r, JSONObject eigen, int[] reifenKpa, double verbrauchAuto, double kmh, double kw,
+                      double soc, TachoOptionen opt, long jetzt) throws Exception {
+        double[] bar = reifenBar(reifenKpa);
+        org.json.JSONArray ra = new org.json.JSONArray();
+        boolean einer = false;
+        for (double b : bar) {
+            if (Double.isNaN(b)) ra.put(JSONObject.NULL); else { ra.put(b); einer = true; }
+        }
+        if (einer) r.put("reifen", ra);
+        TachoVerbrauch.KERN.schritt(kw, kmh, jetzt);
+        JSONObject vb = new JSONObject();
+        double f = TachoVerbrauch.KERN.fahrt(), g = TachoVerbrauch.KERN.gleitend();
+        if (!Double.isNaN(f)) vb.put("fahrt", f);
+        if (!Double.isNaN(g)) vb.put("gleitend", g);
+        if (!Double.isNaN(verbrauchAuto) && verbrauchAuto > 0 && verbrauchAuto <= 100) vb.put("auto", Math.round(verbrauchAuto * 10) / 10.0);
+        if (vb.length() > 0) r.put("verbrauch", vb);
+        int limit = -1;
+        try {
+            JSONObject l = at.greenchili.surfmate.navmap.nav.TempolimitStand.json(jetzt);
+            if (l != null) limit = l.optInt("kmh", -1);
+        } catch (Throwable ignored) { }
+        if (limit > 0) r.put("limit", limit);
+        if (hatTyp(eigen, "medien")) {
+            try {
+                JSONObject m = at.greenchili.surfmate.server.LauncherMusik.lesen(jetzt, null);
+                String titel = m.isNull("titel") ? null : kurz(m.optString("titel", null), 80);
+                String interpret = m.isNull("kuenstler") ? null : kurz(m.optString("kuenstler", null), 80);
+                if (titel != null) {
+                    JSONObject mo = new JSONObject().put("titel", titel);
+                    if (interpret != null) mo.put("interpret", interpret);
+                    r.put("medien", mo);
+                }
+            } catch (Throwable ignored) { }
+        }
+        r.put("warn", TachoWarnung.kern(bar, soc, kmh, limit, opt, jetzt));
+    }
+
+    private static volatile long kombiZeit;
+    private static volatile boolean kombiWert;
+    static final long KOMBI_MS = 10 * 60_000L;
+
+    /** Ist das Fahrerdisplay ueberhaupt erreichbar (Plattformurteil, nur lesend)? Hoechstens alle 10 min neu erhoben. */
+    static boolean kombiErreichbar(long jetzt) {
+        if (kombiZeit != 0 && jetzt - kombiZeit < KOMBI_MS && jetzt >= kombiZeit) return kombiWert;
+        boolean k = false;
+        try { k = TachoFaehigkeit.karteVerfuegbar(); } catch (Throwable ignored) { }
+        kombiWert = k;
+        kombiZeit = jetzt;
+        return k;
     }
 }

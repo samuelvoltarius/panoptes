@@ -57,4 +57,19 @@ public class AutoServiceDebugNurLesendTest {
         assertTrue(AutoServiceDebugApiHandler.lesePraefix("is"));
         assertFalse(AutoServiceDebugApiHandler.lesePraefix("getter"));
     }
+
+    /** 0.1.43.28: Fensternummer nur für die zwei Fenster-Getter und nur 1–6, abgelehnt vor jedem Gerätezugriff. */
+    @Test
+    public void bereichNurFuerFensterGetter() throws Exception {
+        for (String m : new String[]{"getDoorLock", "getChargePower", "openWindow", "setWindowOpenPercent"}) {
+            String r = antwort("/api/debug/autoservice/sdk-getter?class=Bodywork&method=" + m + "&area=3");
+            assertTrue(m + ": " + r, r.startsWith("HTTP/1.1 400"));
+        }
+        for (String a : new String[]{"0", "7", "-1", "99"}) {
+            String r = antwort("/api/debug/autoservice/sdk-getter?class=Bodywork&method=getWindowOpenPercent&area=" + a);
+            assertTrue(a + ": " + r, r.startsWith("HTTP/1.1 400") && r.contains("nur_fenster_getter"));
+        }
+        assertTrue(AutoServiceDebugApiHandler.MIT_BEREICH.contains("getWindowState"));
+        assertFalse(AutoServiceDebugApiHandler.MIT_BEREICH.contains("setWindowState"));
+    }
 }

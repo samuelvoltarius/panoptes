@@ -48,7 +48,14 @@ public final class TachoFrei {
     public static final int TEMPO_MIN_HOEHE = 90;
     public static final int TEMPO_MIN_BREITE = 150;
 
-    public static final List<String> TYPEN = liste("rund", "zahl", "balken", "gang", "navi", "uhr", "karte", "app", "ring", "linie", "flaeche", "verlauf");
+    public static final List<String> TYPEN = liste("rund", "zahl", "balken", "gang", "navi", "uhr", "karte", "app", "ring", "linie", "flaeche", "verlauf",
+            "reifen", "verbrauch", "limit", "medien");
+    /**
+     * 0.1.43.28 (Tacho-Ausbau): neue Werte. {@code reifen} = vier Raeder in bar als Draufsicht, {@code verbrauch} = kWh/100 km
+     * (Fahrt, gleitend oder beide), {@code limit} = Tempolimit als Schild (nur ein belegtes, sonst leer), {@code medien} =
+     * Titel und Interpret, hoechstens zwei Zeilen. Alle mit Information (Kontrastpruefung), keiner blinkt.
+     */
+    public static final List<String> VERBRAUCH_ARTEN = liste("beide", "fahrt", "gleitend");
     /** Formen ohne Information (Schmuck); deckend sind nur flaeche und verlauf. */
     public static final List<String> FORMEN = liste("ring", "linie", "flaeche", "verlauf");
     public static final List<String> RUND_WERTE = liste("tempo", "leistung", "akku");
@@ -232,7 +239,18 @@ public final class TachoFrei {
                 e.put("ausrichtung", wahl(r.optString("ausrichtung", ""), AUSRICHTUNGEN, "mitte"));
                 break;
             case "navi":
+            case "reifen":
+            case "limit":
                 e.put("schrift", wahl(r.optString("schrift", ""), TachoEigen.SCHRIFTEN, "schmal"));
+                break;
+            case "medien":
+                e.put("schrift", wahl(r.optString("schrift", ""), TachoEigen.SCHRIFTEN, "schmal"));
+                e.put("ausrichtung", wahl(r.optString("ausrichtung", ""), AUSRICHTUNGEN, "mitte"));
+                break;
+            case "verbrauch":
+                e.put("schrift", wahl(r.optString("schrift", ""), TachoEigen.SCHRIFTEN, "schmal"));
+                e.put("ausrichtung", wahl(r.optString("ausrichtung", ""), AUSRICHTUNGEN, "mitte"));
+                e.put("art", wahl(r.optString("art", ""), VERBRAUCH_ARTEN, "beide"));
                 break;
             case "karte":
                 e.put("blick", wahl(r.optString("blick", ""), KARTE_BLICKE, "fahrt"));

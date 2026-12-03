@@ -31,9 +31,9 @@
             }
         })();
     </script>
-    <script src="../shared/app-shell.js?v=pn41"></script>
+    <script src="../shared/app-shell.js?v=pn43"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
-    <link rel="stylesheet" href="../shared/vehicle-control.css?v=49">
+    <link rel="stylesheet" href="../shared/vehicle-control.css?v=50">
     <link rel="stylesheet" href="../shared/befehle-kacheln.css?v=1">
 </head>
 <body>
@@ -245,6 +245,23 @@
                                 </svg>
                                 <span data-i18n="vehicle_control.battery_heat_off">Akku heizen aus</span>
                             </button>
+                            <!-- 0.1.43.28: Vorheizen + Entfrosten (genau ein OPENAIR, erst nach Erfolg Entfrosten vorne) und Stopp -->
+                            <button class="vc-tile" id="btnPreheatDefrost" title="Vorheizen + Entfrosten" data-i18n-attr="title:vehicle_control.preheat_defrost" data-requires-cloud="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 17c2.5-5 5.5-7.5 9-7.5s6.5 2.5 9 7.5"/>
+                                    <path d="M8 6c-.6.8-.6 1.7 0 2.5"/><path d="M12 4c-.6.8-.6 1.7 0 2.5"/><path d="M16 6c-.6.8-.6 1.7 0 2.5"/>
+                                    <line x1="9" y1="15" x2="9" y2="20"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="15" y1="15" x2="15" y2="20"/>
+                                </svg>
+                                <span data-i18n="vehicle_control.preheat_defrost">Vorheizen + Entfrosten</span>
+                            </button>
+                            <button class="vc-tile" id="btnPreheatDefrostOff" title="Entfrosten stoppen" data-i18n-attr="title:vehicle_control.preheat_defrost_off" data-requires-cloud="true" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 17c2.5-5 5.5-7.5 9-7.5s6.5 2.5 9 7.5"/>
+                                    <line x1="4" y1="4" x2="20" y2="20"/>
+                                </svg>
+                                <span data-i18n="vehicle_control.preheat_defrost_off">Entfrosten stoppen</span>
+                            </button>
+                            <p class="vc-hint vc-pd-hinweis" id="vorheizenEntfrostenHinweis" role="status" hidden></p>
                             <div class="vc-block-row">
                                 <!-- 0.1.26: Sollwert als Stufe wie im Display (8 blau | Mitte | 8 rot), nie °C; große Knöpfe -->
                                 <div class="vc-block vc-block--stepper vc-klima-stufe">
@@ -706,7 +723,7 @@
             ];
             var chain = window.VC_LITE ? [] : window.VC_VENDOR_CHAIN.slice();
             chain.push('../shared/fahrzeug-foto.js?v=2');
-            chain.push('../shared/vehicle-control.js?v=vclite41');
+            chain.push('../shared/vehicle-control.js?v=vclite42');
             for (var i = 0; i < chain.length; i++) {
                 var s = document.createElement('script');
                 s.src = chain[i];

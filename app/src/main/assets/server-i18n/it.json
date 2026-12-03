@@ -31,6 +31,7 @@
     "launcher_recht_fehlt": "Manca il permesso launcher – attivalo in Panoptes in Dispositivi collegati.",
     "route_recht_fehlt": "Manca il permesso percorso – attivalo in Panoptes in Dispositivi collegati.",
     "geraete_recht_fehlt": "Manca il permesso dispositivi – attivalo in Panoptes in Dispositivi collegati.",
+    "support_recht_fehlt": "Manca il permesso supporto – attivalo in Panoptes in Dispositivi collegati.",
     "web_link_expired": "Il link è scaduto. Aprilo di nuovo nell'app.",
     "invalid_request_with_detail": "La richiesta non è valida: {0}",
     "bydcloud_not_configured": "L'account BYD non è configurato",
@@ -281,6 +282,11 @@
     "blitzer_titel": "Autovelox tra {0} m",
     "blitzer_tempo": "Limite di velocità {0} km/h",
     "kopplung_titel_ha": "Home Assistant “{0}” vuole collegarsi",
+    "buendel_titel": "Collegamento dal PC: {0}",
+    "buendel_text": "Numero di controllo {0}. Consenti solo se il PC mostra lo stesso numero.",
+    "buendel_art_handy": "Telefono",
+    "buendel_cockpit_planer": "Cockpit del tuo account pianificatore",
+    "buendel_nur_lesen": "solo lettura",
     "hotspot_limit_title": "Limite dati dell'hotspot raggiunto",
     "hotspot_limit_body": "L’hotspot ha usato il suo limite di {0} MB ed è stato spento.",
     "test_title": "Notifica di prova",
@@ -977,6 +983,8 @@
       "aufsperren_ok": "🔓 *Aperta* tramite il telefono «{0}».",
       "aufsperren_unbestaetigt": "🔓 Comando di apertura inviato tramite il telefono «{0}» – manca la conferma dall'auto.",
       "aufsperren_abgelehnt": "🔒 Apertura tramite il telefono «{0}» rifiutata ({1}).",
+      "kofferraum_ok": "🧳 *Bagagliaio aperto* tramite il telefono «{0}».",
+      "kofferraum_abgelehnt": "🧳 Apertura del bagagliaio tramite il telefono «{0}» rifiutata ({1}).",
       "wallbox": "🔌 Wallbox comandata dal telefono «{0}»: {1}",
       "tiermodus_an": "🐾 Modalità animale attivata dal telefono «{0}».",
       "tiermodus_aus": "🐾 Modalità animale disattivata dal telefono «{0}».",
@@ -1021,6 +1029,19 @@
     },
     "ereignis": {
       "gesichert": "Panoptes: evento delle {0} salvato (solo nell’auto)."
+    },
+    "unfall": {
+      "vorab": "🚨 Panoptes: {0} il {1}\nLuogo: {2}\nVelocità: {3} km/h\nIl video segue.",
+      "video": "🎥 Panoptes: {0} il {1}",
+      "teil": "Parte {0}/{1} ({2}–{3} s)",
+      "teil_kern": "Parte {0}/{1} (attorno all’evento, {2}–{3} s)",
+      "ort_unbekannt": "sconosciuto (nessun GPS)",
+      "art": {
+        "bremsen": "Frenata brusca",
+        "stoss": "Urto",
+        "schleudern": "Sbandata",
+        "ueberschlag": "Ribaltamento"
+      }
     },
     "menu": {
       "title": "🧭 *Cosa vuoi fare?*\nTocca semplicemente un pulsante.",
@@ -2713,7 +2734,11 @@
       },
       "ereignisTelegram": {
         "title": "Messaggio Telegram per un evento",
-        "help": "Solo un breve testo con l’ora. Niente video, niente luogo."
+        "help": "Solo un breve testo con l’ora, senza video e senza luogo. Vale solo se «Inviare subito i clip d’incidente a Telegram» è disattivato."
+      },
+      "unfallTelegram": {
+        "title": "Inviare subito i clip d’incidente a Telegram",
+        "help": "In caso di frenata brusca o urto arriva subito un messaggio con luogo e ora, poi il video (clip lunghi in parti, prima quella attorno all’evento). Senza rete l’invio viene recuperato fino a 7 giorni dopo. Solo alla tua chat Telegram. Predefinito: attivo."
       }
     },
     "fahrzeugAktionen": {
@@ -3086,6 +3111,7 @@
     "waechter_an": "Guardiano attivato dal telefono {0}.",
     "waechter_aus": "Guardiano disattivato dal telefono {0}.",
     "rechte_selbst": "Il telefono proprietario {0} ha modificato i suoi diritti: {1}.",
+    "rechte_geraet": "Diritti di {0} modificati dal telefono proprietario {1}: {2}.",
     "frage_telegram": "Quale dispositivo è il tuo telefono? Sceglilo in auto in Impostazioni → Tutte le impostazioni → Dispositivi collegati – solo allora c’è un telefono proprietario.",
     "frage_telegram_bestaetigen": "Durante l’aggiornamento è stato scelto automaticamente un telefono proprietario. Controlla in auto in Impostazioni → Tutte le impostazioni → Dispositivi collegati che sia davvero il tuo telefono.",
     "telegram_gewaehlt": "{0} ora è il tuo telefono proprietario.",

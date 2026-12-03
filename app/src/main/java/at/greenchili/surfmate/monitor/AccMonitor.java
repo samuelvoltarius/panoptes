@@ -382,6 +382,12 @@ public class AccMonitor {
             CameraDaemon.log("notifyAccEdge panel wake dispatch failed: " + t.getMessage());
         }
         maybeAutoStartClusterProjection("ACC-on edge");
+        // 0.1.43.28 (Punkt 4): Panoptes-Tacho am Mittelbildschirm nur mit eigener Einstellung (Standard aus).
+        try {
+            at.greenchili.surfmate.tacho.TachoMitte.nachZuendung("ACC-on edge");
+        } catch (Throwable t) {
+            CameraDaemon.log("ACC-on edge: Tacho Mitte: " + t.getMessage());
+        }
     }
 
     /**

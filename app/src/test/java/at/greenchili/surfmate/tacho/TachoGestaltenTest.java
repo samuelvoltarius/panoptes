@@ -214,9 +214,9 @@ public class TachoGestaltenTest {
         assertEquals("design:eigen", mit.getJSONObject(22).getString("id"));
         assertEquals("Eigenes", mit.getJSONObject(22).getString("name"));
         String act = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsichtActivity.kt");
-        assertTrue(act.contains("\"kmStand\", \"design\", \"eigen\")) {"));
+        assertTrue(act.contains("\"kmStand\", \"design\", \"eigen\",") && act.contains("\"reifen\", \"verbrauch\", \"limit\", \"medien\", \"warn\")) {"));
         String ansicht = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsicht.java");
-        assertTrue("am Tacho nur das gepruefte Design", ansicht.contains("JSONObject e = TachoEigen.gespeichert();"));
+        assertTrue("am Tacho nur das gepruefte Design", ansicht.contains("JSONObject e = abschnitte ? TachoAbschnitte.design(TachoAbschnitte.aktuell()) : TachoEigen.gespeichert();"));
     }
 
     @Test
@@ -244,7 +244,7 @@ public class TachoGestaltenTest {
         assertTrue(erw > 0);
         assertTrue(html.indexOf("data-i18n=\"tacho_gestalten.erweitert\">Erweitert<", erw) > erw);
         assertTrue(html.indexOf("<div id=\"tachoGestalten\"></div>", erw) > erw);
-        assertTrue(html.contains("<script src=\"../shared/tacho-gestalten.js?v=7\"></script>"));
+        assertTrue(html.contains("<script src=\"../shared/tacho-gestalten.js?v=8\"></script>"));
         String ed = TachoFaehigkeitTest.lies(EDITOR);
         assertTrue(ed.contains("t('tacho_gestalten.knopf', 'Tacho gestalten')"));
         assertTrue("grosse Knoepfe (50+)", ed.contains("min-height:56px;padding:10px 16px;font-size:17px;"));

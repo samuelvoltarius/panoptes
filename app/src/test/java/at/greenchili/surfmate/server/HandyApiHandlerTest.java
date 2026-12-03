@@ -406,4 +406,19 @@ public class HandyApiHandlerTest {
         assertEquals("nicht_erlaubt", json(post("/api/handy/v1/push", k, b)).getString("grund"));
         assertNotNull(k);
     }
+
+    // 0.1.43.28: „Vorheizen + Entfrosten“ – die Handy-Apps lesen grund, der Kern meldet fehler
+    @Test
+    public void vorheizenEntfrosten_handyGrund() throws Exception {
+        JSONObject f = new JSONObject().put("ok", false).put("fehler", "openair_fehlgeschlagen");
+        assertEquals("openair_fehlgeschlagen", HandyApiHandler.mitHandyGrund(f, null).getString("grund"));
+        JSONObject gast = new JSONObject().put("ok", false).put("fehler", "openair_fehlgeschlagen")
+                .put("grund", "gast_fernsteuerung_abgelehnt");
+        assertEquals("gast_fernsteuerung_abgelehnt", HandyApiHandler.mitHandyGrund(gast, null).getString("grund"));
+        JSONObject aus = new JSONObject().put("ok", false).put("klima", "failed");
+        assertEquals(HandyApiHandler.GRUND_PD_AUS, HandyApiHandler.mitHandyGrund(aus, HandyApiHandler.GRUND_PD_AUS)
+                .getString("grund"));
+        JSONObject ok = new JSONObject().put("ok", true);
+        assertFalse(HandyApiHandler.mitHandyGrund(ok, HandyApiHandler.GRUND_PD_AUS).has("grund"));
+    }
 }

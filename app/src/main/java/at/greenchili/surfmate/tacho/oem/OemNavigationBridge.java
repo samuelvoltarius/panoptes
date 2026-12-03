@@ -56,10 +56,14 @@ public final class OemNavigationBridge {
         JSONObject out = new JSONObject();
         String op = command == null ? "" : command.optString("op", "");
         if ("stop".equals(op)) {
+            HudPfeile.notAus("client");
             stopInternal("client");
             return out.put("status", "ok").put("active", false);
         }
         if (!"frame".equals(op)) return out.put("status", "error").put("message", "invalid op");
+        // 0.1.43.28 (DashCast Nr. 6): HUD-Pfeile ueber das BYD-SDK, eigener Schalter (Standard aus) und eigenes Gate,
+        // unabhaengig vom Kombi-Weg darunter. Fehler dort schalten nur die HUD-Ausgabe ab.
+        hudFrame(command);
         if (!configured()) {
             if (active) stopInternal("disabled");
             return out.put("status", "blocked").put("reason", "disabled");
@@ -119,12 +123,30 @@ public final class OemNavigationBridge {
         tickLaeuft = true;
         watchdog.scheduleWithFixedDelay(() -> {
             synchronized (OemNavigationBridge.class) {
+                HudPfeile.waechter(android.os.SystemClock.elapsedRealtime(), STALE_MS);
                 if (!active) return;
                 long alter = android.os.SystemClock.elapsedRealtime() - letzterFrame;
                 if (alter >= STALE_MS) stopInternal("stale");
                 else if (!configured()) stopInternal("disabled");
             }
         }, TICK_MS, TICK_MS, TimeUnit.MILLISECONDS);
+    }
+
+    /** HUD-Takt (DashCast Nr. 6); ungueltige Werte gehen nicht hinaus. Startet den Waechter fuer die Ende-Meldung. */
+    private static void hudFrame(JSONObject command) {
+        try {
+            int type = command.optInt("maneuverType", -1);
+            int distance = clamp(command.optInt("distanceMeters", -1), 0, 2_000_000);
+            int rest = clamp(command.optInt("remainingMeters", -1), 0, 10_000_000);
+            int restSek = clamp(command.optInt("remainingSeconds", -1), 0, 7 * 24 * 3600);
+            if (type < 0 || distance < 0 || rest < 0 || restSek < 0) return;
+            boolean mitRest = !command.optBoolean("ohneRest", false);
+            int exit = OemTurnIcon.roundaboutExit(type, command.optInt("roundaboutExit", 0));
+            if (HudPfeile.kern().frame(type, distance, rest, restSek, exit, mitRest, android.os.SystemClock.elapsedRealtime()))
+                startTick();
+        } catch (Throwable t) {
+            logger.warn("HUD-Pfeile: " + t.getMessage());
+        }
     }
 
     private static int clamp(int value, int min, int max) {

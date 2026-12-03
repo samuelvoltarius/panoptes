@@ -457,6 +457,8 @@ public final class VehicleCloudSnapshot {
         b.socPercent = vi.optDouble("elecPercent", SENTINEL_INT);
         int rangeV2 = vi.optInt("enduranceMileageV2", SENTINEL_INT);
         b.elecRangeKm = rangeV2 != SENTINEL_INT ? rangeV2 : vi.optInt("enduranceMileage", SENTINEL_INT);
+        // 0.1.43.28: Schienen-Platzhalter (1023 …) nie als Reichweite übernehmen
+        if (at.greenchili.surfmate.byd.BydVehicleData.reichweitePlatzhalter(b.elecRangeKm)) b.elecRangeKm = SENTINEL_INT;
         b.fuelRangeKm = vi.optInt("oilEndurance", SENTINEL_INT);
         b.fuelPercent = vi.optDouble("oilPercent", SENTINEL_INT);
         int mileV2 = vi.optInt("totalMileageV2", 0);

@@ -295,15 +295,30 @@
     // gebündelte Kopie, sha256 per Unit-Test geprüft). Abfrage über die App-Weiterleitung
     // /api/navi/umkreis (der Planer hat kein CORS); Pflicht-Namensnennung (live_quellen) zeigt
     // das Modul unten links im Kartenfeld an.
+    // 0.1.43.28 (03.12.): Eine Web-Sitzung ohne Recht „Route“ (z. B. per Telegram angemeldeter Browser, nur Recht „web“)
+    // bekommt für /api/navi/umkreis 403 recht_fehlt. Die Live-Ebene fragte trotzdem alle 2 min nach – 362 Ablehnungen
+    // an einem Tag im Befehls-Log. Darum erst GET /api/sitzung/rechte fragen (eine Quelle, WebSitzungRechte); gesperrt =
+    // keine Live-Ebene, die OSM-Säulen bleiben. Login/Display ({web:false}) und Fehler beim Fragen: wie bisher.
+    var UMKREIS = '/api/navi/umkreis';
     function setupLive(api) {
         var PK = window.PanoptesKarte;
         if (!PK || !api.map.getLayer('chargers')) return;   // nur im eigenen Stil
-        var sprache = (window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang() === 'en') ? 'en' : 'de';
-        api._live = PK.liveEbene(api.map, {
-            umkreisUrl: '/api/navi/umkreis',
-            sprache: sprache,
-            beiDaten: function (stand) { api.liveStand = stand || api._live && api._live.stand; }
-        });
+        function starten() {
+            if (api._live) return;
+            var sprache = (window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang() === 'en') ? 'en' : 'de';
+            api._live = PK.liveEbene(api.map, {
+                umkreisUrl: UMKREIS,
+                sprache: sprache,
+                beiDaten: function (stand) { api.liveStand = stand || api._live && api._live.stand; }
+            });
+        }
+        if (!window.fetch) { starten(); return; }
+        fetch('/api/sitzung/rechte', { cache: 'no-store', credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (d && d.web && d.gesperrt && d.gesperrt.indexOf(UMKREIS) >= 0) { api.liveGesperrt = true; return; }
+                starten();
+            }, starten);
     }
 
     // Blitzer-Ebene: Standard aus (0.1.8). Sichtbar nur, wenn speedcam.enabled im Kern

@@ -41,6 +41,7 @@ public final class BesitzerSignatur {
             case BesitzerApiHandler.WEITERGEBEN:
             case BesitzerApiHandler.ABGEBEN:
             case BesitzerApiHandler.SELBST:
+            case BesitzerApiHandler.GERAET_RECHTE:
                 return true;
             case BesitzerApiHandler.ENTSCHEIDEN:
                 return req.optBoolean("erlauben", false);
@@ -82,6 +83,12 @@ public final class BesitzerSignatur {
                 break;
             case BesitzerApiHandler.SELBST:
                 kurz = "rechte";
+                teile.add(feld("rechte", liste(req.optJSONArray("rechte"))));
+                break;
+            case BesitzerApiHandler.GERAET_RECHTE:
+                // 0.1.43.28: Ziel und volle Rechte-Liste im Zweck (die Brücke kann beides nicht tauschen)
+                kurz = "geraeterechte";
+                teile.add(feld("id", req.optString("id", "")));
                 teile.add(feld("rechte", liste(req.optJSONArray("rechte"))));
                 break;
             case BesitzerApiHandler.WAECHTER:

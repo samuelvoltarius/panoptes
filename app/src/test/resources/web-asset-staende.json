@@ -19,6 +19,10 @@
   "sha256": "f9698de72ddfe158a7e9a30863149d3eed7923045584a97e9c0f9a55e981fc2d",
   "v": "apikey1"
  },
+ "alles-verbinden.js": {
+  "sha256": "e862c1d09a91ef31d355672a03c2e9c89209f0cbedf6f8d407ac5f0764b12999",
+  "v": "1"
+ },
  "anzeige.css": {
   "sha256": "ff1102f56d96ebb05febfc441641498bd12221d57b08892e10ef0715294fd9a1",
   "v": "6"
@@ -40,8 +44,8 @@
   "v": "pn11"
  },
  "app-shell.js": {
-  "sha256": "1b06e10344a9b95f4a9d542627fad5dfc8922fc1b637ef630bf3735cb353bec7",
-  "v": "pn41"
+  "sha256": "ad44d1cd79673b26ea55dfdebaae0c1d85745613f20c1d1895939a538d90955c",
+  "v": "pn43"
  },
  "app-tabs.css": {
   "sha256": "27e60dceef92b7966fbf30e9dd95fb1d274b597dd77bfd015911446f7591d081",
@@ -280,8 +284,8 @@
   "v": "2"
  },
  "panoptes-map.js": {
-  "sha256": "c132d4d79cebca0ecb7b850c9be2072dc34b35d30d6b8a75bf63ef4186e2dae5",
-  "v": "12"
+  "sha256": "405df4018ec0d57814efc6b0ebfcb661270b91100d7681462d894a822f226816",
+  "v": "13"
  },
  "parking-settings.js": {
   "sha256": "86c739e08112f6af3e1ec951f7f00f4b40e0e0fe2b88edc5fa2eca4bb65a1fc3",
@@ -372,12 +376,12 @@
   "v": "survtoggle14"
  },
  "system-overview.js": {
-  "sha256": "1201b85b9fba9dad320d276053266dd958e80df46047731e5fb8100b2072160c",
-  "v": "12"
+  "sha256": "07fcee6d3fe3285836ca1ada4cfe35bb5f847669f477adb04e151ac425466e4b",
+  "v": "13"
  },
  "system.js": {
-  "sha256": "0f54c2df74545d2895a68c1fd670b58dd055d98dcd688c2a40b93f1d850b4a4e",
-  "v": "4"
+  "sha256": "138538060dc6f0a2f9347567653ab71fb9aec5e293425791015d39bc25289244",
+  "v": "5"
  },
  "tacho-ansichten.js": {
   "sha256": "bd9c318245557b68ca4d4a2b4cdcf4e3e226a970309ae75f7aaeb3834f16e258",
@@ -387,13 +391,17 @@
   "sha256": "183f0a332dae81365beba7036591ecf82ea93e12f32821df257b9adbde218185",
   "v": "5"
  },
+ "tacho-ausbau.js": {
+  "sha256": "dec2b3b9449f8716931649b56c441e0a228f5b4a90b81cb496eea9db636b02e3",
+  "v": "1"
+ },
  "tacho-auswahl.js": {
   "sha256": "0efe099dfa572b4c341e674052e48eb6be1ae72a26c5dc62609c080b64f5a519",
   "v": "3"
  },
  "tacho-designs.js": {
-  "sha256": "a565b2eefe970bcb5b9b5e54efe6fbe521e03c772936f63ac614146a06460ed5",
-  "v": "9"
+  "sha256": "43e609d1cfa23ace190afcb2e022498c11baf8848a2a05fbfbd0217c7ef1739b",
+  "v": "10"
  },
  "tacho-faehigkeit.js": {
   "sha256": "4aed9949959cfa3620128cf9883eac5be178453b30c63a2928f5e79f8a78c3dc",
@@ -404,8 +412,8 @@
   "v": "4"
  },
  "tacho-gestalten.js": {
-  "sha256": "a4532a79c4b062d03911021b0469641786f849765f84bc2f40a984f0481b6c2c",
-  "v": "7"
+  "sha256": "2a876bbe41b74191d98a31aca4f98035041eb5f6f7b2878e6fe3cefb773f7631",
+  "v": "8"
  },
  "tacho-groesse.js": {
   "sha256": "db3605029ced4a9d4e0bd199bf27f22d19843903e14a9e0a867fa4c3567438ae",
@@ -432,12 +440,12 @@
   "v": "2"
  },
  "vehicle-control.css": {
-  "sha256": "ec3d1cca458295af2b456345e2bcfbb4b3b90c37b975c6573d151e9584316904",
-  "v": "49"
+  "sha256": "991daa80f63e98bd50b51616aecd28358fc3ba9be0779c9d9b5d16a0aa0c0997",
+  "v": "50"
  },
  "vehicle-control.js": {
-  "sha256": "9c9f89e08bedbf9f0cfe8da0486b3b73b74fff3e5d58d7f291cd9d48020cfb04",
-  "v": "vclite41"
+  "sha256": "c59a3f43824f81d2b0f97d7700d9bd4f50de9ea40f1c1ca275c7a48fb6783c84",
+  "v": "vclite42"
  },
  "waechter-zustand.js": {
   "sha256": "b4aefa196b59f0885021555045de2ab4291c2b42a9ec1debf9feb1f556b98fdd",

@@ -1572,4 +1572,6 @@
     <string name="camera_mapping_starting">Le telecamere si stanno ancora avviando …</string>
     <!-- 0.1.38.14 (P3): Telegram-Notiz bei eingefrorener Oberfläche (UiHaengerWaechter) -->
     <string name="ui_haenger_telegram">⚠️ Panoptes sullo schermo dell’auto non risponde da %1$d s. Invia /fehler e parte una segnalazione di errore – anche se lo schermo è bloccato.</string>
+    <string name="tacho_mitte_schliessen">Chiudi</string>
+    <string name="tacho_mitte_nur_hier">Quadro strumenti non raggiungibile su quest\'auto, vista solo qui</string>
 </resources>

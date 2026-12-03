@@ -870,6 +870,7 @@
             { href: 'wireguard.html',       label: 'Heimnetz',           i18n: 'shell.page_heimnetz', teil: 'verbindungen', hidden: true, stufe: 'c' },
             // 0.1.31 „Fehler melden“: zuerst unter „Hilfe & Info“, damit ihn jeder findet (REGEL DAU)
             { href: 'fehler-melden.html',   label: 'Fehler melden',      i18n: 'shell.page_fehler', teil: 'hilfe', stufe: 'a' },
+            { href: 'support-paket.html',   label: 'Support-Paket',      i18n: 'shell.page_support', teil: 'hilfe', stufe: 'b' },
             // 0.1.38.10 Modellabdeckung: was bei welchem Modell und welcher Firmware geht (Hilfe, nur Anzeige)
             { href: 'auto-funktionen.html', label: 'Was geht bei meinem Auto', i18n: 'shell.page_auto_funktionen', teil: 'hilfe', stufe: 'b' },
             { href: 'performance.html',     label: 'Gerätezustand',      i18n: 'shell.page_geraet', teil: 'hilfe', stufe: 'c' },
@@ -1377,9 +1378,13 @@
     function pollTailnet() {
         function run() {
             if (document.hidden || window.pnPausiert) return;
-            fetch('/api/system/tailscale', { cache: 'no-store' }).then(function (r) { return r.json(); })
+            fetch('/api/system/tailscale', { cache: 'no-store' }).then(function (r) {
+                // 0.1.43.28: 403 = diese Sitzung darf den Fernzugang nicht lesen (Web-Sitzung) – kein falsches „aus“
+                return r.status === 403 ? { gesperrt: true } : r.json();
+            })
                 .then(function (t) {
-                    if (t && t.success && t.online) setPill('pnPillTail', tr('shell.pill_tail_on', 'Fernzugang · verbunden'), 'aq');
+                    if (t && t.gesperrt) setPill('pnPillTail', tr('shell.pill_tail_hidden', 'Fernzugang · hier nicht sichtbar'), '');
+                    else if (t && t.success && t.online) setPill('pnPillTail', tr('shell.pill_tail_on', 'Fernzugang · verbunden'), 'aq');
                     else if (t && t.success) setPill('pnPillTail', tr('shell.pill_tail_wait', 'Fernzugang · getrennt'), 'warn');
                     else setPill('pnPillTail', tr('shell.pill_tail_off', 'Fernzugang aus'), '');
                 }).catch(function () { setPill('pnPillTail', tr('shell.pill_tail_off', 'Fernzugang aus'), ''); });

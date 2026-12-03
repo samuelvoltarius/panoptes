@@ -326,6 +326,17 @@ public class AuthApiHandler {
         }
         long now = System.currentTimeMillis();
         int herkunft = at.greenchili.surfmate.auth.PairingCodes.einloesen(code, now);
+        // 0.1.43.28 „Alles verbinden“: Code aus dem Bündel (Art + Rechte fest, eigene Kopplung je Gerät)
+        if (herkunft == at.greenchili.surfmate.auth.PairingCodes.UNGUELTIG) {
+            at.greenchili.surfmate.auth.KopplungsBuendel.Teil teil =
+                    at.greenchili.surfmate.auth.KopplungsBuendel.get().einloesen(code, art, now);
+            if (teil != null) {
+                clearRateLimit(rateLimitIdentity);
+                return buendelKopplung(teil, name, now, out);
+            }
+            // weder normaler noch Bündel-Code: zählt gegen ein offenes Bündel (nach 5 verfallen alle seine Codes)
+            at.greenchili.surfmate.auth.KopplungsBuendel.get().fehlversuch(now);
+        }
         if (herkunft != at.greenchili.surfmate.auth.PairingCodes.UNGUELTIG) {
             clearRateLimit(rateLimitIdentity);
             // Jede Kopplung bekommt einen eigenen Listeneintrag; der JWT trägt dessen id (Widerruf).
@@ -371,6 +382,46 @@ public class AuthApiHandler {
         }
         response.put("success", false);
         response.put("error", Messages.get("errors.invalid_device_token"));
+        HttpResponse.sendJson(out, response.toString());
+        return true;
+    }
+
+    /** 0.1.43.28 „Alles verbinden“: eingelösten Bündel-Teil als eigene Kopplung anlegen, Antwort wie beim Code-Weg. */
+    private static boolean buendelKopplung(at.greenchili.surfmate.auth.KopplungsBuendel.Teil teil, String name, long now,
+                                           OutputStream out) throws Exception {
+        JSONObject response = new JSONObject();
+        String kid = at.greenchili.surfmate.auth.KopplungsBuendel.kopplungAnlegen(
+                at.greenchili.surfmate.auth.Kopplungen.get(), teil, name, now);
+        String jwt = kid == null ? null : AuthManager.generateJwt(at.greenchili.surfmate.auth.PairingCodes.SCOPE, kid);
+        if (jwt == null) {
+            response.put("success", false);
+            response.put("error", Messages.get("errors.invalid_device_token"));
+            HttpResponse.sendJson(out, response.toString());
+            return true;
+        }
+        at.greenchili.surfmate.auth.KopplungsBuendel.get().verbunden(teil, kid);
+        // Befehls-Log: welche Art mit welchen Rechten aus dem Bündel kam (nie der Code)
+        StringBuilder rs = new StringBuilder();
+        for (String r : at.greenchili.surfmate.auth.Kopplungen.get().rechte(kid)) rs.append(rs.length() == 0 ? "" : "+").append(r);
+        BefehlsLog.ereignis("kopplung.buendel_eingeloest." + teil.art + "=" + (rs.length() == 0 ? "keine" : rs), "ok", kid,
+                at.greenchili.surfmate.auth.Kopplungen.get().anzeigeName(kid));
+        response.put("success", true);
+        response.put("jwt", jwt);
+        response.put("kopplungId", kid);
+        response.put("art", teil.art);
+        if (at.greenchili.surfmate.auth.Kopplungen.ART_HANDY.equals(teil.art)) {
+            try {
+                JSONObject block = at.greenchili.surfmate.bruecke.Bruecke.get().kopplungsBlock();
+                if (block != null) response.put("bruecke", block);
+            } catch (Throwable ignored) { }
+        }
+        response.put("expiresIn", AuthManager.JWT_EXPIRY_SECONDS);
+        log("Kopplung aus dem Bündel erfolgreich");
+        try {
+            at.greenchili.surfmate.auth.NeueKopplungMeldung.melden(name, kid, false,
+                    at.greenchili.surfmate.auth.KopplungsBuendel.beschreibung(teil.art,
+                            at.greenchili.surfmate.auth.Kopplungen.get().rechte(kid)));
+        } catch (Throwable ignored) { }
         HttpResponse.sendJson(out, response.toString());
         return true;
     }

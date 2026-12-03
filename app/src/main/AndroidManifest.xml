@@ -384,6 +384,18 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
             android:theme="@style/Theme.SurfMate.M3" />
 
+        <!-- 0.1.43.28 (Punkt 4): Panoptes-Tacho am Mittelbildschirm. Eigener Task, damit eine laufende Projektion nie
+             vom Fahrerdisplay geholt wird. Exportiert, weil der Kern (shell) sie mit am start oeffnet; ohne die
+             Einstellung „Tacho am Mittelbildschirm“ (Standard aus) schliesst sie sich sofort selbst. -->
+        <activity
+            android:name="at.greenchili.surfmate.tacho.TachoMitteActivity"
+            android:exported="true"
+            android:taskAffinity="at.greenchili.surfmate.tachomitte"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
+            android:theme="@style/Theme.SurfMate.M3" />
+
         <!-- Blocker Activity for Sentry Mode (transparent click blocker).
              exported=false: this activity has NO launch site anywhere in the
              app, but while exported it could be started externally

@@ -27,7 +27,9 @@ import java.util.Set;
  *       Tagen automatisch gelöscht (statt 72 h), außer er ist in der Clip-Liste von Hand „behalten“ – dann bleibt er,
  *       bis man ihn von Hand löscht. Obergrenze {@link #grenze}: ist sie erreicht, ersetzt der neue Clip die ältesten
  *       (zuerst nicht markierte, markierte zuletzt; geloggt), nie den neuesten.</li>
- *   <li>Nie hochladen: kein Upload-, Brücken- oder Telegram-Videoweg nimmt {@link #PRAEFIX}.</li>
+ *   <li>Nie hochladen: kein Upload-, Brücken- oder allgemeiner Telegram-Videoweg nimmt {@link #PRAEFIX}.
+ *       Einzige Ausnahme seit 0.1.43.28 (03.12.2026): {@link UnfallTelegram} schickt den Clip an den
+ *       eigenen Telegram-Chat des Besitzers (eigener Schalter, Standard an).</li>
  * </ul>
  */
 public final class EreignisClip {

@@ -89,6 +89,11 @@
         ['n_kw', 'kW', { typ: 'zahl', wert: 'leistung', b: 200, h: 60 }],
         ['n_temperatur', 'Temperatur', { typ: 'zahl', wert: 'aussen', b: 160, h: 60 }],
         ['n_kmstand', 'km-Stand', { typ: 'zahl', wert: 'kmstand', b: 240, h: 50 }],
+        // 0.1.43.28 (Tacho-Ausbau): neue Werte
+        ['n_reifen', 'Reifendruck', { typ: 'reifen', b: 260, h: 220 }],
+        ['n_verbrauch', 'Verbrauch', { typ: 'verbrauch', b: 280, h: 170, art: 'beide' }],
+        ['n_limit', 'Tempolimit', { typ: 'limit', b: 130, h: 130 }],
+        ['n_medien', 'Läuft gerade', { typ: 'medien', b: 420, h: 120 }],
         ['n_ring', 'Ring', { typ: 'ring', b: 200, h: 200, dicke: 6 }],
         ['n_linie', 'Linie', { typ: 'linie', b: 400, h: 10, dicke: 4 }],
         ['n_flaeche', 'Fläche', { typ: 'flaeche', b: 300, h: 200, ecken: 20, farbe: '#1B2A3A' }],
@@ -572,6 +577,8 @@
         var SCHRIFT_N = { schmal: t('tacho_gestalten.s_schmal', 'Schmal'), normal: t('tacho_gestalten.s_normal', 'Normal'), breit: t('tacho_gestalten.s_breit', 'Breit') };
         var FORM_N = { nadel: t('tacho_gestalten.z_nadel', 'Nadel'), balken: t('tacho_gestalten.z_balken', 'Balken'), ring: t('tacho_gestalten.z_ring', 'Ring') };
         var RICHT_N = { waagrecht: t('tacho_gestalten.r_waagrecht', 'Waagrecht'), senkrecht: t('tacho_gestalten.r_senkrecht', 'Senkrecht') };
+        var ART_N = { beide: t('tacho_gestalten.vb_beide', 'Fahrt und gleitend'), fahrt: t('tacho_gestalten.vb_fahrt', 'Nur Fahrt'),
+            gleitend: t('tacho_gestalten.vb_gleitend', 'Nur gleitend (10 km)') };
         var AUS_N = { links: t('tacho_gestalten.au_links', 'Links'), mitte: t('tacho_gestalten.au_mitte', 'Mitte'), rechts: t('tacho_gestalten.au_rechts', 'Rechts') };
 
         function panelBauen() {
@@ -623,6 +630,7 @@
             if (x.typ === 'verlauf') farbWahl(panel, t('tacho_gestalten.farbe2', 'Zweite Farbe'), x.farbe2, function (h) { aendern('farbe2', h); });
             if (x.schrift) wahlKnoepfe(panel, t('tacho_gestalten.schrift_titel', 'Schrift'), R.SCHRIFTEN, x.schrift, SCHRIFT_N, function (w) { aendern('schrift', w); });
             if (x.ausrichtung) wahlKnoepfe(panel, t('tacho_gestalten.ausrichtung', 'Ausrichtung'), R.AUSRICHTUNGEN, x.ausrichtung, AUS_N, function (w) { aendern('ausrichtung', w); });
+            if (x.typ === 'verbrauch') wahlKnoepfe(panel, t('tacho_gestalten.vb_titel', 'Verbrauch zeigen'), R.VERBRAUCH_ARTEN, x.art, ART_N, function (w) { aendern('art', w); });
             if (x.typ === 'ring' || x.typ === 'linie') schieber(panel, t('tacho_gestalten.dicke', 'Dicke'), 1, 60, 1, x.dicke, function (v) { aendern('dicke', v); });
             if (x.typ === 'flaeche') schieber(panel, t('tacho_gestalten.ecken', 'Runde Ecken (%)'), 0, 100, 5, x.ecken, function (v) { aendern('ecken', v); });
             if (x.typ === 'app') appPanel(x);

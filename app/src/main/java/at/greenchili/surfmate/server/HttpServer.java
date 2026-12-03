@@ -1006,6 +1006,11 @@ public class HttpServer {
                 if (!serveStaticFile(out, "local/fehler-melden.html")) {
                     HttpResponse.sendError(out, 404, "fehler-melden.html not found");
                 }
+            } else if (pathOnly.equals("/support-paket.html")) {
+                // 0.1.43.28 Support-Paket (Daten nur über /api/support/paket, dort die Rechte)
+                if (!serveStaticFile(out, "local/support-paket.html")) {
+                    HttpResponse.sendError(out, 404, "support-paket.html not found");
+                }
             } else if (pathOnly.equals("/auto-funktionen.html")) {
                 // 0.1.38.10 Hilfe „Was geht bei meinem Auto“ (nur Anzeige, Modell und Firmware kommen aus /api/rueckmeldung/fehler)
                 if (!serveStaticFile(out, "local/auto-funktionen.html")) {
@@ -1575,6 +1580,11 @@ public class HttpServer {
 
         // System API: daemons/tunnels on-off and the Tailscale node (web replacement for
         // the head-unit-only Daemons screen). Unknown /api/system/* paths fall through.
+        // 0.1.43.28 „Alles verbinden“: Bündel aus Einmal-Codes (vor dem allgemeinen /api/kopplung/-Zweig)
+        if (path.startsWith(KopplungsBuendelApiHandler.BASIS)
+                && KopplungsBuendelApiHandler.handle(method, path, body, out)) {
+            return true;
+        }
         // Einstellungs-Schema, Kopplung, Planer-Kennung (Vertrag EINSTELLUNGEN_SCHEMA.md)
         if ((path.startsWith("/api/einstellungen") || path.startsWith("/api/kopplung/")
                 || path.startsWith("/api/kopplungen") || path.startsWith("/api/sitzung/")
@@ -1702,6 +1712,11 @@ public class HttpServer {
         // 0.1.31 „Fehler melden“ und einmalige Frage zum Mitzählen
         if (path.startsWith("/api/rueckmeldung/")
                 && RueckmeldungApiHandler.handle(method, path, body, out)) {
+            return true;
+        }
+        // 0.1.43.28 Support-Paket: bewusst freigeben, kein Upload; Kopplungen nie, Web-Sitzung nur mit Recht „support“
+        if (path.startsWith("/api/support/paket")
+                && SupportPaketApiHandler.handle(method, path, body, out)) {
             return true;
         }
         // H10 „Was ist neu“ + Firmware-Hinweis, H7 Monatsbericht

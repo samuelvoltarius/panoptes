@@ -75,6 +75,11 @@ public final class LogUploader {
         return sb.toString();
     }
 
+    /** 0.1.43.28 Support-Paket: dieselbe Schwärzung für einzelne Zeilen (nur lokal, kein Netz). */
+    public static String schwaerzen(String zeile) {
+        return redact(zeile);
+    }
+
     /**
      * Read a bounded local tail and apply the same secret redaction used by
      * support uploads. This performs no upload and opens no network client.

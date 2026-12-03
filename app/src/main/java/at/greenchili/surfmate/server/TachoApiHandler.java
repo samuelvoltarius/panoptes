@@ -39,6 +39,10 @@ import java.net.URLDecoder;
  *       {@code POST /api/tacho/sicht/tester} {@code {an}} (gerätegebunden, startet die Probe),
  *       {@code POST /api/tacho/sicht/hinweis} (einmaliger „pausiert“-Hinweis gesehen) – 0.1.43.20 Kohorten-Gate und Pflichtfrage
  *       „Warnleuchten und Tempo sichtbar?“ ({@link at.greenchili.surfmate.tacho.TachoSicht}); nein/Frist → 18 → 0.</li>
+ *   <li>{@code GET/PUT /api/tacho/abschnitte} {@code {links, mitte, rechts, waehlen}} – 0.1.43.28 „3 Abschnitte“
+ *       ({@link at.greenchili.surfmate.tacho.TachoAbschnitte}); speichern nur im Stand.</li>
+ *   <li>{@code GET/PUT /api/tacho/optionen} – 0.1.43.28 Warnhervorhebung je Warnung, Tacho am Mittelbildschirm (Standard aus),
+ *       Kartenstil auto/tag/nacht ({@link at.greenchili.surfmate.tacho.TachoOptionen}); {@code POST /api/tacho/mitte/oeffnen}.</li>
  *   <li>{@code PUT  /api/tacho/navi/warnleuchten} {@code {frei: ja|nein, paket}} – Antwort nach
  *       der Probe oder paketbezogener Widerruf.</li>
  * </ul>
@@ -269,6 +273,67 @@ public final class TachoApiHandler {
             HttpResponse.sendJson(out, ok ? 200 : 500, new JSONObject().put("ok", ok)
                     .put("grund", ok ? "" : "nicht_gespeichert").put("eigen", e.eigen)
                     .put("warnungen", new org.json.JSONArray(e.warnungen)).toString());
+            return true;
+        }
+        // 0.1.43.28 (Punkt 3) „3 Abschnitte“: lesen jederzeit; speichern nur im Stand und nur geprueft (TachoAbschnitte).
+        if (p.equals("/api/tacho/abschnitte") && method.equals("GET")) {
+            at.greenchili.surfmate.tacho.TachoAbschnitte.Wahl w = at.greenchili.surfmate.tacho.TachoAbschnitte.aktuell();
+            HttpResponse.sendJson(out, new JSONObject().put("ok", true)
+                    .put("gespeichert", at.greenchili.surfmate.tacho.TachoAbschnitte.gespeichert() != null)
+                    .put("wahl", w.json())
+                    .put("liste", new org.json.JSONArray(at.greenchili.surfmate.tacho.TachoAbschnitte.WAHL))
+                    .put("gewaehlt", at.greenchili.surfmate.tacho.TachoAbschnitte.NAME.equals(TachoAnsicht.design()))
+                    .put("imStand", bewegungsGrund() == null).toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/abschnitte") && (method.equals("PUT") || method.equals("POST"))) {
+            String bewegung = bewegungsGrund();
+            if (bewegung != null) {
+                HttpResponse.sendJson(out, 409, new JSONObject().put("ok", false)
+                        .put("grund", "nur_im_stand").put("detail", bewegung).toString());
+                return true;
+            }
+            at.greenchili.surfmate.tacho.TachoAbschnitte.Wahl w = at.greenchili.surfmate.tacho.TachoAbschnitte.pruefen(in);
+            boolean ok = at.greenchili.surfmate.tacho.TachoAbschnitte.speichern(w);
+            if (ok && in.optBoolean("waehlen", false)) ok = TachoAnsicht.setzeDesign(at.greenchili.surfmate.tacho.TachoAbschnitte.NAME);
+            HttpResponse.sendJson(out, ok ? 200 : 500, new JSONObject().put("ok", ok)
+                    .put("grund", ok ? "" : "nicht_gespeichert").put("wahl", w.json())
+                    .put("warnungen", new org.json.JSONArray(w.warnungen)).toString());
+            return true;
+        }
+        // 0.1.43.28 (Punkte 2, 4, 5b): Warnungen je abschaltbar, Tacho am Mittelbildschirm (Standard aus), Kartenstil.
+        if (p.equals("/api/tacho/optionen") && method.equals("GET")) {
+            HttpResponse.sendJson(out, at.greenchili.surfmate.tacho.TachoOptionen.jetzt().json().put("ok", true).toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/optionen") && (method.equals("PUT") || method.equals("POST"))) {
+            boolean ok = at.greenchili.surfmate.tacho.TachoOptionen.speichern(in);
+            HttpResponse.sendJson(out, ok ? 200 : 400, at.greenchili.surfmate.tacho.TachoOptionen.jetzt().json()
+                    .put("ok", ok).put("grund", ok ? "" : "ungueltig").toString());
+            return true;
+        }
+        // 0.1.43.28 (DashCast Nr. 6) HUD-Pfeile: inoffiziell, Standard aus; Gate (DiLink 3, Kohorte) prueft der Kern.
+        if (p.equals("/api/tacho/hud") && method.equals("GET")) {
+            HttpResponse.sendJson(out, at.greenchili.surfmate.tacho.oem.HudPfeile.stand().put("ok", true).toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/hud") && (method.equals("PUT") || method.equals("POST"))) {
+            Object an = in.opt("an");
+            if (!(an instanceof Boolean) || ((Boolean) an && !in.optBoolean("risikoVerstanden", false))) {
+                HttpResponse.sendJson(out, 400, "{\"ok\":false,\"grund\":\"risiko_bestaetigen\"}");
+                return true;
+            }
+            java.util.Map<String, Object> w = new java.util.HashMap<>();
+            w.put(at.greenchili.surfmate.tacho.oem.HudPfeile.SCHALTER, an);
+            boolean ok = at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("navMap", w);
+            if (!(Boolean) an) at.greenchili.surfmate.tacho.oem.HudPfeile.notAus("schalter_aus");
+            HttpResponse.sendJson(out, ok ? 200 : 500, at.greenchili.surfmate.tacho.oem.HudPfeile.stand().put("ok", ok).toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/mitte/oeffnen") && method.equals("POST")) {
+            String grund = at.greenchili.surfmate.tacho.TachoMitte.oeffnen();
+            HttpResponse.sendJson(out, grund == null ? 200 : ("aus".equals(grund) ? 409 : 500), new JSONObject()
+                    .put("ok", grund == null).put("grund", grund == null ? "" : grund).toString());
             return true;
         }
         if (p.equals("/api/tacho/dilink5-abnahme") && method.equals("GET")) {

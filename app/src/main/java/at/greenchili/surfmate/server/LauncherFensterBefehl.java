@@ -97,6 +97,11 @@ final class LauncherFensterBefehl {
      * 409 {@code fahrt} außerhalb des Stands, 429 beim Ratenlimit.
      */
     static Object[] ausfuehren(String body, long jetzt) {
+        return ausfuehren(body, jetzt, "launcher.fenster.");
+    }
+
+    /** 0.1.43.28: dieselben Regeln für die Handy-App ({@code aktion:"fenster"}), eigenes Kennwort im Befehls-Log. */
+    static Object[] ausfuehren(String body, long jetzt, String log) {
         String fenster = "", ziel = "";
         try {
             JSONObject b = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
@@ -112,7 +117,7 @@ final class LauncherFensterBefehl {
                 return new Object[]{400, o.put("grund", "aktion")};
             }
             o.put("fenster", fenster).put("ziel", ziel);
-            String name = "launcher.fenster." + fenster + "." + ziel;
+            String name = log + fenster + "." + ziel;
             Auto a = auto;
             if (!imStand(a.gang(), a.zuendungAn(), a.tempo())) {
                 BefehlsLog.grund("fahrt");

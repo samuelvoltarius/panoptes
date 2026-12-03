@@ -54,6 +54,10 @@ public final class BefehlsLog {
             "aufsperren", "zusperren", "klima_an", "klima_aus", "sitzheizung", "akku_heizen", "heizen_stoppen",
             "wallbox", "route", "route_stand", "plan_vorschau", "plan_vorschau_stand", "update_starten", "tiermodus", "tiermodus_stand",
             "vorheizen_entfrosten")));
+    /** 0.1.43.28: Aktionen von {@code POST /api/ha/v1/aktion} (Home Assistant), nur diese Namen, nie Werte. */
+    static final Set<String> HA_AKTIONEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "waechter", "ruhezeit", "camping", "camping_rueckmeldung", "ziel", "regel",
+            "preheat_defrost", "preheat_defrost_off")));
 
     /** Pfade, deren Schreibzugriffe immer zu {@link #PFLICHT} gehören. */
     static final String[] PFLICHT_PFADE = {
@@ -68,9 +72,11 @@ public final class BefehlsLog {
             "/api/tacho/auswahl",   // 0.1.37 „Was zeigt der Tacho?“
             "/api/tacho/groesse",   // 0.1.38.11 Größe im Fahrerdisplay
             "/api/tacho/eigen",   // 0.1.41 Tacho gestalten (ohne Inhalt)
+            "/api/tacho/abschnitte", "/api/tacho/optionen", "/api/tacho/mitte/", "/api/tacho/hud",   // 0.1.43.28 Tacho-Ausbau
             "/api/launcher/v1/layout",   // 0.1.38: Launcher-Layout (ohne Inhalt)
             "/api/launcher/v1/seitenblick",   // 0.1.41 LC: Seitenblick beim Blinken ein/aus
-            "/api/launcher/v1/fenster"};   // 0.1.44 D1: Fenster-Schnellknöpfe der Fahrzeug-Startseite
+            "/api/launcher/v1/fenster",   // 0.1.44 D1: Fenster-Schnellknöpfe der Fahrzeug-Startseite
+            "/api/support/paket"};   // 0.1.43.28 Support-Paket: Erstellen, Bild, Freigeben, Telegram, Löschen
 
     /** Gründe, die ein technischer Fehler sind (sonst gilt ok:false als Ablehnung). */
     static final Set<String> FEHLER_GRUENDE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -337,11 +343,13 @@ public final class BefehlsLog {
     /** Nur Erlaubtes aus dem Rumpf: Aktion, Ziel-Kopplung, Rechte-Namen, Namen geänderter Einstellungen. */
     static void ausRumpf(Anfrage r, String pfad, String body) {
         boolean aktion = pfad.equals("/api/handy/v1/aktion");
-        boolean rechte = pfad.equals("/api/kopplung/rechte");
+        boolean haAktion = pfad.equals("/api/ha/v1/aktion");
+        // 0.1.43.28: Besitzer-Handy setzt Rechte eines anderen Geräts – gleiche Felder (Ziel + Rechte-Namen) ins Log
+        boolean rechte = pfad.equals("/api/kopplung/rechte") || pfad.equals(BesitzerApiHandler.GERAET_RECHTE);
         boolean widerruf = pfad.equals("/api/kopplung/widerrufen");
         boolean anfrage = pfad.startsWith("/api/kopplung/anfrage/") && pfad.endsWith("/erlauben");
         boolean einstellungen = pfad.equals("/api/einstellungen");
-        if (!(aktion || rechte || widerruf || anfrage || einstellungen) || body == null || body.isEmpty()) return;
+        if (!(aktion || haAktion || rechte || widerruf || anfrage || einstellungen) || body == null || body.isEmpty()) return;
         JSONObject b;
         try {
             b = new JSONObject(body);
@@ -351,6 +359,10 @@ public final class BefehlsLog {
         if (aktion) {
             String a = b.optString("aktion", "");
             r.aktion = AKTIONEN.contains(a) ? a : "unbekannt";
+        }
+        if (haAktion) {
+            String a = b.optString("aktion", "");
+            r.aktion = HA_AKTIONEN.contains(a) ? a : "unbekannt";
         }
         if (rechte || widerruf) {
             String id = b.optString("id", "");

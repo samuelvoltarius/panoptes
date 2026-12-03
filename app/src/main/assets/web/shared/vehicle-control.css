@@ -723,6 +723,10 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     -webkit-transition: all .15s; transition: all .15s;
 }
 .vc-tile svg { width: 22px; height: 22px; margin-bottom: 2px; }
+/* 0.1.43.28: versteckte Kacheln bleiben versteckt (inline-flex schlägt sonst [hidden]); Rückmeldung Vorheizen + Entfrosten */
+.vc-tile[hidden], .vc-pd-hinweis[hidden] { display: none !important; }
+.vc-pd-hinweis { -webkit-flex-basis: 100%; flex-basis: 100%; text-align: center; font-size: 12px; margin: 2px 4px 6px; color: var(--vc-text-secondary, inherit); }
+.vc-pd-hinweis.vc-pd-fehler { color: #f87171; }
 .vc-tile span { font-size: 10px; font-weight: 600; letter-spacing: 0; color: inherit; }
 .vc-tile:hover { color: var(--vc-text-primary); background: var(--vc-tile-bg-hover); }
 .vc-tile:active { -webkit-transform: scale(.9); transform: scale(.9); }

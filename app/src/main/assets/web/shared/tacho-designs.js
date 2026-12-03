@@ -23,6 +23,8 @@
 
     var DESIGNS = ['klar', 'sport', 'nacht', 'horizont', 'route'];
     var EIGEN = 'eigen';   // 0.1.41 „Tacho gestalten“, Daten in d.eigen (geprüft wie TachoEigen.java)
+    // 0.1.43.28 (Punkt 3) „3 Abschnitte“: wird zu einem Design der Version 2 (wie TachoAbschnitte.java)
+    var ABSCHNITTE = 'abschnitte';
     var TAU = Math.PI * 2;
     var COND = "'Roboto Condensed','sans-serif-condensed','Arial Narrow','Helvetica Neue',sans-serif";
     var SANS = "'Roboto','sans-serif',Arial,sans-serif";
@@ -62,7 +64,7 @@
         var s = String(Math.round(n));
         return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
-    function design(d) { return DESIGNS.indexOf(d) >= 0 || d === EIGEN ? d : 'klar'; }
+    function design(d) { return DESIGNS.indexOf(d) >= 0 || d === EIGEN || d === ABSCHNITTE ? d : 'klar'; }
 
     // 0.1.42 (T2 Tacho-Galerie): weitere Designs melden sich aus tacho-galerie.js an (eigene Datei, eigene Zeichnung).
     // Filter der Galerie: analog, digital, navi, ruhig.
@@ -661,7 +663,10 @@
         SCHLEIER_KARTE: 0.35,
         TEMPO_MIN_HOEHE: 90,
         TEMPO_MIN_BREITE: 150,
-        TYPEN: ['rund', 'zahl', 'balken', 'gang', 'navi', 'uhr', 'karte', 'app', 'ring', 'linie', 'flaeche', 'verlauf'],
+        TYPEN: ['rund', 'zahl', 'balken', 'gang', 'navi', 'uhr', 'karte', 'app', 'ring', 'linie', 'flaeche', 'verlauf',
+            'reifen', 'verbrauch', 'limit', 'medien'],
+        // 0.1.43.28: neue Werte (Reifendruck, Verbrauch, Tempolimit, Medien), gleiche Regeln wie TachoFrei.java
+        VERBRAUCH_ARTEN: ['beide', 'fahrt', 'gleitend'],
         FORMEN: ['ring', 'linie', 'flaeche', 'verlauf'],
         RUND_WERTE: ['tempo', 'leistung', 'akku'],
         ZAHL_WERTE: ['tempo', 'leistung', 'akku', 'reichweite', 'aussen', 'kmstand'],
@@ -984,8 +989,12 @@
         } else if (typ === 'zahl' || typ === 'gang' || typ === 'uhr') {
             e.schrift = liste2(r.schrift, E.SCHRIFTEN, 'schmal');
             e.ausrichtung = liste2(r.ausrichtung, E.AUSRICHTUNGEN, 'mitte');
-        } else if (typ === 'navi') {
+        } else if (typ === 'navi' || typ === 'reifen' || typ === 'limit') {
             e.schrift = liste2(r.schrift, E.SCHRIFTEN, 'schmal');
+        } else if (typ === 'medien' || typ === 'verbrauch') {
+            e.schrift = liste2(r.schrift, E.SCHRIFTEN, 'schmal');
+            e.ausrichtung = liste2(r.ausrichtung, E.AUSRICHTUNGEN, 'mitte');
+            if (typ === 'verbrauch') e.art = liste2(r.art, E.VERBRAUCH_ARTEN, 'beide');
         } else if (typ === 'karte') {
             e.blick = liste2(r.blick, E.KARTE_BLICKE, 'fahrt');
             e.rahmen = klemme(ganz(r, 'rahmen', 4), 0, E.KARTE_MAX_RAHMEN);
@@ -1404,6 +1413,221 @@
         c.restore();
     }
 
+
+    // ------------------------------------------------------------ 0.1.43.28 neue Werte und Warnhervorhebung
+
+    /** Kurze Wörter im Bild (Sprache der Seite, sonst Deutsch). Nur Beschriftung, keine Werte. */
+    var WORTE = {
+        de: { fahrt: 'Fahrt', gleitend: 'Ø 10 km', auto: 'Ø gesamt', reifen: 'Reifendruck prüfen', akku: 'Akku unter 15 %', tempo: 'Tempo über Limit', medien: 'Keine Wiedergabe' },
+        en: { fahrt: 'Trip', gleitend: 'Ø 10 km', auto: 'Ø total', reifen: 'Check tyre pressure', akku: 'Battery below 15 %', tempo: 'Speed above limit', medien: 'Nothing playing' },
+        fr: { fahrt: 'Trajet', gleitend: 'Ø 10 km', auto: 'Ø total', reifen: 'Vérifier la pression', akku: 'Batterie sous 15 %', tempo: 'Vitesse au-dessus de la limite', medien: 'Aucune lecture' },
+        it: { fahrt: 'Viaggio', gleitend: 'Ø 10 km', auto: 'Ø totale', reifen: 'Controllare pressione', akku: 'Batteria sotto 15 %', tempo: 'Velocità oltre il limite', medien: 'Nessuna riproduzione' },
+        nl: { fahrt: 'Rit', gleitend: 'Ø 10 km', auto: 'Ø totaal', reifen: 'Bandenspanning controleren', akku: 'Accu onder 15 %', tempo: 'Snelheid boven limiet', medien: 'Niets speelt' }
+    };
+    function wort(k) {
+        var l = String((document.documentElement && document.documentElement.lang) || navigator.language || 'de').slice(0, 2).toLowerCase();
+        var t = WORTE[l] || WORTE.de;
+        return t[k] || WORTE.de[k] || '';
+    }
+    function komma(v) {
+        var l = String(navigator.language || 'de').slice(0, 2).toLowerCase();
+        var s = (Math.round(v * 10) / 10).toFixed(1);
+        return l === 'en' ? s : s.replace('.', ',');
+    }
+
+    /** Warnfarbe mit dem besseren Kontrast zur Fläche dahinter (hell bernstein oder dunkel braun). Nie blinkend. */
+    var WARN_HELL = '#FFB300', WARN_DUNKEL = '#7A3B00';
+    function warnFarbe(hinten) { return minKontrast(WARN_HELL, hinten) >= minKontrast(WARN_DUNKEL, hinten) ? WARN_HELL : WARN_DUNKEL; }
+
+    /** Warnt das Element gerade? (Kern liefert d.warn mit 10 s Hysterese.) */
+    function warntElement(e, d) {
+        var w = d.warn;
+        if (!w) return false;
+        if (e.typ === 'reifen') return !!w.reifen;
+        if (e.typ === 'limit') return !!w.tempo;
+        if (e.wert === 'tempo') return !!w.tempo;
+        if (e.wert === 'akku') return !!w.akku;
+        return false;
+    }
+
+    /** Ruhiges Warnzeichen (Dreieck mit Ausrufezeichen) oben rechts am Element. */
+    function warnZeichen(c, e, farbe, grund) {
+        var g = clamp(Math.min(e.b, e.h) * 0.2, 18, 56), x = e.x + e.b - g * 1.05, y = e.y + g * 0.08;
+        c.save();
+        c.beginPath();
+        c.moveTo(x + g / 2, y); c.lineTo(x + g, y + g * 0.9); c.lineTo(x, y + g * 0.9); c.closePath();
+        c.fillStyle = farbe; c.fill();
+        c.restore();
+        text(c, '!', x + g / 2, y + g * 0.56, g * 0.62, grund, { gewicht: '700', familie: SANS });
+    }
+
+    /** Text auf eine Breite kürzen (mit …). */
+    function passend(c, s, b) {
+        if (c.measureText(s).width <= b) return s;
+        var t = s;
+        while (t.length > 1 && c.measureText(t + '…').width > b) t = t.slice(0, -1);
+        return t + '…';
+    }
+
+    function reifenZeichnen(c, e, d, warn, wf) {
+        var r = d.reifen, w = d.warn || {}, fam = schriftFam(e.schrift);
+        var bx = e.x + e.b * 0.36, bw = e.b * 0.28, by = e.y + e.h * 0.14, bh = e.h * 0.72;
+        c.save();
+        c.globalAlpha = 0.35; c.strokeStyle = e.farbe; c.lineWidth = Math.max(2, e.b * 0.012);
+        rund(c, bx, by, bw, bh, bw * 0.3); c.stroke();
+        c.restore();
+        var px = Math.min(e.h * 0.15, e.b * 0.13);
+        text(c, 'bar', e.x + e.b / 2, e.y + e.h * 0.07, px * 0.5, e.farbe, { gewicht: '600', familie: fam });
+        var pos = [[0.17, 0.3], [0.83, 0.3], [0.17, 0.74], [0.83, 0.74]];
+        for (var i = 0; i < 4; i++) {
+            var v = r && zahl(r[i]) ? r[i] : null;
+            var tief = warn && w.raeder && w.raeder[i];
+            var f = tief ? wf : e.farbe;
+            text(c, v === null ? '–' : komma(v), e.x + e.b * pos[i][0], e.y + e.h * pos[i][1], px, f, { gewicht: '700', familie: fam });
+            // Rad als kleiner Balken an der Draufsicht
+            c.save(); c.globalAlpha = tief ? 1 : 0.5; c.fillStyle = f;
+            c.fillRect(i % 2 === 0 ? bx - bw * 0.14 : bx + bw * 1.0, by + (i < 2 ? bh * 0.12 : bh * 0.68), bw * 0.14, bh * 0.2);
+            c.restore();
+        }
+    }
+
+    function verbrauchZeichnen(c, e, d) {
+        var v = d.verbrauch || {}, fam = schriftFam(e.schrift);
+        var fahrt = zahl(v.fahrt) ? v.fahrt : null, gl = zahl(v.gleitend) ? v.gleitend : null, au = zahl(v.auto) ? v.auto : null;
+        var haupt, hauptWort, neben = null, nebenWort = '';
+        if (e.art === 'fahrt') { haupt = fahrt; hauptWort = wort('fahrt'); }
+        else if (e.art === 'gleitend') { haupt = gl !== null ? gl : au; hauptWort = wort(gl !== null ? 'gleitend' : 'auto'); }
+        else {
+            haupt = fahrt; hauptWort = wort('fahrt');
+            neben = gl !== null ? gl : au; nebenWort = wort(gl !== null ? 'gleitend' : 'auto');
+            if (haupt === null && neben !== null) { haupt = neben; hauptWort = nebenWort; neben = null; }
+        }
+        var obenH = e.art === 'beide' ? e.h * 0.62 : e.h * 0.8;
+        text(c, hauptWort, e.x + e.b / 2, e.y + e.h * 0.08, Math.min(e.h * 0.1, e.b * 0.09), e.farbe, { gewicht: '600', familie: fam });
+        textBox(c, haupt === null ? '–' : komma(haupt), 'kWh/100 km', e.x, e.y + e.h * 0.14, e.b, obenH * 0.8, e.farbe, fam, e.ausrichtung);
+        if (e.art === 'beide') {
+            text(c, nebenWort + '  ' + (neben === null ? '–' : komma(neben)), e.x + e.b / 2, e.y + e.h * 0.86,
+                Math.min(e.h * 0.12, e.b * 0.1), e.farbe, { gewicht: '600', familie: fam });
+        }
+    }
+
+    function limitZeichnen(c, e, d, warn, wf) {
+        var cx = e.x + e.b / 2, cy = e.y + e.h / 2, r = Math.min(e.b, e.h) / 2 * 0.92, fam = schriftFam(e.schrift);
+        if (!zahl(d.limit)) {
+            // Ohne belegtes Limit: nur ein leiser Rahmen, nichts vortäuschen.
+            c.save(); c.globalAlpha = 0.3; c.strokeStyle = e.farbe; c.lineWidth = r * 0.14;
+            c.beginPath(); c.arc(cx, cy, r * 0.93, 0, TAU); c.stroke(); c.restore();
+            text(c, '–', cx, cy, r * 0.7, e.farbe, { gewicht: '700', familie: fam });
+            return;
+        }
+        c.save();
+        c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fillStyle = '#FFFFFF'; c.fill();
+        c.lineWidth = r * 0.17; c.strokeStyle = '#C8102E';
+        c.beginPath(); c.arc(cx, cy, r * 0.915, 0, TAU); c.stroke();
+        if (warn) { c.lineWidth = r * 0.06; c.strokeStyle = wf; c.beginPath(); c.arc(cx, cy, r * 1.0, 0, TAU); c.stroke(); }
+        c.restore();
+        var s = String(Math.round(d.limit));
+        text(c, s, cx, cy + r * 0.04, r * (s.length > 2 ? 0.72 : 0.92), '#000000', { gewicht: '700', familie: fam });
+    }
+
+    function medienZeichnen(c, e, d) {
+        var m = d.medien, fam = schriftFam(e.schrift), aus = e.ausrichtung;
+        var x = aus === 'links' ? e.x : aus === 'rechts' ? e.x + e.b : e.x + e.b / 2, al = aus === 'links' ? 'left' : aus === 'rechts' ? 'right' : 'center';
+        var px = Math.min(e.h * 0.3, e.b * 0.12);
+        if (!m || !m.titel) {
+            c.save(); c.globalAlpha = 0.6;
+            text(c, '♪  ' + wort('medien'), x, e.y + e.h / 2, px * 0.7, e.farbe, { ausrichtung: al, gewicht: '600', familie: fam });
+            c.restore();
+            return;
+        }
+        c.font = '700 ' + Math.round(px) + 'px ' + fam;
+        var t = passend(c, '♪ ' + m.titel, e.b);
+        text(c, t, x, e.y + e.h * (m.interpret ? 0.34 : 0.5), px, e.farbe, { ausrichtung: al, gewicht: '700', familie: fam });
+        if (m.interpret) {
+            c.font = '500 ' + Math.round(px * 0.8) + 'px ' + fam;
+            var i = passend(c, m.interpret, e.b);
+            text(c, i, x, e.y + e.h * 0.72, px * 0.8, e.farbe, { ausrichtung: al, gewicht: '500', familie: fam });
+        }
+    }
+
+    /** Eine ruhige Hinweiszeile unten, nur bei aktiver Warnung (Kern, Hysterese 10 s). */
+    function hinweisZeile(c, d, hg) {
+        var k = d.warn && d.warn.hinweis;
+        if (!k) return;
+        var h = 38, y = E.HOEHE - h, grund = hg.farbe;
+        c.save(); c.globalAlpha = 0.92; c.fillStyle = grund; c.fillRect(0, y, E.BREITE, h); c.restore();
+        var wf = warnFarbe([grund]);
+        text(c, '⚠  ' + wort(k), E.BREITE / 2, y + h / 2, 26, wf, { gewicht: '700', familie: COND });
+    }
+
+    /** Element mit Warnfarbe zeichnen: Farbe (und Akzent) statisch ersetzt, dazu das Zeichen. */
+    function mitWarnung(e, wf) {
+        var k = {};
+        for (var s in e) if (e.hasOwnProperty(s)) k[s] = e[s];
+        k.farbe = wf;
+        if (k.akzent) k.akzent = wf;
+        return k;
+    }
+
+    // ------------------------------------------------------------ 0.1.43.28 „3 Abschnitte“ (wie TachoAbschnitte.java)
+
+    var AB = {
+        PLAETZE: ['links', 'mitte', 'rechts'],
+        WAHL: ['tempo', 'karte', 'navi', 'medien', 'reifen', 'verbrauch', 'uhr'],
+        STANDARD: ['navi', 'tempo', 'reifen'],
+        X: [12, 342, 672], Y: 12, B: 316, H: 426, HG: '#0B1117', KARTE_HG: '#16212C'
+    };
+
+    /** Eingabe {links, mitte, rechts} prüfen. Ergebnis { wahl: {links, mitte, rechts}, warnungen }. */
+    function abschnittePruefen(roh) {
+        var warn = [], w = [], i;
+        for (i = 0; i < 3; i++) {
+            var v = roh && typeof roh[AB.PLAETZE[i]] === 'string' ? roh[AB.PLAETZE[i]].trim().toLowerCase() : '';
+            if (AB.WAHL.indexOf(v) >= 0) { w.push(v); continue; }
+            w.push(AB.STANDARD[i]);
+            if (roh && roh.hasOwnProperty(AB.PLAETZE[i]) && warn.indexOf('unbekannt') < 0) warn.push('unbekannt');
+        }
+        var tempo = false, karte = false;
+        for (i = 0; i < 3; i++) {
+            if (w[i] === 'tempo') {
+                if (tempo) { w[i] = 'uhr'; if (warn.indexOf('tempo_einmal') < 0) warn.push('tempo_einmal'); }
+                tempo = true;
+            } else if (w[i] === 'karte') {
+                if (karte) { w[i] = 'navi'; if (warn.indexOf('karte_einmal') < 0) warn.push('karte_einmal'); }
+                karte = true;
+            }
+        }
+        if (!tempo) { w[1] = 'tempo'; warn.push('tempo_mitte'); }
+        return { wahl: { links: w[0], mitte: w[1], rechts: w[2] }, warnungen: warn };
+    }
+
+    /** Wahl → Design Version 2 (ungeprüft; pruefeFrei folgt). */
+    function abschnitteFrei(wahl) {
+        var el = [], i;
+        function e(typ, x, y, b, h) { return { typ: typ, x: x, y: y, b: b, h: h, farbe: '#FFFFFF' }; }
+        for (i = 0; i < 3; i++) el.push({ typ: 'flaeche', x: AB.X[i], y: AB.Y, b: AB.B, h: AB.H, farbe: AB.KARTE_HG, ecken: 8 });
+        for (i = 0; i < 3; i++) {
+            var bx = AB.X[i], Y = AB.Y, was = wahl[AB.PLAETZE[i]], x;
+            if (was === 'tempo') {
+                x = e('rund', bx + 8, Y + 20, 300, 300); x.wert = 'tempo'; x.form = 'ring'; x.akzent = '#B5F23D'; el.push(x);
+                el.push(e('gang', bx + 58, Y + 330, 200, 80));
+            } else if (was === 'karte') {
+                x = e('karte', bx + 6, Y + 6, 304, 414); x.blick = 'fahrt'; x.rahmen = 0; x.akzent = '#35D0E6'; el.push(x);
+            } else if (was === 'navi') el.push(e('navi', bx + 18, Y + 60, 280, 300));
+            else if (was === 'medien') el.push(e('medien', bx + 16, Y + 120, 284, 190));
+            else if (was === 'reifen') el.push(e('reifen', bx + 18, Y + 40, 280, 346));
+            else if (was === 'verbrauch') { x = e('verbrauch', bx + 16, Y + 80, 284, 266); x.art = 'beide'; el.push(x); }
+            else {
+                el.push(e('uhr', bx + 16, Y + 60, 284, 150));
+                x = e('zahl', bx + 16, Y + 230, 284, 120); x.wert = 'reichweite'; el.push(x);
+            }
+        }
+        return { format: E.FORMAT, version: E.VERSION_FREI, basis: 'klar', hintergrund: { art: 'farbe', farbe: AB.HG }, elemente: el };
+    }
+
+    /** Fertig geprüftes Design zu einer Wahl (für Vorschau und Seite). */
+    function abschnitteDesign(roh) { return pruefeFrei(abschnitteFrei(abschnittePruefen(roh).wahl)).eigen; }
+
     function elementZeichnen(c, e, d, jetzt) {
         var fam = schriftFam(e.schrift);
         switch (e.typ) {
@@ -1423,6 +1647,10 @@
                 return;
             }
             case 'karte': karteZeichnen(c, e, d); return;
+            case 'reifen': reifenZeichnen(c, e, d, !!(d.warn && d.warn.reifen), e.farbe); return;
+            case 'verbrauch': verbrauchZeichnen(c, e, d); return;
+            case 'limit': limitZeichnen(c, e, d, !!(d.warn && d.warn.tempo), e.farbe); return;
+            case 'medien': medienZeichnen(c, e, d); return;
             case 'ring': {
                 var r = Math.max(1, Math.min(e.b, e.h) / 2 - e.dicke / 2);
                 c.save(); c.strokeStyle = e.farbe; c.lineWidth = e.dicke;
@@ -1489,8 +1717,18 @@
                     c.restore();
                 }
             }
+            // 0.1.43.28 (Punkt 2): statische Warnfarbe + Zeichen, nie blinkend. Reifen färbt nur die betroffenen Räder.
+            if (infoTyp(el.typ) && warntElement(el, d)) {
+                var wf = warnFarbe(dahinter(e.elemente, i, e.hintergrund, !!e.bild));
+                if (el.typ === 'reifen') reifenZeichnen(c, el, d, true, wf);
+                else if (el.typ === 'limit') limitZeichnen(c, el, d, true, wf);
+                else elementZeichnen(c, mitWarnung(el, wf), d, jetzt);
+                warnZeichen(c, el, wf, dahinter(e.elemente, i, e.hintergrund, false)[0]);
+                continue;
+            }
             elementZeichnen(c, el, d, jetzt);
         }
+        hinweisZeile(c, d, e.hintergrund);
         c.restore();
     }
 
@@ -1531,12 +1769,14 @@
         // Einheit: 1 u = 1 % der Höhe, aber nie breiter als das Bild bei 2,2:1 trägt.
         var u = Math.min(h, w / 2.2) / 100;
         if (d.ansicht) {
-            var ath = dsg !== EIGEN ? THEMEN[dsg] : d.eigen && d.eigen.version === E.VERSION_FREI ? freiThema(d.eigen)
+            var ath = dsg === ABSCHNITTE ? freiThema(d.abschnitte || abschnitteDesign(null))
+                : dsg !== EIGEN ? THEMEN[dsg] : d.eigen && d.eigen.version === E.VERSION_FREI ? freiThema(d.eigen)
                 : eigenThema(d.eigen && d.eigen.farben ? d.eigen : standardEigen());
             zeichneAnsichtLeiste(c, w, h, u, ath, d, jetzt);
             return;
         }
         if (dsg === EIGEN && d.eigen && d.eigen.version === E.VERSION_FREI) { zeichneFrei(c, w, h, d.eigen, d, jetzt); return; }
+        if (dsg === ABSCHNITTE) { zeichneFrei(c, w, h, d.abschnitte || abschnitteDesign(null), d, jetzt); return; }
         if (dsg === EIGEN) { zeichneEigen(c, w, h, u, d.eigen, d, st, jetzt); return; }
         var th = THEMEN[dsg];
         if (EXTRA[dsg]) { EXTRA[dsg].zeichne(c, w, h, u, th, d, st, jetzt, HILFE); return; }
@@ -1628,7 +1868,8 @@
                 if (typeof d.karteBild.src === 'string' && d.karteBild.src.indexOf('data:image/') === 0) karteSrc = d.karteBild.src;
                 else d.karteBild.src = karteSrc;
             } else karteSrc = null;
-            var schl = ['kmh', 'kw', 'soc', 'reichweiteKm', 'gang', 'aussenC', 'kmStand', 'navi', 'karteQuelle', 'karteBild'];
+            var schl = ['kmh', 'kw', 'soc', 'reichweiteKm', 'gang', 'aussenC', 'kmStand', 'navi', 'karteQuelle', 'karteBild',
+                'reifen', 'verbrauch', 'limit', 'medien', 'warn'];
             for (var i = 0; i < schl.length; i++) {
                 var n = schl[i];
                 ziel[n] = d[n];
@@ -1664,6 +1905,8 @@
             design: function (dsg) { anz.design = ziel.design = design(dsg); neu = true; },
             /** 0.1.41 Live-Vorschau beim Gestalten: eigenes Design setzen (wird geprüft). */
             eigen: function (e) { anz.eigen = geprueft(e); anz.design = ziel.design = EIGEN; neu = true; },
+            /** 0.1.43.28 Vorschau „3 Abschnitte“: Wahl {links, mitte, rechts} setzen (wird geprüft). */
+            abschnitte: function (wahl) { anz.abschnitte = abschnitteDesign(wahl); anz.design = ziel.design = ABSCHNITTE; neu = true; },
             /** 0.1.42 Einhängestelle „Ansicht“ (T3): an = nur Leiste unten, Feld darüber frei. */
             ansicht: function (an) { anz.ansicht = !!an; neu = true; },
             /** Freies Feld {x, y, w, h} in CSS-Pixeln des Canvas (gilt, solange die Ansicht an ist). */
@@ -1691,6 +1934,9 @@
         }
         return {
             kmh: kmh, kw: kw, soc: 64, reichweiteKm: 287, gang: 'D', aussenC: 14, kmStand: 18342,
+            // 0.1.43.28: Beispielwerte der neuen Elemente (Warnungen nur mit ?warn=1 in tacho-ansicht.html)
+            reifen: [2.4, 2.4, 2.3, 2.4], verbrauch: { fahrt: 14.8, gleitend: 15.6, auto: 16.1 }, limit: 50,
+            medien: { titel: 'Morgenlicht', interpret: 'Die Grazer Band' },
             navi: { typ: 10, distanzM: dist, restM: 12400, restS: 900, richtung: 'NO', kurs: 35, skizze: sk },
             // Vorschau zeigt die Karte nur mit der Quelle, die auch im Auto gilt (T1)
             karteQuelle: window.PanoptesKartenquelle && typeof window.PanoptesKartenquelle.get === 'function'
@@ -1726,6 +1972,12 @@
         kontrast: kontrast,
         // 0.1.44 (E1) freier Editor
         pruefeFrei: pruefeFrei,
+        // 0.1.43.28 (Punkt 3) „3 Abschnitte“ (Regeln wie TachoAbschnitte.java)
+        ABSCHNITTE: ABSCHNITTE,
+        ABSCHNITTE_WAHL: AB.WAHL.slice(),
+        abschnittePruefen: abschnittePruefen,
+        abschnitteFrei: abschnitteFrei,
+        abschnitteDesign: abschnitteDesign,
         leerFrei: leerFrei,
         zuElementen: zuElementen,
         mischeHex: mischeHex,

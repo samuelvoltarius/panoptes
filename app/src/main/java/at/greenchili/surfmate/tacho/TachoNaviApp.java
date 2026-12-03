@@ -261,6 +261,8 @@ public final class TachoNaviApp {
      * der gewaehlten App ist danach aus. Freigaben bleiben. Jede Stufe laeuft, auch wenn eine vorige scheitert.
      */
     public static synchronized JSONObject tachoNormal() throws Exception {
+        // 0.1.43.28: Notknopf beendet auch die HUD-Pfeile (DashCast Nr. 6), vor allem anderen und ohne Ausnahme nach aussen.
+        try { at.greenchili.surfmate.tacho.oem.HudPfeile.notAus("tacho_normal"); } catch (Throwable ignored) { }
         probeBis = 0; probePaket = null; probeStartPaket = null;
         Map<String, Object> w = new HashMap<>();
         w.put("an", false);

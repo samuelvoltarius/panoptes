@@ -59,6 +59,6 @@ public class TachoGalerieE2eTest {
         // Seite prüft ohne Kern genauso
         String ges = lies("app/src/main/assets/web/shared/tacho-gestalten.js");
         assertTrue(ges.contains("o.format !== R.FORMAT || (o.version !== R.VERSION && o.version !== R.VERSION_FREI)) return null;"));
-        assertTrue(lies("app/src/main/assets/web/local/display.html").contains("tacho-gestalten.js?v=7"));
+        assertTrue(lies("app/src/main/assets/web/local/display.html").contains("tacho-gestalten.js?v=8"));
     }
 }

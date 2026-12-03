@@ -231,10 +231,14 @@ public class WebSitzungRechteTest {
                 {"zusperren", "zusperren"},
                 {"aufsperren", "aufsperren"}, {"auto_finden", "signal"}, {"licht", "signal"}, {"warnblinker", "signal"},
                 {"wallbox", "wallbox"}, {"route", "route"}, {"route_stand", "route"}, {"plan_vorschau", "route"},
-                {"plan_vorschau_stand", "route"}, {"update_starten", "update"}};
+                {"plan_vorschau_stand", "route"}, {"update_starten", "update"},
+                // 0.1.43.28 (03.12.): Komfort unter klima, Fenster eigenes Recht, Kofferraum wie Aufsperren, Ladegrenze laden
+                {"komfort", "klima"}, {"fenster", "fenster"}, {"kofferraum", "aufsperren"}, {"ladegrenze", "laden"}};
         assertEquals(erwartet.length, WebSitzungRechte.HANDY_AKTIONEN.size());
         for (String[] e : erwartet) assertEquals(e[0], e[1], WebSitzungRechte.fuerHandyAktion(e[0]));
-        assertNull(WebSitzungRechte.fuerHandyAktion("fenster"));
+        assertNull(WebSitzungRechte.fuerHandyAktion("hupe"));
+        // Fenster: in der Handy-App mit eigenem Recht, in der Web-Sitzung weiter nie
+        assertEquals(WebSitzungRechte.NIE, WebSitzungRechte.noetig("POST", "/api/vehicle/window"));
         assertNull(WebSitzungRechte.fuerHandyAktion(null));
         // Handy-App und Web-Sitzung: gleiche Rechte für dieselben Befehle
         assertEquals(WebSitzungRechte.fuerHandyAktion("zusperren"), WebSitzungRechte.noetig("POST", "/api/vehicle/lock"));

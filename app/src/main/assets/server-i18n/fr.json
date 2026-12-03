@@ -31,6 +31,7 @@
     "launcher_recht_fehlt": "Autorisation lanceur manquante – à activer dans Panoptes sous Appareils associés.",
     "route_recht_fehlt": "Autorisation itinéraire manquante – à activer dans Panoptes sous Appareils associés.",
     "geraete_recht_fehlt": "Autorisation appareils manquante – à activer dans Panoptes sous Appareils associés.",
+    "support_recht_fehlt": "Autorisation support manquante – à activer dans Panoptes sous Appareils associés.",
     "web_link_expired": "Ce lien a expiré. Veuillez l'ouvrir à nouveau dans l'application.",
     "invalid_request_with_detail": "La requête n’est pas valide : {0}",
     "bydcloud_not_configured": "Le compte BYD n'est pas configuré",
@@ -281,6 +282,11 @@
     "blitzer_titel": "Radar dans {0} m",
     "blitzer_tempo": "Limitation à {0} km/h",
     "kopplung_titel_ha": "Home Assistant « {0} » veut se connecter",
+    "buendel_titel": "Connexion depuis le PC : {0}",
+    "buendel_text": "Code de contrôle {0}. Autoriser seulement si le PC affiche le même nombre.",
+    "buendel_art_handy": "Téléphone",
+    "buendel_cockpit_planer": "Cockpit de ton compte planificateur",
+    "buendel_nur_lesen": "lecture seule",
     "hotspot_limit_title": "Limite de données du point d'accès atteinte",
     "hotspot_limit_body": "Le point d’accès a utilisé sa limite de {0} Mo et a été désactivé.",
     "test_title": "Notification de test",
@@ -977,6 +983,8 @@
       "aufsperren_ok": "🔓 *Déverrouillé* via le téléphone « {0} ».",
       "aufsperren_unbestaetigt": "🔓 Commande de déverrouillage envoyée via le téléphone « {0} » – la confirmation de la voiture manque.",
       "aufsperren_abgelehnt": "🔒 Déverrouillage via le téléphone « {0} » refusé ({1}).",
+      "kofferraum_ok": "🧳 *Coffre ouvert* via le téléphone « {0} ».",
+      "kofferraum_abgelehnt": "🧳 Ouverture du coffre via le téléphone « {0} » refusée ({1}).",
       "wallbox": "🔌 Borne pilotée depuis le téléphone « {0} » : {1}",
       "tiermodus_an": "🐾 Mode animal activé depuis le téléphone « {0} ».",
       "tiermodus_aus": "🐾 Mode animal désactivé depuis le téléphone « {0} ».",
@@ -1021,6 +1029,19 @@
     },
     "ereignis": {
       "gesichert": "Panoptes : événement de {0} enregistré (uniquement dans la voiture)."
+    },
+    "unfall": {
+      "vorab": "🚨 Panoptes : {0} le {1}\nLieu : {2}\nVitesse : {3} km/h\nLa vidéo suit.",
+      "video": "🎥 Panoptes : {0} le {1}",
+      "teil": "Partie {0}/{1} ({2}–{3} s)",
+      "teil_kern": "Partie {0}/{1} (autour du déclencheur, {2}–{3} s)",
+      "ort_unbekannt": "inconnu (pas de GPS)",
+      "art": {
+        "bremsen": "Freinage brusque",
+        "stoss": "Choc",
+        "schleudern": "Dérapage",
+        "ueberschlag": "Tonneau"
+      }
     },
     "menu": {
       "title": "🧭 *Que veux-tu faire ?*\nAppuie simplement sur un bouton.",
@@ -2713,7 +2734,11 @@
       },
       "ereignisTelegram": {
         "title": "Message Telegram en cas d’événement",
-        "help": "Seulement un court texte avec l’heure. Pas de vidéo, pas de lieu."
+        "help": "Seulement un court texte avec l’heure, sans vidéo ni lieu. S’applique seulement si « Envoyer tout de suite les clips d’accident à Telegram » est désactivé."
+      },
+      "unfallTelegram": {
+        "title": "Envoyer tout de suite les clips d’accident à Telegram",
+        "help": "En cas de freinage brusque ou de choc, un message avec le lieu et l’heure part tout de suite, puis la vidéo (clips longs en plusieurs parties, d’abord celle autour du déclencheur). Sans réseau, l’envoi est rattrapé jusqu’à 7 jours plus tard. Uniquement vers votre propre chat Telegram. Par défaut : activé."
       }
     },
     "fahrzeugAktionen": {
@@ -3086,6 +3111,7 @@
     "waechter_an": "Gardien activé par le téléphone {0}.",
     "waechter_aus": "Gardien désactivé par le téléphone {0}.",
     "rechte_selbst": "Le téléphone propriétaire {0} a modifié ses droits : {1}.",
+    "rechte_geraet": "Droits de {0} modifiés par le téléphone propriétaire {1} : {2}.",
     "frage_telegram": "Quel appareil est ton téléphone ? Choisis-le dans la voiture sous Réglages → Tous les réglages → Appareils associés – c’est seulement alors qu’il y a un téléphone propriétaire.",
     "frage_telegram_bestaetigen": "Un téléphone propriétaire a été choisi automatiquement lors de la mise à jour. Vérifie dans la voiture sous Réglages → Tous les réglages → Appareils associés que c’est bien ton téléphone.",
     "telegram_gewaehlt": "{0} est maintenant ton téléphone propriétaire.",

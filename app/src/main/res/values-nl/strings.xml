@@ -1572,4 +1572,6 @@
     <string name="camera_mapping_starting">De camera\'s starten nog …</string>
     <!-- 0.1.38.14 (P3): Telegram-Notiz bei eingefrorener Oberfläche (UiHaengerWaechter) -->
     <string name="ui_haenger_telegram">⚠️ Panoptes op het autoscherm reageert al %1$d s niet. Stuur /fehler, dan gaat er een foutmelding weg – ook als het scherm vastzit.</string>
+    <string name="tacho_mitte_schliessen">Sluiten</string>
+    <string name="tacho_mitte_nur_hier">Instrumentenpaneel niet bereikbaar in deze auto, weergave alleen hier</string>
 </resources>

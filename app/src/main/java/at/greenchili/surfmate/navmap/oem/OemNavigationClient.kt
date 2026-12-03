@@ -83,13 +83,15 @@ object OemNavigationClient {
     private fun enabled(): Boolean = try {
         // loadConfig() has an mtime/CRC freshness gate. Avoid forceReload() here:
         // publish() runs from the one-second guidance tick on the main thread.
-        UnifiedConfigManager.loadConfig()
-            .optJSONObject("navMap")?.optBoolean("oemTurnGuidance", false) == true
+        // 0.1.43.28: auch fuer die HUD-Pfeile (DashCast Nr. 6, eigener Schalter, Gate im Kern)
+        UnifiedConfigManager.loadConfig().optJSONObject("navMap")?.let {
+            it.optBoolean("oemTurnGuidance", false) || it.optBoolean("hudPfeile", false)
+        } == true
     } catch (_: Throwable) { false }
 
     private fun externalEnabled(): Boolean = try {
         val nav = UnifiedConfigManager.loadConfig().optJSONObject("navMap")
-        nav?.optBoolean("oemTurnGuidance", false) == true &&
+        (nav?.optBoolean("oemTurnGuidance", false) == true || nav?.optBoolean("hudPfeile", false) == true) &&
             nav.optBoolean("externalNotificationGuidance", false)
     } catch (_: Throwable) { false }
 }

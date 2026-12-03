@@ -12,6 +12,20 @@ public class BydVehicleData {
     // Sentinel for unavailable numeric values
     public static final double NaN = Double.NaN;
     public static final int UNAVAILABLE = Integer.MIN_VALUE;
+
+    /**
+     * 0.1.43.28 (HA-Prüfung 03.12.): Platzhalter der elektrischen Reichweite – die volle 10-, 11-, 12- bzw. 16-Bit-Schiene
+     * des Felds, kein Messwert. Am 03.12. kam beim Neuaufbau einmal 1023 km statt 150 km bis nach Home Assistant.
+     * Echte Reichweiten knapp darunter bleiben gültig (große BYD nach CLTC).
+     */
+    public static boolean reichweitePlatzhalter(int km) {
+        return km == 1023 || km == 2046 || km == 2047 || km == 4095 || km == 65534 || km == 65535;
+    }
+
+    /** Reichweite für den Schnappschuss: Platzhalter → {@link #UNAVAILABLE} (Ausgaben lassen das Feld dann weg). */
+    public static int reichweiteOderUnbekannt(int km) {
+        return reichweitePlatzhalter(km) ? UNAVAILABLE : km;
+    }
     public static final int LIGHT_KNOWN_NONE = 0;
     public static final int LIGHT_KNOWN_LOW_BEAM = 1;
     public static final int LIGHT_KNOWN_HIGH_BEAM = 1 << 1;
@@ -1101,7 +1115,7 @@ public class BydVehicleData {
             b.gearMode = json.optInt("gearMode", UNAVAILABLE);
             JSONObject range = json.optJSONObject("range");
             if (range != null) {
-                b.elecRangeKm = range.optInt("elecKm", UNAVAILABLE);
+                b.elecRangeKm = reichweiteOderUnbekannt(range.optInt("elecKm", UNAVAILABLE));
                 b.fuelRangeKm = range.optInt("fuelKm", UNAVAILABLE);
                 b.fuelPercent = range.optDouble("fuelPercent", NaN);
                 b.bodyworkRangeKm = range.optInt("bodyworkKm", UNAVAILABLE);
@@ -1692,7 +1706,7 @@ public class BydVehicleData {
         public Builder avgFuelConPer100Km(double v) { avgFuelConPer100Km = v; return this; }
         public Builder avgElecConPer100Km(double v) { avgElecConPer100Km = v; return this; }
         public Builder lastElecConPer100Km(double v) { lastElecConPer100Km = v; return this; }
-        public Builder elecRangeKm(int v) { elecRangeKm = v; return this; }
+        public Builder elecRangeKm(int v) { elecRangeKm = reichweiteOderUnbekannt(v); return this; }
         public Builder fuelRangeKm(int v) { fuelRangeKm = v; return this; }
         public Builder fuelPercent(double v) { fuelPercent = v; return this; }
         public Builder bodyworkRangeKm(int v) { bodyworkRangeKm = v; return this; }

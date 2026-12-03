@@ -2532,6 +2532,47 @@ var VC = {
         this.bindBtn('btnBatteryHeat', function() { batteryHeat(true, 'btnBatteryHeat'); });
         this.bindBtn('btnBatteryHeatOff', function() { batteryHeat(false, 'btnBatteryHeatOff'); });
 
+        // 0.1.43.28 „Vorheizen + Entfrosten“ (03.12.): genau ein OPENAIR über die Cloud, erst nach Erfolg und
+        // 25 s Entfrosten vorne (Kern VorheizenEntfrosten). Heizt immer (Stufe wie Vorklima bei Kälte), Dauer wie
+        // „Vorab klimatisieren“. Stopp: Entfrosten aus, dann CLOSEAIR – das Tor im Kern bleibt streng.
+        // Ausblenden ohne Recht „klima“ erledigt app-shell.js (ganzer Reiter panelClimate); der Kern prüft jede Anfrage.
+        function preheatDefrost(an, btnId) {
+            if (!self.requireCloud()) return;
+            if (self._pdPending) return;
+            self._pdPending = true;
+            self.setPending(btnId, true);
+            var req = an ? {
+                action: 'preheat_defrost',
+                temp: window.PanoptesKlimaStufe ? PanoptesKlimaStufe.vorklimaSdk(0) : 28,
+                remoteDurationMinutes: self._remoteSessionMinutes()
+            } : { action: 'preheat_defrost_off' };
+            if (an) self.vehicleState.vorheizenEntfrosten = { zustand: 'openair', aktiv: true };
+            self.updatePreheatDefrostUI();
+            function fertig(result) {
+                self._pdPending = false;
+                self.setPending(btnId, false);
+                var r = result || { success: false };
+                var text = r.text || r.detail || r.message || null;
+                if (an && r.success) {
+                    var s = r.entfrostenInSekunden || 25;
+                    self.toast(self.translatedText('vehicle_control.preheat_defrost_started',
+                        'Vorheizen läuft – Entfrosten vorne folgt in {s} s').replace('{s}', s), 'success');
+                } else if (r.success) {
+                    self.toast(text || self.translatedText('vehicle_control.preheat_defrost_stopped',
+                        'Vorheizen + Entfrosten gestoppt'), r.gesendet === false ? 'info' : 'success');
+                } else {
+                    self.toastFromResult({ success: false, message: text, einrichten: r.einrichten }, null,
+                        self.translatedText('vehicle_control.preheat_defrost_failed', 'Vorheizen + Entfrosten hat nicht geklappt'));
+                }
+                self.fetchState();
+            }
+            self.apiPost('/api/vehicle/climate', req).then(fertig).catch(function(e) {
+                fertig({ success: false, error: e.message });
+            });
+        }
+        this.bindBtn('btnPreheatDefrost', function() { preheatDefrost(true, 'btnPreheatDefrost'); });
+        this.bindBtn('btnPreheatDefrostOff', function() { preheatDefrost(false, 'btnPreheatDefrostOff'); });
+
         // Per-window preset levels — backend runs closed-loop to drive the
         // window to the target % and auto-stops. UI just sends the target.
         var areas = ['lf', 'rf', 'lr', 'rr', 'sunroof', 'sunshade'];
@@ -3832,6 +3873,8 @@ var VC = {
                 // 0.1.38.7: Fernklima laut Befehl bzw. „Zustand unbekannt“ statt „Klima aus“ (Hinweiszeile unten)
                 self.vehicleState.fernHinweis = window.PanoptesKlimaStufe && PanoptesKlimaStufe.fernText
                     ? PanoptesKlimaStufe.fernText(data.climate) : { zustand: null, text: '' };
+                // 0.1.43.28: Rückmeldung „Vorheizen + Entfrosten“ (läuft, Restzeit laut Befehl, fehlgeschlagen)
+                if (!self._pdPending) self.vehicleState.vorheizenEntfrosten = data.climate.vorheizenEntfrosten || null;
                 self.vehicleState.acUnbestaetigt = !!(lf && lf.unbestaetigt);
                 self.vehicleState.acQuelle = lf && lf.quelle ? lf.quelle : null;
                 if (lf && (lf.zustand === 'laeuft' || lf.zustand === 'aus')
@@ -3928,6 +3971,7 @@ var VC = {
             self.updateSeatUI();
             self.updateSteeringHeatUI();
             self.updateBatteryHeatUI();
+            self.updatePreheatDefrostUI();
             self.updateSeatGlows();
             self.updateTabIndicators();
             self.updateLightsUI();
@@ -4496,6 +4540,38 @@ var VC = {
     },
 
     /** Battery preconditioning: only the "on" tile is lit, and only when known on. */
+    /**
+     * 0.1.43.28 „Vorheizen + Entfrosten“: Start-Knopf leuchtet, solange eine Sitzung läuft; „Entfrosten stoppen“ nur
+     * dann; Hinweiszeile mit Zustand und Restzeit laut Befehl (kein Messwert) bzw. dem Grund eines Fehlschlags.
+     */
+    updatePreheatDefrostUI: function() {
+        var btn = document.getElementById('btnPreheatDefrost');
+        var aus = document.getElementById('btnPreheatDefrostOff');
+        var el = document.getElementById('vorheizenEntfrostenHinweis');
+        var pd = this.vehicleState.vorheizenEntfrosten;
+        var aktiv = !!(pd && pd.aktiv);
+        if (btn) { if (aktiv) btn.classList.add('on'); else btn.classList.remove('on'); }
+        if (aus) aus.hidden = !aktiv;
+        if (!el) return;
+        var text = '';
+        if (pd && aktiv) {
+            var min = typeof pd.restMinuten === 'number' ? pd.restMinuten : '–';
+            var k = pd.zustand === 'openair' ? 'pd_openair' : pd.zustand === 'warte_entfrosten' ? 'pd_warte'
+                : pd.zustand === 'entfrosten_abgelehnt' ? 'pd_abgelehnt' : 'pd_laeuft';
+            var f = { pd_openair: 'Vorheizen + Entfrosten: Start wird gesendet …',
+                pd_warte: 'Vorheizen läuft, Entfrosten vorne folgt gleich – noch {min} min (laut Befehl)',
+                pd_abgelehnt: 'Vorheizen läuft, das Auto hat das Entfrosten nicht angenommen – noch {min} min',
+                pd_laeuft: 'Vorheizen + Entfrosten läuft – noch {min} min (laut Befehl)' }[k];
+            text = this.translatedText('vehicle_control.' + k, f).replace('{min}', min);
+        } else if (pd && pd.fehler) {
+            text = this.translatedText('vehicle_control.pd_fehler',
+                'Vorheizen + Entfrosten fehlgeschlagen: Das Auto hat das Vorheizen nicht angenommen, deshalb wurde nicht entfrostet.');
+        }
+        el.hidden = !text;
+        el.textContent = text;
+        el.classList.toggle('vc-pd-fehler', !!(pd && !aktiv && pd.fehler));
+    },
+
     updateBatteryHeatUI: function() {
         var btn = document.getElementById('btnBatteryHeat');
         if (!btn) return;

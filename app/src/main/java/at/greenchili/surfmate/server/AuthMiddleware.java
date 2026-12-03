@@ -388,7 +388,8 @@ public class AuthMiddleware {
             "/launcher", "/launcher.html", "/vehicle-control", "/vehicle-control.html", "/telegram", "/telegram.html",
             "/meldungen.html", "/byd-cloud", "/byd-cloud.html", "/road-sense", "/road-sense.html", "/system", "/system.html",
             "/network", "/network.html", "/notifications", "/notifications.html", "/seat-positions", "/seat-positions.html",
-            "/key-mapping", "/key-mapping.html", "/fehler-melden.html", "/auto-funktionen.html", "/about", "/about.html"));
+            "/key-mapping", "/key-mapping.html", "/fehler-melden.html", "/support-paket.html", "/auto-funktionen.html", "/about",
+            "/about.html"));
 
     /** Gibt es diese statische Datei (relativ zum Web-Ordner, z. B. {@code local/x.html})? Setzt {@code HttpServer}. */
     private static volatile java.util.function.Predicate<String> statischDa;

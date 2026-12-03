@@ -35,7 +35,15 @@ import java.util.concurrent.Executors
  *   mehr als aktive Projektion meldet, wenn der Daemon nicht antwortet oder wenn die Seite
  *   abstuerzt (fail-closed).
  */
-class TachoAnsichtActivity : Activity() {
+open class TachoAnsichtActivity : Activity() {
+
+    /**
+     * 0.1.43.28 (Punkt 4): true = Panoptes-Tacho am MITTELBILDSCHIRM ([TachoMitteActivity]). Dann gilt: ganze Flaeche,
+     * bleibt auf Display 0, braucht keine Projektion, zeigt nie Kamera, Video oder App-Fenster, hat einen Schliessen-Knopf
+     * und sagt ehrlich, wenn das Fahrerdisplay dieses Autos nicht erreichbar ist. Schliesst sich, wenn die Einstellung aus ist.
+     */
+    protected open val mitte: Boolean get() = false
+    private var hinweisZeile: android.widget.TextView? = null
 
     private val haupt = Handler(Looper.getMainLooper())
     private val hintergrund = Executors.newSingleThreadExecutor { r ->
@@ -85,13 +93,15 @@ class TachoAnsichtActivity : Activity() {
         }
         wurzel.addView(video, FrameLayout.LayoutParams(0, 0))
         wurzel.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> platziere(v.width, v.height) }
+        if (mitte) mitteBedienung()
         setContentView(wurzel)
         seite.loadUrl(TachoAnsicht.SEITE)
     }
 
-    /** Inhalt nur im verkleinerten Mittelbereich. */
+    /** Inhalt nur im verkleinerten Mittelbereich (am Mittelbildschirm: ganze Flaeche ohne Hinweiszeile). */
     private fun platziere(w: Int, h: Int) {
-        val r = TachoAnsicht.inhalt(w, h)
+        val r = if (mitte) intArrayOf(0, 0, w, h - (hinweisZeile?.let { if (it.visibility == android.view.View.VISIBLE) it.height else 0 } ?: 0))
+            else TachoAnsicht.inhalt(w, h)
         val lp = seite.layoutParams as FrameLayout.LayoutParams
         if (lp.leftMargin == r[0] && lp.topMargin == r[1] && lp.width == r[2] && lp.height == r[3]) return
         lp.leftMargin = r[0]; lp.topMargin = r[1]; lp.width = r[2]; lp.height = r[3]
@@ -150,6 +160,8 @@ class TachoAnsichtActivity : Activity() {
 
     /** Kern: eigenes Kamerabild im Tacho weg (Ansicht pausiert/beendet). */
     private fun kameraEnde() {
+        // Mittelbildschirm: hat nie eine Kamera; das Ende-Signal wuerde sonst die Projektion stoeren.
+        if (mitte) return
         try {
             hintergrund.execute {
                 try { daemon.sendCommand(org.json.JSONObject().put("cmd", "tachoAnsichtEnde")) } catch (_: Throwable) { }
@@ -220,11 +232,12 @@ class TachoAnsichtActivity : Activity() {
 
     private fun takt() {
         if (!laeuft) return
-        // Nie am Infotainment: dort hat die Ansicht nichts zu suchen.
-        if (aufDisplayNull()) { beenden(); return }
+        // Nie am Infotainment: dort hat die Ansicht nichts zu suchen (ausser als Mittelbildschirm-Ansicht, Punkt 4).
+        if (!mitte && aufDisplayNull()) { beenden(); return }
         hintergrund.execute {
             val antwort = try {
                 val c = org.json.JSONObject().put("cmd", "tachoAnsicht")
+                if (mitte) c.put("mitte", true)
                 feld?.let { f -> c.put("bereich", org.json.JSONArray().put(f[0]).put(f[1]).put(f[2]).put(f[3])) }
                 // 0.1.43.9 (T2): Lage der Tacho-Seite (Pixel des Fahrerdisplays) fuer das App-Fenster; der Kern rechnet
                 // das Rechteck selbst aus dem gespeicherten Design und prueft, dass es das Tempo nicht ueberdeckt.
@@ -389,7 +402,8 @@ class TachoAnsichtActivity : Activity() {
             return
         }
         val kb = karteBild ?: TachoKarteBild(this) { j -> karteLetzt = j; karteNeu = true }.also { karteBild = it }
-        kb.schritt(kasten, quelle, a.optJSONObject("kartePos"), true)
+        // 0.1.43.28 (Punkt 5b): Stil nach Tag/Nacht aus dem Kern (Sonnenstand oder Einstellung), ohne Angabe Nacht wie bisher
+        kb.schritt(kasten, quelle, a.optJSONObject("kartePos"), a.optBoolean("karteNacht", true))
         val letzt = karteLetzt ?: return
         // Das Bild selbst nur bei Aenderung; die Seite behaelt das letzte.
         val k = org.json.JSONObject(letzt.toString())
@@ -407,15 +421,18 @@ class TachoAnsichtActivity : Activity() {
 
     private fun zeige(a: org.json.JSONObject?) {
         if (!laeuft) return
+        if (a != null && a.optString("status") == "aus") { beenden(); return }
         if (a == null || a.optString("status") != "ok") {
             videoStopp()
             if (++fehlversuche >= FEHLER_GRENZE) { beenden(); return }
         } else {
             fehlversuche = 0
-            if (!a.optBoolean("aktiv", false)) { beenden(); return }
+            if (!mitte && !a.optBoolean("aktiv", false)) { beenden(); return }
+            if (mitte) mitteHinweis(!a.optBoolean("kombi", false))
             // Nur bekannte Felder weiter an die Seite, dazu das Manoever aus der Navigation.
             val d = org.json.JSONObject()
-            for (k in arrayOf("kmh", "kw", "soc", "reichweiteKm", "gang", "aussenC", "kmStand", "design", "eigen")) {
+            for (k in arrayOf("kmh", "kw", "soc", "reichweiteKm", "gang", "aussenC", "kmStand", "design", "eigen",
+                    "reifen", "verbrauch", "limit", "medien", "warn")) {
                 if (a.has(k)) d.put(k, a.opt(k))
             }
             // 0.1.43.9 (F, B2): Kennung mit dem Design an die Seite; uebernommen wird sie erst aus deren Bestaetigung.
@@ -434,4 +451,48 @@ class TachoAnsichtActivity : Activity() {
         }
         haupt.postDelayed({ takt() }, TAKT_MS)
     }
+
+    /** 0.1.43.28 (Punkt 4): Schliessen-Knopf oben rechts und die ehrliche Hinweiszeile unten (nur Mittelbildschirm). */
+    private fun mitteBedienung() {
+        val dp = resources.displayMetrics.density
+        val zu = android.widget.TextView(this).apply {
+            text = getString(at.greenchili.surfmate.R.string.tacho_mitte_schliessen)
+            setTextColor(Color.WHITE)
+            textSize = 18f
+            setPadding((18 * dp).toInt(), (12 * dp).toInt(), (18 * dp).toInt(), (12 * dp).toInt())
+            setBackgroundColor(Color.argb(200, 30, 40, 52))
+            isClickable = true
+            setOnClickListener { beenden() }
+        }
+        wurzel.addView(zu, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP or android.view.Gravity.END).apply { setMargins(0, (12 * dp).toInt(), (12 * dp).toInt(), 0) })
+        hinweisZeile = android.widget.TextView(this).apply {
+            text = getString(at.greenchili.surfmate.R.string.tacho_mitte_nur_hier)
+            setTextColor(Color.rgb(200, 210, 220))
+            textSize = 15f
+            gravity = android.view.Gravity.CENTER
+            setPadding(0, (8 * dp).toInt(), 0, (8 * dp).toInt())
+            setBackgroundColor(Color.BLACK)
+            visibility = android.view.View.GONE
+        }
+        wurzel.addView(hinweisZeile, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT, android.view.Gravity.BOTTOM))
+    }
+
+    private fun mitteHinweis(zeigen: Boolean) {
+        val h = hinweisZeile ?: return
+        val v = if (zeigen) android.view.View.VISIBLE else android.view.View.GONE
+        if (h.visibility == v) return
+        h.visibility = v
+        h.post { platziere(wurzel.width, wurzel.height) }
+    }
+}
+
+/**
+ * 0.1.43.28 (Punkt 4): Panoptes-Tacho als feste Fahrer-Ansicht am Mittelbildschirm. Gleicher Renderer und gleiche
+ * Werte wie am Fahrerdisplay; eigener Task, damit sie eine laufende Projektion nie vom Fahrerdisplay holt. Startet nur
+ * auf Wunsch (Einstellung, Standard aus), nach der Zuendung nur mit der zweiten Einstellung ([TachoMitte]).
+ */
+class TachoMitteActivity : TachoAnsichtActivity() {
+    override val mitte: Boolean get() = true
 }

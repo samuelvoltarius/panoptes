@@ -108,6 +108,16 @@ public final class Katalog {
         if (k.land == Laenderprofil.Land.SCHWEIZ) ereignis.hilfeKey = "settings.recording.ereignisClip.helpCH";
         l.add(ereignis);
 
+        // 0.1.43.28 (03.12.2026): Unfall-Clips sofort an den eigenen Telegram-Chat (Text mit Ort + Video).
+        // Standard an. Eigene Reihenfolge zwischen den beiden Nachbarn, damit sich die übrigen Felder nicht
+        // verschieben. Kopplungen ohne Besitzer dürfen den Schalter nur lesen.
+        Feld unfallTg = new Feld("recording." + at.greenchili.surfmate.recording.UnfallTelegram.SCHALTER,
+                Feld.Typ.BOOL);
+        unfallTg.gruppe = "waechter"; unfallTg.abschnitt = "fahrt"; unfallTg.reihenfolge = r + 5;
+        unfallTg.standard = at.greenchili.surfmate.recording.UnfallTelegram.STANDARD;
+        unfallTg.nurLesendExtern = true;
+        l.add(unfallTg);
+
         Feld ereignisTg = new Feld("recording." + at.greenchili.surfmate.recording.EreignisClip.TELEGRAM,
                 Feld.Typ.BOOL);
         ereignisTg.gruppe = "waechter"; ereignisTg.abschnitt = "fahrt"; ereignisTg.reihenfolge = r += 10;

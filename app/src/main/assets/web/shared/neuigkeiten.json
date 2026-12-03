@@ -1833,6 +1833,45 @@
         "De snelheidsmeterweergave rust zolang ze op de achtergrond staat en vraagt dan geen gegevens op.",
         "Beveiligingscorrectie voor toegang op afstand: verzoeken via het tailnet vragen nu altijd om aanmelding, ook als er meerdere toegangen op afstand tegelijk actief zijn."
       ]
+    },
+    {
+      "version": "0.1.43.28",
+      "versionCode": 112,
+      "de": [
+        "Unfall-Clips kommen sofort per Telegram aufs Handy: zuerst eine kurze Meldung, dann das Video.",
+        "Neuer Knopf „Vorheizen + Entfrosten“ in der Weboberfläche, mit eigenem Recht auch aus Home Assistant.",
+        "„Alles verbinden“: Handy, EV-Cockpit und Home Assistant mit einem Knopf koppeln.",
+        "Tacho: neue Werte wie Reifendruck, Verbrauch und Tempolimit, Warnungen deutlich hervorgehoben, Ansicht „3 Abschnitte“ und auf Wunsch auch am Mittelbildschirm.",
+        "Support-Paket für Fehlerberichte: im Stand zusammenstellen, jeden Teil ansehen und bewusst freigeben."
+      ],
+      "en": [
+        "Accident clips now go straight to your phone via Telegram: first a short message, then the video.",
+        "New “Preheat + defrost” button in the web interface, and from Home Assistant with its own permission.",
+        "“Connect everything”: pair your phone, EV Cockpit and Home Assistant with one button.",
+        "Instrument cluster: new values such as tyre pressure, consumption and speed limit, clearly highlighted warnings, a “3 sections” view and, if you like, also on the centre screen.",
+        "Support package for bug reports: put it together while parked, look at every part and release it on purpose."
+      ],
+      "fr": [
+        "Les clips d’accident arrivent aussitôt sur votre téléphone via Telegram : d’abord un court message, puis la vidéo.",
+        "Nouveau bouton « Préchauffer + dégivrer » dans l’interface web, et depuis Home Assistant avec son propre droit.",
+        "« Tout connecter » : associez téléphone, EV Cockpit et Home Assistant d’un seul bouton.",
+        "Tableau de bord : nouvelles valeurs comme la pression des pneus, la consommation et la limitation de vitesse, alertes bien mises en évidence, vue « 3 sections » et, si vous le souhaitez, aussi sur l’écran central.",
+        "Paquet support pour signaler un problème : à préparer à l’arrêt, chaque partie visible, envoi seulement après votre accord."
+      ],
+      "it": [
+        "I clip di incidente arrivano subito sul telefono via Telegram: prima un breve messaggio, poi il video.",
+        "Nuovo pulsante «Preriscaldare + sbrinare» nell’interfaccia web e, con un permesso apposito, anche da Home Assistant.",
+        "«Collega tutto»: abbina telefono, EV Cockpit e Home Assistant con un solo pulsante.",
+        "Quadro strumenti: nuovi valori come pressione degli pneumatici, consumo e limite di velocità, avvisi ben evidenziati, vista «3 sezioni» e, se vuoi, anche sullo schermo centrale.",
+        "Pacchetto di supporto per le segnalazioni: si prepara da fermi, ogni parte è visibile e si invia solo dopo il tuo consenso."
+      ],
+      "nl": [
+        "Ongevalsclips komen meteen via Telegram op je telefoon: eerst een kort bericht, dan de video.",
+        "Nieuwe knop „Voorverwarmen + ontdooien” in de webinterface, en met een eigen recht ook vanuit Home Assistant.",
+        "„Alles verbinden”: telefoon, EV Cockpit en Home Assistant met één knop koppelen.",
+        "Dashboard: nieuwe waarden zoals bandenspanning, verbruik en snelheidslimiet, waarschuwingen duidelijk gemarkeerd, weergave „3 delen” en desgewenst ook op het middenscherm.",
+        "Supportpakket voor foutmeldingen: stilstaand samenstellen, elk deel bekijken en bewust vrijgeven."
+      ]
     }
   ]
 }

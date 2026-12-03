@@ -22,11 +22,14 @@ import java.util.List;
  *   <li>{@code POST /api/handy/v1/besitzer/weitergeben {id, bestaetigt}}, {@code …/abgeben {bestaetigt}}</li>
  *   <li>{@code POST /api/handy/v1/besitzer/rechte {rechte[], bestaetigt}} – eigene Rechte aus BESITZER_SELBST (Kamera,
  *       Standbild, Unfall-Clips, Protokoll, Dateien, Tacho, Launcher) für sich selbst, nie automatisch</li>
+ *   <li>{@code POST /api/handy/v1/besitzer/geraet-rechte {id, rechte[], bestaetigt}} – 0.1.43.28 (03.12.): Rechte
+ *       eines anderen Geräts (volle Liste), nur Rechte seiner Art, nie {@code besitzer}, nie neue Nur-Display-Rechte,
+ *       nie sich selbst, nie einen anderen Besitzer; Signatur Pflicht ({@link BesitzerSignatur})</li>
  *   <li>{@code POST /api/handy/v1/dienst {name: camera|acc|sentry, bestaetigt}} – nur Starten</li>
  *   <li>{@code POST /api/handy/v1/waechter {an, bestaetigt}} – wie Telegram {@code /waechter an|aus}</li>
  * </ul>
- * Nie hier: fremde Kopplungen (älter als 24 h) löschen, Rechte entziehen, Zugang (Tailscale, Notzugang, WireGuard,
- * Brücke), Updates-Quelle, Dienste stoppen. Fahrzeug-Aktionen bleiben bei ihren eigenen Rechten.
+ * Nie hier: fremde Kopplungen (älter als 24 h) löschen, neue Geräte ohne Code koppeln, Zugang (Tailscale, Notzugang,
+ * WireGuard, Brücke), Passwörter, Updates-Quelle, Dienste stoppen. Fahrzeug-Aktionen bleiben bei ihren eigenen Rechten.
  */
 public final class BesitzerApiHandler {
 
@@ -37,13 +40,15 @@ public final class BesitzerApiHandler {
             ENTFERNEN = "/api/handy/v1/kopplung/entfernen", WEITERGEBEN = "/api/handy/v1/besitzer/weitergeben",
             ABGEBEN = "/api/handy/v1/besitzer/abgeben", DIENST = "/api/handy/v1/dienst",
             SELBST = "/api/handy/v1/besitzer/rechte",
-            WAECHTER = "/api/handy/v1/waechter";
+            WAECHTER = "/api/handy/v1/waechter",
+            // 0.1.43.28 (03.12.): Rechte eines ANDEREN Geräts setzen (nur Rechte, Signatur Pflicht)
+            GERAET_RECHTE = "/api/handy/v1/besitzer/geraet-rechte";
 
     public static final java.util.Set<String> LESEN = java.util.Collections.unmodifiableSet(
             new java.util.HashSet<>(java.util.Arrays.asList(LISTE, ANFRAGEN)));
     public static final java.util.Set<String> SCHREIBEN = java.util.Collections.unmodifiableSet(
             new java.util.HashSet<>(java.util.Arrays.asList(CODE, ENTSCHEIDEN, ENTFERNEN, WEITERGEBEN, ABGEBEN, DIENST,
-                    WAECHTER, SELBST)));
+                    WAECHTER, SELBST, GERAET_RECHTE)));
 
     /** Arten, die das Besitzer-Handy koppeln darf (web nie: das ist die Telegram-Anmeldung). */
     static final List<String> CODE_ARTEN = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
@@ -235,6 +240,29 @@ public final class BesitzerApiHandler {
                 wirkung.melde(Messages.text("besitzer.rechte_selbst", "Besitzer-Handy {0} hat seine Rechte geändert: {1}.",
                         ich, an.isEmpty() ? "-" : String.join(", ", an)));
                 return new JSONObject().put("ok", true).put("rechte", new JSONArray(k.rechte(kid)));
+            }
+            case GERAET_RECHTE: {
+                String ziel = req.optString("id", "");
+                List<String> rechte = new ArrayList<>();
+                JSONArray a = req.optJSONArray("rechte");
+                if (a == null) return fehler(400, "rechte");
+                for (int i = 0; i < a.length(); i++) rechte.add(a.optString(i));
+                int e = k.besitzerGeraetRechte(kid, ziel, rechte);
+                switch (e) {
+                    case Kopplungen.GERAET_OK: break;
+                    case Kopplungen.GERAET_UNBEKANNT: return fehler(404, "unbekannt");
+                    case Kopplungen.GERAET_SELBST: return fehler(403, "selbst");
+                    case Kopplungen.GERAET_BESITZER_ZIEL: return fehler(403, "besitzer_ziel");
+                    case Kopplungen.GERAET_ART: return fehler(409, "art");
+                    case Kopplungen.GERAET_RECHT: return fehler(400, "recht");
+                    case Kopplungen.GERAET_NUR_DISPLAY: return fehler(400, "recht_nur_display");
+                    case Kopplungen.GERAET_NICHT_BESITZER: return fehler(403, "nur_besitzer");
+                    default: return fehler(500, "speichern");
+                }
+                List<String> jetzt = k.rechte(ziel);
+                wirkung.melde(Messages.text("besitzer.rechte_geraet", "Rechte von {0} geändert vom Besitzer-Handy {1}: {2}.",
+                        k.anzeigeName(ziel), ich, jetzt.isEmpty() ? "-" : String.join(", ", jetzt)));
+                return new JSONObject().put("ok", true).put("id", ziel).put("rechte", new JSONArray(jetzt));
             }
             case WAECHTER: {
                 if (!req.has("an")) return fehler(400, "an");
