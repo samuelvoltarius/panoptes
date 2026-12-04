@@ -3,6 +3,7 @@ package at.greenchili.surfmate.recording;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -371,5 +372,156 @@ public class EreignisErkennerTest {
         // auch ein späteres Anhalten (nach 1,5 s) macht daraus kein Ereignis
         for (long x = t + 4_000; x < t + 6_000; x += TAKT) if (e.tempo(x, 0, true) != null) n++;
         assertEquals(0, n);
+    }
+
+    // ---------------------------------------------------------------- 0.1.43.29: Überschlag (FIX_014329)
+
+    /**
+     * Ein Chip mit Beschleunigung und Kreisel (gleiche Achsen), Schwerkraft auf y, 25 Hz, Tempo alle 250 ms.
+     * Ohne zweiten Chip (unbewährt): entschieden wird wie mit einem Sensor.
+     */
+    private static final class Kipp {
+        final EreignisErkenner e = new EreignisErkenner();
+        final List<EreignisErkenner.Grund> out = new ArrayList<>();
+        final java.util.Random r = new java.util.Random(11);
+        long t;
+        long letztesTempo = Long.MIN_VALUE;
+        double kmh = 30;
+
+        Kipp() {
+            e.gleicherChip(true);
+        }
+
+        /** Ein Schritt (40 ms): Beschleunigung a (m/s², inkl. Schwerkraft) und Drehrate w (rad/s), Chip-Achsen. */
+        void schritt(double ax, double ay, double az, double wx, double wy, double wz) {
+            if (letztesTempo == Long.MIN_VALUE || t - letztesTempo >= TAKT) {
+                letztesTempo = t;
+                nimm(e.tempo(t, Math.round(kmh), true));
+            }
+            nimm(e.gyro(t, (float) (wx + r.nextGaussian() * 0.002), (float) (wy + r.nextGaussian() * 0.002),
+                    (float) (wz + r.nextGaussian() * 0.002)));
+            nimm(e.imu(t, (float) (ax + r.nextGaussian() * 0.02), (float) (ay + r.nextGaussian() * 0.02),
+                    (float) (az + r.nextGaussian() * 0.02)));
+            t += 40;
+        }
+
+        void geradeaus(long ms) {
+            for (long ende = t + ms; t < ende; ) schritt(0, 9.81, 0, 0, 0, 0);
+        }
+
+        void nimm(EreignisErkenner.Grund g) { if (g != null) out.add(g); }
+    }
+
+    /**
+     * Abbiegen wie in den 59 Fehlfällen am Auto (0.1.43.28): Gier-Spitze {@code gier} rad/s bei {@code kmh},
+     * Querbeschleunigung v·ω auf x, 0,6 s Einlenken, 2,5 s halten, 0,6 s Auslenken. Der Kreisel ist dabei um
+     * {@code schief} gegen die Hochachse verdreht (so leckt die Gier-Drehung in die waagrechte Summe wie am Auto:
+     * die alte Regel kam damit auf 0,7–1,0 rad), dazu leichtes Wanken.
+     */
+    private static void abbiegen(Kipp k, double gier, double kmh, double richtung, double schief) {
+        k.kmh = kmh;
+        double v = kmh / 3.6;
+        long dauer = 3_700;
+        for (long s = 0; s < dauer; s += 40) {
+            double f = s < 600 ? s / 600.0 : s > dauer - 600 ? (dauer - s) / 600.0 : 1.0;
+            double w = richtung * gier * f;
+            double quer = v * w;                                   // Zentripetal, waagrecht
+            double wank = 0.05 * Math.signum(w) * f;               // ~3° Wanken
+            double roll = 0.1 * richtung * (s < 600 ? 1 : s > dauer - 600 ? -1 : 0);
+            k.schritt(quer + 9.81 * Math.sin(wank), 9.81 * Math.cos(wank), 0,
+                    w * Math.sin(schief), w * Math.cos(schief), roll);
+        }
+    }
+
+    @Test
+    public void abbiegenAlle59FehlfaelleNicht() {
+        // Werte vom Auto: winkelRad 0,70–0,71, drehMaxRads 0,40–0,57, 7–37 km/h, Gang D. Je Fall frisch, damit
+        // Ruhezeit und Stundengrenze nichts verdecken.
+        for (int i = 0; i < 59; i++) {
+            double gier = 0.40 + 0.17 * i / 58.0;
+            double kmh = 7 + Math.round(30.0 * i / 58.0);
+            for (double schief : new double[] {0.0, Math.toRadians(30), Math.toRadians(60), Math.toRadians(90)}) {
+                Kipp k = new Kipp();
+                k.kmh = kmh;
+                k.geradeaus(5_000);
+                abbiegen(k, gier, kmh, i % 2 == 0 ? 1 : -1, schief);
+                k.geradeaus(1_000);
+                abbiegen(k, gier, kmh, i % 2 == 0 ? -1 : 1, schief);   // gleich die nächste Kurve
+                k.geradeaus(4_000);
+                assertTrue("Fall " + i + " gier " + gier + " kmh " + kmh + " schief " + schief + ": " + k.out,
+                        k.out.isEmpty());
+            }
+        }
+    }
+
+    /** Rollen um die Längsachse (z, waagrecht) mit {@code rate} rad/s bis {@code winkel}; die Schwerkraft dreht mit. */
+    private static double rollen(Kipp k, double rate, double winkel) {
+        double th = 0;
+        while (th < winkel) {
+            th = Math.min(winkel, th + rate * 0.04);
+            k.schritt(-9.81 * Math.sin(th), 9.81 * Math.cos(th), 0, 0, 0, rate);
+        }
+        return th;
+    }
+
+    @Test
+    public void echterUeberschlagAufDieSeiteLoestAus() {
+        Kipp k = new Kipp();
+        k.kmh = 40;
+        k.geradeaus(6_000);
+        double th = rollen(k, 3.0, Math.toRadians(95));   // 3 rad/s, kippt auf die Seite
+        k.kmh = 0;
+        for (int i = 0; i < 75; i++) k.schritt(-9.81 * Math.sin(th), 9.81 * Math.cos(th), 0, 0, 0, 0);   // liegt
+        assertEquals(java.util.Collections.singletonList(EreignisErkenner.Grund.UEBERSCHLAG), k.out);
+        EreignisErkenner.Details d = k.e.letzteDetails();
+        assertTrue(d.werte.toString(), d.werte.get("winkelRad") >= EreignisErkenner.UEBERSCHLAG_RAD);
+        assertTrue(d.werte.toString(), d.werte.get("waagrechtMaxRads") >= EreignisErkenner.UEBERSCHLAG_MIN_RADS);
+        assertTrue(d.werte.toString(), d.werte.get("lageRad") >= EreignisErkenner.UEBERSCHLAG_LAGE_RAD);
+    }
+
+    @Test
+    public void echterUeberschlagAufsDachLoestAus() {
+        Kipp k = new Kipp();
+        k.kmh = 60;
+        k.geradeaus(6_000);
+        double th = rollen(k, 2.0, Math.PI);   // langsamer, bis aufs Dach
+        k.kmh = 0;
+        for (int i = 0; i < 75; i++) k.schritt(-9.81 * Math.sin(th), 9.81 * Math.cos(th), 0, 0, 0, 0);
+        assertEquals(java.util.Collections.singletonList(EreignisErkenner.Grund.UEBERSCHLAG), k.out);
+    }
+
+    @Test
+    public void ganzerUeberschlagZurueckAufDieRaederLoestAus() {
+        // 360° und wieder auf den Rädern: die Lage war unterwegs weit weg, das zählt.
+        Kipp k = new Kipp();
+        k.kmh = 50;
+        k.geradeaus(6_000);
+        rollen(k, 4.0, 2 * Math.PI);
+        k.kmh = 0;
+        k.geradeaus(3_000);
+        assertEquals(java.util.Collections.singletonList(EreignisErkenner.Grund.UEBERSCHLAG), k.out);
+    }
+
+    @Test
+    public void schnelleDrehungOhneLageaenderungNicht() {
+        // Kreisel meldet schnelles Rollen, die Beschleunigung bleibt aufrecht (Messfehler/Achsen vertauscht): verworfen.
+        Kipp k = new Kipp();
+        k.kmh = 40;
+        k.geradeaus(6_000);
+        for (int i = 0; i < 20; i++) k.schritt(0, 9.81, 0, 0, 0, 2.5);   // 0,8 s, 2 rad
+        k.geradeaus(5_000);
+        assertTrue(k.out.toString(), k.out.isEmpty());
+        assertTrue(k.e.letzteAbweisung(), k.e.letzteAbweisung().startsWith("ueberschlag: Lage unveraendert"));
+    }
+
+    @Test
+    public void langsamesKippenOhneDrehrateNicht() {
+        // Steile Rampe / Hebebühne: 70° in 2 s ist zwar viel Winkel, aber nur 0,6 rad/s – kein Überschlag.
+        Kipp k = new Kipp();
+        k.kmh = 8;
+        k.geradeaus(6_000);
+        double th = rollen(k, 0.6, Math.toRadians(70));
+        for (int i = 0; i < 75; i++) k.schritt(-9.81 * Math.sin(th), 9.81 * Math.cos(th), 0, 0, 0, 0);
+        assertTrue(k.out.toString(), k.out.isEmpty());
     }
 }

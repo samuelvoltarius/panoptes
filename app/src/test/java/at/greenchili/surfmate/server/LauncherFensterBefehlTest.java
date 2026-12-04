@@ -73,6 +73,48 @@ public class LauncherFensterBefehlTest {
         assertEquals(5, LauncherFensterBefehl.FENSTER.size());
     }
 
+    /** 0.1.43.29 Launcher-Knopf „Fenster“: Sammelbefehl nur auf dem Launcher-Weg, nur auf/zu/spalt. */
+    @Test
+    public void alleNurLauncherUndNurDreiZiele() {
+        VehicleCommandRouter.WindowMoveCommand auf = (VehicleCommandRouter.WindowMoveCommand) LauncherFensterBefehl.befehl("alle", "auf", true);
+        assertEquals(0, auf.area); assertEquals(1, auf.action); assertNull(auf.targetPercent);
+        VehicleCommandRouter.WindowMoveCommand zu = (VehicleCommandRouter.WindowMoveCommand) LauncherFensterBefehl.befehl("alle", "zu", true);
+        assertEquals(0, zu.area); assertEquals(2, zu.action); assertNull(zu.targetPercent);
+        assertEquals("nur lokal", VehicleCommandRouter.RoutePreference.SDK_ONLY, auf.defaultPreference());
+        VehicleCommandRouter.VehicleCommand spalt = LauncherFensterBefehl.befehl("alle", "spalt", true);
+        assertTrue(spalt instanceof VehicleCommandRouter.VentAllWindowsCommand);
+        assertTrue("wach nie Cloud", spalt.localOnlyWhenAwake());
+        for (String z : new String[]{"50", "stop", null, "an", "spalt "})
+            assertNull("alle/" + z, LauncherFensterBefehl.befehl("alle", z, true));
+        // Handy-Weg und Einzelfenster: kein „alle“, kein „spalt“
+        assertNull(LauncherFensterBefehl.befehl("alle", "zu"));
+        assertNull(LauncherFensterBefehl.befehl("alle", "zu", false));
+        assertNull(LauncherFensterBefehl.befehl("vl", "spalt", true));
+        assertFalse("FENSTER (Handy-Prüfung) ohne alle", LauncherFensterBefehl.FENSTER.contains("alle"));
+    }
+
+    @Test
+    public void alleMitStandSperreRatenlimitUndLog() {
+        gang = "D";
+        assertEquals("fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"auf\"}", 1_000, 409).optString("grund"));
+        gang = "P"; tempo = 2.0;
+        assertEquals("fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"spalt\"}", 1_000, 409).optString("grund"));
+        gang = null; tempo = null;
+        assertEquals("Gang unbekannt bei Zündung an", "fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"zu\"}", 1_000, 409).optString("grund"));
+        assertTrue("nichts gesendet", gesendet.isEmpty());
+        gang = "P"; tempo = 0.0;
+        JSONObject o = los("{\"fenster\":\"alle\",\"ziel\":\"zu\"}", 10_000, 200);
+        assertTrue(o.optBoolean("ok")); assertEquals("alle", o.optString("fenster")); assertEquals("zu", o.optString("ziel"));
+        assertEquals("ratenlimit", los("{\"fenster\":\"alle\",\"ziel\":\"auf\"}", 10_300, 429).optString("grund"));
+        los("{\"fenster\":\"alle\",\"ziel\":\"spalt\"}", 12_000, 200);
+        assertEquals(2, gesendet.size());
+        assertTrue(gesendet.get(1) instanceof VehicleCommandRouter.VentAllWindowsCommand);
+        // Handy-Weg lehnt „alle“ ab, bevor irgendetwas gesendet wird
+        Object[] h = LauncherFensterBefehl.ausfuehren("{\"fenster\":\"alle\",\"ziel\":\"auf\"}", 30_000, "handy.fenster.");
+        assertEquals(400, ((Integer) h[0]).intValue());
+        assertEquals(2, gesendet.size());
+    }
+
     @Test
     public void nurImStand() {
         assertTrue(LauncherFensterBefehl.imStand("P", true, 0.0));
@@ -165,7 +207,8 @@ public class LauncherFensterBefehlTest {
         assertTrue(lies("src/main/java/at/greenchili/surfmate/server/DemoProfil.java").contains("\"/api/launcher/v1/fenster\""));
         String fb = lies("src/main/java/at/greenchili/surfmate/server/LauncherFensterBefehl.java");
         // nur der Fensterbefehl des Routers
-        for (String verboten : new String[]{"HornCommand", "FlashCommand", "FindCar", "LockCommand", "TrunkCommand", "OpenAllWindowsCommand", "VentAllWindowsCommand"})
+        // 0.1.43.29: „alle auf/zu“ über WindowMoveCommand area 0 (SDK_ONLY), „spalt“ über VentAllWindowsCommand; nie OpenAll (Cloud-frei bleibt)
+        for (String verboten : new String[]{"HornCommand", "FlashCommand", "FindCar", "LockCommand", "TrunkCommand", "OpenAllWindowsCommand", "CloseAllWindowsCommand"})
             assertFalse(verboten, fb.contains(verboten));
     }
 

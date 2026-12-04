@@ -412,6 +412,14 @@
     <string name="fenster_nur_stand">Windows only when parked (P).</string>
     <string name="fenster_gesendet">%1$s: sent.</string>
     <string name="fenster_ging_nicht">%1$s: did not work (%2$s).</string>
+    <string name="fenster_alle">All</string>
+    <string name="fenster_alle_titel">All windows</string>
+    <string name="fenster_alle_auf">Open all</string>
+    <string name="fenster_alle_zu">Close all</string>
+    <string name="fenster_spalt">Vent (small gap)</string>
+    <string name="fenster_alle_stand">%1$d of %2$d side windows open.</string>
+    <string name="fenster_alle_achtung">Make sure no hands or pets are in the windows.</string>
+    <string name="fenster_sperre_fahrt">Locked while moving – stop first.</string>
     <string name="ansicht_verriegelt">Locked</string>
     <string name="ansicht_entriegelt">Unlocked</string>
     <string name="ansicht_tuer_offen">Door open</string>

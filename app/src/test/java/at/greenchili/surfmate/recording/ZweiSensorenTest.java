@@ -369,11 +369,44 @@ public class ZweiSensorenTest {
     @Test
     public void ueberschlagUmWaagrechteAchse() {
         Sim s = gefahren(true);
-        // Rollen um die Längsachse (beim Hauptchip waagrecht: z), 2,5 rad/s über 0,5 s ≈ 72°
-        for (int i = 0; i < 13; i++) s.schritt(n(), n(), new double[] {0, 0, 2.5}, new double[] {0, 0, 2.5});
-        s.ruhig(1_000);
+        // Rollen um die Längsachse (beim Hauptchip waagrecht: z), 2,5 rad/s über 0,6 s ≈ 86°; 0.1.43.29: die
+        // Schwerkraft dreht in beiden Chips mit, danach liegt das Auto auf der Seite.
+        double th = 0;
+        for (int i = 0; i < 15; i++) {
+            th += 2.5 * SCHRITT / 1000.0;
+            s.schritt(gedreht(G1, th), gedreht(G2, th), new double[] {0, 0, 2.5}, new double[] {0, 0, 2.5});
+        }
+        for (int i = 0; i < 50; i++) s.schritt(gedreht(G1, th), gedreht(G2, th), n(), n());
         assertEquals(Collections.singletonList(EreignisErkenner.Grund.UEBERSCHLAG), s.out);
+        assertEquals("sensor+zweit", s.e.letzteDetails().quelle);
         assertTrue(s.e.letzteDetails().werte.get("winkelRad") >= EreignisErkenner.UEBERSCHLAG_RAD);
+    }
+
+    /** Dynamik, die eine um z gedrehte Schwerkraft {@code g} gegenüber der aufrechten ergibt. */
+    private static double[] gedreht(double[] g, double th) {
+        double c = Math.cos(th), sn = Math.sin(th);
+        return new double[] {g[0] * c - g[1] * sn - g[0], g[0] * sn + g[1] * c - g[1], 0};
+    }
+
+    @Test
+    public void abbiegenMitZweitemChipKeinUeberschlag() {
+        // 0.1.43.28 am Auto: Abbiegen, beide Chips sehen dieselbe Drehung (0,4–0,57 rad/s), Quelle sensor+zweit.
+        // Der zweite Chip bestätigt nur die Physik – ein Überschlag ist das trotzdem nicht.
+        Sim s = gefahren(true);
+        while (s.kmh > 25) {   // sanft auf 25 km/h (1,7 m/s²)
+            s.kmh -= 0.25;
+            s.strasse(40);
+        }
+        for (int k = 0; k < 4; k++) {
+            double w = (k % 2 == 0 ? 1 : -1) * 0.57;
+            double quer = 25 / 3.6 * w;
+            // Hauptchip: Hochachse x (Schwerkraft auf x), Gier leckt teils nach y; zweiter Chip: Hochachse y.
+            for (int i = 0; i < 90; i++) s.schritt(new double[] {0, quer, 0}, new double[] {quer, 0, 0},
+                    new double[] {0.85 * w, 0.5 * w, 0}, new double[] {0.5 * w, 0.85 * w, 0});
+            s.strasse(1_000);
+        }
+        s.ruhig(4_000);
+        assertTrue(s.out.toString(), s.out.isEmpty());
     }
 
     @Test

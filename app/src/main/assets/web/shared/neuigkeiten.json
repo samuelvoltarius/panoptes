@@ -1872,6 +1872,30 @@
         "Dashboard: nieuwe waarden zoals bandenspanning, verbruik en snelheidslimiet, waarschuwingen duidelijk gemarkeerd, weergave „3 delen” en desgewenst ook op het middenscherm.",
         "Supportpakket voor foutmeldingen: stilstaand samenstellen, elk deel bekijken en bewust vrijgeven."
       ]
+    },
+    {
+      "version": "0.1.43.29",
+      "versionCode": 113,
+      "de": [
+        "Überschlag-Erkennung meldet beim Abbiegen keinen Fehlalarm mehr: Ein Überschlag zählt nur noch, wenn sich das Auto schnell und weit dreht und danach wirklich schief oder auf dem Dach liegt.",
+        "Panoptes-Launcher: Bei den Fenstern gibt es den Knopf „Alle“. Damit gehen alle Seitenfenster auf, zu oder einen Spalt auf zum Lüften, nur im Stand und nach einer Rückfrage. Am Auto ist das noch nicht ausprobiert."
+      ],
+      "en": [
+        "Rollover detection no longer raises a false alarm when you turn: a rollover only counts if the car rotates quickly and far and then really is tilted or on its roof.",
+        "Panoptes Launcher: the windows now have an “All” button. It opens or closes all side windows or opens them a small gap to vent, only while parked and after a confirmation. It has not been tried in a car yet."
+      ],
+      "fr": [
+        "La détection de tonneau ne déclenche plus de fausse alerte dans les virages : un tonneau n’est retenu que si la voiture tourne vite et fortement, puis se retrouve vraiment penchée ou sur le toit.",
+        "Panoptes Launcher : les fenêtres ont maintenant un bouton « Toutes ». Il ouvre ou ferme toutes les vitres latérales ou les entrouvre pour aérer, seulement à l’arrêt et après confirmation. Ce n’est pas encore essayé dans une voiture."
+      ],
+      "it": [
+        "Il rilevamento del ribaltamento non dà più falsi allarmi in curva: un ribaltamento conta solo se l’auto ruota in fretta e di molto e poi è davvero inclinata o sul tetto.",
+        "Panoptes Launcher: per i finestrini c’è ora il pulsante «Tutti». Apre o chiude tutti i finestrini laterali o li socchiude per arieggiare, solo da fermi e dopo una conferma. Non è ancora stato provato in auto."
+      ],
+      "nl": [
+        "De kanteldetectie geeft bij het afslaan geen vals alarm meer: een koprol telt alleen als de auto snel en ver draait en daarna echt scheef of op zijn dak ligt.",
+        "Panoptes Launcher: bij de ramen is er nu een knop „Alle”. Daarmee gaan alle zijruiten open, dicht of op een kier om te luchten, alleen bij stilstand en na een bevestiging. In een auto is dat nog niet geprobeerd."
+      ]
     }
   ]
 }

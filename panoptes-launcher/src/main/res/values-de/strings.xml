@@ -412,6 +412,14 @@
     <string name="fenster_nur_stand">Fenster nur im Stand (P).</string>
     <string name="fenster_gesendet">%1$s: gesendet.</string>
     <string name="fenster_ging_nicht">%1$s: ging nicht (%2$s).</string>
+    <string name="fenster_alle">Alle</string>
+    <string name="fenster_alle_titel">Alle Fenster</string>
+    <string name="fenster_alle_auf">Alle auf</string>
+    <string name="fenster_alle_zu">Alle zu</string>
+    <string name="fenster_spalt">Spalt lüften</string>
+    <string name="fenster_alle_stand">%1$d von %2$d Seitenfenstern offen.</string>
+    <string name="fenster_alle_achtung">Achte darauf, dass keine Hände oder Tiere im Fenster sind.</string>
+    <string name="fenster_sperre_fahrt">Gesperrt während der Fahrt – erst anhalten.</string>
     <string name="ansicht_verriegelt">Verriegelt</string>
     <string name="ansicht_entriegelt">Entriegelt</string>
     <string name="ansicht_tuer_offen">Tür offen</string>

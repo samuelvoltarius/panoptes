@@ -46,9 +46,10 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
     fun klima(aktion: String): KlimaAntwort =
         LauncherContract.parseKlima(requestMitFehler("POST", "/api/launcher/v1/klima", LauncherContract.klimaBody(aktion), KLIMA_LESEN_MS))
 
-    /** 0.1.44 (D1): ein Fenster auf/zu über den engen Kern-Weg (nur im Stand, nur vl/vr/hl/hr/dach). */
+    /** 0.1.44 (D1): ein Fenster auf/zu über den engen Kern-Weg (nur im Stand, nur vl/vr/hl/hr/dach; 0.1.43.29 auch „alle“). */
     fun fenster(fenster: String, ziel: String): FensterAntwort = try {
-        LauncherContract.parseFenster(requestMitFehler("POST", "/api/launcher/v1/fenster", LauncherContract.fensterBody(fenster, ziel), FENSTER_LESEN_MS))
+        LauncherContract.parseFenster(requestMitFehler("POST", "/api/launcher/v1/fenster", LauncherContract.fensterBody(fenster, ziel),
+            if (fenster == LauncherContract.ALLE) FENSTER_ALLE_LESEN_MS else FENSTER_LESEN_MS))
     } catch (_: Exception) {
         FensterAntwort(false, "fehler")
     }
@@ -249,5 +250,7 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
         private const val KLIMA_LESEN_MS = 15_000
         /** Fenster warten im Kern auf das Echo (FENSTER_ECHO_MS). */
         private const val FENSTER_LESEN_MS = 20_000
+        /** 0.1.43.29: Spalt fährt vier Fenster nacheinander auf 15 % und wartet dann aufs Echo. */
+        private const val FENSTER_ALLE_LESEN_MS = 40_000
     }
 }

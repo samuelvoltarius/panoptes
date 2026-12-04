@@ -412,6 +412,14 @@
     <string name="fenster_nur_stand">Ramen alleen bij stilstand (P).</string>
     <string name="fenster_gesendet">%1$s: verzonden.</string>
     <string name="fenster_ging_nicht">%1$s: lukte niet (%2$s).</string>
+    <string name="fenster_alle">Alle</string>
+    <string name="fenster_alle_titel">Alle ramen</string>
+    <string name="fenster_alle_auf">Alle open</string>
+    <string name="fenster_alle_zu">Alle dicht</string>
+    <string name="fenster_spalt">Kier (ventileren)</string>
+    <string name="fenster_alle_stand">%1$d van %2$d zijramen open.</string>
+    <string name="fenster_alle_achtung">Let op dat er geen handen of dieren in de ramen zijn.</string>
+    <string name="fenster_sperre_fahrt">Geblokkeerd tijdens het rijden – eerst stoppen.</string>
     <string name="ansicht_verriegelt">Vergrendeld</string>
     <string name="ansicht_entriegelt">Ontgrendeld</string>
     <string name="ansicht_tuer_offen">Deur open</string>

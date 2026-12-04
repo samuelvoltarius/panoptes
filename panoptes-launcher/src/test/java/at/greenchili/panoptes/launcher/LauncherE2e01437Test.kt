@@ -18,8 +18,10 @@ class LauncherE2e01437Test {
         assertTrue("Namensnennung", a.contains("Lesbar.zeile(c, nennung, ui, Gravity.END)"))
         assertTrue("3D-Bitte", a.contains("Lesbar.zeile(c, bitte, ui, Gravity.END)"))
         assertTrue("Fensterstand nicht lesbar", a.contains("Lesbar.zeile(c, leer, ui, Gravity.CENTER_HORIZONTAL, oben = 4)"))
-        assertEquals("genau drei Hinweiszeilen, alle über Lesbar.zeile", 3, Regex("Lesbar\\.zeile\\(").findAll(a).count())
-        for (v in listOf("nennung", "bitte", "leer")) assertFalse("$v ohne eigenes Feld eingehängt", a.contains("c.addView($v,"))
+        // 0.1.43.29: vierte Zeile = Grund, warum die Fenster-Knöpfe grau sind
+        assertTrue("Sperrgrund", a.contains("Lesbar.zeile(c, sperre, ui, Gravity.CENTER_HORIZONTAL, oben = 4)"))
+        assertEquals("genau vier Hinweiszeilen, alle über Lesbar.zeile", 4, Regex("Lesbar\\.zeile\\(").findAll(a).count())
+        for (v in listOf("nennung", "bitte", "leer", "sperre")) assertFalse("$v ohne eigenes Feld eingehängt", a.contains("c.addView($v,"))
         assertTrue("Fensterstand-Zeile ist der Text fenster_unbekannt",
             a.contains("val leer = ui.leise(ctx.getString(R.string.fenster_unbekannt), 14f)"))
         // dasselbe Feld wie die 3D-Zeile: Hintergrund, Innenabstand, Schatten

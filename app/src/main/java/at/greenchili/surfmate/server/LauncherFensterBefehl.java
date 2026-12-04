@@ -29,12 +29,20 @@ import java.util.Set;
  *       {@value #FENSTER_MS} ms. Jeder Befehl landet mit Ausgang und Weg im Befehls-Log.</li>
  *   <li>Nie Hupe, Licht, Blinker, Alarm, Auf-/Zusperren, Kofferraum (Regel A+): {@link #FENSTER} ist die ganze Liste.</li>
  *   <li>wer aufrufen darf, prüft {@link LauncherAufrufer} vorher (nur die Launcher-APK mit Panoptes-Signatur).</li>
+ *   <li>0.1.43.29 (Launcher-Knopf „Fenster“, 04.12.): nur auf dem Launcher-Weg zusätzlich {@code fenster:"alle"}
+ *       mit {@code ziel} ∈ {@code auf, zu, spalt}. „auf“/„zu“ über denselben Router-Fensterbefehl mit area 0 (alle
+ *       Seitenfenster, SDK_ONLY, mit Echo), „spalt“ über den vorhandenen {@link VehicleCommandRouter.VentAllWindowsCommand}
+ *       (lokal 15 %, bei wachem Auto nie Cloud). Gleiche Stand-Sperre, gleiches Ratenlimit, gleicher Befehls-Log.
+ *       Der Handy-Weg bleibt bei den fünf Einzelfenstern.</li>
  * </ul>
  */
 final class LauncherFensterBefehl {
 
     static final Set<String> FENSTER = Collections.unmodifiableSet(new HashSet<>(Arrays.asList("vl", "vr", "hl", "hr", "dach")));
     static final Set<String> ZIELE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList("auf", "zu")));
+    /** 0.1.43.29: Sammelknopf des Launchers; nicht Teil von {@link #FENSTER} (die Handy-App prüft gegen FENSTER). */
+    static final String ALLE = "alle";
+    static final Set<String> ALLE_ZIELE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList("auf", "zu", "spalt")));
     /** Fenster → area der Fenster-API (wie vehicle-control: 1 = LF, 2 = RF, 3 = LR, 4 = RR, 5 = Dach). */
     static final Map<String, Integer> AREA;
     static {
@@ -70,8 +78,18 @@ final class LauncherFensterBefehl {
         return "P".equals(gang) || (gang == null && !zuendungAn);
     }
 
-    /** Router-Befehl; null bei unbekanntem Fenster oder Ziel. */
+    /** Router-Befehl; null bei unbekanntem Fenster oder Ziel. Ohne „alle“ (Handy-Weg). */
     static VehicleCommand befehl(String fenster, String ziel) {
+        return befehl(fenster, ziel, false);
+    }
+
+    /** Router-Befehl; {@code mitAlle} erlaubt den Sammelknopf „alle“ (nur der Launcher-Weg). */
+    static VehicleCommand befehl(String fenster, String ziel, boolean mitAlle) {
+        if (ALLE.equals(fenster)) {
+            if (!mitAlle || ziel == null || !ALLE_ZIELE.contains(ziel)) return null;
+            if ("spalt".equals(ziel)) return new VehicleCommandRouter.VentAllWindowsCommand();
+            return new VehicleCommandRouter.WindowMoveCommand(0, "auf".equals(ziel) ? 1 : 2, null);
+        }
         Integer area = fenster == null ? null : AREA.get(fenster);
         if (area == null || ziel == null || !ZIELE.contains(ziel)) return null;
         boolean auf = "auf".equals(ziel);
@@ -97,11 +115,15 @@ final class LauncherFensterBefehl {
      * 409 {@code fahrt} außerhalb des Stands, 429 beim Ratenlimit.
      */
     static Object[] ausfuehren(String body, long jetzt) {
-        return ausfuehren(body, jetzt, "launcher.fenster.");
+        return ausfuehren(body, jetzt, "launcher.fenster.", true);
     }
 
     /** 0.1.43.28: dieselben Regeln für die Handy-App ({@code aktion:"fenster"}), eigenes Kennwort im Befehls-Log. */
     static Object[] ausfuehren(String body, long jetzt, String log) {
+        return ausfuehren(body, jetzt, log, false);
+    }
+
+    private static Object[] ausfuehren(String body, long jetzt, String log, boolean mitAlle) {
         String fenster = "", ziel = "";
         try {
             JSONObject b = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
@@ -111,7 +133,7 @@ final class LauncherFensterBefehl {
         JSONObject o = new JSONObject();
         try {
             o.put("ok", false);
-            VehicleCommand c = befehl(fenster, ziel);
+            VehicleCommand c = befehl(fenster, ziel, mitAlle);
             if (c == null) {
                 BefehlsLog.grund("aktion");
                 return new Object[]{400, o.put("grund", "aktion")};

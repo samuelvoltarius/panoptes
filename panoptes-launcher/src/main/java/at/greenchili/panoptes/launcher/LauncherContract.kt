@@ -238,9 +238,12 @@ object LauncherContract {
     /** 0.1.44 (D1): die einzigen Fenster und Ziele des Kern-Fensterwegs; nichts anderes wird je gesendet. */
     val FENSTER = setOf("vl", "vr", "hl", "hr", "dach")
     val FENSTER_ZIELE = setOf("auf", "zu")
+    /** 0.1.43.29: Sammelknopf „Fenster“ – alle Seitenfenster auf, zu oder Spalt (der Kern prüft dieselbe Liste). */
+    const val ALLE = "alle"
+    val ALLE_ZIELE = setOf("auf", "zu", "spalt")
 
     fun fensterBody(fenster: String, ziel: String): String {
-        require(fenster in FENSTER && ziel in FENSTER_ZIELE) { "fenster" }
+        require((fenster in FENSTER && ziel in FENSTER_ZIELE) || (fenster == ALLE && ziel in ALLE_ZIELE)) { "fenster" }
         return JSONObject().put("fenster", fenster).put("ziel", ziel).toString()
     }
 

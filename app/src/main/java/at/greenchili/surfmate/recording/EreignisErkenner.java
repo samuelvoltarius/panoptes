@@ -27,9 +27,11 @@ package at.greenchili.surfmate.recording;
  *       von 9,3 m und 7,5 m/s² Querbeschleunigung – mehr als im normalen Fahren (bis ~4 m/s²) und nahe der
  *       Haftgrenze; schneller wird es nur strenger. Eine Kurve mit dem Radius gibt es bei 30 km/h nicht.</li>
  *   <li><b>Überschlag</b>: Drehung um eine waagrechte Achse, aufsummiert über {@link #UEBERSCHLAG_FENSTER_MS},
- *       ≥ {@link #UEBERSCHLAG_RAD} (40°). Wanken in der Kurve bleibt unter ~6°, Rampe/Bordstein ~10° über Sekunden,
- *       ein Schlagloch wenige Grad, die sich wieder aufheben. Nur, wenn Beschleunigung und Kreisel vom selben Chip
- *       kommen (gleiche Achsen), sonst ist „waagrecht“ nicht bestimmbar.</li>
+ *       ≥ {@link #UEBERSCHLAG_RAD} (69°), schnell (Spitze ≥ {@link #UEBERSCHLAG_MIN_RADS}), gegen eine in Kurven
+ *       eingefrorene Hochachse gerechnet, und die Schwerkraftrichtung muss sich danach um ≥ 60° gedreht haben
+ *       (0.1.43.29, Begründung bei {@link #UEBERSCHLAG_RAD}). Wanken in der Kurve bleibt unter ~6°, Rampe/Bordstein
+ *       ~10° über Sekunden, ein Schlagloch wenige Grad, die sich wieder aufheben. Nur, wenn Beschleunigung und Kreisel
+ *       vom selben Chip kommen (gleiche Achsen), sonst ist „waagrecht“ nicht bestimmbar.</li>
  * </ul>
  * <b>Harte Grenze</b> (Koordination 24.11.): ab {@link #HART_MS2} (4 g) waagrecht am Hauptchip oder wenn eine waagrechte
  * Achse des Hauptchips im Anschlag ist ({@link #SAETTIGUNG_ANTEIL} des Messbereichs) wird ein Stoß IMMER gesichert,
@@ -136,8 +138,46 @@ public final class EreignisErkenner {
     static final long SCHLEUDERN_HALTEN_MS = 300L;
     /** Längere Lücke zwischen zwei Kreisel-Proben unterbricht das Halten. */
     static final long KREISEL_LUECKE_MS = 200L;
-    static final double UEBERSCHLAG_RAD = 0.7;
+    /**
+     * 0.1.43.29 (FIX_014329): Überschlag nur bei echter Kippbewegung. Am Auto (0.1.43.28, 07.11.–04.12.) lösten 59 von
+     * 65 Ereignissen als Überschlag aus, alle beim normalen Abbiegen: Winkel 0,70–0,71 rad (genau an der alten Schwelle
+     * 0,7), Spitze 0,40–0,57 rad/s, 7–37 km/h. Die Gier-Drehung lief in die „waagrechte“ Summe, weil die Schwerkraft-
+     * Schätzung (Tiefpass {@link #SCHWERKRAFT_TAU_MS}) in der Kurve der Querbeschleunigung nachkippt; der zweite Chip
+     * misst dieselbe Physik und bestätigt das nur. Jetzt müssen <b>alle vier</b> Bedingungen gelten:
+     * <ol>
+     *   <li>Winkel ≥ {@link #UEBERSCHLAG_RAD} (1,2 rad ≈ 69°) um eine waagrechte Achse binnen
+     *       {@link #UEBERSCHLAG_FENSTER_MS}. Ab ~60° Seitenneigung kippt jedes Serienauto sicher (statische
+     *       Kippgrenze eines Kleinwagens ~50–55°), Rampe/Bordstein/Wanken bleiben unter ~15°.</li>
+     *   <li>Spitze der waagrechten Drehrate ≥ {@link #UEBERSCHLAG_MIN_RADS} (1,5 rad/s ≈ 86°/s). Ein Überschlag dauert
+     *       um 90° kaum länger als 1 s (gemessene Rollraten in Crashtests 2–6 rad/s); Wanken in der Kurve liegt bei
+     *       0,1–0,3 rad/s, die Fehlfälle am Auto bei höchstens 0,57 rad/s <i>Gesamt</i>drehung.</li>
+     *   <li>Die waagrechte Drehung wird gegen eine <b>ruhige</b> Hochachse gerechnet ({@code gRuhe}): sie folgt der
+     *       Schwerkraft nur, solange das Auto ruhig fährt (Betrag der Beschleunigung ≈ g, Drehung &lt;
+     *       {@link #RUHE_DREH_RADS}), und steht in der Kurve still. So bleibt die Gier-Drehung auf der Hochachse und
+     *       leckt nicht in die Summe.</li>
+     *   <li>Lage: die Richtung der Beschleunigung (Kurzzeit-Mittel {@link #LAGE_TAU_MS}) weicht binnen
+     *       {@link #UEBERSCHLAG_LAGE_WARTE_MS} nach der Drehung mindestens {@link #UEBERSCHLAG_LAGE_RAD} (60°) von der
+     *       Schwerkraft davor ab – das Auto liegt schief oder auf dem Dach (oder war es beim Überrollen). Eine Kurve
+     *       neigt diese Richtung nur um atan(a_quer/g): selbst 0,8 g quer (Haftgrenze) sind 39°; 60° bräuchten 1,7 g.
+     *       Unabhängig vom Kreisel, darum auch robust, falls dessen Achsen nicht sauber zu denen der Beschleunigung
+     *       passen.</li>
+     * </ol>
+     * Danach wie bisher der zweite Chip (bestätigt, verwirft oder fehlt).
+     */
+    static final double UEBERSCHLAG_RAD = 1.2;
     static final long UEBERSCHLAG_FENSTER_MS = 2_000L;
+    /** Mindest-Spitze der waagrechten Drehrate (rad/s) für einen Überschlag, siehe {@link #UEBERSCHLAG_RAD}. */
+    static final double UEBERSCHLAG_MIN_RADS = 1.5;
+    /** Mindest-Lageänderung der Schwerkraftrichtung (rad, 60°), siehe {@link #UEBERSCHLAG_RAD}. */
+    static final double UEBERSCHLAG_LAGE_RAD = Math.toRadians(60);
+    /** So lange nach der Drehung wird auf die Lageänderung gewartet; sonst verworfen. */
+    static final long UEBERSCHLAG_LAGE_WARTE_MS = 3_000L;
+    /** Kurzzeit-Mittel der Beschleunigungsrichtung (glättet Schläge, folgt einer Lageänderung in &lt; 1 s). */
+    static final long LAGE_TAU_MS = 300L;
+    /** Ruhige Hochachse: nur nachführen, wenn die Drehung darunter liegt (rad/s) … */
+    static final double RUHE_DREH_RADS = 0.2;
+    /** … und der Betrag der Beschleunigung so nah an g ist (m/s²). */
+    static final double RUHE_BETRAG_MS2 = 1.0;
     /** Bestätigungsfenster des zweiten Chips um einen Stoß (Takt 25 Hz = 40 ms, dazu Versatz). */
     static final long STOSS_ZWEIT_RAND_MS = 150L;
     /** So lange wartet eine Auslösung höchstens auf den zweiten Chip; danach wie mit einem Sensor. */
@@ -224,6 +264,17 @@ public final class EreignisErkenner {
     private int abweisungen;
     /** Messbereich des Hauptchips (m/s², NaN = unbekannt). */
     private double messbereich = Double.NaN;
+    // 0.1.43.29: ruhige Hochachse (in Kurven eingefroren) und Kurzzeit-Richtung der Beschleunigung.
+    private double rx, ry, rz;
+    private double kx, ky, kz;
+    private double letzterDrehBetrag;
+    // Überschlag-Kandidat, der noch auf die Lageänderung wartet.
+    private boolean kippOffen;
+    private long kippT;
+    private Details kippDetails;
+    private double kippMaxB;
+    private double refx, refy, refz;
+    private double kippLage;
 
     public EreignisErkenner() {
         this(new ZweiSensoren());
@@ -280,13 +331,17 @@ public final class EreignisErkenner {
      */
     public synchronized Grund tempo(long tMs, double kmh, boolean fahrstufe) {
         if (!fahrstufe) {
+            // 0.1.43.29: ein Überschlag-Kandidat wird jetzt nach der bisher gesehenen Lage entschieden.
+            Grund kipp = kippPruefen(tMs);
             // 0.1.43.20: wartet eine Auslösung noch auf den zweiten Chip, jetzt entscheiden (im Zweifel sichern).
             Grund offen = offenGrund != null ? offeneEntscheiden(tMs, true) : null;
+            kippOffen = false;
+            kippDetails = null;
             fahrbereit = false;
             warSchnell = false;
             letzteKmh = Double.NaN;
             verlaufLeeren();
-            return offen;
+            return kipp != null ? kipp : offen;
         }
         fahrbereit = true;
         Grund offen = offeneEntscheiden(tMs);
@@ -430,6 +485,8 @@ public final class EreignisErkenner {
         }
         if (!hatSchwerkraft) {
             gx = ax; gy = ay; gz = az;
+            rx = ax; ry = ay; rz = az;
+            kx = ax; ky = ay; kz = az;
             hatSchwerkraft = true;
             imuErsteMs = tMs;
             imuLetzteMs = tMs;
@@ -441,6 +498,20 @@ public final class EreignisErkenner {
         gx += (ax - gx) * k;
         gy += (ay - gy) * k;
         gz += (az - gz) * k;
+        // 0.1.43.29: Kurzzeit-Richtung (Lage) und ruhige Hochachse (nur bei ruhiger Fahrt nachgeführt).
+        double kl = Math.min(1.0, dt / (double) LAGE_TAU_MS);
+        kx += (ax - kx) * kl;
+        ky += (ay - ky) * kl;
+        kz += (az - kz) * kl;
+        double aBetrag = Math.sqrt((double) ax * ax + (double) ay * ay + (double) az * az);
+        double gLang = Math.sqrt(gx * gx + gy * gy + gz * gz);   // Tiefpass-Betrag: korrigiert sich selbst
+        if (Math.abs(aBetrag - gLang) < RUHE_BETRAG_MS2 && letzterDrehBetrag < RUHE_DREH_RADS && !kippOffen) {
+            rx += (ax - rx) * k;
+            ry += (ay - ry) * k;
+            rz += (az - rz) * k;
+        }
+        Grund kipp = kippPruefen(tMs);
+        if (kipp != null) return kipp;
 
         double gBetrag = Math.sqrt(gx * gx + gy * gy + gz * gz);
         double dx = ax - gx, dy = ay - gy, dz = az - gz;
@@ -534,6 +605,8 @@ public final class EreignisErkenner {
         zwei.dreh1(tMs, gxr, gyr, gzr);
         Grund offen = offeneEntscheiden(tMs);
         if (offen != null) return offen;
+        Grund kipp = kippPruefen(tMs);
+        if (kipp != null) return kipp;
         if (dLetzte != Long.MIN_VALUE && tMs <= dLetzte) return null;   // doppelt / Uhr rückwärts
         if (dLetzte != Long.MIN_VALUE && tMs - dLetzte > IMU_LUECKE_MS) {
             dAnzahl = 0;
@@ -542,16 +615,22 @@ public final class EreignisErkenner {
         long dt = dLetzte == Long.MIN_VALUE ? 0L : tMs - dLetzte;
         dLetzte = tMs;
         double betrag = Math.sqrt((double) gxr * gxr + (double) gyr * gyr + (double) gzr * gzr);
+        letzterDrehBetrag = betrag;
         double gB = Math.sqrt(gx * gx + gy * gy + gz * gz);
-        boolean rahmen = gleicherChip && hatSchwerkraft && gB > 1e-3;
+        double rB = Math.sqrt(rx * rx + ry * ry + rz * rz);
+        boolean rahmen = gleicherChip && hatSchwerkraft && gB > 1e-3 && rB > 1e-3;
         double hoch, hx = 0, hy = 0, hz = 0;
         if (rahmen) {
+            // Schleudern: Hochachse wie bisher aus der Tiefpass-Schwerkraft.
             double ux = gx / gB, uy = gy / gB, uz = gz / gB;
-            double p = gxr * ux + gyr * uy + gzr * uz;
-            hoch = Math.abs(p);
-            hx = gxr - p * ux;
-            hy = gyr - p * uy;
-            hz = gzr - p * uz;
+            hoch = Math.abs(gxr * ux + gyr * uy + gzr * uz);
+            // 0.1.43.29 Überschlag: waagrechter Anteil gegen die ruhige Hochachse (in der Kurve eingefroren), damit die
+            // Gier-Drehung ganz auf der Hochachse bleibt und nicht in die waagrechte Summe leckt.
+            double vx = rx / rB, vy = ry / rB, vz = rz / rB;
+            double q = gxr * vx + gyr * vy + gzr * vz;
+            hx = gxr - q * vx;
+            hy = gyr - q * vy;
+            hz = gzr - q * vz;
         } else {
             hoch = betrag;   // ohne gemeinsame Achsen: Betrag (Schleudern und Überschlag nicht trennbar)
         }
@@ -564,9 +643,9 @@ public final class EreignisErkenner {
         if (dAnzahl < DREH_VERLAUF) dAnzahl++;
         if (!fahrbereit || offenGrund != null) return null;
 
-        if (rahmen) {
+        if (rahmen && !kippOffen) {
             // Überschlag: waagrechte Drehung über das Fenster aufsummieren (Vektor, Hin und Zurück heben sich auf).
-            double sx = 0, sy = 0, sz = 0, maxB = 0;
+            double sx = 0, sy = 0, sz = 0, maxB = 0, maxH = 0;
             long spaeter = Long.MIN_VALUE;
             for (int i = 0; i < dAnzahl; i++) {
                 int j = (dKopf - 1 - i + DREH_VERLAUF) % DREH_VERLAUF;
@@ -579,15 +658,30 @@ public final class EreignisErkenner {
                 sy += dhy[j] * s;
                 sz += dhz[j] * s;
                 if (dbetrag[j] > maxB) maxB = dbetrag[j];
+                double h = Math.sqrt(dhx[j] * dhx[j] + dhy[j] * dhy[j] + dhz[j] * dhz[j]);
+                if (h > maxH) maxH = h;
                 spaeter = tt;
             }
             double winkel = Math.sqrt(sx * sx + sy * sy + sz * sz);
-            if (winkel >= UEBERSCHLAG_RAD) {
+            if (winkel >= UEBERSCHLAG_RAD && maxH >= UEBERSCHLAG_MIN_RADS) {
+                // Drehung passt; ausgelöst wird erst, wenn auch die Lage sich deutlich geändert hat.
                 dAnzahl = 0;
-                Details d = new Details(Grund.UEBERSCHLAG, "sensor", "ueberschlag")
-                        .wert("winkelRad", winkel).wert("drehMaxRads", maxB).wert("kmh", letzteKmh)
-                        .schwelle("winkelRad", UEBERSCHLAG_RAD).schwelle("fensterMs", UEBERSCHLAG_FENSTER_MS);
-                return pruefeZweitDreh(Grund.UEBERSCHLAG, d, tMs, tMs - UEBERSCHLAG_FENSTER_MS, maxB);
+                kippOffen = true;
+                kippT = tMs;
+                kippMaxB = maxB;
+                kippDetails = new Details(Grund.UEBERSCHLAG, "sensor", "ueberschlag")
+                        .wert("winkelRad", winkel).wert("drehMaxRads", maxB).wert("waagrechtMaxRads", maxH)
+                        .wert("kmh", letzteKmh)
+                        .schwelle("winkelRad", UEBERSCHLAG_RAD).schwelle("fensterMs", UEBERSCHLAG_FENSTER_MS)
+                        .schwelle("waagrechtMaxRads", UEBERSCHLAG_MIN_RADS).schwelle("lageRad", UEBERSCHLAG_LAGE_RAD)
+                        .schwelle("lageWarteMs", UEBERSCHLAG_LAGE_WARTE_MS);
+                double vx = rx / rB, vy = ry / rB, vz = rz / rB;   // Schwerkraft vor der Drehung
+                refx = vx;
+                refy = vy;
+                refz = vz;
+                kippLage = 0;
+                Grund g = kippPruefen(tMs);
+                if (g != null) return g;
             }
         }
 
@@ -617,6 +711,37 @@ public final class EreignisErkenner {
             return ausloesen(tMs, g);
         }
         return pruefe(g, d, tMs, tMs - STOSS_ZWEIT_RAND_MS, tMs + STOSS_ZWEIT_RAND_MS, spitze, false);
+    }
+
+    /**
+     * 0.1.43.29: Überschlag-Kandidat – hat sich die Richtung der Beschleunigung (Kurzzeit-Mittel) um mindestens
+     * {@link #UEBERSCHLAG_LAGE_RAD} von der Schwerkraft vor der Drehung entfernt? Dann weiter zum zweiten Chip. Bleibt
+     * die Lage binnen {@link #UEBERSCHLAG_LAGE_WARTE_MS} unverändert (Kurve, Kreisel-Fehler), wird verworfen und geloggt.
+     */
+    private Grund kippPruefen(long jetzt) {
+        if (!kippOffen) return null;
+        double kB = Math.sqrt(kx * kx + ky * ky + kz * kz);
+        if (kB > 1e-3) {
+            double c = (kx * refx + ky * refy + kz * refz) / kB;
+            double lage = Math.acos(Math.max(-1.0, Math.min(1.0, c)));
+            if (lage > kippLage) kippLage = lage;
+        }
+        if (kippLage >= UEBERSCHLAG_LAGE_RAD) {
+            if (offenGrund != null) return null;   // eine andere Auslösung wartet noch auf den zweiten Chip
+            kippOffen = false;
+            Details d = kippDetails.wert("lageRad", kippLage);
+            kippDetails = null;
+            return pruefeZweitDreh(Grund.UEBERSCHLAG, d, jetzt, kippT - UEBERSCHLAG_FENSTER_MS, kippMaxB);
+        }
+        if (jetzt - kippT > UEBERSCHLAG_LAGE_WARTE_MS || jetzt < kippT) {
+            kippOffen = false;
+            kippDetails = null;
+            abweisungen++;
+            letzteAbweisung = String.format(java.util.Locale.ROOT,
+                    "ueberschlag: Lage unveraendert (abweichung %.2f rad, noetig %.2f rad)", kippLage,
+                    UEBERSCHLAG_LAGE_RAD);
+        }
+        return null;
     }
 
     /** Drehung: zweiter Kreisel im Zeitraum der Drehung. */

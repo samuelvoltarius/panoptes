@@ -322,8 +322,11 @@ public class UnfallTelegramTest {
         String d = quelle("daemon/TelegramBotDaemon.java");
         assertTrue(d.contains("case at.greenchili.surfmate.recording.UnfallTelegram.CMD_TEXT:"));
         assertTrue(d.contains("case at.greenchili.surfmate.recording.UnfallTelegram.CMD_VIDEO:"));
+        // 0.1.43.28 Integration: in isMediaIpcCommand steht danach noch das Support-Paket, daher ohne festes Semikolon
+        int medien = d.indexOf("private static boolean isMediaIpcCommand(");
+        String medienRumpf = d.substring(medien, d.indexOf("\n    }", medien));
         assertTrue("Video auf der Medien-Spur",
-                d.contains("|| at.greenchili.surfmate.recording.UnfallTelegram.CMD_VIDEO.equals(action);"));
+                medienRumpf.contains("|| at.greenchili.surfmate.recording.UnfallTelegram.CMD_VIDEO.equals(action)"));
         String text = d.substring(d.indexOf("private static void unfallText("), d.indexOf("private static void unfallVideo("));
         String video = d.substring(d.indexOf("private static void unfallVideo("), d.indexOf("static boolean unfallNachholen("));
         for (String body : new String[] {text, video}) {

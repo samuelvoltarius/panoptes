@@ -71,7 +71,7 @@ class LauncherD1Test {
         assertFalse(FahrzeugStart.darfFenster("P", "on", 12.0))
         assertFalse("Gang unbekannt bei Zündung an", FahrzeugStart.darfFenster(null, "on", null))
         assertEquals("""{"fenster":"vl","ziel":"auf"}""", LauncherContract.fensterBody("vl", "auf"))
-        for ((f, z) in listOf("hupe" to "auf", "vl" to "50", "alle" to "zu", "licht" to "an"))
+        for ((f, z) in listOf("hupe" to "auf", "vl" to "50", "alle" to "50", "vl" to "spalt", "licht" to "an"))
             assertTrue("$f/$z", runCatching { LauncherContract.fensterBody(f, z) }.isFailure)
         assertEquals(FensterAntwort(false, "fahrt"), LauncherContract.parseFenster("""{"ok":false,"grund":"fahrt"}"""))
         assertEquals(FensterAntwort(true, null), LauncherContract.parseFenster("""{"ok":true}"""))

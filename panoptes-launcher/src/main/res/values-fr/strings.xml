@@ -412,6 +412,14 @@
     <string name="fenster_nur_stand">Vitres uniquement à l’arrêt (P).</string>
     <string name="fenster_gesendet">%1$s : envoyé.</string>
     <string name="fenster_ging_nicht">%1$s : n’a pas fonctionné (%2$s).</string>
+    <string name="fenster_alle">Toutes</string>
+    <string name="fenster_alle_titel">Toutes les vitres</string>
+    <string name="fenster_alle_auf">Tout ouvrir</string>
+    <string name="fenster_alle_zu">Tout fermer</string>
+    <string name="fenster_spalt">Aérer (entrouvrir)</string>
+    <string name="fenster_alle_stand">%1$d vitres latérales ouvertes sur %2$d.</string>
+    <string name="fenster_alle_achtung">Vérifiez qu’aucune main ni aucun animal ne se trouve dans les vitres.</string>
+    <string name="fenster_sperre_fahrt">Bloqué en roulant – arrêtez-vous d’abord.</string>
     <string name="ansicht_verriegelt">Verrouillé</string>
     <string name="ansicht_entriegelt">Déverrouillé</string>
     <string name="ansicht_tuer_offen">Porte ouverte</string>

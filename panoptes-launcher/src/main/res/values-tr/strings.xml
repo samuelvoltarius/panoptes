@@ -403,6 +403,14 @@
     <string name="fenster_nur_stand">Camlar yalnızca park halindeyken (P).</string>
     <string name="fenster_gesendet">%1$s: gönderildi.</string>
     <string name="fenster_ging_nicht">%1$s: olmadı (%2$s).</string>
+    <string name="fenster_alle">Tümü</string>
+    <string name="fenster_alle_titel">Tüm camlar</string>
+    <string name="fenster_alle_auf">Tümünü aç</string>
+    <string name="fenster_alle_zu">Tümünü kapat</string>
+    <string name="fenster_spalt">Aralık bırak (havalandır)</string>
+    <string name="fenster_alle_stand">%2$d yan camdan %1$d tanesi açık.</string>
+    <string name="fenster_alle_achtung">Camlarda el veya hayvan olmadığından emin ol.</string>
+    <string name="fenster_sperre_fahrt">Sürüş sırasında kilitli – önce dur.</string>
     <string name="ansicht_verriegelt">Kilitli</string>
     <string name="ansicht_entriegelt">Kilitsiz</string>
     <string name="ansicht_tuer_offen">Kapı açık</string>

@@ -78,6 +78,23 @@ object FahrzeugStart {
     fun darfFenster(gear: String?, acc: String?, speedKmh: Double?): Boolean =
         Fahrsicherheit.bearbeitenErlaubt(gear, acc, speedKmh)
 
+    /** 0.1.43.29: Warum der Fenster-Knopf grau ist. null = frei. */
+    enum class FensterSperre { FAHRT, GANG }
+
+    /** Grund zu [darfFenster]: Tempo über 0,5 km/h → [FensterSperre.FAHRT], sonst nicht P (oder Gang unbekannt bei Zündung an) → [FensterSperre.GANG]. */
+    fun fensterSperre(gear: String?, acc: String?, speedKmh: Double?): FensterSperre? = when {
+        darfFenster(gear, acc, speedKmh) -> null
+        speedKmh != null && speedKmh > 0.5 -> FensterSperre.FAHRT
+        else -> FensterSperre.GANG
+    }
+
+    /** 0.1.43.29: Sammelknopf „Alle“ nur, wenn mindestens zwei Seitenfenster einen bekannten Stand haben (sonst ist „alle“ nichts anderes als eins). */
+    fun alleKnopf(k: LauncherKoerper?): Boolean = k != null && SEITENFENSTER.count { k.fenster[it] != null } >= 2
+
+    /** Vorschlag im Sammel-Dialog: irgendein Seitenfenster offen → „zu“, sonst „auf“. */
+    fun alleVorschlag(k: LauncherKoerper?): String =
+        if (k != null && SEITENFENSTER.any { offen(k.fenster[it]) }) "zu" else "auf"
+
     // ---------- Eigene Fahrzeug-Ansicht: Seitenprofil (Bug rechts, linke Fahrzeugseite zum Betrachter) ----------
 
     /** Ein Profil in Einheiten der Fahrzeuglänge: x 0 (Heck) … 1 (Bug), y Höhe über dem Boden. */

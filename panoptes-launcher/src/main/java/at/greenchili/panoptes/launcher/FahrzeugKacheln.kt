@@ -22,6 +22,8 @@ import android.widget.TextView
  *
  * Fenster: nur auf Tipp, nur im Stand, immer mit kurzer Bestätigung; gesendet wird über den engen Kern-Weg
  * `/api/launcher/v1/fenster` (der prüft Stand und Absender noch einmal).
+ * 0.1.43.29: dazu die Pille „Alle“ (alle Seitenfenster auf, zu oder Spalt lüften) mit derselben Rückfrage; außerhalb
+ * des Stands sind die Pillen grau und darunter steht der Grund ([FahrzeugStart.fensterSperre]).
  */
 class FahrzeugKacheln(
     private val ctx: Context,
@@ -195,6 +197,9 @@ class FahrzeugKacheln(
         // 0.1.43.7 (Paket E, E2E_01436b H2): „Fensterstand nicht lesbar“ verschwamm nachts mit den Spiegelungen
         val leer = ui.leise(ctx.getString(R.string.fenster_unbekannt), 14f).apply { gravity = Gravity.CENTER }
         Lesbar.zeile(c, leer, ui, Gravity.CENTER_HORIZONTAL, oben = 4)
+        // 0.1.43.29: Grund, warum die Fenster-Knöpfe grau sind (nur wenn es Knöpfe gibt)
+        val sperre = ui.leise("", 14f).apply { gravity = Gravity.CENTER; visibility = View.GONE }
+        Lesbar.zeile(c, sperre, ui, Gravity.CENTER_HORIZONTAL, oben = 4)
         var zuletzt: List<String>? = null
         reg {
             val s = summary()
@@ -241,10 +246,19 @@ class FahrzeugKacheln(
                 zuletzt = liste
                 knoepfe.removeAllViews()
                 liste.forEach { f -> knoepfe.addView(pille(f), ui.lp(ui.bd(116), ui.bd(56), rechts = Mass.S + 2)) }   // L3: kompakte Pillen, mittig
+                if (FahrzeugStart.alleKnopf(s?.koerper)) knoepfe.addView(pille(LauncherContract.ALLE), ui.lp(ui.bd(116), ui.bd(56), rechts = Mass.S + 2))
             }
+            val grund = FahrzeugStart.fensterSperre(s?.gear, s?.acc, s?.speedKmh)
+            sperre.text = grund?.let { sperrText(it) } ?: ""
+            sperre.visibility = if (grund != null && liste.isNotEmpty()) View.VISIBLE else View.GONE
             for (i in 0 until knoepfe.childCount) {
                 val v = knoepfe.getChildAt(i) as? TextView ?: continue
                 val f = v.tag as? String ?: continue
+                if (f == LauncherContract.ALLE) {
+                    v.text = ctx.getString(R.string.fenster_alle); v.setTextColor(ui.p.onSurface); v.alpha = if (grund == null) 1f else 0.45f
+                    v.contentDescription = ctx.getString(R.string.fenster_alle_titel) + (grund?.let { ", " + sperrText(it) } ?: "")
+                    continue
+                }
                 val pct = s?.koerper?.fenster?.get(f)
                 v.text = kurz(f) + "  " + (pct?.let { "$it %" } ?: strich)
                 v.setTextColor(if (FahrzeugStart.offen(pct)) Signal.warnung(ui.p) else ui.p.onSurface); v.alpha = if (FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f
@@ -294,8 +308,13 @@ class FahrzeugKacheln(
         tag = f; gravity = Gravity.CENTER; textSize = 16f; typeface = ui.sora(600); maxLines = 1
         background = glas(ui, Mass.RADIUS_RUND.toFloat()); foreground = ui.welle()   // 0.1.43.3 (L3): Glas-Pille
         isClickable = true; isFocusable = true
-        setOnClickListener { fensterTipp(f) }
+        setOnClickListener { if (f == LauncherContract.ALLE) alleTipp() else fensterTipp(f) }
     }
+
+    private fun sperrText(g: FahrzeugStart.FensterSperre) = ctx.getString(when (g) {
+        FahrzeugStart.FensterSperre.FAHRT -> R.string.fenster_sperre_fahrt
+        FahrzeugStart.FensterSperre.GANG -> R.string.fenster_nur_stand
+    })
 
     private fun kurz(f: String) = ctx.getString(when (f) {
         "vl" -> R.string.rad_vl; "vr" -> R.string.rad_vr; "hl" -> R.string.rad_hl; "hr" -> R.string.rad_hr; else -> R.string.fenster_dach
@@ -321,15 +340,46 @@ class FahrzeugKacheln(
         }
     }
 
+    /**
+     * 0.1.43.29: Tipp auf „Alle“: nur im Stand (sonst der Grund als Hinweis), dann EINE Rückfrage mit drei großen Knöpfen
+     * „Alle auf“ / „Alle zu“ / „Spalt lüften“ und Abbrechen. Der Vorschlag (offen → zu) steht oben. Gesendet wird erst
+     * nach dem Tipp im Dialog, über [senden] mit erneuter Stand-Prüfung.
+     */
+    fun alleTipp() {
+        val s = summary()
+        FahrzeugStart.fensterSperre(s?.gear, s?.acc, s?.speedKmh)?.let { hinweis(sperrText(it)); return }
+        val k = s?.koerper
+        val offen = FahrzeugStart.SEITENFENSTER.count { FahrzeugStart.offen(k?.fenster?.get(it)) }
+        val bekannt = FahrzeugStart.SEITENFENSTER.count { k?.fenster?.get(it) != null }
+        val ziele = if (FahrzeugStart.alleVorschlag(k) == "zu") listOf("zu", "spalt", "auf") else listOf("auf", "spalt", "zu")
+        val box = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0) }
+        box.addView(TextView(ctx).apply {
+            text = ctx.getString(R.string.fenster_alle_stand, offen, bekannt) + "\n" + ctx.getString(R.string.fenster_alle_achtung)
+            textSize = 17f   // Dialog-Standardfarbe wie setMessage der anderen Rückfragen (nicht die Design-Palette)
+        }, ui.lp(-1, -2))
+        val d = AlertDialog.Builder(ctx).setTitle(R.string.fenster_alle_titel).setView(box)
+            .setNegativeButton(R.string.abbrechen, null).create()
+        ziele.forEach { z ->
+            box.addView(android.widget.Button(ctx).apply {
+                text = ctx.getString(when (z) { "auf" -> R.string.fenster_alle_auf; "zu" -> R.string.fenster_alle_zu; else -> R.string.fenster_spalt })
+                textSize = 20f; minHeight = ui.dp(64); isAllCaps = false; tag = z
+                setOnClickListener { d.dismiss(); senden(LauncherContract.ALLE, z) }
+            }, ui.lp(-1, -2, oben = 8))
+        }
+        d.show()
+        d.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply { textSize = 20f; minHeight = ui.dp(64) }
+    }
+
     private fun senden(f: String, ziel: String) {
         val s = summary()
         // zwischen Frage und Tipp losgefahren? Dann nicht senden.
         if (!FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) { hinweis(ctx.getString(R.string.fenster_nur_stand)); return }
+        val n = if (f == LauncherContract.ALLE) ctx.getString(R.string.fenster_alle_titel) else name(f)
         fensterSenden(f, ziel) { a ->
             hinweis(when {
-                a.ok -> ctx.getString(R.string.fenster_gesendet, name(f))
+                a.ok -> ctx.getString(R.string.fenster_gesendet, n)
                 a.grund == "fahrt" -> ctx.getString(R.string.fenster_nur_stand)
-                else -> ctx.getString(R.string.fenster_ging_nicht, name(f), a.grund ?: strich)
+                else -> ctx.getString(R.string.fenster_ging_nicht, n, a.grund ?: strich)
             })
         }
     }

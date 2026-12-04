@@ -403,6 +403,14 @@
     <string name="fenster_nur_stand">Vidros só com o carro parado (P).</string>
     <string name="fenster_gesendet">%1$s: enviado.</string>
     <string name="fenster_ging_nicht">%1$s: não funcionou (%2$s).</string>
+    <string name="fenster_alle">Todos</string>
+    <string name="fenster_alle_titel">Todos os vidros</string>
+    <string name="fenster_alle_auf">Abrir todos</string>
+    <string name="fenster_alle_zu">Fechar todos</string>
+    <string name="fenster_spalt">Ventilar (fresta)</string>
+    <string name="fenster_alle_stand">%1$d de %2$d vidros laterais abertos.</string>
+    <string name="fenster_alle_achtung">Certifique-se de que não há mãos nem animais nos vidros.</string>
+    <string name="fenster_sperre_fahrt">Bloqueado em movimento – pare primeiro.</string>
     <string name="ansicht_verriegelt">Trancado</string>
     <string name="ansicht_entriegelt">Destrancado</string>
     <string name="ansicht_tuer_offen">Porta aberta</string>
