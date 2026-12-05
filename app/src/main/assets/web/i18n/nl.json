@@ -7891,6 +7891,11 @@
     "stil_tag": "Altijd licht",
     "stil_nacht": "Altijd donker"
   },
+  "tacho_handy": {
+    "recht_wort": "Dashboardontwerp sturen",
+    "recht_info": "Zelfgemaakt dashboardontwerp van de telefoon naar de auto sturen (alleen bij stilstand, met „Ongedaan maken” op het autoscherm)",
+    "recht_confirm": "Deze telefoon mag dan dashboardontwerpen naar de auto sturen. Elk ontwerp wordt gecontroleerd zoals een bestandsimport en alleen aangenomen als de auto stilstaat. Hier verschijnt telkens een melding met „Ongedaan maken”, en het staat in het logboek. Inschakelen?"
+  },
   "tacho_gestalten": {
     "n_akkutemp": "Accutemperatuur",
     "n_segmente": "Segmentbalk",

@@ -82,7 +82,8 @@ public final class BefehlsLog {
             "/api/apk/ergebnis",
             // Fernansicht (05.12.): Anfrage, Bestätigen/Ablehnen am Display, Ende, Dauer-Erlaubnis. Eingaben
             // (/api/fernansicht/eingabe) stehen in „andere“, damit viele Tipps keine Pflicht-Einträge verdrängen.
-            "/api/fernansicht/start", "/api/fernansicht/r-", "/api/fernansicht/ende", "/api/fernansicht/dauer"};
+            "/api/fernansicht/start", "/api/fernansicht/r-", "/api/fernansicht/ende", "/api/fernansicht/dauer",
+            "/api/handy/v1/tacho/design"};   // 0.1.43.31 Tacho-Design vom Handy (ohne Inhalt); Rückgängig steht unter /api/tacho/eigen
 
     /** Gründe, die ein technischer Fehler sind (sonst gilt ok:false als Ablehnung). */
     static final Set<String> FEHLER_GRUENDE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(

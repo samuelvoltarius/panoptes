@@ -398,7 +398,8 @@ public final class MessageOverlayService extends Service {
         if (!pfad.equals("/api/kopplung/anfrage/" + ref) && !pfad.equals("/api/cloud-uebergabe/r-" + ref)
                 && !pfad.equals("/api/kopplung/weiteres-geraet/r-" + ref)
                 && !pfad.equals("/api/kopplung/buendel/b-" + ref)
-                && !pfad.equals("/api/fernansicht/r-" + ref)) { stopSelf(); return false; }   // 0.1.25, 0.1.43.28 Bündel, Fernansicht
+                && !pfad.equals("/api/fernansicht/r-" + ref)
+                && !pfad.equals("/api/tacho/eigen/handy/r-" + ref)) { stopSelf(); return false; }   // 0.1.25, 0.1.43.28 Bündel, Fernansicht, 0.1.43.31 Tacho-Design
         String title = orDefault(intent.getStringExtra("title"), "");
         String message = orDefault(intent.getStringExtra("message"), "");
         int timeoutSec = intent.getIntExtra("timeoutSec", 120);

@@ -3195,6 +3195,14 @@
     "meldung_nicht_text": "{0} {1} is niet geïnstalleerd ({2}).",
     "recht_fehlt": "Recht „Apps installeren” ontbreekt – alleen het autoscherm kan het inschakelen (Gekoppelde apparaten)."
   },
+  "tacho_handy": {
+    "meldung_titel": "Nieuw dashboardontwerp „{0}” van {1}",
+    "meldung_aktiv": "Het staat nu in het bestuurdersdisplay. „Ongedaan maken” zet het vorige ontwerp terug.",
+    "meldung_gespeichert": "Opgeslagen als eigen ontwerp. „Ongedaan maken” zet het vorige terug.",
+    "ohne_name": "Ontwerp",
+    "behalten": "Houden",
+    "rueckgaengig": "Ongedaan maken"
+  },
   "fernansicht": {
     "wer_login": "Aangemelde browser",
     "frage_titel": "Weergave op afstand",

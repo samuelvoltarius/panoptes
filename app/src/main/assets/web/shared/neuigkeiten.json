@@ -1935,6 +1935,25 @@
         "Kleine dingen: video als achtergrond (alleen bij stilstand), vergrendeling ook met wachtwoord of patroon, bestanden in het interne geheugen, plaats, snelheidslimiet en vermogen in de dashcam-overlay, USB-webcam in het livebeeld (standaard uit).",
         "Panoptes Launcher: nieuw sjabloon „Podium” met een draaiende 3D-auto, decors en ronde snelknoppen. Alles wat nieuw is in deze versie is nog niet in een auto geprobeerd."
       ]
+    },
+    {
+      "version": "0.1.43.31",
+      "versionCode": 115,
+      "de": [
+        "Tacho-Design übers Handy: Ein selbst gestaltetes Design lässt sich jetzt direkt aus der gekoppelten Handy-App ans Auto schicken. Dafür gibt es unter Gekoppelte Geräte das neue Recht „Tacho-Design senden“ (ab Werk aus, nur am Autobildschirm einschaltbar). Angenommen wird ein Design nur im Stand und nur nach derselben Prüfung wie beim Datei-Import; am Autobildschirm erscheint jedes Mal eine Meldung mit „Rückgängig“. Neu sind auch 20 fertige Hintergründe für eigene Tacho-Designs: Sie kommen über Link oder QR-Code nur als Name an, das Bild hat Panoptes selbst dabei. Beides am Auto noch nicht ausprobiert."
+      ],
+      "en": [
+        "Dashboard design from the phone: a self-made design can now be sent straight from the paired phone app to the car. Under Paired devices there is a new permission “Send dashboard design” (off by default, can only be turned on at the car screen). A design is only accepted while parked and only after the same check as a file import; each time a message with Undo appears on the car screen. Also new: 20 ready-made backgrounds for your own dashboard designs. A link or QR code only carries their name; Panoptes brings the picture itself. Neither has been tried in a car yet."
+      ],
+      "fr": [
+        "Design du tableau de bord depuis le téléphone : un design fait soi-même peut maintenant être envoyé directement de l’appli téléphone couplée à la voiture. Sous Appareils couplés, il y a le nouveau droit « Envoyer un design » (désactivé par défaut, activable seulement sur l’écran de la voiture). Un design n’est accepté qu’à l’arrêt et seulement après la même vérification qu’un import de fichier ; à chaque fois, un message avec « Annuler » s’affiche sur l’écran de la voiture. Nouveau aussi : 20 fonds prêts à l’emploi pour vos propres designs. Un lien ou un code QR ne transmet que leur nom ; Panoptes a l’image avec lui. Les deux pas encore essayés dans une voiture."
+      ],
+      "it": [
+        "Design del cruscotto dal telefono: un design creato da sé ora si può inviare direttamente dall’app del telefono abbinata all’auto. In Dispositivi abbinati c’è il nuovo permesso «Invia design» (disattivato di serie, attivabile solo sullo schermo dell’auto). Un design viene accettato solo da fermi e solo dopo lo stesso controllo dell’importazione da file; ogni volta sullo schermo dell’auto compare un messaggio con «Annulla». Novità anche: 20 sfondi pronti per i propri design del cruscotto. Un link o un codice QR porta solo il nome; l’immagine ce l’ha già Panoptes. Entrambi non ancora provati in auto."
+      ],
+      "nl": [
+        "Dashboardontwerp vanaf de telefoon: een zelfgemaakt ontwerp kan nu rechtstreeks vanuit de gekoppelde telefoon-app naar de auto worden gestuurd. Onder Gekoppelde apparaten staat het nieuwe recht „Dashboardontwerp sturen” (standaard uit, alleen op het autoscherm in te schakelen). Een ontwerp wordt alleen bij stilstand aangenomen en alleen na dezelfde controle als een bestandsimport; telkens verschijnt op het autoscherm een melding met „Ongedaan maken”. Ook nieuw: 20 kant-en-klare achtergronden voor eigen dashboardontwerpen. Een link of QR-code brengt alleen de naam mee; Panoptes heeft de afbeelding zelf. Beide nog niet in een auto geprobeerd."
+      ]
     }
   ]
 }

@@ -236,6 +236,14 @@ public final class TachoApiHandler {
                     .put("warnungen", new org.json.JSONArray(e.warnungen)).toString());
             return true;
         }
+        if (p.startsWith(at.greenchili.surfmate.tacho.TachoHandyDesign.RUECKFRAGE_PRAEFIX) && method.equals("POST")) {
+            // 0.1.43.31 Knopf der Meldung „Neues Tacho-Design vom Handy“: Rückgängig (ablehnen) bzw. Behalten (erlauben).
+            // Nur Login bzw. Autobildschirm: Kopplungen weist kopplungDarf oben ab, Handy-Web sperrt WebHandyGuard.
+            at.greenchili.surfmate.tacho.TachoHandyDesign.Antwort a =
+                    at.greenchili.surfmate.tacho.TachoHandyDesign.get().rueckfrage(p);
+            HttpResponse.sendJson(out, a.status, a.json.toString());
+            return true;
+        }
         if (p.equals("/api/tacho/eigen/link") && method.equals("POST")) {
             // 0.1.43.30 Design aus der Galerie (Link, Kennung, QR): strenger pruefen als die Datei, nichts speichern.
             // Abruf nur HTTPS von der festen Erlaubt-Liste (TachoTeilen); ein Link mit dem Design im Anker braucht kein Netz.

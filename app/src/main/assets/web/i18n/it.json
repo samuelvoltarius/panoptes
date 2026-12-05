@@ -7891,6 +7891,11 @@
     "stil_tag": "Sempre chiaro",
     "stil_nacht": "Sempre scuro"
   },
+  "tacho_handy": {
+    "recht_wort": "Invia design",
+    "recht_info": "Inviare dal telefono all’auto un design del cruscotto creato da sé (solo da fermi, con «Annulla» sullo schermo dell’auto)",
+    "recht_confirm": "Questo telefono potrà inviare design del cruscotto all’auto. Ogni design viene controllato come un’importazione da file e accettato solo ad auto ferma. Ogni volta qui compare un messaggio con «Annulla» e resta nel registro. Attivare?"
+  },
   "tacho_gestalten": {
     "n_akkutemp": "Temperatura batteria",
     "n_segmente": "Barra a segmenti",

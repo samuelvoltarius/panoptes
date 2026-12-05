@@ -3189,6 +3189,14 @@
     "meldung_nicht_text": "{0} {1} wurde nicht installiert ({2}).",
     "recht_fehlt": "Recht „Apps installieren“ fehlt – nur der Autobildschirm kann es einschalten (Gekoppelte Geräte)."
   },
+  "tacho_handy": {
+    "meldung_titel": "Neues Tacho-Design „{0}“ von {1}",
+    "meldung_aktiv": "Es ist jetzt im Fahrerdisplay zu sehen. „Rückgängig“ holt das vorige Design zurück.",
+    "meldung_gespeichert": "Als eigenes Design gespeichert. „Rückgängig“ holt das vorige zurück.",
+    "ohne_name": "Design",
+    "behalten": "Behalten",
+    "rueckgaengig": "Rückgängig"
+  },
   "fernansicht": {
     "wer_login": "Angemeldeter Browser",
     "frage_titel": "Fernansicht",

@@ -1,0 +1,1189 @@
+{
+ "hinweis": "Vorschlag hintergrund.vorlage, Satz 1 (Designer-Kit). Erzeugt von faelle_hg_vorlage_bauen.js.",
+ "satz": 1,
+ "vorlagen": [
+  {
+   "id": "carbon",
+   "datei": "hintergruende/carbon.jpg",
+   "sha256": "d4e8ea8a8c8225b443611f112153f4e8ee33714bc3a3e4fca0fc7952aedd3b06",
+   "schleier": "#07090C",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "metall",
+   "datei": "hintergruende/metall.jpg",
+   "sha256": "8447866f394fedcb037ee23623849df50bb66a7cc568d65fa452cf16b0e22dc9",
+   "schleier": "#11151A",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "leder",
+   "datei": "hintergruende/leder.jpg",
+   "sha256": "c906c017d1e42ae43edb6df43fc552e135a853f60be5c77ea7f5c0db07db9dca",
+   "schleier": "#140B06",
+   "ziffern": "#FFF4E8"
+  },
+  {
+   "id": "riffelblech",
+   "datei": "hintergruende/riffelblech.jpg",
+   "sha256": "bd882cff2dc16abad3303ad46c9cc1b8fdf0be7b89a46828ed55092db587e10f",
+   "schleier": "#0E1115",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "granit",
+   "datei": "hintergruende/granit.jpg",
+   "sha256": "d7a9d24eb58bb529b2ca4a2780653c94d5d2e1db8d3c0a6060c1951feb82f780",
+   "schleier": "#0C0D0F",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "holz",
+   "datei": "hintergruende/holz.jpg",
+   "sha256": "dc5dba417686ab8ea59c6b4b006ba095a6bcdb156d595f38b36ba6ffbca6f8c4",
+   "schleier": "#160B04",
+   "ziffern": "#FFF1E0"
+  },
+  {
+   "id": "hoehenlinien",
+   "datei": "hintergruende/hoehenlinien.jpg",
+   "sha256": "e5999fc94a0dd30e4ca97de13742aa953409144c38731f7d2a69e6d321181983",
+   "schleier": "#03140F",
+   "ziffern": "#EFFFF8"
+  },
+  {
+   "id": "berge",
+   "datei": "hintergruende/berge.jpg",
+   "sha256": "72ea6d13f5fbbe42a23a94f23ae8d165cabc8f58483087e276863121dfbf2d30",
+   "schleier": "#0F0A18",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "sterne",
+   "datei": "hintergruende/sterne.jpg",
+   "sha256": "4a5b731f10bbd3d1f01af77bd186e3de764b19c5213f8e82d628feb356bf24de",
+   "schleier": "#02040C",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "nachtstrasse",
+   "datei": "hintergruende/nachtstrasse.jpg",
+   "sha256": "f5fe42bd472d42f07f7f330dfd53b7c1fd46f28b756f4f63e80c3303f73cf7c1",
+   "schleier": "#05050A",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "aurora",
+   "datei": "hintergruende/aurora.jpg",
+   "sha256": "8e7db2eb71d37774cb9d075cb0ba2e5cd5b1fa1bdcad162552f7e2004b649585",
+   "schleier": "#010A10",
+   "ziffern": "#F0FFF8"
+  },
+  {
+   "id": "nebel",
+   "datei": "hintergruende/nebel.jpg",
+   "sha256": "06b1b4036a4e467d7b3040273e85ba78da75dc60f0d78a31fe757438d9782124",
+   "schleier": "#05061A",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "hexagon",
+   "datei": "hintergruende/hexagon.jpg",
+   "sha256": "69195443f2ee269f75e282c41ec6d3f4552f2429c1fb0155d3135e38d4c8b8b8",
+   "schleier": "#060B12",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "rennstreifen",
+   "datei": "hintergruende/rennstreifen.jpg",
+   "sha256": "e00a3fe5493c40e004eccfe99ffd7e9ae7350548235322db554e47a973f494f0",
+   "schleier": "#0B0C0E",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "retro",
+   "datei": "hintergruende/retro.jpg",
+   "sha256": "6a98ddc570048b997944af1e256b4cebaf4f3f1710657ea3afe720feb1ad3e12",
+   "schleier": "#0C0016",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "punktraster",
+   "datei": "hintergruende/punktraster.jpg",
+   "sha256": "1dc9a32907007cbf505f44dbb91cda926307a8b2b90274d6b2b3bc0e7d6e1780",
+   "schleier": "#06080D",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "wellen",
+   "datei": "hintergruende/wellen.jpg",
+   "sha256": "ddbaa1c64516698fe8c7ec5a7011afbd49f5f1913cb513915ba3a5afebae557d",
+   "schleier": "#050812",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "platine",
+   "datei": "hintergruende/platine.jpg",
+   "sha256": "78ede6c870b37a77cdf54fb3211a733462c47599347e437adcc4ef920e9edc64",
+   "schleier": "#020D07",
+   "ziffern": "#F0FFF4"
+  },
+  {
+   "id": "facetten",
+   "datei": "hintergruende/facetten.jpg",
+   "sha256": "834ee3ff9a0f3952f47a88923ccd55c7ac646c91ecad4212564e10ef0da94852",
+   "schleier": "#06101F",
+   "ziffern": "#FFFFFF"
+  },
+  {
+   "id": "dunkelblau",
+   "datei": "hintergruende/dunkelblau.jpg",
+   "sha256": "6e50278c57d9f34d60b43b13a7f1d14ec31bda50ec69597519bffb6ff349b8f2",
+   "schleier": "#040A18",
+   "ziffern": "#FFFFFF"
+  }
+ ],
+ "faelle": [
+  {
+   "name": "datei_bild_und_vorlage",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "dunkelblau"
+    },
+    "bild": "data:image/jpeg;base64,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",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht",
+     "vorlage": "dunkelblau"
+    },
+    "bild": "sha256:2f2191eb9b2cb877cf9eec833521b75b88116c680438119f0dbbff361b8f8044",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "bild": "sha256:2f2191eb9b2cb877cf9eec833521b75b88116c680438119f0dbbff361b8f8044",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "link_nur_vorlage",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "dunkelblau"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": "dunkelblau",
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht",
+     "vorlage": "dunkelblau"
+    },
+    "bild": "sha256:2f2191eb9b2cb877cf9eec833521b75b88116c680438119f0dbbff361b8f8044",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "link_vorlage_verlauf",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "verlauf",
+     "farbe": "#07090C",
+     "farbe2": "#020304",
+     "richtung": "senkrecht",
+     "vorlage": "carbon"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": "carbon",
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "verlauf",
+     "farbe": "#07090C",
+     "farbe2": "#020304",
+     "richtung": "senkrecht",
+     "vorlage": "carbon"
+    },
+    "bild": "sha256:34329628a3c776a5268aae233959f63b06ceee3c625be60d05a05cab7b77bd93",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "verlauf",
+     "farbe": "#07090C",
+     "farbe2": "#020304",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vorlage_unbekannt",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "regenbogen"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vorlage_grossbuchstaben",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "Carbon"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vorlage_pfad",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "../carbon"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vorlage_keine_zeichenkette",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": 5
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "eigenes_bild_gewinnt",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "vorlage": "carbon"
+    },
+    "bild": "data:image/jpeg;base64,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",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht",
+     "vorlage": "carbon"
+    },
+    "bild": "sha256:2f2191eb9b2cb877cf9eec833521b75b88116c680438119f0dbbff361b8f8044",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#040A18",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "bild": "sha256:2f2191eb9b2cb877cf9eec833521b75b88116c680438119f0dbbff361b8f8044",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bild_kontrast_nimmt_vorlage_mit",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "vorlage": "carbon"
+    },
+    "bild": "data:image/jpeg;base64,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",
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": null,
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [
+    "bild_kontrast",
+    "kontrast"
+   ],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  },
+  {
+   "name": "link_vorlage_kontrast",
+   "ein": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "vorlage": "carbon"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#FFFFFF"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#FFFFFF"
+     }
+    ]
+   },
+   "bild_aus_sammlung": "carbon",
+   "aus_031": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   },
+   "warnungen_031": [
+    "bild_kontrast",
+    "kontrast"
+   ],
+   "aus_030": {
+    "format": "panoptes-tacho-design",
+    "version": 2,
+    "basis": "klar",
+    "hintergrund": {
+     "art": "farbe",
+     "farbe": "#777777",
+     "farbe2": "#05090D",
+     "richtung": "senkrecht"
+    },
+    "elemente": [
+     {
+      "typ": "zahl",
+      "wert": "tempo",
+      "x": 370,
+      "y": 150,
+      "b": 260,
+      "h": 150,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     },
+     {
+      "typ": "uhr",
+      "x": 20,
+      "y": 20,
+      "b": 200,
+      "h": 60,
+      "farbe": "#000000",
+      "schrift": "schmal",
+      "ausrichtung": "mitte"
+     }
+    ]
+   }
+  }
+ ]
+}

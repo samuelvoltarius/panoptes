@@ -213,6 +213,12 @@ public final class HandyApiHandler {
             protokoll(path, kopplungId, out);
             return true;
         }
+        // 0.1.43.31 Tacho-Design übers Handy ans Auto (TACHO_DESIGN_HANDY): Status lesen (jede Handy-Kopplung) und senden
+        // (Recht „tacho_design“, nur im Stand, Prüfung wie Datei-/Galerie-Import, Ratenlimit, Meldung mit Rückgängig)
+        if (p.equals(at.greenchili.surfmate.tacho.TachoHandyDesign.PFAD) || p.equals(at.greenchili.surfmate.tacho.TachoHandyDesign.STATUS)) {
+            tachoDesign(method, p, body, out, kopplungId);
+            return true;
+        }
         if (!"POST".equals(method)) {
             HttpResponse.sendJson(out, 405, fehler("nur_post").toString());
             return true;
@@ -274,6 +280,31 @@ public final class HandyApiHandler {
                 HttpResponse.sendJson(out, 404, fehler("unbekannt").toString());
                 return true;
         }
+    }
+
+    // ------------------------------------------------------------------ 0.1.43.31 Tacho-Design vom Handy
+
+    static void tachoDesign(String method, String p, String body, OutputStream out, String kid) throws Exception {
+        if (kid == null || !k().istHandy(kid)) {
+            HttpResponse.sendJson(out, 403, fehler("nur_handy").toString());
+            return;
+        }
+        at.greenchili.surfmate.tacho.TachoHandyDesign t = at.greenchili.surfmate.tacho.TachoHandyDesign.get();
+        boolean recht = k().hatRecht(kid, Kopplungen.RECHT_TACHO_DESIGN);
+        if (p.equals(at.greenchili.surfmate.tacho.TachoHandyDesign.STATUS)) {
+            if (!"GET".equals(method)) {
+                HttpResponse.sendJson(out, 405, fehler("nur_get").toString());
+                return;
+            }
+            HttpResponse.sendJson(out, t.status(recht).toString());
+            return;
+        }
+        if (!"POST".equals(method)) {
+            HttpResponse.sendJson(out, 405, fehler("nur_post").toString());
+            return;
+        }
+        at.greenchili.surfmate.tacho.TachoHandyDesign.Antwort a = t.senden(body, kid, recht);
+        HttpResponse.sendJson(out, a.status, a.json.toString());
     }
 
     // ------------------------------------------------------------------ §2 Geräteschlüssel

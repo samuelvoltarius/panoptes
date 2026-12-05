@@ -7891,6 +7891,11 @@
     "stil_tag": "Toujours clair",
     "stil_nacht": "Toujours sombre"
   },
+  "tacho_handy": {
+    "recht_wort": "Envoyer un design",
+    "recht_info": "Envoyer un design du tableau de bord fait soi-même du téléphone à la voiture (seulement à l’arrêt, avec « Annuler » sur l’écran de la voiture)",
+    "recht_confirm": "Ce téléphone pourra alors envoyer des designs du tableau de bord à la voiture. Chaque design est vérifié comme un import de fichier et n’est accepté que si la voiture est à l’arrêt. Un message avec « Annuler » s’affiche ici à chaque fois, et c’est noté dans le journal. Activer ?"
+  },
   "tacho_gestalten": {
     "n_akkutemp": "Température batterie",
     "n_segmente": "Barre à segments",

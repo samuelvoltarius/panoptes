@@ -147,6 +147,7 @@ public final class ExternGuard {
             "/api/handy/v1/bruecke/aus",
             "/api/handy/v1/websitzung",   // 0.1.20 Weboberfläche in der Handy-App (HANDY_WEB_SITZUNG_VERTRAG)
             "/api/handy/v1/clips/behalten",   // 0.1.28 P5: im Auto behalten / Frist (Recht „kamera“ prüft der Handler)
+            "/api/handy/v1/tacho/design",   // 0.1.43.31 Tacho-Design senden: Recht „tacho_design“, nur im Stand (Handler)
             "/api/navi/unterwegs/ablehnen",   // 0.1.38.6 (= UNTERWEGS_ABLEHNEN): Neuplanungs-Vorschlag verwerfen, nur mit Recht „route“ (noetigesRecht)
             "/api/navi/umkreis"   // 0.1.38.10 (= NAVI_UMKREIS): Säulen in der Nähe, Position setzt das Auto, nur mit Recht „route“
     )));
@@ -170,6 +171,7 @@ public final class ExternGuard {
             "/api/handy/v1/update",
             "/api/handy/v1/clips",
             "/api/handy/v1/protokoll",   // 0.1.34 Befehls-Log: eigene Einträge, alle nur mit Recht „protokoll“
+            "/api/handy/v1/tacho/design/status",   // 0.1.43.31 Recht, Stand und aktives Design (Knopf in der Handy-App)
             // 0.1.43.28 (03.12., A6): Fahrten-Statistik am Handy – nur Summen je 5 °C bzw. je Tag, keine Orte, keine
             // einzelnen Fahrten. Das BYD-Fahrtenbuch (/api/trips/byd-verbrauch) bleibt im Auto.
             "/api/trips/verbrauch-temperatur",

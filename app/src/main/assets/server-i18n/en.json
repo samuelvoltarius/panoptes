@@ -3189,6 +3189,14 @@
     "meldung_nicht_text": "{0} {1} was not installed ({2}).",
     "recht_fehlt": "App installing permission missing – only the car screen can switch it on (Paired devices)."
   },
+  "tacho_handy": {
+    "meldung_titel": "New dashboard design “{0}” from {1}",
+    "meldung_aktiv": "It is now shown in the driver display. Undo brings back the previous design.",
+    "meldung_gespeichert": "Saved as your own design. Undo brings back the previous one.",
+    "ohne_name": "Design",
+    "behalten": "Keep",
+    "rueckgaengig": "Undo"
+  },
   "fernansicht": {
     "wer_login": "Signed-in browser",
     "frage_titel": "Remote view",

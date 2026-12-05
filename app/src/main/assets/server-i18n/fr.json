@@ -3195,6 +3195,14 @@
     "meldung_nicht_text": "{0} {1} n'a pas été installée ({2}).",
     "recht_fehlt": "Droit « Installer des apps » manquant – seul l'écran de la voiture peut l'activer (Appareils couplés)."
   },
+  "tacho_handy": {
+    "meldung_titel": "Nouveau design du tableau de bord « {0} » envoyé par {1}",
+    "meldung_aktiv": "Il est maintenant affiché derrière le volant. « Annuler » remet le design précédent.",
+    "meldung_gespeichert": "Enregistré comme design personnel. « Annuler » remet le précédent.",
+    "ohne_name": "Design",
+    "behalten": "Garder",
+    "rueckgaengig": "Annuler"
+  },
   "fernansicht": {
     "wer_login": "Navigateur connecté",
     "frage_titel": "Vue à distance",

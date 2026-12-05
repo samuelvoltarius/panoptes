@@ -3195,6 +3195,14 @@
     "meldung_nicht_text": "{0} {1} non è stata installata ({2}).",
     "recht_fehlt": "Manca il permesso «Installa app» – solo lo schermo dell'auto può attivarlo (Dispositivi associati)."
   },
+  "tacho_handy": {
+    "meldung_titel": "Nuovo design del cruscotto «{0}» da {1}",
+    "meldung_aktiv": "Ora è visibile nel display del conducente. «Annulla» ripristina il design precedente.",
+    "meldung_gespeichert": "Salvato come design personale. «Annulla» ripristina quello precedente.",
+    "ohne_name": "Design",
+    "behalten": "Tieni",
+    "rueckgaengig": "Annulla"
+  },
   "fernansicht": {
     "wer_login": "Browser connesso",
     "frage_titel": "Vista remota",

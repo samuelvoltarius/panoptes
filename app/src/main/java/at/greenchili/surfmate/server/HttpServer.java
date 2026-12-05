@@ -273,6 +273,11 @@ public class HttpServer {
                 && !requestLine.startsWith("POST /api/audio/library/");
         if (isAudioUpload) return 72 * 1024 * 1024;
 
+        // 0.1.43.31 Tacho-Design vom Handy: höchstens 64 KB (TACHO_DESIGN_HANDY), der Handler prüft noch einmal.
+        if (requestLine.startsWith("POST " + at.greenchili.surfmate.tacho.TachoHandyDesign.PFAD + " ")
+                || requestLine.startsWith("POST " + at.greenchili.surfmate.tacho.TachoHandyDesign.PFAD + "?")) {
+            return at.greenchili.surfmate.tacho.TachoHandyDesign.MAX_BYTES;
+        }
         // A WireGuard config is at most 16 KB; leave room for the JSON wrapper.
         if (requestLine.startsWith("POST /api/wireguard/")) return 64 * 1024;
 

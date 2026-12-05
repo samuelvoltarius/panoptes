@@ -7891,6 +7891,11 @@
     "stil_tag": "Always light",
     "stil_nacht": "Always dark"
   },
+  "tacho_handy": {
+    "recht_wort": "Send dashboard design",
+    "recht_info": "Send a self-made dashboard design from the phone to the car (only when parked, with Undo on the car screen)",
+    "recht_confirm": "This phone may then send dashboard designs to the car. Every design is checked like a file import and only accepted while the car is parked. A message with Undo appears here each time, and it is logged. Turn on?"
+  },
   "tacho_gestalten": {
     "n_akkutemp": "Battery temperature",
     "n_segmente": "Segment bar",

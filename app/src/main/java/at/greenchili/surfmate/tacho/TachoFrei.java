@@ -236,6 +236,14 @@ public final class TachoFrei {
             if ("kombi".equals(wahl(rh == null ? "" : rh.optString("form", ""), HG_FORMEN, "rechteck"))) hg.put("form", "kombi");
             String bild = null;
             Object rb = roh.opt("bild");
+            // 0.1.43.31 Hintergrund-Vorlage (Regeln 1–3): eigenes Bild gewinnt; ohne Bild setzt der Kern das gebündelte Bild
+            // der Vorlage ein, BEVOR er prüft (Kontrast wie mit Bild). Unbekannte Namen fallen still weg.
+            String vorlage = TachoHintergruende.gueltig(rh == null ? null : rh.opt("vorlage"));
+            boolean eigenesBild = rb instanceof String && !((String) rb).isEmpty();
+            if (vorlage != null && !eigenesBild) {
+                String vb = TachoHintergruende.bild(vorlage);
+                if (vb != null) rb = vb; else vorlage = null;
+            }
             if (rb instanceof String && !((String) rb).isEmpty()) {
                 if (bildOk((String) rb)) bild = (String) rb; else warn.add("bild_ungueltig");
             }
@@ -333,6 +341,8 @@ public final class TachoFrei {
             JSONObject o = new JSONObject().put("format", TachoEigen.FORMAT).put("version", brauchtV3(el) || hg.has("form") ? VERSION_V3 : VERSION).put("basis", basis)
                     .put("hintergrund", hg);
             if (bild != null) o.put("bild", bild);
+            // Regel 3: fiel das Bild weg (ungültig oder bild_kontrast), fällt auch die Vorlage weg. Regel 4: keine neue Version.
+            if (vorlage != null && bild != null) hg.put("vorlage", vorlage);
             o.put("elemente", ae);
             return new TachoEigen.Ergebnis(o, warn);
         } catch (Exception e) {

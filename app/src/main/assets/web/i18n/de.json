@@ -7891,6 +7891,11 @@
     "stil_tag": "Immer hell",
     "stil_nacht": "Immer dunkel"
   },
+  "tacho_handy": {
+    "recht_wort": "Tacho-Design senden",
+    "recht_info": "Selbst gestaltetes Tacho-Design vom Handy ans Auto schicken (nur im Stand, mit „Rückgängig“ am Autobildschirm)",
+    "recht_confirm": "Dieses Handy darf dann Tacho-Designs ans Auto schicken. Jedes Design wird geprüft wie beim Datei-Import, angenommen wird es nur, wenn das Auto steht. Hier erscheint jedes Mal eine Meldung mit „Rückgängig“, und es steht im Protokoll. Einschalten?"
+  },
   "tacho_gestalten": {
     "n_akkutemp": "Akku-Temperatur",
     "n_segmente": "Segment-Balken",

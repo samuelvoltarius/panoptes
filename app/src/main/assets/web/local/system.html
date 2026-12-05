@@ -1223,6 +1223,7 @@
                     support: self.t('supportPaket.recht_wort', 'Support-Paket'),
                     fernansicht: self.t('fernansicht.recht_wort', 'Fernansicht'),
                     tacho: self.t('system.handy_wort_tacho', 'Tacho'),
+                    tacho_design: self.t('tacho_handy.recht_wort', 'Tacho-Design senden'),
                     signal: self.t('system.handy_wort_signal', 'Hupe & Licht'),
                     fenster: self.t('system.handy_wort_fenster', 'Fenster'),
                     launcher: self.t('system.recht_wort_launcher', 'Launcher'),
@@ -1245,6 +1246,8 @@
                     // Fernansicht ganzes Display (05.12.): nur Besitzer-Handy, jeder Start wird hier am Auto bestätigt
                     fernansicht: self.t('fernansicht.recht_info', 'Den ganzen Bildschirm im Auto sehen und im Stand bedienen (nur Besitzer-Handy, jeder Start wird hier bestätigt)'),
                     tacho: self.t('system.handy_recht_tacho', 'Wählen, was der Tacho zeigt, und „Zurück zur BYD-Anzeige“'),
+                    // 0.1.43.31 Tacho-Design vom Handy: nur im Stand, Meldung mit „Rückgängig“, Standard aus
+                    tacho_design: self.t('tacho_handy.recht_info', 'Selbst gestaltetes Tacho-Design vom Handy ans Auto schicken (nur im Stand, mit „Rückgängig“ am Autobildschirm)'),
                     signal: self.t('system.handy_recht_signal', 'Auto finden, Lichthupe, Warnblinker (nur mit Rückfrage, nur wenn unter Fahrzeug eingeschaltet)'),
                     // 0.1.43.28 Fenster vom Handy: nur im Stand, Öffnen nur mit Rückfrage, Standard aus
                     fenster: self.t('system.handy_recht_fenster', 'Fenster und Dach auf und zu (nur wenn das Auto steht, Öffnen nur mit Rückfrage)'),
@@ -1258,7 +1261,7 @@
                         + '<span class="toggle-switch"><input type="checkbox" data-handy-recht="' + k + '" data-id="' + self.esc(g.id) + '"'
                         + (an ? ' checked' : '') + ' aria-label="' + self.esc(wort[k]) + '"><span class="toggle-slider"></span></span></label>';
                 }
-                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'fenster', 'launcher', 'support', 'apps_installieren', 'fernansicht', 'protokoll', 'dateien', 'tacho'];
+                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'fenster', 'launcher', 'support', 'apps_installieren', 'fernansicht', 'tacho_design', 'protokoll', 'dateien', 'tacho'];
                 var hat = alle.filter(function (k) { return r.indexOf(k) >= 0; });
                 var fehlt = alle.filter(function (k) { return r.indexOf(k) < 0; });
                 var html = '<div class="pn-rechte">';
@@ -1621,6 +1624,12 @@
                 // 0.1.43.30 Apps installieren: eigene Rückfrage, Standard aus, nur der Autobildschirm vergibt es
                 if (cb.getAttribute('data-handy-recht') === 'apps_installieren' && cb.checked
                     && !window.confirm(self.t('apk.recht_confirm', 'Dieses Handy darf dann Apps (APK) ins Auto schicken. Installiert wird trotzdem nur, wenn jemand am Autobildschirm „Installieren“ tippt und Android noch einmal bestätigt. Jede Aktion steht im Protokoll. Erlauben?'))) {
+                    cb.checked = false;
+                    return;
+                }
+                // 0.1.43.31 Tacho-Design vom Handy: eigene Rückfrage, Standard aus, nur der Autobildschirm vergibt es
+                if (cb.getAttribute('data-handy-recht') === 'tacho_design' && cb.checked
+                    && !window.confirm(self.t('tacho_handy.recht_confirm', 'Dieses Handy darf dann Tacho-Designs ans Auto schicken. Jedes Design wird geprüft wie beim Datei-Import, angenommen wird es nur, wenn das Auto steht. Hier erscheint jedes Mal eine Meldung mit „Rückgängig“, und es steht im Protokoll. Einschalten?'))) {
                     cb.checked = false;
                     return;
                 }

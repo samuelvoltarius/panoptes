@@ -258,8 +258,10 @@ public final class MessageOverlayController {
         if (ref == null || !ref.matches("^[0-9a-f]{16}$")
                 || !(("/api/cloud-uebergabe/r-" + ref).equals(pfad) || ("/api/kopplung/weiteres-geraet/r-" + ref).equals(pfad)
                         || ("/api/kopplung/buendel/b-" + ref).equals(pfad)
-                        || ("/api/fernansicht/r-" + ref).equals(pfad))) {
-            return false;   // 0.1.25: auch „weiteres Gerät koppeln“; 0.1.43.28 „Alles verbinden“ vom PC; Fernansicht (05.12.)
+                        || ("/api/fernansicht/r-" + ref).equals(pfad)
+                        || ("/api/tacho/eigen/handy/r-" + ref).equals(pfad))) {
+            return false;   // 0.1.25: auch „weiteres Gerät koppeln“; 0.1.43.28 „Alles verbinden“ vom PC; Fernansicht (05.12.);
+                            // 0.1.43.31 Tacho-Design vom Handy (Rückgängig)
         }
         exec(kopplungCommand(ref, title, message, erlauben, ablehnen, timeoutSec) + " --es pfad " + q(pfad));
         return true;
