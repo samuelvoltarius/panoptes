@@ -6,7 +6,7 @@
     <title data-i18n="apps.title">Apps nebeneinander</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn43"></script>
+    <script src="../shared/app-shell.js?v=pn44"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
     <style>
         .apps-pair { display:grid; grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr); gap:12px; align-items:end; }
@@ -61,11 +61,17 @@
                 <div class="card-header"><div class="card-title" data-i18n="display.apps_titel">Apps ausschalten</div></div>
                 <div class="card-body"><div id="appVerwaltung"></div></div>
             </div>
+            <!-- 0.1.43.30 Apps installieren (Opt-in, apk-installieren.js, /api/apk) -->
+            <div class="card" id="apk">
+                <div class="card-header"><div class="card-title" data-i18n="apk.titel">Apps installieren</div></div>
+                <div class="card-body"><div id="apkInstallieren"></div></div>
+            </div>
         </div>
     </main>
 </div>
 <script src="../shared/core.js?v=pn6"></script>
-<script src="../shared/display-werkzeuge.js?v=1"></script>
+<script src="../shared/display-werkzeuge.js?v=2"></script>
+<script src="../shared/apk-installieren.js?v=1"></script>
 <script>
 (function () {
     'use strict';

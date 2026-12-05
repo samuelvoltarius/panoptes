@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Panoptes</string>
+    <!-- 0.1.43.30 Live-Hintergrund -->
+    <string name="video_hintergrund_name">Panoptes video</string>
+    <string name="video_hintergrund_beschreibung">Short video loop from Panoptes. Plays only while the car is parked.</string>
 
     <!-- Accessibility Service -->
     <string name="accessibility_service_description">Keeps Panoptes watching your car in the background. It never reads or touches what is on the screen.</string>

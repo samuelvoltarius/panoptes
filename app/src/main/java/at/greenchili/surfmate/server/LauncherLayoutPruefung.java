@@ -74,6 +74,7 @@ public final class LauncherLayoutPruefung {
                     "fahrstatus", "autoansicht",   // 0.1.44 (D1): Fahrzeug-Startseite (Status-Karte, Fahrzeug-Ansicht)
                     "dockleiste", "reiterleiste",   // 0.1.44 (E2): Dock und Reiter als frei platzierbare Elemente
                     "haus", "profil",   // 0.1.44 (P4): Haus-Kachel (Home Assistant, nur lesen) und Fahrerprofil
+                    "buehne", "schnellknoepfe",   // 0.1.43.30 Vorlage „Bühne“: 3D-Drehbühne, runde Schnellknöpfe
                     "umgebung"));   // 0.1.44 (L1): Live-Umgebung (Skizze aus der Erkennung, ab Werk aus)
     /** Widget-Größen (Breite × Höhe in Zellen) wie {@code Raster.GROESSEN}. */
     static final int[][] GROESSEN = {{1, 1}, {2, 1}, {2, 2}, {2, 3}, {3, 2}, {3, 3}, {4, 2}, {4, 3}, {6, 3}};

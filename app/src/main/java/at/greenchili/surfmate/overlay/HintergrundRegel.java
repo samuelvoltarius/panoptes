@@ -11,30 +11,39 @@ import java.util.Locale;
  * Firmware nur als Hinweis belegt (Launcher3 mit Kategorie {@code WALLPAPER_HOME}, BYD-eigener
  * {@code BydWallpaperService} als Live-Hintergrund), am Auto aber noch nicht gesehen.
  *
- * <p>Video-Hintergrund (mp4) bleibt aus: die Firmware hat zwar einen {@code BydVideoWallpaperService}, aber der
- * Aufruf dafür ist nicht belegt ({@link #VIDEO_BELEGT}). Später.
+ * <p>Video-Hintergrund (mp4, 0.1.43.30): nicht über den BYD-{@code BydVideoWallpaperService} (Aufruf nicht belegt),
+ * sondern über einen eigenen Live-Hintergrund von Panoptes ({@link VideoHintergrundRegel}, {@link #VIDEO_BELEGT}).
+ * Android verlangt die Bestätigung am Display; ob der BYD-Launcher ihn zeigt, ist am Auto noch nicht gesehen
+ * ({@link #VIDEO_AM_AUTO_GESEHEN}).
  */
 public final class HintergrundRegel {
 
     public static final long MAX_BYTES = 20L * 1024 * 1024;
-    /** Video-Hintergrund: kein belegter Weg (siehe Klassenkommentar). */
-    public static final boolean VIDEO_BELEGT = false;
+    /** Video-Hintergrund: Weg über den eigenen Live-Hintergrund (Bestätigung am Display), siehe Klassenkommentar. */
+    public static final boolean VIDEO_BELEGT = true;
+    /** Ehrlich: am Auto (BYD-Launcher) noch nicht gesehen. */
+    public static final boolean VIDEO_AM_AUTO_GESEHEN = false;
     /** Fester Dateiname im App-Ordner (eine Datei, wird ersetzt). */
     public static final String DATEI = "hintergrund.bild";
 
     private HintergrundRegel() {}
 
-    /** Endung des Namens: jpg, png, webp oder null. */
+    /** Endung des Namens: jpg, png, webp, mp4 (0.1.43.30) oder null. */
     public static String endung(String name) {
         if (name == null) return null;
         String n = name.trim().toLowerCase(Locale.ROOT);
         if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "jpg";
         if (n.endsWith(".png")) return "png";
         if (n.endsWith(".webp")) return "webp";
+        if (n.endsWith(".mp4")) return "mp4";
         return null;
     }
 
-    /** Art nach den ersten Bytes: jpg, png, webp oder null. */
+    public static boolean istVideo(String name) {
+        return "mp4".equals(endung(name));
+    }
+
+    /** Art nach den ersten Bytes: jpg, png, webp, mp4 oder null. */
     public static String art(byte[] k) {
         if (k == null) return null;
         if (k.length >= 3 && (k[0] & 0xff) == 0xFF && (k[1] & 0xff) == 0xD8 && (k[2] & 0xff) == 0xFF) return "jpg";
@@ -46,6 +55,7 @@ public final class HintergrundRegel {
                 && k[8] == 'W' && k[9] == 'E' && k[10] == 'B' && k[11] == 'P') {
             return "webp";
         }
+        if (VideoHintergrundRegel.istMp4(k)) return "mp4";
         return null;
     }
 
@@ -53,7 +63,7 @@ public final class HintergrundRegel {
     public static String grundVorher(String name, long groesse) {
         if (endung(name) == null) return "art";
         if (groesse <= 0) return "leer";
-        if (groesse > MAX_BYTES) return "zu_gross";
+        if (groesse > (istVideo(name) ? VideoHintergrundRegel.MAX_BYTES : MAX_BYTES)) return "zu_gross";
         return null;
     }
 

@@ -126,6 +126,8 @@ class MainActivity : AppCompatActivity() {
     }
     private var overlay: View? = null
     private var webAuto: WebView? = null
+    /** 0.1.43.30 Vorlage „Bühne“: ein WebView für die Drehbühne, überlebt das Neuzeichnen ([BuehnenKachel.Halter]). */
+    private val buehnenHalter = BuehnenKachel.Halter()
     private var webAutoUrl: String? = null
     private var bildGeladen = false
     /** 0.1.43.3 (L3): gerade gezeigte Motiv-/Szenen-Nummer (Stand-Szene oder Fahrt-Szene). */
@@ -297,10 +299,12 @@ class MainActivity : AppCompatActivity() {
         if (Ruhe.abfrageLaeuft(stopped, displayAn)) main.post(poll)
         if (!stopped && bildAn) {
             webAuto?.onResume()
+            buehnenHalter.pausieren(false)
         } else {
             videoStopp()
             // 3D nur, wenn sichtbar: WebView anhalten (Renderer pausiert zusätzlich bei verdeckter Seite)
             webAuto?.onPause()
+            buehnenHalter.pausieren(true)
         }
         if (Ruhe.taktLaeuft(stopped, bildAn, fokus)) { taktStand = ""; main.post(takt) }
     }
@@ -338,6 +342,7 @@ class MainActivity : AppCompatActivity() {
         klimaIo.shutdownNow()
         layoutIo.shutdown()
         webAuto?.destroy()
+        buehnenHalter.weg()
         super.onDestroy()
     }
 
@@ -1253,6 +1258,7 @@ class MainActivity : AppCompatActivity() {
         Kachel.HAUS -> R.string.widget_haus; Kachel.PROFIL -> R.string.widget_profil
         Kachel.UMGEBUNG -> R.string.widget_umgebung
         Kachel.SPRACHE -> R.string.widget_sprache
+        Kachel.BUEHNE -> R.string.widget_buehne; Kachel.SCHNELLKNOEPFE -> R.string.widget_schnellknoepfe
     })
 
     private fun kachelHinzufuegen() {
@@ -1267,7 +1273,8 @@ class MainActivity : AppCompatActivity() {
                     if (neu === layout) zeigeHinweis(getString(R.string.kein_platz)) else { aendern(neu); baueAlles() }
                     return@to
                 }
-                val g = when (k) { Kachel.PROJEKTION -> Projektion.GROESSEN; Kachel.HAUS -> listOf(2 to 2, 2 to 1); Kachel.PROFIL -> listOf(1 to 1, 2 to 1); else -> listOf(2 to 1, 1 to 1) }
+                val g = when (k) { Kachel.PROJEKTION -> Projektion.GROESSEN; Kachel.HAUS -> listOf(2 to 2, 2 to 1); Kachel.PROFIL -> listOf(1 to 1, 2 to 1)
+                    Kachel.BUEHNE -> listOf(4 to 2, 4 to 3, 6 to 3); Kachel.SCHNELLKNOEPFE -> listOf(4 to 2, 2 to 2, 2 to 1); else -> listOf(2 to 1, 1 to 1) }
                 val neu = Raster.widgetHinzufuegen(layout, seite, k, g)
                 // 0.1.40 (E2E G2): Seite voll → Kachel auf einer neuen Seite anlegen und dorthin wechseln (statt still nichts)
                 val mitSeite = if (neu === layout) Raster.seiteHinzufuegen(layout) else layout
@@ -1319,6 +1326,8 @@ class MainActivity : AppCompatActivity() {
             Kachel.PROFIL -> profilKachel.ansicht()
             Kachel.UMGEBUNG -> UmgebungKachel(this, ui, client)   // 0.1.44 (L1): Live-Umgebung, ab Werk aus
             Kachel.SPRACHE -> sprachKachel(gross)
+            Kachel.BUEHNE -> buehnen.buehne()
+            Kachel.SCHNELLKNOEPFE -> buehnen.knoepfe(e.h >= 2) { buehnenKnopf(it) }
         }
         // 0.1.38.5: direkt im Launcher; Panoptes nur über „Mehr in Panoptes“ im jeweiligen Feld
         when (k) {
@@ -1465,6 +1474,95 @@ class MainActivity : AppCompatActivity() {
                 auswahl(getString(R.string.profil_sitz_waehlen, profilKachel.name(n)), punkte, fuss = getString(R.string.profil_sitz_hinweis))
             }
         }
+    }
+
+    /** 0.1.43.30 Vorlage „Bühne“ – eigene Dateien (Buehne.kt, BuehnenKachel.kt), hier nur eingehängt. */
+    private val buehnen get() = BuehnenKachel(this, ui, { reg(it) }, { summary }, { online }, buehnenHalter) { buehnenEinstellungen() }
+
+    /**
+     * Schnellknopf der Bühne: nur vorhandene sichere Wege, nie ein Befehl ohne Rückfrage. Fenster/Dach: Rückfrage mit
+     * Stand-Sperre ([FahrzeugKacheln]), Schloss/Kofferraum: Rückfrage → Panoptes, Klima: Klima-Feld, Ton: nur der
+     * Android-Lautstärkeregler (ändert nichts), Tacho: „Tacho wieder normal“ bzw. Tacho-Wahl in Panoptes.
+     */
+    private fun buehnenKnopf(k: String) {
+        val s = summary
+        when (k) {
+            Buehne.FENSTER, Buehne.DACH -> {
+                Buehne.sperre(k, s)?.let { zeigeHinweis(getString(if (it == FahrzeugStart.FensterSperre.FAHRT) R.string.buehne_sperre_fahrt else R.string.buehne_sperre_gang)); return }
+                if (!darfBedienen()) return
+                if (k == Buehne.DACH) {
+                    if (!Buehne.dachDa(s)) { zeigeHinweis(getString(R.string.buehne_kein_dach)); return }
+                    fahrzeugStart.fensterTipp(FahrzeugStart.DACH)
+                } else if (s?.koerper?.fenster?.isNotEmpty() == true) fahrzeugStart.alleTipp()
+                else zeigeHinweis(getString(R.string.fenster_unbekannt))
+            }
+            Buehne.SCHLOSS -> schlossFrage()
+            Buehne.KOFFERRAUM -> {
+                if (!darfBedienen()) return
+                val offen = Buehne.knopfAn(Buehne.KOFFERRAUM, s)
+                val text = getString(R.string.buehne_kofferraum_frage) + (offen?.let { "\n\n" + getString(if (it) R.string.buehne_offen else R.string.buehne_zu) } ?: "")
+                AlertDialog.Builder(this).setTitle(R.string.buehne_k_kofferraum).setMessage(text)
+                    .setPositiveButton(R.string.in_panoptes) { _, _ -> oeffnePanoptes("vehicle") }
+                    .setNegativeButton(R.string.abbrechen, null).show()
+            }
+            Buehne.KLIMA -> klimaFeld()
+            Buehne.TON -> runCatching {
+                getSystemService(android.media.AudioManager::class.java)?.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
+                    android.media.AudioManager.ADJUST_SAME, android.media.AudioManager.FLAG_SHOW_UI)
+            }
+            else -> {
+                if (s?.tachoAktiv == true) auswahl(getString(R.string.buehne_k_tacho), listOf(
+                    getString(R.string.tacho_normal) to { schliesseOverlay(); tachoNormal() },
+                    getString(R.string.buehne_tacho_wahl) to { schliesseOverlay(); oeffnePanoptes("display") }))
+                else oeffnePanoptes("display")
+            }
+        }
+    }
+
+    /** Zahnrad auf der Bühne: Szene, eigenes Foto, Leerlauf-Drehung, Reifendruck-Einheit, Knöpfe anordnen. */
+    private fun buehnenEinstellungen() {
+        if (!darfBedienen()) return
+        val drehen = Buehne.drehen(this)
+        val einheit = Buehne.einheit(this)
+        auswahl(getString(R.string.buehne_einstellungen), listOf(
+            getString(R.string.buehne_szene) to { schliesseOverlay(); buehnenSzene() },
+            getString(if (drehen) R.string.buehne_drehen_aus else R.string.buehne_drehen_an) to {
+                schliesseOverlay(); Buehne.drehenSpeichern(this, !drehen); baueAlles() },
+            getString(R.string.buehne_einheit, if (einheit == Buehne.BAR) "psi" else "bar") to {
+                schliesseOverlay(); Buehne.einheitSpeichern(this, if (einheit == Buehne.BAR) Buehne.PSI else Buehne.BAR); zeichneSeite() },
+            getString(R.string.buehne_knoepfe) to { schliesseOverlay(); buehnenKnoepfe() }))
+    }
+
+    private fun buehnenSzene() {
+        val optionen = Buehne.SZENEN.map { it to hgName(it) } +
+            (if (EigenesBild.da(filesDir)) listOf("eigen" to hgName("eigen")) else emptyList())
+        auswahl(getString(R.string.buehne_szene), optionen.map { (w, t) -> (if (w == layout.hintergrund) "✓ $t" else t) to {
+            schliesseOverlay(); aendern(Raster.hintergrund(layout, w)); baueAlles() } } +
+            listOf(getString(R.string.buehne_foto_waehlen) to { schliesseOverlay(); bildWaehlen() }),
+            fuss = getString(R.string.buehne_foto_hinweis))
+    }
+
+    /** Knöpfe ein-/ausblenden und verschieben; gespeichert nur auf dem Gerät. */
+    private fun buehnenKnoepfe() {
+        val liste = Buehne.knoepfe(this)
+        val b = buehnen
+        val punkte = Buehne.KNOEPFE.map { k ->
+            val i = liste.indexOf(k)
+            (if (i >= 0) "${i + 1}. " + b.name(k) else "– " + b.name(k)) to { schliesseOverlay(); buehnenKnopfBearbeiten(k) }
+        }
+        auswahl(getString(R.string.buehne_knoepfe), punkte, fuss = getString(R.string.buehne_knoepfe_hinweis))
+    }
+
+    private fun buehnenKnopfBearbeiten(k: String) {
+        val liste = Buehne.knoepfe(this)
+        fun speichern(neu: List<String>) { Buehne.knoepfeSpeichern(this, neu); schliesseOverlay(); zeichneSeite(); buehnenKnoepfe() }
+        val punkte = mutableListOf<Pair<String, () -> Unit>>()
+        punkte += getString(if (k in liste) R.string.buehne_ausblenden else R.string.buehne_einblenden) to { speichern(Buehne.umschalten(liste, k)) }
+        if (k in liste) {
+            punkte += getString(R.string.buehne_nach_links) to { speichern(Buehne.verschieben(liste, k, -1)) }
+            punkte += getString(R.string.buehne_nach_rechts) to { speichern(Buehne.verschieben(liste, k, 1)) }
+        }
+        auswahl(buehnen.name(k), punkte)
     }
 
     private val zusatz get() = ZusatzKacheln(this, ui, { reg(it) }, { summary }, { cachedHistory })
@@ -2301,11 +2399,13 @@ class MainActivity : AppCompatActivity() {
     // ==================== 0.1.41 (LA) Vorlagen, Tag/Nacht ====================
 
     private fun vorlageName(v: String) = getString(when (v) {
-        Vorlagen.EINFACH -> R.string.vorlage_einfach; Vorlagen.COCKPIT -> R.string.vorlage_cockpit; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug; else -> R.string.vorlage_standard
+        Vorlagen.EINFACH -> R.string.vorlage_einfach; Vorlagen.COCKPIT -> R.string.vorlage_cockpit; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug; Vorlagen.BUEHNE -> R.string.vorlage_buehne
+        else -> R.string.vorlage_standard
     })
 
     private fun vorlageText(v: String) = getString(when (v) {
-        Vorlagen.EINFACH -> R.string.vorlage_einfach_text; Vorlagen.COCKPIT -> R.string.vorlage_cockpit_text; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug_text; else -> R.string.vorlage_standard_text
+        Vorlagen.EINFACH -> R.string.vorlage_einfach_text; Vorlagen.COCKPIT -> R.string.vorlage_cockpit_text; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug_text; Vorlagen.BUEHNE -> R.string.vorlage_buehne_text
+        else -> R.string.vorlage_standard_text
     })
 
     /**

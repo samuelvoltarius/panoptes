@@ -30,8 +30,13 @@ public final class Hintergrund {
 
     /** Bild mit der Marke beim Daemon abholen, höchstens {@link HintergrundRegel#MAX_BYTES}. */
     static File abholen(Context ctx, String marke) throws Exception {
-        File f = new File(ctx.getFilesDir(), HintergrundRegel.DATEI);
-        File tmp = new File(ctx.getFilesDir(), HintergrundRegel.DATEI + ".neu");
+        return abholen(ctx, marke, HintergrundRegel.DATEI, HintergrundRegel.MAX_BYTES);
+    }
+
+    /** Datei mit der Marke beim Daemon abholen und unter {@code datei} im App-Ordner ablegen. */
+    static File abholen(Context ctx, String marke, String datei, long maxBytes) throws Exception {
+        File f = new File(ctx.getFilesDir(), datei);
+        File tmp = new File(ctx.getFilesDir(), datei + ".neu");
         java.net.HttpURLConnection c = null;
         try {
             c = at.greenchili.surfmate.util.DaemonHttpClient.open("/api/display/hintergrund/bild", "POST", 3000, 20000);
@@ -47,7 +52,7 @@ public final class Hintergrund {
                 int n;
                 while ((n = in.read(b)) > 0) {
                     summe += n;
-                    if (summe > HintergrundRegel.MAX_BYTES) return null;
+                    if (summe > maxBytes) return null;
                     w.write(b, 0, n);
                 }
             }
@@ -106,6 +111,75 @@ public final class Hintergrund {
         }
     }
 
+    /**
+     * 0.1.43.30 Video: abholen, Länge/Größe prüfen und am Display die Android-Auswahl für den eigenen
+     * Live-Hintergrund ({@link VideoHintergrundDienst}) öffnen. Aktiv wird er erst, wenn man dort bestätigt.
+     * Antwort {success, bestaetigen?, grund?}.
+     */
+    public static JSONObject video(Context ctx, String marke) {
+        JSONObject r = new JSONObject();
+        File f = null;
+        try {
+            f = abholen(ctx, marke, VideoHintergrundRegel.DATEI + ".pruefen", VideoHintergrundRegel.MAX_BYTES);
+            if (f == null || !f.isFile()) return r.put("success", false).put("grund", "datei");
+            byte[] kopf = new byte[16];
+            int n;
+            try (InputStream in = new FileInputStream(f)) {
+                n = in.read(kopf);
+            }
+            if (n < 12 || !VideoHintergrundRegel.istMp4(kopf)) return safe(r, "art");
+            long dauer;
+            int breite, hoehe;
+            android.media.MediaMetadataRetriever m = new android.media.MediaMetadataRetriever();
+            try {
+                m.setDataSource(f.getPath());
+                dauer = zahl(m.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION));
+                breite = (int) zahl(m.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
+                hoehe = (int) zahl(m.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
+            } finally {
+                m.release();
+            }
+            String g = VideoHintergrundRegel.grundVideo(dauer, breite, hoehe, f.length());
+            if (g != null) return safe(r, g);
+            File ziel = new File(ctx.getFilesDir(), VideoHintergrundRegel.DATEI);
+            if (!f.renameTo(ziel)) return safe(r, "datei");
+            f = null;
+            VideoHintergrundDienst.neuLaden();
+            WallpaperManager wm = WallpaperManager.getInstance(ctx);
+            WallpaperInfo info = wm.getWallpaperInfo();
+            android.content.ComponentName eigen = new android.content.ComponentName(ctx, VideoHintergrundDienst.class);
+            if (info != null && eigen.equals(info.getComponent())) {
+                return r.put("success", true).put("bestaetigen", false);   // läuft schon, nur neues Video
+            }
+            SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            if (!p.contains("vorher")) {
+                p.edit().putString("vorher", info == null ? "" : info.getComponent().flattenToShortString()).apply();
+            }
+            android.content.Intent i = new android.content.Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+                    .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, eigen)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (i.resolveActivity(ctx.getPackageManager()) == null) return safe(r, "kein_waehler");
+            ctx.startActivity(i);
+            return r.put("success", true).put("bestaetigen", true);
+        } catch (SecurityException e) {
+            Log.w(TAG, "video: kein Recht", e);
+            return safe(r, "recht");
+        } catch (Throwable t) {
+            Log.w(TAG, "video fehlgeschlagen", t);
+            return safe(r, "fehler");
+        } finally {
+            if (f != null) f.delete();
+        }
+    }
+
+    private static long zahl(String s) {
+        try {
+            return s == null ? -1 : Long.parseLong(s.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     /** Zurück auf Standard ({@code WallpaperManager.clear}). Antwort {success, live, vorher, gleichWieVorher}. */
     public static JSONObject standard(Context ctx) {
         JSONObject r = new JSONObject();
@@ -123,6 +197,8 @@ public final class Hintergrund {
             }
             try {
                 new File(ctx.getFilesDir(), HintergrundRegel.DATEI).delete();
+                new File(ctx.getFilesDir(), VideoHintergrundRegel.DATEI).delete();
+                VideoHintergrundDienst.neuLaden();
             } catch (Throwable ignored) {
             }
             return r;

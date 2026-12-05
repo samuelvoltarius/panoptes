@@ -747,6 +747,13 @@ public class HttpServer {
             BefehlsLog.beginne(method, path, body, AuthMiddleware.isExternRequest() ? AuthMiddleware.requestKopplungsId()
                     : AuthMiddleware.requestWebKopplungsId(), AuthMiddleware.isHandyWebRequest(),
                     AuthMiddleware.isDirektAmAuto(), ueberBruecke, out, System.currentTimeMillis());
+            // Fernansicht (05.12.): über welchen Weg kam die Anfrage? Nur Brücke und Tailscale sind verschlüsselt.
+            FernansichtApiHandler.setzeWeg(pathOnly.startsWith("/api/fernansicht")
+                    ? at.greenchili.surfmate.remote.FernansichtRegel.weg(ueberBruecke,
+                            hasProxyProtocol ? proxySourceAddress : null, hasTunnelHeaders,
+                            AuthMiddleware.isLoopbackAmAuto(), AuthMiddleware.isTailscaledRelay(),
+                            client.getInetAddress() == null ? null : client.getInetAddress().getHostAddress())
+                    : null);
             // Regel A/B: gekoppelte Geräte (scope "kopplung") dürfen nur, was ExternGuard ausdrücklich
             // erlaubt (Erlaubnisliste: lesen + Einstellungen); alles andere 403.
             if (AuthMiddleware.isExternRequest() && ExternGuard.blocks(method, pathOnly,
@@ -777,13 +784,18 @@ public class HttpServer {
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_UPDATE))
                     && !WebHandyGuard.dateienErlaubt(pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_DATEIEN))
+                    && !WebHandyGuard.apkErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
+                            .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_APPS_INSTALLIEREN))
                     && !WebHandyGuard.tachoErlaubt(pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_TACHO))
                     && !WebHandyGuard.launcherErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_LAUNCHER))
                     // 0.1.38.8 Paket B: Auto finden/Lichthupe/Warnblinker nur mit Recht „signal“ (Rest prüft FahrzeugAktionen)
                     && !WebHandyGuard.signalErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
-                            .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_SIGNAL))) {
+                            .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_SIGNAL))
+                    // 0.1.43.30 USB-Webcam: Stand und Bild lesen nur mit Recht „kamera“, Einspeisen nie
+                    && !WebHandyGuard.webcamErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
+                            .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_KAMERA))) {
                 BefehlsLog.grund("web_gesperrt");
                 WebHandyGuard.sendeGesperrt(out, pathOnly);
                 client.close();
@@ -1005,6 +1017,10 @@ public class HttpServer {
             } else if (pathOnly.equals("/fehler-melden.html")) {
                 if (!serveStaticFile(out, "local/fehler-melden.html")) {
                     HttpResponse.sendError(out, 404, "fehler-melden.html not found");
+                }
+            } else if (pathOnly.equals("/fernansicht.html")) {
+                if (!serveStaticFile(out, "local/fernansicht.html")) {
+                    HttpResponse.sendError(out, 404, "fernansicht.html not found");
                 }
             } else if (pathOnly.equals("/support-paket.html")) {
                 // 0.1.43.28 Support-Paket (Daten nur über /api/support/paket, dort die Rechte)
@@ -1372,6 +1388,11 @@ public class HttpServer {
             return TelegramApiHandler.handle(method, path, body, out);
         }
         
+        // 0.1.43.30 USB-Webcam (ab Werk aus): Stand, Bild, Einspeisen vom App-Prozess (WebcamApiHandler)
+        if (path.startsWith(WebcamApiHandler.PFAD)) {
+            return WebcamApiHandler.handle(method, path, body, out);
+        }
+
         // 0.1.43.20 Meldungen des Autos: nur lesend über BYDAutoInstrumentDevice.getMalfunctionInfo (kein UDS)
         if (path.startsWith(at.greenchili.surfmate.byd.AutoMeldungen.PFAD)
                 && at.greenchili.surfmate.byd.AutoMeldungen.handle(method, path, out)) return true;
@@ -1572,6 +1593,13 @@ public class HttpServer {
             return PerformanceApiHandler.handle(method, path, body, out);
         }
 
+        // Fernansicht ganzes Display (05.12.): Besitzer-Handy/PC mit Recht „fernansicht“, nur über Brücke oder Tailscale,
+        // jeder Start am Autobildschirm bestätigt, Bedienen nur im Stand
+        if (path.startsWith("/api/fernansicht")
+                && FernansichtApiHandler.handle(method, path, body, out)) {
+            return true;
+        }
+
         // Explicitly confirmed app-window capture/control. Its HTTP and
         // WebSocket entry points require a real JWT (no loopback fallback).
         if (path.startsWith("/api/dev-view/")) {
@@ -1636,6 +1664,9 @@ public class HttpServer {
         // Dateien Handy ↔ Auto: eigener Ordner, max. 200 MB, keine APKs; Rechte vorher (ExternGuard, WebHandyGuard)
         if ((path.equals("/api/dateien") || path.startsWith("/api/dateien/") || path.startsWith("/api/dateien?"))
                 && DateienApiHandler.handle(method, path, body, out)) return true;
+        // 0.1.43.30 Apps aufs Zentraldisplay (Opt-in): Installation nur nach Bestätigung am Autobildschirm + Android-Installer
+        if ((path.equals("/api/apk") || path.startsWith("/api/apk/") || path.startsWith("/api/apk?"))
+                && ApkApiHandler.handle(method, path, body, out)) return true;
         if (path.startsWith("/api/laden") && LadenApiHandler.handle(method, path, body, out)) return true;   // Kern 5
         if (path.startsWith("/api/uebernahme/") && UebernahmeApiHandler.handle(method, path, body, out)) return true;   // Kern 5
 

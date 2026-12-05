@@ -81,7 +81,7 @@ public class WebAssetVersionTest {
     public void festgehalteneZaehlerDerRunde01436() throws Exception {
         JSONObject stand = new JSONObject(new String(Files.readAllBytes(
                 new File(basis(), "src/test/resources/web-asset-staende.json").toPath()), StandardCharsets.UTF_8));
-        assertEquals("0.1.43.28 Support-Paket im Menü (vorher pn41; pn42 = Standort-Zweig)", "pn43", stand.getJSONObject("app-shell.js").getString("v"));
+        assertEquals("Fernansicht im Menü (vorher pn43 = 0.1.43.28 Support-Paket)", "pn44", stand.getJSONObject("app-shell.js").getString("v"));
         assertEquals("0.1.43.8 Paket H3: app-shell.css (aus styles.css per @import) steht in der Liste", "pn11", stand.getJSONObject("app-shell.css").getString("v"));
         assertEquals("14", stand.getJSONObject("theme.js").getString("v"));
         assertNotNull(stand.optJSONObject("stil-launcher.css"));

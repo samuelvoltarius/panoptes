@@ -14,7 +14,9 @@ enum class Kachel { FAHRZEUG, AKKU, NAVI, MUSIK, WAECHTER, UHR, SCHLOSS, LADEN, 
     /** 0.1.44 (P4): Haus-Kachel (Home Assistant, nur lesen) und Fahrerprofil. */
     HAUS, PROFIL,
     /** 0.1.44 (L1): Live-Umgebung (Skizze aus der Erkennung, ab Werk aus). */
-    UMGEBUNG }
+    UMGEBUNG,
+    /** 0.1.43.30 Vorlage „Bühne“: 3D-Auto auf der Drehbühne mit Reichweite/Reifen, runde Schnellknöpfe ([Buehne]). */
+    BUEHNE, SCHNELLKNOEPFE }
 
 /** Fahrsicherheit: reine Regeln, im Unit-Test belegt. Starten und Ansehen geht immer. */
 object Fahrsicherheit {

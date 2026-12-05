@@ -46,6 +46,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- 0.1.37 Display-Werkzeuge: Hintergrundbild des Zentraldisplays setzen/zurücksetzen (normales Recht) -->
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- 0.1.43.30 Apps aufs Zentraldisplay (Opt-in): PackageInstaller-Sitzung, Android fragt den Nutzer immer selbst -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     
     <!-- Location permissions for GPS tracking -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -268,6 +270,20 @@
             <meta-data
                 android:name="autoStoreLocales"
                 android:value="true" />
+        </service>
+
+        <!-- 0.1.43.30 Eigener Live-Hintergrund (kurze Videoschleife, nur im Stand). Nur das System darf binden. -->
+        <service
+            android:name="at.greenchili.surfmate.overlay.VideoHintergrundDienst"
+            android:label="@string/video_hintergrund_name"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/video_hintergrund" />
         </service>
 
         <!-- New Modern UI Activity -->
@@ -670,6 +686,11 @@
         <!-- Loopback-only, HMAC-authenticated app-process bridge for Remote Dev View. -->
         <service
             android:name="at.greenchili.surfmate.remote.RemoteDevViewBridgeService"
+            android:exported="false" />
+
+        <!-- 0.1.43.30 Ergebnis der App-Installation (nur der eigene PendingIntent) -->
+        <receiver
+            android:name="at.greenchili.surfmate.appupdate.FremdApkErgebnis"
             android:exported="false" />
 
         <!-- Browser push-to-talk receiver. The shell daemon launches this

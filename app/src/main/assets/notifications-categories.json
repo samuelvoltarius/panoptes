@@ -102,6 +102,15 @@
       "note": "Someone entered a wrong PIN several times at the locked display."
     },
     {
+      "id": "apps.apk",
+      "label": "Install apps",
+      "group": "Display",
+      "defaultEnabled": true,
+      "severity": "info",
+      "defaultClickUrl": "/local/apps.html#apk",
+      "note": "An app was sent to the car and waits for confirmation at the car screen, or an installation finished."
+    },
+    {
       "id": "gewohnheit.probe",
       "label": "Habits: trial run",
       "group": "Gewohnheiten",

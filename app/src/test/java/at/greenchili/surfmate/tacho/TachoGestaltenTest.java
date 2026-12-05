@@ -77,7 +77,7 @@ public class TachoGestaltenTest {
         assertNull(TachoEigen.pruefenText("kein json"));
         assertNull(TachoEigen.pruefenText("[1,2]"));
         assertNull("fremdes Format", TachoEigen.pruefenText(gut().put("format", "panoptes-launcher-layout").toString()));
-        assertNull("andere Version (0.1.44: 1 und 2 gibt es)", TachoEigen.pruefenText(gut().put("version", 3).toString()));
+        assertNull("andere Version (1, 2 und ab 0.1.43.30 3 gibt es)", TachoEigen.pruefenText(gut().put("version", 4).toString()));
         StringBuilder gross = new StringBuilder(gut().toString());
         gross.insert(1, "\"x\":\"" + new String(new char[TachoEigen.MAX_ZEICHEN]).replace('\0', 'a') + "\",");
         assertNull("zu gross", TachoEigen.pruefenText(gross.toString()));
@@ -205,16 +205,16 @@ public class TachoGestaltenTest {
     public void eigenesDesignInDerAuswahlUndAmTacho() throws Exception {
         assertEquals("eigen", TachoAnsicht.design("Eigen"));
         // 0.1.42 (T2): 5 + 15 Galerie-Designs, 0.1.43.9 (T1): + Kombi und Kasten
-        assertEquals(22, TachoAnsicht.DESIGNS.size());
+        assertEquals(35, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi
         assertEquals("design", TachoAuswahl.ziel("design:eigen")[0]);
         JSONObject st = new JSONObject().put("aktiv", JSONObject.NULL).put("angeboten", true).put("apps", new JSONArray());
-        assertEquals(22, TachoAuswahl.liste(st, "klar", false).getJSONArray("eintraege").length());
+        assertEquals(35, TachoAuswahl.liste(st, "klar", false).getJSONArray("eintraege").length());
         JSONArray mit = TachoAuswahl.liste(st, "klar", true).getJSONArray("eintraege");
-        assertEquals(23, mit.length());
-        assertEquals("design:eigen", mit.getJSONObject(22).getString("id"));
-        assertEquals("Eigenes", mit.getJSONObject(22).getString("name"));
+        assertEquals(36, mit.length());
+        assertEquals("design:eigen", mit.getJSONObject(35).getString("id"));
+        assertEquals("Eigenes", mit.getJSONObject(35).getString("name"));
         String act = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsichtActivity.kt");
-        assertTrue(act.contains("\"kmStand\", \"design\", \"eigen\",") && act.contains("\"reifen\", \"verbrauch\", \"limit\", \"medien\", \"warn\")) {"));
+        assertTrue(act.contains("\"kmStand\", \"design\", \"eigen\",") && act.contains("\"reifen\", \"verbrauch\", \"limit\", \"medien\", \"warn\", \"limitQuelle\", \"blitzer\", \"akkuTempC\", \"fahrmodus\", \"waechter\")) {"));
         String ansicht = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsicht.java");
         assertTrue("am Tacho nur das gepruefte Design", ansicht.contains("JSONObject e = abschnitte ? TachoAbschnitte.design(TachoAbschnitte.aktuell()) : TachoEigen.gespeichert();"));
     }
@@ -244,7 +244,7 @@ public class TachoGestaltenTest {
         assertTrue(erw > 0);
         assertTrue(html.indexOf("data-i18n=\"tacho_gestalten.erweitert\">Erweitert<", erw) > erw);
         assertTrue(html.indexOf("<div id=\"tachoGestalten\"></div>", erw) > erw);
-        assertTrue(html.contains("<script src=\"../shared/tacho-gestalten.js?v=8\"></script>"));
+        assertTrue(html.contains("<script src=\"../shared/tacho-gestalten.js?v=13\"></script>"));
         String ed = TachoFaehigkeitTest.lies(EDITOR);
         assertTrue(ed.contains("t('tacho_gestalten.knopf', 'Tacho gestalten')"));
         assertTrue("grosse Knoepfe (50+)", ed.contains("min-height:56px;padding:10px 16px;font-size:17px;"));

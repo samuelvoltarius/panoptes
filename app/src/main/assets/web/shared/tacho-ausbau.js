@@ -7,6 +7,7 @@
  *   3. Panoptes-Tacho am Mittelbildschirm (Standard aus), „nach der Zündung zeigen“ (Standard aus), „Jetzt öffnen“.
  *   4. Kartenstil im Tacho-Kasten: automatisch (Sonnenstand), Tag, Nacht.
  *        GET/PUT /api/tacho/optionen, POST /api/tacho/mitte/oeffnen
+ *        0.1.43.30: Navi im Tacho (naviFremd, blitzerAnzeigen; Benachrichtigungszugriff nur über die Android-Seite)
  * Regeln für „3 Abschnitte“ aus PanoptesTacho.abschnittePruefen (tacho-designs.js), im Kern TachoAbschnitte.java.
  * ES5 (WebView 74 am Auto). Große Knöpfe (REGEL 50+).
  *
@@ -184,6 +185,47 @@
         var mMeldung = el('div', 'font-size:16px;margin-top:6px;min-height:22px;');
         box.appendChild(mMeldung);
 
+        // ---------------------------------------------------------------- 6. Navi im Tacho (0.1.43.30)
+        box.appendChild(el('div', TITEL, t('tacho_ausbau.navi_titel', 'Navi im Tacho (Google Maps, Waze)')));
+        box.appendChild(el('p', NOTIZ, t('tacho_ausbau.navi_lead',
+            'Zeigt Abbiegepfeil, Entfernung und Straßenname aus Google Maps oder Waze im Panoptes-Tacho, am Fahrerdisplay und am Mittelbildschirm. Ein Tempolimit kommt nur mit, wenn Maps oder Waze es selbst meldet. Alles bleibt im Auto. Die eigene Panoptes-Navigation hat Vorrang.')));
+        function zugang() {
+            if (!window.AndroidBridge || typeof AndroidBridge.notificationAccessStatus !== 'function') return 'nobridge';
+            try { return String(AndroidBridge.notificationAccessStatus() || 'error'); } catch (x) { return 'error'; }
+        }
+        function zugangOeffnen() {
+            if (!window.AndroidBridge || typeof AndroidBridge.openNotificationAccessSettings !== 'function') return 'nobridge';
+            try { return String(AndroidBridge.openNotificationAccessSettings() || 'error'); } catch (x) { return 'error'; }
+        }
+        var nFremd = schalter(t('tacho_ausbau.navi_an', 'Hinweise aus Google Maps und Waze im Tacho zeigen'), false, function (v) {
+            if (v && !window.confirm(t('tacho_ausbau.navi_frage',
+                'Dafür braucht Panoptes den Android-Benachrichtigungszugriff. Den erteilst du selbst in den Android-Einstellungen. Panoptes liest davon nur Google Maps und Waze. Einschalten und die Einstellung öffnen?'))) {
+                nFremd.box.checked = false;
+                return;
+            }
+            setze({ naviFremd: v });
+            if (v && zugang() !== 'granted') zugangOeffnen();
+        });
+        box.appendChild(nFremd.label);
+        var nStand = el('div', 'font-size:15px;margin:0 0 6px 40px;opacity:.85;', '');
+        box.appendChild(nStand);
+        var nOeffnen = knopf(t('tacho_ausbau.navi_zugang_knopf', 'Benachrichtigungszugriff öffnen'), function () {
+            var z = zugangOeffnen();
+            if (z !== 'ok') nStand.textContent = zugangText(z);
+        }, 'margin-left:40px;');
+        box.appendChild(nOeffnen);
+        function zugangText(z) {
+            return z === 'granted' ? t('tacho_ausbau.navi_zugang_ja', 'Benachrichtigungszugriff ist erteilt.')
+                : z === 'missing' ? t('tacho_ausbau.navi_zugang_fehlt', 'Benachrichtigungszugriff fehlt noch. Ohne ihn bleibt das Navi-Feld leer.')
+                : z === 'unavailable' ? t('tacho_ausbau.navi_zugang_keine_seite', 'Dieses Auto hat keine Android-Seite für den Benachrichtigungszugriff. Dann geht es hier leider nicht.')
+                : z === 'nobridge' ? t('tacho_ausbau.navi_zugang_nur_auto', 'Den Zugriff kannst du nur am Autobildschirm erteilen.')
+                : t('tacho_ausbau.navi_zugang_unbekannt', 'Stand des Benachrichtigungszugriffs unbekannt.');
+        }
+        var nBlitzer = schalter(t('tacho_ausbau.blitzer_an', 'Blitzer im Tacho zeigen'), false, function (v) { setze({ blitzerAnzeigen: v }); });
+        box.appendChild(nBlitzer.label);
+        box.appendChild(el('p', NOTIZ + 'margin-left:40px;', t('tacho_ausbau.blitzer_lead',
+            'Nur während einer Blitzer-Warnung und nur, wenn die Blitzer-Warnung selbst eingeschaltet ist. Es gelten dieselben Regeln: nur in Österreich, Daten von OpenStreetMap.')));
+
         // ---------------------------------------------------------------- 5. HUD-Pfeile (DashCast Nr. 6, inoffiziell)
         box.appendChild(el('div', TITEL, t('tacho_ausbau.hud_titel', 'Abbiegepfeile im Head-up-Display (inoffiziell)')));
         box.appendChild(el('p', NOTIZ + 'font-weight:700;border-left:4px solid var(--status-warning, #FFB547);padding-left:10px;',
@@ -228,6 +270,12 @@
             mZ.label.style.opacity = opt.mitteAn ? '1' : '.5';
             oeffnen.disabled = !opt.mitteAn;
             oeffnen.style.opacity = opt.mitteAn ? '1' : '.5';
+            // 0.1.43.30 Navi im Tacho
+            nFremd.box.checked = !!opt.naviFremd;
+            nBlitzer.box.checked = !!opt.blitzerAnzeigen;
+            var z = zugang();
+            nStand.textContent = opt.naviFremd ? zugangText(z) : '';
+            nOeffnen.style.display = opt.naviFremd && z !== 'granted' && z !== 'nobridge' && z !== 'unavailable' ? '' : 'none';
             stilReihe.innerHTML = '';
             ['auto', 'tag', 'nacht'].forEach(function (s) {
                 var b = knopf(STIL[s], function () { setze({ karteStil: s }); }, s === opt.karteStil ? 'border-color:' + GRUEN + ';' : '');

@@ -158,11 +158,46 @@ class RemoteDevViewBridgeService : Service() {
                         val r = when (request.optString("aktion", "")) {
                             "setzen" -> at.greenchili.surfmate.overlay.Hintergrund.setzen(
                                 application, request.optString("marke", ""))
+                            // 0.1.43.30 Video: eigener Live-Hintergrund, Bestätigung am Display
+                            "video" -> at.greenchili.surfmate.overlay.Hintergrund.video(
+                                application, request.optString("marke", ""))
                             else ->
                             at.greenchili.surfmate.overlay.Hintergrund.standard(application)
                         }
                         val keys = r.keys()
                         while (keys.hasNext()) { val k = keys.next(); response.put(k, r.get(k)) }
+                    }
+                    // 0.1.43.30 Apps installieren: nur nach „Installieren“ am Autobildschirm, Android fragt danach selbst
+                    "apk" -> {
+                        val r = at.greenchili.surfmate.appupdate.FremdApkInstaller.befehl(application, request)
+                        val keys = r.keys()
+                        while (keys.hasNext()) { val k = keys.next(); response.put(k, r.get(k)) }
+                    }
+                    // Fernansicht ganzes Display (05.12.): Band mit [Beenden] und Eingaben über den Bedienungsdienst.
+                    // Ob erlaubt (Recht, Bestätigung am Auto, Stand), prüft der Daemon vor dem Aufruf.
+                    "fernansicht_band" -> {
+                        val sichtbar = FernansichtBand.setzen(
+                            application,
+                            request.optBoolean("an", false),
+                            request.optString("text", ""),
+                            request.optString("knopf", ""),
+                        )
+                        response.put("success", true)
+                        response.put("sichtbar", sichtbar)
+                    }
+                    "fernansicht_eingabe" -> {
+                        val grund = FernansichtEingabe.ausfuehren(
+                            request.optString("art", ""),
+                            request.optInt("x", -1),
+                            request.optInt("y", -1),
+                            request.optInt("x2", -1),
+                            request.optInt("y2", -1),
+                            request.optLong("dauerMs", 0L),
+                            request.optString("taste", ""),
+                            request.optString("text", ""),
+                        )
+                        response.put("success", grund == null)
+                        if (grund != null) response.put("grund", grund)
                     }
                     "valet" -> {
                         at.greenchili.surfmate.overlay.ValetOverlay.befehl(application, request)

@@ -319,7 +319,7 @@ public final class BydCloudClient {
             }
         }
         String[] meta = CloudTagesAbruf.metaAus(passend);
-        CloudTagesAbruf.merkeMeta(meta[0], meta[1]);
+        CloudTagesAbruf.merkeMeta(meta, true);   // 0.1.43.30: mit picSetUrl
         return meta;
     }
 
@@ -428,7 +428,7 @@ public final class BydCloudClient {
         }
         // 0.1.43.25: Latest Config trägt cfPic (Fahrzeugbild) – nebenbei merken.
         String[] metaConfig = CloudTagesAbruf.metaAus(perVin);
-        CloudTagesAbruf.merkeMeta(null, metaConfig[1]);
+        CloudTagesAbruf.merkeMeta(metaConfig, false);   // 0.1.43.30: mit cfPic.picSetUrl
         CloudCapabilities parsed = CloudCapabilities.fromResponses(
                 vin, perVin, vehicle, System.currentTimeMillis());
         cloudCapabilities = parsed;

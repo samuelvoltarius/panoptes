@@ -91,14 +91,14 @@ public class TachoAnsichtFixTest {
     @Test
     public void ansichtUebernimmtKennungNurAusDerBestaetigung() throws Exception {
         String s = lies(SEITE);
-        assertTrue("Seite meldet, was sie zeigt", s.contains("window.tachoSetze = function (d) { t.setze(d); return t.stand(); };"));
+        assertTrue("Seite meldet, was sie zeigt", s.contains("t.setze(d);") && s.contains("return t.stand();") && s.contains("window.tachoSetze = function (d) {"));   // 0.1.43.30: dazu Sprache/Woerter
         String js = lies(JS);
         assertTrue(js.contains("eigenStand = anz.eigen && typeof d.eigenStand === 'string' ? d.eigenStand : '';"));
-        assertTrue("App-Kasten nur im eigenen Design ohne Leiste", js.contains("if (e && e.version === E.VERSION_FREI && !anz.ansicht && e.elemente) {"));
+        assertTrue("App-Kasten nur im eigenen Design ohne Leiste", js.contains("if (e && frei(e) && !anz.ansicht && e.elemente) {"));
         assertTrue(js.contains("return { design: anz.design, eigenStand: e ? eigenStand : '', app: app };"));
 
         String k = lies(AKT);
-        assertTrue(k.contains("seite.evaluateJavascript(\"window.tachoSetze && window.tachoSetze($d)\") { s -> seiteBestaetigt(s) }"));
+        assertTrue(k.contains("seite.evaluateJavascript(\"window.tachoSetze && window.tachoSetze($d)\") { s ->") && k.contains("                seiteBestaetigt(s)\n            }"));   // 0.1.43.30: dazu Woerter erneut, wenn die Seite nicht bereit war
         assertTrue(k.contains("val st = TachoAnsicht.seitenStand(s)\n        eigenStand = st[0]\n        seiteApp = st[1] == \"1\""));
         assertTrue("Lage nur mit bestaetigtem App-Kasten",
                 k.contains("if (seiteApp) seiteLage?.let { f -> c.put(\"flaeche\""));

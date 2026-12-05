@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Podium</string>
+    <string name="widget_schnellknoepfe">Snelknoppen</string>
+    <string name="vorlage_buehne">Podium</string>
+    <string name="vorlage_buehne_text">3D-auto op verlicht draaiplateau, scène, ronde snelknoppen, bereik en bandenspanning, klok en muziek</string>
+    <string name="buehne_einstellungen">Podium instellen</string>
+    <string name="buehne_drehen_hinweis">3D-voertuig: veeg om te draaien</string>
+    <string name="buehne_leiste">Bereik en bandenspanning</string>
+    <string name="buehne_k_schloss">Slot</string>
+    <string name="buehne_k_fenster">Ramen</string>
+    <string name="buehne_k_dach">Schuifdak</string>
+    <string name="buehne_k_kofferraum">Kofferbak</string>
+    <string name="buehne_k_klima">Klimaat</string>
+    <string name="buehne_k_ton">Volume</string>
+    <string name="buehne_k_tacho">Cluster</string>
+    <string name="buehne_sperre_fahrt">Alleen bij stilstand.</string>
+    <string name="buehne_sperre_gang">Alleen in P.</string>
+    <string name="buehne_kein_dach">Deze auto meldt geen schuifdak.</string>
+    <string name="buehne_kofferraum_frage">De launcher opent of sluit de kofferbak nooit. Voertuigpagina in Panoptes openen? Daar bevestig je nog een keer.</string>
+    <string name="buehne_offen">Nu: open</string>
+    <string name="buehne_zu">Nu: dicht</string>
+    <string name="buehne_tacho_wahl">Clusterweergave in Panoptes kiezen</string>
+    <string name="buehne_szene">Scène</string>
+    <string name="buehne_drehen_aus">Langzaam draaien uit</string>
+    <string name="buehne_drehen_an">Langzaam draaien in rust</string>
+    <string name="buehne_einheit">Bandenspanning in %1$s</string>
+    <string name="buehne_knoepfe">Knoppen ordenen</string>
+    <string name="buehne_foto_waehlen">Eigen foto kiezen …</string>
+    <string name="buehne_foto_hinweis">Eigen foto van de telefoon: met Panoptes (Bestanden) naar de auto sturen en hier kiezen.</string>
+    <string name="buehne_knoepfe_hinweis">Knop tonen, verbergen of verschuiven. Alleen op dit scherm opgeslagen.</string>
+    <string name="buehne_ausblenden">Verbergen</string>
+    <string name="buehne_einblenden">Tonen</string>
+    <string name="buehne_nach_links">Naar links</string>
+    <string name="buehne_nach_rechts">Naar rechts</string>
+</resources>

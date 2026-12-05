@@ -76,7 +76,13 @@ public final class BefehlsLog {
             "/api/launcher/v1/layout",   // 0.1.38: Launcher-Layout (ohne Inhalt)
             "/api/launcher/v1/seitenblick",   // 0.1.41 LC: Seitenblick beim Blinken ein/aus
             "/api/launcher/v1/fenster",   // 0.1.44 D1: Fenster-Schnellknöpfe der Fahrzeug-Startseite
-            "/api/support/paket"};   // 0.1.43.28 Support-Paket: Erstellen, Bild, Freigeben, Telegram, Löschen
+            "/api/support/paket",   // 0.1.43.28 Support-Paket: Erstellen, Bild, Freigeben, Telegram, Löschen
+            // 0.1.43.30 Apps installieren (die Teile beim Hochladen nicht, die stehen unter „andere“)
+            "/api/apk/schalter", "/api/apk/start", "/api/apk/fertig", "/api/apk/verwerfen", "/api/apk/installieren",
+            "/api/apk/ergebnis",
+            // Fernansicht (05.12.): Anfrage, Bestätigen/Ablehnen am Display, Ende, Dauer-Erlaubnis. Eingaben
+            // (/api/fernansicht/eingabe) stehen in „andere“, damit viele Tipps keine Pflicht-Einträge verdrängen.
+            "/api/fernansicht/start", "/api/fernansicht/r-", "/api/fernansicht/ende", "/api/fernansicht/dauer"};
 
     /** Gründe, die ein technischer Fehler sind (sonst gilt ok:false als Ablehnung). */
     static final Set<String> FEHLER_GRUENDE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(

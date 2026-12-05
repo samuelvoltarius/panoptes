@@ -199,4 +199,108 @@ public class CloudTagesAbrufTest {
         assertNull(leer[0]);
         assertNull(leer[1]);
     }
+
+    // ------------------------------------------------------------------ 0.1.43.30: zweites Bild (picSetUrl)
+
+    private static final String SATZ_URL = "https://yunservice-storage-eu-gcp.byd.auto/autoPic/prod/x_set.png";
+    private static final byte[] JPG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 0, 16, 'J', 'F', 'I', 'F', 0, 1, 1};
+
+    @Test
+    public void metaAusLiestPicSetUrl_direktUndAusCfPic() throws Exception {
+        String[] direkt = CloudTagesAbruf.metaAus(new JSONObject().put("picMainUrl", BILD_URL).put("picSetUrl", SATZ_URL));
+        assertEquals(3, direkt.length);
+        assertEquals(SATZ_URL, direkt[2]);
+        String[] cf = CloudTagesAbruf.metaAus(new JSONObject()
+                .put("cfPic", new JSONObject().put("picMainUrl", BILD_URL).put("picSetUrl", SATZ_URL)));
+        assertEquals(BILD_URL, cf[1]);
+        assertEquals(SATZ_URL, cf[2]);
+        assertNull(CloudTagesAbruf.metaAus(new JSONObject().put("picMainUrl", BILD_URL))[2]);
+        assertNull(CloudTagesAbruf.metaAus(null)[2]);
+    }
+
+    @Test
+    public void satzWirdGeladen_eigeneDatei_undNurEinmal() throws Exception {
+        CloudTagesAbruf t = new CloudTagesAbruf(tmp.getRoot());
+        Netz n = new Netz();
+        n.metaAntwort = new String[] {"BYD DOLPHIN SURF", BILD_URL, SATZ_URL};
+        t.abrufen(n, T0);
+        assertEquals("Hauptbild und zweites Bild", 2, n.bild);
+        assertTrue(t.bildDa());
+        assertTrue(t.satzDa());
+        assertTrue(new File(tmp.getRoot(), CloudTagesAbruf.SATZ_DATEI).isFile());
+        assertArrayEquals(PNG, (byte[]) t.satz()[0]);
+        assertEquals("image/png", t.satz()[1]);
+        t.abrufen(n, T0 + 2 * CloudTagesAbruf.TAG_MS);
+        assertEquals("gleiche Adressen → nichts nochmal", 2, n.bild);
+        // Pfad eigener Weg, nicht extern freigegeben
+        assertEquals("/api/vehicle/fahrzeugbild-satz", CloudTagesAbruf.SATZ_API_PFAD);
+    }
+
+    @Test
+    public void satzNurMitErlaubterAdresseUndEchtemBild() throws Exception {
+        CloudTagesAbruf t = new CloudTagesAbruf(tmp.getRoot());
+        Netz n = new Netz();
+        n.metaAntwort = new String[] {"BYD DOLPHIN SURF", BILD_URL, "http://x.byd.auto/set.png"};
+        t.abrufen(n, T0);
+        assertEquals("nur das Hauptbild", 1, n.bild);
+        assertFalse(t.satzDa());
+        assertFalse(t.satzFaellig(T0 + 3 * CloudTagesAbruf.TAG_MS));
+
+        CloudTagesAbruf.vergissMeta();
+        CloudTagesAbruf t2 = new CloudTagesAbruf(tmp.newFolder("zwei"));
+        CloudTagesAbruf.merkeMeta(null, null, "https://evilbyd.auto/set.png");
+        assertFalse(t2.satzFaellig(T0));
+        CloudTagesAbruf.merkeMeta(null, null, SATZ_URL);
+        assertTrue(t2.satzFaellig(T0));
+        Netz n2 = new Netz();
+        n2.metaAntwort = new String[] {null, null, SATZ_URL};
+        n2.bildDaten = "<html>kein Bild</html>".getBytes();
+        t2.abrufen(n2, T0);
+        assertFalse(t2.satzDa());
+        assertNull(t2.satz());
+        t2.abrufen(n2, T0 + 1000);
+        assertEquals("Fehler zählt als Versuch: erst am nächsten Tag wieder", 1, n2.bild);
+    }
+
+    @Test
+    public void satzFehlerLaesstAltesBildStehen_undZuGrossWirdAbgelehnt() throws Exception {
+        CloudTagesAbruf t = new CloudTagesAbruf(tmp.getRoot());
+        Netz n = new Netz();
+        n.bildDaten = JPG;
+        n.metaAntwort = new String[] {"BYD DOLPHIN SURF", BILD_URL, SATZ_URL};
+        t.abrufen(n, T0);
+        assertEquals("image/jpeg", t.satz()[1]);
+        CloudTagesAbruf.merkeMeta(null, null, SATZ_URL.replace("x_set", "y_set"));
+        n.bildDaten = new byte[FahrzeugBild.MAX_BYTES + 1];
+        n.bildDaten[0] = (byte) 0xFF; n.bildDaten[1] = (byte) 0xD8; n.bildDaten[2] = (byte) 0xFF;
+        t.abrufen(n, T0 + 2 * CloudTagesAbruf.TAG_MS);
+        assertArrayEquals("altes zweites Bild bleibt", JPG, (byte[]) t.satz()[0]);
+    }
+
+    @Test
+    public void satzNichtInDerOberflaecheUndNichtExtern() throws Exception {
+        // Erst nach Sichtung am Auto anzeigen: keine Seite, kein Cloud-Zusatz und keine Extern-Freigabe nennt den Pfad
+        String zusatz = new String(java.nio.file.Files.readAllBytes(quelle("app/src/main/java/at/greenchili/surfmate/byd/cloud/CloudZusatz.java")), java.nio.charset.StandardCharsets.UTF_8);
+        assertFalse(zusatz.contains("SATZ_API_PFAD") || zusatz.contains("fahrzeugbild-satz"));
+        String extern = new String(java.nio.file.Files.readAllBytes(quelle("app/src/main/java/at/greenchili/surfmate/server/ExternGuard.java")), java.nio.charset.StandardCharsets.UTF_8);
+        assertFalse(extern.contains("fahrzeugbild-satz"));
+        java.nio.file.Path web = quelle("app/src/main/assets/web");
+        try (java.util.stream.Stream<java.nio.file.Path> s = java.nio.file.Files.walk(web)) {
+            s.filter(java.nio.file.Files::isRegularFile).filter(p -> p.toString().endsWith(".js") || p.toString().endsWith(".html"))
+                    .forEach(p -> {
+                        try {
+                            assertFalse(p.toString(), new String(java.nio.file.Files.readAllBytes(p), java.nio.charset.StandardCharsets.UTF_8)
+                                    .contains("fahrzeugbild-satz"));
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    });
+        }
+    }
+
+    private static java.nio.file.Path quelle(String r) {
+        java.nio.file.Path p = java.nio.file.Paths.get(r);
+        if (!java.nio.file.Files.exists(p)) p = java.nio.file.Paths.get("..").resolve(r);
+        return p;
+    }
 }

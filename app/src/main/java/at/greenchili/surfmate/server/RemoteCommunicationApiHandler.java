@@ -90,7 +90,8 @@ public final class RemoteCommunicationApiHandler {
                 VehicleCommunicationSafety.isCarPowerStateKnown();
         boolean carOff = VehicleCommunicationSafety.isCarKnownOff();
         boolean busy = RemoteCommunicationWebSocket.isBusy();
-        boolean listenerBusy = CabinAudioWebSocket.isBusy();
+        boolean listenerBusy = CabinAudioWebSocket.isBusy()
+                || at.greenchili.surfmate.bruecke.BrueckeTon.aktiv();   // 0.1.43.30 Handy-App über die Brücke
         Boolean overlay = RemoteCommunicationAvailability.shouldCheckAnyOverlay(
                 carOff, settings, busy)
                 ? RemoteVoiceController.hasOverlayPermission() : null;

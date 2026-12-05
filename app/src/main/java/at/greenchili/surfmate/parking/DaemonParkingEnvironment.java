@@ -394,6 +394,15 @@ public final class DaemonParkingEnvironment implements ParkingEnvironment {
         final String sitzung = s.sessionId;
         Thread t = new Thread(() -> {
             try {
+                // 0.1.43.30: Meldung auch für den Panoptes-Tacho (Element/Hinweis), unabhängig davon, ob die Karte kommt.
+                String erste = null;
+                int abschreckungen = 0;
+                if (karte.art == RueckkehrKarte.Art.AUFNAHMEN) {
+                    erste = ersteAufnahme(von, bis);
+                    abschreckungen = at.greenchili.surfmate.surveillance.AbschreckungZaehler.zwischen(von, bis);
+                    at.greenchili.surfmate.tacho.TachoWaechter.merken(karte.anzahl, abschreckungen, erste,
+                            System.currentTimeMillis());
+                }
                 // Nur bei Stillstand bzw. P: kurz warten, bis der Zustand belegt ist; fährt das Auto, keine Karte
                 long ende = System.currentTimeMillis() + RUECKKEHR_WARTEN_MS;
                 Boolean still = stillstand();
@@ -405,10 +414,10 @@ public final class DaemonParkingEnvironment implements ParkingEnvironment {
                     log("Rückkehr-Karte nicht gezeigt (kein Stillstand)");
                     return;
                 }
-                String id = karte.art == RueckkehrKarte.Art.AUFNAHMEN ? ersteAufnahme(von, bis) : null;
+                // 0.1.43.30: mit Vorschaubild (lädt die Karte selbst über /thumb/id/) und „Abschreckung lief n-mal“
                 at.greenchili.surfmate.byd.MessageOverlayController.showRueckkehr(karte.art.name().toLowerCase(),
-                        karte.titel(), karte.text(), RueckkehrKarte.knopfAnsehen(), RueckkehrKarte.knopfSchliessen(),
-                        id, karte.sichtbarSek());
+                        karte.titel(), karte.textMitAbschreckung(abschreckungen), RueckkehrKarte.knopfAnsehen(),
+                        RueckkehrKarte.knopfSchliessen(), erste, karte.sichtbarSek());
             } catch (Throwable e) {
                 log("Rückkehr-Karte: " + e.getMessage());
             }

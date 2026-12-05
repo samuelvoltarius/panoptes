@@ -90,6 +90,7 @@ public class OverlayBitmapRenderer {
     // keeps the measure/draw passes allocation-free.
     private static final Field[] CONTENT_ORDER = {
         Field.SPEED,
+        Field.SPEED_LIMIT,
         Field.GEAR,
         Field.BRAKE_PEDAL,
         Field.ACCEL_PEDAL,
@@ -98,8 +99,10 @@ public class OverlayBitmapRenderer {
         Field.LOW_BEAM,
         Field.HIGH_BEAM,
         Field.BATTERY_PERCENT,
+        Field.POWER,
         Field.VOLTAGE_12V,
         Field.LOCATION,
+        Field.ADDRESS,
         Field.VIN,
         Field.TIMESTAMP,
     };
@@ -131,6 +134,12 @@ public class OverlayBitmapRenderer {
     // API/config thread swaps it. Defaults to the legacy set so behavior is
     // identical until a caller opts into a different selection.
     private volatile TelemetryFields activeFields = TelemetryFields.legacyDefault();
+
+    // 0.1.43.30 Zusatzwerte (Leistung, Tempolimit, Ort): je Frame im Raster-Takt gesetzt, nur dort gelesen.
+    private final EinblendungZusatz.Ort zOrt = new EinblendungZusatz.Ort();
+    private String zLeistung = "-- kW", zLimit = "--", zOrtText = "--";
+    private boolean zLeistungOk, zLimitOk, zOrtOk;
+    private double zKw = Double.NaN;
 
     // Cached PorterDuffColorFilters — keyed by color int, avoids allocation per icon per frame
     private final Map<Integer, PorterDuffColorFilter> colorFilterCache = new HashMap<>();
@@ -334,6 +343,9 @@ public class OverlayBitmapRenderer {
             final boolean needBeams = fields.hasAny(Field.LOW_BEAM, Field.HIGH_BEAM);
             final boolean needLoc = fields.has(Field.LOCATION);
             final boolean needVin = fields.has(Field.VIN);
+            final boolean needPower = fields.has(Field.POWER);
+            final boolean needAddr = fields.has(Field.ADDRESS);
+            final long jetzt = System.currentTimeMillis();
             final boolean diLink5 =
                     at.greenchili.surfmate.camera.dilink5.DiLink5Platform.isSelected();
             double soc = Double.NaN, volt12 = Double.NaN;
@@ -343,7 +355,9 @@ public class OverlayBitmapRenderer {
             double lat = Double.NaN, lon = Double.NaN;
             boolean hasLoc = false;
             String vin = null;
-            if (needBattery || needVolt || needBeams || needVin) {
+            double kw = Double.NaN;
+            long kwAt = 0L;
+            if (needBattery || needVolt || needBeams || needVin || needPower) {
                 try {
                     at.greenchili.surfmate.byd.BydDataCollector col =
                             at.greenchili.surfmate.byd.BydDataCollector.getInstance();
@@ -361,11 +375,13 @@ public class OverlayBitmapRenderer {
                                     at.greenchili.surfmate.byd.BydVehicleData
                                             .LIGHT_KNOWN_HIGH_BEAM);
                             vin = d.vin;
+                            kw = d.enginePowerKw;
+                            kwAt = d.enginePowerAtMs;
                         }
                     }
                 } catch (Throwable ignored) {}
             }
-            if (needLoc) {
+            if (needLoc || needAddr) {
                 try {
                     at.greenchili.surfmate.monitor.GpsMonitor gps =
                             at.greenchili.surfmate.monitor.GpsMonitor.getInstance();
@@ -376,6 +392,8 @@ public class OverlayBitmapRenderer {
                     }
                 } catch (Throwable ignored) {}
             }
+
+            zusatzSetzen(fields, kw, kwAt, lat, lon, hasLoc, jetzt);
 
             // ---- Measure pass: content segment widths (turn signals excluded) ----
             boolean milesMode = false;
@@ -526,6 +544,17 @@ public class OverlayBitmapRenderer {
                 return Math.max(timePaint.measureText(v.substring(0, split)),
                                 timePaint.measureText(v.substring(split)));
             }
+            case POWER:
+                return 22f + (canText ? 4f + valuePaint.measureText(zLeistung) : 0f);
+            case SPEED_LIMIT:
+                return LIMIT_SIZE;
+            case ADDRESS: {
+                if (!canText) return 22f;
+                valuePaint.setTextSize(ORT_TEXT_SIZE);
+                float w = 22f + 4f + valuePaint.measureText(zOrtText);
+                valuePaint.setTextSize(24);
+                return w;
+            }
             case TIMESTAMP:
                 if (!canText) return 0f;
                 // Date line draws at size 16; measure the wider "0000-00-00" at
@@ -616,6 +645,15 @@ public class OverlayBitmapRenderer {
                 break;
             case VIN:
                 drawVin(c, x, vin, canText);
+                break;
+            case POWER:
+                drawLeistung(c, x, iy, canText);
+                break;
+            case SPEED_LIMIT:
+                drawTempolimit(c, x, canText);
+                break;
+            case ADDRESS:
+                drawOrt(c, x, iy, canText);
                 break;
             case TIMESTAMP:
                 if (canText) {
@@ -839,6 +877,116 @@ public class OverlayBitmapRenderer {
             c.drawText(v.substring(split), x, 58, timePaint);
         }
         timePaint.setTextSize(20);
+    }
+
+    // ==================== 0.1.43.30 Zusatzwerte ====================
+
+    private static final float LIMIT_SIZE = 52f;
+    private static final float ORT_TEXT_SIZE = 18f;
+
+    /** Werte des Frames setzen; der Ort wird nur aus dem Cache gelesen, Nachschlagen läuft im Hintergrund. */
+    private void zusatzSetzen(TelemetryFields fields, double kw, long kwAt, double lat, double lon,
+                              boolean hasLoc, long jetzt) {
+        if (fields.has(Field.POWER)) {
+            zKw = kw;
+            zLeistungOk = EinblendungZusatz.leistungGueltig(kw, kwAt, jetzt);
+            zLeistung = EinblendungZusatz.leistung(kw, kwAt, jetzt);
+        }
+        if (fields.has(Field.SPEED_LIMIT)) {
+            int kmh = -1;
+            try {
+                org.json.JSONObject t = at.greenchili.surfmate.navmap.nav.TempolimitStand.json(jetzt);
+                if (t != null) kmh = t.optInt("kmh", -1);
+            } catch (Throwable ignored) {}
+            zLimit = EinblendungZusatz.tempolimit(kmh);
+            zLimitOk = !"--".equals(zLimit);
+        }
+        if (fields.has(Field.ADDRESS)) {
+            if (hasLoc) ortNachschlagen(lat, lon, jetzt);
+            zOrtText = EinblendungZusatz.ortKurz(zOrt.text(jetzt));
+            zOrtOk = !"--".equals(zOrtText);
+        }
+    }
+
+    /**
+     * Ort über den Geocoder: erst Cache/gespeicherte Orte (sofort), sonst im Hintergrund nachschlagen. Gilt nur, wenn
+     * der Nutzer Ortsnamen für Aufnahmen eingeschaltet hat (Flow „recording“); online nur mit seiner Zustimmung.
+     */
+    private void ortNachschlagen(double lat, double lon, long jetzt) {
+        if (!zOrt.sollFragen(lat, lon, jetzt)) return;
+        try {
+            at.greenchili.surfmate.geo.GeocodingResolver g = at.greenchili.surfmate.geo.GeocodingResolver.getInstance();
+            at.greenchili.surfmate.geo.PlaceResult sofort = g.resolveCachedOnly(lat, lon, "recording");
+            if (sofort != null) {
+                zOrt.setze(sofort.mediumLabel(), jetzt);
+                return;
+            }
+            g.resolveAsync(lat, lon, "recording", r -> {
+                if (r != null) zOrt.setze(r.mediumLabel(), System.currentTimeMillis());
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    /** Blitz-Symbol + kW; Rekuperation grün, Antrieb weiß, unbekannt grau. */
+    private void drawLeistung(Canvas c, float x, int iy, boolean canText) {
+        int col = !zLeistungOk ? 0xFF888888 : (zKw < 0 ? 0xFF33DD44 : 0xFFFFCC33);
+        glyphFill.setColor(col);
+        glyphPath.reset();
+        glyphPath.moveTo(x + 12f, iy + 4f);
+        glyphPath.lineTo(x + 3f, iy + 21f);
+        glyphPath.lineTo(x + 10f, iy + 21f);
+        glyphPath.lineTo(x + 7f, iy + 36f);
+        glyphPath.lineTo(x + 19f, iy + 16f);
+        glyphPath.lineTo(x + 12f, iy + 16f);
+        glyphPath.close();
+        c.drawPath(glyphPath, glyphFill);
+        if (canText) {
+            valuePaint.setColor(zLeistungOk ? 0xFFFFFFFF : 0xFF888888);
+            c.drawText(zLeistung, x + 26f, iy + 28f, valuePaint);
+            valuePaint.setColor(0xFFFFFFFF);
+        }
+    }
+
+    /** Rundes Verkehrsschild: roter Ring mit Zahl; ohne belegten Wert grauer Ring mit „--“. */
+    private void drawTempolimit(Canvas c, float x, boolean canText) {
+        float r = LIMIT_SIZE / 2f - 2f;
+        float cx = x + LIMIT_SIZE / 2f, cy = HEIGHT / 2f;
+        glyphFill.setColor(zLimitOk ? 0xFFFFFFFF : 0xFF444444);
+        c.drawCircle(cx, cy, r, glyphFill);
+        glyphStroke.setColor(zLimitOk ? 0xFFE02020 : 0xFF888888);
+        glyphStroke.setStrokeWidth(5f);
+        c.drawCircle(cx, cy, r - 2.5f, glyphStroke);
+        glyphStroke.setStrokeWidth(3f);
+        if (canText) {
+            valuePaint.setColor(zLimitOk ? 0xFF111111 : 0xFFCCCCCC);
+            float saved = valuePaint.getTextSize();
+            valuePaint.setTextSize(zLimit.length() >= 3 ? 18f : 22f);
+            float tw = valuePaint.measureText(zLimit);
+            c.drawText(zLimit, cx - tw / 2f, cy + 8f, valuePaint);
+            valuePaint.setTextSize(saved);
+            valuePaint.setColor(0xFFFFFFFF);
+        }
+    }
+
+    /** Haus-Symbol + Ortsname in einer Zeile. */
+    private void drawOrt(Canvas c, float x, int iy, boolean canText) {
+        int col = zOrtOk ? 0xFF66CCFF : 0xFF888888;
+        glyphFill.setColor(col);
+        glyphPath.reset();
+        glyphPath.moveTo(x + 10f, iy + 6f);
+        glyphPath.lineTo(x + 20f, iy + 16f);
+        glyphPath.lineTo(x + 0f, iy + 16f);
+        glyphPath.close();
+        c.drawPath(glyphPath, glyphFill);
+        glyphRect.set(x + 3f, iy + 16f, x + 17f, iy + 30f);
+        c.drawRect(glyphRect, glyphFill);
+        if (canText) {
+            valuePaint.setTextSize(ORT_TEXT_SIZE);
+            valuePaint.setColor(zOrtOk ? 0xFFFFFFFF : 0xFF888888);
+            c.drawText(zOrtText, x + 26f, iy + 26f, valuePaint);
+            valuePaint.setTextSize(24);
+            valuePaint.setColor(0xFFFFFFFF);
+        }
     }
 
     /** Gear colors for dark background — bright and readable */

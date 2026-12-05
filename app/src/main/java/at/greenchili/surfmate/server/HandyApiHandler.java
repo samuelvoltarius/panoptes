@@ -110,7 +110,7 @@ public final class HandyApiHandler {
 
         /** 0.1.43.28 Fenster (Recht „fenster“): wie der Launcher ({@link LauncherFensterBefehl}), nur im Stand. */
         default Object[] fenster(String body, long jetzt) {
-            return LauncherFensterBefehl.ausfuehren(body, jetzt, "handy.fenster.");
+            return LauncherFensterBefehl.ausfuehren(body, jetzt, "handy.fenster.", true);
         }
 
         /** 0.1.43.28: steht das Auto (Tempo ≤ 0,5 km/h und Gang P bzw. Zündung aus)? Wie {@link LauncherFensterBefehl#imStand}. */
@@ -778,8 +778,13 @@ public final class HandyApiHandler {
      */
     static JSONObject fenster(JSONObject req, Umgebung u, long jetzt) throws Exception {
         String f = req.optString("fenster", ""), ziel = req.optString("ziel", "");
-        if (!LauncherFensterBefehl.FENSTER.contains(f) || !LauncherFensterBefehl.ZIELE.contains(ziel)) return fehler("werte");
-        if ("auf".equals(ziel) && !req.optBoolean("bestaetigt", false)) return fehler(FahrzeugAktionen.GRUND_BESTAETIGUNG);
+        // 0.1.43.30: dazu der Sammelknopf „alle“ (auf, zu, spalt) wie am Launcher; Öffnen und Spalt nur mit Rückfrage
+        boolean alle = LauncherFensterBefehl.ALLE.equals(f);
+        if (alle ? !LauncherFensterBefehl.ALLE_ZIELE.contains(ziel)
+                : !LauncherFensterBefehl.FENSTER.contains(f) || !LauncherFensterBefehl.ZIELE.contains(ziel)) {
+            return fehler("werte");
+        }
+        if (!"zu".equals(ziel) && !req.optBoolean("bestaetigt", false)) return fehler(FahrzeugAktionen.GRUND_BESTAETIGUNG);
         if (!u.imStand()) {
             BefehlsLog.grund("fahrt");
             return fehler("nicht_im_stand");
@@ -873,6 +878,10 @@ public final class HandyApiHandler {
         }
         String geraet = k().schluessel(kid);
         if (geraet == null || k().istPasskey(kid) || k().nurPasskey(kid)) return fehler(HandySignatur.GRUND_KEIN_GERAET);
+        // 0.1.43.29 (HANDY_SCHLUESSEL_PASSIV): Einrichtung hängt am Auto. Der Geräteschlüssel muss beim Koppeln am Auto
+        // entstanden oder am Autobildschirm bestätigt sein, sonst könnte ein später (fremd) gemeldeter Schlüssel die
+        // Automatik anmelden.
+        if (!k().schluesselBesitzer(kid)) return fehler(BesitzerSignatur.GRUND_UNBESTAETIGT);
         String neu = req.optString("schluessel", "");
         java.security.PublicKey pk = HandySignatur.schluessel(neu);
         int tage = req.optInt("gueltigTage", 30);

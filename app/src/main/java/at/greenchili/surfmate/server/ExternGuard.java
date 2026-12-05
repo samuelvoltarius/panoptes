@@ -188,6 +188,24 @@ public final class ExternGuard {
             "/api/dateien/holen", "/api/dateien/loeschen")));
 
     /**
+     * 0.1.43.30 Apps installieren: nur Kopplungen der Art {@code handy} mit Recht {@code apps_installieren}
+     * ({@link #noetigesRecht}). Lesen, Katalog, Hochladen, Verwerfen. Schalter, Installieren, Abholen und Ergebnis nie –
+     * die gehen nur am Autobildschirm in der Panoptes-App ({@code ApkApiHandler}).
+     */
+    static final Set<String> APK_LESEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "/api/apk", "/api/apk/katalog")));
+    static final Set<String> APK_SCHREIBEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "/api/apk/start", "/api/apk/teil", "/api/apk/fertig", "/api/apk/abbrechen", "/api/apk/verwerfen")));
+
+    /** Genau die Pfade und Methoden aus {@link #APK_LESEN} und {@link #APK_SCHREIBEN}. */
+    static boolean apkErlaubt(String method, String pathOnly) {
+        String p = normal(pathOnly);
+        if (p == null || method == null) return false;
+        if ("GET".equals(method)) return APK_LESEN.contains(p);
+        return "POST".equals(method) && APK_SCHREIBEN.contains(p);
+    }
+
+    /**
      * 0.1.37 „Was zeigt der Tacho?“: Auswahl lesen/setzen und „Tacho wieder normal“, nur für Kopplungen der Art
      * {@code handy} und {@code cockpit} und nur mit Recht {@code tacho} ({@link #noetigesRecht}). Starten prüft
      * danach dieselbe Freigabe-Policy wie am Auto ({@code TachoNaviApp}).
@@ -318,6 +336,9 @@ public final class ExternGuard {
         if (p.equals("/api/dateien") || p.startsWith("/api/dateien/")) {
             return at.greenchili.surfmate.auth.Kopplungen.RECHT_DATEIEN;
         }
+        if (p.equals("/api/apk") || p.startsWith("/api/apk/")) {
+            return at.greenchili.surfmate.auth.Kopplungen.RECHT_APPS_INSTALLIEREN;
+        }
         if (p.equals(TACHO_AUSWAHL) || p.equals(TACHO_NORMAL)) return at.greenchili.surfmate.auth.Kopplungen.RECHT_TACHO;
         if (p.equals(UNTERWEGS_ABLEHNEN) || p.equals(ORTE) || p.equals(NAVI_UMKREIS)) {
             return at.greenchili.surfmate.auth.Kopplungen.RECHT_ROUTE;
@@ -358,6 +379,11 @@ public final class ExternGuard {
             boolean route = at.greenchili.surfmate.auth.Kopplungen.RECHT_ROUTE.equals(recht);
             boolean geraete = at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE.equals(recht)
                     || at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE_STEUERN.equals(recht);
+            if (at.greenchili.surfmate.auth.Kopplungen.RECHT_APPS_INSTALLIEREN.equals(recht)) {
+                o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", Messages.text(
+                        "apk.recht_fehlt", "App installing permission missing – only the car screen can switch it on (Paired devices)."));
+                return o;
+            }
             if (at.greenchili.surfmate.auth.Kopplungen.RECHT_SUPPORT.equals(recht)) {
                 o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", Messages.text(
                         "errors.support_recht_fehlt", "Support-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten."));
@@ -415,10 +441,10 @@ public final class ExternGuard {
         // 0.1.26.1: Update-Stand lesen (HANDY_API_VERTRAG §8); 0.1.28: Clip-Liste (CLIP_VERTRAG_0128)
         // 0.1.38.8 Besitzer-Handy: eigene Pfade, das Recht „besitzer“ prüft BesitzerApiHandler
         if ("GET".equals(method)) {
-            return HANDY_LESEN.contains(p) || DATEIEN_LESEN.contains(p) || TRIP_GPS.matcher(p).matches()
+            return HANDY_LESEN.contains(p) || DATEIEN_LESEN.contains(p) || APK_LESEN.contains(p) || TRIP_GPS.matcher(p).matches()
                     || BesitzerApiHandler.LESEN.contains(p);
         }
-        return "POST".equals(method) && (HANDY_SCHREIBEN.contains(p) || DATEIEN_SCHREIBEN.contains(p)
+        return "POST".equals(method) && (HANDY_SCHREIBEN.contains(p) || DATEIEN_SCHREIBEN.contains(p) || APK_SCHREIBEN.contains(p)
                 || BesitzerApiHandler.SCHREIBEN.contains(p));
     }
 

@@ -501,6 +501,48 @@ public class RecordingsApiHandler {
         sendThumbnailGenerating(out);
     }
 
+    /**
+     * 0.1.43.30 (Tacho-Waechter): Vorschaubild einer Aufnahme als JPEG-Bytes fuer den Kern selbst (Tacho-Ansicht), mit
+     * denselben Pruefungen wie {@code /thumb/id/}. Erzeugt das Bild bei Bedarf synchron (nur aus einem Hintergrund-Thread
+     * aufrufen). null = keins oder groesser als {@code maxBytes}.
+     */
+    public static byte[] vorschauFuerId(String recordingId, int maxBytes) {
+        try {
+            if (!validRecordingId(recordingId)) return null;
+            RecordingsIndex.RecordingRef ref = RecordingsIndex.getInstance().resolveById(recordingId);
+            if (ref == null) return null;
+            File videoFile = ref.file();
+            if (!indexPathAllowed(videoFile) || ereignisVonAussen(videoFile.getPath())) return null;
+            if (!videoFile.isFile() || !videoFile.canRead()) return null;
+            File bild = null;
+            if (ref.heroThumbnail != null && !ref.heroThumbnail.isEmpty()) {
+                bild = findRequestedMediaFile(ref.heroThumbnail,
+                        new File(videoFile.getParentFile(), ref.heroThumbnail).getAbsolutePath(), false);
+            }
+            if (bild == null) {
+                File cacheDir = new File(getThumbnailCacheDir());
+                if (!cacheDir.exists()) cacheDir.mkdirs();
+                File cache = new File(cacheDir, recordingId + ".jpg");
+                if (!(cache.isFile() && cache.length() > 0)) {
+                    byte[] data = generateThumbnail(videoFile);
+                    if (data == null) return null;
+                    try (FileOutputStream o = new FileOutputStream(cache)) { o.write(data); }
+                }
+                bild = cache;
+            }
+            long n = bild.length();
+            if (n <= 0 || n > maxBytes) return null;
+            byte[] b = new byte[(int) n];
+            try (java.io.FileInputStream in = new java.io.FileInputStream(bild)) {
+                int off = 0, r;
+                while (off < b.length && (r = in.read(b, off, b.length - off)) > 0) off += r;
+                return off == b.length ? b : null;
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static void sendThumbnailGenerating(OutputStream out) throws Exception {
         String headers = "HTTP/1.1 202 Accepted\r\n"
                 + "Content-Type: application/json\r\n"

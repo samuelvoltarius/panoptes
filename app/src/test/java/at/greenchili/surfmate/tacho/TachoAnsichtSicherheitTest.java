@@ -272,7 +272,7 @@ public class TachoAnsichtSicherheitTest {
     public void fuenfDesignsUndEinRendererFuerAnsichtUndVorschau() throws IOException {
         // 0.1.42 (T2): die fünf bleiben vorn, dahinter die 15 Galerie-Designs
         assertEquals(List.of("klar", "sport", "nacht", "horizont", "route"), TachoAnsicht.DESIGNS.subList(0, 5));
-        assertEquals(22, TachoAnsicht.DESIGNS.size());
+        assertEquals(35, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi
         String js = TachoFaehigkeitTest.lies(JS);
         assertTrue(js.contains("var DESIGNS = ['klar', 'sport', 'nacht', 'horizont', 'route'];"));
         // 0.1.38: Die Web-Auswahl „Was zeigt der Tacho?“ liegt unter Apps & Display → Display (display.html).

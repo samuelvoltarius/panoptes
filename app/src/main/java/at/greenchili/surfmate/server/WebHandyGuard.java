@@ -37,6 +37,7 @@ public final class WebHandyGuard {
             "/api/appupdate", "/api/update/",
             "/api/handy/",
             "/api/dateien",   // Dateien Handy ↔ Auto: nur mit Recht „dateien“ der Kopplung dahinter (dateienErlaubt)
+            "/api/apk",   // 0.1.43.30 Apps installieren: Hochladen/Lesen/Verwerfen nur mit Recht „apps_installieren“ (apkErlaubt)
             "/api/display",   // 0.1.37 Hintergrundbild und Display-Sperre: nur am Auto oder mit vollem Login
             "/api/apps/verwaltung",   // 0.1.37 Apps deaktivieren/aktivieren: nur am Auto oder mit vollem Login
             "/api/tacho/navi/fahrt",   // 0.1.37 „auch beim Fahren“: nur am Auto oder mit vollem Login
@@ -50,6 +51,7 @@ public final class WebHandyGuard {
             "/api/tacho/auswahl",   // 0.1.37 „Was zeigt der Tacho?“: nur mit Recht „tacho“ der Kopplung (tachoErlaubt)
             "/api/launcher/v1/layout",   // 0.1.38 Launcher-Layout: nur mit Recht „launcher“ (launcherErlaubt)
             "/api/ha/geraete",   // 0.1.39 HA-Geräte (Namen, Räume privat): nur am Auto oder mit vollem Login
+            "/api/webcam",   // 0.1.43.30 USB-Webcam: lesen nur mit Recht „kamera“ (webcamErlaubt), Einspeisen nie
     };
 
     /** Seiten, die nur Sicherheits-Funktionen tragen. */
@@ -151,6 +153,15 @@ public final class WebHandyGuard {
         return p.equals("/api/tacho/auswahl");
     }
 
+    /**
+     * 0.1.43.30 Apps installieren: die Web-Sitzung darf nur lesen, hochladen und verwerfen, und nur mit Recht
+     * {@code apps_installieren} der Kopplung dahinter (Standard aus, nur das Display vergibt es). Schalter,
+     * Installieren, Abholen und Ergebnis bleiben zu – die gehen nur am Autobildschirm.
+     */
+    public static boolean apkErlaubt(String method, String pathOnly, boolean rechtApps) {
+        return rechtApps && ExternGuard.apkErlaubt(method, pathOnly);
+    }
+
     public static boolean dateienErlaubt(String pathOnly, boolean rechtDateien) {
         if (!rechtDateien || pathOnly == null) return false;
         String p = pathOnly;
@@ -164,6 +175,18 @@ public final class WebHandyGuard {
      * 0.1.38 Launcher-Layout: die Web-Sitzung darf die Layout-Pfade nur, wenn die Kopplung dahinter das Recht
      * {@code launcher} hat (Standard aus, nie automatisch). Genau die Pfade und Methoden des ExternGuard.
      */
+    /**
+     * 0.1.43.30 USB-Webcam: die Web-Sitzung darf Stand und Bild nur lesen, wenn die Kopplung dahinter das Recht
+     * {@code kamera} hat (wie Live-Bild und Clips). {@code /api/webcam/einspeisen} bleibt immer zu.
+     */
+    public static boolean webcamErlaubt(String method, String pathOnly, boolean rechtKamera) {
+        if (!rechtKamera || pathOnly == null || !"GET".equals(method)) return false;
+        String p = pathOnly;
+        int q = p.indexOf('?');
+        if (q >= 0) p = p.substring(0, q);
+        return p.equals(WebcamApiHandler.STATUS) || p.equals(WebcamApiHandler.BILD);
+    }
+
     public static boolean launcherErlaubt(String method, String pathOnly, boolean rechtLauncher) {
         return rechtLauncher && ExternGuard.launcherErlaubt(method, pathOnly, "handy");
     }

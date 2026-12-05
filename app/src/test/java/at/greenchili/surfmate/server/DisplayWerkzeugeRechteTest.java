@@ -160,13 +160,16 @@ public class DisplayWerkzeugeRechteTest {
         assertEquals(null, HintergrundRegel.grundNachher("a.webp", 100, webp));
         assertEquals("art", HintergrundRegel.grundNachher("a.png", 100, jpg));
         assertEquals("art", HintergrundRegel.grundNachher("a.jpg", 100, html));
-        assertEquals("art", HintergrundRegel.grundVorher("a.mp4", 100));
+        // 0.1.43.30: mp4 nur für den eigenen Live-Hintergrund, eigene Grenze (VideoHintergrundRegel)
+        assertEquals(null, HintergrundRegel.grundVorher("a.mp4", 100));
+        assertEquals("art", HintergrundRegel.grundNachher("a.mp4", 100, jpg));
+        assertEquals("art", HintergrundRegel.grundVorher("a.mov", 100));
         assertEquals("art", HintergrundRegel.grundVorher("a.svg", 100));
         assertEquals("art", HintergrundRegel.grundVorher("a.apk", 100));
         assertEquals("zu_gross", HintergrundRegel.grundVorher("a.jpg", 20L * 1024 * 1024 + 1));
         assertEquals(null, HintergrundRegel.grundVorher("a.jpg", 20L * 1024 * 1024));
         assertEquals("leer", HintergrundRegel.grundVorher("a.jpg", 0));
-        assertFalse("Video-Hintergrund nicht belegt", HintergrundRegel.VIDEO_BELEGT);
+        assertFalse("Video am Auto noch nicht gesehen – ehrlich", HintergrundRegel.VIDEO_AM_AUTO_GESEHEN);
     }
 
     @Test

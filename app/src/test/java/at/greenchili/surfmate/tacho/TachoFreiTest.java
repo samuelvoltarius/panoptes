@@ -275,13 +275,14 @@ public class TachoFreiTest {
         TachoEigen.Ergebnis v2 = TachoEigen.pruefenText(leer.toString());
         assertNotNull(v2);
         assertTrue(gleich(v2.eigen, leer));
-        assertNull(TachoEigen.pruefenText(new JSONObject(leer.toString()).put("version", 3).toString()));
+        assertNull(TachoEigen.pruefenText(new JSONObject(leer.toString()).put("version", 4).toString()));
         assertNull("Version als Text", TachoEigen.pruefenText(new JSONObject(leer.toString()).put("version", "2").toString()));
         assertEquals(40000, TachoEigen.MAX_ZEICHEN);
         assertTrue("Bild + 40 Elemente passen", TachoFrei.MAX_BILD + TachoFrei.MAX_ELEMENTE * 300 < TachoEigen.MAX_ZEICHEN);
-        // Seite: nur echte Dateien, Version 1 oder 2; Version 1 wird beim Laden in Elemente zerlegt
+        // Seite: nur echte Dateien, Version 1, 2 oder 3 (0.1.43.30); Version 1 wird beim Laden in Elemente zerlegt
         String ed = lies(EDITOR);
-        assertTrue(ed.contains("(o.version !== R.VERSION && o.version !== R.VERSION_FREI)) return null;"));
+        assertTrue(ed.contains("(o.version !== R.VERSION && !istFrei(o.version))) return null;"));
+        assertTrue(ed.contains("function istFrei(v) { return v === 2 || v === 3; }"));
         assertTrue(ed.contains("var z = T.zuElementen(g.eigen, 'eigen');"));
     }
 
@@ -300,7 +301,9 @@ public class TachoFreiTest {
         JSONObject d = faelle().getJSONObject(1).getJSONObject("aus");
         assertEquals(TachoEigen.stand(d), TachoEigen.stand(new JSONObject(d.toString())));
         assertFalse(TachoEigen.stand(d).equals(TachoEigen.stand(TachoEigen.standard())));
-        assertTrue(lies(JS).contains("if (dsg === EIGEN && d.eigen && d.eigen.version === E.VERSION_FREI) { zeichneFrei(c, w, h, d.eigen, d, jetzt); return; }"));
+        assertTrue(lies(JS).contains("if (dsg === EIGEN && d.eigen && frei(d.eigen)) { zeichneFrei(c, w, h, d.eigen, d, jetzt); return; }"));
+        // 0.1.43.30: Version 2 und 3 zeichnet der Renderer frei
+        assertTrue(lies(JS).contains("function frei(e) { return !!e && (e.version === E.VERSION_FREI || e.version === E.VERSION_V3); }"));
     }
 
     // ------------------------------------------------------------ Editor

@@ -408,6 +408,10 @@
         "label": "Verrouillage de l’écran",
         "note": "Quelqu’un a saisi plusieurs fois un PIN erroné sur l’écran verrouillé."
       },
+      "apps_apk": {
+        "label": "Installer des apps",
+        "note": "Une app a été envoyée à la voiture et attend une confirmation sur l'écran, ou une installation est terminée."
+      },
       "system_updates": {
         "label": "Mises à jour",
         "note": "Nouvelle version de Panoptes ou du launcher, et quand une mise à jour est terminée."
@@ -2073,7 +2077,8 @@
       "abschreckung": "Dissuasion",
       "stopp": "Le Gardien s'arrête quand …",
       "fahrt": "Trajet",
-      "aktionen": "Actions du véhicule"
+      "aktionen": "Actions du véhicule",
+      "webcam": "Webcam USB"
     },
     "surveillance": {
       "triggerMode": {
@@ -2519,6 +2524,19 @@
       "startbildschirm": {
         "title": "Panoptes Launcher comme écran d'accueil",
         "help": "Avec Home, vous arrivez alors sur le Panoptes Launcher au lieu de l'écran d'accueil BYD. Après l'activation, le launcher demande s'il doit rester. Si vous ne touchez pas Garder en 5 minutes, tout revient de lui-même. Retour possible à tout moment : bouton maison dans le launcher, cet interrupteur ou Telegram \"/startbildschirm original\". L'écran d'accueil BYD reste dans la voiture et n'est jamais supprimé."
+      }
+    },
+    "webcam": {
+      "aktiv": {
+        "title": "Webcam USB supplémentaire",
+        "help": "Si tu branches une webcam USB (UVC) sur l’écran central, Android demande une fois l’autorisation. Ensuite, tu vois son image dans « Caméras en direct » et, avec le droit « Caméra », aussi sur le téléphone. La webcam ne tourne que lorsque quelqu’un regarde. Sans webcam ou avec cet interrupteur désactivé, rien ne se passe. Désactivé par défaut."
+      },
+      "aufloesung": {
+        "title": "Webcam USB : taille de l’image",
+        "help": "Plus grand = plus net, mais plus de données sur le réseau mobile. Les images brutes sans JPEG sont limitées à 640×480.",
+        "niedrig": "Petite (jusqu’à 640×480)",
+        "mittel": "Moyenne (jusqu’à 1280×720)",
+        "hoch": "Grande (jusqu’à 1920×1080)"
       }
     },
     "kamera": {
@@ -3009,7 +3027,9 @@
     "grund_nur_fahrt": "Le gardien ne fonctionne que voiture allumée.",
     "grund_akku": "Arrêté pour protéger la batterie.",
     "grund_v12": "Arrêté pour protéger la petite batterie 12 V.",
-    "grund_lange_geparkt": "Arrêté après un long stationnement, pour économiser l’énergie."
+    "grund_lange_geparkt": "Arrêté après un long stationnement, pour économiser l’énergie.",
+    "abschreckung_einmal": "Dissuasion à l’écran activée une fois",
+    "abschreckung_n": "Dissuasion à l’écran activée {0} fois"
   },
   "selbstheilung": {
     "titel": "Panoptes a besoin de votre aide",
@@ -3041,6 +3061,13 @@
     "valet_falsch": "PIN erroné.",
     "valet_warten": "Veuillez patienter {s} secondes.",
     "valet_fehler": "Impossible pour le moment. Réessayez tout de suite.",
+    "valet_hilfe_passwort": "Pour déverrouiller, appuyez longuement puis saisissez le mot de passe.",
+    "valet_hilfe_muster": "Pour déverrouiller, appuyez longuement puis dessinez le schéma.",
+    "valet_passwort": "Mot de passe",
+    "valet_muster": "Dessinez le schéma",
+    "valet_falsch_passwort": "Mot de passe incorrect.",
+    "valet_falsch_muster": "Schéma incorrect.",
+    "valet_abbrechen": "Annuler",
     "valet_fehlversuche_titel": "Verrouillage de l’écran : PIN erroné",
     "valet_fehlversuche_text": "Un PIN erroné a été saisi {0} fois sur l’écran."
   },
@@ -3158,5 +3185,42 @@
   "klima_timer": {
     "hinweis": "La climatisation s’arrête d’elle-même à {0} (minuterie).",
     "rest": "Chauffe encore {0} min"
+  },
+  "apk": {
+    "meldung_neu_titel": "App en attente de confirmation",
+    "meldung_neu_text": "{0} {1} a été envoyé à la voiture. L'installation n'a lieu que si vous confirmez sur l'écran de la voiture.",
+    "meldung_ok_titel": "App installée",
+    "meldung_ok_text": "{0} {1} est installée.",
+    "meldung_nicht_titel": "App non installée",
+    "meldung_nicht_text": "{0} {1} n'a pas été installée ({2}).",
+    "recht_fehlt": "Droit « Installer des apps » manquant – seul l'écran de la voiture peut l'activer (Appareils couplés)."
+  },
+  "fernansicht": {
+    "wer_login": "Navigateur connecté",
+    "frage_titel": "Vue à distance",
+    "frage_text": "{0} veut voir tout l’écran et l’utiliser à l’arrêt. Autoriser ?",
+    "frage_erlauben": "Autoriser",
+    "frage_ablehnen": "Refuser",
+    "band_beenden": "Arrêter",
+    "band_text": "{0} voit cet écran",
+    "band_text_login": "Vue à distance : quelqu’un voit cet écran",
+    "recht_fehlt": "Droit « Vue à distance » manquant – à activer sur l’écran de la voiture sous Appareils couplés (téléphone du propriétaire uniquement).",
+    "unverschluesselt": "Vue à distance uniquement chiffrée via le pont Panoptes ou Tailscale.",
+    "am_display": "L’écran de la voiture n’a pas besoin de vue à distance.",
+    "kopplung": "Pas pour les services couplés.",
+    "belegt": "Quelqu’un d’autre regarde déjà.",
+    "fahrt": "Pendant la conduite : affichage seulement – utilisation possible quand la voiture est sur P.",
+    "display_fehlt": "La question n’a pas pu s’afficher sur l’écran de la voiture.",
+    "hinweis_fehlt": "L’avis ne peut pas s’afficher sur l’écran de la voiture – donc pas de vue à distance.",
+    "kein_bild": "Pas d’image – l’écran de la voiture est-il éteint ?",
+    "kein_eingabefeld": "Touche d’abord un champ de saisie, puis envoie le texte.",
+    "text_geht_nicht": "La saisie de texte nécessite le service d’accessibilité Panoptes activé.",
+    "abgelehnt": "Refusé sur l’écran de la voiture.",
+    "nicht_bestaetigt": "Pas confirmé à temps sur l’écran de la voiture.",
+    "am_display_beendet": "Arrêté sur l’écran de la voiture.",
+    "zeit_um": "Vue à distance arrêtée (temps écoulé). Redémarre-la.",
+    "recht_entzogen": "Vue à distance arrêtée : droit retiré.",
+    "nur_display": "Cela ne fonctionne que directement sur l’écran de la voiture.",
+    "beendet": "Vue à distance arrêtée."
   }
 }

@@ -127,6 +127,19 @@ public final class RueckkehrKarte {
         }
     }
 
+    /**
+     * 0.1.43.30: Text mit zweiter Zeile „Abschreckung lief n-mal“, wenn die Bildschirm-Abschreckung in der Parkphase lief
+     * (nur bei {@link Art#AUFNAHMEN}; Zahl aus {@code AbschreckungZaehler}, 0 = keine Zeile).
+     */
+    public String textMitAbschreckung(int abschreckungen) {
+        String t = text();
+        if (art != Art.AUFNAHMEN || abschreckungen <= 0) return t;
+        String z = abschreckungen == 1
+                ? Messages.text("rueckkehr.abschreckung_einmal", "Screen deterrent ran once")
+                : Messages.text("rueckkehr.abschreckung_n", "Screen deterrent ran {0} times", abschreckungen);
+        return t + "\n" + z;
+    }
+
     public static String knopfAnsehen() {
         return Messages.text("rueckkehr.ansehen", "Watch");
     }

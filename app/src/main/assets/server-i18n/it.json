@@ -408,6 +408,10 @@
         "label": "Blocco display",
         "note": "Qualcuno ha inserito più volte un PIN errato sul display bloccato."
       },
+      "apps_apk": {
+        "label": "Installa app",
+        "note": "Un'app è stata inviata all'auto e attende conferma sullo schermo, oppure un'installazione è terminata."
+      },
       "system_updates": {
         "label": "Aggiornamenti",
         "note": "Nuova versione di Panoptes o del launcher, e quando un aggiornamento è finito."
@@ -2073,7 +2077,8 @@
       "abschreckung": "Dissuasione",
       "stopp": "Il Guardiano si ferma quando …",
       "fahrt": "Viaggio",
-      "aktionen": "Azioni del veicolo"
+      "aktionen": "Azioni del veicolo",
+      "webcam": "Webcam USB"
     },
     "surveillance": {
       "triggerMode": {
@@ -2519,6 +2524,19 @@
       "startbildschirm": {
         "title": "Panoptes Launcher come schermata iniziale",
         "help": "Con Home si arriva poi al Panoptes Launcher invece che alla schermata iniziale BYD. Dopo l'attivazione il launcher chiede se deve restare. Se non tocchi Mantieni entro 5 minuti, tutto torna da solo. Si può tornare indietro in ogni momento: tasto casa nel launcher, questo interruttore o Telegram \"/startbildschirm original\". La schermata iniziale BYD resta nell'auto e non viene mai cancellata."
+      }
+    },
+    "webcam": {
+      "aktiv": {
+        "title": "Webcam USB aggiuntiva",
+        "help": "Se colleghi una webcam USB (UVC) al display centrale, Android chiede una volta il permesso. Poi vedi la sua immagine in «Telecamere dal vivo» e, con il permesso «Telecamera», anche sul telefono. La webcam funziona solo mentre qualcuno guarda. Senza webcam o con questo interruttore spento non succede nulla. Spento di default."
+      },
+      "aufloesung": {
+        "title": "Webcam USB: dimensione immagine",
+        "help": "Più grande = più nitida, ma più dati sulla rete mobile. Le immagini grezze senza JPEG sono limitate a 640×480.",
+        "niedrig": "Piccola (fino a 640×480)",
+        "mittel": "Media (fino a 1280×720)",
+        "hoch": "Grande (fino a 1920×1080)"
       }
     },
     "kamera": {
@@ -3009,7 +3027,9 @@
     "grund_nur_fahrt": "Il guardiano funziona solo ad auto accesa.",
     "grund_akku": "Fermato per proteggere la batteria.",
     "grund_v12": "Fermato per proteggere la piccola batteria 12 V.",
-    "grund_lange_geparkt": "Fermato dopo una lunga sosta, per risparmiare energia."
+    "grund_lange_geparkt": "Fermato dopo una lunga sosta, per risparmiare energia.",
+    "abschreckung_einmal": "Deterrente sullo schermo attivato una volta",
+    "abschreckung_n": "Deterrente sullo schermo attivato {0} volte"
   },
   "selbstheilung": {
     "titel": "Panoptes ha bisogno del tuo aiuto",
@@ -3041,6 +3061,13 @@
     "valet_falsch": "PIN errato.",
     "valet_warten": "Attendi {s} secondi.",
     "valet_fehler": "Non possibile ora. Riprova subito.",
+    "valet_hilfe_passwort": "Per sbloccare, tieni premuto e inserisci la password.",
+    "valet_hilfe_muster": "Per sbloccare, tieni premuto e disegna la sequenza.",
+    "valet_passwort": "Password",
+    "valet_muster": "Disegna la sequenza",
+    "valet_falsch_passwort": "Password errata.",
+    "valet_falsch_muster": "Sequenza errata.",
+    "valet_abbrechen": "Annulla",
     "valet_fehlversuche_titel": "Blocco display: PIN errato",
     "valet_fehlversuche_text": "Sul display è stato inserito {0} volte un PIN errato."
   },
@@ -3158,5 +3185,42 @@
   "klima_timer": {
     "hinweis": "Il clima si spegne da solo alle {0} (timer).",
     "rest": "Riscalda ancora {0} min"
+  },
+  "apk": {
+    "meldung_neu_titel": "App in attesa di conferma",
+    "meldung_neu_text": "{0} {1} è stato inviato all'auto. Viene installato solo se confermi sullo schermo dell'auto.",
+    "meldung_ok_titel": "App installata",
+    "meldung_ok_text": "{0} {1} è installata.",
+    "meldung_nicht_titel": "App non installata",
+    "meldung_nicht_text": "{0} {1} non è stata installata ({2}).",
+    "recht_fehlt": "Manca il permesso «Installa app» – solo lo schermo dell'auto può attivarlo (Dispositivi associati)."
+  },
+  "fernansicht": {
+    "wer_login": "Browser connesso",
+    "frage_titel": "Vista remota",
+    "frage_text": "{0} vuole vedere l’intero schermo e usarlo da fermo. Consentire?",
+    "frage_erlauben": "Consenti",
+    "frage_ablehnen": "Rifiuta",
+    "band_beenden": "Termina",
+    "band_text": "{0} sta vedendo questo schermo",
+    "band_text_login": "Vista remota: qualcuno vede questo schermo",
+    "recht_fehlt": "Manca il permesso “Vista remota” – attivalo sullo schermo dell’auto in Dispositivi associati (solo telefono del proprietario).",
+    "unverschluesselt": "Vista remota solo cifrata tramite il ponte Panoptes o Tailscale.",
+    "am_display": "Lo schermo dell’auto non ha bisogno della vista remota.",
+    "kopplung": "Non per i servizi associati.",
+    "belegt": "Qualcun altro sta già guardando.",
+    "fahrt": "Durante la guida solo visione – puoi usarlo quando l’auto è in P.",
+    "display_fehlt": "La richiesta non è stata mostrata sullo schermo dell’auto.",
+    "hinweis_fehlt": "L’avviso sullo schermo dell’auto non si può mostrare – quindi niente vista remota.",
+    "kein_bild": "Nessuna immagine – lo schermo dell’auto è spento?",
+    "kein_eingabefeld": "Tocca prima un campo di testo, poi invia il testo.",
+    "text_geht_nicht": "L’inserimento di testo richiede il servizio di accessibilità Panoptes attivo.",
+    "abgelehnt": "Rifiutato sullo schermo dell’auto.",
+    "nicht_bestaetigt": "Non confermato in tempo sullo schermo dell’auto.",
+    "am_display_beendet": "Terminato sullo schermo dell’auto.",
+    "zeit_um": "Vista remota terminata (tempo scaduto). Riavviala.",
+    "recht_entzogen": "Vista remota terminata: permesso revocato.",
+    "nur_display": "Funziona solo direttamente sullo schermo dell’auto.",
+    "beendet": "Vista remota terminata."
   }
 }

@@ -27,6 +27,14 @@ import java.util.regex.Pattern;
  * Ohne Ton. Beim Gang-Wechsel sofort weg (Kern und Ansicht prüfen beide).
  *
  * <p>Alles ab Werk aus. Die Regeln unten sind rein und im Unit-Test belegt; {@link #schritt} wendet sie an.
+ *
+ * <p><b>0.1.43.30 Mittelbildschirm</b> ({@code TachoMitteActivity}, z. B. Dolphin Surf, dessen Fahrerdisplay Android nicht
+ * erreicht): Mit dem eigenen Schalter {@link #K_MITTE} (ab Werk aus, Einschalten nur im Stand) zeigt auch die Mitte-Ansicht
+ * die Kamera, mit genau denselben Regeln ({@link #entscheide}) im freien Feld ihres Designs, Ziel {@code head_unit}
+ * (dieselbe native Ebene wie der Kern-Seitenblick am Infotainment, also nichts, was BYD dort nicht selbst auch zeigt).
+ * Nie Video in der Mitte. Laeuft die Tacho-Projektion aufs Fahrerdisplay, gehoert die Kamera ihr und die Mitte zeigt nichts
+ * ({@link #mitteDarf}). Ausgeblendet wird je Ziel nur das eigene Bild ({@link #anwenden}); das Ende-Signal der Mitte
+ * ({@code tachoMitteKameraEnde}) beruehrt die Projektion nicht.
  */
 public final class TachoKameraAnsicht {
 
@@ -37,7 +45,10 @@ public final class TachoKameraAnsicht {
     static final long OHNE_TAKT_MS = 1500L;
 
     static final String K_KAMERA = "kameraAn", K_HECK = "kameraHeck", K_HECK_OHNE_BYD = "kameraHeckOhneByd",
-            K_SEITE = "kameraSeite", K_RUNDUM = "kameraRundum", K_VIDEO = "videoAn", K_VIDEO_ID = "videoId";
+            K_SEITE = "kameraSeite", K_RUNDUM = "kameraRundum", K_VIDEO = "videoAn", K_VIDEO_ID = "videoId",
+            K_MITTE = "kameraMitte";
+    /** camview-Ziele: Fahrerdisplay (Projektion) bzw. Infotainment/Mittelbildschirm (Mitte-Ansicht). */
+    static final String ZIEL_KOMBI = "cluster", ZIEL_MITTE = "head_unit";
     private static final Pattern ID = Pattern.compile("^[a-fA-F0-9]{32}$");
 
     private TachoKameraAnsicht() {}
@@ -47,23 +58,31 @@ public final class TachoKameraAnsicht {
     /** Gespeicherte Wahl; alles ab Werk aus. */
     public static final class Wahl {
         public final boolean kamera, heck, heckOhneByd, seite, rundum, video;
+        /** 0.1.43.30: Kamera auch in der Mitte-Ansicht (ab Werk aus). */
+        public final boolean mitte;
         public final String videoId;
 
         Wahl(boolean kamera, boolean heck, boolean heckOhneByd, boolean seite, boolean rundum, boolean video, String videoId) {
+            this(kamera, heck, heckOhneByd, seite, rundum, video, videoId, false);
+        }
+
+        Wahl(boolean kamera, boolean heck, boolean heckOhneByd, boolean seite, boolean rundum, boolean video, String videoId,
+             boolean mitte) {
             this.kamera = kamera; this.heck = heck; this.heckOhneByd = heckOhneByd; this.seite = seite;
-            this.rundum = rundum; this.video = video; this.videoId = gueltigeId(videoId);
+            this.rundum = rundum; this.video = video; this.videoId = gueltigeId(videoId); this.mitte = mitte;
         }
 
         static Wahl aus(JSONObject s) {
             if (s == null) s = new JSONObject();
             return new Wahl(s.optBoolean(K_KAMERA, false), s.optBoolean(K_HECK, false), s.optBoolean(K_HECK_OHNE_BYD, false),
                     s.optBoolean(K_SEITE, false), s.optBoolean(K_RUNDUM, false), s.optBoolean(K_VIDEO, false),
-                    s.optString(K_VIDEO_ID, ""));
+                    s.optString(K_VIDEO_ID, ""), s.optBoolean(K_MITTE, false));
         }
 
         public JSONObject json() throws Exception {
             return new JSONObject().put(K_KAMERA, kamera).put(K_HECK, heck).put(K_HECK_OHNE_BYD, heckOhneByd)
-                    .put(K_SEITE, seite).put(K_RUNDUM, rundum).put(K_VIDEO, video).put(K_VIDEO_ID, videoId);
+                    .put(K_SEITE, seite).put(K_RUNDUM, rundum).put(K_VIDEO, video).put(K_VIDEO_ID, videoId)
+                    .put(K_MITTE, mitte);
         }
     }
 
@@ -83,8 +102,8 @@ public final class TachoKameraAnsicht {
         if (in == null) return "leer";
         Wahl alt = wahl();
         Map<String, Object> w = new HashMap<>();
-        String[] schalter = {K_KAMERA, K_HECK, K_HECK_OHNE_BYD, K_SEITE, K_RUNDUM, K_VIDEO};
-        boolean[] vorher = {alt.kamera, alt.heck, alt.heckOhneByd, alt.seite, alt.rundum, alt.video};
+        String[] schalter = {K_KAMERA, K_HECK, K_HECK_OHNE_BYD, K_SEITE, K_RUNDUM, K_VIDEO, K_MITTE};
+        boolean[] vorher = {alt.kamera, alt.heck, alt.heckOhneByd, alt.seite, alt.rundum, alt.video, alt.mitte};
         for (int i = 0; i < schalter.length; i++) {
             if (!in.has(schalter[i])) continue;
             boolean neu = in.optBoolean(schalter[i], false);
@@ -147,6 +166,14 @@ public final class TachoKameraAnsicht {
         return KEINE;
     }
 
+    /**
+     * 0.1.43.30: Darf die Mitte-Ansicht ueberhaupt eine Kamera zeigen? Nur mit eigenem Schalter und nur, solange keine
+     * Tacho-Projektion aufs Fahrerdisplay laeuft (die hat Vorrang, eine Kamera-Ebene fuer beide gibt es nicht).
+     */
+    static boolean mitteDarf(Wahl w, boolean projektionAktiv) {
+        return w != null && w.kamera && w.mitte && !projektionAktiv;
+    }
+
     /** Video nur in P, bei 0 km/h, mit Stand laut DrivingSafetyGuard, gewählter Aufnahme und ohne Kamerabild. */
     static boolean videoErlaubt(Wahl w, String gang, double kmh, String guardGrund, String kamera) {
         return w != null && w.video && !w.videoId.isEmpty() && "P".equals(gang)
@@ -180,8 +207,10 @@ public final class TachoKameraAnsicht {
 
     private static final Object SPERRE = new Object();
     private static String gezeigt = KEINE;
+    /** camview-Ziel des gezeigten Bilds ({@link #ZIEL_KOMBI}/{@link #ZIEL_MITTE}), leer = keins. */
+    private static String gezeigtZiel = "";
     private static String letzteSeite = KEINE;
-    private static long letzteSeiteMs = 0, letzterTaktMs = 0;
+    private static long letzteSeiteMs = 0, letzterTaktMs = 0, letzterMitteTaktMs = 0;
     private static java.util.concurrent.ScheduledExecutorService waechter;
 
     /**
@@ -195,40 +224,86 @@ public final class TachoKameraAnsicht {
         String ziel;
         synchronized (SPERRE) {
             letzterTaktMs = jetzt;
-            String roh = blinkerSeite(gepackterBlinker());
-            if (!KEINE.equals(roh)) { letzteSeite = roh; letzteSeiteMs = jetzt; }
-            String seite = mitNachlauf(roh, letzteSeite, letzteSeiteMs, jetzt);
+            String seite = seiteJetzt(jetzt);
             ziel = aktiv && feld != null ? entscheide(w, gang, seite, bydHatKamera(), kernSeitenblick(), guard) : KEINE;
-            anwenden(ziel, feld);
+            anwenden(ziel, feld, ZIEL_KOMBI);
         }
         if (aktiv && w.kamera) starteWaechter();
         boolean video = aktiv && feld != null && videoErlaubt(w, gang, kmh, guard, ziel);
         return new JSONObject().put("kamera", ziel).put("video", video).put("videoId", video ? w.videoId : "");
     }
 
-    /** Ansicht beendet oder pausiert: eigenes Kamerabild sofort weg. */
+    /**
+     * 0.1.43.30: Takt der Mitte-Ansicht (Mittelbildschirm). Gleiche Regeln wie {@link #schritt}, Ziel {@link #ZIEL_MITTE},
+     * nie Video. Laeuft die Projektion aufs Fahrerdisplay ({@code projektionAktiv}), bleibt die Kamera dort unberuehrt.
+     */
+    static JSONObject schrittMitte(boolean projektionAktiv, String gang, int[] feld) throws Exception {
+        Wahl w = wahl();
+        long jetzt = System.currentTimeMillis();
+        String ziel = KEINE;
+        boolean darf = mitteDarf(w, projektionAktiv);
+        synchronized (SPERRE) {
+            letzterMitteTaktMs = jetzt;
+            String seite = seiteJetzt(jetzt);
+            if (darf && feld != null) ziel = entscheide(w, gang, seite, bydHatKamera(), kernSeitenblick(), guardGrund());
+            // Projektion aktiv: deren Bild nie anfassen; sonst nur das eigene Mitte-Bild steuern.
+            if (!projektionAktiv) anwenden(ziel, feld, ZIEL_MITTE);
+        }
+        if (darf) starteWaechter();
+        return new JSONObject().put("kamera", ziel).put("video", false).put("videoId", "");
+    }
+
+    /** Blinker lesen und Nachlauf anwenden (unter {@link #SPERRE}). */
+    private static String seiteJetzt(long jetzt) {
+        String roh = blinkerSeite(gepackterBlinker());
+        if (!KEINE.equals(roh)) { letzteSeite = roh; letzteSeiteMs = jetzt; }
+        return mitNachlauf(roh, letzteSeite, letzteSeiteMs, jetzt);
+    }
+
+    /** Ansicht beendet oder pausiert: eigenes Kamerabild sofort weg (sicherheitshalber jedes Tacho-Bild). */
     public static void ende() {
-        synchronized (SPERRE) { anwenden(KEINE, null); }
+        synchronized (SPERRE) {
+            if (!KEINE.equals(gezeigt)) anwenden(KEINE, null, gezeigtZiel);
+        }
+    }
+
+    /** 0.1.43.30: Mitte-Ansicht beendet/verdeckt: nur ein Bild am Mittelbildschirm weg, die Projektion bleibt. */
+    public static void endeMitte() {
+        synchronized (SPERRE) { anwenden(KEINE, null, ZIEL_MITTE); }
     }
 
     private static String gezeigtFeld = "";
 
-    private static void anwenden(String ziel, int[] feld) {
+    /**
+     * Anwenden fuer ein Ziel. Ausgeblendet wird nur, was der Tacho selbst an genau diesem Ziel zeigt; ein Wechsel des
+     * Ziels zeigt das Bild neu (camview hat eine Ebene, die neue Lage ersetzt die alte).
+     */
+    private static void anwenden(String ziel, int[] feld, String target) {
         String geo = feld == null ? "" : feld[0] + "/" + feld[1] + "/" + feld[2] + "/" + feld[3];
-        if (ziel.equals(gezeigt) && (KEINE.equals(ziel) || geo.equals(gezeigtFeld))) return;
         if (KEINE.equals(ziel)) {
-            // Nur ausblenden, was der Tacho selbst gezeigt hat.
-            if (!KEINE.equals(gezeigt)) camview("POST", "/api/camview/hide?persist=0");
-        } else {
-            camview("POST", showPfad(ziel, feld));
+            if (KEINE.equals(gezeigt) || !target.equals(gezeigtZiel)) return;
+            camview("POST", "/api/camview/hide?persist=0");
+            gezeigt = KEINE;
+            gezeigtZiel = "";
+            gezeigtFeld = "";
+            return;
         }
+        if (ziel.equals(gezeigt) && target.equals(gezeigtZiel) && geo.equals(gezeigtFeld)) return;
+        camview("POST", showPfad(ziel, feld, target));
         gezeigt = ziel;
-        gezeigtFeld = KEINE.equals(ziel) ? "" : geo;
+        gezeigtZiel = target;
+        gezeigtFeld = geo;
     }
 
     /** Show-Aufruf: Kamera, Fahrerdisplay, genau das freie Feld, ohne Auto-Ausblenden (der Tacho blendet selbst aus). */
     static String showPfad(String ziel, int[] feld) {
-        return "/api/camview/show?cam=" + cam(ziel) + "&target=cluster&geometry="
+        return showPfad(ziel, feld, ZIEL_KOMBI);
+    }
+
+    /** Wie oben, mit camview-Ziel ({@link #ZIEL_KOMBI} oder {@link #ZIEL_MITTE}, alles andere = Fahrerdisplay). */
+    static String showPfad(String ziel, int[] feld, String target) {
+        String t = ZIEL_MITTE.equals(target) ? ZIEL_MITTE : ZIEL_KOMBI;
+        return "/api/camview/show?cam=" + cam(ziel) + "&target=" + t + "&geometry="
                 + feld[0] + "/" + feld[1] + "/" + feld[2] + "/" + feld[3] + "&persist=0&autoHide=0";
     }
 
@@ -239,6 +314,12 @@ public final class TachoKameraAnsicht {
         } catch (Throwable ignored) { }
     }
 
+    /** Ohne Takt des Ziels, das gerade ein Bild hat, {@link #OHNE_TAKT_MS} lang → Bild weg (fail-closed). */
+    static boolean taktFehlt(String target, long jetzt, long kombiTakt, long mitteTakt) {
+        long t = ZIEL_MITTE.equals(target) ? mitteTakt : kombiTakt;
+        return jetzt - t > OHNE_TAKT_MS;
+    }
+
     private static synchronized void starteWaechter() {
         if (waechter != null) return;
         waechter = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
@@ -246,7 +327,9 @@ public final class TachoKameraAnsicht {
         });
         waechter.scheduleWithFixedDelay(() -> {
             synchronized (SPERRE) {
-                if (!KEINE.equals(gezeigt) && System.currentTimeMillis() - letzterTaktMs > OHNE_TAKT_MS) anwenden(KEINE, null);
+                if (!KEINE.equals(gezeigt)
+                        && taktFehlt(gezeigtZiel, System.currentTimeMillis(), letzterTaktMs, letzterMitteTaktMs))
+                    anwenden(KEINE, null, gezeigtZiel);
             }
         }, 500, 500, java.util.concurrent.TimeUnit.MILLISECONDS);
     }

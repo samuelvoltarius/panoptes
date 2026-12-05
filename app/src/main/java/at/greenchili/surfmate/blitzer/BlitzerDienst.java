@@ -42,6 +42,8 @@ public final class BlitzerDienst {
     private static volatile BlitzerDienst instance;
 
     private final BlitzerWarner warner = new BlitzerWarner();
+    /** 0.1.43.30: Entfernung zum zuletzt gewarnten Blitzer fuer den Tacho (nur waehrend der Warnung). */
+    private final BlitzerTacho tacho = new BlitzerTacho();
     private final Map<String, List<BlitzerWarner.Blitzer>> daten = new HashMap<>();
     private final Map<String, Long> geholt = new HashMap<>();
     private ScheduledExecutorService exec;
@@ -64,6 +66,22 @@ public final class BlitzerDienst {
             }
         }, 30, TAKT_MS / 1000, TimeUnit.SECONDS);
         instance = d;
+    }
+
+    /**
+     * 0.1.43.30 (Navi im Tacho): aktueller Blitzer-Hinweis {meter, limit?} fuer die Tacho-Ansicht oder null. Nur waehrend
+     * einer Warnung des Dienstes (gleiche Regeln: Standard aus, nur AT), nur lesend.
+     */
+    public static JSONObject tachoHinweis(long now) {
+        BlitzerDienst d = instance;
+        if (d == null || !speedcam().optBoolean("enabled", false)) return null;
+        try {
+            at.greenchili.surfmate.monitor.GpsMonitor g = at.greenchili.surfmate.monitor.GpsMonitor.getInstance();
+            double kurs = g.getSpeed() * 3.6 >= BlitzerWarner.AB_KMH ? g.getHeading() : Double.NaN;
+            return d.tacho.hinweis(now, g.getLatitude(), g.getLongitude(), kurs, g.getLastUpdate());
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     // ---------------------------------------------------------------- Testschalter (nur Login)
@@ -124,6 +142,7 @@ public final class BlitzerDienst {
         }
         BlitzerWarner.Warnung w = warner.pruefe(now, lat, lon, g.getHeading(), g.getSpeed() * 3.6, test, alle);
         if (w == null) return;
+        tacho.gewarnt(w, w.meter, now);
         String titel = at.greenchili.surfmate.server.Messages.get("notifications.blitzer_titel", w.meter);
         String zeile = w.blitzer.maxspeed > 0
                 ? at.greenchili.surfmate.server.Messages.get("notifications.blitzer_tempo", w.blitzer.maxspeed) : "";

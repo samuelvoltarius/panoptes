@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Panoptes</string>
+    <!-- 0.1.43.30 Live-Hintergrund -->
+    <string name="video_hintergrund_name">Panoptes-Video</string>
+    <string name="video_hintergrund_beschreibung">Kurze Videoschleife von Panoptes. Läuft nur, wenn das Auto steht.</string>
     <!-- Accessibility Service -->
     <string name="accessibility_service_description">Hält Panoptes im Hintergrund wach, damit es dein Auto im Blick behält. Es liest den Bildschirm nicht und bedient nichts.</string>
     <!-- Recording Mode Labels -->

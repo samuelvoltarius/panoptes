@@ -416,6 +416,8 @@ public class SystemApiHandler {
         try {
             c = new JSONObject(c.toString());
             c.put("bruecke", new JSONObject().put("innen", 2).put("live", true).put("medienKanal", true));
+            // 0.1.43.30 Handy-App komplett: LIVE mit Kamerawahl (0–4) und Innenraum-Ton (BrueckeTon)
+            c.getJSONObject("bruecke").put("kamera", 1).put("ton", 1);
             // 0.1.26 Klima-Sollwert als Stufe 1–17: Cockpit/Handy senden „stufe“ nur, wenn sie das hier sehen.
             // anzeige: „stufe“ nur bei belegten Modellen (Dolphin Surf), sonst „grad“ wie bisher
             c.put("klima", new JSONObject().put("stufe", 1)
@@ -432,7 +434,8 @@ public class SystemApiHandler {
         // Ob das Handy sie nutzen darf, entscheidet weiter das Recht der Kopplung (Auto prüft jede Anfrage).
         try {
             c.put("handyAktionen", new JSONObject().put("komfort", 1).put("fenster", 1).put("kofferraum", 1)
-                    .put("ladegrenze", 1).put("statistik", 1));
+                    .put("ladegrenze", 1).put("statistik", 1)
+                    .put("fensterAlle", 1));   // 0.1.43.30: fenster:"alle" mit auf/zu/spalt
             int[] b = HandyApiHandler.umgebungLadegrenze();
             Boolean geht = null;
             try {

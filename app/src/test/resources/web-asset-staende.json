@@ -31,6 +31,10 @@
   "sha256": "8cfb1342a2c44a82bce0acc308ec979115dc736259828a00448e9ab878c3c7dc",
   "v": "6"
  },
+ "apk-installieren.js": {
+  "sha256": "7ef163bdc68366f1bc880ceb183bdfece05133c3bdc0aed7df9e05b8bff6ab28",
+  "v": "1"
+ },
  "app-collapse.css": {
   "sha256": "4b5fca31f11751d1df40f9bdaae4feca34824660926f84cd91eb8b6138e339bf",
   "v": "pn3"
@@ -44,8 +48,8 @@
   "v": "pn11"
  },
  "app-shell.js": {
-  "sha256": "ad44d1cd79673b26ea55dfdebaae0c1d85745613f20c1d1895939a538d90955c",
-  "v": "pn43"
+  "sha256": "c1c699a36a7b5d5abe4ac2a9fb85b2d99e623de7228bcd645cc440e4a961fe64",
+  "v": "pn44"
  },
  "app-tabs.css": {
   "sha256": "27e60dceef92b7966fbf30e9dd95fb1d274b597dd77bfd015911446f7591d081",
@@ -156,8 +160,8 @@
   "v": "pn2"
  },
  "display-werkzeuge.js": {
-  "sha256": "ff4bb30858240581d3c984c42077bec5c3a95556b9f54fb8d59c726ef46a0a96",
-  "v": "1"
+  "sha256": "9796ee8368e47cec33c9eea4629219d46a7167cdbe7bb66fc999daad0c7f9ff4",
+  "v": "2"
  },
  "einrichtung-web.js": {
   "sha256": "a3f93fcddad987126deb245fce0599594df29c4ce7b1f66333c6c8c1b33909e8",
@@ -178,6 +182,10 @@
  "events.js": {
   "sha256": "158442de146a39648291a4753365b3b43b77b3e0307a597d1e3f1381c56dc9b2",
   "v": "zurueck14d"
+ },
+ "fahrt-clips.js": {
+  "sha256": "0cd56e77c71f21c316aafd7872bdd2f6139612fdfbe0a1d17c58c43af2dbfc5e",
+  "v": "1"
  },
  "fahrt-statistik.js": {
   "sha256": "42b87a45cc6874066bbdf5a6f0f304ed710005473b242f216b3dfc13b9c90cb6",
@@ -242,6 +250,10 @@
  "ladeverlust-hinweis.js": {
   "sha256": "6ac8fd6dd3b9241766f7c287b19fdae8b489f8bde21a0fa0ee2225c1d190a944",
   "v": "2"
+ },
+ "launcher-buehne.js": {
+  "sha256": "5e062577725efffd0434f91eec9d089dc66e151d0c697a4f31cf44637c88cd7f",
+  "v": "1"
  },
  "launcher-karte.js": {
   "sha256": "c894085aae8cc61b9bbc38ac8f3f611010813f9469313a1d89a31ef6770366eb",
@@ -308,8 +320,8 @@
   "v": "index2"
  },
  "recording.js": {
-  "sha256": "8b089bd007d8f8c2019fcae356ac44903ded43b3a31d11d2398410b4762895ed",
-  "v": "budget18"
+  "sha256": "7057744c3c5b5f7144b93d102e1289a46e0cb0871a09f8fab1693aae6b00c435",
+  "v": "budget19"
  },
  "reinigung.js": {
   "sha256": "27439a86a9ac32b34297134ff4c21997d1bc2e394c89d7ef6ad10fc548ff1d4b",
@@ -372,8 +384,8 @@
   "v": "pn16"
  },
  "surveillance.js": {
-  "sha256": "3b6b4ab1f92dbf993c635da5ee0fc01942d4af794bb3b867976e708ce3cf32fa",
-  "v": "survtoggle14"
+  "sha256": "8b44c22e03a6f5172dde0cab2857a1cc48720d989befcb7224387c4880e00272",
+  "v": "survtoggle15"
  },
  "system-overview.js": {
   "sha256": "07fcee6d3fe3285836ca1ada4cfe35bb5f847669f477adb04e151ac425466e4b",
@@ -384,36 +396,36 @@
   "v": "5"
  },
  "tacho-ansichten.js": {
-  "sha256": "bd9c318245557b68ca4d4a2b4cdcf4e3e226a970309ae75f7aaeb3834f16e258",
-  "v": "1"
+  "sha256": "0711185d721b4f1bcd90909ffd34f4e4bfdaea349ddb63f47729d1768cbf1c78",
+  "v": "2"
  },
  "tacho-appwahl.js": {
   "sha256": "183f0a332dae81365beba7036591ecf82ea93e12f32821df257b9adbde218185",
   "v": "5"
  },
  "tacho-ausbau.js": {
-  "sha256": "dec2b3b9449f8716931649b56c441e0a228f5b4a90b81cb496eea9db636b02e3",
-  "v": "1"
+  "sha256": "4fddc386b90920bd403192d2f7a18de8dc29aa41d1418dbbaaa4d52ea0d4879f",
+  "v": "2"
  },
  "tacho-auswahl.js": {
   "sha256": "0efe099dfa572b4c341e674052e48eb6be1ae72a26c5dc62609c080b64f5a519",
   "v": "3"
  },
  "tacho-designs.js": {
-  "sha256": "43e609d1cfa23ace190afcb2e022498c11baf8848a2a05fbfbd0217c7ef1739b",
-  "v": "10"
+  "sha256": "38adfd252ceaa6368beba06f7a41ddcf80e5c5e5831e80e0731f8d1b20b76b9a",
+  "v": "16"
  },
  "tacho-faehigkeit.js": {
   "sha256": "4aed9949959cfa3620128cf9883eac5be178453b30c63a2928f5e79f8a78c3dc",
   "v": "3"
  },
  "tacho-galerie.js": {
-  "sha256": "db8b3c67ff6c1d6233c83fde45a869f3571cca3ca215eff5272b6d1e8768f8b0",
-  "v": "4"
+  "sha256": "e96938d0292c121ee29922769e4dafc93d78f42a49dfd0b13159a46ba099b9d0",
+  "v": "5"
  },
  "tacho-gestalten.js": {
-  "sha256": "2a876bbe41b74191d98a31aca4f98035041eb5f6f7b2878e6fe3cefb773f7631",
-  "v": "8"
+  "sha256": "c8c2f2c56d72d4ccc206bb502711b4efda0a4aba7b444c5a57f9d706e708b44b",
+  "v": "13"
  },
  "tacho-groesse.js": {
   "sha256": "db3605029ced4a9d4e0bd199bf27f22d19843903e14a9e0a867fa4c3567438ae",
@@ -422,6 +434,14 @@
  "tacho-sicht.js": {
   "sha256": "84a06c5d75ec185260ab8b9d6ad815a43aa27701d94e09d80aee492443f48cf7",
   "v": "2"
+ },
+ "tacho-teilen.js": {
+  "sha256": "308364e16a6df24cb4a76ae3b9c2eb2bac6e2acb892396cc2da4fff066579570",
+  "v": "1"
+ },
+ "tacho-vorlagen.js": {
+  "sha256": "ee47b912c2de32f35fc3f1358a41258302fc6c000b1dbb15737c8f1d45bef756",
+  "v": "4"
  },
  "theme.js": {
   "sha256": "0e0e39f8baa957875cc4b1a97f5fd0fe157c418fb54977caf37472ea55c971b7",
@@ -432,8 +452,8 @@
   "v": "12"
  },
  "trips.js": {
-  "sha256": "1794e9c2f7f8efa0c33a4a176fdb5db934bf8e22925c41294c7a3a7d3a81133b",
-  "v": "panoptes10"
+  "sha256": "3309638137d71aabc7e206b1047664747b3b847e06084189b53a6550ef066c5b",
+  "v": "panoptes11"
  },
  "ts-https.js": {
   "sha256": "da73861a8fb40bf6469626cc6714a33fbe0855a81045b1b2d4670c77ea36ce2a",
@@ -450,6 +470,10 @@
  "waechter-zustand.js": {
   "sha256": "b4aefa196b59f0885021555045de2ab4291c2b42a9ec1debf9feb1f556b98fdd",
   "v": "2"
+ },
+ "webcam-live.js": {
+  "sha256": "d92583ae17c8de11bc536df3e67b4ee9ba75dd57d38238883e33199a79cb8772",
+  "v": "1"
  },
  "wireguard.js": {
   "sha256": "c448ed4ad39b8de9cce2605a2e1e8ab5d5d64b2501ab431960174956b190d813",

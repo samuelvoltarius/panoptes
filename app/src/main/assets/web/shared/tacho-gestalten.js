@@ -7,10 +7,13 @@
  *   GET  /api/tacho/eigen                 → { eigen, standard, gespeichert, imStand }
  *   PUT  /api/tacho/eigen {eigen, waehlen} → { ok, eigen, warnungen }   (nur im Stand, Kern prüft)
  *   POST /api/tacho/eigen/pruefen {text}  → { ok, eigen, warnungen }   (Datei-Import, speichert nichts)
+ *   POST /api/tacho/eigen/link {link}     → { ok, eigen, warnungen, quelle } | { ok:false, grund }   (0.1.43.30 Galerie,
+ *                                           strenger geprüft, speichert nichts; Hilfen in tacho-teilen.js)
  *
  * Regeln (Erlaubnislisten, Tempo genau einmal und groß genug, Kontrast je Element, nichts außerhalb, kein Blinken)
  * kommen aus PanoptesTacho.pruefeFrei (tacho-designs.js) und gelten im Kern noch einmal (TachoFrei.java).
- * Datei: format panoptes-tacho-design, version 2; Version 1 (feste Plätze) bleibt ladbar.
+ * Datei: format panoptes-tacho-design, version 2 (ab 0.1.43.30 version 3, sobald ein neues Element vorkommt); Version 1
+ * (feste Plätze) bleibt ladbar.
  * ES5 (WebView 74 am Auto). Große Griffe und Knöpfe (REGEL 50+).
  *
  *   <div id="tachoGestalten"></div>  → Knopf „Tacho gestalten“, der Editor klappt darunter auf
@@ -62,14 +65,19 @@
             // 0.1.43.9 (T2) App-Fenster
             app_einmal: t('tacho_gestalten.warn_app_einmal', 'Es gibt nur ein App-Fenster. Das zweite wurde weggelassen.'),
             app_groesse: t('tacho_gestalten.warn_app_groesse', 'Das App-Fenster war zu klein und wurde vergrößert.'),
-            app_tempo: t('tacho_gestalten.warn_app_tempo', 'Das App-Fenster darf die Geschwindigkeit nicht verdecken. Es wurde weggelassen.')
+            app_tempo: t('tacho_gestalten.warn_app_tempo', 'Das App-Fenster darf die Geschwindigkeit nicht verdecken. Es wurde weggelassen.'),
+            // 0.1.43.30 (Format v3) Kamera-Feld und Beschriftungen
+            kamera_einmal: t('tacho_gestalten.warn_kamera_einmal', 'Es gibt nur ein Kamera-Feld. Das zweite wurde weggelassen.'),
+            kamera_groesse: t('tacho_gestalten.warn_kamera_groesse', 'Das Kamera-Feld war zu klein und wurde vergrößert.'),
+            kamera_tempo: t('tacho_gestalten.warn_kamera_tempo', 'Das Kamera-Feld darf die Geschwindigkeit nicht verdecken. Es wurde weggelassen.'),
+            text_zu_viele: t('tacho_gestalten.warn_text_zu_viele', 'Höchstens 20 Beschriftungen. Die übrigen wurden weggelassen.')
         };
         return m[w] || '';
     }
 
     function wertName(a) {
         var f = { tempo: 'Geschwindigkeit', akku: 'Akku %', reichweite: 'Reichweite', leistung: 'Leistung (kW)',
-            aussen: 'Außentemperatur', kmstand: 'km-Stand' };
+            aussen: 'Außentemperatur', kmstand: 'km-Stand', akkutemp: 'Akku-Temperatur' };
         return t('tacho_gestalten.a_' + a, f[a] || a);
     }
 
@@ -94,13 +102,41 @@
         ['n_verbrauch', 'Verbrauch', { typ: 'verbrauch', b: 280, h: 170, art: 'beide' }],
         ['n_limit', 'Tempolimit', { typ: 'limit', b: 130, h: 130 }],
         ['n_medien', 'Läuft gerade', { typ: 'medien', b: 420, h: 120 }],
+        // 0.1.43.30 (Format v3): neue Elemente; ein Design mit einem davon wird als Version 3 gespeichert
+        ['n_akkutemp', 'Akku-Temperatur', { typ: 'zahl', wert: 'akkutemp', b: 180, h: 60 }],
+        ['n_segmente', 'Segment-Balken', { typ: 'segmente', wert: 'akku', anzahl: 12, richtung: 'waagrecht', luecke: 25, b: 360, h: 40 }],
+        ['n_leds', 'Leuchtpunkte', { typ: 'leds', wert: 'leistung', anzahl: 7, richtung: 'senkrecht', b: 40, h: 260 }],
+        ['n_symbol', 'Symbol', { typ: 'symbol', zeichen: 'akku', form: 'kachel', rahmen: 2, b: 90, h: 90 }],
+        ['n_text', 'Beschriftung', { typ: 'text', wort: 'akku', ausrichtung: 'links', b: 200, h: 40 }],
+        ['n_modus', 'Fahrmodus', { typ: 'modus', b: 180, h: 50 }],
+        ['n_kamera', 'Kamera-Feld', { typ: 'kamera', b: 360, h: 203, rahmen: 4, akzent: '#35D0E6' }],
+        // 0.1.43.30 (Navi im Tacho): Pfeil, Entfernung, Straße (Panoptes oder Google Maps/Waze) und Blitzer-Hinweis
+        ['n_naviinfo', 'Navi', { typ: 'naviinfo', b: 460, h: 170, ausrichtung: 'links' }],
+        ['n_blitzer', 'Blitzer', { typ: 'blitzer', b: 300, h: 100 }],
+        // 0.1.43.30: Wächter-Meldung nach dem Parken
+        ['n_waechter', 'Wächter', { typ: 'waechter', b: 420, h: 140 }],
         ['n_ring', 'Ring', { typ: 'ring', b: 200, h: 200, dicke: 6 }],
         ['n_linie', 'Linie', { typ: 'linie', b: 400, h: 10, dicke: 4 }],
         ['n_flaeche', 'Fläche', { typ: 'flaeche', b: 300, h: 200, ecken: 20, farbe: '#1B2A3A' }],
         ['n_verlauf', 'Verlauf', { typ: 'verlauf', b: 400, h: 200, farbe: '#0E1620', farbe2: '#1B2A3A', richtung: 'waagrecht' }]
     ];
+    /** 0.1.43.30: feste Wörter einer Beschriftung (kein freier Text), Anzeige in der Sprache des Geräts. */
+    function wortName(w) {
+        var f = { akku: 'Akku', reichweite: 'Reichweite', leistung: 'Leistung', verbrauch: 'Verbrauch', tempo: 'Tempo', limit: 'Limit',
+            gang: 'Gang', uhr: 'Uhr', aussen: 'Außen', akkutemp: 'Akku-Temp.', reifendruck: 'Reifendruck', kmstand: 'km-Stand', navi: 'Navi',
+            medien: 'Medien', laden: 'Laden', rekuperation: 'Rekuperation', fahrmodus: 'Fahrmodus' };
+        return t('tacho_gestalten.' + 'w_' + w, f[w] || w);
+    }
+    function symbolName(z) {
+        var f = { akku: 'Akku', akkutemp: 'Akku-Temperatur', thermometer: 'Thermometer', blitz: 'Blitz', blatt: 'Blatt', stecker: 'Stecker',
+            reifen: 'Reifen', tacho: 'Tacho', uhr: 'Uhr', navi: 'Navi', musik: 'Musik', auto: 'Auto', gang: 'Gang', limit: 'Limit' };
+        return t('tacho_gestalten.' + 'sy_' + z, f[z] || z);
+    }
+    /** 0.1.43.30: Version 2 oder 3 = freier Editor. */
+    function istFrei(v) { return v === 2 || v === 3; }
     function typName(x) {
         if (x.typ === 'zahl' || x.typ === 'rund' || x.typ === 'balken') return wertName(x.wert);
+        if (x.typ === 'text') return t('tacho_gestalten.n_text', 'Beschriftung') + ': ' + wortName(x.wort);
         for (var i = 0; i < NEU.length; i++) if (NEU[i][2].typ === x.typ) return t('tacho_gestalten.' + NEU[i][0], NEU[i][1]);
         return x.typ;
     }
@@ -256,7 +292,16 @@
         editor.appendChild(reiheD);
         editor.appendChild(el('p', NOTIZ, t('tacho_gestalten.datei_info_frei',
             'Die Datei enthält nur Elemente, Farben und höchstens ein kleines Hintergrundbild, keine Orte, Pfade oder Zugangsdaten.')));
-        var meld = el('div', 'font-size:16px;line-height:1.5;margin-top:8px;min-height:24px;');
+        // ---- 0.1.43.30 Teilen und aus der Galerie laden (tacho-teilen.js, Kern TachoTeilen)
+        editor.appendChild(el('div', TITEL, t('tacho_gestalten.teilen_titel', 'Teilen')));
+        var reiheT = el('div', '');
+        reiheT.appendChild(knopf(t('tacho_gestalten.teilen', 'Design teilen'), function () { teilen(); }));
+        reiheT.appendChild(knopf(t('tacho_gestalten.galerie_laden', 'Design aus Galerie laden'), function () { galerieLaden(''); }));
+        editor.appendChild(reiheT);
+        var teilBox = el('div', 'margin-top:8px;');
+        teilBox.hidden = true;
+        editor.appendChild(teilBox);
+        var meld = el('div','font-size:16px;line-height:1.5;margin-top:8px;min-height:24px;');
         meld.id = 'tgMeldung';
         meld.setAttribute('aria-live', 'polite');
         editor.appendChild(meld);
@@ -285,7 +330,17 @@
 
         // ---- Elemente
         function lesbar(hg) { return T.kontrast('#FFFFFF', hg) >= T.kontrast('#000000', hg) ? '#FFFFFF' : '#000000'; }
-        function istTempo(x) { return x && x.wert === 'tempo'; }
+        // 0.1.43.30: Pflicht-Tempo ist nur Rundinstrument oder Zahl; Segmente/Leuchtpunkte mit Tempo sind Zusatz (wie TachoFrei.istTempo)
+        function istTempo(x) { return !!x && (x.typ === 'rund' || x.typ === 'zahl') && x.wert === 'tempo'; }
+        function ueberlapptE(a, b) { return a.x < b.x + b.b && b.x < a.x + a.b && a.y < b.y + b.h && b.y < a.y + a.h; }
+        /** Überdeckt das Element dieses Typs (app, kamera) die Geschwindigkeit? */
+        function ueberTempo(liste, typ) {
+            var a = null, i;
+            for (i = 0; i < liste.length; i++) if (liste[i].typ === typ) { a = liste[i]; break; }
+            if (!a) return false;
+            for (i = 0; i < liste.length; i++) if (istTempo(liste[i]) && ueberlapptE(a, liste[i])) return true;
+            return false;
+        }
 
         function hinzufuegen(v) {
             if (e.elemente.length >= R.MAX_ELEMENTE) { meldung(warnText('zu_viele'), true); return; }
@@ -296,17 +351,22 @@
             var x = kopie(v);
             x.x = Math.round((R.BREITE - x.b) / 2);
             x.y = Math.round((R.HOEHE - x.h) / 2);
-            if (x.typ === 'app') {
-                // 0.1.43.9 (T2): höchstens eins; nicht über die Geschwindigkeit legen (links, sonst rechts, sonst Mitte)
-                for (var a = 0; a < e.elemente.length; a++) if (e.elemente[a].typ === 'app') { meldung(warnText('app_einmal'), true); return; }
+            if (x.typ === 'app' || x.typ === 'kamera') {
+                // 0.1.43.9 (T2) / 0.1.43.30 Kamera: höchstens eins; nicht über die Geschwindigkeit legen (links, sonst rechts, sonst Mitte)
+                for (var a = 0; a < e.elemente.length; a++) if (e.elemente[a].typ === x.typ) { meldung(warnText(x.typ + '_einmal'), true); return; }
                 var probe = [20, R.BREITE - x.b - 20, x.x];
                 for (var q = 0; q < probe.length; q++) {
                     x.x = probe[q];
-                    if (!T.appUeberTempo({ elemente: e.elemente.concat([x]) })) break;
+                    if (!ueberTempo(e.elemente.concat([x]), x.typ)) break;
                 }
             }
+            if (x.typ === 'text') {
+                var texte = 0;
+                for (var ti = 0; ti < e.elemente.length; ti++) if (e.elemente[ti].typ === 'text') texte++;
+                if (texte >= (R.MAX_TEXT)) { meldung(warnText('text_zu_viele'), true); return; }
+            }
             if (!x.farbe) x.farbe = lesbar(e.hintergrund.farbe);
-            if (x.typ === 'rund' || x.typ === 'balken') x.akzent = GRUEN;
+            if (x.typ === 'rund' || x.typ === 'balken' || x.typ === 'segmente') x.akzent = GRUEN;
             e.elemente.push(T.elementPruefen(x, []));
             wahl = e.elemente.length - 1;
             allesZeigen();
@@ -360,7 +420,7 @@
         function aendern(feld, wert) {
             if (wahl < 0) return;
             var x = e.elemente[wahl];
-            if (feld === 'wert' && wert === 'tempo' && !istTempo(x)) {
+            if (feld === 'wert' && wert === 'tempo' && (x.typ === 'rund' || x.typ === 'zahl') && !istTempo(x)) {
                 meldung(t('tacho_gestalten.tempo_da', 'Die Geschwindigkeit gibt es schon. Sie darf nur einmal vorkommen.'), true);
                 allesZeigen();
                 return;
@@ -372,7 +432,8 @@
             }
             merken();
             x[feld] = wert;
-            if (feld === 'wert' && (x.typ === 'rund' || x.typ === 'balken')) { delete x.min; delete x.max; }
+            if (feld === 'wert' && (x.typ === 'rund' || x.typ === 'balken' || x.typ === 'segmente' || x.typ === 'leds')) { delete x.min; delete x.max; delete x.zone; }
+            if (wert === null) delete x[feld];   // 0.1.43.30: optionales Feld (zone, akzent2) wieder weg
             // Nur in Form bringen (Erlaubnislisten, Skala); die Farbe bleibt, der Kontrast steht darunter.
             e.elemente[wahl] = T.elementPruefen(x, []);
             einpassen(e.elemente[wahl]);
@@ -537,7 +598,7 @@
             if (appListe === null) { appListe = []; appDaten(); }
             panel.appendChild(el('p', NOTIZ, t('tacho_gestalten.app_info',
                 'Die gewählte App läuft als Fenster genau in diesem Kasten, dein Design bleibt drumherum. Beim Fahren nur Navi-Apps, alle anderen nur im Stand.')));
-            if (T.appUeberTempo(e)) {
+            if (ueberTempo(e.elemente, 'app')) {
                 var w = el('p', 'font-size:16px;font-weight:700;margin:6px 0;color:var(--status-danger, var(--status-error));', warnText('app_tempo'));
                 w.id = 'tgAppTempo';
                 panel.appendChild(w);
@@ -574,7 +635,94 @@
             farbWahl(panel, t('tacho_gestalten.app_rahmen_farbe', 'Farbe des Rahmens'), x.akzent, function (h) { aendern('akzent', h); });
         }
 
-        var SCHRIFT_N = { schmal: t('tacho_gestalten.s_schmal', 'Schmal'), normal: t('tacho_gestalten.s_normal', 'Normal'), breit: t('tacho_gestalten.s_breit', 'Breit') };
+        /** 0.1.43.30 (Format v3): Felder der neuen Elemente und der neuen Felder an rund. */
+        function v3Panel(x) {
+            var i, n;
+            if (x.typ === 'segmente' || x.typ === 'leds') {
+                var seg = x.typ === 'segmente';
+                schieber(panel, t('tacho_gestalten.anzahl', 'Anzahl'), seg ? 4 : 3, seg ? 40 : 12, 1,
+                    x.anzahl, function (v) { aendern('anzahl', v); });
+                if (seg) schieber(panel, t('tacho_gestalten.luecke', 'Lücke (%)'), 0, 60, 5, x.luecke, function (v) { aendern('luecke', v); });
+            }
+            if (x.typ === 'symbol') {
+                n = {};
+                for (i = 0; i < R.SYMBOLE.length; i++) n[R.SYMBOLE[i]] = symbolName(R.SYMBOLE[i]);
+                wahlKnoepfe(panel, t('tacho_gestalten.zeichen', 'Symbol'), R.SYMBOLE, x.zeichen, n, function (w) { aendern('zeichen', w); });
+                wahlKnoepfe(panel, t('tacho_gestalten.form', 'Form'), R.SYMBOL_FORMEN, x.form, { frei: t('tacho_gestalten.sf_frei', 'Ohne Rahmen'),
+                    kachel: t('tacho_gestalten.sf_kachel', 'Kachel'), kreis: t('tacho_gestalten.sf_kreis', 'Kreis') }, function (w) { aendern('form', w); });
+                if (x.form !== 'frei') {
+                    schieber(panel, t('tacho_gestalten.rahmen', 'Rahmen'), 0, 12, 1, x.rahmen, function (v) { aendern('rahmen', v); });
+                    farbWahl(panel, t('tacho_gestalten.f_rahmen', 'Rahmenfarbe'), x.akzent, function (h) { aendern('akzent', h); });
+                }
+            }
+            if (x.typ === 'text') {
+                panel.appendChild(el('p', NOTIZ, t('tacho_gestalten.text_hinweis', 'Nur feste Wörter, angezeigt in Großbuchstaben in der Sprache des Autos.')));
+                n = {};
+                for (i = 0; i < R.WOERTER.length; i++) n[R.WOERTER[i]] = wortName(R.WOERTER[i]);
+                wahlKnoepfe(panel, t('tacho_gestalten.wort', 'Wort'), R.WOERTER, x.wort, n, function (w) { aendern('wort', w); });
+            }
+            if (x.typ === 'modus') panel.appendChild(el('p', NOTIZ, t('tacho_gestalten.modus_hinweis',
+                'Zeigt den Fahrmodus (Eco, Normal, Sport, Schnee), wenn dein Auto ihn meldet, sonst „–“.')));
+            if (x.typ === 'kamera') {
+                panel.appendChild(el('p', NOTIZ, t('tacho_gestalten.kamera_hinweis',
+                    'Hier erscheint das Kamerabild (Seitenblick beim Blinken, Heck) statt der Leiste über das ganze Bild. Ein- und ausschalten unter „Kamera & Video im Tacho“.')));
+                if (ueberTempo(e.elemente, 'kamera')) {
+                    var w = el('p', 'font-size:16px;font-weight:700;margin:6px 0;color:var(--status-danger, var(--status-error));', warnText('kamera_tempo'));
+                    w.id = 'tgKameraTempo';
+                    panel.appendChild(w);
+                }
+                schieber(panel, t('tacho_gestalten.rahmen', 'Rahmen'), 0, R.KAMERA_MAX_RAHMEN, 1, x.rahmen, function (v) { aendern('rahmen', v); });
+                farbWahl(panel, t('tacho_gestalten.f_rahmen', 'Rahmenfarbe'), x.akzent, function (h) { aendern('akzent', h); });
+            }
+            if (x.typ === 'rund') {
+                titel(panel, t('tacho_gestalten.skala_mehr', 'Skala: Zahlen und Farbzone'));
+                wahlKnoepfe(panel, t('tacho_gestalten.zahlen', 'Zahlen an der Skala'), ['aus', 'an'], x.zahlen ? 'an' : 'aus',
+                    { aus: t('tacho_gestalten.aus', 'Aus'), an: t('tacho_gestalten.an', 'An') }, function (w) { aendern('zahlen', w === 'an' ? true : null); });
+                wahlKnoepfe(panel, t('tacho_gestalten.zone', 'Farbzone am Ende'), ['aus', 'an'], typeof x.zone === 'number' ? 'an' : 'aus',
+                    { aus: t('tacho_gestalten.aus', 'Aus'), an: t('tacho_gestalten.an', 'An') },
+                    function (w) { aendern('zone', w === 'an' ? Math.round(x.min + (x.max - x.min) * 0.8) : null); });
+                if (typeof x.zone === 'number') {
+                    zahlFeld(panel, t('tacho_gestalten.zone_ab', 'Zone ab'), x.zone, function (v) { aendern('zone', v); });
+                    farbWahl(panel, t('tacho_gestalten.f_zone', 'Farbe der Zone'), x.zonenfarbe, function (h) { aendern('zonenfarbe', h); });
+                }
+            }
+        }
+        /** Stil-Paket: Leuchten, Metall-Lünette, feine Striche, schräge Kachel, Auto beim Reifendruck (alles statisch). */
+        function stilPanel(x) {
+            if (!R.LEUCHT_TYPEN) return;
+            if (x.typ === 'rund') {
+                titel(panel, t('tacho_gestalten.stil_titel', 'Aussehen'));
+                wahlKnoepfe(panel, t('tacho_gestalten.stil_luenette', 'Lünette'), R.RUND_STILE, x.stil || 'flach',
+                    { flach: t('tacho_gestalten.stil_flach', 'Flach'), metall: t('tacho_gestalten.stil_metall', 'Metall') },
+                    function (w) { aendern('stil', w === 'metall' ? 'metall' : null); });
+                wahlKnoepfe(panel, t('tacho_gestalten.striche', 'Skalenstriche'), R.STRICHE, x.striche || 'normal',
+                    { normal: t('tacho_gestalten.striche_normal', 'Normal'), fein: t('tacho_gestalten.striche_fein', 'Fein') },
+                    function (w) { aendern('striche', w === 'fein' ? 'fein' : null); });
+            }
+            if (R.LEUCHT_TYPEN.indexOf(x.typ) >= 0)
+                schieber(panel, t('tacho_gestalten.leuchten', 'Leuchten'), 0, R.LEUCHTEN_MAX, 1, x.leuchten || 0,
+                    function (v) { aendern('leuchten', v > 0 ? v : null); });
+            if (x.typ === 'flaeche')
+                schieber(panel, t('tacho_gestalten.schraeg', 'Schräg (Grad)'), -R.SCHRAEG_MAX, R.SCHRAEG_MAX, 2, x.schraeg || 0,
+                    function (v) { aendern('schraeg', v !== 0 ? v : null); });
+            if (x.typ === 'reifen')
+                wahlKnoepfe(panel, t('tacho_gestalten.reifen_form', 'Darstellung'), R.REIFEN_FORMEN, x.form || 'zahlen',
+                    { zahlen: t('tacho_gestalten.reifen_zahlen', 'Nur Zahlen'), auto: t('tacho_gestalten.reifen_auto', 'Mit Auto') },
+                    function (w) { aendern('form', w === 'auto' ? 'auto' : null); });
+        }
+
+        /** Verlauf des Bogens bzw. der Segmente (akzent → akzent2); aus = einfarbig. */
+        function verlaufWahl(x) {
+            wahlKnoepfe(panel, t('tacho_gestalten.verlauf_titel', 'Farbverlauf'), ['aus', 'an'], x.akzent2 ? 'an' : 'aus',
+                { aus: t('tacho_gestalten.aus', 'Aus'), an: t('tacho_gestalten.an', 'An') },
+                function (w) { aendern('akzent2', w === 'an' ? '#FF4B3E' : null); });
+            if (x.akzent2) farbWahl(panel, t('tacho_gestalten.f_verlauf_ende', 'Farbe am Ende'), x.akzent2, function (h) { aendern('akzent2', h); });
+        }
+
+        var SCHRIFT_N = { schmal: t('tacho_gestalten.s_schmal', 'Schmal'), normal: t('tacho_gestalten.s_normal', 'Normal'), breit: t('tacho_gestalten.s_breit', 'Breit'),
+            sport: t('tacho_gestalten.s_sport', 'Sport') };
+        // Stil-Paket (Format v3): Schrift sport nur, wenn der Renderer sie kennt
+        var SCHRIFT_LISTE = R.SCHRIFTEN_FREI || R.SCHRIFTEN;
         var FORM_N = { nadel: t('tacho_gestalten.z_nadel', 'Nadel'), balken: t('tacho_gestalten.z_balken', 'Balken'), ring: t('tacho_gestalten.z_ring', 'Ring') };
         var RICHT_N = { waagrecht: t('tacho_gestalten.r_waagrecht', 'Waagrecht'), senkrecht: t('tacho_gestalten.r_senkrecht', 'Senkrecht') };
         var ART_N = { beide: t('tacho_gestalten.vb_beide', 'Fahrt und gleitend'), fahrt: t('tacho_gestalten.vb_fahrt', 'Nur Fahrt'),
@@ -598,14 +746,16 @@
                 kz.id = 'tgKontrast';
                 panel.appendChild(kz);
             }
-            if (x.typ === 'rund' || x.typ === 'zahl' || x.typ === 'balken') {
-                var werte = x.typ === 'rund' ? R.RUND_WERTE : x.typ === 'zahl' ? R.ZAHL_WERTE : R.BALKEN_WERTE, wn = {};
+            if (x.typ === 'rund' || x.typ === 'zahl' || x.typ === 'balken' || x.typ === 'segmente' || x.typ === 'leds') {
+                var werte = x.typ === 'rund' ? R.RUND_WERTE : x.typ === 'zahl' ? R.ZAHL_WERTE : x.typ === 'balken' ? R.BALKEN_WERTE
+                    : x.typ === 'segmente' ? R.SEGMENT_WERTE : R.LED_WERTE, wn = {};
                 werte.forEach(function (w) { wn[w] = wertName(w); });
                 wahlKnoepfe(panel, t('tacho_gestalten.wert', 'Zeigt'), werte, x.wert, wn, function (w) { aendern('wert', w); });
             }
             if (x.typ === 'rund') wahlKnoepfe(panel, t('tacho_gestalten.form', 'Form'), R.ZEIGERFORMEN, x.form, FORM_N, function (w) { aendern('form', w); });
-            if (x.typ === 'balken' || x.typ === 'verlauf') wahlKnoepfe(panel, t('tacho_gestalten.richtung', 'Richtung'), R.RICHTUNGEN, x.richtung, RICHT_N, function (w) { aendern('richtung', w); });
-            if (x.typ === 'rund' || x.typ === 'balken') {
+            if (x.typ === 'balken' || x.typ === 'verlauf' || x.typ === 'segmente' || x.typ === 'leds') wahlKnoepfe(panel, t('tacho_gestalten.richtung', 'Richtung'), R.RICHTUNGEN, x.richtung, RICHT_N, function (w) { aendern('richtung', w); });
+            v3Panel(x);
+            if (x.typ === 'rund' || x.typ === 'balken' || x.typ === 'segmente' || x.typ === 'leds') {
                 titel(panel, t('tacho_gestalten.skala', 'Skala'));
                 zahlFeld(panel, t('tacho_gestalten.min', 'von'), x.min, function (v) { aendern('min', v); });
                 zahlFeld(panel, t('tacho_gestalten.max', 'bis'), x.max, function (v) { aendern('max', v); });
@@ -624,15 +774,28 @@
                 schieber(panel, t('tacho_gestalten.rahmen', 'Rahmen'), 0, R.KARTE_MAX_RAHMEN, 1, x.rahmen, function (v) { aendern('rahmen', v); });
                 farbWahl(panel, t('tacho_gestalten.f_rahmen', 'Rahmenfarbe'), x.akzent, function (h) { aendern('akzent', h); });
             }
-            farbWahl(panel, x.typ === 'balken' ? t('tacho_gestalten.f_spur', 'Spur') : x.typ === 'karte' ? t('tacho_gestalten.f_route', 'Route und Auto')
+            farbWahl(panel, x.typ === 'balken' || x.typ === 'segmente' || x.typ === 'leds' ? t('tacho_gestalten.f_spur', 'Spur')
+                : x.typ === 'karte' ? t('tacho_gestalten.f_route', 'Route und Auto')
+                : x.typ === 'kamera' ? t('tacho_gestalten.f_kamerazeichen', 'Kamerazeichen')
                 : t('tacho_gestalten.farbe', 'Farbe'), x.farbe, function (h) { aendern('farbe', h); });
-            if (x.typ === 'rund' || x.typ === 'balken') farbWahl(panel, t('tacho_gestalten.f_zeiger', 'Zeiger und Balken'), x.akzent, function (h) { aendern('akzent', h); });
+            if (x.typ === 'rund' || x.typ === 'balken' || x.typ === 'segmente') farbWahl(panel, t('tacho_gestalten.f_zeiger', 'Zeiger und Balken'), x.akzent, function (h) { aendern('akzent', h); });
+            if (x.typ === 'leds') {
+                farbWahl(panel, t('tacho_gestalten.f_niedrig', 'Farbe unten (niedrig)'), x.akzent, function (h) { aendern('akzent', h); });
+                farbWahl(panel, t('tacho_gestalten.f_hoch', 'Farbe oben (hoch)'), x.akzent2, function (h) { aendern('akzent2', h); });
+            }
+            if (x.typ === 'rund' || x.typ === 'segmente') verlaufWahl(x);
             if (x.typ === 'verlauf') farbWahl(panel, t('tacho_gestalten.farbe2', 'Zweite Farbe'), x.farbe2, function (h) { aendern('farbe2', h); });
-            if (x.schrift) wahlKnoepfe(panel, t('tacho_gestalten.schrift_titel', 'Schrift'), R.SCHRIFTEN, x.schrift, SCHRIFT_N, function (w) { aendern('schrift', w); });
+            if (x.schrift) wahlKnoepfe(panel, t('tacho_gestalten.schrift_titel', 'Schrift'), SCHRIFT_LISTE, x.schrift, SCHRIFT_N, function (w) { aendern('schrift', w); });
+            stilPanel(x);
             if (x.ausrichtung) wahlKnoepfe(panel, t('tacho_gestalten.ausrichtung', 'Ausrichtung'), R.AUSRICHTUNGEN, x.ausrichtung, AUS_N, function (w) { aendern('ausrichtung', w); });
             if (x.typ === 'verbrauch') wahlKnoepfe(panel, t('tacho_gestalten.vb_titel', 'Verbrauch zeigen'), R.VERBRAUCH_ARTEN, x.art, ART_N, function (w) { aendern('art', w); });
             if (x.typ === 'ring' || x.typ === 'linie') schieber(panel, t('tacho_gestalten.dicke', 'Dicke'), 1, 60, 1, x.dicke, function (v) { aendern('dicke', v); });
-            if (x.typ === 'flaeche') schieber(panel, t('tacho_gestalten.ecken', 'Runde Ecken (%)'), 0, 100, 5, x.ecken, function (v) { aendern('ecken', v); });
+            if (x.typ === 'flaeche') {
+                schieber(panel, t('tacho_gestalten.ecken', 'Runde Ecken (%)'), 0, 100, 5, x.ecken, function (v) { aendern('ecken', v); });
+                // 0.1.43.30 (v3): Kachel mit Rahmen
+                schieber(panel, t('tacho_gestalten.rahmen', 'Rahmen'), 0, 12, 1, x.rand || 0, function (v) { aendern('rand', v); });
+                if (x.rand > 0) farbWahl(panel, t('tacho_gestalten.f_rahmen', 'Rahmenfarbe'), x.randfarbe, function (h) { aendern('randfarbe', h); });
+            }
             if (x.typ === 'app') appPanel(x);
             titel(panel, t('tacho_gestalten.anordnen', 'Größe und Ebene'));
             var r = el('div', '');
@@ -655,6 +818,9 @@
                 { farbe: t('tacho_gestalten.hg_farbe', 'Eine Farbe'), verlauf: t('tacho_gestalten.hg_verlauf', 'Verlauf') },
                 function (w) { hgAendern('art', w); });
             farbWahl(hgPanel, t('tacho_gestalten.f_hintergrund', 'Hintergrund'), hg.farbe, function (h) { hgAendern('farbe', h); });
+            if (R.HG_FORMEN) wahlKnoepfe(hgPanel, t('tacho_gestalten.hg_form', 'Form'), R.HG_FORMEN, hg.form || 'rechteck',
+                { rechteck: t('tacho_gestalten.hg_rechteck', 'Rechteck'), kombi: t('tacho_gestalten.hg_kombi', 'Kombi-Instrument') },
+                function (w) { hgAendern('form', w === 'kombi' ? 'kombi' : null); });
             if (hg.art === 'verlauf') {
                 farbWahl(hgPanel, t('tacho_gestalten.farbe2', 'Zweite Farbe'), hg.farbe2, function (h) { hgAendern('farbe2', h); });
                 wahlKnoepfe(hgPanel, t('tacho_gestalten.richtung', 'Richtung'), R.RICHTUNGEN, hg.richtung, RICHT_N, function (w) { hgAendern('richtung', w); });
@@ -670,7 +836,7 @@
         }
         function hgAendern(feld, wert) {
             merken();
-            e.hintergrund[feld] = wert;
+            if (wert === null) delete e.hintergrund[feld]; else e.hintergrund[feld] = wert;
             allesZeigen();
         }
 
@@ -747,7 +913,7 @@
             api('PUT', '/api/tacho/eigen', { eigen: g.eigen, waehlen: waehlen }).then(function (x) {
                 if (x.status === 409) { stand.imStand = false; sperren(); return; }
                 if (!x.ok) { meldung(t('tacho_gestalten.fehler', 'Speichern hat nicht geklappt. Der Tacho ist unverändert.'), true); return; }
-                e = x.j.eigen && x.j.eigen.version === R.VERSION_FREI ? x.j.eigen : g.eigen;
+                e = x.j.eigen && istFrei(x.j.eigen.version) ? x.j.eigen : g.eigen;
                 if (wahl >= e.elemente.length) wahl = -1;
                 allesZeigen();
                 var w = warnungen(g.warnungen.concat(x.j.warnungen || []).filter(function (v, i, a) { return a.indexOf(v) === i; }));
@@ -776,7 +942,7 @@
         /** Version 1 (feste Plätze) wird beim Laden in Elemente zerlegt; Version 2 bleibt, wie sie ist. */
         function alsFrei(g) {
             if (!g || !g.eigen) return null;
-            if (g.eigen.version === R.VERSION_FREI) return { eigen: g.eigen, warnungen: g.warnungen || [] };
+            if (istFrei(g.eigen.version)) return { eigen: g.eigen, warnungen: g.warnungen || [] };
             var z = T.zuElementen(g.eigen, 'eigen');
             return { eigen: z.eigen, warnungen: (g.warnungen || []).concat(z.warnungen) };
         }
@@ -806,14 +972,157 @@
             r.readAsText(f);
         }
 
-        // Nur echte Tacho-Design-Dateien (Kennung und Version 1 oder 2), wie der Kern (TachoEigen.pruefenText).
+        // Nur echte Tacho-Design-Dateien (Kennung und Version 1, 2 oder 3), wie der Kern (TachoEigen.pruefenText).
         function lokal(text) {
             try {
                 if (text.length > R.MAX_ZEICHEN) return null;
                 var o = JSON.parse(text);
-                if (!o || typeof o !== 'object' || o.format !== R.FORMAT || (o.version !== R.VERSION && o.version !== R.VERSION_FREI)) return null;
+                if (!o || typeof o !== 'object' || o.format !== R.FORMAT || (o.version !== R.VERSION && !istFrei(o.version))) return null;
                 return T.pruefeEigen(o);
             } catch (x) { return null; }
+        }
+
+        // ---- 0.1.43.30 Teilen und Laden aus der Galerie
+        function grundText(g) {
+            var m = {
+                leer: t('tacho_gestalten.link_leer', 'Bitte einen Link oder Code aus der Tacho-Galerie eingeben.'),
+                zu_gross: t('tacho_gestalten.link_zu_gross', 'Das Design ist zu groß und wurde nicht geladen.'),
+                link_ungueltig: t('tacho_gestalten.link_ungueltig', 'Das ist kein Link oder Code aus der Tacho-Galerie.'),
+                kein_https: t('tacho_gestalten.link_kein_https', 'Nur sichere Links (https) werden geladen.'),
+                host_nicht_erlaubt: t('tacho_gestalten.link_host', 'Designs werden nur von der Panoptes-Tacho-Galerie geladen, nicht von anderen Seiten.'),
+                kein_design: t('tacho_gestalten.datei_ungueltig', 'Diese Datei ist kein Panoptes-Tacho-Design.'),
+                verboten: t('tacho_gestalten.link_verboten', 'Abgelehnt: Das Design enthält Skripte, Adressen oder andere nicht erlaubte Inhalte.'),
+                nicht_gefunden: t('tacho_gestalten.link_nicht_gefunden', 'Dieses Design gibt es in der Galerie nicht (mehr).'),
+                umleitung: t('tacho_gestalten.link_umleitung', 'Der Server wollte woanders hin umleiten. Aus Sicherheit nicht geladen.'),
+                server: t('tacho_gestalten.link_server', 'Die Galerie antwortet gerade nicht richtig. Später noch einmal versuchen.'),
+                netz: t('tacho_gestalten.link_netz', 'Keine Verbindung zur Galerie. Ist das Auto online?')
+            };
+            return m[g] || m.link_ungueltig;
+        }
+        var mini = null;
+        function miniStop() { if (mini && mini.stop) mini.stop(); mini = null; }
+        function teilTitel(text) {
+            miniStop();
+            teilBox.innerHTML = '';
+            teilBox.hidden = false;
+            teilBox.appendChild(el('div', 'font-size:16px;font-weight:700;margin:6px 0;', text));
+        }
+        function kopierFeld(text) {
+            var f = el('textarea', 'width:100%;min-height:72px;font-size:13px;word-break:break-all;box-sizing:border-box;');
+            f.readOnly = true;
+            f.value = text;
+            f.onfocus = function () { f.select(); };
+            teilBox.appendChild(f);
+            teilBox.appendChild(knopf(t('tacho_gestalten.link_kopieren', 'Link kopieren'), function () {
+                var ok = false;
+                try { f.focus(); f.select(); ok = document.execCommand && document.execCommand('copy'); } catch (x) { ok = false; }
+                if (!ok && navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text); ok = true; }
+                meldung(ok ? t('tacho_gestalten.link_kopiert', 'Link kopiert.') : t('tacho_gestalten.link_markieren', 'Link markiert. Jetzt mit „Kopieren“ übernehmen.'));
+            }));
+        }
+        function qr(text) {
+            if (typeof window.qrcode !== 'function') return false;
+            try {
+                var q = window.qrcode(0, 'M');
+                q.addData(text);
+                q.make();
+                var b = el('div', 'display:inline-block;background:#fff;padding:12px;border-radius:12px;margin:6px 0;max-width:100%;');
+                b.innerHTML = q.createSvgTag(4, 0);
+                teilBox.appendChild(b);
+                return true;
+            } catch (x) { return false; }
+        }
+        function teilen() {
+            var TT = window.PanoptesTachoTeilen;
+            var g = T.pruefeEigen(kopie(e));
+            if (!g || !TT) return;
+            exportieren();
+            teilTitel(t('tacho_gestalten.teilen', 'Design teilen'));
+            var l = TT.teilLink(g.eigen);
+            if (!l) {
+                teilBox.appendChild(el('p', NOTIZ, t('tacho_gestalten.teilen_zu_gross',
+                    'Für einen QR-Code ist dieses Design zu groß. Teile die gesicherte Datei panoptes-tacho-design.json.')));
+                return;
+            }
+            teilBox.appendChild(el('p', NOTIZ, t('tacho_gestalten.teilen_info',
+                'Die Datei ist gesichert. Dazu dieser QR-Code: Das Design steckt im Link selbst, es wird dafür nichts hochgeladen. Am anderen Auto unter „Design aus Galerie laden“ den Link einfügen.')));
+            if (l.ohneBild) teilBox.appendChild(el('p', NOTIZ + 'font-weight:700;', t('tacho_gestalten.teilen_ohne_bild',
+                'Im QR-Code fehlt das Hintergrundbild, sonst wäre er zu groß. Mit Bild: die Datei teilen.')));
+            qr(l.link);
+            kopierFeld(l.link);
+        }
+        function galerieLaden(vorgabe) {
+            var TT = window.PanoptesTachoTeilen;
+            if (!TT) return;
+            teilTitel(t('tacho_gestalten.galerie_laden', 'Design aus Galerie laden'));
+            teilBox.appendChild(el('p', NOTIZ, t('tacho_gestalten.galerie_info_kurz',
+                '1. Code von der Webseite eintippen (oder Link einfügen). 2. „Laden“ zeigt das Design in der Vorschau. 3. „Übernehmen“ – fertig (nur im Stand).')));
+            var feld = el('input', 'width:100%;min-height:52px;font-size:16px;padding:8px 10px;box-sizing:border-box;border-radius:10px;');
+            feld.type = 'text';
+            feld.setAttribute('autocomplete', 'off');
+            feld.setAttribute('aria-label', t('tacho_gestalten.galerie_feld', 'Link oder Code'));
+            feld.placeholder = 'TG-…  /  https://…';
+            feld.value = vorgabe || '';
+            teilBox.appendChild(feld);
+            var uebernehmen = el('div', '');
+            // Ein Tipp lädt: der Knopf nennt den Host, das Tippen ist die Zustimmung (der Server sieht nur die Internet-Adresse).
+            teilBox.appendChild(knopf(t('tacho_gestalten.galerie_pruefen', 'Laden'), function () {
+                uebernehmen.innerHTML = '';
+                var z = TT.ziel(feld.value);
+                if (z.grund) { meldung(grundText(z.grund), true); return; }
+                linkLaden(feld.value, z, uebernehmen);
+            }, 'border-color:' + GRUEN + ';'));
+            teilBox.appendChild(el('p', NOTIZ, t('tacho_gestalten.galerie_host',
+                'Ein Code lädt von {host}; der Server sieht dabei nur die Internet-Adresse des Autos. Ein geteilter Link braucht kein Netz.')
+                .replace('{host}', TT.ERLAUBTE_HOSTS[0])));
+            teilBox.appendChild(uebernehmen);
+            teilBox.appendChild(el('p', NOTIZ + 'margin-top:10px;', t('tacho_gestalten.galerie_qr',
+                'Galerie am Handy ansehen: diesen QR-Code scannen.')));
+            qr(TT.GALERIE_URL);
+            if (feld.scrollIntoView) feld.scrollIntoView();
+        }
+        function linkLaden(text, z, uebernehmen) {
+            var TT = window.PanoptesTachoTeilen;
+            api('POST', '/api/tacho/eigen/link', { link: text }).then(function (x) {
+                if (x.ok && x.j.eigen) return { eigen: x.j.eigen, warnungen: x.j.warnungen };
+                if (x.status === 400) return { grund: x.j.grund || 'kein_design' };
+                // Ohne Kern nur ein Link mit dem Design darin, mit derselben strengen Prüfung.
+                return z.art === 'link' && z.text ? lokalGeteilt(TT, z.text) : { grund: 'netz' };
+            }, function () { return z.art === 'link' && z.text ? lokalGeteilt(TT, z.text) : { grund: 'netz' }; }).then(function (g) {
+                var fr = g && !g.grund ? alsFrei(g) : null;
+                if (!fr) { meldung(grundText(g && g.grund), true); return; }
+                merken();
+                stand.geladen = true;   // das gespeicherte Design überschreibt das geladene nicht
+                e = kopie(fr.eigen);
+                wahl = -1;
+                allesZeigen();
+                var w = warnungen(fr.warnungen);
+                meldung(t('tacho_gestalten.link_ok', 'Design geladen. Erst „Speichern“ übernimmt es.') + (w ? ' ' + w : ''), !!w);
+                // Schritt 3: ein Tipp speichert und zeigt es am Tacho (speichern prüft Stand und Kern wie immer).
+                if (uebernehmen) {
+                    uebernehmen.innerHTML = '';
+                    miniStop();
+                    // Schritt 2: Vorschau direkt hier, damit man nicht nach oben muss.
+                    var rahmen = el('div', 'position:relative;width:100%;padding-top:45%;height:0;margin:8px 0;border-radius:10px;overflow:hidden;background:#000;');
+                    var c2 = el('canvas', 'position:absolute;left:0;top:0;width:100%;height:100%;');
+                    rahmen.appendChild(c2);
+                    uebernehmen.appendChild(rahmen);
+                    try {
+                        mini = T.create(c2, { design: T.EIGEN, eigen: e });
+                        var dd = T.demo(3);
+                        dd.design = T.EIGEN;
+                        mini.setze(dd);
+                    } catch (x) { mini = null; }
+                    uebernehmen.appendChild(knopf(t('tacho_gestalten.uebernehmen', 'Übernehmen und am Tacho zeigen'), function () { speichern(true); },
+                        'border-color:' + GRUEN + ';width:100%;'));
+                    if (rahmen.scrollIntoView) rahmen.scrollIntoView();
+                }
+            });
+        }
+        function lokalGeteilt(TT, text) {
+            var p = TT.pruefeGeteilt(text);
+            if (!p.ok) return { grund: p.grund };
+            return lokal(text) || { grund: 'kein_design' };
         }
 
         function laden() {
@@ -839,6 +1148,13 @@
                 if (editor.hidden) oeffnen.onclick();
                 vonDesign(d);
                 if (editor.scrollIntoView) editor.scrollIntoView();
+            },
+            // 0.1.43.30: Link oder Kennung aus der Galerie vorbelegen; geladen wird erst nach eigenem Tippen.
+            galerie: function (link) {
+                var erw = document.getElementById('tachoErweitert');
+                if (erw && !erw.open) erw.open = true;
+                if (editor.hidden) oeffnen.onclick();
+                galerieLaden(link || '');
             }
         };
 
@@ -874,6 +1190,9 @@
     function boot() {
         var box = document.getElementById('tachoGestalten');
         if (box && !box.childNodes.length) mount(box);
+        // 0.1.43.30: display.html?tachoDesign=… (z. B. vom Handy nach dem QR der Galerie) öffnet „Aus Galerie laden“ vorbelegt.
+        var vorgabe = window.PanoptesTachoTeilen && PanoptesTachoTeilen.ausAdresse(window.location);
+        if (vorgabe && window.PanoptesTachoGestalten) PanoptesTachoGestalten.galerie(vorgabe);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();

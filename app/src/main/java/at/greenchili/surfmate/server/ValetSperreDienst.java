@@ -94,9 +94,14 @@ public final class ValetSperreDienst {
         return regel;
     }
 
-    /** Einschalten. Gründe siehe {@link ValetRegel#anschalten}. */
+    /** Einschalten mit PIN. Gründe siehe {@link ValetRegel#anschalten}. */
     public synchronized String anschalten(String pin) {
-        String g = regel.anschalten(pin, lage.bewegungsGrund());
+        return anschalten(ValetRegel.ART_PIN, pin);
+    }
+
+    /** Einschalten mit PIN, Passwort oder Muster (0.1.43.30). Gründe siehe {@link ValetRegel#anschalten}. */
+    public synchronized String anschalten(String art, String code) {
+        String g = regel.anschalten(art, code, lage.bewegungsGrund());
         if (g == null) {
             BefehlsLog.ereignis("display.sperre", "an", null, null);
             starteTakt();
@@ -140,7 +145,7 @@ public final class ValetSperreDienst {
         letzte = l;
         try {
             overlay.senden(new JSONObject().put("command", "valet").put("zeigen", l.zeigen).put("aktiv", l.aktiv)
-                    .put("texte", texte()));
+                    .put("art", regel.art()).put("texte", texte()));
         } catch (Exception ignored) {
         }
         if (!l.aktiv) stoppeTakt();
@@ -151,6 +156,7 @@ public final class ValetSperreDienst {
         ValetRegel.Lage l = letzte;
         JSONObject j = new JSONObject();
         j.put("aktiv", regel.aktiv());
+        j.put("art", regel.art());
         j.put("sichtbar", l != null && l.zeigen);
         j.put("grund", l == null || l.grund == null ? JSONObject.NULL : l.grund);
         j.put("fehlversuche", regel.fehlversuche());
@@ -183,6 +189,16 @@ public final class ValetSperreDienst {
             t.put("falsch", Messages.text("display.valet_falsch", "Wrong PIN."));
             t.put("warten", Messages.text("display.valet_warten", "Please wait {s} seconds."));
             t.put("fehler", Messages.text("display.valet_fehler", "Not possible right now. Please try again."));
+            // 0.1.43.30 Passwort und Muster
+            t.put("hilfe_passwort", Messages.text("display.valet_hilfe_passwort",
+                    "To unlock, press and hold, then enter the password."));
+            t.put("hilfe_muster", Messages.text("display.valet_hilfe_muster",
+                    "To unlock, press and hold, then draw the pattern."));
+            t.put("passwort", Messages.text("display.valet_passwort", "Password"));
+            t.put("muster", Messages.text("display.valet_muster", "Draw the pattern"));
+            t.put("falsch_passwort", Messages.text("display.valet_falsch_passwort", "Wrong password."));
+            t.put("falsch_muster", Messages.text("display.valet_falsch_muster", "Wrong pattern."));
+            t.put("abbrechen", Messages.text("display.valet_abbrechen", "Cancel"));
         } catch (Exception ignored) {
         }
         return t;

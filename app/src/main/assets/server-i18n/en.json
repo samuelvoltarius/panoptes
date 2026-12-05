@@ -402,6 +402,10 @@
         "label": "Display lock",
         "note": "Someone entered a wrong PIN several times at the locked display."
       },
+      "apps_apk": {
+        "label": "Install apps",
+        "note": "An app was sent to the car and waits for confirmation at the car screen, or an installation finished."
+      },
       "system_updates": {
         "label": "Updates",
         "note": "New version of Panoptes or the launcher, and when an update is finished."
@@ -2067,7 +2071,8 @@
       "abschreckung": "Warn-off",
       "stopp": "Guardian stops when …",
       "fahrt": "Driving",
-      "aktionen": "Vehicle actions"
+      "aktionen": "Vehicle actions",
+      "webcam": "USB webcam"
     },
     "surveillance": {
       "triggerMode": {
@@ -2513,6 +2518,19 @@
       "startbildschirm": {
         "title": "Panoptes Launcher as home screen",
         "help": "Pressing Home then takes you to the Panoptes Launcher instead of the BYD home screen. After switching on, the launcher asks whether it should stay. If you do not tap Keep within 5 minutes, everything goes back by itself. You can go back at any time: the house button in the launcher, this switch, or Telegram \"/startbildschirm original\". The BYD home screen stays in the car and is never deleted."
+      }
+    },
+    "webcam": {
+      "aktiv": {
+        "title": "Additional USB webcam",
+        "help": "When you plug a USB webcam (UVC) into the centre display, Android asks once for permission. After that you see its picture under “Live cameras” and, with the “Camera” permission, on your phone too. The webcam only runs while someone is watching. Without a webcam, or with this switch off, nothing happens. Off by default."
+      },
+      "aufloesung": {
+        "title": "USB webcam: picture size",
+        "help": "Larger = sharper, but more data over the mobile network. Raw pictures without JPEG are limited to 640×480.",
+        "niedrig": "Small (up to 640×480)",
+        "mittel": "Medium (up to 1280×720)",
+        "hoch": "Large (up to 1920×1080)"
       }
     },
     "kamera": {
@@ -3003,7 +3021,9 @@
     "grund_nur_fahrt": "The guard only runs when the car is on.",
     "grund_akku": "Stopped to protect the battery.",
     "grund_v12": "Stopped to protect the small 12 V battery.",
-    "grund_lange_geparkt": "Stopped after a long time parked, to save power."
+    "grund_lange_geparkt": "Stopped after a long time parked, to save power.",
+    "abschreckung_einmal": "Screen deterrent ran once",
+    "abschreckung_n": "Screen deterrent ran {0} times"
   },
   "selbstheilung": {
     "titel": "Panoptes needs a moment of your help",
@@ -3035,6 +3055,13 @@
     "valet_falsch": "Wrong PIN.",
     "valet_warten": "Please wait {s} seconds.",
     "valet_fehler": "Not possible right now. Please try again.",
+    "valet_hilfe_passwort": "To unlock, press and hold, then enter the password.",
+    "valet_hilfe_muster": "To unlock, press and hold, then draw the pattern.",
+    "valet_passwort": "Password",
+    "valet_muster": "Draw the pattern",
+    "valet_falsch_passwort": "Wrong password.",
+    "valet_falsch_muster": "Wrong pattern.",
+    "valet_abbrechen": "Cancel",
     "valet_fehlversuche_titel": "Display lock: wrong PIN",
     "valet_fehlversuche_text": "Someone entered a wrong PIN {0} times at the display."
   },
@@ -3152,5 +3179,42 @@
   "klima_timer": {
     "hinweis": "Climate switches off by itself at {0} (timer).",
     "rest": "Heating for another {0} min"
+  },
+  "apk": {
+    "meldung_neu_titel": "App waiting for confirmation",
+    "meldung_neu_text": "{0} {1} was sent to the car. It is only installed if you confirm it at the car screen.",
+    "meldung_ok_titel": "App installed",
+    "meldung_ok_text": "{0} {1} is installed.",
+    "meldung_nicht_titel": "App not installed",
+    "meldung_nicht_text": "{0} {1} was not installed ({2}).",
+    "recht_fehlt": "App installing permission missing – only the car screen can switch it on (Paired devices)."
+  },
+  "fernansicht": {
+    "wer_login": "Signed-in browser",
+    "frage_titel": "Remote view",
+    "frage_text": "{0} wants to see the whole screen and use it while parked. Allow?",
+    "frage_erlauben": "Allow",
+    "frage_ablehnen": "Decline",
+    "band_beenden": "Stop",
+    "band_text": "{0} is viewing this screen",
+    "band_text_login": "Remote view: someone is viewing this screen",
+    "recht_fehlt": "Remote view permission missing – turn it on at the car screen under Paired devices (owner phone only).",
+    "unverschluesselt": "Remote view only encrypted via the Panoptes bridge or Tailscale.",
+    "am_display": "The car screen itself does not need remote view.",
+    "kopplung": "Not for paired services.",
+    "belegt": "Someone else is already watching.",
+    "fahrt": "View only while driving – you can use it when the car is in P.",
+    "display_fehlt": "The question could not be shown on the car screen.",
+    "hinweis_fehlt": "The notice on the car screen cannot be shown – so no remote view.",
+    "kein_bild": "No picture – is the car screen off?",
+    "kein_eingabefeld": "Tap an input field first, then send text.",
+    "text_geht_nicht": "Text input needs the Panoptes accessibility service to be on.",
+    "abgelehnt": "Declined on the car screen.",
+    "nicht_bestaetigt": "Not confirmed on the car screen in time.",
+    "am_display_beendet": "Stopped on the car screen.",
+    "zeit_um": "Remote view stopped (time is up). Please start again.",
+    "recht_entzogen": "Remote view stopped: permission removed.",
+    "nur_display": "This only works directly on the car screen.",
+    "beendet": "Remote view stopped."
   }
 }

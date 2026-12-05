@@ -14,7 +14,9 @@ import java.util.concurrent.TimeUnit;
  *   <li>„Nach der Zuendung zeigen“ ({@link TachoOptionen#mitteNachZuendung}, Standard aus) oeffnet sie
  *       {@link #ZUENDUNG_WARTE_MS} nach der ACC-an-Flanke, NUR am Mittelbildschirm (Display 0). Der ACC-Autostart
  *       fuers Fahrerdisplay bleibt wie bisher geregelt ({@code TACHO_MEHRFACH_APPS_ANALYSE.md}).</li>
- *   <li>Keine Kamera, kein Video, kein App-Fenster ({@link TachoAnsicht#daten} gibt sie fuer die Mitte nie heraus).</li>
+ *   <li>Kein Video, kein App-Fenster ({@link TachoAnsicht#daten} gibt sie fuer die Mitte nie heraus). Kamera seit
+ *       0.1.43.30 nur mit eigenem Schalter (ab Werk aus) und nur ohne laufende Projektion
+ *       ({@link TachoKameraAnsicht#schrittMitte}).</li>
  * </ul>
  * Start nur als {@code am start} auf Display 0 aus dem Kern (shell), nie ein Fahrzeugbefehl.
  */

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0A2238">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Panoptes">
+    <title data-i18n="fernansicht.titel">Fernansicht</title>
+    <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
+    <script src="../shared/theme.js?v=14"></script>
+    <script src="../shared/app-shell.js?v=pn44"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        .fa-body { max-width: 1100px; margin: 0 auto; }
+        .fa-karte {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .fa-label { display: block; font-size: 20px; font-weight: 600; margin: 0 0 10px; color: var(--text-primary); }
+        .fa-leise { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 8px 0 0; }
+        .fa-knopf {
+            width: 100%; min-height: 60px; border: 0; border-radius: 12px; cursor: pointer;
+            font: inherit; font-size: 19px; font-weight: 700;
+            color: #06202f; background: var(--brand-primary);
+        }
+        .fa-knopf:disabled { opacity: 0.5; cursor: default; }
+        .fa-knopf.rot { color: #fff; background: #C62828; }
+        .fa-reihe { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+        .fa-klein {
+            min-height: 48px; padding: 0 16px; border: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer;
+            font: inherit; font-size: 16px; font-weight: 600; color: var(--text-primary); background: var(--bg-hover);
+        }
+        .fa-klein:disabled { opacity: 0.5; cursor: default; }
+        .fa-klein.rot { color: #fff; background: #C62828; border-color: #C62828; }
+        .fa-feld {
+            flex: 1 1 220px; min-height: 48px; box-sizing: border-box; padding: 0 12px;
+            font: inherit; font-size: 17px; color: var(--text-primary); background: var(--bg-primary, transparent);
+            border: 1px solid var(--border-subtle); border-radius: 10px;
+        }
+        .fa-wahl { min-height: 48px; font: inherit; font-size: 16px; border-radius: 10px; padding: 0 10px;
+            color: var(--text-primary); background: var(--bg-hover); border: 1px solid var(--border-subtle); }
+        .fa-bild-rahmen { position: relative; background: #000; border-radius: 10px; overflow: hidden; line-height: 0; }
+        .fa-bild { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none;
+            -webkit-touch-callout: none; cursor: crosshair; min-height: 120px; }
+        .fa-bild.nur-sehen { cursor: default; }
+        .fa-hinweis { font-size: 17px; line-height: 1.5; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+            background: rgba(255, 170, 0, 0.18); color: var(--text-primary); }
+        .fa-hinweis:empty { display: none; }
+        .fa-meldung { font-size: 18px; line-height: 1.5; margin: 14px 0 0; }
+        .fa-meldung:empty { display: none; }
+        .fa-zahl { font-size: 14px; color: var(--text-secondary); margin-left: auto; }
+        .fa-schalter { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <div id="app-shell-mount"></div>
+        <main class="main-content">
+            <div class="mobile-header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+                <span style="font-weight:600;" data-i18n="fernansicht.titel">Fernansicht</span>
+                <div style="width:40px;"></div>
+            </div>
+            <header class="page-header">
+                <h1 class="page-title" data-i18n="fernansicht.titel">Fernansicht</h1>
+            </header>
+            <div class="page-body">
+                <div class="fa-body">
+                    <!-- Am Autobildschirm: läuft etwas, sofort beenden, Dauer-Erlaubnis -->
+                    <div class="fa-karte" id="faDisplay" hidden>
+                        <p class="fa-label" data-i18n="fernansicht.display_titel">Fernansicht dieses Bildschirms</p>
+                        <p style="font-size:18px;line-height:1.5;margin:0;" id="faDisplayStand"></p>
+                        <button class="fa-knopf rot" type="button" id="faDisplayEnde" style="margin-top:14px;" hidden data-i18n="fernansicht.beenden">Beenden</button>
+                        <div class="fa-schalter" style="margin-top:16px;">
+                            <span>
+                                <span style="font-size:18px;font-weight:600;" data-i18n="fernansicht.dauer_titel">Ohne Rückfrage erlauben</span>
+                                <span class="fa-leise" style="display:block;" data-i18n="fernansicht.dauer_info">Dein Handy mit Recht „Fernansicht“ startet dann ohne Bestätigung hier. Das Band oben mit „Beenden“ bleibt. Ab Werk aus.</span>
+                            </span>
+                            <span class="toggle-switch"><input type="checkbox" id="faDauer" aria-label="Ohne Rückfrage erlauben"><span class="toggle-slider"></span></span>
+                        </div>
+                    </div>
+
+                    <!-- Handy/PC -->
+                    <div class="fa-karte" id="faStartKarte" hidden>
+                        <p style="font-size:18px;line-height:1.5;margin:0;" data-i18n="fernansicht.intro">Sieh den ganzen Bildschirm im Auto – jede App – und bediene ihn, wenn das Auto steht.</p>
+                        <p class="fa-leise" data-i18n="fernansicht.intro2">Jeder Start wird am Autobildschirm bestätigt. Solange du zusiehst, steht dort oben ein Band mit „Beenden“. Jede Eingabe steht im Protokoll.</p>
+                        <button class="fa-knopf" type="button" id="faStart" style="margin-top:14px;" data-i18n="fernansicht.starten">Fernansicht starten</button>
+                    </div>
+
+                    <div class="fa-karte" id="faAnsicht" hidden>
+                        <div class="fa-bild-rahmen">
+                            <img class="fa-bild" id="faBild" alt="" draggable="false">
+                        </div>
+                        <p class="fa-hinweis" id="faHinweis" role="status"></p>
+                        <div class="fa-reihe">
+                            <button class="fa-klein" type="button" data-taste="zurueck" data-i18n="fernansicht.zurueck">Zurück</button>
+                            <button class="fa-klein" type="button" data-taste="start" data-i18n="fernansicht.start">Startseite</button>
+                            <button class="fa-klein" type="button" data-taste="uebersicht" data-i18n="fernansicht.uebersicht">Offene Apps</button>
+                            <select class="fa-wahl" id="faQualitaet" aria-label="Bildqualität">
+                                <option value="spar" data-i18n="fernansicht.q_spar">Sparsam</option>
+                                <option value="normal" selected data-i18n="fernansicht.q_normal">Normal</option>
+                                <option value="scharf" data-i18n="fernansicht.q_scharf">Scharf</option>
+                            </select>
+                            <span class="fa-zahl" id="faZahl"></span>
+                        </div>
+                        <div class="fa-reihe">
+                            <input class="fa-feld" id="faText" type="text" maxlength="200" autocomplete="off" data-i18n-placeholder="fernansicht.text_platzhalter" placeholder="Text ins gewählte Feld">
+                            <button class="fa-klein" type="button" id="faTextSenden" data-i18n="fernansicht.text_senden">Senden</button>
+                        </div>
+                        <p class="fa-leise" data-i18n="fernansicht.bedienen_info">Tippen = antippen, länger halten = gedrückt halten, ziehen = wischen.</p>
+                        <button class="fa-knopf rot" type="button" id="faEnde" style="margin-top:14px;" data-i18n="fernansicht.beenden">Beenden</button>
+                    </div>
+
+                    <p class="fa-meldung" id="faMeldung" role="status"></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/pwa-init.js?v=index2"></script>
+    <script src="../shared/core.js?v=pn6"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+
+        (function () {
+            'use strict';
+            var API = '/api/fernansicht';
+            var STUFEN = { spar: [640, 35, 700], normal: [960, 50, 350], scharf: [1280, 65, 250] };
+            var id = null, laeuft = false, bedienbar = false, bildTimer = null, statusTimer = null, altUrl = null;
+            function $(x) { return document.getElementById(x); }
+            function tx(key, fb) {
+                try {
+                    if (window.BYD && BYD.i18n && typeof BYD.i18n.t === 'function') {
+                        var v = BYD.i18n.t(key);
+                        if (v && v !== key) return v;
+                    }
+                } catch (e) { /* Rückfall */ }
+                return fb;
+            }
+            function meldung(t) { $('faMeldung').textContent = t || ''; }
+            function json(r) {
+                return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; });
+            }
+            function senden(pfad, koerper) {
+                return fetch(API + pfad, {
+                    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+                    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(koerper || {})
+                }).then(json);
+            }
+            function holen(pfad) {
+                return fetch(API + pfad, { credentials: 'same-origin', cache: 'no-store' }).then(json);
+            }
+            function stufe() { return STUFEN[$('faQualitaet').value] || STUFEN.normal; }
+
+            // ---------------------------------------------------------------- Autobildschirm
+            function displayZeigen(d) {
+                $('faDisplay').hidden = false;
+                $('faDauer').checked = !!d.dauerErlaubnis;
+                if (d.aktiv) {
+                    var wer = d.name || tx('fernansicht.wer_login', 'Angemeldeter Browser');
+                    $('faDisplayStand').textContent = (d.status === 'laeuft'
+                        ? tx('fernansicht.display_laeuft', 'Gerade sieht zu:') : tx('fernansicht.display_wartet', 'Wartet auf Bestätigung:')) + ' ' + wer;
+                    $('faDisplayEnde').hidden = false;
+                } else {
+                    $('faDisplayStand').textContent = tx('fernansicht.display_niemand', 'Gerade sieht niemand zu.');
+                    $('faDisplayEnde').hidden = true;
+                }
+            }
+            $('faDisplayEnde').addEventListener('click', function () {
+                senden('/ende', {}).then(function () { return holen(''); }).then(displayZeigen);
+            });
+            $('faDauer').addEventListener('change', function () {
+                var an = $('faDauer').checked;
+                if (an && !window.confirm(tx('fernansicht.dauer_confirm', 'Dein Handy mit Recht „Fernansicht“ kann dann ohne Rückfrage hier zusehen und im Stand bedienen. Das Band oben mit „Beenden“ bleibt. Einschalten?'))) {
+                    $('faDauer').checked = false;
+                    return;
+                }
+                senden('/dauer', { an: an }).then(function (d) {
+                    if (!d.ok) meldung(d.text || tx('fernansicht.fehler', 'Hat nicht geklappt.'));
+                    return holen('');
+                }).then(displayZeigen);   // echten Stand zurücklesen
+            });
+
+            // ---------------------------------------------------------------- Handy/PC
+            function ende(text) {
+                laeuft = false;
+                id = null;
+                clearTimeout(bildTimer);
+                clearTimeout(statusTimer);
+                if (altUrl) { URL.revokeObjectURL(altUrl); altUrl = null; }
+                $('faBild').removeAttribute('src');
+                $('faAnsicht').hidden = true;
+                $('faStartKarte').hidden = false;
+                $('faStart').disabled = false;
+                meldung(text || '');
+            }
+            function status() {
+                if (!id) return;
+                holen('/status?id=' + id).then(function (d) {
+                    if (!id) return;
+                    if (!d.ok) { ende(d.text || tx('fernansicht.beendet', 'Fernansicht beendet.')); return; }
+                    if (d.status === 'wartet') {
+                        meldung(tx('fernansicht.warte', 'Bitte am Autobildschirm auf „Erlauben“ tippen …'));
+                        statusTimer = setTimeout(status, 1500);
+                        return;
+                    }
+                    if (!laeuft) {
+                        laeuft = true;
+                        meldung('');
+                        $('faStartKarte').hidden = true;
+                        $('faAnsicht').hidden = false;
+                        bild();
+                    }
+                    bedienbar = !!d.bedienbar;
+                    $('faBild').classList.toggle('nur-sehen', !bedienbar);
+                    $('faHinweis').textContent = bedienbar ? '' : (d.text || tx('fernansicht.fahrt', 'Während der Fahrt nur ansehen.'));
+                    Array.prototype.forEach.call(document.querySelectorAll('[data-taste], #faTextSenden'), function (b) { b.disabled = !bedienbar; });
+                    if (typeof d.bytesMinute === 'number') {
+                        $('faZahl').textContent = Math.round(d.bytesMinute / 1024) + ' / ' + Math.round(d.grenzeMinute / 1024) + ' KB/min';
+                    }
+                    statusTimer = setTimeout(status, 3000);
+                }).catch(function () { statusTimer = setTimeout(status, 3000); });
+            }
+            function bild() {
+                if (!id || !laeuft) return;
+                if (document.hidden) { bildTimer = setTimeout(bild, 1000); return; }   // Tab im Hintergrund: keine Bilder
+                var s = stufe();
+                fetch(API + '/bild?id=' + id + '&w=' + s[0] + '&q=' + s[1], { credentials: 'same-origin', cache: 'no-store' })
+                    .then(function (r) {
+                        if (r.ok) return r.blob().then(function (b) {
+                            var url = URL.createObjectURL(b);
+                            $('faBild').src = url;
+                            if (altUrl) URL.revokeObjectURL(altUrl);
+                            altUrl = url;
+                            bildTimer = setTimeout(bild, s[2]);
+                        });
+                        return json(r).then(function (d) {
+                            if (r.status === 429) { bildTimer = setTimeout(bild, Math.max(100, d.wartenMs || 500)); return; }
+                            if (r.status === 410) { ende(d.text || tx('fernansicht.beendet', 'Fernansicht beendet.')); return; }
+                            $('faHinweis').textContent = d.text || tx('fernansicht.kein_bild', 'Kein Bild – ist der Bildschirm im Auto aus?');
+                            bildTimer = setTimeout(bild, 2000);
+                        });
+                    }).catch(function () { bildTimer = setTimeout(bild, 2000); });
+            }
+            function eingabe(e) {
+                if (!id || !bedienbar) return;
+                e.id = id;
+                senden('/eingabe', e).then(function (d) {
+                    if (!d.ok && d.text) $('faHinweis').textContent = d.text;
+                });
+            }
+            $('faStart').addEventListener('click', function () {
+                $('faStart').disabled = true;
+                meldung(tx('fernansicht.frage', 'Frage am Autobildschirm …'));
+                senden('/start', {}).then(function (d) {
+                    if (!d.ok) { ende(d.text || tx('fernansicht.fehler', 'Hat nicht geklappt.')); return; }
+                    id = d.id;
+                    status();
+                }).catch(function () { ende(tx('fernansicht.fehler', 'Hat nicht geklappt.')); });
+            });
+            $('faEnde').addEventListener('click', function () {
+                var alt = id;
+                ende(tx('fernansicht.beendet', 'Fernansicht beendet.'));
+                if (alt) senden('/ende', { id: alt });
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('[data-taste]'), function (b) {
+                b.addEventListener('click', function () { eingabe({ art: 'taste', taste: b.getAttribute('data-taste') }); });
+            });
+            $('faTextSenden').addEventListener('click', function () {
+                var t = $('faText').value;
+                if (!t) return;
+                eingabe({ art: 'text', text: t });
+                $('faText').value = '';
+            });
+
+            // Tippen / Halten / Wischen auf dem Bild (Koordinaten 0..1)
+            var druck = null;
+            function punkt(ev) {
+                var r = $('faBild').getBoundingClientRect();
+                if (!r.width || !r.height) return null;
+                var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+                return { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
+            }
+            $('faBild').addEventListener('pointerdown', function (ev) {
+                if (!bedienbar) return;
+                var p = punkt(ev);
+                if (!p) return;
+                druck = { x: p.x, y: p.y, t: Date.now() };
+                try { $('faBild').setPointerCapture(ev.pointerId); } catch (e) { /* egal */ }
+                ev.preventDefault();
+            });
+            $('faBild').addEventListener('pointerup', function (ev) {
+                if (!druck) return;
+                var p = punkt(ev) || druck, dauer = Date.now() - druck.t;
+                var r = $('faBild').getBoundingClientRect();
+                var weit = Math.abs(p.x - druck.x) * r.width + Math.abs(p.y - druck.y) * r.height;
+                if (weit > 12) eingabe({ art: 'wischen', x: druck.x, y: druck.y, x2: p.x, y2: p.y, dauerMs: Math.max(120, Math.min(1500, dauer)) });
+                else if (dauer >= 600) eingabe({ art: 'halten', x: druck.x, y: druck.y });
+                else eingabe({ art: 'tippen', x: druck.x, y: druck.y });
+                druck = null;
+                ev.preventDefault();
+            });
+            $('faBild').addEventListener('pointercancel', function () { druck = null; });
+            $('faBild').addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+            window.addEventListener('pagehide', function () {
+                if (id) {
+                    try {
+                        navigator.sendBeacon(API + '/ende', new Blob([JSON.stringify({ id: id })], { type: 'application/json' }));
+                    } catch (e) { /* Leerlauf beendet ohnehin nach 60 s */ }
+                }
+            });
+
+            // ---------------------------------------------------------------- Start
+            holen('').then(function (d) {
+                if (d.amDisplay) { displayZeigen(d); return; }
+                $('faStartKarte').hidden = false;
+                if (!d.darf) {
+                    $('faStart').disabled = true;
+                    meldung(d.text || tx('fernansicht.recht_fehlt', 'Fernansicht-Recht fehlt.'));
+                } else if (d.belegt) {
+                    meldung(tx('fernansicht.belegt', 'Gerade sieht schon jemand anderes zu.'));
+                }
+            }).catch(function () { meldung(tx('fernansicht.fehler', 'Hat nicht geklappt.')); });
+        })();
+    </script>
+</body>
+</html>

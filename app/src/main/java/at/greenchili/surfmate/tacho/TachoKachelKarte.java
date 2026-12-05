@@ -40,7 +40,7 @@ public final class TachoKachelKarte {
         try {
             if ("kombi".equals(design)) return kastenPx(384, 259, "fahrt");
             if ("kasten".equals(design)) return kastenPx(442, 285, "nord");
-            if (!TachoEigen.NAME.equals(design) || eigen == null || eigen.optInt("version") != TachoFrei.VERSION) return null;
+            if (!TachoEigen.NAME.equals(design) || eigen == null || !istFrei(eigen)) return null;
             JSONArray el = eigen.optJSONArray("elemente");
             for (int i = 0; el != null && i < el.length(); i++) {
                 JSONObject e = el.optJSONObject(i);
@@ -50,6 +50,12 @@ public final class TachoKachelKarte {
             }
         } catch (Exception ignored) { }
         return null;
+    }
+
+    /** Freies Design (Version 2 oder 3, 0.1.43.30). */
+    static boolean istFrei(JSONObject eigen) {
+        int v = eigen.optInt("version");
+        return v == TachoFrei.VERSION || v == TachoFrei.VERSION_V3;
     }
 
     private static JSONObject kastenPx(int b, int h, String blick) throws Exception {

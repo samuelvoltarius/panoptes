@@ -39,8 +39,8 @@ public class TachoGalerieTest {
     public void zwanzigDesignsKernUndRendererGleich() throws Exception {
         String js = lies(GAL);
         assertEquals("gleiche Namen, gleiche Reihenfolge", TachoAnsicht.GALERIE, registriert(js));
-        assertEquals(17, TachoAnsicht.GALERIE.size());
-        assertEquals(22, TachoAnsicht.DESIGNS.size());
+        assertEquals(18, TachoAnsicht.GALERIE.size());
+        assertEquals(35, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi
         for (String d : TachoAnsicht.GALERIE) {
             assertEquals(d, TachoAnsicht.design(d));
             assertEquals("design", TachoAuswahl.ziel("design:" + d)[0]);
@@ -71,7 +71,7 @@ public class TachoGalerieTest {
                 zahl.put(k, zahl.getOrDefault(k, 0) + 1);
             }
         }
-        assertEquals(17, n);
+        assertEquals(18, n);
         for (String k : new String[] {"analog", "digital", "navi", "ruhig"}) assertTrue(k, zahl.getOrDefault(k, 0) >= 3);
         String aus = lies(AUS);
         assertTrue(aus.contains("['alle', 'analog', 'digital', 'navi', 'ruhig'].forEach"));
@@ -145,7 +145,7 @@ public class TachoGalerieTest {
                     assertTrue("Design " + n + " " + text + "/" + bg + " = " + k, k >= 4.5);
                 }
         }
-        assertEquals(17, n);
+        assertEquals(18, n);
         assertTrue(kontrast("#FFFFFF", "#000000") > 20.9);
     }
 
@@ -168,7 +168,8 @@ public class TachoGalerieTest {
         assertTrue(des.contains("function ansichtBereich(w, h) { return { x: 0, y: 0, w: w, h: Math.max(0, h - leisteHoehe(w, h)) }; }"));
         assertTrue("Tempo bleibt in der Leiste", des.contains("zeichneAnsichtLeiste(c, w, h, u, ath, d, jetzt);"));
         assertTrue(des.contains("ansicht: function (an) { anz.ansicht = !!an; neu = true; },"));
-        assertTrue(des.contains("ansichtBereich: function () { groesse(); return ansichtBereich(w, h); },"));
+        // 0.1.43.30 (v3): mit Kamera-Feld im eigenen Design gilt dessen Kasten, sonst das Feld ueber der Leiste
+        assertTrue(des.contains("ansichtBereich: function () {") && des.contains("return kb || ansichtBereich(w, h);"));
         // setze() überschreibt die Ansicht nicht (nur die Fahrdaten)
         assertFalse(des.contains("'navi', 'ansicht'"));
         assertTrue(lies("app/src/main/assets/web/local/tacho-ansicht.html").contains("window.tachoInstanz = t;"));

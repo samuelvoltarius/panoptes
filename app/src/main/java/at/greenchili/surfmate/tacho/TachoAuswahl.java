@@ -49,6 +49,20 @@ public final class TachoAuswahl {
             case "tunnel": return "Tunnel";
             case "kombi": return "Kombi";
             case "kasten": return "Kasten";
+            // 0.1.43.30: Tacho-Vorlagen (tacho-vorlagen.js)
+            case "klassik": return "Klassisch";
+            case "sprint": return "Sprint";
+            case "mitternacht": return "Mitternacht";
+            case "effizienz": return "Effizienz";
+            case "kartenblick": return "Kartenblick";
+            case "reise": return "Reise";
+            case "lcd": return "Retro-LCD";
+            case "familie": return "Familie";
+            case "deutlich": return "Deutlich";
+            case "winter": return "Winter";
+            case "ladestand": return "Laden";
+            case "lotse": return "Lotse";
+            case "navi": return "Navi";
             default: return "Klar";
         }
     }

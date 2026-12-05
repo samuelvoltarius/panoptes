@@ -87,7 +87,8 @@ final class BrueckeWeiterleitung {
      */
     static final String[] KAMERA_PFADE = {"/video/", "/thumb/", "/snapshot/", "/api/recordings", "/api/events/",
             "/parking/asset/", "/api/stream", "/api/bs/", "/api/camview/", "/ws", "/h264/",
-            "/api/handy/v1/clips"};   // 0.1.28 P5 Clips am Handy (CLIP_VERTRAG_0128)
+            "/api/handy/v1/clips",   // 0.1.28 P5 Clips am Handy (CLIP_VERTRAG_0128)
+            "/api/webcam/"};   // 0.1.43.30 USB-Webcam (Stand, Bild)
 
     static boolean istKameraPfad(String p) {
         String q = p.contains("?") ? p.substring(0, p.indexOf('?')) : p;

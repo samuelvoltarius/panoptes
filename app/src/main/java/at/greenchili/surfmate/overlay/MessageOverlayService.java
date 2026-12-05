@@ -397,7 +397,8 @@ public final class MessageOverlayService extends Service {
         String pfad = orDefault(intent.getStringExtra("pfad"), "/api/kopplung/anfrage/" + ref);
         if (!pfad.equals("/api/kopplung/anfrage/" + ref) && !pfad.equals("/api/cloud-uebergabe/r-" + ref)
                 && !pfad.equals("/api/kopplung/weiteres-geraet/r-" + ref)
-                && !pfad.equals("/api/kopplung/buendel/b-" + ref)) { stopSelf(); return false; }   // 0.1.25, 0.1.43.28 Bündel
+                && !pfad.equals("/api/kopplung/buendel/b-" + ref)
+                && !pfad.equals("/api/fernansicht/r-" + ref)) { stopSelf(); return false; }   // 0.1.25, 0.1.43.28 Bündel, Fernansicht
         String title = orDefault(intent.getStringExtra("title"), "");
         String message = orDefault(intent.getStringExtra("message"), "");
         int timeoutSec = intent.getIntExtra("timeoutSec", 120);
@@ -533,6 +534,18 @@ public final class MessageOverlayService extends Service {
             blp.topMargin = dp(ctx, 10);
             card.addView(tvBody, blp);
         }
+        if (aufnahmen && !aufnahme.isEmpty()) {
+            // 0.1.43.30: Vorschaubild der ersten Aufnahme (lädt im Hintergrund vom Kern, fehlt es, bleibt der Platz leer)
+            android.widget.ImageView vorschau = new android.widget.ImageView(ctx);
+            vorschau.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            vorschau.setAdjustViewBounds(true);
+            vorschau.setVisibility(View.GONE);
+            LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 220));
+            vlp.topMargin = dp(ctx, 14);
+            card.addView(vorschau, vlp);
+            rueckkehrVorschau(vorschau, aufnahme);
+        }
         if (aufnahmen) {
             LinearLayout reihe = new LinearLayout(ctx);
             reihe.setOrientation(LinearLayout.HORIZONTAL);
@@ -557,6 +570,39 @@ public final class MessageOverlayService extends Service {
         cancelDismiss();
         scheduleDismiss(Math.max(5, Math.min(300, timeoutSec)) * 1000L);
         return true;
+    }
+
+    /** 0.1.43.30: Höchstens so viele Versuche, solange der Kern das Vorschaubild noch erzeugt (202). */
+    static final int VORSCHAU_VERSUCHE = 4;
+
+    /** Vorschaubild über {@code /thumb/id/} (gleiche Prüfungen wie die Aufnahmen-Seite) laden und zeigen. */
+    private void rueckkehrVorschau(android.widget.ImageView ziel, String aufnahme) {
+        if (!at.greenchili.surfmate.ui.NavigateZiel.aufnahmeGueltig(aufnahme)) return;
+        Thread t = new Thread(() -> {
+            for (int i = 0; i < VORSCHAU_VERSUCHE; i++) {
+                java.net.HttpURLConnection c = null;
+                try {
+                    c = at.greenchili.surfmate.util.DaemonHttpClient.open("/thumb/id/" + aufnahme, "GET", 3000, 5000);
+                    int code = c.getResponseCode();
+                    if (code == 200) {
+                        android.graphics.Bitmap bm;
+                        try (java.io.InputStream in = c.getInputStream()) {
+                            bm = android.graphics.BitmapFactory.decodeStream(in);
+                        }
+                        if (bm != null) handler.post(() -> { ziel.setImageBitmap(bm); ziel.setVisibility(View.VISIBLE); });
+                        return;
+                    }
+                    if (code != 202) return;
+                } catch (Throwable e) {
+                    return;
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+                try { Thread.sleep(1500); } catch (InterruptedException e) { return; }
+            }
+        }, "RueckkehrVorschau");
+        t.setDaemon(true);
+        t.start();
     }
 
     /** {@code aufnahme == null}: Schließen; sonst Panoptes öffnen und diese Aufnahme abspielen. */

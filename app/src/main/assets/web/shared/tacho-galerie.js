@@ -630,4 +630,31 @@
             H.text(c, rwText(H, d), kx + kb + kx / 2, my + u * 6, u * 6, th.dim, { familie: BREIT });
         }
     });
+    // ------------------------------------------------------------ 18 Navi: Pfeil, Entfernung, Straße groß; Tempo und Limit (0.1.43.30)
+    // Quelle: Panoptes-Navigation oder (mit Schalter) Google Maps/Waze; Blitzer nur während einer echten Warnung.
+    T.registriere('navi', {
+        arten: ['navi', 'digital'], zeiger: 'zahl', schrift: 'normal',
+        plaetze: { links: 'navi', mitte: 'leer', rechts: 'tempo' },
+        thema: thema({ bg0: '#0A1016', bg1: '#030608', fg: '#F3F7FA', dim: '#A2AFBA', spur: '#16212B', ring: '#5FD4FF', ring2: '#5FD4FF',
+            warn: '#FFB547' }),
+        zeichne: function (c, w, h, u, th, d, st, jetzt, H) {
+            flaeche(c, w, h, th);
+            kopf(c, w, u, th, d, jetzt, H, H.SANS);
+            var ny = h * 0.17, nh = h * 0.5;
+            if (H.naviinfo) H.naviinfo(c, { x: u * 4, y: ny, b: w * 0.6, h: nh, farbe: th.fg, schrift: 'normal', ausrichtung: 'links' }, d);
+            var tx = w - u * 6;
+            H.text(c, kmhText(H, d), tx, h * 0.4, u * 18, th.fg, { familie: H.SANS, ausrichtung: 'right', gewicht: '600' });
+            H.text(c, 'km/h', tx, h * 0.58, u * 5, th.dim, { familie: H.SANS, ausrichtung: 'right' });
+            if (H.limit && H.zahl(d.limit)) {
+                var lg = Math.min(h * 0.2, w * 0.1);
+                H.limit(c, { x: w * 0.68 - lg / 2, y: h * 0.3 - lg / 2, b: lg, h: lg, farbe: th.fg, schrift: 'normal' }, d,
+                    !!(d.warn && d.warn.tempo), th.warn);
+            }
+            if (H.blitzer && d.blitzer) {
+                H.blitzer(c, { x: u * 4, y: h * 0.72, b: w * 0.5, h: h * 0.2, farbe: th.warn, schrift: 'normal' }, d);
+            } else {
+                H.text(c, socText(H, d) + '   ' + rwText(H, d), w / 2, h - u * 6, u * 5.5, th.dim, { familie: H.SANS });
+            }
+        }
+    });
 })();

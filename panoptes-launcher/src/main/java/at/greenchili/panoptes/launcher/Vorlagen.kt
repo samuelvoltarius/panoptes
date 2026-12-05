@@ -14,7 +14,9 @@ object Vorlagen {
     const val COCKPIT = "cockpit"
     /** 0.1.44 (D1): Fahrzeug-Startseite (Status-Karte, eigene Fahrzeug-Ansicht mit Fenstern, Musik, Szene). */
     const val FAHRZEUG = "fahrzeug"
-    val WAHL = listOf(EINFACH, STANDARD, COCKPIT, FAHRZEUG)
+    /** 0.1.43.30: 3D-Auto auf der Drehbühne, Szene, runde Schnellknöpfe, Reichweite + Reifen, Uhr und Musik ([Buehne]). */
+    const val BUEHNE = Buehne.VORLAGE
+    val WAHL = listOf(EINFACH, STANDARD, COCKPIT, FAHRZEUG, BUEHNE)
 
     fun datei(name: String): String = "vorlagen/$name.json"
 
@@ -22,7 +24,7 @@ object Vorlagen {
      *  wieder auf „Automatisch“, sonst bliebe „Größer“ von „Einfach“ stehen. Unbekannter Name: Größe bleibt. */
     fun groesse(name: String): String? = when (name) {
         EINFACH -> LauncherGroesse.GROESSER
-        STANDARD, COCKPIT, FAHRZEUG -> LauncherGroesse.AUTO
+        STANDARD, COCKPIT, FAHRZEUG, BUEHNE -> LauncherGroesse.AUTO
         else -> null
     }
 

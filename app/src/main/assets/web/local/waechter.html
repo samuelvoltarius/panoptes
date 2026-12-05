@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn43"></script>
+    <script src="../shared/app-shell.js?v=pn44"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
     <style>
         .guard-page .main-content { padding: 0; }
@@ -169,6 +169,10 @@
                 <div id="sBox"></div>
                 <div id="sAuto"></div>
                 <p class="note"><a href="surveillance.html#safe-zones" style="color:var(--sm-aqua)" data-i18n="guard.stop_quiet_link">Ruhezonen festlegen</a></p>
+
+                <h2 data-i18n="guard.webcam_title">Zusätzliche USB-Webcam</h2>
+                <p class="lead" data-i18n="guard.webcam_lead">Eine Webcam am USB-Anschluss des Displays. Ihr Bild siehst du unter „Kameras live“.</p>
+                <div id="wBox"></div>
             </details>
         </section>
         </div>
@@ -472,6 +476,7 @@
             store.zeichne($('fBox'), { gruppe: 'waechter', abschnitt: 'fahrt' });
             store.zeichne($('dBox'), { gruppe: 'waechter', abschnitt: 'abschreckung' });
             store.zeichne($('sBox'), { gruppe: 'waechter', abschnitt: 'stopp' });
+            store.zeichne($('wBox'), { gruppe: 'waechter', abschnitt: 'webcam' });   // 0.1.43.30 USB-Webcam
             store.zeichne($('sAuto'), { gruppe: 'auto' });
             // 0.1.38.8: Abschaltbericht-Schalter + Einstellungen (Gruppe system), Texte aus dem Schema-Katalog.
             store.zeichne($('abBox'), { gruppe: 'system', nur: ['telegram.abschaltBericht', 'telegram.abschaltBerichtMinMeter', 'telegram.abschaltBerichtMinMinuten'] });

@@ -53,7 +53,7 @@ public class WaechterZustandSeiteTest {
         String sh = lies(WEB + "local/surveillance.html");
         assertTrue(sh.contains("waechter-zustand.js?v=2"));
         assertTrue(sh.indexOf("waechter-zustand.js") < sh.indexOf("surveillance.js?v="));
-        assertTrue(sh.contains("surveillance.js?v=survtoggle14"));
+        assertTrue(sh.contains("surveillance.js?v=survtoggle15"));
         assertTrue(sh.contains("id=\"survZustand\""));
         assertFalse("Abzeichen nicht mehr vom i18n-Text „Aus“ überschrieben", sh.contains("id=\"survStatusBadge\" data-i18n"));
         String sj = lies(WEB + "shared/surveillance.js");

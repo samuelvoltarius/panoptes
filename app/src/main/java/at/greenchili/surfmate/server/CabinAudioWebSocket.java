@@ -55,13 +55,16 @@ public final class CabinAudioWebSocket {
     public static void offerPcm(byte[] data, int offset, int length) {
         Session session = ACTIVE.get();
         if (session != null) session.offer(data, offset, length);
+        // 0.1.43.30: Ton zum Live-Bild der Handy-App über die Brücke (nur wenn dort gerade gewünscht und erlaubt)
+        at.greenchili.surfmate.bruecke.BrueckeTon.offerPcm(data, offset, length);
     }
 
     public static void handle(Socket client, String websocketKey) {
         Session session = new Session(client);
         try {
             session.handshake(websocketKey);
-            if (!ACTIVE.compareAndSet(null, session)) {
+            // 0.1.43.30: hört gerade die Handy-App über die Brücke mit, gibt es keine zweite Hörsitzung
+            if (at.greenchili.surfmate.bruecke.BrueckeTon.aktiv() || !ACTIVE.compareAndSet(null, session)) {
                 session.failAndClose(
                         "Another cabin listener is already active", 1013);
                 return;

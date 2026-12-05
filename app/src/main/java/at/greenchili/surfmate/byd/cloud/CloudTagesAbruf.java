@@ -20,6 +20,11 @@ import java.nio.file.Files;
  *
  * <p>Ablage im Datenordner des Autos ({@code byd_cloud_tag.json}, {@code byd_fahrzeugbild.bin}); Tests geben einen
  * eigenen Ordner.
+ *
+ * <p>0.1.43.30: zusätzlich das zweite BYD-Bild {@code picSetUrl} (bzw. {@code cfPic.picSetUrl}), gleiche Prüfung wie das
+ * Hauptbild ({@link FahrzeugBild#urlErlaubt}, {@link FahrzeugBild#MAX_BYTES}, Bildart am Dateikopf), eigene Datei
+ * {@code byd_fahrzeugbild_satz.bin}, nur lokal, eigener Pfad {@link #SATZ_API_PFAD}. Noch nicht in der Oberfläche:
+ * erst nach Sichtung am Auto, was BYD dort liefert.
  */
 public final class CloudTagesAbruf {
 
@@ -30,12 +35,19 @@ public final class CloudTagesAbruf {
     public static final long KURVE_MAX_ALTER_MS = 8L * TAG_MS;
     static final String STAND_DATEI = "byd_cloud_tag.json";
     static final String BILD_DATEI = "byd_fahrzeugbild.bin";
+    /** 0.1.43.30: zweites Bild aus {@code picSetUrl}. */
+    static final String SATZ_DATEI = "byd_fahrzeugbild_satz.bin";
+    /** 0.1.43.30: nur lesen, aus dem Speicher; nicht extern, nicht in der Oberfläche. */
+    public static final String SATZ_API_PFAD = "/api/vehicle/fahrzeugbild-satz";
 
     /** Was der Abruf aus dem Netz braucht (im Auto: {@link BydCloudClient}, in Tests: Attrappe). */
     public interface Netz {
         /** Entschlüsselte Energy-Antwort; {@code modellName} darf null sein (dann füllt BYD den Modellschnitt mit 0). */
         JSONObject energie(String modellName) throws IOException;
-        /** Modellname und Bildadresse aus der Fahrzeugliste: {@code [modell, bildUrl]}, Einträge dürfen null sein. */
+        /**
+         * Modellname und Bildadresse aus der Fahrzeugliste: {@code [modell, bildUrl]} oder (0.1.43.30)
+         * {@code [modell, bildUrl, satzUrl]}, Einträge dürfen null sein.
+         */
         String[] fahrzeugMeta() throws IOException;
         byte[] bild(String url) throws IOException;
     }
@@ -44,6 +56,7 @@ public final class CloudTagesAbruf {
 
     private static volatile String metaModell;
     private static volatile String metaBildUrl;
+    private static volatile String metaSatzUrl;
 
     /** Aus jeder ohnehin geholten Fahrzeugliste bzw. Latest Config (kein eigener Abruf). Leere Werte zählen nicht. */
     public static void merkeMeta(String modell, String bildUrl) {
@@ -51,9 +64,24 @@ public final class CloudTagesAbruf {
         if (bildUrl != null && FahrzeugBild.urlErlaubt(bildUrl.trim())) metaBildUrl = bildUrl.trim();
     }
 
-    /** Modellname wie pyBYD: {@code outModelType}, sonst {@code modelName}; Bild aus {@code picMainUrl} bzw. {@code cfPic}. */
+    /** 0.1.43.30: wie {@link #merkeMeta(String, String)}, dazu die Adresse aus {@code picSetUrl} (nur erlaubte). */
+    public static void merkeMeta(String modell, String bildUrl, String satzUrl) {
+        merkeMeta(modell, bildUrl);
+        if (satzUrl != null && FahrzeugBild.urlErlaubt(satzUrl.trim())) metaSatzUrl = satzUrl.trim();
+    }
+
+    /** 0.1.43.30: Meta-Feld aus {@link #metaAus} (Länge 2 oder 3) merken. */
+    public static void merkeMeta(String[] meta, boolean mitModell) {
+        if (meta == null || meta.length < 2) return;
+        merkeMeta(mitModell ? meta[0] : null, meta[1], meta.length >= 3 ? meta[2] : null);
+    }
+
+    /**
+     * Modellname wie pyBYD: {@code outModelType}, sonst {@code modelName}; Bild aus {@code picMainUrl} bzw. {@code cfPic};
+     * 0.1.43.30 dazu {@code picSetUrl} bzw. {@code cfPic.picSetUrl} als drittes Feld.
+     */
     public static String[] metaAus(JSONObject fahrzeug) {
-        if (fahrzeug == null) return new String[] {null, null};
+        if (fahrzeug == null) return new String[] {null, null, null};
         String modell = fahrzeug.optString("outModelType", "").trim();
         if (modell.isEmpty()) modell = fahrzeug.optString("modelName", "").trim();
         String bild = fahrzeug.optString("picMainUrl", "").trim();
@@ -61,12 +89,18 @@ public final class CloudTagesAbruf {
             JSONObject cf = fahrzeug.optJSONObject("cfPic");
             if (cf != null) bild = cf.optString("picMainUrl", "").trim();
         }
-        return new String[] {modell.isEmpty() ? null : modell, bild.isEmpty() ? null : bild};
+        String satz = fahrzeug.optString("picSetUrl", "").trim();
+        if (satz.isEmpty()) {
+            JSONObject cf = fahrzeug.optJSONObject("cfPic");
+            if (cf != null) satz = cf.optString("picSetUrl", "").trim();
+        }
+        return new String[] {modell.isEmpty() ? null : modell, bild.isEmpty() ? null : bild, satz.isEmpty() ? null : satz};
     }
 
     static void vergissMeta() {
         metaModell = null;
         metaBildUrl = null;
+        metaSatzUrl = null;
     }
 
     // ------------------------------------------------------------------ Instanz
@@ -133,7 +167,7 @@ public final class CloudTagesAbruf {
 
     /** Ist heute noch ein Abruf offen (Kurve oder Bild)? Ohne Netz, billig. */
     public synchronized boolean faellig(long jetzt) {
-        return kurveFaellig(jetzt) || bildFaellig(jetzt);
+        return kurveFaellig(jetzt) || bildFaellig(jetzt) || satzFaellig(jetzt);
     }
 
     synchronized boolean kurveFaellig(long jetzt) {
@@ -151,13 +185,24 @@ public final class CloudTagesAbruf {
         return v <= 0L || v > jetzt || jetzt - v >= TAG_MS;
     }
 
+    /** 0.1.43.30: zweites Bild ({@code picSetUrl}) fällig? Gleiche Regeln wie {@link #bildFaellig}. */
+    synchronized boolean satzFaellig(long jetzt) {
+        String url = metaSatzUrl;
+        if (url == null) url = stand().optString("satzUrlNeu", null);
+        if (url == null || !FahrzeugBild.urlErlaubt(url)) return false;
+        boolean da = satzDatei().isFile() && url.equals(stand().optString("satzUrl", ""));
+        if (da) return false;
+        long v = stand().optLong("satzVersuch", 0L);
+        return v <= 0L || v > jetzt || jetzt - v >= TAG_MS;
+    }
+
     /**
      * Führt den fälligen Teil aus (synchron, im Thread des Aufrufers). Fehler bleiben hier: der alte Stand gilt weiter.
      */
     public synchronized void abrufen(Netz netz, long jetzt) {
         if (netz == null) return;
         boolean kurve = kurveFaellig(jetzt);
-        if (!kurve && !bildFaellig(jetzt)) return;
+        if (!kurve && !bildFaellig(jetzt) && !satzFaellig(jetzt)) return;
         try {
             if (kurve) {
                 stand().put("energieVersuch", jetzt);
@@ -195,6 +240,25 @@ public final class CloudTagesAbruf {
                 }
                 speichern();
             }
+            if (satzFaellig(jetzt)) {
+                // 0.1.43.30: picSetUrl – gleiche Prüfung wie das Hauptbild; Adresse nie ins Log (könnte Kennungen tragen)
+                String url = metaSatzUrl != null ? metaSatzUrl : stand().optString("satzUrlNeu", null);
+                stand().put("satzVersuch", jetzt);
+                stand().put("satzUrlNeu", url);
+                speichern();
+                try {
+                    byte[] daten = netz.bild(url);
+                    String art = FahrzeugBild.bildArt(daten);
+                    if (art == null || daten.length > FahrzeugBild.MAX_BYTES) throw new IOException("kein Bild");
+                    dateiSchreiben(SATZ_DATEI, satzDatei(), daten);
+                    stand().put("satzUrl", url);
+                    stand().put("satzArt", art);
+                    logger.info("Zweites Fahrzeugbild (picSetUrl) gespeichert (" + daten.length + " Bytes, " + art + ")");
+                } catch (Exception e) {
+                    logger.warn("Zweites Fahrzeugbild (picSetUrl) nicht geladen, alter Stand bleibt: " + e.getMessage());
+                }
+                speichern();
+            }
         } catch (Exception e) {
             logger.warn("Tagesabruf: " + e.getMessage());
         }
@@ -203,23 +267,50 @@ public final class CloudTagesAbruf {
     private void metaHolen(Netz netz) {
         try {
             String[] m = netz.fahrzeugMeta();
-            if (m != null && m.length >= 2) merkeMeta(m[0], m[1]);
+            if (m != null && m.length >= 2) merkeMeta(m, true);
         } catch (Exception e) {
             logger.info("Fahrzeugliste für Modellname nicht geholt: " + e.getMessage());
         }
     }
 
     private void bildSchreiben(byte[] daten) throws IOException {
+        dateiSchreiben(BILD_DATEI, bildDatei(), daten);
+    }
+
+    private void dateiSchreiben(String name, File ziel, byte[] daten) throws IOException {
         if (!ordner.isDirectory()) throw new IOException("kein Datenordner");
-        File tmp = new File(ordner, BILD_DATEI + ".tmp");
+        File tmp = new File(ordner, name + ".tmp");
         try (FileOutputStream o = new FileOutputStream(tmp)) {
             o.write(daten);
         }
-        Files.move(tmp.toPath(), bildDatei().toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        Files.move(tmp.toPath(), ziel.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     File bildDatei() {
         return new File(ordner, BILD_DATEI);
+    }
+
+    File satzDatei() {
+        return new File(ordner, SATZ_DATEI);
+    }
+
+    /** 0.1.43.30: zweites Bild ({@code picSetUrl}) gespeichert und geprüft? */
+    public synchronized boolean satzDa() {
+        return satzDatei().isFile() && stand().optString("satzArt", null) != null;
+    }
+
+    /** 0.1.43.30: zweites Bild und Art ({@code [bytes, art]}) oder null. Nur aus dem Speicher. */
+    public synchronized Object[] satz() {
+        if (!satzDa()) return null;
+        try {
+            File f = satzDatei();
+            if (f.length() > FahrzeugBild.MAX_BYTES) return null;
+            byte[] d = Files.readAllBytes(f.toPath());
+            String art = FahrzeugBild.bildArt(d);
+            return art == null ? null : new Object[] {d, art};
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /** Wochenkurve aus dem Speicher (höchstens 8 Tage alt) oder null. */

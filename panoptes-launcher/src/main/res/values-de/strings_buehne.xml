@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Bühne</string>
+    <string name="widget_schnellknoepfe">Schnellknöpfe</string>
+    <string name="vorlage_buehne">Bühne</string>
+    <string name="vorlage_buehne_text">3D-Auto auf beleuchteter Drehbühne, Szene, runde Schnellknöpfe, Reichweite und Reifendruck, Uhr und Musik</string>
+    <string name="buehne_einstellungen">Bühne einstellen</string>
+    <string name="buehne_drehen_hinweis">3D-Fahrzeug: wischen zum Drehen</string>
+    <string name="buehne_leiste">Reichweite und Reifendruck</string>
+    <string name="buehne_k_schloss">Schloss</string>
+    <string name="buehne_k_fenster">Fenster</string>
+    <string name="buehne_k_dach">Schiebedach</string>
+    <string name="buehne_k_kofferraum">Kofferraum</string>
+    <string name="buehne_k_klima">Klima</string>
+    <string name="buehne_k_ton">Ton</string>
+    <string name="buehne_k_tacho">Tacho</string>
+    <string name="buehne_sperre_fahrt">Nur im Stand.</string>
+    <string name="buehne_sperre_gang">Nur in P.</string>
+    <string name="buehne_kein_dach">Dieses Auto meldet kein Schiebedach.</string>
+    <string name="buehne_kofferraum_frage">Der Launcher öffnet oder schließt den Kofferraum nie. Fahrzeugseite in Panoptes öffnen? Dort bestätigst du noch einmal.</string>
+    <string name="buehne_offen">Gerade: offen</string>
+    <string name="buehne_zu">Gerade: zu</string>
+    <string name="buehne_tacho_wahl">Tacho-Ansicht in Panoptes wählen</string>
+    <string name="buehne_szene">Szene</string>
+    <string name="buehne_drehen_aus">Langsames Drehen aus</string>
+    <string name="buehne_drehen_an">Im Leerlauf langsam drehen</string>
+    <string name="buehne_einheit">Reifendruck in %1$s</string>
+    <string name="buehne_knoepfe">Knöpfe anordnen</string>
+    <string name="buehne_foto_waehlen">Eigenes Foto wählen …</string>
+    <string name="buehne_foto_hinweis">Eigenes Foto vom Handy: mit Panoptes (Dateien) ans Auto schicken, dann hier wählen.</string>
+    <string name="buehne_knoepfe_hinweis">Knopf zeigen, ausblenden oder verschieben. Gespeichert nur an diesem Display.</string>
+    <string name="buehne_ausblenden">Ausblenden</string>
+    <string name="buehne_einblenden">Zeigen</string>
+    <string name="buehne_nach_links">Nach links</string>
+    <string name="buehne_nach_rechts">Nach rechts</string>
+</resources>

@@ -71,6 +71,12 @@ class SurfMateApplication : Application() {
             } catch (error: Throwable) {
                 Log.w("SurfMateApplication", "AppSpeicher nicht gestartet: ${error.message}")
             }
+            // 0.1.43.30 USB-Webcam: ab Werk aus; fragt nur selten den Schalter beim Kern ab, sonst nichts
+            try {
+                at.greenchili.surfmate.webcam.WebcamDienst.starten(this)
+            } catch (error: Throwable) {
+                Log.w("SurfMateApplication", "Webcam-Dienst nicht gestartet: ${error.message}")
+            }
         }
 
         // Apply persisted theme mode (Auto / Light / Dark) before any Activity

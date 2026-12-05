@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Sahne</string>
+    <string name="widget_schnellknoepfe">Hızlı düğmeler</string>
+    <string name="vorlage_buehne">Sahne</string>
+    <string name="vorlage_buehne_text">Işıklı döner platformda 3D araç, sahne, yuvarlak düğmeler, menzil ve lastik basıncı, saat ve müzik</string>
+    <string name="buehne_einstellungen">Sahne ayarları</string>
+    <string name="buehne_drehen_hinweis">3D araç: döndürmek için kaydırın</string>
+    <string name="buehne_leiste">Menzil ve lastik basıncı</string>
+    <string name="buehne_k_schloss">Kilit</string>
+    <string name="buehne_k_fenster">Camlar</string>
+    <string name="buehne_k_dach">Sunroof</string>
+    <string name="buehne_k_kofferraum">Bagaj</string>
+    <string name="buehne_k_klima">Klima</string>
+    <string name="buehne_k_ton">Ses</string>
+    <string name="buehne_k_tacho">Gösterge</string>
+    <string name="buehne_sperre_fahrt">Yalnızca dururken.</string>
+    <string name="buehne_sperre_gang">Yalnızca P’de.</string>
+    <string name="buehne_kein_dach">Bu araç sunroof bildirmiyor.</string>
+    <string name="buehne_kofferraum_frage">Launcher bagajı asla açıp kapatmaz. Panoptes’te araç sayfası açılsın mı? Orada bir kez daha onaylarsınız.</string>
+    <string name="buehne_offen">Şu an: açık</string>
+    <string name="buehne_zu">Şu an: kapalı</string>
+    <string name="buehne_tacho_wahl">Gösterge görünümünü Panoptes’te seçin</string>
+    <string name="buehne_szene">Sahne</string>
+    <string name="buehne_drehen_aus">Yavaş dönmeyi kapat</string>
+    <string name="buehne_drehen_an">Boştayken yavaşça döndür</string>
+    <string name="buehne_einheit">Lastik basıncı: %1$s</string>
+    <string name="buehne_knoepfe">Düğmeleri düzenle</string>
+    <string name="buehne_foto_waehlen">Kendi fotoğrafını seç …</string>
+    <string name="buehne_foto_hinweis">Telefondan kendi fotoğrafınız: Panoptes (Dosyalar) ile araca gönderin, sonra burada seçin.</string>
+    <string name="buehne_knoepfe_hinweis">Düğmeyi göster, gizle veya taşı. Yalnızca bu ekranda kaydedilir.</string>
+    <string name="buehne_ausblenden">Gizle</string>
+    <string name="buehne_einblenden">Göster</string>
+    <string name="buehne_nach_links">Sola</string>
+    <string name="buehne_nach_rechts">Sağa</string>
+</resources>

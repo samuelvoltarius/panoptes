@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Scène</string>
+    <string name="widget_schnellknoepfe">Boutons rapides</string>
+    <string name="vorlage_buehne">Scène</string>
+    <string name="vorlage_buehne_text">Voiture 3D sur plateau tournant éclairé, décor, boutons ronds, autonomie et pression des pneus, horloge et musique</string>
+    <string name="buehne_einstellungen">Réglages de la scène</string>
+    <string name="buehne_drehen_hinweis">Véhicule 3D : glisser pour tourner</string>
+    <string name="buehne_leiste">Autonomie et pression des pneus</string>
+    <string name="buehne_k_schloss">Verrou</string>
+    <string name="buehne_k_fenster">Vitres</string>
+    <string name="buehne_k_dach">Toit ouvrant</string>
+    <string name="buehne_k_kofferraum">Coffre</string>
+    <string name="buehne_k_klima">Climat</string>
+    <string name="buehne_k_ton">Volume</string>
+    <string name="buehne_k_tacho">Combiné</string>
+    <string name="buehne_sperre_fahrt">Seulement à l’arrêt.</string>
+    <string name="buehne_sperre_gang">Seulement en P.</string>
+    <string name="buehne_kein_dach">Cette voiture n’indique pas de toit ouvrant.</string>
+    <string name="buehne_kofferraum_frage">Le launcher n’ouvre ni ne ferme jamais le coffre. Ouvrir la page du véhicule dans Panoptes ? Vous y confirmez encore une fois.</string>
+    <string name="buehne_offen">Actuellement : ouvert</string>
+    <string name="buehne_zu">Actuellement : fermé</string>
+    <string name="buehne_tacho_wahl">Choisir la vue du combiné dans Panoptes</string>
+    <string name="buehne_szene">Décor</string>
+    <string name="buehne_drehen_aus">Arrêter la rotation lente</string>
+    <string name="buehne_drehen_an">Tourner lentement au repos</string>
+    <string name="buehne_einheit">Pression en %1$s</string>
+    <string name="buehne_knoepfe">Ranger les boutons</string>
+    <string name="buehne_foto_waehlen">Choisir une photo …</string>
+    <string name="buehne_foto_hinweis">Photo depuis le téléphone : envoyez-la à la voiture avec Panoptes (Fichiers), puis choisissez-la ici.</string>
+    <string name="buehne_knoepfe_hinweis">Afficher, masquer ou déplacer un bouton. Enregistré uniquement sur cet écran.</string>
+    <string name="buehne_ausblenden">Masquer</string>
+    <string name="buehne_einblenden">Afficher</string>
+    <string name="buehne_nach_links">Vers la gauche</string>
+    <string name="buehne_nach_rechts">Vers la droite</string>
+</resources>

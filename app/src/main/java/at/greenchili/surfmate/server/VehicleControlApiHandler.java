@@ -133,6 +133,13 @@ public class VehicleControlApiHandler {
             return true;
         }
 
+        // 0.1.43.30: GET /api/vehicle/fahrzeugbild-satz – zweites BYD-Bild (picSetUrl) aus dem Speicher, nur Login/Display,
+        // nicht extern und noch nicht in der Oberfläche (erst nach Sichtung am Auto)
+        if (cleanPath.equals(at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.SATZ_API_PFAD) && method.equals("GET")) {
+            handleFahrzeugBildSatz(out);
+            return true;
+        }
+
         // GET /api/vehicle/state
         if (cleanPath.equals("/api/vehicle/state") && method.equals("GET")) {
             handleGetState(out);
@@ -3997,6 +4004,17 @@ public class VehicleControlApiHandler {
 
     private static void handleFahrzeugBild(OutputStream out) throws Exception {
         Object[] bild = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().bild();
+        if (bild == null) {
+            HttpResponse.sendJson(out, 404, new JSONObject().put("success", false)
+                    .put("error", "kein_bild").toString());
+            return;
+        }
+        HttpResponse.sendImageBytes(out, (byte[]) bild[0], (String) bild[1], "private, max-age=86400", null);
+    }
+
+    /** 0.1.43.30: zweites BYD-Bild (picSetUrl), nur aus dem Speicher, holt nie etwas aus dem Netz. */
+    private static void handleFahrzeugBildSatz(OutputStream out) throws Exception {
+        Object[] bild = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().satz();
         if (bild == null) {
             HttpResponse.sendJson(out, 404, new JSONObject().put("success", false)
                     .put("error", "kein_bild").toString());

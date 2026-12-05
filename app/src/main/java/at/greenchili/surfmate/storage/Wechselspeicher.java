@@ -23,8 +23,11 @@ import java.util.TreeSet;
  * Dateimanager für SD-Karte und USB-Stick (0.1.37, DashArc-Abgleich Punkt 23), Teil der {@link Dateiablage}.
  *
  * <ul>
- *   <li>Nur unter den Wurzeln, die Android als Wechselspeicher meldet ({@link StorageManager}: SD und USB), nie
- *       intern, nie ein Systempfad ({@link #istWechselWurzel}).</li>
+ *   <li>Nur unter den Wurzeln, die Android als Wechselspeicher meldet ({@link StorageManager}: SD und USB), nie ein
+ *       Systempfad ({@link #istWechselWurzel}). Seit 0.1.43.30 zusätzlich der interne Nutzerspeicher
+ *       ({@link #INTERN}, nur genau {@link AppOrdner#INTERN}) mit denselben Regeln.</li>
+ *   <li>Keine Geheimnisse: Schlüssel- und Zugangsdateien ({@link #geheim}) erscheinen nicht und sind nicht lesbar,
+ *       ebenso versteckte Namen (führender Punkt) und die alten Panoptes-Ordner.</li>
  *   <li>Keine Pfad-Ausbrüche: Teile ohne {@code ..}, {@code .}, {@code \}, Steuerzeichen und führenden Punkt; jeder
  *       Teil des Wegs darf kein Symlink sein, gelesen und geschrieben wird mit {@code NOFOLLOW_LINKS}.</li>
  *   <li>Dashcam-Aufnahmen bleiben draußen: die Ordner von Panoptes und der BYD-Dashcam ({@link #AUSGESCHLOSSEN})
@@ -35,7 +38,7 @@ import java.util.TreeSet;
  */
 public final class Wechselspeicher {
 
-    public static final String SD = "sd", USB = "usb";
+    public static final String SD = "sd", USB = "usb", INTERN = "intern";
 
     /** Erste Ebene, die nie gezeigt wird (Groß/klein egal): Panoptes, BYD-Dashcam, Android-Systemordner. */
     static final Set<String> AUSGESCHLOSSEN;
@@ -45,7 +48,9 @@ public final class Wechselspeicher {
     static {
         Set<String> a = new TreeSet<>();
         for (String s : new String[]{AppOrdner.NAME, AppOrdner.ALT, "Recorder", "DVR", "CDR", "行车记录仪",
-                "CarRecord", "DashCam", "Android", "LOST.DIR", "System Volume Information"}) {
+                "CarRecord", "DashCam", "Android", "LOST.DIR", "System Volume Information",
+                // 0.1.43.30 interner Speicher: alter Daemon-Ordner (/sdcard/surfmate = ALT), Zugangsdaten anderer Apps
+                "Tailscale", "Keystore", "Keys", "Secrets", "Backups"}) {
             a.add(s.toLowerCase(Locale.ROOT));
         }
         AUSGESCHLOSSEN = Collections.unmodifiableSet(a);
@@ -78,9 +83,17 @@ public final class Wechselspeicher {
         this.wurzeln = new LinkedHashMap<>(wurzeln == null ? Collections.emptyMap() : wurzeln);
     }
 
-    /** Live: SD und USB aus dem {@link StorageManager}, nur wenn eingehängt und ein echter Wechselspeicher-Pfad. */
+    /**
+     * Live: interner Nutzerspeicher ({@link AppOrdner#INTERN}, wenn als Ordner lesbar) und SD/USB aus dem
+     * {@link StorageManager}, nur wenn eingehängt und ein echter Wechselspeicher-Pfad.
+     */
     public static Wechselspeicher live() {
         Map<String, File> m = new LinkedHashMap<>();
+        try {
+            File intern = new File(AppOrdner.INTERN);
+            if (intern.isDirectory() && intern.canRead()) m.put(INTERN, intern);
+        } catch (Throwable ignored) {
+        }
         try {
             StorageManager s = StorageManager.getInstance();
             if (s.isSdCardAvailable() && istWechselWurzel(s.getSdCardPath())) m.put(SD, new File(s.getSdCardPath()));
@@ -88,6 +101,31 @@ public final class Wechselspeicher {
         } catch (Throwable ignored) {
         }
         return new Wechselspeicher(m);
+    }
+
+    /** Endungen von Schlüssel-, Zertifikats-, Passwort- und VPN-Dateien. */
+    static final Set<String> GEHEIM_ENDUNGEN;
+
+    static {
+        Set<String> g = new TreeSet<>();
+        for (String s : new String[]{".key", ".pem", ".p12", ".pfx", ".jks", ".keystore", ".bks", ".kdbx", ".ovpn",
+                ".ppk", ".gpg", ".asc", ".env", ".secret", ".token"}) {
+            g.add(s);
+        }
+        GEHEIM_ENDUNGEN = Collections.unmodifiableSet(g);
+    }
+
+    /** Schlüssel- oder Zugangsdatei (Name/Endung)? Solche Dateien zeigt und liefert der Dateimanager nie. */
+    public static boolean geheim(String name) {
+        if (name == null) return true;
+        String n = name.toLowerCase(Locale.ROOT);
+        if (n.startsWith("id_rsa") || n.startsWith("id_ed25519") || n.startsWith("id_ecdsa") || n.startsWith("id_dsa")
+                || n.equals("authorized_keys") || n.equals("known_hosts") || n.startsWith("credentials")
+                || n.contains("tailscaled.state")) {
+            return true;
+        }
+        for (String e : GEHEIM_ENDUNGEN) if (n.endsWith(e)) return true;
+        return false;
     }
 
     /**
@@ -201,6 +239,7 @@ public final class Wechselspeicher {
                 List<String> mit = new ArrayList<>(t);
                 mit.add(n);
                 if (n.startsWith(".") || ausgeschlossen(mit) || teile(String.join("/", mit)) == null) continue;
+                if (geheim(n) && !Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS)) continue;
                 try {
                     BasicFileAttributes a = Files.readAttributes(p, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
                     if (a.isSymbolicLink() || a.isOther()) continue;
@@ -240,7 +279,7 @@ public final class Wechselspeicher {
 
     private Path datei(String speicher, String rel) {
         List<String> t = teile(rel);
-        if (t == null || t.isEmpty()) return null;
+        if (t == null || t.isEmpty() || geheim(t.get(t.size() - 1))) return null;
         Path p = aufloesen(speicher, rel, true);
         if (p == null) return null;
         try {
@@ -273,6 +312,7 @@ public final class Wechselspeicher {
         String n = Dateiablage.name(name);
         if (n == null) return "name_ungueltig";
         if (Dateiablage.gesperrteEndung(n)) return "apk_gesperrt";
+        if (geheim(n)) return "nicht_erlaubt";
         Path ordner = aufloesen(speicher, relOrdner, true);
         if (ordner == null || !Files.isDirectory(ordner, LinkOption.NOFOLLOW_LINKS)) return "nicht_erlaubt";
         List<String> t = teile(relOrdner);

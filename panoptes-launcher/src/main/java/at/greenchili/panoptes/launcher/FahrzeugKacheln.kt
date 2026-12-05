@@ -46,7 +46,7 @@ class FahrzeugKacheln(
         fun glas(ui: Ui, radius: Float = Mass.RADIUS_GROSS.toFloat()): Drawable = ui.glas(Mass.radius(Math.round(radius)))
 
         /** Steht die Kachel frei (ohne Karte) bzw. schwebt sie mit Schatten? */
-        fun frei(k: Kachel?) = k == Kachel.AUTOANSICHT
+        fun frei(k: Kachel?) = k == Kachel.AUTOANSICHT || k == Kachel.BUEHNE
         fun schwebt(k: Kachel?, szene: Boolean) = szene && !frei(k)
 
         /** Hintergrund einer Kachel: Fahrzeug-Ansicht nie mit Karte, auf einer Szene Glas, sonst [standard]. */

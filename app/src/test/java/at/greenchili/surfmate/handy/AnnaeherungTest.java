@@ -212,6 +212,9 @@ public class AnnaeherungTest {
         abgelehnt("auto_ort_unbekannt");
         autoPos = new double[] {LAT, LON, 80};
         abgelehnt("auto_ort_ungenau");
+        // 0.1.43.29: Auto-GPS so streng wie das Handy (20 m statt 50 m)
+        autoPos = new double[] {LAT, LON, 21};
+        abgelehnt("auto_ort_ungenau");
         autoPos = new double[] {LAT + 0.0005, LON, 5};   // ~55 m
         abgelehnt("zu_weit");
         autoPos = new double[] {LAT, LON, 5};

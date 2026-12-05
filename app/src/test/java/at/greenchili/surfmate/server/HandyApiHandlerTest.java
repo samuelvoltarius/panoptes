@@ -331,7 +331,8 @@ public class HandyApiHandlerTest {
         String k = handy();
         KeyPair geraet = paar(), naehe = paar(), anderer = paar();
         kopplungen.rechteSetzen(k, Kopplungen.RECHTE);
-        kopplungen.schluesselMelden(k, pub(geraet), "android", "Pixel 8");
+        // beim Koppeln am Auto gemeldet (Koppel-Fenster) = Schlüssel gehört zur Einrichtung am Auto
+        kopplungen.schluesselMelden(k, pub(geraet), "android", "Pixel 8", jetzt + 60_000L);
         java.security.PublicKey pk = HandySignatur.schluessel(pub(naehe));
         JSONObject req = new JSONObject().put("aktion", "naehe_anmelden").put("schluessel", pub(naehe)).put("gueltigTage", 30)
                 .put("signatur", signaturFuer(geraet, HandyApiHandler.naeheZweck(pk), k, "nonce-n-0000001"));
@@ -354,6 +355,29 @@ public class HandyApiHandlerTest {
         kopplungen.rechteSetzen(k, new ArrayList<>());
         assertTrue(aktion(k, new JSONObject().put("aktion", "naehe_abmelden")).getBoolean("ok"));
         assertNull(kopplungen.naeheSchluessel(k, jetzt));
+        assertTrue("nichts ans Auto", befehle.isEmpty());
+    }
+
+    /** 0.1.43.29 HANDY_SCHLUESSEL_PASSIV: Nähe-Schlüssel nur mit am Auto entstandenem oder bestätigtem Geräteschlüssel. */
+    @Test
+    public void naeheAnmeldenNurMitAmAutoBestaetigtemSchluessel() throws Exception {
+        String k = handy();
+        KeyPair geraet = paar(), naehe = paar();
+        kopplungen.rechteSetzen(k, Kopplungen.RECHTE);
+        aktionen.put("annaeherung", true);
+        // Schlüssel erst lange nach dem Koppeln gemeldet: nicht bestätigt
+        kopplungen.schluesselMelden(k, pub(geraet), "android", "Pixel 8", jetzt + Kopplungen.KOPPEL_FENSTER_MS + 1);
+        assertFalse(kopplungen.schluesselBesitzer(k));
+        java.security.PublicKey pk = HandySignatur.schluessel(pub(naehe));
+        JSONObject req = new JSONObject().put("aktion", "naehe_anmelden").put("schluessel", pub(naehe)).put("gueltigTage", 30)
+                .put("signatur", signaturFuer(geraet, HandyApiHandler.naeheZweck(pk), k, "nonce-u-0000001"));
+        assertEquals("schluessel_unbestaetigt", aktion(k, req).getString("grund"));
+        assertNull(kopplungen.naeheSchluessel(k, jetzt));
+        // am Autobildschirm bestätigt: jetzt geht es
+        assertTrue(kopplungen.schluesselBesitzerBestaetigen(k, Kopplungen.fingerabdruck(pub(geraet))));
+        JSONObject r = aktion(k, req);
+        assertTrue(r.toString(), r.getBoolean("ok"));
+        assertEquals(pub(naehe), kopplungen.naeheSchluessel(k, jetzt));
         assertTrue("nichts ans Auto", befehle.isEmpty());
     }
 

@@ -202,6 +202,37 @@ public class HandyAktionen014328Test {
         assertEquals(2, fensterBodies.size());
     }
 
+    /** 0.1.43.30 Handy-App komplett: Sammelknopf „alle“ (auf, zu, spalt) wie am Launcher, Öffnen und Spalt mit Rückfrage. */
+    @Test
+    public void fensterAlleMitRueckfrage() throws Exception {
+        String k = handy("fenster");
+        for (String z : new String[]{"auf", "spalt"}) {
+            jetzt += 60_000;
+            assertEquals(z, "aktion_bestaetigen", aktion(k, new JSONObject().put("aktion", "fenster").put("fenster", "alle").put("ziel", z)).getString("grund"));
+        }
+        assertTrue(fensterBodies.isEmpty());
+        jetzt += 60_000;
+        assertTrue(aktion(k, new JSONObject().put("aktion", "fenster").put("fenster", "alle").put("ziel", "zu")).getBoolean("ok"));
+        jetzt += 60_000;
+        JSONObject r = aktion(k, new JSONObject().put("aktion", "fenster").put("fenster", "alle").put("ziel", "spalt").put("bestaetigt", true));
+        assertTrue(r.getBoolean("ok"));
+        assertEquals("alle", r.getString("fenster"));
+        assertEquals(2, fensterBodies.size());
+        // „spalt“ nur beim Sammelknopf, „halb“ nie
+        for (String[] f : new String[][]{{"vl", "spalt"}, {"alle", "halb"}, {"dach", "spalt"}}) {
+            jetzt += 60_000;
+            assertEquals("werte", aktion(k, new JSONObject().put("aktion", "fenster").put("fenster", f[0]).put("ziel", f[1]).put("bestaetigt", true)).getString("grund"));
+        }
+        // ohne Recht nichts, nicht im Stand nichts
+        String ohne = handy("klima");
+        jetzt += 60_000;
+        assertEquals("nicht_erlaubt", aktion(ohne, new JSONObject().put("aktion", "fenster").put("fenster", "alle").put("ziel", "zu")).getString("grund"));
+        imStand = false;
+        jetzt += 60_000;
+        assertEquals("nicht_im_stand", aktion(k, new JSONObject().put("aktion", "fenster").put("fenster", "alle").put("ziel", "zu")).getString("grund"));
+        assertEquals(2, fensterBodies.size());
+    }
+
     // ------------------------------------------------------------------ Kofferraum
 
     @Test

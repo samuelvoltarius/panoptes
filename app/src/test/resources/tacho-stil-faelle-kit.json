@@ -1,0 +1,595 @@
+[
+ {
+  "name": "stil_alles",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "rund",
+     "wert": "leistung",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "stil": "metall",
+     "striche": "fein",
+     "leuchten": 2,
+     "schrift": "sport"
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "schraeg": 12
+    },
+    {
+     "typ": "reifen",
+     "x": 700,
+     "y": 220,
+     "b": 260,
+     "h": 220,
+     "form": "auto",
+     "leuchten": 1
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "rund",
+     "wert": "leistung",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": -50,
+     "max": 150,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "sport",
+     "leuchten": 2,
+     "stil": "metall",
+     "striche": "fein"
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "ecken": 0,
+     "schraeg": 12
+    },
+    {
+     "typ": "reifen",
+     "x": 700,
+     "y": 220,
+     "b": 260,
+     "h": 220,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "form": "auto"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_standard_bleibt_v2",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "rund",
+     "wert": "akku",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "stil": "flach",
+     "striche": "normal",
+     "leuchten": 0
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "schraeg": 0
+    },
+    {
+     "typ": "reifen",
+     "x": 700,
+     "y": 220,
+     "b": 260,
+     "h": 220,
+     "form": "zahlen"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "rund",
+     "wert": "akku",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 100,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "schmal"
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "ecken": 0
+    },
+    {
+     "typ": "reifen",
+     "x": 700,
+     "y": 220,
+     "b": 260,
+     "h": 220,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_klemmen",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "zahl",
+     "wert": "akku",
+     "x": 20,
+     "y": 20,
+     "b": 200,
+     "h": 60,
+     "leuchten": 9
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "schraeg": -99
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "zahl",
+     "wert": "akku",
+     "x": 20,
+     "y": 20,
+     "b": 200,
+     "h": 60,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte",
+     "leuchten": 3
+    },
+    {
+     "typ": "flaeche",
+     "x": 660,
+     "y": 10,
+     "b": 330,
+     "h": 200,
+     "farbe": "#111C24",
+     "ecken": 0,
+     "schraeg": -30
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_unbekannt",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "rund",
+     "wert": "akku",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "stil": "chrom",
+     "striche": "dick",
+     "schrift": "comic"
+    },
+    {
+     "typ": "karte",
+     "x": 600,
+     "y": 20,
+     "b": 300,
+     "h": 200,
+     "leuchten": 2
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "rund",
+     "wert": "akku",
+     "x": 20,
+     "y": 60,
+     "b": 300,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 100,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "schmal"
+    },
+    {
+     "typ": "karte",
+     "x": 600,
+     "y": 20,
+     "b": 300,
+     "h": 200,
+     "farbe": "#FFFFFF",
+     "blick": "fahrt",
+     "rahmen": 4,
+     "akzent": "#35D0E6"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_nur_schrift_sport",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "uhr",
+     "x": 20,
+     "y": 20,
+     "b": 200,
+     "h": 60,
+     "schrift": "sport"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "uhr",
+     "x": 20,
+     "y": 20,
+     "b": 200,
+     "h": 60,
+     "farbe": "#FFFFFF",
+     "schrift": "sport",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "kombi_form",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#FFFFFF",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "zahl",
+     "wert": "akku",
+     "x": 0,
+     "y": 0,
+     "b": 160,
+     "h": 50,
+     "farbe": "#000000"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#FFFFFF",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#000000",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "zahl",
+     "wert": "akku",
+     "x": 0,
+     "y": 0,
+     "b": 160,
+     "h": 50,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": [
+   "kontrast"
+  ]
+ },
+ {
+  "name": "kombi_unbekannt",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "form": "stern"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#0E1620",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 370,
+     "y": 150,
+     "b": 260,
+     "h": 150,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": []
+ }
+]

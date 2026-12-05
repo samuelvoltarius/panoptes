@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Palco</string>
+    <string name="widget_schnellknoepfe">Pulsanti rapidi</string>
+    <string name="vorlage_buehne">Palco</string>
+    <string name="vorlage_buehne_text">Auto 3D su pedana girevole illuminata, scena, pulsanti rotondi, autonomia e pressione pneumatici, orologio e musica</string>
+    <string name="buehne_einstellungen">Impostazioni palco</string>
+    <string name="buehne_drehen_hinweis">Veicolo 3D: scorri per ruotare</string>
+    <string name="buehne_leiste">Autonomia e pressione pneumatici</string>
+    <string name="buehne_k_schloss">Chiusura</string>
+    <string name="buehne_k_fenster">Finestrini</string>
+    <string name="buehne_k_dach">Tetto apribile</string>
+    <string name="buehne_k_kofferraum">Bagagliaio</string>
+    <string name="buehne_k_klima">Clima</string>
+    <string name="buehne_k_ton">Volume</string>
+    <string name="buehne_k_tacho">Quadro</string>
+    <string name="buehne_sperre_fahrt">Solo da fermi.</string>
+    <string name="buehne_sperre_gang">Solo in P.</string>
+    <string name="buehne_kein_dach">Quest’auto non segnala un tetto apribile.</string>
+    <string name="buehne_kofferraum_frage">Il launcher non apre né chiude mai il bagagliaio. Aprire la pagina del veicolo in Panoptes? Lì confermi di nuovo.</string>
+    <string name="buehne_offen">Ora: aperto</string>
+    <string name="buehne_zu">Ora: chiuso</string>
+    <string name="buehne_tacho_wahl">Scegli la vista del quadro in Panoptes</string>
+    <string name="buehne_szene">Scena</string>
+    <string name="buehne_drehen_aus">Ferma rotazione lenta</string>
+    <string name="buehne_drehen_an">Ruota lentamente a riposo</string>
+    <string name="buehne_einheit">Pressione in %1$s</string>
+    <string name="buehne_knoepfe">Ordina pulsanti</string>
+    <string name="buehne_foto_waehlen">Scegli foto propria …</string>
+    <string name="buehne_foto_hinweis">Foto dal telefono: inviala all’auto con Panoptes (File), poi sceglila qui.</string>
+    <string name="buehne_knoepfe_hinweis">Mostra, nascondi o sposta un pulsante. Salvato solo su questo display.</string>
+    <string name="buehne_ausblenden">Nascondi</string>
+    <string name="buehne_einblenden">Mostra</string>
+    <string name="buehne_nach_links">A sinistra</string>
+    <string name="buehne_nach_rechts">A destra</string>
+</resources>

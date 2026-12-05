@@ -408,6 +408,10 @@
         "label": "Schermvergrendeling",
         "note": "Iemand heeft op het vergrendelde scherm meerdere keren een verkeerde pincode ingevoerd."
       },
+      "apps_apk": {
+        "label": "Apps installeren",
+        "note": "Er is een app naar de auto gestuurd die wacht op bevestiging op het autoscherm, of een installatie is klaar."
+      },
       "system_updates": {
         "label": "Updates",
         "note": "Nieuwe versie van Panoptes of de launcher, en wanneer een update klaar is."
@@ -2073,7 +2077,8 @@
       "abschreckung": "Afschrikking",
       "stopp": "Bewaker stopt als …",
       "fahrt": "Rit",
-      "aktionen": "Voertuigacties"
+      "aktionen": "Voertuigacties",
+      "webcam": "USB-webcam"
     },
     "surveillance": {
       "triggerMode": {
@@ -2519,6 +2524,19 @@
       "startbildschirm": {
         "title": "Panoptes Launcher als startscherm",
         "help": "Met Home kom je dan bij de Panoptes Launcher in plaats van het BYD-startscherm. Na het inschakelen vraagt de launcher of hij moet blijven. Tik je niet binnen 5 minuten op Behouden, dan gaat alles vanzelf terug. Terug kan altijd: huisknop in de launcher, deze schakelaar of Telegram \"/startbildschirm original\". Het BYD-startscherm blijft in de auto en wordt nooit verwijderd."
+      }
+    },
+    "webcam": {
+      "aktiv": {
+        "title": "Extra USB-webcam",
+        "help": "Sluit je een USB-webcam (UVC) aan op het middenscherm, dan vraagt Android één keer om toestemming. Daarna zie je het beeld onder „Camera’s live” en, met het recht „Camera”, ook op je telefoon. De webcam draait alleen zolang iemand kijkt. Zonder webcam of met deze schakelaar uit gebeurt er niets. Standaard uit."
+      },
+      "aufloesung": {
+        "title": "USB-webcam: beeldgrootte",
+        "help": "Groter = scherper, maar meer data via het mobiele netwerk. Ruwe beelden zonder JPEG gaan tot 640×480.",
+        "niedrig": "Klein (tot 640×480)",
+        "mittel": "Middel (tot 1280×720)",
+        "hoch": "Groot (tot 1920×1080)"
       }
     },
     "kamera": {
@@ -3009,7 +3027,9 @@
     "grund_nur_fahrt": "De bewaker werkt alleen als de auto aan staat.",
     "grund_akku": "Gestopt om de accu te sparen.",
     "grund_v12": "Gestopt om de kleine 12V-accu te sparen.",
-    "grund_lange_geparkt": "Gestopt na lang parkeren, om stroom te sparen."
+    "grund_lange_geparkt": "Gestopt na lang parkeren, om stroom te sparen.",
+    "abschreckung_einmal": "Schermafschrikking liep één keer",
+    "abschreckung_n": "Schermafschrikking liep {0} keer"
   },
   "selbstheilung": {
     "titel": "Panoptes heeft even je hulp nodig",
@@ -3041,6 +3061,13 @@
     "valet_falsch": "Verkeerde pincode.",
     "valet_warten": "Wacht {s} seconden.",
     "valet_fehler": "Nu niet mogelijk. Probeer het zo opnieuw.",
+    "valet_hilfe_passwort": "Houd ingedrukt en voer het wachtwoord in om te ontgrendelen.",
+    "valet_hilfe_muster": "Houd ingedrukt en teken het patroon om te ontgrendelen.",
+    "valet_passwort": "Wachtwoord",
+    "valet_muster": "Teken het patroon",
+    "valet_falsch_passwort": "Wachtwoord onjuist.",
+    "valet_falsch_muster": "Patroon onjuist.",
+    "valet_abbrechen": "Annuleren",
     "valet_fehlversuche_titel": "Schermvergrendeling: verkeerde pincode",
     "valet_fehlversuche_text": "Op het scherm is {0} keer een verkeerde pincode ingevoerd."
   },
@@ -3158,5 +3185,42 @@
   "klima_timer": {
     "hinweis": "Klimaat gaat om {0} vanzelf uit (timer).",
     "rest": "Verwarmt nog {0} min"
+  },
+  "apk": {
+    "meldung_neu_titel": "App wacht op bevestiging",
+    "meldung_neu_text": "{0} {1} is naar de auto gestuurd. Wordt alleen geïnstalleerd als je op het autoscherm bevestigt.",
+    "meldung_ok_titel": "App geïnstalleerd",
+    "meldung_ok_text": "{0} {1} is geïnstalleerd.",
+    "meldung_nicht_titel": "App niet geïnstalleerd",
+    "meldung_nicht_text": "{0} {1} is niet geïnstalleerd ({2}).",
+    "recht_fehlt": "Recht „Apps installeren” ontbreekt – alleen het autoscherm kan het inschakelen (Gekoppelde apparaten)."
+  },
+  "fernansicht": {
+    "wer_login": "Aangemelde browser",
+    "frage_titel": "Weergave op afstand",
+    "frage_text": "{0} wil het hele scherm zien en bedienen als de auto stilstaat. Toestaan?",
+    "frage_erlauben": "Toestaan",
+    "frage_ablehnen": "Weigeren",
+    "band_beenden": "Stoppen",
+    "band_text": "{0} kijkt mee op dit scherm",
+    "band_text_login": "Weergave op afstand: iemand kijkt mee op dit scherm",
+    "recht_fehlt": "Recht „Weergave op afstand” ontbreekt – zet het aan op het autoscherm onder Gekoppelde apparaten (alleen telefoon van de eigenaar).",
+    "unverschluesselt": "Weergave op afstand alleen versleuteld via de Panoptes-brug of Tailscale.",
+    "am_display": "Het autoscherm zelf heeft geen weergave op afstand nodig.",
+    "kopplung": "Niet voor gekoppelde diensten.",
+    "belegt": "Iemand anders kijkt al mee.",
+    "fahrt": "Tijdens het rijden alleen kijken – bedienen kan als de auto in P staat.",
+    "display_fehlt": "De vraag kon niet op het autoscherm worden getoond.",
+    "hinweis_fehlt": "De melding op het autoscherm kan niet worden getoond – daarom geen weergave op afstand.",
+    "kein_bild": "Geen beeld – staat het autoscherm uit?",
+    "kein_eingabefeld": "Tik eerst een invoerveld aan en verstuur dan de tekst.",
+    "text_geht_nicht": "Tekst invoeren kan alleen met de Panoptes-toegankelijkheidsdienst aan.",
+    "abgelehnt": "Geweigerd op het autoscherm.",
+    "nicht_bestaetigt": "Niet op tijd bevestigd op het autoscherm.",
+    "am_display_beendet": "Gestopt op het autoscherm.",
+    "zeit_um": "Weergave op afstand gestopt (tijd om). Start opnieuw.",
+    "recht_entzogen": "Weergave op afstand gestopt: recht ingetrokken.",
+    "nur_display": "Dit kan alleen direct op het autoscherm.",
+    "beendet": "Weergave op afstand gestopt."
   }
 }

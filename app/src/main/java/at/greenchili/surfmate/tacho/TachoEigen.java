@@ -24,7 +24,8 @@ import java.util.regex.Pattern;
  * gibt die Warnung {@code kontrast}. Speichern geht nur im Stand (TachoApiHandler, Fahrsperre).
  *
  * <p>0.1.44 (E1): Version 2 = freier Editor ({@link TachoFrei}). Beide Versionen sind ladbar; {@link #pruefen}
- * waehlt die Regeln nach {@code version}. {@link #standard()} bleibt Version 1.
+ * waehlt die Regeln nach {@code version}. {@link #standard()} bleibt Version 1. 0.1.43.30: Version 3 (neue Elemente)
+ * prueft ebenfalls {@link TachoFrei}.
  */
 public final class TachoEigen {
 
@@ -99,7 +100,7 @@ public final class TachoEigen {
         String format = roh.optString("format", FORMAT);
         if (!FORMAT.equals(format)) return null;
         int version = roh.optInt("version", VERSION);
-        if (version == TachoFrei.VERSION) return TachoFrei.pruefen(roh);
+        if (version == TachoFrei.VERSION || version == TachoFrei.VERSION_V3) return TachoFrei.pruefen(roh);
         if (version != VERSION) return null;
         List<String> warn = new java.util.ArrayList<>();
         try {
@@ -162,7 +163,7 @@ public final class TachoEigen {
             if (!roh.has("format") || !roh.has("version")) return null;
             Object v = roh.opt("version");
             double nr = v instanceof Number ? ((Number) v).doubleValue() : -1;
-            if (!FORMAT.equals(roh.opt("format")) || (nr != VERSION && nr != TachoFrei.VERSION)) return null;
+            if (!FORMAT.equals(roh.opt("format")) || (nr != VERSION && nr != TachoFrei.VERSION && nr != TachoFrei.VERSION_V3)) return null;
             return pruefen(roh);
         } catch (Exception e) {
             return null;

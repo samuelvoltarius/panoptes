@@ -43,11 +43,19 @@ public final class TachoAnsicht {
      */
     public static final List<String> GALERIE = Collections.unmodifiableList(Arrays.asList(
             "analog", "retro", "minimal", "futur", "rennen", "eco", "gross", "sonne", "karte", "abbiegen",
-            "bogen", "saeulen", "chrono", "kacheln", "tunnel", "kombi", "kasten"));
+            "bogen", "saeulen", "chrono", "kacheln", "tunnel", "kombi", "kasten", "navi"));
+    /**
+     * 0.1.43.30: 12 Tacho-Vorlagen aus {@code web/shared/tacho-vorlagen.js}, jede ein Design der Version 2 (Dateien unter
+     * {@code docs/tacho-vorlagen/}). Gleiche Reihenfolge wie die JS-Anmeldung (Vertragstest {@code TachoVorlagenTest}).
+     */
+    public static final List<String> VORLAGEN = Collections.unmodifiableList(Arrays.asList(
+            "klassik", "sprint", "mitternacht", "effizienz", "kartenblick", "reise", "lcd", "familie", "deutlich",
+            "winter", "ladestand", "lotse"));
     public static final List<String> DESIGNS;
     static {
         List<String> alle = new java.util.ArrayList<>(Arrays.asList(KLAR, SPORT, NACHT, HORIZONT, ROUTE));
         alle.addAll(GALERIE);
+        alle.addAll(VORLAGEN);
         DESIGNS = Collections.unmodifiableList(alle);
     }
     /** Seite fuer die Ansicht, nur aus den App-Assets (kein Netz). */
@@ -159,6 +167,32 @@ public final class TachoAnsicht {
         return r;
     }
 
+    /**
+     * 0.1.43.30 (Format v3): Akku-Temperatur und Fahrmodus, nur aus belegter Quelle, sonst weglassen (Ansicht zeigt „–“).
+     * {@code akkuTempC} = Mittel der Zelltemperaturen aus dem BMS ({@code avgCellTempC}, sonst Mitte aus hoechster und
+     * niedrigster Zelle), nie die Kuehlmittel- oder Innentemperatur. {@code fahrmodus} = Fahrmodus auf der
+     * Einstellungsachse des Sammlers ({@code operationMode} 1 normal, 2 eco, 3 sport, 4 Schnee), wie die Automation
+     * {@code DRIVE_MODE}; alles andere = unbekannt.
+     */
+    static void akkuUndModus(JSONObject r, double avgZelle, double hoechste, double niedrigste, int modus) throws Exception {
+        double t = !Double.isNaN(avgZelle) ? avgZelle
+                : !Double.isNaN(hoechste) && !Double.isNaN(niedrigste) ? (hoechste + niedrigste) / 2 : Double.NaN;
+        if (!Double.isNaN(t) && t >= -40 && t <= 80) r.put("akkuTempC", (int) Math.round(t));
+        String m = fahrmodus(modus);
+        if (m != null) r.put("fahrmodus", m);
+    }
+
+    /** Fahrmodus-Wort (Erlaubnisliste {@link TachoFrei#MODI}) oder null. */
+    static String fahrmodus(int modus) {
+        switch (modus) {
+            case 1: return "normal";
+            case 2: return "eco";
+            case 3: return "sport";
+            case 4: return "schnee";
+            default: return null;
+        }
+    }
+
     /** Ganganzeige nach {@code GearMonitor} (1..6), sonst null. */
     static String gang(int g) {
         switch (g) {
@@ -194,6 +228,8 @@ public final class TachoAnsicht {
         double kmh = Double.NaN, soc = Double.NaN, rw = Double.NaN, kw = Double.NaN, aussen = Double.NaN;
         int gang = 0;
         long km = -1;
+        double zelleMittel = Double.NaN, zelleHoch = Double.NaN, zelleTief = Double.NaN;
+        int modus = -1;
         try {
             at.greenchili.surfmate.byd.BydVehicleData v =
                     at.greenchili.surfmate.byd.BydDataCollector.getInstance().getData();
@@ -208,9 +244,14 @@ public final class TachoAnsicht {
                     km = v.totalMileageKm;
                 reifenKpa = v.tyrePressure;
                 verbrauchAuto = v.avgElecConPer100Km;
+                zelleMittel = v.avgCellTempC;
+                zelleHoch = v.highCellTempC;
+                zelleTief = v.lowCellTempC;
+                modus = v.operationMode;
             }
         } catch (Throwable ignored) { }
         JSONObject r = antwort(aktiv, kmh, soc, rw, design(), kw, gang, aussen, km);
+        akkuUndModus(r, zelleMittel, zelleHoch, zelleTief, modus);
         JSONObject eigenDesign = null;
         String eigenKennung = "";
         // 0.1.43.28 (Punkt 3): „3 Abschnitte“ ist fuer die Seite ein ganz normales eigenes Design (Version 2).
@@ -228,11 +269,23 @@ public final class TachoAnsicht {
             if (cmd == null || !stand.equals(cmd.optString("eigenStand", ""))) r.put("eigen", e);
         }
         // 0.1.43.28 (Punkt 1/2/5b): neue Werte, Warnungen, Kartenstil.
-        werte(r, eigenDesign, reifenKpa, verbrauchAuto, kmh, kw, soc, opt, jetzt);
+        // 0.1.43.30 (Navi im Tacho): Tempolimit aus Maps/Waze nur als Rueckfall (cmd.limitFremd, nur mit Schalter).
+        werte(r, eigenDesign, reifenKpa, verbrauchAuto, kmh, kw, soc, opt, jetzt,
+                cmd != null ? cmd.optInt("limitFremd", -1) : -1, cmd != null ? cmd.optString("limitQuelle", "") : "");
+        naviUndBlitzer(r, opt, jetzt);
+        // 0.1.43.30: Waechter-Meldung nach dem Parken (TachoWaechter), nur mit Element im Design oder Hinweis-Schalter.
+        waechter(r, cmd, eigenDesign, opt, gang(gang), jetzt);
         if (mitte) {
-            // Mittelbildschirm: nie Kamera, Video oder App-Fenster (die gehoeren nur zur Projektion), Karte und Werte ja.
+            // Mittelbildschirm: nie Video oder App-Fenster (die gehoeren nur zur Projektion), Karte und Werte ja.
+            // 0.1.43.30: Kamera nur mit eigenem Schalter (TachoKameraAnsicht.K_MITTE, ab Werk aus), gleiche Regeln wie im
+            // Kombi, und nur ohne laufende Projektion (die hat Vorrang); siehe TachoKameraAnsicht.schrittMitte.
             r.put("mitte", true).put("kombi", kombiErreichbar(jetzt));
-            r.put("kamera", "").put("video", false).put("videoId", "");
+            String kameraMitte = "";
+            try {
+                kameraMitte = TachoKameraAnsicht.schrittMitte(aktiv, gang(gang),
+                        TachoKameraAnsicht.bereich(cmd != null ? cmd.optJSONArray("bereich") : null)).optString("kamera", "");
+            } catch (Throwable ignored) { }
+            r.put("kamera", kameraMitte).put("video", false).put("videoId", "");
             r.put("appFenster", new JSONObject().put("zustand", TachoAppFenster.AUS));
             karteNacht(r, cmd, opt, jetzt);
             return r;
@@ -314,6 +367,35 @@ public final class TachoAnsicht {
      */
     static void werte(JSONObject r, JSONObject eigen, int[] reifenKpa, double verbrauchAuto, double kmh, double kw,
                       double soc, TachoOptionen opt, long jetzt) throws Exception {
+        werte(r, eigen, reifenKpa, verbrauchAuto, kmh, kw, soc, opt, jetzt, -1, "");
+    }
+
+    /**
+     * 0.1.43.30 (Navi im Tacho): gueltiges Tempolimit aus der Benachrichtigung von Maps/Waze (5..130, Vielfaches von 5) oder
+     * -1. Kommt nur von der eigenen Ansicht (App-Prozess), nur eine Zahl.
+     */
+    static int limitFremd(int kmh) {
+        return kmh >= 5 && kmh <= 130 && kmh % 5 == 0 ? kmh : -1;
+    }
+
+    /** Quelle des Fremd-Limits: nur "maps" oder "waze". */
+    static String quelleFremd(String q) {
+        return "waze".equals(q) ? "waze" : "maps";
+    }
+
+    /** 0.1.43.30: Schalterstand fuer die Ansicht und Blitzer-Hinweis (nur mit Schalter, nur waehrend einer Warnung). */
+    static void naviUndBlitzer(JSONObject r, TachoOptionen opt, long jetzt) throws Exception {
+        r.put("naviFremd", opt.naviFremd);
+        if (!opt.blitzer) return;
+        try {
+            JSONObject b = at.greenchili.surfmate.blitzer.BlitzerDienst.tachoHinweis(jetzt);
+            if (b != null) r.put("blitzer", b);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Wie oben, mit Tempolimit aus Maps/Waze als Rueckfall (nur mit Schalter {@link TachoOptionen#naviFremd}). */
+    static void werte(JSONObject r, JSONObject eigen, int[] reifenKpa, double verbrauchAuto, double kmh, double kw,
+                      double soc, TachoOptionen opt, long jetzt, int limitFremdKmh, String limitQuelle) throws Exception {
         double[] bar = reifenBar(reifenKpa);
         org.json.JSONArray ra = new org.json.JSONArray();
         boolean einer = false;
@@ -333,7 +415,12 @@ public final class TachoAnsicht {
             JSONObject l = at.greenchili.surfmate.navmap.nav.TempolimitStand.json(jetzt);
             if (l != null) limit = l.optInt("kmh", -1);
         } catch (Throwable ignored) { }
-        if (limit > 0) r.put("limit", limit);
+        String quelle = limit > 0 ? "osm" : null;
+        if (limit <= 0 && opt.naviFremd && limitFremd(limitFremdKmh) > 0) {
+            limit = limitFremd(limitFremdKmh);
+            quelle = quelleFremd(limitQuelle);
+        }
+        if (limit > 0) r.put("limit", limit).put("limitQuelle", quelle);
         if (hatTyp(eigen, "medien")) {
             try {
                 JSONObject m = at.greenchili.surfmate.server.LauncherMusik.lesen(jetzt, null);
@@ -347,6 +434,19 @@ public final class TachoAnsicht {
             } catch (Throwable ignored) { }
         }
         r.put("warn", TachoWarnung.kern(bar, soc, kmh, limit, opt, jetzt));
+    }
+
+    /**
+     * 0.1.43.30: {@code waechter} = Meldung „Waehrend du weg warst“ ({@link TachoWaechter#kern}), nur wenn das Design ein
+     * Element {@code waechter} hat oder der Hinweis eingeschaltet ist; das Vorschaubild nur in P und nur, wenn die
+     * Ansicht es noch nicht hat ({@code cmd.waechterStand}).
+     */
+    static void waechter(JSONObject r, JSONObject cmd, JSONObject eigen, TachoOptionen opt, String gang, long jetzt) {
+        if (!hatTyp(eigen, "waechter") && !opt.waechterHinweis) return;
+        try {
+            JSONObject w = TachoWaechter.kern(jetzt, gang, cmd != null ? cmd.optString("waechterStand", "") : "");
+            if (w != null) r.put("waechter", w.put("hinweis", opt.waechterHinweis));
+        } catch (Throwable ignored) { }
     }
 
     private static volatile long kombiZeit;

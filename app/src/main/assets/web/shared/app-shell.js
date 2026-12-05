@@ -856,6 +856,9 @@
             // 0.1.43 (S3): die Seite zeigt den Panoptes-Bildschirm im Auto auf Handy/PC (nicht das Handy im Auto); am
             // Display selbst ohne Sinn (man sieht ihn ja schon) – fern: nur in der Fernbedienung als Reiter
             { href: 'remote-dev-view.html', label: 'Bildschirm im Auto', i18n: 'shell.page_bildschirm', fern: true, stufe: 'c' },
+            // Fernansicht ganzes Display (05.12.): vom Handy/PC jede App sehen und im Stand bedienen; am Display zeigt
+            // dieselbe Seite, ob jemand zusieht, mit „Beenden“ und der Dauer-Erlaubnis (ab Werk aus)
+            { href: 'fernansicht.html',     label: 'Bildschirm am Handy', i18n: 'shell.page_fernansicht', stufe: 'b' },
             // 0.1.38: alles fürs Display im Auto auf einer Seite (Tacho, Hintergrund, Display-Sperre, Launcher)
             { href: 'display.html',         label: 'Display',            i18n: 'shell.page_display', stufe: 'b' },
             // 0.1.38: Startbildschirm-App (Panoptes Launcher) einrichten, Recht „launcher“

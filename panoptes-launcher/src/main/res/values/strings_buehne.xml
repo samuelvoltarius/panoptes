@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Stage</string>
+    <string name="widget_schnellknoepfe">Quick buttons</string>
+    <string name="vorlage_buehne">Stage</string>
+    <string name="vorlage_buehne_text">3D car on a lit turntable, scene, round quick buttons, range and tyre pressure, clock and music</string>
+    <string name="buehne_einstellungen">Stage settings</string>
+    <string name="buehne_drehen_hinweis">3D vehicle: swipe to turn</string>
+    <string name="buehne_leiste">Range and tyre pressure</string>
+    <string name="buehne_k_schloss">Lock</string>
+    <string name="buehne_k_fenster">Windows</string>
+    <string name="buehne_k_dach">Sunroof</string>
+    <string name="buehne_k_kofferraum">Boot</string>
+    <string name="buehne_k_klima">Climate</string>
+    <string name="buehne_k_ton">Volume</string>
+    <string name="buehne_k_tacho">Cluster</string>
+    <string name="buehne_sperre_fahrt">Only when stationary.</string>
+    <string name="buehne_sperre_gang">Only in P.</string>
+    <string name="buehne_kein_dach">This car reports no sunroof.</string>
+    <string name="buehne_kofferraum_frage">The launcher never opens or closes the boot. Open the vehicle page in Panoptes? There you confirm again.</string>
+    <string name="buehne_offen">Currently: open</string>
+    <string name="buehne_zu">Currently: closed</string>
+    <string name="buehne_tacho_wahl">Choose cluster view in Panoptes</string>
+    <string name="buehne_szene">Scene</string>
+    <string name="buehne_drehen_aus">Stop slow turning</string>
+    <string name="buehne_drehen_an">Turn slowly when idle</string>
+    <string name="buehne_einheit">Tyre pressure in %1$s</string>
+    <string name="buehne_knoepfe">Arrange buttons</string>
+    <string name="buehne_foto_waehlen">Choose own photo …</string>
+    <string name="buehne_foto_hinweis">Own photo from the phone: send it to the car with Panoptes (Files), then choose it here.</string>
+    <string name="buehne_knoepfe_hinweis">Show, hide or move a button. Stored on this display only.</string>
+    <string name="buehne_ausblenden">Hide</string>
+    <string name="buehne_einblenden">Show</string>
+    <string name="buehne_nach_links">Move left</string>
+    <string name="buehne_nach_rechts">Move right</string>
+</resources>

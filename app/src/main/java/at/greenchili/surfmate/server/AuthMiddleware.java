@@ -100,9 +100,25 @@ public class AuthMiddleware {
      * Loopback-Verbindung, nicht über tailscaled oder einen Tunnel. Ein Login aus der Ferne reicht hier nicht.
      */
     public static boolean isDirektAmAuto() {
+        // Fernansicht (05.12.): solange jemand das Display aus der Ferne bedienen kann, ist ein Tipp am Display kein
+        // Beweis mehr, dass jemand im Auto sitzt – sonst ließen sich Rechte „nur am Display“ aus der Ferne vergeben.
+        return isLoopbackAmAuto() && !FernansichtApiHandler.fernbedienungLaeuft();
+    }
+
+    /**
+     * Fernansicht: rohe Prüfung „Loopback vom Gerät selbst, kein Tunnel, nicht tailscaled, kein Kopplungs-JWT, keine
+     * Web-Sitzung“ – auch während einer Fernansicht. Nur für deren eigene Knöpfe am Display (Beenden, Rückfrage).
+     */
+    public static boolean isLoopbackAmAuto() {
         java.net.SocketAddress peer = REQUEST_PEER.get();
         return peer != null && !isExternRequest() && !isHandyWebRequest()
                 && istLoopback(peer) && !relayedByTailscaled(peer);
+    }
+
+    /** Fernansicht: Loopback-Verbindung, die tailscaled weitergereicht hat (Tailscale, userspace networking). */
+    static boolean isTailscaledRelay() {
+        java.net.SocketAddress peer = REQUEST_PEER.get();
+        return peer != null && istLoopback(peer) && relayedByTailscaled(peer);
     }
 
     /**
@@ -388,7 +404,7 @@ public class AuthMiddleware {
             "/launcher", "/launcher.html", "/vehicle-control", "/vehicle-control.html", "/telegram", "/telegram.html",
             "/meldungen.html", "/byd-cloud", "/byd-cloud.html", "/road-sense", "/road-sense.html", "/system", "/system.html",
             "/network", "/network.html", "/notifications", "/notifications.html", "/seat-positions", "/seat-positions.html",
-            "/key-mapping", "/key-mapping.html", "/fehler-melden.html", "/support-paket.html", "/auto-funktionen.html", "/about",
+            "/key-mapping", "/key-mapping.html", "/fehler-melden.html", "/support-paket.html", "/fernansicht.html", "/auto-funktionen.html", "/about",
             "/about.html"));
 
     /** Gibt es diese statische Datei (relativ zum Web-Ordner, z. B. {@code local/x.html})? Setzt {@code HttpServer}. */

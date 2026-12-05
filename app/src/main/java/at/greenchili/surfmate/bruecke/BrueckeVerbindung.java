@@ -72,6 +72,12 @@ public final class BrueckeVerbindung {
         Runnable einmalFertig;
         /** Lokale Stream-Quelle für LIVE (im Test ersetzt). */
         BrueckeLive.Quelle liveQuelle;
+        /** 0.1.43.30: Kamerawechsel blockiert nie den Empfang (eigener kurzer Thread; im Test sofort). */
+        java.util.function.Consumer<Runnable> nebenbei = r -> {
+            Thread t = new Thread(r, "bruecke-kamera");
+            t.setDaemon(true);
+            t.start();
+        };
         /** 0.1.25 Anklopfen vom Planer: Route sofort lesen (Übernahme bleibt ein Tipp am Auto). Im Test ersetzt. */
         Runnable klopfen = () -> {
             Thread t = new Thread(() -> {
@@ -236,9 +242,17 @@ public final class BrueckeVerbindung {
             }
             String t = j.optString("t", "");
             long id = j.optLong("id", -1);
-            if (id < 0 || !(t.equals("ab") || t.equals("da") || t.equals("keyframe"))) return false;
+            if (id < 0 || !(t.equals("ab") || t.equals("da") || t.equals("keyframe") || t.equals("kamera"))) return false;
             BrueckeLive.Sitzung s = c.live;
             boolean seine = s != null && s.id == id;
+            if (t.equals("kamera")) {   // 0.1.43.30: Kamera während der Sitzung wechseln (0–4)
+                Object k = j.opt("k");
+                if (seine && k instanceof Integer) {
+                    int n = (Integer) k;
+                    nebenbei.accept(() -> s.kamera(n));
+                }
+                return true;
+            }
             if (t.equals("ab")) {
                 c.abgebrochen.add(id);
                 if (seine) s.stopp = true;
@@ -282,8 +296,8 @@ public final class BrueckeVerbindung {
                 BrueckeLive.Sitzung s = new BrueckeLive.Sitzung(id, uhr.getAsLong());
                 c.live = s;
                 BrueckeLive.Quelle q = liveQuelle != null ? liveQuelle : BrueckeLive.imDaemon();
-                BrueckeLive.laufen(s, j.optString("q", "ULTRA_LOW").toUpperCase(java.util.Locale.ROOT), q, aus,
-                        weiter.konto(), uhr);
+                BrueckeLive.laufen(s, j.optString("q", "ULTRA_LOW").toUpperCase(java.util.Locale.ROOT),
+                        BrueckeLive.kamera(j), j.optBoolean("ton", false), q, aus, weiter.konto(), uhr);
             } catch (Exception e) {
                 schliessen(c.k, true);
             } finally {

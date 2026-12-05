@@ -3301,6 +3301,8 @@ const TRIPS = {
             if (!this._isCurrentDetailRequest(detailRequest)) return;
             if (!tripData.success || !tripData.trip) return;
             const trip = tripData.trip;
+            // 0.1.43.30: Aufnahmen dieser Fahrt darunter (fahrt-clips.js)
+            if (window.FahrtClips) FahrtClips.zeigen(trip, () => this._isCurrentDetailRequest(detailRequest));
 
             const recovered = this.isRecoveredTrip(trip);
             // Partial-data axes (see createTripCard): a recovery-finalized row
@@ -3594,6 +3596,7 @@ const TRIPS = {
 
     hideDetail() {
         this._cancelDetailRequest();
+        if (window.FahrtClips) FahrtClips.leeren();
         this._resetDetailViewState();
         const detail = document.getElementById('tripDetail');
         const list = document.getElementById('tripListView');

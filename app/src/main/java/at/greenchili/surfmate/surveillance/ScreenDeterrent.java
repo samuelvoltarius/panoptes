@@ -404,6 +404,8 @@ public final class ScreenDeterrent {
         if (!inFlight.compareAndSet(false, true)) return;
         if (!laufend) {
             regel.sitzungBeginnt(nowElapsed, person);
+            // 0.1.43.30: für die Rückkehr-Meldung („Abschreckung lief n-mal“), nur ein Zeitpunkt im Speicher
+            AbschreckungZaehler.gezeigt(System.currentTimeMillis());
             logger.info("Abschreckung gezeigt: " + (grund != null ? grund : "Weiterlauf")
                     + (person ? " (Person)" : " (ohne Person)") + ", " + hotCacheDurationSec + " s");
         }

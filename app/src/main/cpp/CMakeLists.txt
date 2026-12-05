@@ -196,6 +196,16 @@ set_target_properties(od PROPERTIES
     LINK_FLAGS "-Wl,--gc-sections,--strip-all,--exclude-libs,ALL"
 )
 
+# ==================== panoptes_uvc (0.1.43.30 USB-Webcam) ====================
+# Isochrones Lesen über usbdevfs, Eigenbau ohne libusb/libuvc. Nur im App-Prozess geladen, und nur wenn
+# webcam.aktiv an ist und eine isochrone UVC-Kamera die Berechtigung hat.
+add_library(panoptes_uvc SHARED webcam/uvc_iso.c)
+target_link_libraries(panoptes_uvc log)
+target_compile_options(panoptes_uvc PRIVATE -ffunction-sections -fdata-sections -O2)
+set_target_properties(panoptes_uvc PROPERTIES
+    LINK_FLAGS "-Wl,--gc-sections,-z,relro,-z,now"
+)
+
 # ==================== NEON SIMD Optimization ====================
 # Enable NEON for ARM architectures
 if(ANDROID_ABI STREQUAL "arm64-v8a")

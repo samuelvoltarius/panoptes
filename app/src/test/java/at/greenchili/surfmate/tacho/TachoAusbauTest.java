@@ -255,12 +255,19 @@ public class TachoAusbauTest {
         String kern = lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsicht.java");
         assertTrue(kern.contains("if (mitte && !opt.mitteAn) return new JSONObject().put(\"status\", \"aus\");"));
         int m = kern.indexOf("if (mitte) {");
-        int k = kern.indexOf("TachoKameraAnsicht.schritt");
-        assertTrue("Mitte kehrt vor Kamera und App-Fenster zurueck", m > 0 && k > m && kern.indexOf("return r;", m) < k);
+        int k = kern.indexOf("TachoKameraAnsicht.schritt(");
+        int af = kern.indexOf("TachoAppFenster.schritt(");
+        assertTrue("Mitte kehrt vor Kombi-Kamera, Video und App-Fenster zurueck",
+                m > 0 && k > m && af > m && kern.indexOf("return r;", m) < k && kern.indexOf("return r;", m) < af);
+        // 0.1.43.30: Kamera in der Mitte nur ueber schrittMitte (eigener Schalter, nie Video)
+        String mitteTeil = kern.substring(m, kern.indexOf("return r;", m));
+        assertTrue(mitteTeil.contains("TachoKameraAnsicht.schrittMitte(aktiv, gang(gang),"));
+        assertTrue(mitteTeil.contains(".put(\"video\", false).put(\"videoId\", \"\")"));
         String act = lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsichtActivity.kt");
         assertTrue(act.contains("if (!mitte && aufDisplayNull()) { beenden(); return }"));
         assertTrue(act.contains("class TachoMitteActivity : TachoAnsichtActivity()"));
-        assertTrue("Mitte stoert die Projektion nie", act.contains("if (mitte) return"));
+        assertTrue("Mitte stoert die Projektion nie (eigenes Ende-Signal)",
+                act.contains("val cmd = if (mitte) \"tachoMitteKameraEnde\" else \"tachoAnsichtEnde\""));
         String mf = lies("app/src/main/AndroidManifest.xml");
         int a = mf.indexOf("at.greenchili.surfmate.tacho.TachoMitteActivity");
         assertTrue(a > 0 && mf.substring(a, a + 300).contains("taskAffinity=\"at.greenchili.surfmate.tachomitte\""));
@@ -356,7 +363,7 @@ public class TachoAusbauTest {
             assertFalse("ES5 Bedienung: " + v, ab.contains(v));
         }
         String html = lies("app/src/main/assets/web/local/display.html");
-        assertTrue(html.contains("<section id=\"tachoAusbau\"") && html.contains("tacho-ausbau.js?v=1"));
+        assertTrue(html.contains("<section id=\"tachoAusbau\"") && html.contains("tacho-ausbau.js?v=2"));
         for (String l : SPRACHEN)
             assertTrue(l, new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("vehicle_control")
                     .optString("cluster_design_abschnitte", "").length() > 0);

@@ -183,6 +183,7 @@ public final class DemoProfil {
             "/api/launcher/v1/fenster",   // 0.1.44 D1: Fenster-Schnellknöpfe
             "/api/system/ivi-reboot", "/api/audio/", "/api/stream", "/api/bs/", "/api/camview/", "/h264/", "/view/",
             "/api/communicate/", "/api/dev-view/", "/api/recording/mode",
+            "/api/webcam/",   // 0.1.43.30 USB-Webcam: im Demo-Profil nie ein echtes Bild
     };
 
     private static volatile long gelesenUm;

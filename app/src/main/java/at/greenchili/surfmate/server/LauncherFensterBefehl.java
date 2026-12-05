@@ -33,7 +33,7 @@ import java.util.Set;
  *       mit {@code ziel} ∈ {@code auf, zu, spalt}. „auf“/„zu“ über denselben Router-Fensterbefehl mit area 0 (alle
  *       Seitenfenster, SDK_ONLY, mit Echo), „spalt“ über den vorhandenen {@link VehicleCommandRouter.VentAllWindowsCommand}
  *       (lokal 15 %, bei wachem Auto nie Cloud). Gleiche Stand-Sperre, gleiches Ratenlimit, gleicher Befehls-Log.
- *       Der Handy-Weg bleibt bei den fünf Einzelfenstern.</li>
+ *       0.1.43.30: auch die Handy-App (Recht „fenster“, Öffnen und Spalt mit Rückfrage).</li>
  * </ul>
  */
 final class LauncherFensterBefehl {
@@ -123,7 +123,12 @@ final class LauncherFensterBefehl {
         return ausfuehren(body, jetzt, log, false);
     }
 
-    private static Object[] ausfuehren(String body, long jetzt, String log, boolean mitAlle) {
+    /**
+     * 0.1.43.30 (Handy-App komplett, 05.12.: „alle Fahrzeugfunktionen dürfen angeboten werden“): auch die Handy-App
+     * darf den Sammelknopf {@code fenster:"alle"} mit {@code auf, zu, spalt} senden – Recht „fenster“, Rückfrage beim
+     * Öffnen und Spalt, Stand-Sperre und Ratenlimit wie oben prüft {@code HandyApiHandler} bzw. diese Klasse.
+     */
+    static Object[] ausfuehren(String body, long jetzt, String log, boolean mitAlle) {
         String fenster = "", ziel = "";
         try {
             JSONObject b = new JSONObject(body == null || body.isEmpty() ? "{}" : body);

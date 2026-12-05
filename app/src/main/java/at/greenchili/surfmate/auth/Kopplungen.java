@@ -610,12 +610,21 @@ public final class Kopplungen {
             // 0.1.43.28 Support-Paket (/api/support/paket): fertige Pakete über die Web-Sitzung ansehen, laden, an den
             // eigenen Bot schicken. Standard AUS, nie automatisch (auch nicht für Bestand und nicht im Besitzer-Bündel),
             // nur der Besitzer schaltet es ein. Bildschirmfotos nimmt trotzdem nur der Autobildschirm auf.
-            RECHT_SUPPORT = "support";
+            RECHT_SUPPORT = "support",
+            // 0.1.43.30 Apps aufs Zentraldisplay (05.12., Opt-in): APKs ins Auto schicken (/api/apk). Installiert wird
+            // trotzdem nur nach Bestätigung am Autobildschirm und im Android-Installer. Standard AUS, nie automatisch (auch
+            // nicht für Bestand und nicht im Besitzer-Bündel), nur das Display vergibt es (NUR_DISPLAY_RECHTE).
+            RECHT_APPS_INSTALLIEREN = "apps_installieren",
+            // Fernansicht ganzes Display (05.12.): Zentraldisplay vom Handy/PC sehen und (nur im Stand) bedienen,
+            // jede App. Standard AUS, nie automatisch (auch nicht für Bestand, nicht im Besitzer-Bündel), nur das Display
+            // vergibt es (NUR_DISPLAY_RECHTE: nie per Code, Login aus der Ferne oder Besitzer-Handy). Am Handy zusätzlich nur mit
+            // „besitzer“; jeder Start wird trotzdem am Autobildschirm bestätigt (außer Dauer-Erlaubnis, ab Werk aus).
+            RECHT_FERNANSICHT = "fernansicht";
     public static final java.util.List<String> RECHTE = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KLIMA, RECHT_ZUSPERREN, RECHT_AUFSPERREN, RECHT_PUSH, RECHT_WEB, RECHT_KAMERA,
                     RECHT_WALLBOX, RECHT_LADEN, RECHT_ROUTE, RECHT_UPDATE, RECHT_EREIGNISCLIP, RECHT_STANDBILD,
                     RECHT_PROTOKOLL, RECHT_DATEIEN, RECHT_TACHO, RECHT_LAUNCHER, RECHT_SIGNAL, RECHT_FENSTER, RECHT_BESITZER,
-                    RECHT_EINSTELLUNGEN, RECHT_SUPPORT));
+                    RECHT_EINSTELLUNGEN, RECHT_SUPPORT, RECHT_APPS_INSTALLIEREN, RECHT_FERNANSICHT));
     /**
      * 0.1.38.8: Rechte, die {@code besitzer} mit einschließt. Nie Fahrzeug-Aktionen (klima, zusperren, aufsperren,
      * wallbox und die Aktionen aus Paket B) und nie die Rechte, die nie automatisch kommen dürfen
@@ -632,7 +641,7 @@ public final class Kopplungen {
      */
     public static final java.util.List<String> NUR_DISPLAY_RECHTE = java.util.Collections.unmodifiableList(
             java.util.Arrays.asList(RECHT_KLIMA, RECHT_ZUSPERREN, RECHT_AUFSPERREN, RECHT_WALLBOX, RECHT_LADEN,
-                    RECHT_SIGNAL, RECHT_FENSTER, RECHT_GERAETE_STEUERN));
+                    RECHT_SIGNAL, RECHT_FENSTER, RECHT_GERAETE_STEUERN, RECHT_APPS_INSTALLIEREN, RECHT_FERNANSICHT));
 
     /** Die Rechte aus {@code neu}, die nur das Display vergibt und die {@code id} noch nicht hat (leer = nichts dergleichen). */
     public synchronized java.util.List<String> neueDisplayRechte(String id, java.util.Collection<String> neu) {

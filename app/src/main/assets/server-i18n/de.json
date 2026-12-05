@@ -402,6 +402,10 @@
         "label": "Display-Sperre",
         "note": "Jemand hat am gesperrten Display mehrmals eine falsche PIN eingegeben."
       },
+      "apps_apk": {
+        "label": "Apps installieren",
+        "note": "Eine App wurde ins Auto geschickt und wartet auf Bestätigung am Autobildschirm, oder eine Installation ist fertig."
+      },
       "system_updates": {
         "label": "Updates",
         "note": "Neue Version für Panoptes oder den Launcher, und wenn ein Update fertig ist."
@@ -2067,7 +2071,8 @@
       "abschreckung": "Abschreckung",
       "stopp": "Wächter stoppt, wenn …",
       "fahrt": "Fahrt",
-      "aktionen": "Fahrzeug-Aktionen"
+      "aktionen": "Fahrzeug-Aktionen",
+      "webcam": "USB-Webcam"
     },
     "surveillance": {
       "triggerMode": {
@@ -2513,6 +2518,19 @@
       "startbildschirm": {
         "title": "Panoptes Launcher als Startbildschirm",
         "help": "Mit „Home“ kommst du dann zum Panoptes Launcher statt zum BYD-Startbildschirm. Nach dem Einschalten fragt der Launcher, ob er bleiben soll. Tippst du nicht innerhalb von 5 Minuten auf „Behalten“, geht alles von selbst zurück. Zurück geht jederzeit: Haus-Knopf im Launcher, dieser Schalter oder Telegram „/startbildschirm original“. Der BYD-Startbildschirm bleibt im Auto und wird nie gelöscht."
+      }
+    },
+    "webcam": {
+      "aktiv": {
+        "title": "Zusätzliche USB-Webcam",
+        "help": "Steckst du eine USB-Webcam (UVC) am Zentraldisplay an, fragt Android einmal nach der Erlaubnis. Danach siehst du ihr Bild unter „Kameras live“ und, mit dem Recht „Kamera“, auch am Handy. Die Webcam läuft nur, solange jemand zuschaut. Ohne Webcam oder mit diesem Schalter aus passiert nichts. Standard aus."
+      },
+      "aufloesung": {
+        "title": "USB-Webcam: Bildgröße",
+        "help": "Größer = schärfer, aber mehr Daten übers Handy-Netz. Rohbilder ohne JPEG gibt es höchstens in 640×480.",
+        "niedrig": "Klein (bis 640×480)",
+        "mittel": "Mittel (bis 1280×720)",
+        "hoch": "Groß (bis 1920×1080)"
       }
     },
     "kamera": {
@@ -3003,7 +3021,9 @@
     "grund_nur_fahrt": "Der Wächter läuft nur, wenn das Auto an ist.",
     "grund_akku": "Gestoppt, um den Akku zu schützen.",
     "grund_v12": "Gestoppt, um die kleine 12-V-Batterie zu schützen.",
-    "grund_lange_geparkt": "Nach langer Parkzeit gestoppt, um Strom zu sparen."
+    "grund_lange_geparkt": "Nach langer Parkzeit gestoppt, um Strom zu sparen.",
+    "abschreckung_einmal": "Bildschirm-Abschreckung lief einmal",
+    "abschreckung_n": "Bildschirm-Abschreckung lief {0}-mal"
   },
   "selbstheilung": {
     "titel": "Panoptes braucht kurz deine Hilfe",
@@ -3035,6 +3055,13 @@
     "valet_falsch": "PIN falsch.",
     "valet_warten": "Bitte {s} Sekunden warten.",
     "valet_fehler": "Gerade nicht möglich. Bitte gleich nochmal.",
+    "valet_hilfe_passwort": "Zum Entsperren lange drücken und Passwort eingeben.",
+    "valet_hilfe_muster": "Zum Entsperren lange drücken und Muster zeichnen.",
+    "valet_passwort": "Passwort",
+    "valet_muster": "Muster zeichnen",
+    "valet_falsch_passwort": "Passwort falsch.",
+    "valet_falsch_muster": "Muster falsch.",
+    "valet_abbrechen": "Abbrechen",
     "valet_fehlversuche_titel": "Display-Sperre: falsche PIN",
     "valet_fehlversuche_text": "Am Display wurde {0} Mal eine falsche PIN eingegeben."
   },
@@ -3152,5 +3179,42 @@
   "klima_timer": {
     "hinweis": "Klima geht um {0} von selbst aus (Timer).",
     "rest": "Heizt noch {0} min"
+  },
+  "apk": {
+    "meldung_neu_titel": "App wartet auf Bestätigung",
+    "meldung_neu_text": "{0} {1} wurde ins Auto geschickt. Installiert wird nur, wenn du am Autobildschirm bestätigst.",
+    "meldung_ok_titel": "App installiert",
+    "meldung_ok_text": "{0} {1} ist installiert.",
+    "meldung_nicht_titel": "App nicht installiert",
+    "meldung_nicht_text": "{0} {1} wurde nicht installiert ({2}).",
+    "recht_fehlt": "Recht „Apps installieren“ fehlt – nur der Autobildschirm kann es einschalten (Gekoppelte Geräte)."
+  },
+  "fernansicht": {
+    "wer_login": "Angemeldeter Browser",
+    "frage_titel": "Fernansicht",
+    "frage_text": "{0} möchte den ganzen Bildschirm sehen und im Stand bedienen. Erlauben?",
+    "frage_erlauben": "Erlauben",
+    "frage_ablehnen": "Ablehnen",
+    "band_beenden": "Beenden",
+    "band_text": "{0} sieht diesen Bildschirm",
+    "band_text_login": "Fernansicht: jemand sieht diesen Bildschirm",
+    "recht_fehlt": "Fernansicht-Recht fehlt – am Autobildschirm unter Gekoppelte Geräte einschalten (nur Besitzer-Handy).",
+    "unverschluesselt": "Fernansicht nur verschlüsselt über die Panoptes-Brücke oder Tailscale.",
+    "am_display": "Am Autobildschirm selbst braucht es keine Fernansicht.",
+    "kopplung": "Nicht für gekoppelte Dienste.",
+    "belegt": "Gerade sieht schon jemand anderes zu.",
+    "fahrt": "Während der Fahrt nur ansehen – bedienen geht, wenn das Auto in P steht.",
+    "display_fehlt": "Die Rückfrage konnte am Autobildschirm nicht gezeigt werden.",
+    "hinweis_fehlt": "Der Hinweis am Autobildschirm lässt sich nicht zeigen – deshalb keine Fernansicht.",
+    "kein_bild": "Kein Bild – ist der Bildschirm im Auto aus?",
+    "kein_eingabefeld": "Erst ein Eingabefeld antippen, dann Text senden.",
+    "text_geht_nicht": "Text eingeben geht nur mit eingeschaltetem Panoptes-Bedienungsdienst.",
+    "abgelehnt": "Am Autobildschirm abgelehnt.",
+    "nicht_bestaetigt": "Am Autobildschirm nicht rechtzeitig bestätigt.",
+    "am_display_beendet": "Am Autobildschirm beendet.",
+    "zeit_um": "Fernansicht beendet (Zeit abgelaufen). Bitte neu starten.",
+    "recht_entzogen": "Fernansicht beendet: Recht entzogen.",
+    "nur_display": "Das geht nur direkt am Autobildschirm.",
+    "beendet": "Fernansicht beendet."
   }
 }

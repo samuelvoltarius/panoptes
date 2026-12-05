@@ -78,8 +78,23 @@ public final class DisplayScreenshot {
     /** As {@link #capture(int,int,int,File)} with an explicit frame-wait ceiling. */
     public static Result capture(
             int stack, int w, int h, File outFile, long frameTimeoutMs) {
-        if (w <= 0 || h <= 0) return Result.failure("invalid capture size " + w + "x" + h);
-        if (stack < 0) return Result.failure("unresolved display layer stack");
+        String[] fehler = { null };
+        Bitmap bitmap = stackBitmap(stack, w, h, frameTimeoutMs, fehler);
+        if (bitmap == null) return Result.failure(fehler[0] == null ? "capture failed" : fehler[0]);
+        try {
+            return writePng(bitmap, outFile);
+        } finally {
+            try { bitmap.recycle(); } catch (Throwable ignored) {}
+        }
+    }
+
+    /**
+     * Layer-Stack-Weg ohne Datei: erstes nicht-schwarzes Bild als Bitmap (der Aufrufer gibt es frei), sonst null und
+     * der Grund in {@code fehler[0]}.
+     */
+    private static Bitmap stackBitmap(int stack, int w, int h, long frameTimeoutMs, String[] fehler) {
+        if (w <= 0 || h <= 0) { fehler[0] = "invalid capture size " + w + "x" + h; return null; }
+        if (stack < 0) { fehler[0] = "unresolved display layer stack"; return null; }
 
         ImageReader reader = null;
         Object token = null;
@@ -132,9 +147,9 @@ public final class DisplayScreenshot {
             }, new android.os.Handler(cbThread.getLooper()));
 
             token = createDisplay();
-            if (token == null) return Result.failure("SurfaceControl.createDisplay unavailable");
+            if (token == null) { fehler[0] = "SurfaceControl.createDisplay unavailable"; return null; }
             if (!applyDisplay(token, reader.getSurface(), stack, w, h)) {
-                return Result.failure("display capture transaction failed");
+                { fehler[0] = "display capture transaction failed"; return null; }
             }
             long deadline = android.os.SystemClock.elapsedRealtime() + frameTimeoutMs;
             int rearms = 0;
@@ -159,31 +174,31 @@ public final class DisplayScreenshot {
                 int deliveredCount = delivered.get();
                 int blankCount = blank.get();
                 if (deliveredCount == 0) {
-                    return Result.failure("no frame from display (stack " + stack
+                    { fehler[0] = "no frame from display (stack " + stack
                             + ") — compositor queued nothing in "
                             + frameTimeoutMs + "ms after " + rearms
                             + " re-arm(s); the display may be asleep,"
-                            + " the layer stack wrong, or capture not permitted");
+                            + " the layer stack wrong, or capture not permitted"; return null; }
                 }
                 if (blankCount >= deliveredCount) {
-                    return Result.failure("display (stack " + stack + ") produced "
+                    { fehler[0] = "display (stack " + stack + ") produced "
                             + deliveredCount + " frame(s), all blank after " + rearms
                             + " re-arm(s) — the screen is off or nothing is composited"
-                            + " onto that stack");
+                            + " onto that stack"; return null; }
                 }
-                return Result.failure("display (stack " + stack + ") produced "
+                { fehler[0] = "display (stack " + stack + ") produced "
                         + deliveredCount + " frame(s) (" + blankCount
-                        + " blank) but none could be converted to a bitmap");
+                        + " blank) but none could be converted to a bitmap"; return null; }
             }
             if (rearms > 0) {
                 logger.info("captured stack " + stack + " after " + rearms
                         + " compositor re-arm(s)");
             }
-            return writePng(shot.get(), outFile);
+            return shot.getAndSet(null);
         } catch (SecurityException se) {
-            return Result.failure("capture denied: " + se.getMessage());
+            { fehler[0] = "capture denied: " + se.getMessage(); return null; }
         } catch (Throwable t) {
-            return Result.failure("capture failed: " + t.getMessage());
+            { fehler[0] = "capture failed: " + t.getMessage(); return null; }
         } finally {
             if (token != null) { detachDisplay(token); destroyDisplay(token); }
             if (reader != null) try { reader.close(); } catch (Throwable ignored) {}
@@ -246,6 +261,21 @@ public final class DisplayScreenshot {
      * attempt (success, or a definite failure like an all-black or timed-out capture).
      */
     private static Result capturePhysicalToImageReader(int w, int h, File outFile) {
+        String[] fehler = { null };
+        Bitmap bitmap = physicalBitmap(w, h, fehler);
+        if (bitmap == null) return fehler[0] == null ? null : Result.failure(fehler[0]);
+        try {
+            return writePng(bitmap, outFile);
+        } finally {
+            try { bitmap.recycle(); } catch (Throwable ignored) {}
+        }
+    }
+
+    /**
+     * Direkter Weg ohne Datei. null mit {@code fehler[0] == null}: auf dieser Plattform nicht vorhanden (Rückfall);
+     * null mit Grund: versucht und fehlgeschlagen. Ein Bitmap gibt der Aufrufer frei.
+     */
+    private static Bitmap physicalBitmap(int w, int h, String[] fehler) {
         Object token = internalDisplayToken();
         if (token == null) return null;   // no physical token → let the caller fall back
         java.lang.reflect.Method shot = physicalScreenshotMethod();
@@ -262,7 +292,7 @@ public final class DisplayScreenshot {
                 Image img = null;
                 try {
                     img = r.acquireLatestImage();
-                    if (img == null || out[0] != null) return;
+                    if (img == null || out[0] != null || latch.getCount() == 0) return;
                     if (isBlank(img)) return;   // same black-frame guard as the layer-stack path
                     out[0] = toBitmap(img);
                     if (out[0] != null) latch.countDown();
@@ -275,21 +305,83 @@ public final class DisplayScreenshot {
             // screenshot(token, consumer, sourceCrop, width, height, useIdentityTransform, rotation)
             shot.invoke(null, token, reader.getSurface(), new Rect(0, 0, w, h), w, h, false, 0);
             if (!latch.await(FRAME_TIMEOUT_MS, TimeUnit.MILLISECONDS) || out[0] == null) {
-                return Result.failure("no frame from physical display screenshot");
+                fehler[0] = "no frame from physical display screenshot";
+                return null;
             }
-            return writePng(out[0], outFile);
+            Bitmap fertig = out[0];
+            out[0] = null;   // gehört jetzt dem Aufrufer, nicht im finally freigeben
+            return fertig;
         } catch (java.lang.reflect.InvocationTargetException ite) {
             Throwable cause = ite.getCause();
             logger.warn("direct screenshot threw: " + (cause != null ? cause.getMessage() : ite.getMessage()));
-            return Result.failure("direct capture failed: " + (cause != null ? cause.getMessage() : "unknown"));
+            fehler[0] = "direct capture failed: " + (cause != null ? cause.getMessage() : "unknown");
+            return null;
         } catch (Throwable t) {
             logger.warn("direct screenshot failed: " + t.getMessage());
-            return Result.failure("direct capture failed: " + t.getMessage());
+            fehler[0] = "direct capture failed: " + t.getMessage();
+            return null;
         } finally {
             if (reader != null) try { reader.close(); } catch (Throwable ignored) {}
             if (out[0] != null) try { out[0].recycle(); } catch (Throwable ignored) {}
             try { cbThread.quitSafely(); } catch (Throwable ignored) {}
         }
+    }
+
+    /** Fernansicht: ein Bild des ganzen Zentraldisplays als JPEG im Speicher. */
+    public static final class Jpeg {
+        public final byte[] daten;
+        public final int breite, hoehe, quelleBreite, quelleHoehe;
+        public final String fehler;
+
+        Jpeg(byte[] daten, int breite, int hoehe, int quelleBreite, int quelleHoehe, String fehler) {
+            this.daten = daten;
+            this.breite = breite;
+            this.hoehe = hoehe;
+            this.quelleBreite = quelleBreite;
+            this.quelleHoehe = quelleHoehe;
+            this.fehler = fehler;
+        }
+    }
+
+    /**
+     * Fernansicht (05.12.): ganzes Zentraldisplay – jede App, nicht nur Panoptes – als JPEG, verkleinert auf
+     * {@code maxBreite}. Nie in eine Datei: das Bild bleibt im Speicher des Daemons und geht nur verschlüsselt raus.
+     * Gleicher Weg wie {@link #captureHeadUnit} (direkt, sonst Layer-Stack 0). Ein schwarzes Display (aus) liefert
+     * kein Bild, sondern einen Fehler.
+     */
+    public static Jpeg headUnitJpeg(Context ctx, int maxBreite, int qualitaet) {
+        Point size = headUnitSize(ctx);
+        String[] fehler = { null };
+        Bitmap voll = physicalBitmap(size.x, size.y, fehler);
+        if (voll == null) {
+            String direkt = fehler[0];
+            fehler[0] = null;
+            voll = stackBitmap(HEAD_UNIT_STACK, size.x, size.y, FRAME_TIMEOUT_MS, fehler);
+            if (voll == null) {
+                return new Jpeg(null, 0, 0, size.x, size.y, direkt != null ? direkt : fehler[0]);
+            }
+        }
+        Bitmap klein = null;
+        try {
+            int bw = Math.max(1, Math.min(maxBreite, voll.getWidth()));
+            int bh = Math.max(1, Math.round(voll.getHeight() * (bw / (float) voll.getWidth())));
+            klein = bw == voll.getWidth() ? voll : Bitmap.createScaledBitmap(voll, bw, bh, true);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(64 * 1024);
+            if (!klein.compress(Bitmap.CompressFormat.JPEG, Math.max(1, Math.min(100, qualitaet)), o)) {
+                return new Jpeg(null, 0, 0, size.x, size.y, "JPEG encode failed");
+            }
+            return new Jpeg(o.toByteArray(), klein.getWidth(), klein.getHeight(), voll.getWidth(), voll.getHeight(), null);
+        } catch (Throwable t) {
+            return new Jpeg(null, 0, 0, size.x, size.y, "JPEG failed: " + t.getMessage());
+        } finally {
+            if (klein != null && klein != voll) try { klein.recycle(); } catch (Throwable ignored) {}
+            try { voll.recycle(); } catch (Throwable ignored) {}
+        }
+    }
+
+    /** Größe des Zentraldisplays in Pixeln (für Eingaben der Fernansicht). */
+    public static Point headUnitGroesse(Context ctx) {
+        return headUnitSize(ctx);
     }
 
     /** The internal (panel) display token, or null if unavailable on this platform. */

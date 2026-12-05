@@ -1,0 +1,884 @@
+[
+ {
+  "name": "stil_alle_gueltig",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "stil": "metall",
+     "striche": "fein",
+     "leuchten": 2,
+     "schrift": "sport"
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "schraeg": -12
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "auto"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 200,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "sport",
+     "leuchten": 2,
+     "stil": "metall",
+     "striche": "fein"
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "ecken": 0,
+     "schraeg": -12
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "form": "auto"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_v2_ohne_stil_bleibt_v2",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "gang",
+     "x": 40,
+     "y": 300,
+     "b": 100,
+     "h": 60,
+     "farbe": "#FFFFFF"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "gang",
+     "x": 40,
+     "y": 300,
+     "b": 100,
+     "h": 60,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_standardwerte_werden_nicht_gespeichert",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "form": "rechteck"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "stil": "flach",
+     "striche": "normal",
+     "leuchten": 0
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "schraeg": 0
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "zahlen"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 200,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "schmal"
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "ecken": 0
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_v2_mit_sport_wird_v3",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "sport"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "sport",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_nur_leuchten_wird_v3",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "gang",
+     "x": 40,
+     "y": 300,
+     "b": 100,
+     "h": 60,
+     "farbe": "#FFFFFF",
+     "leuchten": 1
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "gang",
+     "x": 40,
+     "y": 300,
+     "b": 100,
+     "h": 60,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte",
+     "leuchten": 1
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_nur_kombi_wird_v3",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_grenzen",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "leuchten": 9
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "schraeg": 99
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 260,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "schraeg": -99
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 200,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "schmal",
+     "leuchten": 3
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "ecken": 0,
+     "schraeg": 30
+    },
+    {
+     "typ": "flaeche",
+     "x": 40,
+     "y": 260,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "ecken": 0,
+     "schraeg": -30
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_leuchten_gerundet",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "leuchten": 1.6
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte",
+     "leuchten": 2
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_unbekannte_werte_fallen_weg",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "form": "oval"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "stil": "gold",
+     "striche": "dick",
+     "schrift": "comic"
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "form": "rund"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "rund",
+     "wert": "tempo",
+     "x": 300,
+     "y": 20,
+     "b": 400,
+     "h": 400,
+     "farbe": "#FFFFFF",
+     "form": "ring",
+     "min": 0,
+     "max": 200,
+     "drehung": 0,
+     "akzent": "#B5F23D",
+     "schrift": "schmal"
+    },
+    {
+     "typ": "reifen",
+     "x": 720,
+     "y": 80,
+     "b": 250,
+     "h": 300,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_leuchten_nur_erlaubte_typen",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "karte",
+     "x": 10,
+     "y": 220,
+     "b": 260,
+     "h": 200,
+     "farbe": "#FFFFFF",
+     "leuchten": 2
+    },
+    {
+     "typ": "flaeche",
+     "x": 700,
+     "y": 20,
+     "b": 200,
+     "h": 100,
+     "farbe": "#202830",
+     "leuchten": 2
+    },
+    {
+     "typ": "limit",
+     "x": 750,
+     "y": 300,
+     "b": 100,
+     "h": 100,
+     "farbe": "#FFFFFF",
+     "leuchten": 2
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "karte",
+     "x": 10,
+     "y": 220,
+     "b": 260,
+     "h": 200,
+     "farbe": "#FFFFFF",
+     "blick": "fahrt",
+     "rahmen": 4,
+     "akzent": "#35D0E6"
+    },
+    {
+     "typ": "flaeche",
+     "x": 700,
+     "y": 20,
+     "b": 200,
+     "h": 100,
+     "farbe": "#202830",
+     "ecken": 0
+    },
+    {
+     "typ": "limit",
+     "x": 750,
+     "y": 300,
+     "b": 100,
+     "h": 100,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal"
+    }
+   ]
+  },
+  "warnungen": []
+ },
+ {
+  "name": "stil_kombi_aussen_schwarz",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#E0E4E8",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#000000"
+    },
+    {
+     "typ": "uhr",
+     "x": 0,
+     "y": 0,
+     "b": 30,
+     "h": 20,
+     "farbe": "#000000"
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#E0E4E8",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht",
+    "form": "kombi"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#000000",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "uhr",
+     "x": 0,
+     "y": 0,
+     "b": 30,
+     "h": 20,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    }
+   ]
+  },
+  "warnungen": [
+   "kontrast"
+  ]
+ },
+ {
+  "name": "stil_schraeg_nur_flaeche",
+  "ein": {
+   "format": "panoptes-tacho-design",
+   "version": 3,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF"
+    },
+    {
+     "typ": "verlauf",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "farbe2": "#000000",
+     "schraeg": 10
+    }
+   ]
+  },
+  "aus": {
+   "format": "panoptes-tacho-design",
+   "version": 2,
+   "basis": "klar",
+   "hintergrund": {
+    "art": "farbe",
+    "farbe": "#101418",
+    "farbe2": "#05090D",
+    "richtung": "senkrecht"
+   },
+   "elemente": [
+    {
+     "typ": "zahl",
+     "wert": "tempo",
+     "x": 350,
+     "y": 150,
+     "b": 300,
+     "h": 180,
+     "farbe": "#FFFFFF",
+     "schrift": "schmal",
+     "ausrichtung": "mitte"
+    },
+    {
+     "typ": "verlauf",
+     "x": 40,
+     "y": 60,
+     "b": 200,
+     "h": 120,
+     "farbe": "#202830",
+     "farbe2": "#000000",
+     "richtung": "waagrecht"
+    }
+   ]
+  },
+  "warnungen": []
+ }
+]

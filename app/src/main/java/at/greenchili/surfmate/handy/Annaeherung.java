@@ -33,7 +33,11 @@ public final class Annaeherung {
 
     private static final DaemonLogger logger = DaemonLogger.getInstance("Annaeherung");
 
-    public static final double MAX_ABSTAND_M = 25, MAX_GENAUIGKEIT_M = 20, MAX_AUTO_GENAUIGKEIT_M = 50;
+    /**
+     * 0.1.43.29 (HANDY_SCHLUESSEL_PASSIV): Auto-GPS so streng wie das Handy (vorher 50 m). Sonst kann das Handy bis
+     * 25 + 20 + 50 m weg sein und trotzdem als „nah“ gelten; jetzt höchstens 25 + 20 + 20 m.
+     */
+    public static final double MAX_ABSTAND_M = 25, MAX_GENAUIGKEIT_M = 20, MAX_AUTO_GENAUIGKEIT_M = 20;
     public static final long ZU_NACH_MS = 60_000L, SCHLOSS_PRUEF_MS = 15_000L, TUER_TAKT_MS = 2_000L;
     /** Einmal je Annäherung: wieder scharf nach so langer Ruhe dieser Kopplung (oder Zündung an). */
     public static final long NEU_SCHARF_MS = 10 * 60_000L;

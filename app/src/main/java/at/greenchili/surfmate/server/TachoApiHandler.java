@@ -5,6 +5,7 @@ import at.greenchili.surfmate.tacho.TachoAnsicht;
 import at.greenchili.surfmate.tacho.TachoAuswahl;
 import at.greenchili.surfmate.tacho.TachoEigen;
 import at.greenchili.surfmate.tacho.TachoRueckmeldung;
+import at.greenchili.surfmate.tacho.TachoTeilen;
 import at.greenchili.surfmate.tacho.TachoFaehigkeit;
 import at.greenchili.surfmate.tacho.TachoNaviApp;
 
@@ -29,7 +30,7 @@ import java.net.URLDecoder;
  *   <li>{@code PUT  /api/tacho/navi/hinweis} {@code {verstanden: true}} – einmaliger Hinweis vor der
  *       ersten Probe bzw. dem ersten Start.</li>
  *   <li>{@code PUT  /api/tacho/ansicht} {@code {design}} – Design der Panoptes-Tacho-Ansicht.</li>
- *   <li>{@code GET/PUT /api/tacho/eigen} {@code {eigen, waehlen}}, {@code POST /api/tacho/eigen/pruefen}
+ *   <li>{@code GET/PUT /api/tacho/eigen} {@code {eigen, waehlen}}, {@code POST /api/tacho/eigen/pruefen}, 0.1.43.30 {@code POST /api/tacho/eigen/link} {@code {link}} (Galerie, nichts speichern)
  *       {@code {text}} – 0.1.41 „Tacho gestalten“ ({@link TachoEigen}); speichern nur im Stand.</li>
  *   <li>{@code GET/PUT /api/tacho/groesse} {@code {profil: 0|29|31|30}} – „Größe im Fahrerdisplay“ (0.1.38.11),
  *       setzen nur im Stand, zeigt die Größe sofort ({@link at.greenchili.surfmate.tacho.TachoGroesse}).</li>
@@ -233,6 +234,13 @@ public final class TachoApiHandler {
             }
             HttpResponse.sendJson(out, new JSONObject().put("ok", true).put("eigen", e.eigen)
                     .put("warnungen", new org.json.JSONArray(e.warnungen)).toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/eigen/link") && method.equals("POST")) {
+            // 0.1.43.30 Design aus der Galerie (Link, Kennung, QR): strenger pruefen als die Datei, nichts speichern.
+            // Abruf nur HTTPS von der festen Erlaubt-Liste (TachoTeilen); ein Link mit dem Design im Anker braucht kein Netz.
+            TachoTeilen.Antwort a = TachoTeilen.laden(in.optString("link", ""), TachoTeilen.NETZ);
+            HttpResponse.sendJson(out, a.ok() ? 200 : 400, a.alsJson().toString());
             return true;
         }
         // 0.1.43.9 (T2) App-Fenster im Tacho: nur lesen (Zustand, Grund, ob das Auto Fenster kann). Gesteuert wird es

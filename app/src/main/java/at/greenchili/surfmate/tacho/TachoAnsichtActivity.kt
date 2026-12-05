@@ -44,6 +44,8 @@ open class TachoAnsichtActivity : Activity() {
      */
     protected open val mitte: Boolean get() = false
     private var hinweisZeile: android.widget.TextView? = null
+    /** 0.1.43.30: Schalter „Navi aus Google Maps/Waze“ laut letzter Kern-Antwort (Standard aus). */
+    @Volatile private var naviFremd = false
 
     private val haupt = Handler(Looper.getMainLooper())
     private val hintergrund = Executors.newSingleThreadExecutor { r ->
@@ -60,6 +62,11 @@ open class TachoAnsichtActivity : Activity() {
     /** 0.1.42: freies Feld (Pixel des Fahrerdisplays) aus `tachoInstanz.ansichtBereich()` (T2); null = keins → nichts zeigen. */
     @Volatile private var feld: IntArray? = null
     private var ansichtAn = false
+    /** 0.1.43.30: Stand der Waechter-Meldung, deren Vorschaubild die Seite schon hat. */
+    @Volatile private var waechterStand = ""
+    /** 0.1.43.30: Sprache, deren Wörter (tacho_bild) die Seite schon hat; leer = beim naechsten Takt mitschicken. */
+    private var spracheGesendet = ""
+    private val worteCache = HashMap<String, org.json.JSONObject>()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -160,11 +167,12 @@ open class TachoAnsichtActivity : Activity() {
 
     /** Kern: eigenes Kamerabild im Tacho weg (Ansicht pausiert/beendet). */
     private fun kameraEnde() {
-        // Mittelbildschirm: hat nie eine Kamera; das Ende-Signal wuerde sonst die Projektion stoeren.
-        if (mitte) return
+        // 0.1.43.30: Mittelbildschirm hat ein eigenes Ende-Signal, das nur ihr Bild wegnimmt (tachoAnsichtEnde wuerde
+        // auch Kamera und App-Fenster der Projektion beenden).
+        val cmd = if (mitte) "tachoMitteKameraEnde" else "tachoAnsichtEnde"
         try {
             hintergrund.execute {
-                try { daemon.sendCommand(org.json.JSONObject().put("cmd", "tachoAnsichtEnde")) } catch (_: Throwable) { }
+                try { daemon.sendCommand(org.json.JSONObject().put("cmd", cmd)) } catch (_: Throwable) { }
             }
         } catch (_: Throwable) { }
     }
@@ -244,11 +252,19 @@ open class TachoAnsichtActivity : Activity() {
                 // 0.1.43.9 (F, B2): nur, wenn die Seite gerade das eigene Design MIT App-Kasten zeigt (bestaetigt)
                 if (seiteApp) seiteLage?.let { f -> c.put("flaeche", org.json.JSONArray().put(f[0]).put(f[1]).put(f[2]).put(f[3])) }
                 if (appDisplayId > 0) c.put("appDisplay", appDisplayId)
+                // 0.1.43.30: Vorschaubild der Waechter-Meldung nur einmal je Meldung
+                if (waechterStand.isNotEmpty()) c.put("waechterStand", waechterStand)
                 // 0.1.44 (E1): eigenes Design nur holen, wenn es sich geaendert hat; 0.1.43.9 (F, B2): die Kennung
                 // stammt nur aus der Bestaetigung der Seite, geht sie dort verloren, schickt der Kern das Design erneut
                 if (eigenStand.isNotEmpty()) c.put("eigenStand", eigenStand)
                 // 0.1.43.9 (T3): Position nur, wenn das Design eine Karte hat und eine Quelle gewaehlt ist
                 if (karteKasten != null && karteQuelle != at.greenchili.surfmate.einstellungen.Kartenquelle.KEINE) c.put("karte", true)
+                // 0.1.43.30 (Navi im Tacho): Tempolimit aus Maps/Waze nur als Zahl an den Kern (Warnhervorhebung), nur mit
+                // Schalter und nur ohne eigene Panoptes-Route; Strassenname und Pfeil bleiben im App-Prozess.
+                val jetzt = System.currentTimeMillis()
+                TachoFremdNavi.limitFuerKern(TachoAnsichtManoever.aktuell(jetzt) != null, naviFremd, jetzt)?.let { l ->
+                    c.put("limitFremd", l).put("limitQuelle", TachoFremdNavi.aktuell(jetzt)?.quelle ?: "maps")
+                }
                 daemon.sendCommand(c)
             } catch (_: Throwable) { null }
             haupt.post { zeige(antwort) }
@@ -379,6 +395,18 @@ open class TachoAnsichtActivity : Activity() {
      * sie das Design verloren, kommt null bzw. ein leerer Stand: Dann schickt der Kern das Design beim naechsten Takt
      * erneut, und eine App-Flaeche gibt es nicht (sie laege sonst ueber dem Standard-Design und dessen Tempo).
      */
+    /** 0.1.43.30: Abschnitt tacho_bild aus der APK-Sprachdatei (Lücken englisch), je Sprache einmal gelesen. */
+    private fun worte(sprache: String): org.json.JSONObject? {
+        worteCache[sprache]?.let { return it }
+        fun lies(l: String): String? = try {
+            assets.open("web/i18n/$l.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        } catch (_: Throwable) { null }
+        val w = TachoSprache.worte(lies(sprache), if (sprache == TachoSprache.ERSATZ) null else lies(TachoSprache.ERSATZ))
+        if (w.length() == 0) return null
+        worteCache[sprache] = w
+        return w
+    }
+
     private fun seiteBestaetigt(s: String?) {
         val st = TachoAnsicht.seitenStand(s)
         eigenStand = st[0]
@@ -432,12 +460,17 @@ open class TachoAnsichtActivity : Activity() {
             // Nur bekannte Felder weiter an die Seite, dazu das Manoever aus der Navigation.
             val d = org.json.JSONObject()
             for (k in arrayOf("kmh", "kw", "soc", "reichweiteKm", "gang", "aussenC", "kmStand", "design", "eigen",
-                    "reifen", "verbrauch", "limit", "medien", "warn")) {
+                    "reifen", "verbrauch", "limit", "medien", "warn", "limitQuelle", "blitzer", "akkuTempC", "fahrmodus", "waechter")) {
                 if (a.has(k)) d.put(k, a.opt(k))
             }
+            // 0.1.43.30: Bild kam mit → Stand merken, der Kern schickt es dann nicht noch einmal (die Seite behaelt es)
+            a.optJSONObject("waechter")?.let { w -> if (w.has("bild")) waechterStand = w.optString("stand", "") }
+            if (!a.has("waechter")) waechterStand = ""
             // 0.1.43.9 (F, B2): Kennung mit dem Design an die Seite; uebernommen wird sie erst aus deren Bestaetigung.
             if (a.has("eigen")) d.put("eigenStand", a.optString("eigenStand", ""))
-            TachoAnsichtManoever.json(TachoAnsichtManoever.aktuell())?.let { d.put("navi", it) }
+            // 0.1.43.30 (Navi im Tacho): ohne eigene Route der Hinweis aus Google Maps/Waze (nur mit Schalter, Kern meldet ihn)
+            naviFremd = a.optBoolean("naviFremd", false)
+            TachoFremdNavi.fuerSeite(TachoAnsichtManoever.json(TachoAnsichtManoever.aktuell()), naviFremd)?.let { d.put("navi", it) }
             // Nur die gewaehlte Quelle (community/osm/keine); die Seite laedt selbst nichts aus dem Netz.
             val quelle = karteQuelle()
             d.put("karteQuelle", quelle)
@@ -447,7 +480,15 @@ open class TachoAnsichtActivity : Activity() {
             feldLesen()
             seiteLageLesen()
             appFolgen(a)
-            seite.evaluateJavascript("window.tachoSetze && window.tachoSetze($d)") { s -> seiteBestaetigt(s) }
+            // 0.1.43.30: Sprache der App und die Wörter dazu (nur wenn neu); die Seite hat keine feste Sprache mehr
+            val sprache = TachoSprache.jetzt()
+            d.put("sprache", sprache)
+            if (sprache != spracheGesendet) worte(sprache)?.let { d.put("worte", it); spracheGesendet = sprache }
+            seite.evaluateJavascript("window.tachoSetze && window.tachoSetze($d)") { s ->
+                // Seite noch nicht bereit (oder neu geladen): Wörter beim naechsten Takt noch einmal
+                if (s == null || s == "null") spracheGesendet = ""
+                seiteBestaetigt(s)
+            }
         }
         haupt.postDelayed({ takt() }, TAKT_MS)
     }

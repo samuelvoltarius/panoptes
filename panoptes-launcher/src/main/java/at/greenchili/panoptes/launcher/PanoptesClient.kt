@@ -245,6 +245,8 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
     companion object {
         /** Fahrzeug-Seite der Panoptes-Weboberfläche (3D-Modell aus dem Katalog), nur Loopback. */
         const val FAHRZEUG_SEITE = "http://127.0.0.1:8180/local/launcher-fahrzeug.html"
+        /** 0.1.43.30 Vorlage „Bühne“: dieselbe Seite im Bühnen-Modus (Drehbühne, launcher-buehne.js), nur Loopback. */
+        const val BUEHNEN_SEITE = "$FAHRZEUG_SEITE?buehne=1"
         private const val MAX_BILD = 15L * 1024 * 1024
         /** Klima an wartet im Kern auf das Echo der Anlage (einige Sekunden). */
         private const val KLIMA_LESEN_MS = 15_000

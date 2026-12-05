@@ -13,6 +13,9 @@
         0.1.43.25: Lädt das 3D-Modell nicht, zeigt die Seite stattdessen das offizielle BYD-Fahrzeugbild aus dem Speicher
         des Autos (GET /api/vehicle/fahrzeugbild) und meldet „bereit“. Fehlt auch das, bleibt es bei „fehler“ wie bisher
         (der Launcher zeigt dann sein ruhiges Standbild).
+        0.1.43.30 Vorlage „Bühne“: mit buehne=1 zeichnet ../shared/launcher-buehne.js das Fahrzeug auf einer
+        beleuchteten Drehbühne (Wischen dreht, Leerlauf-Drehung, Bildrate begrenzt); dann zusätzlich akzent, drehen, fps
+        in der Adresse, sonst keine Daten. Ohne buehne=1 bleibt alles wie bisher.
     -->
     <style>
         html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
@@ -33,6 +36,15 @@
             var i = t.indexOf('=');
             if (i > 0) q[decodeURIComponent(t.slice(0, i))] = decodeURIComponent(t.slice(i + 1));
         });
+        // 0.1.43.30: Bühnen-Modus der Launcher-Vorlage „Bühne“ (eigene Datei, gleicher Renderer)
+        if (q.buehne === '1') {
+            document.body.style.touchAction = 'none';
+            var bs = document.createElement('script');
+            bs.src = '../shared/launcher-buehne.js?v=1';
+            bs.onerror = function () { document.title = 'fehler'; };
+            document.body.appendChild(bs);
+            return;
+        }
         var modell = /^[a-z0-9_-]{1,40}$/.test(q.modell || '') ? q.modell : null;
         // 0.1.43.25: Rückfall aufs BYD-Fahrzeugbild, einmal; ohne Bild bleibt „fehler“
         var rueckfallLaeuft = false;

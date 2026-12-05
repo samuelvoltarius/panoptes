@@ -2,6 +2,9 @@
 <!-- Panoptes-Sprache, erzeugt mit tools/sprache/sprachen.py aus values/ (EN) und values-de. -->
 <resources>
     <string name="app_name">Panoptes</string>
+    <!-- 0.1.43.30 Live-Hintergrund -->
+    <string name="video_hintergrund_name">Panoptes-video</string>
+    <string name="video_hintergrund_beschreibung">Korte videolus van Panoptes. Speelt alleen als de auto stilstaat.</string>
     <string name="accessibility_service_description">Houdt Panoptes op de achtergrond wakker, zodat het je auto in de gaten houdt. Het leest het scherm niet en bedient niets.</string>
     <string name="action_cancel">Annuleren</string>
     <string name="action_clear_plain">Legen</string>

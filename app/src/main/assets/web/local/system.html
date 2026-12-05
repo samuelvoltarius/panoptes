@@ -7,7 +7,7 @@
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
     <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn43"></script>
+    <script src="../shared/app-shell.js?v=pn44"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn16">
     <style>
         .sys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -1219,7 +1219,9 @@
                     ereignisclip: self.t('system.handy_wort_ereignisclip', 'Unfall-Clips'),
                     protokoll: self.t('system.handy_wort_protokoll', 'Protokoll'),
                     dateien: self.t('dateien.recht_wort', 'Dateien'),
+                    apps_installieren: self.t('apk.recht_wort', 'Apps installieren'),
                     support: self.t('supportPaket.recht_wort', 'Support-Paket'),
+                    fernansicht: self.t('fernansicht.recht_wort', 'Fernansicht'),
                     tacho: self.t('system.handy_wort_tacho', 'Tacho'),
                     signal: self.t('system.handy_wort_signal', 'Hupe & Licht'),
                     fenster: self.t('system.handy_wort_fenster', 'Fenster'),
@@ -1238,7 +1240,10 @@
                     ereignisclip: self.t('system.handy_recht_ereignisclip', 'Unfall-Clips aufs Handy erlauben (nur auf Knopfdruck am Handy)'),
                     protokoll: self.t('system.handy_recht_protokoll', 'Sieht, was andere Geräte am Auto gemacht haben'),
                     dateien: self.t('dateien.recht_info', 'Dateien zwischen Handy und Auto austauschen (höchstens 200 MB, keine Apps)'),
+                    apps_installieren: self.t('apk.recht_info', 'Apps (APK) ins Auto schicken – installiert wird nur nach Bestätigung am Autobildschirm'),
                     support: self.t('supportPaket.recht_info', 'Support-Pakete zusammenstellen, herunterladen und an den eigenen Bot schicken (Bildschirmfoto nur am Auto)'),
+                    // Fernansicht ganzes Display (05.12.): nur Besitzer-Handy, jeder Start wird hier am Auto bestätigt
+                    fernansicht: self.t('fernansicht.recht_info', 'Den ganzen Bildschirm im Auto sehen und im Stand bedienen (nur Besitzer-Handy, jeder Start wird hier bestätigt)'),
                     tacho: self.t('system.handy_recht_tacho', 'Wählen, was der Tacho zeigt, und „Zurück zur BYD-Anzeige“'),
                     signal: self.t('system.handy_recht_signal', 'Auto finden, Lichthupe, Warnblinker (nur mit Rückfrage, nur wenn unter Fahrzeug eingeschaltet)'),
                     // 0.1.43.28 Fenster vom Handy: nur im Stand, Öffnen nur mit Rückfrage, Standard aus
@@ -1253,7 +1258,7 @@
                         + '<span class="toggle-switch"><input type="checkbox" data-handy-recht="' + k + '" data-id="' + self.esc(g.id) + '"'
                         + (an ? ' checked' : '') + ' aria-label="' + self.esc(wort[k]) + '"><span class="toggle-slider"></span></span></label>';
                 }
-                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'fenster', 'launcher', 'support', 'protokoll', 'dateien', 'tacho'];
+                var alle = ['besitzer', 'einstellungen', 'klima', 'zusperren', 'aufsperren', 'push', 'web', 'kamera', 'wallbox', 'laden', 'route', 'update', 'ereignisclip', 'signal', 'fenster', 'launcher', 'support', 'apps_installieren', 'fernansicht', 'protokoll', 'dateien', 'tacho'];
                 var hat = alle.filter(function (k) { return r.indexOf(k) >= 0; });
                 var fehlt = alle.filter(function (k) { return r.indexOf(k) < 0; });
                 var html = '<div class="pn-rechte">';
@@ -1601,9 +1606,21 @@
                     cb.checked = false;
                     return;
                 }
+                // Fernansicht ganzes Display: eigene Rückfrage, Standard aus
+                if (cb.getAttribute('data-handy-recht') === 'fernansicht' && cb.checked
+                    && !window.confirm(self.t('fernansicht.recht_confirm', 'Dieses Gerät darf dann den ganzen Bildschirm im Auto sehen – auch Navigation, Nachrichten und andere Apps – und ihn im Stand bedienen. Jeder Start muss hier am Autobildschirm bestätigt werden, solange jemand zusieht, steht oben ein Band mit „Beenden“. Jede Eingabe steht im Protokoll. Einschalten?'))) {
+                    cb.checked = false;
+                    return;
+                }
                 // 0.1.43.28 Fenster vom Handy: eigene Rückfrage, Standard aus
                 if (cb.getAttribute('data-handy-recht') === 'fenster' && cb.checked
                     && !window.confirm(self.t('system.handy_fenster_confirm', 'Dieses Handy darf dann von überall die Fenster und das Dach öffnen und schließen – nur wenn das Auto steht, Öffnen nur nach einer Rückfrage am Handy. Jeder Befehl landet im Protokoll. Erlauben?'))) {
+                    cb.checked = false;
+                    return;
+                }
+                // 0.1.43.30 Apps installieren: eigene Rückfrage, Standard aus, nur der Autobildschirm vergibt es
+                if (cb.getAttribute('data-handy-recht') === 'apps_installieren' && cb.checked
+                    && !window.confirm(self.t('apk.recht_confirm', 'Dieses Handy darf dann Apps (APK) ins Auto schicken. Installiert wird trotzdem nur, wenn jemand am Autobildschirm „Installieren“ tippt und Android noch einmal bestätigt. Jede Aktion steht im Protokoll. Erlauben?'))) {
                     cb.checked = false;
                     return;
                 }

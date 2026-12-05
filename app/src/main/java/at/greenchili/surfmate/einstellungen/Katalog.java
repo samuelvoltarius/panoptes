@@ -574,6 +574,19 @@ public final class Katalog {
         parkFrei.standard = false;
         parkFrei.verborgen = k.kameraDauerhaft;
         l.add(parkFrei);
+        // 0.1.43.30 USB-Webcam zusätzlich zu den Fahrzeugkameras: ab Werk aus. Aus = kein USB-Empfänger, keine Rückfrage,
+        // keine Last. An = beim Anstecken Rückfrage zur USB-Berechtigung, Bild nur, solange jemand zuschaut.
+        Feld webcam = new Feld("webcam.aktiv", Feld.Typ.BOOL);
+        webcam.gruppe = "waechter"; webcam.abschnitt = "webcam"; webcam.reihenfolge = r += 10;
+        webcam.standard = false;
+        l.add(webcam);
+        Feld webcamAufl = new Feld("webcam.aufloesung", Feld.Typ.AUSWAHL);
+        webcamAufl.gruppe = "waechter"; webcamAufl.abschnitt = "webcam"; webcamAufl.reihenfolge = r += 10;
+        webcamAufl.standard = "niedrig";
+        for (String o : new String[] {"niedrig", "mittel", "hoch"}) {
+            webcamAufl.optionen.add(new Feld.Option(o, "settings.webcam.aufloesung." + o));
+        }
+        l.add(webcamAufl);
         // Panoptes Launcher als Standard-Startbildschirm (0.1.38.7): Opt-in, Standard aus. Der Wächter im Daemon
         // (launcher.HomeWaechter) setzt bei Totmann/Absturz/Schalter aus den BYD-Startbildschirm wieder ein.
         Feld startbild = new Feld("launcher.startbildschirm", Feld.Typ.BOOL);

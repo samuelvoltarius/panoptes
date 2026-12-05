@@ -187,6 +187,12 @@ public class TcpCommandServer {
                 response = at.greenchili.surfmate.tacho.TachoAnsicht.daten(cmd);
                 break;
 
+            case "tachoMitteKameraEnde":
+                // 0.1.43.30: Mitte-Ansicht verdeckt/beendet → nur ihr Kamerabild am Mittelbildschirm weg (Projektion bleibt).
+                at.greenchili.surfmate.tacho.TachoKameraAnsicht.endeMitte();
+                response = new JSONObject().put("status", "ok");
+                break;
+
             case "tachoAnsichtEnde":
                 // 0.1.42 (T3): Ansicht pausiert/beendet → eigenes Kamerabild im Tacho sofort weg.
                 at.greenchili.surfmate.tacho.TachoKameraAnsicht.ende();

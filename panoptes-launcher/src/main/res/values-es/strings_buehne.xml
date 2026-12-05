@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.30 Vorlage „Bühne“ (Buehne.kt, BuehnenKachel.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_buehne">Escenario</string>
+    <string name="widget_schnellknoepfe">Botones rápidos</string>
+    <string name="vorlage_buehne">Escenario</string>
+    <string name="vorlage_buehne_text">Coche 3D en plataforma giratoria iluminada, escena, botones redondos, autonomía y presión de neumáticos, reloj y música</string>
+    <string name="buehne_einstellungen">Ajustes del escenario</string>
+    <string name="buehne_drehen_hinweis">Vehículo 3D: desliza para girar</string>
+    <string name="buehne_leiste">Autonomía y presión de neumáticos</string>
+    <string name="buehne_k_schloss">Cierre</string>
+    <string name="buehne_k_fenster">Ventanillas</string>
+    <string name="buehne_k_dach">Techo solar</string>
+    <string name="buehne_k_kofferraum">Maletero</string>
+    <string name="buehne_k_klima">Clima</string>
+    <string name="buehne_k_ton">Volumen</string>
+    <string name="buehne_k_tacho">Cuadro</string>
+    <string name="buehne_sperre_fahrt">Solo con el coche parado.</string>
+    <string name="buehne_sperre_gang">Solo en P.</string>
+    <string name="buehne_kein_dach">Este coche no indica techo solar.</string>
+    <string name="buehne_kofferraum_frage">El launcher nunca abre ni cierra el maletero. ¿Abrir la página del vehículo en Panoptes? Allí confirmas de nuevo.</string>
+    <string name="buehne_offen">Ahora: abierto</string>
+    <string name="buehne_zu">Ahora: cerrado</string>
+    <string name="buehne_tacho_wahl">Elegir vista del cuadro en Panoptes</string>
+    <string name="buehne_szene">Escena</string>
+    <string name="buehne_drehen_aus">Desactivar giro lento</string>
+    <string name="buehne_drehen_an">Girar despacio en reposo</string>
+    <string name="buehne_einheit">Presión en %1$s</string>
+    <string name="buehne_knoepfe">Ordenar botones</string>
+    <string name="buehne_foto_waehlen">Elegir foto propia …</string>
+    <string name="buehne_foto_hinweis">Foto propia desde el móvil: envíala al coche con Panoptes (Archivos) y elígela aquí.</string>
+    <string name="buehne_knoepfe_hinweis">Mostrar, ocultar o mover un botón. Se guarda solo en esta pantalla.</string>
+    <string name="buehne_ausblenden">Ocultar</string>
+    <string name="buehne_einblenden">Mostrar</string>
+    <string name="buehne_nach_links">Mover a la izquierda</string>
+    <string name="buehne_nach_rechts">Mover a la derecha</string>
+</resources>

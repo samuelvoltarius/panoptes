@@ -45,6 +45,8 @@ public final class SchreibProtokoll {
         String p = path.contains("?") ? path.substring(0, path.indexOf('?')) : path;
         if (p.contains("#")) p = p.substring(0, p.indexOf('#'));
         if (!p.startsWith("/api/")) return null;
+        // 0.1.43.30: interner Bild-Zufluss der USB-Webcam vom App-Prozess (bis 10/s), keine Nutzer-Änderung
+        if (p.equals("/api/webcam/einspeisen")) return null;
         StringBuilder sb = new StringBuilder();
         for (String teil : p.substring(1).split("/")) {
             if (teil.isEmpty()) continue;

@@ -2,6 +2,9 @@
 <!-- Panoptes-Sprache, erzeugt mit tools/sprache/sprachen.py aus values/ (EN) und values-de. -->
 <resources>
     <string name="app_name">Panoptes</string>
+    <!-- 0.1.43.30 Live-Hintergrund -->
+    <string name="video_hintergrund_name">Vidéo Panoptes</string>
+    <string name="video_hintergrund_beschreibung">Courte boucle vidéo de Panoptes. Ne tourne que lorsque la voiture est garée.</string>
     <string name="accessibility_service_description">Maintient Panoptes actif en arrière-plan pour qu\'il garde un œil sur votre voiture. Il ne lit jamais ce qui est à l\'écran et n\'y touche pas.</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_clear_plain">Vider</string>

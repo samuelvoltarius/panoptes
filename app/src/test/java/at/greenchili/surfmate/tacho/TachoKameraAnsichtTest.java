@@ -21,12 +21,13 @@ public class TachoKameraAnsichtTest {
     @Test
     public void abWerkAllesAus() throws Exception {
         Wahl w = Wahl.aus(null);
-        assertFalse(w.kamera || w.heck || w.heckOhneByd || w.seite || w.rundum || w.video);
+        assertFalse(w.kamera || w.heck || w.heckOhneByd || w.seite || w.rundum || w.video || w.mitte);
         assertEquals("", w.videoId);
         assertEquals(KEINE, entscheide(w, "P", KEINE, Boolean.FALSE, false, null));
         assertEquals(KEINE, entscheide(w, "D", LINKS, Boolean.FALSE, false, null));
         assertFalse(videoErlaubt(w, "P", 0, null, KEINE));
-        assertEquals(7, w.json().length());
+        // 0.1.43.30: dazu kameraMitte (ab Werk aus)
+        assertEquals(8, w.json().length());
     }
 
     @Test

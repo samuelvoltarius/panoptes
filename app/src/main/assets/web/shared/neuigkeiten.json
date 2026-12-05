@@ -1896,6 +1896,45 @@
         "De kanteldetectie geeft bij het afslaan geen vals alarm meer: een koprol telt alleen als de auto snel en ver draait en daarna echt scheef of op zijn dak ligt.",
         "Panoptes Launcher: bij de ramen is er nu een knop „Alle”. Daarmee gaan alle zijruiten open, dicht of op een kier om te luchten, alleen bij stilstand en na een bevestiging. In een auto is dat nog niet geprobeerd."
       ]
+    },
+    {
+      "version": "0.1.43.30",
+      "versionCode": 114,
+      "de": [
+        "Tacho: neues Design-Format mit Skalenzahlen, Segment-Balken, Symbolen, Beschriftungen, Akku-Temperatur, Fahrmodus und einem Feld für das Kamerabild, dazu Leuchten, Metall-Lünette und schräge Kacheln. 12 neue Vorlagen in der Galerie, eigene Designs lassen sich per Link oder QR-Code teilen und laden.",
+        "Tacho: Abbiegehinweise aus Google Maps und Waze sowie Blitzer-Hinweise (beides ab Werk aus), nach dem Parken „Während du weg warst“ mit den Aufnahmen des Wächters, und auf Wunsch das Kamerabild auch in der Tacho-Ansicht am Mittelbildschirm.",
+        "Neu für Handy und PC: das ganze Display aus der Ferne sehen und im Stand bedienen (eigenes Recht, Bestätigung am Auto, rotes Band solange jemand zusieht). Die Handy-App kann alle Fenster bedienen, im Live-Bild die Kamera wechseln und den Ton hören. Apps (APK) lassen sich ins Auto schicken, installiert wird nur nach Bestätigung am Autobildschirm (ab Werk aus).",
+        "Kleinigkeiten: Video als Hintergrund (nur im Stand), Sperre auch mit Passwort oder Muster, Dateien im internen Speicher, Ort, Tempolimit und Leistung in der Dashcam-Einblendung, USB-Webcam im Live-Bild (ab Werk aus).",
+        "Panoptes-Launcher: neue Vorlage „Bühne“ mit drehbarem 3D-Auto, Szenen und runden Schnellknöpfen. Alles Neue in dieser Version ist am Auto noch nicht ausprobiert."
+      ],
+      "en": [
+        "Speedometer: new design format with scale numbers, segment bars, symbols, labels, battery temperature, drive mode and a field for the camera picture, plus glow, metal bezel and slanted tiles. 12 new templates in the gallery, and your own designs can be shared and loaded by link or QR code.",
+        "Speedometer: turn hints from Google Maps and Waze and speed camera hints (both off by default), after parking “While you were away” with the guard's recordings, and if you like the camera picture also in the speedometer view on the centre screen.",
+        "New for phone and PC: see the whole display remotely and operate it while parked (own permission, confirmation in the car, red banner while someone is watching). The phone app can operate all windows, switch cameras in the live view and hear the sound. Apps (APK) can be sent to the car; they are only installed after confirming on the car screen (off by default).",
+        "Small things: video as background (only while parked), lock screen also with password or pattern, files in internal storage, place, speed limit and power in the dashcam overlay, USB webcam in the live view (off by default).",
+        "Panoptes Launcher: new “Stage” template with a rotating 3D car, scenes and round quick buttons. Everything new in this version has not been tried in a car yet."
+      ],
+      "fr": [
+        "Compteur : nouveau format de design avec chiffres de graduation, barres à segments, symboles, libellés, température de la batterie, mode de conduite et une zone pour l’image caméra, plus lueur, lunette métal et tuiles inclinées. 12 nouveaux modèles dans la galerie, et vos propres designs se partagent et se chargent par lien ou code QR.",
+        "Compteur : indications de direction de Google Maps et Waze et alertes radar (les deux désactivées par défaut), après le stationnement « Pendant ton absence » avec les enregistrements de la surveillance, et sur demande l’image caméra aussi dans la vue compteur de l’écran central.",
+        "Nouveau pour téléphone et PC : voir tout l’écran à distance et le commander à l’arrêt (droit dédié, confirmation dans la voiture, bandeau rouge tant que quelqu’un regarde). L’appli téléphone peut commander toutes les vitres, changer de caméra dans la vue en direct et écouter le son. Des applis (APK) peuvent être envoyées à la voiture ; elles ne s’installent qu’après confirmation sur l’écran de la voiture (désactivé par défaut).",
+        "Petites choses : vidéo en fond d’écran (seulement à l’arrêt), verrouillage aussi par mot de passe ou schéma, fichiers de la mémoire interne, lieu, limitation de vitesse et puissance dans l’incrustation dashcam, webcam USB dans la vue en direct (désactivée par défaut).",
+        "Panoptes Launcher : nouveau modèle « Scène » avec une voiture 3D qui tourne, des décors et des boutons ronds. Tout ce qui est nouveau dans cette version n’est pas encore essayé dans une voiture."
+      ],
+      "it": [
+        "Tachimetro: nuovo formato di design con numeri della scala, barre a segmenti, simboli, etichette, temperatura della batteria, modalità di guida e un campo per l’immagine della telecamera, più bagliore, lunetta metallica e riquadri inclinati. 12 nuovi modelli nella galleria, e i propri design si condividono e caricano con link o codice QR.",
+        "Tachimetro: indicazioni di svolta da Google Maps e Waze e avvisi autovelox (entrambi disattivati di serie), dopo il parcheggio «Mentre eri via» con le registrazioni della sorveglianza, e se vuoi l’immagine della telecamera anche nella vista tachimetro sullo schermo centrale.",
+        "Novità per telefono e PC: vedere tutto il display da remoto e comandarlo da fermi (permesso dedicato, conferma in auto, banda rossa finché qualcuno guarda). L’app per telefono può comandare tutti i finestrini, cambiare telecamera nella vista dal vivo e ascoltare l’audio. Le app (APK) si possono inviare all’auto; vengono installate solo dopo conferma sullo schermo dell’auto (disattivato di serie).",
+        "Piccole cose: video come sfondo (solo da fermi), blocco anche con password o sequenza, file nella memoria interna, luogo, limite di velocità e potenza nella sovrimpressione dashcam, webcam USB nella vista dal vivo (disattivata di serie).",
+        "Panoptes Launcher: nuovo modello «Palco» con un’auto 3D che ruota, scenari e pulsanti rapidi rotondi. Tutto ciò che è nuovo in questa versione non è ancora stato provato in auto."
+      ],
+      "nl": [
+        "Snelheidsmeter: nieuw ontwerpformaat met schaalcijfers, segmentbalken, symbolen, opschriften, accutemperatuur, rijmodus en een veld voor het camerabeeld, plus gloed, metalen rand en schuine tegels. 12 nieuwe sjablonen in de galerij, en eigen ontwerpen zijn te delen en te laden via link of QR-code.",
+        "Snelheidsmeter: afslaghints van Google Maps en Waze en flitserhints (beide standaard uit), na het parkeren „Terwijl je weg was” met de opnames van de bewaking, en desgewenst het camerabeeld ook in de snelheidsmeterweergave op het middenscherm.",
+        "Nieuw voor telefoon en pc: het hele scherm op afstand zien en bij stilstand bedienen (eigen recht, bevestiging in de auto, rode balk zolang iemand meekijkt). De telefoon-app kan alle ramen bedienen, in het livebeeld van camera wisselen en het geluid horen. Apps (APK) kunnen naar de auto worden gestuurd; ze worden pas geïnstalleerd na bevestiging op het autoscherm (standaard uit).",
+        "Kleine dingen: video als achtergrond (alleen bij stilstand), vergrendeling ook met wachtwoord of patroon, bestanden in het interne geheugen, plaats, snelheidslimiet en vermogen in de dashcam-overlay, USB-webcam in het livebeeld (standaard uit).",
+        "Panoptes Launcher: nieuw sjabloon „Podium” met een draaiende 3D-auto, decors en ronde snelknoppen. Alles wat nieuw is in deze versie is nog niet in een auto geprobeerd."
+      ]
     }
   ]
 }

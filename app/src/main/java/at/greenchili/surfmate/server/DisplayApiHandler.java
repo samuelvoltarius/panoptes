@@ -2,6 +2,7 @@ package at.greenchili.surfmate.server;
 
 import at.greenchili.surfmate.overlay.HintergrundRegel;
 import at.greenchili.surfmate.overlay.ValetRegel;
+import at.greenchili.surfmate.overlay.VideoHintergrundRegel;
 import at.greenchili.surfmate.storage.Dateiablage;
 
 import org.json.JSONObject;
@@ -29,11 +30,13 @@ import java.nio.file.StandardOpenOption;
  *   <li>{@code POST /api/display/hintergrund/start} {@code {name, groesse}} → {@code {ok, id, teilBytes}} (höchstens
  *       20 MB, nur jpg/png/webp)</li>
  *   <li>{@code POST /api/display/hintergrund/teil} {@code {id, nr, daten}} (Base64)</li>
- *   <li>{@code POST /api/display/hintergrund/fertig} {@code {id}} → prüft den Inhalt und setzt das Bild</li>
+ *   <li>{@code POST /api/display/hintergrund/fertig} {@code {id}} → prüft den Inhalt und setzt das Bild; ein mp4
+ *       (0.1.43.30) geht an den eigenen Live-Hintergrund, Antwort {@code bestaetigen:true} (am Display bestätigen)</li>
  *   <li>{@code POST /api/display/hintergrund/abbrechen} {@code {id}}</li>
  *   <li>{@code POST /api/display/hintergrund/bild} {@code {marke}} — nur für die App am Display, einmal</li>
  *   <li>{@code POST /api/display/hintergrund/standard} → zurück auf den Standard-Hintergrund</li>
- *   <li>{@code POST /api/display/sperre/an} {@code {pin}} — nur im Stand</li>
+ *   <li>{@code POST /api/display/sperre/an} {@code {art, code}} (pin, passwort, muster; alt {@code {pin}}) — nur im
+ *       Stand</li>
  *   <li>{@code POST /api/display/sperre/entsperren} {@code {pin}}</li>
  *   <li>{@code POST /api/display/sperre/aus} — ohne PIN nur aus der Ferne mit Login; direkt am Auto braucht es
  *       die PIN (sonst könnte jeder am Display die Sperre über Panoptes selbst lösen)</li>
@@ -71,6 +74,28 @@ public final class DisplayApiHandler {
 
     static volatile DirektAmAuto direkt = AuthMiddleware::isDirektAmAuto;
 
+    /** Warum der Video-Hintergrund stillsteht (null = darf laufen). Tests ersetzen es. */
+    interface VideoStill {
+        String grund();
+    }
+
+    static volatile VideoStill videoStill = () -> {
+        String bewegung;
+        try {
+            bewegung = at.greenchili.surfmate.byd.routing.DrivingSafetyGuard.getMovementBlockReason();
+        } catch (Throwable t) {
+            bewegung = "state_unknown";
+        }
+        double soc = Double.NaN;
+        try {
+            at.greenchili.surfmate.byd.BydDataCollector c = at.greenchili.surfmate.byd.BydDataCollector.getInstance();
+            at.greenchili.surfmate.byd.BydVehicleData d = c == null ? null : c.getData();
+            if (d != null) soc = d.socPercent;
+        } catch (Throwable ignored) {
+        }
+        return VideoHintergrundRegel.stillGrund(bewegung, soc);
+    };
+
     private DisplayApiHandler() {}
 
     static synchronized Dateiablage upload() {
@@ -91,7 +116,14 @@ public final class DisplayApiHandler {
             if (!"GET".equals(method)) return fehler(out, 405, "methode");
             JSONObject hg = new JSONObject().put("maxBytes", HintergrundRegel.MAX_BYTES)
                     .put("video", HintergrundRegel.VIDEO_BELEGT).put("arten", new org.json.JSONArray()
-                            .put("jpg").put("png").put("webp"));
+                            .put("jpg").put("png").put("webp").put("mp4"));
+            // 0.1.43.30 Live-Hintergrund: Grenzen und ob er gerade laufen darf (fragt der Dienst im App-Prozess)
+            String still = videoStill.grund();
+            hg.put("videoMaxBytes", VideoHintergrundRegel.MAX_BYTES)
+                    .put("videoMaxSekunden", VideoHintergrundRegel.MAX_DAUER_MS / 1000)
+                    .put("videoAmAutoGesehen", HintergrundRegel.VIDEO_AM_AUTO_GESEHEN)
+                    .put("videoAbspielen", still == null)
+                    .put("videoStill", still == null ? JSONObject.NULL : still);
             HttpResponse.sendJson(out, new JSONObject().put("ok", true).put("hintergrund", hg)
                     .put("sperre", ValetSperreDienst.get().stand()).toString());
             return true;
@@ -144,13 +176,16 @@ public final class DisplayApiHandler {
                     BefehlsLog.ereignis("display.hintergrund", g, null, null);
                     return fehler(out, 400, g);
                 }
+                boolean video = HintergrundRegel.istVideo(r.wert);
                 String marke = ABHOLEN.frage("abholen", HintergrundRegel.DATEI, now);
-                JSONObject antwort = bruecke.senden(new JSONObject().put("command", "hintergrund").put("aktion", "setzen")
-                        .put("marke", marke));
+                JSONObject antwort = bruecke.senden(new JSONObject().put("command", "hintergrund")
+                        .put("aktion", video ? "video" : "setzen").put("marke", marke));
                 boolean ok = antwort != null && antwort.optBoolean("success", false);
-                BefehlsLog.ereignis("display.hintergrund", ok ? "gesetzt" : "fehler", null, null);
+                BefehlsLog.ereignis("display.hintergrund", ok ? (video ? "video_auswahl" : "gesetzt") : "fehler",
+                        null, null);
                 if (!ok) return fehler(out, 503, antwort == null ? "app" : antwort.optString("grund", "fehler"));
-                HttpResponse.sendJson(out, new JSONObject().put("ok", true).toString());
+                // Video: Android zeigt am Display die Auswahl „Als Hintergrund festlegen“, erst dort wird es aktiv
+                HttpResponse.sendJson(out, new JSONObject().put("ok", true).put("bestaetigen", video).toString());
                 return true;
             }
             case HG + "/bild": {
@@ -183,13 +218,17 @@ public final class DisplayApiHandler {
                 return true;
             }
             case SP + "/an": {
-                String g = ValetSperreDienst.get().anschalten(req.optString("pin", ""));
+                // 0.1.43.30: {art: pin|passwort|muster, code}; alt {pin} gilt weiter als PIN
+                String g = req.has("code")
+                        ? ValetSperreDienst.get().anschalten(req.optString("art", ValetRegel.ART_PIN),
+                                req.optString("code", ""))
+                        : ValetSperreDienst.get().anschalten(req.optString("pin", ""));
                 if (g != null) return fehler(out, 409, g);
                 HttpResponse.sendJson(out, new JSONObject().put("ok", true).toString());
                 return true;
             }
             case SP + "/entsperren": {
-                ValetRegel.Versuch v = ValetSperreDienst.get().entsperren(req.optString("pin", ""), now);
+                ValetRegel.Versuch v = ValetSperreDienst.get().entsperren(code(req), now);
                 if (v.entsperrt) {
                     HttpResponse.sendJson(out, new JSONObject().put("ok", true).toString());
                 } else {
@@ -201,7 +240,7 @@ public final class DisplayApiHandler {
             case SP + "/aus": {
                 if (direkt.pruefe()) {
                     // am Display selbst nur mit PIN – sonst wäre die Sperre über Panoptes zu umgehen
-                    ValetRegel.Versuch v = ValetSperreDienst.get().entsperren(req.optString("pin", ""), now);
+                    ValetRegel.Versuch v = ValetSperreDienst.get().entsperren(code(req), now);
                     if (!v.entsperrt) {
                         HttpResponse.sendJson(out, 403, new JSONObject().put("ok", false).put("grund", v.grund)
                                 .put("wartenMs", v.wartenMs).toString());
@@ -216,6 +255,11 @@ public final class DisplayApiHandler {
             default:
                 return fehler(out, 404, "unbekannt");
         }
+    }
+
+    /** Entsperr-Code aus {code} (PIN, Passwort oder Muster) oder alt {pin}. */
+    static String code(JSONObject req) {
+        return req.has("code") ? req.optString("code", "") : req.optString("pin", "");
     }
 
     /** Fertig hochgeladenes Bild prüfen und in den App-Ordner legen. null = ok, sonst Grund. */
