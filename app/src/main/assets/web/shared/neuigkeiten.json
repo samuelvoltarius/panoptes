@@ -1954,6 +1954,25 @@
       "nl": [
         "Dashboardontwerp vanaf de telefoon: een zelfgemaakt ontwerp kan nu rechtstreeks vanuit de gekoppelde telefoon-app naar de auto worden gestuurd. Onder Gekoppelde apparaten staat het nieuwe recht „Dashboardontwerp sturen” (standaard uit, alleen op het autoscherm in te schakelen). Een ontwerp wordt alleen bij stilstand aangenomen en alleen na dezelfde controle als een bestandsimport; telkens verschijnt op het autoscherm een melding met „Ongedaan maken”. Ook nieuw: 20 kant-en-klare achtergronden voor eigen dashboardontwerpen. Een link of QR-code brengt alleen de naam mee; Panoptes heeft de afbeelding zelf. Beide nog niet in een auto geprobeerd."
       ]
+    },
+    {
+      "version": "0.1.43.32",
+      "versionCode": 116,
+      "de": [
+        "Tacho-Navi auf Englisch: Im Kreisverkehr steht jetzt „2nd exit“ statt „2. exit“. Die anderen Sprachen bleiben wie bisher."
+      ],
+      "en": [
+        "Dashboard navigation in English: roundabouts now show “2nd exit” instead of “2. exit”. Other languages stay as before."
+      ],
+      "fr": [
+        "Navigation du tableau de bord en anglais : aux ronds-points, on lit maintenant « 2nd exit » au lieu de « 2. exit ». Les autres langues ne changent pas."
+      ],
+      "it": [
+        "Navigazione del cruscotto in inglese: nelle rotatorie ora compare «2nd exit» invece di «2. exit». Le altre lingue restano come prima."
+      ],
+      "nl": [
+        "Dashboardnavigatie in het Engels: op rotondes staat nu „2nd exit” in plaats van „2. exit”. De andere talen blijven zoals ze waren."
+      ]
     }
   ]
 }

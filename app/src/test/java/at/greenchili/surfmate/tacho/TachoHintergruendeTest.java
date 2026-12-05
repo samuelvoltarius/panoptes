@@ -289,6 +289,6 @@ public class TachoHintergruendeTest {
 
     @Test
     public void zaehlerAngehoben() throws Exception {
-        assertTrue(text("src/main/assets/web/local/display.html").contains("tacho-designs.js?v=17"));
+        assertTrue(text("src/main/assets/web/local/display.html").contains("tacho-designs.js?v=18"));
     }
 }

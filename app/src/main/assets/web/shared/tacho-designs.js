@@ -1827,7 +1827,7 @@
         text(c, passend(c, entfernung(n.distanzM), br), x, e.y + e.h * 0.3, px, e.farbe, { ausrichtung: al, gewicht: '700', familie: fam });
         // Zweite Zeile: Ausfahrt im Kreisverkehr und Straßenname (beides nur, wenn bekannt)
         var z2 = [];
-        if (zahl(n.ausfahrt) && n.ausfahrt > 0) z2.push(n.ausfahrt + wort('ausfahrt'));
+        if (zahl(n.ausfahrt) && n.ausfahrt > 0) z2.push(ausfahrtText(Math.round(n.ausfahrt)));
         if (typeof n.strasse === 'string' && n.strasse) z2.push(n.strasse);
         if (z2.length) {
             c.font = '600 ' + Math.round(px * 0.58) + 'px ' + fam;
@@ -1866,6 +1866,14 @@
     }
 
     /** 0.1.43.30: Text mit Zahl („{0} Aufnahmen“). */
+    /** Kreisverkehr-Ausfahrt: Wort mit {n_en} (englische Ordnungszahl 1st/2nd/3rd/4th) oder {n} (Zahl);
+     *  ohne Platzhalter wie bisher Zahl + Wort ("2. Ausfahrt", "2e sortie"). */
+    function ordnungEn(n) { var h = n % 100, z = n % 10; return n + (h >= 11 && h <= 13 ? 'th' : z === 1 ? 'st' : z === 2 ? 'nd' : z === 3 ? 'rd' : 'th'); }
+    function ausfahrtText(n) {
+        var w = wort('ausfahrt');
+        if (w.indexOf('{n_en}') >= 0 || w.indexOf('{n}') >= 0) return w.replace('{n_en}', ordnungEn(n)).replace('{n}', String(n));
+        return n + w;
+    }
     function wortN(k1, kn, n) { return n === 1 ? wort(k1) : wort(kn).replace('{0}', String(n)); }
 
     /** Kleines Schild (Wächter-Zeichen), ruhig, ohne Bewegung. */

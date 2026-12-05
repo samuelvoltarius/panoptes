@@ -196,7 +196,8 @@ public class TachoSpracheTest {
         String en = r.getJSONArray("en").toString();
         JSONObject w = worte("en");
         assertTrue(en, en.contains(w.getString("blitzer")));
-        assertTrue(en, en.contains("2" + w.getString("ausfahrt")));
+        assertTrue(en, en.contains("2nd exit"));
+        assertFalse(en, en.contains("2. exit"));
         assertTrue(en, en.contains(w.getString("waechter_weg")));
         assertEquals("en", r.getString("lang"));
         JSONObject de = worte("de");

@@ -8400,7 +8400,7 @@
     "m_normal": "Normal",
     "m_sport": "Sport",
     "m_schnee": "Snow",
-    "ausfahrt": ". exit",
+    "ausfahrt": "{n_en} exit",
     "blitzer": "Speed camera",
     "waechter_n": "{0} recordings",
     "waechter_1": "1 recording",
