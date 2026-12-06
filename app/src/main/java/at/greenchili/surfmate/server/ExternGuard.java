@@ -140,6 +140,7 @@ public final class ExternGuard {
             "/api/handy/v1/passkey",
             "/api/handy/v1/passkey/nur-passkey",  // Einbahnstraße: alten Schlüssel-Weg dieser Kopplung sperren
             "/api/handy/v1/aktion",
+            "/api/handy/v1/agent",   // 06.12.2026 Vertrag agent/1: Frage an den Assistenten im Auto (nur Vorschläge)
             "/api/handy/v1/gewohnheit",   // 0.1.23 Gewohnheiten: Karte lesen/beantworten
             "/api/handy/v1/push",
             "/api/handy/v1/push/aus",
@@ -169,6 +170,7 @@ public final class ExternGuard {
     /** 0.1.28 P5: Lesepfade unter /api/handy/v1 nur für {@code handy} (Clip-Liste; Recht „kamera“ prüft der Handler). */
     static final Set<String> HANDY_LESEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "/api/handy/v1/update",
+            "/api/handy/v1/agent/werkzeuge",   // 06.12.2026 agent/1: Werkzeuge dieser Kopplung (nach Rechten gefiltert)
             "/api/handy/v1/clips",
             "/api/handy/v1/protokoll",   // 0.1.34 Befehls-Log: eigene Einträge, alle nur mit Recht „protokoll“
             "/api/handy/v1/tacho/design/status",   // 0.1.43.31 Recht, Stand und aktives Design (Knopf in der Handy-App)

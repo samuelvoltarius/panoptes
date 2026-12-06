@@ -43,6 +43,10 @@ public final class SprachActivity extends Activity {
 
     private final Handler haupt = new Handler(Looper.getMainLooper());
     private final AtomicBoolean abbruch = new AtomicBoolean(false);
+    /** Ansicht zu: auch eine laufende Ansage endet (eigenes Merkmal, weil {@link #abbruch} schon ein Knopf setzt). */
+    private final AtomicBoolean beendet = new AtomicBoolean(false);
+    /** Cloud-Stimme freigegeben (Stand des Kerns zu Beginn des Durchgangs). */
+    private volatile boolean cloudTts;
     private String sprache;
     private boolean weck;
     /** 0.1.43.3: angetippter Befehl aus dem Launcher (geprüft) oder null = zuhören. */
@@ -52,7 +56,7 @@ public final class SprachActivity extends Activity {
     private volatile String rueckfrageAntwort;   // "ja"/"nein" per Knopf
 
     private final BroadcastReceiver ende = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { abbruch.set(true); schliessen(0); }
+        @Override public void onReceive(Context c, Intent i) { abbruch.set(true); beendet.set(true); schliessen(0); }
     };
 
     @Override
@@ -96,36 +100,81 @@ public final class SprachActivity extends Activity {
 
     /** Ein Durchgang: zuhören (oder angetippter Satz), verstehen, ggf. nachfragen, ausführen. */
     private void ablauf() {
+        // Cloud-Stufe (BYOK): nur, wenn der Nutzer im Kern einen Anbieter samt Datenstandort freigegeben hat.
+        boolean[] cloud = SprachCloudKlient.stand();
+        cloudTts = cloud[1];
+        SprachMitschnitt mit = vorgabe == null && cloud[0] ? new SprachMitschnitt() : null;
+        String befehl;
         String gehoert = vorgabe != null ? ersterSatz(vorgabe)
-                : SprachErkenner.hoeren(this, sprache, SprachBefehle.grammatik(sprache, false), SprachRegeln.HOEREN_MS, abbruch);
-        if (abbruch.get()) return;
-        String befehl = vorgabe != null ? vorgabe : SprachBefehle.befehl(sprache, gehoert);
+                : SprachErkenner.hoeren(this, sprache, SprachBefehle.grammatik(sprache, false), SprachRegeln.HOEREN_MS, abbruch, mit);
+        try {
+            if (abbruch.get()) return;
+            befehl = vorgabe != null ? vorgabe : SprachBefehle.befehl(sprache, gehoert);
+            if (befehl == null && mit != null && mit.laenge() > 0) {
+                // Vosk kennt den Satz nicht: einmal die Cloud-Erkennung fragen. Auch dann zählen nur die festen Sätze.
+                byte[] pcm = mit.bytes();
+                mit.nullen();
+                String text = SprachCloudKlient.hoeren(pcm, sprache);
+                java.util.Arrays.fill(pcm, (byte) 0);
+                if (abbruch.get()) return;
+                if (text != null && !text.isEmpty()) {
+                    gehoert = text;
+                    befehl = SprachBefehle.befehlAusCloudText(sprache, text);
+                }
+            }
+        } finally {
+            if (mit != null) mit.nullen();
+        }
+        weiter(gehoert, befehl);
+    }
+
+    /** Zweiter Teil eines Durchgangs mit dem fertig erkannten Befehl (feste Werte für Lambdas). */
+    private void weiter(final String gehoert, final String befehl) {
         if (befehl == null || SprachBefehle.JA.equals(befehl) || SprachBefehle.NEIN.equals(befehl)) {
-            post(getString(R.string.sprache_nicht_verstanden), getString(R.string.sprache_beispiel), 6000);
+            melden(getString(R.string.sprache_nicht_verstanden), getString(R.string.sprache_beispiel), 6000);
             return;
         }
         if (SprachBefehle.VERBOTEN.equals(befehl)) {
             // Regel A+: Hupe, Blinker, Licht, Alarm nie per Sprache.
+            if (cloudTts) sagen(getString(R.string.sprache_verboten));
             post(gehoert, getString(R.string.sprache_verboten), 6000);
             return;
         }
         if (SprachBefehle.NAVI_HEIM.equals(befehl)) {
             startActivity(new Intent(this, SprachStart.class).setAction(SprachStart.AKTION_NAVI_HEIM).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            post(gehoert, getString(R.string.sprache_navi_heim), 3000);
+            melden(gehoert, getString(R.string.sprache_navi_heim), 3000);
             return;
         }
         JSONObject a = kern(befehl, null);
         if (SprachBefehle.brauchtRueckfrage(befehl)) {
             String marke = a == null ? "" : a.optString("marke", "");
-            if (a == null || !a.optBoolean("rueckfrage", false) || marke.isEmpty()) { post(gehoert, fehlerText(a), 6000); return; }
+            if (a == null || !a.optBoolean("rueckfrage", false) || marke.isEmpty()) { melden(gehoert, fehlerText(a), 6000); return; }
             haupt.post(() -> rueckfrageZeigen(befehl));
+            // Frage vorlesen, bevor das Mikrofon für Ja/Nein aufgeht (nacheinander: nie Ansage und Zuhören zugleich).
+            if (cloudTts) sagen(frage(befehl));
             String antwort = antwortHolen();
             if (rueckfrageAntwort != null) antwort = rueckfrageAntwort;
             if (abbruch.get() && rueckfrageAntwort == null) return;
             if (!SprachBefehle.JA.equals(antwort)) { post(frage(befehl), getString(R.string.sprache_abgebrochen), 3000); return; }
             a = kern(befehl, marke);
         }
-        post(gehoert, ergebnisText(befehl, a), 5000);
+        melden(gehoert, ergebnisText(befehl, a), 5000);
+    }
+
+    /** Anzeigen und (nur mit freigegebener Cloud-Stimme) vorlesen; danach schließt die Ansicht nach {@code ms}. */
+    private void melden(String t1, String t2, int ms) {
+        if (cloudTts && !beendet.get()) {
+            post(t1, t2, -1);
+            sagen(t2);
+        }
+        post(t1, t2, ms);
+    }
+
+    /** Text über die Cloud-Stimme des Kerns abspielen (blockiert; Mikrofon bleibt währenddessen zu). */
+    private void sagen(String text) {
+        if (text == null || text.isEmpty() || beendet.get()) return;
+        at.greenchili.surfmate.sprache.cloud.Ton t = SprachCloudKlient.sprechen(text, sprache);
+        if (t != null) SprachAusgabe.spielen(this, t, beendet);
     }
 
     /** Ja/Nein: per Stimme nur mit Mikrofon-Recht und Modell, sonst nur per Knopf. Keine Antwort = Nein. */
@@ -240,7 +289,7 @@ public final class SprachActivity extends Activity {
                 schliessen(0);
             }));
         }
-        knoepfe.addView(knopf(getString(R.string.sprache_schliessen), v -> { abbruch.set(true); schliessen(0); }));
+        knoepfe.addView(knopf(getString(R.string.sprache_schliessen), v -> { abbruch.set(true); beendet.set(true); schliessen(0); }));
     }
 
     private void rueckfrageZeigen(String befehl) {
@@ -298,6 +347,7 @@ public final class SprachActivity extends Activity {
     @Override
     protected void onDestroy() {
         abbruch.set(true);
+        beendet.set(true);
         try { unregisterReceiver(ende); } catch (Throwable ignored) { }
         haupt.removeCallbacksAndMessages(null);
         SprachWeckDienst.weiter(this);   // Weckwort (falls an) hört wieder zu

@@ -359,6 +359,10 @@
   "sha256": "9083927f1265b1025792cff6c606a48ddb38a123aee66d2d9228ef7d161cfa81",
   "v": "4"
  },
+ "sprache-cloud.js": {
+  "sha256": "2dc766e60fcad66efbc307aa7430197ba64ce61dfee153858ee25a59501273e1",
+  "v": "2"
+ },
  "sprachmodell.js": {
   "sha256": "61aa2cc0bc6bc816e070e8f39c08a3b8d98cb5cef18ae94e07b94c46ad40a916",
   "v": "2"

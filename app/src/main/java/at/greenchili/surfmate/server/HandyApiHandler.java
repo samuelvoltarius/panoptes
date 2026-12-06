@@ -182,7 +182,7 @@ public final class HandyApiHandler {
 
     private HandyApiHandler() {}
 
-    private static Kopplungen k() {
+    static Kopplungen k() {
         Kopplungen x = kopplungen;
         return x != null ? x : Kopplungen.get();
     }
@@ -219,6 +219,12 @@ public final class HandyApiHandler {
             tachoDesign(method, p, body, out, kopplungId);
             return true;
         }
+        // 06.12.2026 Vertrag agent/1: Werkzeuge dieser Kopplung lesen (nur Art handy, gefiltert nach Rechten)
+        if (AgentApiHandler.WERKZEUGE_PFAD.equals(p) && "GET".equals(method)) {
+            JSONObject w = AgentApiHandler.werkzeuge(kopplungId);
+            HttpResponse.sendJson(out, w == null ? 403 : 200, (w == null ? fehler("nur_handy") : w).toString());
+            return true;
+        }
         if (!"POST".equals(method)) {
             HttpResponse.sendJson(out, 405, fehler("nur_post").toString());
             return true;
@@ -253,6 +259,12 @@ public final class HandyApiHandler {
             case "/api/handy/v1/aktion":
                 HttpResponse.sendJson(out, aktion(req, kopplungId).toString());
                 return true;
+            case AgentApiHandler.PFAD: {
+                // 06.12.2026 Vertrag agent/1: Der Agent denkt im Auto und schlägt nur vor (keine Wirkung hier)
+                Object[] r = AgentApiHandler.fragen(kopplungId, req, System.currentTimeMillis());
+                HttpResponse.sendJson(out, (Integer) r[0], r[1].toString());
+                return true;
+            }
             case "/api/handy/v1/gewohnheit": {
                 // 0.1.23 Gewohnheiten E3: ohne „antwort“ die Karte, mit „antwort“ beantworten (wie /api/gewohnheiten/antwort)
                 at.greenchili.surfmate.gewohnheiten.Gewohnheiten g = at.greenchili.surfmate.gewohnheiten.Gewohnheiten.get();
@@ -526,6 +538,11 @@ public final class HandyApiHandler {
         String aktion = req.optString("aktion", "");
         Umgebung u = umgebung;
         long jetzt = u.jetzt();
+        // 06.12.2026 agent/1: Bestätigung eines Assistenten-Vorschlags. Eine mitgeschickte Marke muss gültig sein (einmal,
+        // 2 min, gleiche Aktion und Kopplung); danach gelten alle Prüfungen wie bei einem Tipp. Ohne Marke wie bisher.
+        if (req.has("marke") && !AgentApiHandler.markeGueltig(req.optString("marke"), aktion, kid, jetzt)) {
+            return fehler("marke");
+        }
         boolean aufsperren = "aufsperren".equals(aktion);
         // 0.1.43.28: Kofferraum öffnen ist ein Zugang zum Auto – Schalter, Ratenlimit und Signatur wie beim Aufsperren
         boolean zugang = aufsperren || "kofferraum".equals(aktion);

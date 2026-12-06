@@ -46,6 +46,14 @@ public final class KiSperre {
     static final Set<String> ABLAUF = set("pause", "waituntil", "waituntilstate", "setvariable", "incrementvariable",
             "computevariable", "capturevariable", "loop", "if", "actiongroup", "automationcontrol");
 
+    /**
+     * Ausdrücklich nie für KI und Sprache (06.12.2026: „Ladegrenze gar nicht per Sprache, auch nicht im
+     * Stand“): Ladegrenze, Ladeziel, Akku halten, AC-Ladestrom. Steht zusätzlich zur Erlaubnisliste, damit niemand
+     * diese Aktionen versehentlich in {@link #ERLAUBT} aufnimmt (der Klassen-Start bricht dann ab, {@code KiSperreTest}).
+     */
+    public static final Set<String> NIE = set("charge_cap_percent", "charge_cap_enabled", "target_soc", "battery_hold",
+            "hold_battery", "acchargecurrentlimit");
+
     /** Alles, was der Assistent (über eine Regel) auslösen darf. */
     static final Set<String> ERLAUBT;
 
@@ -55,12 +63,17 @@ public final class KiSperre {
         e.addAll(KOMFORT);
         e.addAll(ANZEIGE);
         e.addAll(ABLAUF);
+        for (String n : NIE) {
+            if (e.contains(n)) throw new IllegalStateException("KiSperre: " + n + " steht in NIE und in ERLAUBT");
+        }
         ERLAUBT = Collections.unmodifiableSet(e);
     }
 
     /** Darf der Assistent diesen Aktions-Typ auslösen (ohne Blick auf Kinder)? */
     public static boolean erlaubterTyp(String typ) {
-        return typ != null && ERLAUBT.contains(typ.trim().toLowerCase(Locale.ROOT));
+        if (typ == null) return false;
+        String t = typ.trim().toLowerCase(Locale.ROOT);
+        return !NIE.contains(t) && ERLAUBT.contains(t);
     }
 
     private static Set<String> set(String... ids) {

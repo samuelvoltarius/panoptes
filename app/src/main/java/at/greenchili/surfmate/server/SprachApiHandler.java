@@ -54,8 +54,9 @@ public final class SprachApiHandler {
         String p = path.contains("?") ? path.substring(0, path.indexOf('?')) : path;
         if (!p.startsWith("/api/sprache/")) return false;
         boolean modell = MODELL_PFAD.equals(p) || MODELL_STAND_PFAD.equals(p) || MODELL_DATEI_PFAD.equals(p);
-        if (!PFAD.equals(p) && !modell) { HttpResponse.sendJson(out, 404, "{\"ok\":false,\"grund\":\"pfad\"}"); return true; }
-        if (!methodeErlaubt(p, method)) {
+        boolean cloud = SprachCloudApiHandler.istPfad(p);
+        if (!PFAD.equals(p) && !modell && !cloud) { HttpResponse.sendJson(out, 404, "{\"ok\":false,\"grund\":\"pfad\"}"); return true; }
+        if (cloud ? !SprachCloudApiHandler.methodeErlaubt(p, method) : !methodeErlaubt(p, method)) {
             HttpResponse.sendJson(out, 405, "{\"ok\":false,\"grund\":\"methode\"}");
             return true;
         }
@@ -63,6 +64,12 @@ public final class SprachApiHandler {
         if (wer != null) {
             BefehlsLog.grund(wer);
             HttpResponse.sendJson(out, 403, new JSONObject().put("ok", false).put("grund", wer).toString());
+            return true;
+        }
+        if (cloud) {
+            // Cloud-Stufe (BYOK): dieselbe Tür wie die Sprachbefehle, nur die App direkt am Auto.
+            Object[] c = SprachCloudApiHandler.ausfuehren(p, method, body, System.currentTimeMillis());
+            HttpResponse.sendJson(out, (Integer) c[0], c[1].toString());
             return true;
         }
         if (MODELL_DATEI_PFAD.equals(p)) { datei(path, out); return true; }

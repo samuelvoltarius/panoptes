@@ -53,6 +53,18 @@ final class SprachErkenner {
      * Ablauf, Abbruch oder Fehler. Das Mikrofon ist nur während dieses Aufrufs offen.
      */
     static String hoeren(Context ctx, String sprache, String grammatik, long maxMs, AtomicBoolean abbruch) {
+        return hoeren(ctx, sprache, grammatik, maxMs, abbruch, null);
+    }
+
+    /**
+     * Wie oben; mit {@code mitschnitt} (Cloud-Stufe, nur wenn der Nutzer einen Anbieter freigegeben hat) bleibt der Ton
+     * dieses einen Zuhörens im Speicher, damit ihn die Cloud-Erkennung bekommt, falls Vosk den Satz nicht kennt. Dann
+     * endet das Zuhören auch schon, wenn Vosk eine Äußerung nur als {@code [unk]} hört. Der Aufrufer nullt den Puffer.
+     * Solange Panoptes selbst spricht ({@link SprachAusgabe#laeuft()}), bleibt das Mikrofon zu.
+     */
+    static String hoeren(Context ctx, String sprache, String grammatik, long maxMs, AtomicBoolean abbruch,
+                         SprachMitschnitt mitschnitt) {
+        if (SprachAusgabe.laeuft()) return "";
         AudioRecord rec = null;
         Recognizer erk = null;
         short[] buf = new short[ABTASTRATE / 10];   // 100 ms
@@ -67,9 +79,12 @@ final class SprachErkenner {
             while (!abbruch.get() && System.currentTimeMillis() < ende) {
                 int n = rec.read(buf, 0, buf.length);
                 if (n <= 0) continue;
+                if (mitschnitt != null) mitschnitt.dazu(buf, n);
                 if (erk.acceptWaveForm(buf, n)) {
-                    String t = SprachBefehle.text(erk.getResult());
+                    String roh = erk.getResult();
+                    String t = SprachBefehle.text(roh);
                     if (!t.isEmpty()) return t;
+                    if (mitschnitt != null && roh != null && roh.contains("[unk]")) return "";
                 }
             }
             if (abbruch.get()) return "";

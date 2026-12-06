@@ -64,6 +64,14 @@ public final class SprachBefehle {
     /** Alle Befehle mit Wirkung. */
     public static final List<String> BEFEHLE = liste(KLIMA_AN, KLIMA_AUS, WAERMER, KAELTER, NAVI_HEIM,
             MUSIK_WEITER, MUSIK_ZURUECK, MUSIK_PAUSE, WO_BIN_ICH, REICHWEITE);
+    /**
+     * Nie per Sprache, auch nicht im Stand und auch nicht über die Cloud-Stufe (Projektinhaber 06.12.2026 für die Ladegrenze;
+     * die übrigen aus Regel A+). Handy-Aktionsnamen, damit ein späterer Agent-Vertrag dieselbe Liste nutzt.
+     * {@code SprachBefehleTest} prüft, dass keiner davon in {@link #BEFEHLE} oder {@link #KERN} steht.
+     */
+    public static final List<String> NIE_PER_SPRACHE = liste("ladegrenze", "fenster", "kofferraum", "aufsperren",
+            "zusperren", "licht", "warnblinker", "auto_finden", "hupe");
+
     /** Fahrzeugbefehle: nur nach Rückfrage, im Kern nur mit gültiger Marke. */
     public static final List<String> FAHRZEUG = liste(KLIMA_AN, KLIMA_AUS, WAERMER, KAELTER);
     /** Befehle, die der Kern ausführt bzw. beantwortet ({@code POST /api/sprache/v1/befehl}); „nach Hause“ öffnet die App selbst. */
@@ -293,6 +301,22 @@ public final class SprachBefehle {
         String t = norm(text);
         if (t.isEmpty()) return null;
         Map<String, List<String>> m = SAETZE.get(sp);
+        for (Map.Entry<String, List<String>> e : m.entrySet()) {
+            for (String s : e.getValue()) if (t.equals(norm(s))) return e.getKey();
+        }
+        return null;
+    }
+
+    /**
+     * Cloud-Stufe: Befehl zu einem Text der Cloud-Erkennung. Dieselben festen Sätze wie offline, aber in allen fünf
+     * Sprachen (die Cloud braucht kein Vosk-Modell). Freie Sätze werden nie zu einem Befehl; Satzzeichen und Groß-/
+     * Kleinschreibung der Cloud stören nicht ({@link #norm}).
+     */
+    public static String befehlAusCloudText(String sprache, String text) {
+        String t = norm(text);
+        if (t.isEmpty()) return null;
+        Map<String, List<String>> m = SAETZE.get(sprache(sprache));
+        if (m == null) return null;
         for (Map.Entry<String, List<String>> e : m.entrySet()) {
             for (String s : e.getValue()) if (t.equals(norm(s))) return e.getKey();
         }

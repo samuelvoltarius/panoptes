@@ -103,8 +103,8 @@ public class SprachApiHandlerTest {
         km = null;
         assertEquals("unbekannt", j(rufe("{\"befehl\":\"reichweite\"}")).getString("grund"));
         assertEquals("unbekannt", j(rufe("{\"befehl\":\"wo_bin_ich\"}")).getString("grund"));
-        ort = "Salzburg";
-        assertEquals("Salzburg", j(rufe("{\"befehl\":\"wo_bin_ich\"}")).getString("ort"));
+        ort = "Graz";
+        assertEquals("Graz", j(rufe("{\"befehl\":\"wo_bin_ich\"}")).getString("ort"));
     }
 
     @Test

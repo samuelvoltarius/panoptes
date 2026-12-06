@@ -1973,6 +1973,30 @@
       "nl": [
         "Dashboardnavigatie in het Engels: op rotondes staat nu „2nd exit” in plaats van „2. exit”. De andere talen blijven zoals ze waren."
       ]
+    },
+    {
+      "version": "0.1.43.33",
+      "versionCode": 117,
+      "de": [
+        "Sprache Cloud: Sprachbefehle können Erkennen und Sprechen jetzt an OpenAI oder MiniMax geben, mit deinem eigenen Schlüssel. Ab Werk ist das aus. Einschalten unter System → Datenfreigaben → „Sprache über die Cloud“, erst nach deiner Freigabe des Datenstandorts je Anbieter. Ein MiniMax-Schlüssel von „Frag Panoptes“ wird mitbenutzt. Die festen Sätze am Auto bleiben zuerst dran; die Ladegrenze lässt sich nie per Sprache ändern.",
+        "Assistent für Handy und Web: Die gekoppelte App schickt nur Text, gedacht wird im Auto. Er kann den Fahrzeugstand lesen und, mit dem Recht Klima und einer Rückfrage, das Klima ein- oder ausschalten. Laden, Türen, Fenster und Ähnliches bleiben gesperrt. Beides noch nicht in einem Auto ausprobiert."
+      ],
+      "en": [
+        "Cloud voice: voice commands can now send recognition and speech to OpenAI or MiniMax, using your own key. It is off by default. Turn it on under System → Data sharing → “Speech via the cloud”, only after you approve the data location for each provider. A MiniMax key from “Ask Panoptes” is reused. The fixed phrases in the car still come first; the charge limit can never be changed by voice.",
+        "Assistant for phone and web: the paired app only sends text, the thinking happens in the car. It can read the vehicle status and, with the climate permission and a confirmation, switch the climate on or off. Charging, doors, windows and similar stay locked. Neither has been tried in a car yet."
+      ],
+      "fr": [
+        "Voix cloud : les commandes vocales peuvent maintenant confier la reconnaissance et la parole à OpenAI ou MiniMax, avec votre propre clé. Désactivé par défaut. À activer sous Système → Partage de données → « Voix via le cloud », seulement après votre accord sur l’emplacement des données pour chaque fournisseur. Une clé MiniMax de « Demandez à Panoptes » est réutilisée. Les phrases fixes dans la voiture restent prioritaires ; la limite de charge ne se modifie jamais à la voix.",
+        "Assistant pour téléphone et web : l’app associée n’envoie que du texte, la réflexion se fait dans la voiture. Il peut lire l’état du véhicule et, avec le droit climatisation et une confirmation, allumer ou éteindre la climatisation. Recharge, portes, vitres et autres restent bloqués. Pas encore essayé dans une voiture."
+      ],
+      "it": [
+        "Voce cloud: i comandi vocali possono ora affidare riconoscimento e voce a OpenAI o MiniMax, con la tua chiave. Disattivato di fabbrica. Si attiva in Sistema → Condivisione dati → «Voce tramite cloud», solo dopo il tuo consenso alla sede dei dati per ogni fornitore. Una chiave MiniMax di «Chiedi a Panoptes» viene riutilizzata. Le frasi fisse nell’auto restano al primo posto; il limite di carica non si cambia mai a voce.",
+        "Assistente per telefono e web: l’app abbinata invia solo testo, il ragionamento avviene nell’auto. Può leggere lo stato del veicolo e, con il permesso clima e una conferma, accendere o spegnere il clima. Ricarica, porte, finestrini e simili restano bloccati. Non ancora provato in un’auto."
+      ],
+      "nl": [
+        "Spraak via cloud: spraakopdrachten kunnen herkenning en spraak nu aan OpenAI of MiniMax geven, met je eigen sleutel. Standaard uit. Inschakelen onder Systeem → Gegevens delen → „Spraak via de cloud”, pas na je toestemming voor de gegevenslocatie per aanbieder. Een MiniMax-sleutel van „Vraag Panoptes” wordt meegebruikt. De vaste zinnen in de auto gaan nog steeds eerst; de laadlimiet kan nooit per spraak worden gewijzigd.",
+        "Assistent voor telefoon en web: de gekoppelde app stuurt alleen tekst, het denkwerk gebeurt in de auto. Hij kan de voertuigstatus lezen en, met het recht klimaat en een bevestiging, het klimaat aan- of uitzetten. Laden, deuren, ramen en dergelijke blijven geblokkeerd. Nog niet in een auto uitgeprobeerd."
+      ]
     }
   ]
 }

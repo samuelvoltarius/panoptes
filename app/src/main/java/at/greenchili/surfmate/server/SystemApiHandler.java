@@ -444,6 +444,10 @@ public class SystemApiHandler {
             c.put("ladegrenze", new JSONObject().put("min", b[0]).put("max", b[1])
                     .put("unterstuetzt", geht == null ? JSONObject.NULL : (Object) geht));
         } catch (Exception ignored) { }
+        // 06.12.2026 Vertrag agent/1: Apps zeigen den Assistenten nur, wenn hier agent >= 1 steht.
+        try {
+            c.put("agent", 1);
+        } catch (Exception ignored) { }
         // 0.1.26.1 (HANDY_API_VERTRAG §4): öffentlicher VAPID-Schlüssel für UnifiedPush mit FCM-Verteiler.
         // Eigener Block, damit ein Fehler oben das Feld nicht verschluckt. Nie der private Teil.
         try {
