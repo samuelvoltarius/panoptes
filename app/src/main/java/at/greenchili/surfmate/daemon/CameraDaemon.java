@@ -1004,6 +1004,12 @@ public class CameraDaemon {
         } catch (Throwable t) {
             log("DataUsageMonitor start failed: " + t.getMessage());
         }
+        // P3 (06.12.2026): mobile Daten des Autos je Abrechnungszeitraum mitzählen (nur lokal, alle 5 min).
+        try {
+            at.greenchili.surfmate.sim.SimDatenDienst.starten();
+        } catch (Throwable t) {
+            log("SimDatenDienst start failed: " + t.getMessage());
+        }
 
         // Touch the OEM-dashcam cleaner singleton so its constructor runs
         // and (if enabled in saved config) auto-starts the periodic monitor.
@@ -5288,6 +5294,10 @@ public class CameraDaemon {
                 }
                 SCHARF_WIEDERHOLUNG.zuruecksetzen();
                 log("Surveillance mode activated successfully (armed, AVC keep-alive on)");
+                // P4 (RuhezonePause): Kam die Ruhezone während des Scharfschaltens (später GPS-Fix), jetzt pausieren.
+                if (safeMgr.nachpruefen("nach Scharfschalten (" + source + ")")) {
+                    return false;
+                }
                 return true;
             } catch (Throwable e) {
                 log("ERROR: Failed to enable surveillance: " + e.getMessage());
@@ -9259,6 +9269,13 @@ public class CameraDaemon {
                             break;
                         }
                         continue;
+                    }
+
+                    // P4 (RuhezonePause): scharf in einer aktiven Ruhezone → pausieren (ändert den Schalter nicht)
+                    try {
+                        at.greenchili.surfmate.surveillance.SafeLocationManager.getInstance()
+                                .nachpruefen("5-min-Prüfung");
+                    } catch (Throwable ignored) {
                     }
 
                     try {

@@ -63,6 +63,8 @@ public final class TachoAuswahl {
             case "ladestand": return "Laden";
             case "lotse": return "Lotse";
             case "navi": return "Navi";
+            // P2 (06.12.2026): symmetrisches Design mit Seiten-Reitern (TachoSeiten)
+            case TachoSeiten.DESIGN: return "Zwilling";
             default: return "Klar";
         }
     }

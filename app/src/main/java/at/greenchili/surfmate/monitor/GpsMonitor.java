@@ -134,6 +134,14 @@ public class GpsMonitor {
             (fix.hasLocation() ? " - cached: " + fix.latitude + ", " + fix.longitude
                     + " (loadedFromCache=" + fix.loadedFromCache + ")"
                     : " - no cached location"));
+        // P4 (RuhezonePause): gemerkter, frischer Standort belegt eine Ruhezone schon vor dem ersten Live-Fix
+        if (fix.hasLocation() && fix.loadedFromCache) {
+            try {
+                at.greenchili.surfmate.surveillance.SafeLocationManager.getInstance()
+                        .ausGemerktemStandort(fix.latitude, fix.longitude, fix.lastUpdate);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public void start() {

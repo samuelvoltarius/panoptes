@@ -295,6 +295,14 @@
   "sha256": "f349a1cb8bd1a12ed807dcfa0b5cbd8eb440af62541e841b05a3a53c4fcc421f",
   "v": "2"
  },
+ "p3-http-extern.js": {
+  "sha256": "cdda158e0477b6d56dc1afeda0522b501c5a88715f5efb62cf1b66dc3f30c8a2",
+  "v": "1"
+ },
+ "p3-karten.js": {
+  "sha256": "018797c1ba233240fbf09d3d0b0cee8522ee4b5786fd08bc3c16f810f8d479e2",
+  "v": "1"
+ },
  "panoptes-map.js": {
   "sha256": "405df4018ec0d57814efc6b0ebfcb661270b91100d7681462d894a822f226816",
   "v": "13"
@@ -348,8 +356,8 @@
   "v": "9"
  },
  "seat-positions.js": {
-  "sha256": "ba9184f1b10740b363d9dd85443e9e22e843c2f2fda4cde602d5f036b4a6658c",
-  "v": "8"
+  "sha256": "bbee3cdf813599896dca50151d08a021619db330086a3e2575c41f646dbddff7",
+  "v": "9"
  },
  "settings-hydration.js": {
   "sha256": "c7bf545102b6cb09d0d5207fd62bbc5c6d4c60854da8d881c495ab3dfe41efba",
@@ -416,8 +424,8 @@
   "v": "3"
  },
  "tacho-designs.js": {
-  "sha256": "894facfb6b829c2d9477a8a573a1338d8fbd769447e4dad29f3d3ab94da735d9",
-  "v": "18"
+  "sha256": "fd0df4e6e34f0a2c4efaf2efbab8a6fb12310ea969b24ed6d31b86846e12980c",
+  "v": "19"
  },
  "tacho-faehigkeit.js": {
   "sha256": "4aed9949959cfa3620128cf9883eac5be178453b30c63a2928f5e79f8a78c3dc",
@@ -435,6 +443,10 @@
   "sha256": "db3605029ced4a9d4e0bd199bf27f22d19843903e14a9e0a867fa4c3567438ae",
   "v": "1"
  },
+ "tacho-seiten.js": {
+  "sha256": "5ef545014e79226afcc1ca291c34c2ffa69de0e369697e93b8246cac6ae8bba1",
+  "v": "1"
+ },
  "tacho-sicht.js": {
   "sha256": "84a06c5d75ec185260ab8b9d6ad815a43aa27701d94e09d80aee492443f48cf7",
   "v": "2"
@@ -446,6 +458,10 @@
  "tacho-vorlagen.js": {
   "sha256": "ee47b912c2de32f35fc3f1358a41258302fc6c000b1dbb15737c8f1d45bef756",
   "v": "4"
+ },
+ "tacho-zwilling.js": {
+  "sha256": "29a00127b6c9125444bdb4b34afb9c57dcacc97314f9c895e837e029d4c539af",
+  "v": "1"
  },
  "theme.js": {
   "sha256": "0e0e39f8baa957875cc4b1a97f5fd0fe157c418fb54977caf37472ea55c971b7",
@@ -470,6 +486,10 @@
  "vehicle-control.js": {
   "sha256": "c59a3f43824f81d2b0f97d7700d9bd4f50de9ea40f1c1ca275c7a48fb6783c84",
   "v": "vclite42"
+ },
+ "waechter-radar.js": {
+  "sha256": "01d6dbeef2cfd59a2195f5ec4cb4fb279c40b7058717498141564d58b7bb6ab3",
+  "v": "1"
  },
  "waechter-zustand.js": {
   "sha256": "b4aefa196b59f0885021555045de2ab4291c2b42a9ec1debf9feb1f556b98fdd",

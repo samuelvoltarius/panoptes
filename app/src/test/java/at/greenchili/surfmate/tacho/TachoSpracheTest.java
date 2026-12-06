@@ -36,7 +36,7 @@ public class TachoSpracheTest {
     private static final String WEB = "app/src/main/assets/web/";
     private static final String[] TACHO_DATEIEN = {
             WEB + "shared/tacho-designs.js", WEB + "shared/tacho-galerie.js", WEB + "shared/tacho-vorlagen.js",
-            WEB + "local/tacho-ansicht.html"};
+            WEB + "local/tacho-ansicht.html", WEB + "shared/tacho-zwilling.js"};   // P2: Design „Zwilling“
     /** Beispielfahrt im Renderer (demo): erfundene Namen, keine Beschriftung. */
     private static final Set<String> BEISPIEL = new LinkedHashSet<>(List.of("Morgenlicht", "Die Grazer Band", "Grazer Straße"));
 

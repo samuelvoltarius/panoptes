@@ -463,6 +463,8 @@ open class TachoAnsichtActivity : Activity() {
                     "reifen", "verbrauch", "limit", "medien", "warn", "limitQuelle", "blitzer", "akkuTempC", "fahrmodus", "waechter")) {
                 if (a.has(k)) d.put(k, a.opt(k))
             }
+            // P2: Seite des Designs „Zwilling“, Live-Steigung, Live-Umgebung (Skizze); der Kern schickt sie nur dafuer
+            for (k in arrayOf("seite", "steigung", "umgebung")) if (a.has(k)) d.put(k, a.opt(k))
             // 0.1.43.30: Bild kam mit → Stand merken, der Kern schickt es dann nicht noch einmal (die Seite behaelt es)
             a.optJSONObject("waechter")?.let { w -> if (w.has("bild")) waechterStand = w.optString("stand", "") }
             if (!a.has("waechter")) waechterStand = ""

@@ -99,6 +99,11 @@ public final class AutomationApiHandler {
         if (path.equals("/api/automations/settings") && method.equals("GET")) {
             return getSettings(out);
         }
+        // P3: Schalter und Zielliste der Aktion „HTTP an fremde Adresse“. Nur Display oder voller Login,
+        // nie Handy-Web, nie Kopplungen (ExternGuard lässt /api/automations ohnehin nicht durch).
+        if (path.equals("/api/automations/http-extern")) {
+            return P3HttpExternApi.handle(method, body, out);
+        }
         if (path.equals("/api/automations/settings") && method.equals("POST")) {
             return saveSettings(body, out);
         }

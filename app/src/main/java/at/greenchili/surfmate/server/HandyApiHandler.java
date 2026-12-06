@@ -193,6 +193,8 @@ public final class HandyApiHandler {
         if (!p.startsWith("/api/handy/v1/")) return false;
         // 0.1.38.8 Besitzer-Handy: Kopplungen, Anfragen, Dienste, Wächter (prüft Art handy + Recht besitzer selbst)
         if (BesitzerApiHandler.handle(method, p, body, kopplungId, out)) return true;
+        // P4 Wächter-Radar (VERTRAG_P4 §2): nur lesen, Recht standbild/kamera prüft der Handler
+        if (WaechterApiHandler.handyRadar(method, path, out, kopplungId)) return true;
         // 0.1.26.1 Update-Stand lesen (HANDY_API_VERTRAG §8): einziger GET-Pfad, jede Handy-Kopplung; „darf“ = Recht
         if ("/api/handy/v1/update".equals(p) && "GET".equals(method)) {
             if (kopplungId == null || !k().istHandy(kopplungId)) {
@@ -223,6 +225,15 @@ public final class HandyApiHandler {
         if (AgentApiHandler.WERKZEUGE_PFAD.equals(p) && "GET".equals(method)) {
             JSONObject w = AgentApiHandler.werkzeuge(kopplungId);
             HttpResponse.sendJson(out, w == null ? 403 : 200, (w == null ? fehler("nur_handy") : w).toString());
+            return true;
+        }
+        // P3 06.12.2026 (VERTRAG_P3): SIM-Daten, Innenklang-Stand und Fähigkeiten lesen (jede Handy-Kopplung, nur lesen)
+        if ("/api/handy/v1/p3".equals(p) && "GET".equals(method)) {
+            if (kopplungId == null || !k().istHandy(kopplungId)) {
+                HttpResponse.sendJson(out, 403, fehler("nur_handy").toString());
+                return true;
+            }
+            HttpResponse.sendJson(out, P3ApiHandler.handyStand().toString());
             return true;
         }
         if (!"POST".equals(method)) {
@@ -563,6 +574,9 @@ public final class HandyApiHandler {
         if ("annaeherung_stand".equals(aktion)) return at.greenchili.surfmate.handy.Annaeherung.stand(kid);
         if ("annaeherung".equals(aktion)) return at.greenchili.surfmate.handy.Annaeherung.melden(req, kid, k(), annaeherung());
         if ("naehe_anmelden".equals(aktion)) return naeheAnmelden(req, kid, u, jetzt);
+        // P4 Wächter (VERTRAG_P4 §3/§4): Moment markieren, Warnung am Autobildschirm – eigene Rechte und eigenes Limit
+        JSONObject waechter = WaechterApiHandler.handyAktion(aktion, req, kid);
+        if (waechter != null) return waechter;
         // 0.1.38.10: Aktion → Recht steht in WebSitzungRechte (eine Quelle mit der Web-Sitzung). Klima schließt
         // Sitzheizung, Akku heizen, Heizen stoppen und den Tiermodus ein; Route die Plan-Vorschau.
         String recht = WebSitzungRechte.fuerHandyAktion(aktion);

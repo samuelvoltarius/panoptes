@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Eğim</string>
+    <string name="p1_steigung_bergauf">Yokuş yukarı</string>
+    <string name="p1_steigung_bergab">Yokuş aşağı</string>
+    <string name="p1_steigung_eben">Düz</string>
+    <string name="p1_steigung_kein_wert">Şu an değer yok (sensör yalnızca bu kutucuk görünürken okur)</string>
+    <string name="p1_wohin_titel">Nereye gidiyoruz?</string>
+    <string name="p1_wohin_zuhause">Ev</string>
+    <string name="p1_wohin_arbeit">İş yeri</string>
+    <string name="p1_widget_studio">Stüdyo</string>
+    <string name="p1_gruss_morgen">İyi sabahlar</string>
+    <string name="p1_gruss_tag">Merhaba</string>
+    <string name="p1_gruss_abend">İyi akşamlar</string>
+    <string name="p1_gruss_nacht">İyi geceler</string>
+    <string name="p1_zustand_laedt">Şarj oluyor</string>
+    <string name="p1_zustand_versperrt">Kilitli</string>
+    <string name="p1_zustand_offen">Açık</string>
+    <string name="p1_zeichen_tueren">Kapılar</string>
+    <string name="p1_zeichen_kofferraum">Bagaj</string>
+    <string name="p1_zeichen_schloss">Kilit</string>
+    <string name="p1_zeichen_fenster">Camlar</string>
+    <string name="p1_vorlage_studio">Stüdyo</string>
+    <string name="p1_vorlage_studio_text">Aydınlık stüdyo sahnesi, değerler doğrudan tekerleklerde, buzlu cam kartlar ve „Nereye gidiyoruz?“.</string>
+    <string name="p1_groesse_genau">Tam boyut …</string>
+    <string name="p1_zustand_parken">Park</string>
+    <string name="p1_zustand_fahren">Sürüş</string>
+    <string name="p1_zustand_laden">Şarj</string>
+    <string name="p1_zustand_bearbeiten">Şu durum için ana ekranı düzenliyorsunuz: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">„%1$s“ için kendi düzen silinsin mi? O zaman park ekranı geçerli olur.</string>
+    <string name="p1_zustand_auto">Duruma göre ana ekran (park/sürüş/şarj) otomatik</string>
+    <string name="p1_split_titel">Bölünmüş ekranda üçüncü alan</string>
+    <string name="p1_split_hinweis">Android ekranı yalnızca iki uygulama arasında böler. Başlatıcı yarısı durum sütununu ve bu kutucuğu üçüncü alan olarak gösterir.</string>
+</resources>

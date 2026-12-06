@@ -18,6 +18,7 @@
 <canvas id="tacho"></canvas>
 <script src="../shared/tacho-designs.js"></script>
 <script src="../shared/tacho-galerie.js"></script>
+<script src="../shared/tacho-zwilling.js"></script>
 <script src="../shared/tacho-vorlagen.js"></script>
 <script>
 (function () {
@@ -48,6 +49,8 @@
             var d = PanoptesTacho.demo((Date.now() - start) / 1000 + Number(q.t || 0));
             d.design = q.design;
             if (q.ohneNavi) d.navi = null;
+            // P2: ?seite=umgebung|steigung|navi zeigt die Seiten des Designs „Zwilling“
+            if (q.seite) d.seite = q.seite;
             // 0.1.43.28: ?warn=1 zeigt die Warnhervorhebung (Reifen vorne links niedrig, Tempo über Limit)
             if (q.warn) {
                 d.reifen = [1.7, 2.4, 2.3, 2.4]; d.kmh = 63; d.limit = 50;

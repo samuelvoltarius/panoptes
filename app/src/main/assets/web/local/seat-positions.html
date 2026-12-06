@@ -65,6 +65,19 @@
                         <span class="sp-status-dot" aria-hidden="true"></span>
                         <span class="sp-status-text" id="spStatusText" data-i18n="seatpos.gate_acc_off">Das Auto ist aus, die Sitzmotoren haben keinen Strom. Einstellen und Speichern gehen erst, wenn du das Auto einschaltest.</span>
                     </div>
+                    <!-- P3 (06.12.2026): beim Einstellen nur gewählte Teile bewegen (Rest bleibt, wie er steht) -->
+                    <label class="sp-teile" style="display:flex;align-items:center;gap:10px;margin:8px 0;font-size:17px;">
+                        <span data-i18n="p3.sitz_teile">Beim Einstellen</span>
+                        <select id="spTeile" style="min-height:44px;font-size:17px;border-radius:10px;padding:4px 10px;">
+                            <option value="alle" data-i18n="p3.sitz_teile_alle">Alles</option>
+                            <option value="sitz" data-i18n="p3.sitz_teile_sitz">Nur Sitz</option>
+                            <option value="spiegel" data-i18n="p3.sitz_teile_spiegel">Nur Spiegel</option>
+                            <option value="lenkrad" data-i18n="p3.sitz_teile_lenkrad">Nur Lenkrad</option>
+                            <option value="sitz_lenkrad" data-i18n="p3.sitz_teile_sitz_lenkrad">Sitz und Lenkrad</option>
+                            <option value="spiegel_lenkrad" data-i18n="p3.sitz_teile_spiegel_lenkrad">Spiegel und Lenkrad</option>
+                            <option value="licht" data-i18n="p3.sitz_teile_licht">Nur Innenlicht</option>
+                        </select>
+                    </label>
                     <div class="sp-batches" id="spBatches" style="display:none;">
                         <span class="sp-batch" id="spBatch1"><span class="led"></span><span data-i18n="seatpos.batch1">Schritt 1 · Spiegel</span></span>
                         <span class="sp-batch" id="spBatch2"><span class="led"></span><span data-i18n="seatpos.batch2">Schritt 2 · Sitz</span></span>
@@ -103,7 +116,7 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
     <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/seat-positions.js?v=8"></script>
+    <script src="../shared/seat-positions.js?v=9"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

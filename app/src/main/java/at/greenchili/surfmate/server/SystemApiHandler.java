@@ -448,6 +448,20 @@ public class SystemApiHandler {
         try {
             c.put("agent", 1);
         } catch (Exception ignored) { }
+        // 06.12.2026 Vertrag p3/1: Handy liest GET /api/handy/v1/p3 nur, wenn hier p3 >= 1 steht.
+        try {
+            c.put("p3", 1);
+        } catch (Exception ignored) { }
+        // P4 Wächter (VERTRAG_P4 §1): eigener Block, damit das Zusammenführen mit anderen Paketen leicht bleibt.
+        try {
+            JSONObject ha = c.optJSONObject("handyAktionen");
+            if (ha == null) {
+                ha = new JSONObject();
+                c.put("handyAktionen", ha);
+            }
+            ha.put("momentMarkieren", 1).put("waechterWarnung", 1);
+            c.put("waechterRadar", 1);
+        } catch (Exception ignored) { }
         // 0.1.26.1 (HANDY_API_VERTRAG §4): öffentlicher VAPID-Schlüssel für UnifiedPush mit FCM-Verteiler.
         // Eigener Block, damit ein Fehler oben das Feld nicht verschluckt. Nie der private Teil.
         try {

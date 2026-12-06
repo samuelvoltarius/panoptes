@@ -74,6 +74,7 @@ public class SafeLocationManager {
     public void init() {
         loadFromFile();
         CameraDaemon.log(TAG + ": Initialized with " + zones.size() + " zones, feature=" + featureEnabled);
+        gemerktenStandortPruefen();
     }
 
     // ========================================================================
@@ -359,6 +360,52 @@ public class SafeLocationManager {
         GpsMonitor gps = GpsMonitor.getInstance();
         if (gps.hasLocation()) {
             onLocationUpdate(gps.getLatitude(), gps.getLongitude());
+        }
+    }
+
+    /**
+     * P4 ({@link RuhezonePause}): Nachprüfung. Steht das Auto in einer aktiven Ruhezone, der Wächter ist aber scharf
+     * (Kante kam während des Scharfschaltens oder ein anderer Weg schaltete scharf), wird er genau wie beim Eintritt in
+     * die Zone pausiert. Die Absicht des Nutzers bleibt (Schalter unverändert), beim Verlassen schaltet die Zone wieder
+     * scharf.
+     *
+     * @return true, wenn pausiert wurde
+     */
+    public boolean nachpruefen(String quelle) {
+        boolean scharf;
+        try {
+            at.greenchili.surfmate.surveillance.GpuSurveillancePipeline p = CameraDaemon.getGpuPipeline();
+            scharf = p != null && p.isSurveillanceMode();
+        } catch (Throwable t) {
+            return false;
+        }
+        if (!RuhezonePause.mussPausieren(isInSafeZone(), scharf)) return false;
+        CameraDaemon.log(TAG + ": NACHPRUEFUNG (" + quelle + ") — Wächter scharf in Ruhezone, pausiere");
+        onEnteredSafeZone(cachedZoneName);
+        return true;
+    }
+
+    /**
+     * P4: Gemerkter Standort nach dem Kern-Neustart. Bisher wusste die Zone bis zum ersten Live-Fix nichts; jetzt zählt der
+     * gemerkte Standort, wenn er frisch genug ist ({@link RuhezonePause#cacheBrauchbar}). Ohne Zonen oder zu alt: nichts.
+     */
+    public void ausGemerktemStandort(double lat, double lng, long fixZeitMs) {
+        if (!RuhezonePause.cacheBrauchbar(fixZeitMs, System.currentTimeMillis())) return;
+        if (lat == 0.0 && lng == 0.0) return;
+        if (geofenceZonen().isEmpty()) return;
+        CameraDaemon.log(TAG + ": gemerkter Standort nach Start geprüft (Alter "
+                + Math.max(0, (System.currentTimeMillis() - fixZeitMs) / 60_000L) + " min)");
+        onLocationUpdate(lat, lng);
+    }
+
+    /** P4: nach dem Laden der Zonen den gemerkten Standort prüfen (Reihenfolge der Inits egal). */
+    private void gemerktenStandortPruefen() {
+        try {
+            GpsMonitor.GpsFixSnapshot fix = GpsMonitor.getInstance().getFixSnapshot();
+            if (fix != null && fix.hasLocation() && fix.loadedFromCache) {
+                ausGemerktemStandort(fix.latitude, fix.longitude, fix.lastUpdate);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

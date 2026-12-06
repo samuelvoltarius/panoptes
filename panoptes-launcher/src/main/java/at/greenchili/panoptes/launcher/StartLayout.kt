@@ -60,7 +60,9 @@ data class StartLayout(
     /** Rasterdichte: Abstand zwischen den Kacheln (eng | normal | weit). */
     val abstand: String = "normal",
     /** Statusspalte im Reiter „Karte“: gewählte Teile in fester Reihenfolge ([Raster.SPALTE_TEILE]). */
-    val spalte: List<String> = Raster.SPALTE_STANDARD
+    val spalte: List<String> = Raster.SPALTE_STANDARD,
+    /** 0.1.44 (P1): dritter Bereich neben der Statusspalte im geteilten Bildschirm ([SplitDrei]); null = aus. */
+    val splitDritte: Kachel? = null
 )
 
 object Raster {
@@ -94,6 +96,9 @@ object Raster {
 
     /** Größen für Widgets (Breite × Höhe in Zellen), in dieser Reihenfolge durchgeschaltet. */
     val GROESSEN = listOf(1 to 1, 2 to 1, 2 to 2, 2 to 3, 3 to 2, 3 to 3, 4 to 2, 4 to 3, 6 to 3)
+    /** 0.1.44 (P1): Streifen-Größen nur über die Größenleiste im Editor (nicht im Durchschalten). */
+    val ZUSATZ_GROESSEN = listOf(3 to 1, 4 to 1, 6 to 1, 6 to 2)
+    fun gueltigeGroesse(b: Int, h: Int) = (b to h) in GROESSEN || (b to h) in ZUSATZ_GROESSEN
 
     // ---------- Platz ----------
 
@@ -167,6 +172,35 @@ object Raster {
         }
         return l
     }
+
+    // ---------- 0.1.44 (P1): Größenleiste im Editor ----------
+
+    /** Alle wählbaren Größen, nach Fläche, dann Breite (1×1 … 6×3). */
+    val WAHL_GROESSEN: List<Pair<Int, Int>> = (GROESSEN + ZUSATZ_GROESSEN).distinct().sortedWith(compareBy({ it.first * it.second }, { it.first }))
+
+    /**
+     * Kachel auf genau b × h: erst am alten Platz, sonst am ersten freien Platz der Seite; die feine Lage entfällt.
+     * Ungültige Größe, kein Widget oder kein Platz = unverändert.
+     */
+    fun groesseSetzen(l: StartLayout, id: String, b: Int, h: Int): StartLayout {
+        val (i, e) = finde(l, id) ?: return l
+        if (e.typ != ElementTyp.WIDGET || !gueltigeGroesse(b, h)) return l
+        if (e.b == b && e.h == h && e.fx == null) return l
+        if (passt(l.seiten[i], e.x, e.y, b, h, ohne = id)) return ersetze(l, e.copy(b = b, h = h).ohneFein())
+        val p = freierPlatz(l.seiten[i].filter { it.id != id }, b, h) ?: return l
+        return ersetze(l, e.copy(x = p.first, y = p.second, b = b, h = h).ohneFein())
+    }
+
+    /** Größen, die auf dieser Seite für das Element gehen (am Platz oder woanders); die aktuelle immer dabei. */
+    fun moeglicheGroessen(l: StartLayout, id: String): List<Pair<Int, Int>> {
+        val (i, e) = finde(l, id) ?: return emptyList()
+        if (e.typ != ElementTyp.WIDGET) return emptyList()
+        val rest = l.seiten[i].filter { it.id != id }
+        return WAHL_GROESSEN.filter { (b, h) -> (b == e.b && h == e.h) || passt(rest, e.x, e.y, b, h) || freierPlatz(rest, b, h) != null }
+    }
+
+    /** Etikett im Editor: „Name · 3×2“ (Größe in Zellen, bei freier Lage die umfassenden Zellen). */
+    fun etikett(name: String, e: Element): String = name + " · " + e.b + "×" + e.h
 
     // ---------- Design (0.1.40) ----------
 
@@ -381,6 +415,8 @@ object Raster {
             .put("nebeneinander", l.nebeneinander).put("nebenAnders", JSONArray(l.nebenAnders))
             // 0.1.40: Design (nur Farben/Layout, keine Geheimnisse, keine Orte; das eigene Bild bleibt auf dem Gerät)
             .put("design", l.design).put("akzent", l.akzent ?: "").put("abstand", l.abstand).put("spalte", JSONArray(l.spalte))
+            // 0.1.44 (P1): dritter Bereich im Split nur, wenn gewählt (alte Leser kennen das Feld nicht)
+            .apply { l.splitDritte?.let { put("splitDritte", it.name.lowercase()) } }
             .toString(2)
     }
 
@@ -434,7 +470,8 @@ object Raster {
                 akzent = akzentGueltig(root.optString("akzent", "")),
                 abstand = root.optString("abstand", "normal").takeIf { it in ABSTAENDE } ?: "normal",
                 spalte = root.optJSONArray("spalte")?.let { a -> SPALTE_TEILE.filter { t -> (0 until a.length()).any { a.optString(it) == t } } }
-                    ?: SPALTE_STANDARD)
+                    ?: SPALTE_STANDARD,
+                splitDritte = SplitDrei.lesen(root.optString("splitDritte", "")))
         }
     } catch (_: Exception) {
         null
@@ -461,7 +498,7 @@ object Raster {
         return when (typ) {
             ElementTyp.WIDGET -> {
                 val k = Kachel.values().firstOrNull { it.name.lowercase() == o.optString("kachel") } ?: return null
-                if (!frei && (b to h) !in GROESSEN) return null
+                if (!frei && !gueltigeGroesse(b, h)) return null
                 if (k == Kachel.GERAETEWIDGET) {
                     val wid = o.optInt("wid", 0).takeIf { it > 0 } ?: return null
                     return Element(id, typ, x, y, b, h, kachel = k, wid = wid)

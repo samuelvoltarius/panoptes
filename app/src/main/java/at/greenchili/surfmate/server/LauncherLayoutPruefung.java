@@ -75,9 +75,14 @@ public final class LauncherLayoutPruefung {
                     "dockleiste", "reiterleiste",   // 0.1.44 (E2): Dock und Reiter als frei platzierbare Elemente
                     "haus", "profil",   // 0.1.44 (P4): Haus-Kachel (Home Assistant, nur lesen) und Fahrerprofil
                     "buehne", "schnellknoepfe",   // 0.1.43.30 Vorlage „Bühne“: 3D-Drehbühne, runde Schnellknöpfe
+                    "steigung", "wohin", "studio",   // 0.1.44 (P1): Live-Steigung, „Wohin?“, Studio-Startseite
                     "umgebung"));   // 0.1.44 (L1): Live-Umgebung (Skizze aus der Erkennung, ab Werk aus)
-    /** Widget-Größen (Breite × Höhe in Zellen) wie {@code Raster.GROESSEN}. */
-    static final int[][] GROESSEN = {{1, 1}, {2, 1}, {2, 2}, {2, 3}, {3, 2}, {3, 3}, {4, 2}, {4, 3}, {6, 3}};
+    /** Widget-Größen (Breite × Höhe in Zellen) wie {@code Raster.GROESSEN} + {@code Raster.ZUSATZ_GROESSEN} (0.1.44 P1: Streifen). */
+    static final int[][] GROESSEN = {{1, 1}, {2, 1}, {2, 2}, {2, 3}, {3, 2}, {3, 3}, {4, 2}, {4, 3}, {6, 3},
+            {3, 1}, {4, 1}, {6, 1}, {6, 2}};
+    /** 0.1.44 (P1): dritter Bereich im geteilten Bildschirm, wie {@code SplitDrei.WAHL} im Launcher. */
+    public static final List<String> SPLIT_DRITTE = Collections.unmodifiableList(Arrays.asList(
+            "musik", "steigung", "umgebung", "uhr", "akku", "reifen", "fahrt", "waechter", "tempo", "haus", "wohin"));
 
     private static final Pattern ID = Pattern.compile("^[a-z][0-9]{1,6}$");
     private static final Pattern PAKET = Pattern.compile("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$");
@@ -187,6 +192,9 @@ public final class LauncherLayoutPruefung {
                 for (int i = 0; i < sp.length(); i++) if (t.equals(sp.optString(i))) { spalte.put(t); break; }
             }
             o.put("spalte", spalte);
+            // 0.1.44 (P1): dritter Bereich im Split (nur bekannte Kacheln; fehlt/ungültig = aus)
+            String dritte = root.optString("splitDritte", "");
+            if (SPLIT_DRITTE.contains(dritte)) o.put("splitDritte", dritte);
             return new Ergebnis(o, weg[0]);
         } catch (Exception e) {
             return null;

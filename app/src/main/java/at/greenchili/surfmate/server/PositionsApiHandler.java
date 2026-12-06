@@ -623,6 +623,28 @@ public final class PositionsApiHandler {
             return true;
         }
         JSONObject axes = pos.optJSONObject("axes");
+        // P3 (06.12.2026): nur gewählte Teile abrufen (sitz, spiegel, lenkrad, licht; ohne Angabe alle).
+        // Nicht gewählte Achsen bekommen keinen gespeicherten Wert, applyFull schreibt dort den aktuellen zurück.
+        java.util.Set<String> teile = at.greenchili.surfmate.byd.PositionTeile.waehle(param(q, body, "teile"));
+        if (teile == null) {
+            HttpResponse.sendJsonError(out, "teile: sitz, spiegel, lenkrad, licht oder alle");
+            return true;
+        }
+        Map<String, Float> gewaehlt = new LinkedHashMap<>();
+        if (hasGeometry && axes != null) {
+            Map<String, Float> gespeichert = new LinkedHashMap<>();
+            for (java.util.Iterator<String> it = axes.keys(); it.hasNext(); ) {
+                String k = it.next();
+                gespeichert.put(k, (float) axes.optDouble(k, Double.NaN));
+            }
+            gewaehlt = at.greenchili.surfmate.byd.PositionTeile.filter(gespeichert, teile);
+        }
+        hasGeometry = hasGeometry && !gewaehlt.isEmpty();
+        hasAmbient = hasAmbient && teile.contains(at.greenchili.surfmate.byd.PositionTeile.LICHT);
+        if (!hasGeometry && !hasAmbient) {
+            HttpResponse.sendJsonError(out, "position stores nothing for the chosen parts");
+            return true;
+        }
 
         // Applying on a model the axis map has not been confirmed against needs one explicit
         // acknowledgement, not a refusal. The write is a round trip — every value was read from
@@ -666,11 +688,7 @@ public final class PositionsApiHandler {
         // aggregate `accepted`; a batch-1-ok / batch-2-failed run leaves the mirrors moved and
         // the seat where it was, so it must NOT read as applied.
         if (hasGeometry) {
-            Map<String, Float> overrides = new LinkedHashMap<>();
-            for (java.util.Iterator<String> it = axes.keys(); it.hasNext(); ) {
-                String k = it.next();
-                overrides.put(k, (float) axes.optDouble(k, Double.NaN));
-            }
+            Map<String, Float> overrides = gewaehlt;   // nur die gewählten Teile
             res = BodyworkSeatProbe.applyFull(ctx, overrides);
         }
 
@@ -691,6 +709,7 @@ public final class PositionsApiHandler {
         }
 
         res.put("appliedId", id);
+        res.put("teile", new JSONArray(teile));
         // The apply itself still went ahead — the user just acknowledged — but say so, or they
         // are silently re-prompted on every future apply.
         if (!ackPersisted) res.put("ackNotPersisted", true);

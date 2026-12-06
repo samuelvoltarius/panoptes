@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Pente</string>
+    <string name="p1_steigung_bergauf">Montée</string>
+    <string name="p1_steigung_bergab">Descente</string>
+    <string name="p1_steigung_eben">Plat</string>
+    <string name="p1_steigung_kein_wert">Pas de valeur pour l\'instant (le capteur ne lit que si cette tuile est visible)</string>
+    <string name="p1_wohin_titel">Où aller ?</string>
+    <string name="p1_wohin_zuhause">Domicile</string>
+    <string name="p1_wohin_arbeit">Travail</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Bonjour</string>
+    <string name="p1_gruss_tag">Bonjour</string>
+    <string name="p1_gruss_abend">Bonsoir</string>
+    <string name="p1_gruss_nacht">Bonne nuit</string>
+    <string name="p1_zustand_laedt">En charge</string>
+    <string name="p1_zustand_versperrt">Verrouillé</string>
+    <string name="p1_zustand_offen">Ouvert</string>
+    <string name="p1_zeichen_tueren">Portes</string>
+    <string name="p1_zeichen_kofferraum">Coffre</string>
+    <string name="p1_zeichen_schloss">Serrure</string>
+    <string name="p1_zeichen_fenster">Vitres</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Scène studio claire, valeurs directement aux roues, cartes en verre dépoli et « Où aller ? ».</string>
+    <string name="p1_groesse_genau">Taille exacte …</string>
+    <string name="p1_zustand_parken">Stationné</string>
+    <string name="p1_zustand_fahren">En route</string>
+    <string name="p1_zustand_laden">En charge</string>
+    <string name="p1_zustand_bearbeiten">Vous modifiez l\'écran d\'accueil pour : %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Supprimer la disposition propre pour « %1$s » ? L\'écran de stationnement s\'applique alors.</string>
+    <string name="p1_zustand_auto">Écran d\'accueil selon l\'état (stationné/en route/en charge) automatiquement</string>
+    <string name="p1_split_titel">Troisième zone en écran partagé</string>
+    <string name="p1_split_hinweis">Android ne partage l\'écran qu\'entre deux applis. La moitié du lanceur affiche alors la colonne d\'état et cette tuile comme troisième zone.</string>
+</resources>

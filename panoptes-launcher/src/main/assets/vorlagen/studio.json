@@ -1,0 +1,164 @@
+{
+  "format": "panoptes-launcher-layout",
+  "version": 2,
+  "vorlage": "studio",
+  "seiten": [
+    [
+      {
+        "id": "w1",
+        "typ": "widget",
+        "x": 0,
+        "y": 0,
+        "b": 6,
+        "h": 3,
+        "kachel": "studio",
+        "fx": 0,
+        "fy": 0,
+        "fb": 48,
+        "fh": 17
+      },
+      {
+        "id": "w2",
+        "typ": "widget",
+        "x": 0,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "musik",
+        "fx": 0,
+        "fy": 17,
+        "fb": 12,
+        "fh": 7,
+        "ecke": 24,
+        "deckung": 62
+      },
+      {
+        "id": "w3",
+        "typ": "widget",
+        "x": 1,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "wohin",
+        "fx": 12,
+        "fy": 17,
+        "fb": 12,
+        "fh": 7,
+        "ecke": 24,
+        "deckung": 62
+      },
+      {
+        "id": "w4",
+        "typ": "widget",
+        "x": 3,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "profil",
+        "fx": 24,
+        "fy": 17,
+        "fb": 12,
+        "fh": 7,
+        "ecke": 24,
+        "deckung": 62
+      },
+      {
+        "id": "w5",
+        "typ": "widget",
+        "x": 4,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "waechter",
+        "fx": 36,
+        "fy": 17,
+        "fb": 12,
+        "fh": 7,
+        "ecke": 24,
+        "deckung": 62
+      }
+    ],
+    [
+      {
+        "id": "w6",
+        "typ": "widget",
+        "x": 0,
+        "y": 0,
+        "b": 2,
+        "h": 2,
+        "kachel": "steigung"
+      },
+      {
+        "id": "w7",
+        "typ": "widget",
+        "x": 2,
+        "y": 0,
+        "b": 2,
+        "h": 2,
+        "kachel": "akku"
+      },
+      {
+        "id": "w8",
+        "typ": "widget",
+        "x": 4,
+        "y": 0,
+        "b": 2,
+        "h": 2,
+        "kachel": "reifen"
+      },
+      {
+        "id": "w9",
+        "typ": "widget",
+        "x": 0,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "fahrt"
+      },
+      {
+        "id": "w10",
+        "typ": "widget",
+        "x": 2,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "kamera"
+      },
+      {
+        "id": "w11",
+        "typ": "widget",
+        "x": 4,
+        "y": 2,
+        "b": 2,
+        "h": 1,
+        "kachel": "fahrzeug"
+      }
+    ]
+  ],
+  "dock": [
+    "at.greenchili.surfmate",
+    "com.byd.androidauto",
+    "com.byd.carplay.ui"
+  ],
+  "hintergrund": "motiv-15",
+  "zaehler": 20,
+  "schnell": [],
+  "zeigeStatus": true,
+  "zeigeReiter": true,
+  "zeigeKlima": true,
+  "zeige3d": true,
+  "nebeneinander": false,
+  "nebenAnders": [],
+  "design": "auto",
+  "akzent": "",
+  "abstand": "normal",
+  "spalte": [
+    "akku",
+    "reichweite",
+    "gang",
+    "waechter",
+    "musik",
+    "uhr",
+    "kamera"
+  ]
+}

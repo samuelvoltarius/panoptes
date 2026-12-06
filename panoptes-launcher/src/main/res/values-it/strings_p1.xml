@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Pendenza</string>
+    <string name="p1_steigung_bergauf">Salita</string>
+    <string name="p1_steigung_bergab">Discesa</string>
+    <string name="p1_steigung_eben">Piano</string>
+    <string name="p1_steigung_kein_wert">Nessun valore ora (il sensore legge solo mentre questo riquadro è visibile)</string>
+    <string name="p1_wohin_titel">Dove vai?</string>
+    <string name="p1_wohin_zuhause">Casa</string>
+    <string name="p1_wohin_arbeit">Lavoro</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Buongiorno</string>
+    <string name="p1_gruss_tag">Ciao</string>
+    <string name="p1_gruss_abend">Buonasera</string>
+    <string name="p1_gruss_nacht">Buonanotte</string>
+    <string name="p1_zustand_laedt">In carica</string>
+    <string name="p1_zustand_versperrt">Bloccata</string>
+    <string name="p1_zustand_offen">Aperta</string>
+    <string name="p1_zeichen_tueren">Porte</string>
+    <string name="p1_zeichen_kofferraum">Bagagliaio</string>
+    <string name="p1_zeichen_schloss">Serratura</string>
+    <string name="p1_zeichen_fenster">Finestrini</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Scena studio luminosa, valori direttamente sulle ruote, schede in vetro satinato e «Dove vai?».</string>
+    <string name="p1_groesse_genau">Dimensione esatta …</string>
+    <string name="p1_zustand_parken">Parcheggio</string>
+    <string name="p1_zustand_fahren">Guida</string>
+    <string name="p1_zustand_laden">Ricarica</string>
+    <string name="p1_zustand_bearbeiten">Stai modificando la schermata iniziale per: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Eliminare il layout proprio per «%1$s»? Vale di nuovo la schermata del parcheggio.</string>
+    <string name="p1_zustand_auto">Schermata iniziale per stato (parcheggio/guida/ricarica) automatica</string>
+    <string name="p1_split_titel">Terza area nello schermo diviso</string>
+    <string name="p1_split_hinweis">Android divide lo schermo solo tra due app. La metà del launcher mostra allora la colonna di stato e questo riquadro come terza area.</string>
+</resources>

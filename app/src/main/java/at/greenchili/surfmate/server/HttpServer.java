@@ -1162,6 +1162,9 @@ public class HttpServer {
         // Wallbox nur über den eng begrenzten Automationsweg, Camping an/aus, Ladeplan-Aktionen (Einstellungen
         // lehnt LadeplanApiHandler für Automationen ab).
         if (clean.equals("/api/wallbox/automation") || clean.equals("/api/camping") || clean.equals("/api/ladeplan")) return true;
+        // P2 (06.12.2026): Seite des Tacho-Designs „Zwilling“ wechseln (z. B. Lenkradtaste). Genau dieser Weg; der Handler
+        // nimmt von einer Regel nur das Feld seite an, nie den Schalter der Live-Umgebung.
+        if (clean.equals("/api/tacho/seite")) return true;
         if (clean.startsWith("/api/surveillance/")) {
             return clean.equals("/api/surveillance/enable")
                     || clean.equals("/api/surveillance/disable")
@@ -1632,6 +1635,9 @@ public class HttpServer {
         if (path.startsWith("/api/tacho/") && TachoApiHandler.handle(method, path, body, out)) return true;
         // 0.1.30 Kern Sicherheit: ein Standbild je Wächter-Ereignis (Recht standbild/kamera prüft der Guard oben)
         if (path.startsWith(ExternGuard.STANDBILD_PFAD) && WaechterStandbild.handle(method, path, out)) return true;
+        // P4 Wächter (VERTRAG_P4): Radar und „Moment markieren“ (nur Login; Kopplungen zu, Web-Sitzung mit Recht standbild)
+        if ((path.startsWith(WaechterApiHandler.RADAR) || path.startsWith(WaechterApiHandler.MOMENT))
+                && WaechterApiHandler.handle(method, path, body, out)) return true;
         // 0.1.11 ORTE_VERTRAG: eine Ortsliste (Kreis + Eigenschaften), verlässt das Auto nie
         if (path.startsWith("/api/orte") && OrteApiHandler.handle(method, path, body, out)) return true;
         // 0.1.38.14: Zugangscode fuer die Karte in system.html - nur Display-WebView der Panoptes-App (UID-Pruefung)
@@ -1705,6 +1711,11 @@ public class HttpServer {
         // 0.1.37 Haftungshinweis Assistenzsysteme: Stand lesen und bestätigen (Login; Kopplungen über ExternGuard zu)
         if (path.startsWith("/api/assistenz/hinweis")
                 && at.greenchili.surfmate.byd.routing.AssistenzHinweis.handle(method, path, body, out)) {
+            return true;
+        }
+
+        // P3 (06.12.2026): SIM-Daten, Innenraum-Motorsound, Fahrzeug-Übergabe (nur am Autobildschirm). Kopplungen zu.
+        if (P3ApiHandler.zustaendig(path) && P3ApiHandler.handle(method, path, body, out)) {
             return true;
         }
 

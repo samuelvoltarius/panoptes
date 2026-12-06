@@ -95,6 +95,11 @@ class MainActivity : AppCompatActivity() {
     private var online = false
     private var bearbeiten = false
     private var seite = 0
+    /** 0.1.44 (P1): Zustand, dessen Startseite gerade gilt (Parken/Fahren/Laden, [LayoutZustand]). */
+    private var zustand = LayoutZustand.PARKEN
+    private val umschalter = LayoutZustand.Umschalter()
+    /** 0.1.44 (P1): eine Steigungs-Kachel ist sichtbar → Zusammenfassung mit `?steigung=1` (Kern liest den Sensor). */
+    @Volatile private var steigungSichtbar = false
     /** 0.1.42 (L48): letzte Berührung (Sperre der Selbststeuerung, Stand-Uhr), Zustand der Selbststeuerung, Stand-Uhr. */
     private var letzteBedienung = System.currentTimeMillis()
     private val selbst = Selbststeuerung.Zustand()
@@ -435,11 +440,12 @@ class MainActivity : AppCompatActivity() {
         // 0.1.39 (L1): neben der Karte (geteilter Bildschirm) statt der Startseite die schmale Statusspalte
         if (isInMultiWindowMode) {
             spalte.visibility = View.GONE
-            root.addView(statusSpalte(), root.indexOfChild(hinweis), FrameLayout.LayoutParams(-1, -1))
+            root.addView(splitAnsicht(), root.indexOfChild(hinweis), FrameLayout.LayoutParams(-1, -1))
         }
         setContentView(root)
         seite = seite.coerceIn(0, layout.seiten.size - 1)
         zeichneSeite()
+        steigungSichtbarSetzen()
         hintergrundAnwenden()
     }
 
@@ -528,6 +534,13 @@ class MainActivity : AppCompatActivity() {
     private fun bearbeitenLeiste(): View {
         val z = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         z.addView(ui.titel(getString(R.string.bearbeiten_titel)), ui.lp(rechts = 16))
+        // 0.1.44 (P1): Reiter Parken / Fahren / Laden – je Zustand eine eigene Startseite
+        LayoutZustand.ALLE.forEach { zz ->
+            z.addView(ui.pill(zustandName(zz), zz == zustand).apply {
+                minimumHeight = ui.dp(48); setOnClickListener { bearbeiteZustand(zz) }
+                setOnLongClickListener { if (zz != LayoutZustand.PARKEN) zustandLoeschenFragen(zz); true }
+            }, ui.lp(-2, -2, rechts = 6))
+        }
         val knoepfe = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         fun k(res: Int, t: Int, f: () -> Unit) = knoepfe.addView(ui.act(res, getString(t)) { f() }.apply { orientation = LinearLayout.HORIZONTAL; (getChildAt(1) as? TextView)?.setPadding(ui.dp(8), 0, 0, 0) }, ui.lp(h = ui.dp(60), rechts = 10))
         k(R.drawable.ic_pn_plus, R.string.kachel_hinzu) { kachelHinzufuegen() }
@@ -1073,6 +1086,7 @@ class MainActivity : AppCompatActivity() {
             }, ui.lp(ui.dp(if (i == seite) 22 else 8), ui.dp(8), rechts = 6))
         }
         aktualisierer.forEach { it() }
+        steigungSichtbarSetzen()
     }
 
     private class KachelAktualisierer(val f: () -> Unit) : () -> Unit { override fun invoke() = f() }
@@ -1138,6 +1152,12 @@ class MainActivity : AppCompatActivity() {
             isClickable = true; setOnClickListener { f() }
         }, FrameLayout.LayoutParams(ui.dp(48), ui.dp(48), schwerkraft).apply { setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4)) })
         abzeichen(R.drawable.ic_pn_close, Gravity.TOP or Gravity.END) { aendern(Raster.entfernen(layout, e.id)); main.post { zeichneSeite() } }
+        // 0.1.44 (P1): Etikett „Name · B×H“; Tipp öffnet die Größenleiste direkt über der Kachel
+        if (e.typ == ElementTyp.WIDGET) box.addView(ui.text(Raster.etikett(titelVon(e), e), 13f, 700, ui.p.onPrimary).apply {
+            maxLines = 1; setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4))
+            background = GradientDrawable().apply { cornerRadius = ui.radius(Mass.RADIUS_KLEIN); setColor(ui.p.lime) }
+            isClickable = true; setOnClickListener { groessenLeiste(box, e) }
+        }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(ui.dp(8), ui.dp(8), ui.dp(60), 0) })
         // 0.1.44 (E2): Größe am Griff frei ziehen; ein Tipp schaltet bei Kacheln wie bisher die Größen durch
         abzeichen(R.drawable.ic_pn_resize, Gravity.BOTTOM or Gravity.END) {}
         val griff = box.getChildAt(box.childCount - 1)
@@ -1150,6 +1170,30 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    /** 0.1.44 (P1): Größenleiste über der Kachel – jede passende Größe ein Knopf, die aktuelle hervorgehoben. */
+    private fun groessenLeiste(box: FrameLayout, e: Element) {
+        box.findViewWithTag<View>("p1_groessen")?.let { box.removeView(it); return }
+        val reihe = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL; setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6))
+            background = GradientDrawable().apply { cornerRadius = ui.radius(Mass.RADIUS_MITTEL); setColor(ui.p.surface); setStroke(ui.dp(1), ui.p.lime) }
+            elevation = ui.dpf(8f)
+        }
+        Raster.moeglicheGroessen(layout, e.id).forEach { (b, h) ->
+            val jetzt = b == e.b && h == e.h
+            reihe.addView(ui.pill("$b×$h", jetzt).apply {
+                minimumHeight = ui.dp(48); minimumWidth = ui.dp(56); gravity = Gravity.CENTER
+                setOnClickListener {
+                    val alt = this@MainActivity.layout
+                    val neu = Raster.groesseSetzen(alt, e.id, b, h)
+                    if (neu === alt && !jetzt) zeigeHinweis(getString(R.string.kein_platz))
+                    aendern(neu); main.post { zeichneSeite() }
+                }
+            }, ui.lp(-2, -2, rechts = 4))
+        }
+        box.addView(HorizontalScrollView(this).apply { tag = "p1_groessen"; isHorizontalScrollBarEnabled = false; addView(reihe) },
+            FrameLayout.LayoutParams(-2, -2, Gravity.CENTER).apply { setMargins(ui.dp(8), 0, ui.dp(8), 0) })
+    }
+
     private fun kachelMenue(e: Element) {
         val punkte = mutableListOf<Pair<String, () -> Unit>>()
         if (e.typ == ElementTyp.WIDGET) {
@@ -1160,6 +1204,15 @@ class MainActivity : AppCompatActivity() {
                     val neu = Raster.kachelStufe(layout, e.id, st)
                     if (neu === layout) zeigeHinweis(getString(R.string.kein_platz)); aendern(neu); zeichneSeite()
                 }
+            }
+            // 0.1.44 (P1): genaue Größe (auch Streifen 3×1, 4×1, 6×1, 6×2)
+            punkte += getString(R.string.p1_groesse_genau) to {
+                auswahl(getString(R.string.p1_groesse_genau), Raster.moeglicheGroessen(layout, e.id).map { (b, h) ->
+                    ((if (b == e.b && h == e.h) "✓ " else "") + "$b×$h") to {
+                        val neu = Raster.groesseSetzen(layout, e.id, b, h)
+                        if (neu === layout && !(b == e.b && h == e.h)) zeigeHinweis(getString(R.string.kein_platz)); aendern(neu); zeichneSeite()
+                    }
+                })
             }
         }
         if (e.typ == ElementTyp.APP) {
@@ -1259,6 +1312,7 @@ class MainActivity : AppCompatActivity() {
         Kachel.UMGEBUNG -> R.string.widget_umgebung
         Kachel.SPRACHE -> R.string.widget_sprache
         Kachel.BUEHNE -> R.string.widget_buehne; Kachel.SCHNELLKNOEPFE -> R.string.widget_schnellknoepfe
+        Kachel.STEIGUNG -> R.string.p1_widget_steigung; Kachel.WOHIN -> R.string.p1_wohin_titel; Kachel.STUDIO -> R.string.p1_widget_studio
     })
 
     private fun kachelHinzufuegen() {
@@ -1274,7 +1328,9 @@ class MainActivity : AppCompatActivity() {
                     return@to
                 }
                 val g = when (k) { Kachel.PROJEKTION -> Projektion.GROESSEN; Kachel.HAUS -> listOf(2 to 2, 2 to 1); Kachel.PROFIL -> listOf(1 to 1, 2 to 1)
-                    Kachel.BUEHNE -> listOf(4 to 2, 4 to 3, 6 to 3); Kachel.SCHNELLKNOEPFE -> listOf(4 to 2, 2 to 2, 2 to 1); else -> listOf(2 to 1, 1 to 1) }
+                    Kachel.BUEHNE -> listOf(4 to 2, 4 to 3, 6 to 3); Kachel.SCHNELLKNOEPFE -> listOf(4 to 2, 2 to 2, 2 to 1)
+                    Kachel.STEIGUNG -> listOf(2 to 2, 2 to 1); Kachel.WOHIN -> listOf(3 to 1, 2 to 1); Kachel.STUDIO -> listOf(6 to 3, 6 to 2, 4 to 3)
+                    else -> listOf(2 to 1, 1 to 1) }
                 val neu = Raster.widgetHinzufuegen(layout, seite, k, g)
                 // 0.1.40 (E2E G2): Seite voll → Kachel auf einer neuen Seite anlegen und dorthin wechseln (statt still nichts)
                 val mitSeite = if (neu === layout) Raster.seiteHinzufuegen(layout) else layout
@@ -1328,6 +1384,10 @@ class MainActivity : AppCompatActivity() {
             Kachel.SPRACHE -> sprachKachel(gross)
             Kachel.BUEHNE -> buehnen.buehne()
             Kachel.SCHNELLKNOEPFE -> buehnen.knoepfe(e.h >= 2) { buehnenKnopf(it) }
+            // 0.1.44 (P1 Lücken-Paket): Live-Steigung, „Wohin?“, Studio-Startseite
+            Kachel.STEIGUNG -> SteigungKachel(this, ui, { reg(it) }, { summary }, gross)
+            Kachel.WOHIN -> WohinKachel(this, ui, client, e.b <= 2 && e.h >= 2, { starteNavi() }, { z -> wohinLos(z) }, { orteAnlegen() })
+            Kachel.STUDIO -> StudioKachel(this, ui, { reg(it) }, { summary }, { Buehne.einheit(this) })
         }
         // 0.1.38.5: direkt im Launcher; Panoptes nur über „Mehr in Panoptes“ im jeweiligen Feld
         when (k) {
@@ -2236,6 +2296,9 @@ class MainActivity : AppCompatActivity() {
                 zeile(R.drawable.ic_pn_map, getString(R.string.abdunkelung) + ": " + schleierName(Schleier.wahl(this))) { if (darfBedienen()) schleierWaehlen() }
             zeile(R.drawable.ic_pn_apps, getString(R.string.abstand) + ": " + abstandName(layout.abstand)) { if (darfBedienen()) abstandWaehlen() }
             zeile(R.drawable.ic_pn_nav, getString(R.string.spalte_titel)) { if (darfBedienen()) spalteWaehlen() }
+            // 0.1.44 (P1): dritter Bereich im Split, Startseite je Zustand automatisch
+            zeile(R.drawable.ic_pn_apps, getString(R.string.p1_split_titel) + ": " + (layout.splitDritte?.let { kachelName(it) } ?: getString(R.string.aus))) { if (darfBedienen()) splitDritteWaehlen() }
+            zeile(R.drawable.ic_pn_car, schalter(R.string.p1_zustand_auto, zustandAuto())) { zustandAutoUmschalten() }
             zeile(R.drawable.ic_pn_status, schalter(R.string.zeige_status, layout.zeigeStatus)) { if (darfBedienen()) { aendern(layout.copy(zeigeStatus = !layout.zeigeStatus)); baueAlles(); einstellungen(erweitert = true) } }
             zeile(R.drawable.ic_pn_apps, schalter(R.string.zeige_reiter, layout.zeigeReiter)) { if (darfBedienen()) { aendern(layout.copy(zeigeReiter = !layout.zeigeReiter)); baueAlles(); einstellungen(erweitert = true) } }
             zeile(R.drawable.ic_pn_apps, schalter(R.string.neben_alle, layout.nebeneinander)) { if (darfBedienen()) { aendern(layout.copy(nebeneinander = !layout.nebeneinander)); baueAlles(); einstellungen(erweitert = true) } }
@@ -2400,11 +2463,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun vorlageName(v: String) = getString(when (v) {
         Vorlagen.EINFACH -> R.string.vorlage_einfach; Vorlagen.COCKPIT -> R.string.vorlage_cockpit; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug; Vorlagen.BUEHNE -> R.string.vorlage_buehne
+        Vorlagen.STUDIO -> R.string.p1_vorlage_studio
         else -> R.string.vorlage_standard
     })
 
     private fun vorlageText(v: String) = getString(when (v) {
         Vorlagen.EINFACH -> R.string.vorlage_einfach_text; Vorlagen.COCKPIT -> R.string.vorlage_cockpit_text; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug_text; Vorlagen.BUEHNE -> R.string.vorlage_buehne_text
+        Vorlagen.STUDIO -> R.string.p1_vorlage_studio_text
         else -> R.string.vorlage_standard_text
     })
 
@@ -2495,6 +2560,8 @@ class MainActivity : AppCompatActivity() {
     private fun ladeLayout(): StartLayout {
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         if (prefs.contains("ordnung")) prefs.edit().remove("ordnung").apply() // Vorstufe (nur Testbuilds)
+        // 0.1.44 (P1): Layout des geltenden Zustands; fehlt es, gilt Parken
+        if (zustand != LayoutZustand.PARKEN) Raster.fromJson(prefs.getString(LayoutZustand.schluessel(zustand, KEY_LAYOUT), null))?.let { return it }
         return Raster.fromJson(prefs.getString(KEY_LAYOUT, null)) ?: Raster.standard(null)
     }
 
@@ -2502,6 +2569,11 @@ class MainActivity : AppCompatActivity() {
         if (neu === layout) return
         if (bearbeiten && merken) verlauf.merke(layout)   // 0.1.44 (E2): Rückgängig im Bearbeiten-Modus
         layout = neu
+        // 0.1.44 (P1): Fahren/Laden nur auf dem Gerät (kein Kern-Abgleich), Parken wie bisher
+        if (zustand != LayoutZustand.PARKEN) {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(LayoutZustand.schluessel(zustand, KEY_LAYOUT), Raster.toJson(neu)).apply()
+            return
+        }
         getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(KEY_LAYOUT, Raster.toJson(neu))
             .putBoolean(KEY_OFFEN, true).putLong(KEY_LOKAL_ZEIT, System.currentTimeMillis()).apply()
         // Während Bearbeiten erst bei „Fertig“; Änderungen außerhalb (Leiste, Import, Einstellungen) gleich.
@@ -2536,6 +2608,7 @@ class MainActivity : AppCompatActivity() {
         if (anders) e.putString(KEY_LAYOUT, Raster.toJson(kern.layout))
         e.apply()
         if (!anders) return
+        if (zustand != LayoutZustand.PARKEN) return   // 0.1.44 (P1): gilt erst wieder beim Parken
         layout = kern.layout
         if (!bearbeiten && overlay == null) { seite = seite.coerceIn(0, layout.seiten.size - 1); baueAlles() }
         if (hinweis) zeigeHinweis(getString(R.string.layout_neuer_stand))
@@ -2543,6 +2616,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Lokales Layout in den Kern schreiben. 409: neueste Änderung gewinnt ([LayoutAbgleich.nochmalSenden]). */
     private fun kernSpeichern(versuch: Int = 0) {
+        if (zustand != LayoutZustand.PARKEN) return   // 0.1.44 (P1): nur das Parken-Layout geht in den Kern
         val l = layout
         val basis = kernPrefs.getLong(KEY_BASIS, 0L)
         layoutIo.execute {
@@ -2655,7 +2729,7 @@ class MainActivity : AppCompatActivity() {
                     main.post { neueDaten(null, LauncherTraffic(0, 0), appearance, false) }
                     return@execute
                 }
-                val s = try { client.summary() } catch (x: Exception) { KernVerbindung.melde(false, System.currentTimeMillis()); throw x }
+                val s = try { if (steigungSichtbar) client.summary(true) else client.summary() } catch (x: Exception) { KernVerbindung.melde(false, System.currentTimeMillis()); throw x }
                 KernVerbindung.melde(true, System.currentTimeMillis())
                 val trafficValue = runCatching { client.traffic() }.getOrDefault(LauncherTraffic(0, 0))
                 val homeWunsch = runCatching { client.homeWunsch() }.getOrNull()
@@ -2742,6 +2816,7 @@ class MainActivity : AppCompatActivity() {
         bearbeitenSperren()   // 0.1.44 (E2): Bearbeiten nur im Stand
         if (angebotPruefen) startAngebot()   // E5: Startbildschirm-Angebot, sobald der Stand bekannt ist
         if (!ok && warOnline) zeigeHinweis(getString(R.string.offline))
+        if (zustandPruefen(jetzt)) { appearance = a; return }   // 0.1.44 (P1): Startseite je Zustand (baut neu)
         // 0.1.43.4 (Paket S): Panoptes kam dazu oder fehlt (seit Start nie erreicht) → Kacheln/Leiste neu, ohne Meldung
         val ohne = KernVerbindung.ohnePanoptes()
         if (ohne != ohneGezeigt && overlay == null && !bearbeiten) {
@@ -3222,6 +3297,112 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
                 }
             }
+        }
+    }
+
+    // ---------- 0.1.44 (P1 Lücken-Paket): Zustände, dritter Bereich, Steigung, Wohin ----------
+
+    private fun steigungSichtbarSetzen() {
+        steigungSichtbar = if (isInMultiWindowMode) layout.splitDritte == Kachel.STEIGUNG
+            else layout.seiten.getOrNull(seite)?.any { it.kachel == Kachel.STEIGUNG } == true
+    }
+
+    private fun zustandName(z: String) = getString(when (z) {
+        LayoutZustand.FAHREN -> R.string.p1_zustand_fahren; LayoutZustand.LADEN -> R.string.p1_zustand_laden; else -> R.string.p1_zustand_parken })
+
+    private fun zustandAuto() = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(LayoutZustand.KEY_AUTO, true)
+
+    private fun eigeneZustaende(): Set<String> {
+        val p = getSharedPreferences(PREFS, MODE_PRIVATE)
+        return LayoutZustand.ALLE.filter { it != LayoutZustand.PARKEN && p.contains(LayoutZustand.schluessel(it, KEY_LAYOUT)) }.toSet()
+    }
+
+    /** Nach neuen Daten: geltenden Zustand prüfen; true = umgeschaltet (Ansicht neu gebaut). */
+    private fun zustandPruefen(jetzt: Long): Boolean {
+        val gesperrt = bearbeiten || overlay != null
+        val soll = if (!zustandAuto()) LayoutZustand.PARKEN else {
+            val s = summary
+            LayoutZustand.ermitteln(s?.gear, s?.acc, s?.charging?.active, s?.speedKmh)?.let { LayoutZustand.ziel(it, eigeneZustaende()) }
+        }
+        val neu = umschalter.melde(soll, zustand, jetzt, gesperrt) ?: return false
+        zustandWechseln(neu)
+        return true
+    }
+
+    private fun zustandWechseln(z: String) {
+        if (z == zustand) return
+        zustand = z; layout = ladeLayout(); seite = 0; verlauf.leeren(); umschalter.vergessen()
+        baueAlles()
+        if (z == LayoutZustand.PARKEN && kernPrefs.getBoolean(KEY_OFFEN, false)) kernSpeichern()
+    }
+
+    /** Im Editor: Startseite eines Zustands bearbeiten; ein neues Fahren-/Laden-Layout beginnt als Kopie von Parken. */
+    private fun bearbeiteZustand(z: String) {
+        if (z == zustand || !darfBedienen()) return
+        val p = getSharedPreferences(PREFS, MODE_PRIVATE)
+        val k = LayoutZustand.schluessel(z, KEY_LAYOUT)
+        if (z != LayoutZustand.PARKEN && !p.contains(k)) {
+            val parken = Raster.fromJson(p.getString(KEY_LAYOUT, null)) ?: layout
+            p.edit().putString(k, Raster.toJson(parken)).apply()
+        }
+        zustand = z; layout = ladeLayout(); seite = 0; verlauf.leeren(); umschalter.vergessen()
+        baueAlles()
+        zeigeHinweis(getString(R.string.p1_zustand_bearbeiten, zustandName(z)))
+    }
+
+    private fun zustandLoeschenFragen(z: String) {
+        if (!darfBedienen()) return
+        AlertDialog.Builder(this).setTitle(zustandName(z)).setMessage(getString(R.string.p1_zustand_loeschen_frage, zustandName(z)))
+            .setPositiveButton(R.string.entfernen) { _, _ ->
+                getSharedPreferences(PREFS, MODE_PRIVATE).edit().remove(LayoutZustand.schluessel(z, KEY_LAYOUT)).apply()
+                if (zustand == z) { zustand = LayoutZustand.PARKEN; layout = ladeLayout(); seite = 0; verlauf.leeren(); baueAlles() }
+            }
+            .setNegativeButton(R.string.abbrechen, null).show()
+    }
+
+    private fun zustandAutoUmschalten() {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(LayoutZustand.KEY_AUTO, !zustandAuto()).apply()
+        einstellungen(erweitert = true)
+    }
+
+    /** Dritter Bereich im Split wählen (aus = wie bisher zwei Bereiche). */
+    private fun splitDritteWaehlen() {
+        val jetzt = layout.splitDritte
+        auswahl(getString(R.string.p1_split_titel), listOf(((if (jetzt == null) "✓ " else "") + getString(R.string.aus)) to {
+            if (darfBedienen()) gestaltet(SplitDrei.setzen(layout, null)) }) +
+            SplitDrei.WAHL.map { k -> ((if (k == jetzt) "✓ " else "") + kachelName(k)) to { if (darfBedienen()) gestaltet(SplitDrei.setzen(layout, k)) } },
+            getString(R.string.p1_split_hinweis))
+    }
+
+    /** Launcher-Hälfte im geteilten Bildschirm: Statusspalte, mit gewähltem dritten Bereich daneben bzw. darunter. */
+    private fun splitAnsicht(): View {
+        val k = layout.splitDritte ?: return statusSpalte()
+        val cfg = resources.configuration
+        val neben = SplitDrei.nebeneinander(cfg.screenWidthDp, cfg.screenHeightDp)
+        val c = LinearLayout(this).apply { orientation = if (neben) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL }
+        val anteil = SplitDrei.anteilStatus(neben)
+        c.addView(statusSpalte(), if (neben) ui.lp(0, -1, anteil) else ui.lp(-1, 0, anteil))
+        val box = FrameLayout(this).apply { background = ui.glas() }
+        // Aktualisierer ohne Seitenbindung: zeichneSeite() räumt sie sonst weg (die Spalte lebt bis zum nächsten baueAlles())
+        val vorher = aktualisierer.size
+        val v = widget(Element("p1split", ElementTyp.WIDGET, 0, 0, 2, 2, kachel = k))
+        val neu = aktualisierer.subList(vorher, aktualisierer.size).toList()
+        repeat(neu.size) { aktualisierer.removeAt(aktualisierer.size - 1) }
+        neu.forEach { a -> aktualisierer += { a() } }
+        v.setOnLongClickListener(null)
+        box.addView(v, FrameLayout.LayoutParams(-1, -1))
+        c.addView(box, (if (neben) ui.lp(0, -1, 1f - anteil) else ui.lp(-1, 0, 1f - anteil)).apply { setMargins(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(8)) })
+        return c
+    }
+
+    /** „Wohin?“ ohne Zuhause/Arbeit: die Orte in Panoptes öffnen (dort anlegen). */
+    private fun orteAnlegen() = oeffnePanoptes("orte")
+
+    /** „Wohin?“: Ziel in der gewählten Navi-App starten (sonst wählt Android); nie automatisch, nur auf Tipp. */
+    private fun wohinLos(z: Wohin.Ziel) {
+        val p = Fahrsicherheit.naviZiel(naviWahl(), summary?.naviGewaehlt, summary?.naviBekannt.orEmpty()) { startbar(it) }
+        try { startActivity(Wohin.intent(z, p)) } catch (_: Exception) {
+            try { startActivity(Wohin.intent(z, null)) } catch (_: Exception) { zeigeHinweis(getString(R.string.navi_keine_app)) }
         }
     }
 

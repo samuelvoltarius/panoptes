@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Steigung</string>
+    <string name="p1_steigung_bergauf">Bergauf</string>
+    <string name="p1_steigung_bergab">Bergab</string>
+    <string name="p1_steigung_eben">Eben</string>
+    <string name="p1_steigung_kein_wert">Gerade kein Wert (der Sensor liest nur, solange diese Kachel sichtbar ist)</string>
+    <string name="p1_wohin_titel">Wohin?</string>
+    <string name="p1_wohin_zuhause">Zuhause</string>
+    <string name="p1_wohin_arbeit">Arbeit</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Guten Morgen</string>
+    <string name="p1_gruss_tag">Hallo</string>
+    <string name="p1_gruss_abend">Guten Abend</string>
+    <string name="p1_gruss_nacht">Gute Nacht</string>
+    <string name="p1_zustand_laedt">Lädt</string>
+    <string name="p1_zustand_versperrt">Versperrt</string>
+    <string name="p1_zustand_offen">Offen</string>
+    <string name="p1_zeichen_tueren">Türen</string>
+    <string name="p1_zeichen_kofferraum">Kofferraum</string>
+    <string name="p1_zeichen_schloss">Schloss</string>
+    <string name="p1_zeichen_fenster">Fenster</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Helle Studio-Szene, Werte direkt an den Rädern, Milchglas-Karten und „Wohin?“.</string>
+    <string name="p1_groesse_genau">Genaue Größe …</string>
+    <string name="p1_zustand_parken">Parken</string>
+    <string name="p1_zustand_fahren">Fahren</string>
+    <string name="p1_zustand_laden">Laden</string>
+    <string name="p1_zustand_bearbeiten">Du bearbeitest die Startseite für: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Eigenes Layout für „%1$s“ löschen? Dann gilt dort wieder die Startseite von Parken.</string>
+    <string name="p1_zustand_auto">Startseite je Zustand (Parken/Fahren/Laden) automatisch</string>
+    <string name="p1_split_titel">Dritter Bereich im geteilten Bildschirm</string>
+    <string name="p1_split_hinweis">Android teilt den Bildschirm nur zwischen zwei Apps. Die Launcher-Hälfte zeigt dann die Statusspalte und diese Kachel als dritten Bereich.</string>
+</resources>

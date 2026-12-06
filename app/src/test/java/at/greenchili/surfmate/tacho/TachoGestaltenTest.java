@@ -205,14 +205,14 @@ public class TachoGestaltenTest {
     public void eigenesDesignInDerAuswahlUndAmTacho() throws Exception {
         assertEquals("eigen", TachoAnsicht.design("Eigen"));
         // 0.1.42 (T2): 5 + 15 Galerie-Designs, 0.1.43.9 (T1): + Kombi und Kasten
-        assertEquals(35, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi
+        assertEquals(36, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi; P2: + Zwilling
         assertEquals("design", TachoAuswahl.ziel("design:eigen")[0]);
         JSONObject st = new JSONObject().put("aktiv", JSONObject.NULL).put("angeboten", true).put("apps", new JSONArray());
-        assertEquals(35, TachoAuswahl.liste(st, "klar", false).getJSONArray("eintraege").length());
+        assertEquals(36, TachoAuswahl.liste(st, "klar", false).getJSONArray("eintraege").length());
         JSONArray mit = TachoAuswahl.liste(st, "klar", true).getJSONArray("eintraege");
-        assertEquals(36, mit.length());
-        assertEquals("design:eigen", mit.getJSONObject(35).getString("id"));
-        assertEquals("Eigenes", mit.getJSONObject(35).getString("name"));
+        assertEquals(37, mit.length());   // P2: + Zwilling
+        assertEquals("design:eigen", mit.getJSONObject(36).getString("id"));
+        assertEquals("Eigenes", mit.getJSONObject(36).getString("name"));
         String act = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsichtActivity.kt");
         assertTrue(act.contains("\"kmStand\", \"design\", \"eigen\",") && act.contains("\"reifen\", \"verbrauch\", \"limit\", \"medien\", \"warn\", \"limitQuelle\", \"blitzer\", \"akkuTempC\", \"fahrmodus\", \"waechter\")) {"));
         String ansicht = TachoFaehigkeitTest.lies("app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsicht.java");

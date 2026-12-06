@@ -560,8 +560,17 @@ public class Actions {
                 "automation.apply_seat_position_description",
                 "POST",
                 "/api/positions/apply",
-                "{\"id\":\"${id}\"}",
-                new SavedSeatPositionType(new Label("id", "automation.position"))));
+                "{\"id\":\"${id}\",\"teile\":\"${teile}\"}",
+                new SavedSeatPositionType(new Label("id", "automation.position")),
+                // P3: nur gewählte Teile abrufen; ältere Regeln ohne den Schlüssel bekommen „alle“ (BaseAction).
+                new EnumType(new Label("teile", "luecken.sitz_teile"),
+                        new Label("alle", "luecken.sitz_teile_alle"),
+                        new Label("sitz", "luecken.sitz_teile_sitz"),
+                        new Label("spiegel", "luecken.sitz_teile_spiegel"),
+                        new Label("lenkrad", "luecken.sitz_teile_lenkrad"),
+                        new Label("sitz_lenkrad", "luecken.sitz_teile_sitz_lenkrad"),
+                        new Label("spiegel_lenkrad", "luecken.sitz_teile_spiegel_lenkrad"),
+                        new Label("licht", "luecken.sitz_teile_licht"))));
         // Child lock on/off (parity with keymap child_lock). label id "child_lock"
         // matches the VehicleControlCatalog key.
         addAction(new VehicleControlAction(
@@ -1171,6 +1180,21 @@ public class Actions {
                 "POST",
                 "/api/vehicle/system",
                 "{\"target\":\"cluster_cast_stop\"}"));
+        // P2 (06.12.2026): Seite des Panoptes-Tacho-Designs „Zwilling“ wechseln, z. B. auf einer Lenkradtaste. Nur die
+        // Anzeige im Fahrerdisplay; HttpServer laesst genau /api/tacho/seite zu, der Handler nimmt nur das Feld seite.
+        addAction(new ApiAction(
+                new Label("tachoSeite", "automation.tacho_seite"),
+                "automation.tacho_seite_description",
+                "POST",
+                "/api/tacho/seite",
+                "{\"seite\":\"${seite}\"}",
+                new EnumType(
+                        new Label("seite", "automation.tacho_seite_wahl"),
+                        new Label("weiter", "automation.tacho_seite_weiter"),
+                        new Label("tacho", "automation.tacho_seite_tacho"),
+                        new Label("umgebung", "automation.tacho_seite_umgebung"),
+                        new Label("steigung", "automation.tacho_seite_steigung"),
+                        new Label("navi", "automation.tacho_seite_navi"))));
         // Intent-based camera actions. The normal on-demand feed uses the saved
         // camera-view position/size and supports a bounded display duration.
         addAction(new ApiAction(
@@ -1452,6 +1476,11 @@ public class Actions {
         addAction(new MqttPublishAction(
                 new Label("mqttPublish", "automation.mqtt_publish"),
                 "automation.mqtt_publish_description"));
+        // P3 (06.12.2026): HTTP an eine fremde https-Adresse (Webhook). Ab Werk aus, nur Rechner aus der
+        // Zielliste (Abschnitt httpExtern), nie ins eigene Netz; für die KI gesperrt wie jede neue Aktion.
+        addAction(new HttpExternAction(
+                new Label("httpExtern", "luecken.http_aktion"),
+                "luecken.http_aktion_beschreibung"));
 
         // Shell command — the free-text StringType variable is defined inside
         // ShellAction. Autonomous exec, so it self-gates on the dedicated
@@ -1478,7 +1507,7 @@ public class Actions {
 
     /** Nur mit Tacho-Display sinnvoll (21.10.2026: nur bei erkannter Fähigkeit anbieten). */
     static final java.util.Set<String> CLUSTER_ONLY = new java.util.HashSet<>(
-            java.util.Arrays.asList("clusterBrightness", "stopClusterCast"));
+            java.util.Arrays.asList("clusterBrightness", "stopClusterCast", "tachoSeite"));
     /** Nur mit Head-up-Anzeige sinnvoll. */
     static final java.util.Set<String> HUD_ONLY = new java.util.HashSet<>(
             java.util.Arrays.asList("hudBrightness", "hudPower"));

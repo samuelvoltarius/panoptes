@@ -44,6 +44,8 @@ import java.net.URLDecoder;
  *       ({@link at.greenchili.surfmate.tacho.TachoAbschnitte}); speichern nur im Stand.</li>
  *   <li>{@code GET/PUT /api/tacho/optionen} – 0.1.43.28 Warnhervorhebung je Warnung, Tacho am Mittelbildschirm (Standard aus),
  *       Kartenstil auto/tag/nacht ({@link at.greenchili.surfmate.tacho.TachoOptionen}); {@code POST /api/tacho/mitte/oeffnen}.</li>
+ *   <li>{@code GET/PUT /api/tacho/seite} {@code {seite: tacho|umgebung|steigung|navi|weiter, umgebung}} – P2 Seiten-Reiter
+ *       des Designs „Zwilling“ ({@link at.greenchili.surfmate.tacho.TachoSeiten}); Regeln nur {@code seite}.</li>
  *   <li>{@code PUT  /api/tacho/navi/warnleuchten} {@code {frei: ja|nein, paket}} – Antwort nach
  *       der Probe oder paketbezogener Widerruf.</li>
  * </ul>
@@ -315,6 +317,23 @@ public final class TachoApiHandler {
             HttpResponse.sendJson(out, ok ? 200 : 500, new JSONObject().put("ok", ok)
                     .put("grund", ok ? "" : "nicht_gespeichert").put("wahl", w.json())
                     .put("warnungen", new org.json.JSONArray(w.warnungen)).toString());
+            return true;
+        }
+        // P2 (06.12.2026): Seiten-Reiter des Designs „Zwilling“ (TachoSeiten). Kopplungen oben abgewiesen, Handy-Web per
+        // WebHandyGuard gesperrt. Eine Regel (Lenkradtaste) darf nur die Seite wechseln, nie die Live-Umgebung schalten.
+        if (p.equals("/api/tacho/seite") && method.equals("GET")) {
+            HttpResponse.sendJson(out, at.greenchili.surfmate.tacho.TachoSeiten.json().toString());
+            return true;
+        }
+        if (p.equals("/api/tacho/seite") && (method.equals("PUT") || method.equals("POST"))) {
+            boolean ok = true;
+            if (in.has("seite")) ok = at.greenchili.surfmate.tacho.TachoSeiten.setze(in.optString("seite", ""));
+            if (ok && in.has("umgebung")) {
+                if (HttpServer.isAutomationRequest()) ok = false;
+                else ok = at.greenchili.surfmate.surveillance.LiveUmgebung.schalten(in.optBoolean("umgebung", false));
+            }
+            HttpResponse.sendJson(out, ok ? 200 : 400, at.greenchili.surfmate.tacho.TachoSeiten.json()
+                    .put("ok", ok).put("grund", ok ? "" : "ungueltig").toString());
             return true;
         }
         // 0.1.43.28 (Punkte 2, 4, 5b): Warnungen je abschaltbar, Tacho am Mittelbildschirm (Standard aus), Kartenstil.

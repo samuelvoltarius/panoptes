@@ -2498,7 +2498,9 @@
                 else d.karteBild.src = karteSrc;
             } else karteSrc = null;
             var schl = ['kmh', 'kw', 'soc', 'reichweiteKm', 'gang', 'aussenC', 'kmStand', 'navi', 'karteQuelle', 'karteBild',
-                'reifen', 'verbrauch', 'limit', 'medien', 'warn', 'akkuTempC', 'fahrmodus', 'limitQuelle', 'blitzer', 'waechter'];
+                'reifen', 'verbrauch', 'limit', 'medien', 'warn', 'akkuTempC', 'fahrmodus', 'limitQuelle', 'blitzer', 'waechter',
+                // P2: Seite des Designs „Zwilling“, Live-Steigung, Live-Umgebung (tacho-zwilling.js)
+                'seite', 'steigung', 'umgebung'];
             for (var i = 0; i < schl.length; i++) {
                 var n = schl[i];
                 ziel[n] = d[n];
@@ -2588,6 +2590,10 @@
             navi: { typ: 10, distanzM: dist, restM: 12400, restS: 900, richtung: 'NO', kurs: 35, skizze: sk, strasse: 'Grazer Straße' },
             // 0.1.43.30: Beispiel für das Element „Blitzer“ (im Auto nur während einer echten Warnung)
             blitzer: { meter: 350, limit: 50 },
+            // P2: Beispiel Live-Steigung und Live-Umgebung (Design „Zwilling“, Seiten umgebung/steigung)
+            steigung: { prozent: 6 },
+            umgebung: { an: true, status: 'live', objekte: [{ seite: 'front', quer: 0, zone: 'mittel', typ: 'auto' },
+                { seite: 'rear', quer: 1, zone: 'nah', typ: 'auto' }, { seite: 'right', quer: -1, zone: 'fern', typ: 'person' }] },
             // Vorschau zeigt die Karte nur mit der Quelle, die auch im Auto gilt (T1)
             karteQuelle: window.PanoptesKartenquelle && typeof window.PanoptesKartenquelle.get === 'function'
                 ? window.PanoptesKartenquelle.get() : 'keine'
@@ -2603,7 +2609,9 @@
         // 0.1.43.30: Tacho-Vorlagen (tacho-vorlagen.js) zeichnen ein geprüftes Design der Version 2
         frei: zeichneFrei,
         // 0.1.43.30 Navi im Tacho
-        naviinfo: naviinfoZeichnen, blitzer: blitzerElement, limit: limitZeichnen, schriftFam: schriftFam
+        naviinfo: naviinfoZeichnen, blitzer: blitzerElement, limit: limitZeichnen, schriftFam: schriftFam,
+        // P2: Wörter (Abschnitt tacho_bild) für das Design „Zwilling“
+        wort: wort
     };
 
     window.PanoptesTacho = {

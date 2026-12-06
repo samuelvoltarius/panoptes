@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Helling</string>
+    <string name="p1_steigung_bergauf">Bergop</string>
+    <string name="p1_steigung_bergab">Bergaf</string>
+    <string name="p1_steigung_eben">Vlak</string>
+    <string name="p1_steigung_kein_wert">Nu geen waarde (de sensor leest alleen zolang deze tegel zichtbaar is)</string>
+    <string name="p1_wohin_titel">Waarheen?</string>
+    <string name="p1_wohin_zuhause">Thuis</string>
+    <string name="p1_wohin_arbeit">Werk</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Goedemorgen</string>
+    <string name="p1_gruss_tag">Hallo</string>
+    <string name="p1_gruss_abend">Goedenavond</string>
+    <string name="p1_gruss_nacht">Goedenacht</string>
+    <string name="p1_zustand_laedt">Laadt</string>
+    <string name="p1_zustand_versperrt">Vergrendeld</string>
+    <string name="p1_zustand_offen">Open</string>
+    <string name="p1_zeichen_tueren">Deuren</string>
+    <string name="p1_zeichen_kofferraum">Kofferbak</string>
+    <string name="p1_zeichen_schloss">Slot</string>
+    <string name="p1_zeichen_fenster">Ramen</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Lichte studioscène, waarden direct bij de wielen, matglazen kaarten en „Waarheen?”.</string>
+    <string name="p1_groesse_genau">Exacte grootte …</string>
+    <string name="p1_zustand_parken">Parkeren</string>
+    <string name="p1_zustand_fahren">Rijden</string>
+    <string name="p1_zustand_laden">Laden</string>
+    <string name="p1_zustand_bearbeiten">Je bewerkt het startscherm voor: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Eigen indeling voor „%1$s” verwijderen? Dan geldt weer het startscherm van Parkeren.</string>
+    <string name="p1_zustand_auto">Startscherm per toestand (parkeren/rijden/laden) automatisch</string>
+    <string name="p1_split_titel">Derde deel in gedeeld scherm</string>
+    <string name="p1_split_hinweis">Android deelt het scherm maar tussen twee apps. De launcherhelft toont dan de statuskolom en deze tegel als derde deel.</string>
+</resources>

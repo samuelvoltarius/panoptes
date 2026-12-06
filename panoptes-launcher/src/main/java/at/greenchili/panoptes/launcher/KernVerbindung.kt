@@ -65,7 +65,8 @@ object KernVerbindung {
      */
     val BRAUCHT_KERN: Set<Kachel> = setOf(Kachel.FAHRZEUG, Kachel.AKKU, Kachel.WAECHTER, Kachel.SCHLOSS, Kachel.LADEN,
         Kachel.KAMERA, Kachel.REIFEN, Kachel.FAHRT, Kachel.TEMPO, Kachel.FAHRSTATUS, Kachel.AUTOANSICHT, Kachel.HAUS,
-        Kachel.UMGEBUNG, Kachel.SPRACHE)
+        Kachel.UMGEBUNG, Kachel.SPRACHE,
+        Kachel.STEIGUNG, Kachel.WOHIN)   // 0.1.44 (P1): Sensorwert bzw. Orte kommen aus dem Kern
 
     /** Platzhalter statt Kachel? */
     fun platzhalter(k: Kachel, ohne: Boolean = ohnePanoptes()): Boolean = ohne && k in BRAUCHT_KERN

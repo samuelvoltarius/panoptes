@@ -728,6 +728,20 @@ public class PerformanceApiHandler {
      * does not abort the others. Response includes per-category result so the
      * UI can show which wipes succeeded.
      */
+    /**
+     * P3 (06.12.2026): dieselben Löschungen je Kategorie für die Fahrzeug-Übergabe ({@code Uebergabe}), ohne eigenen
+     * Löschweg: ruft {@link #handleResetCategories} und liefert dessen {@code results} (je Kategorie {success, …}).
+     */
+    public static JSONObject resetKategorien(org.json.JSONArray cats) throws Exception {
+        java.io.ByteArrayOutputStream puffer = new java.io.ByteArrayOutputStream();
+        handleResetCategories(new JSONObject().put("categories", cats).toString(), puffer);
+        String antwort = puffer.toString("UTF-8");
+        int start = antwort.indexOf('{');
+        JSONObject r = new JSONObject(start >= 0 ? antwort.substring(start) : "{}");
+        JSONObject res = r.optJSONObject("results");
+        return res != null ? res : new JSONObject();
+    }
+
     private static boolean handleResetCategories(String body, OutputStream out) throws Exception {
         JSONObject response = new JSONObject();
         JSONObject results = new JSONObject();

@@ -171,7 +171,9 @@ public final class ExternGuard {
     static final Set<String> HANDY_LESEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "/api/handy/v1/update",
             "/api/handy/v1/agent/werkzeuge",   // 06.12.2026 agent/1: Werkzeuge dieser Kopplung (nach Rechten gefiltert)
+            "/api/handy/v1/p3",   // P3 06.12.2026: SIM-Daten, Innenklang-Stand, Fähigkeiten (VERTRAG_P3, nur lesen)
             "/api/handy/v1/clips",
+            "/api/handy/v1/waechter/radar",   // P4 Wächter-Radar: Recht „standbild“/„kamera“ prüft der Handler
             "/api/handy/v1/protokoll",   // 0.1.34 Befehls-Log: eigene Einträge, alle nur mit Recht „protokoll“
             "/api/handy/v1/tacho/design/status",   // 0.1.43.31 Recht, Stand und aktives Design (Knopf in der Handy-App)
             // 0.1.43.28 (03.12., A6): Fahrten-Statistik am Handy – nur Summen je 5 °C bzw. je Tag, keine Orte, keine

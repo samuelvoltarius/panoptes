@@ -4171,8 +4171,9 @@ public class BydDataCollector {
                 b.steeringWheelHeat(wheelHeat);
             }
         }
-        // Slope (incline degrees) — sensor device.
-        if (anyReferenced(at.greenchili.surfmate.automation.condition.BydEvent.SLOPE)) {
+        // Slope (incline degrees) — sensor device. 0.1.44 (P1): also while a live display asks for it (SteigungLive).
+        if (anyReferenced(at.greenchili.surfmate.automation.condition.BydEvent.SLOPE)
+                || SteigungLive.gewuenscht(System.currentTimeMillis())) {
             collectSensor(b);
         }
         // Central-lock state (locked/unlocked) — OTA rail (getLFDoorLockState). Published
@@ -11034,7 +11035,10 @@ public class BydDataCollector {
             if (slope instanceof Number) {
                 int raw = ((Number) slope).intValue();
                 double degrees = Math.toDegrees(Math.atan(raw / 100.0));
-                if (degrees >= -60 && degrees <= 60) b.slopeDegrees(degrees);
+                if (degrees >= -60 && degrees <= 60) {
+                    b.slopeDegrees(degrees);
+                    SteigungLive.gemessen(degrees, System.currentTimeMillis());
+                }
             }
         } catch (Exception e) {
             logger.debug("collectSensor error: " + e.getMessage());

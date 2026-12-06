@@ -48,8 +48,8 @@ const SeatPositions = {
         { key: 'LEFT_V',     i18n: 'seatpos.axis_left_v',     group: 'mirror' },
         { key: 'RIGHT_H',    i18n: 'seatpos.axis_right_h',    group: 'mirror' },
         { key: 'RIGHT_V',    i18n: 'seatpos.axis_right_v',    group: 'mirror' },
-        { key: 'ST_H',       i18n: 'seatpos.axis_st_h',       group: 'mirror' },
-        { key: 'ST_V',       i18n: 'seatpos.axis_st_v',       group: 'mirror' }
+        { key: 'ST_H',       i18n: 'seatpos.axis_st_h',       group: 'steering' },
+        { key: 'ST_V',       i18n: 'seatpos.axis_st_v',       group: 'steering' }
     ],
 
     // An axis the car does not have reads NaN and is stored as this sentinel, so an
@@ -243,11 +243,13 @@ const SeatPositions = {
      * on the summary line above; the numbers only matter when comparing two positions.
      */
     axesHtml(axes, key) {
-        const lines = ['seat', 'mirror'].map(group => {
+        const lines = ['seat', 'mirror', 'steering'].map(group => {
             const items = this.axisSpans(axes, group);
             if (!items) return '';
-            const label = this.t(group === 'seat' ? 'seatpos.group_seat' : 'seatpos.group_mirrors',
-                                 group === 'seat' ? 'Seat' : 'Mirrors');
+            const label = group === 'steering'
+                ? this.t('p3.sitz_gruppe_lenkrad', 'Lenkrad')
+                : this.t(group === 'seat' ? 'seatpos.group_seat' : 'seatpos.group_mirrors',
+                         group === 'seat' ? 'Seat' : 'Mirrors');
             return '<div class="sp-axis-line"><span class="sp-axis-group">' + this.esc(label) +
                 '</span>' + items + '</div>';
         }).join('');
@@ -584,7 +586,11 @@ const SeatPositions = {
         b2.className = 'sp-batch';
         // The vehicle can still refuse this write outside Park even when the user disables
         // SurfMate's positioning guard.
-        const url = '/api/positions/apply?id=' + encodeURIComponent(p.id) + ack;
+        // P3: nur die gewählten Teile (Sitz, Spiegel, Lenkrad, Innenlicht); ohne Auswahl alles wie bisher.
+        const teileSel = document.getElementById('spTeile');
+        const teile = teileSel && teileSel.value ? teileSel.value : 'alle';
+        const url = '/api/positions/apply?id=' + encodeURIComponent(p.id) + ack
+            + '&teile=' + encodeURIComponent(teile);
         const res = await this.post(url).catch(() => null);
         b1.className = 'sp-batch done';
         b2.className = 'sp-batch done';

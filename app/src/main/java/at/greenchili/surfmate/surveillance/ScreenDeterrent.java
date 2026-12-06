@@ -148,6 +148,13 @@ public final class ScreenDeterrent {
      */
     private volatile boolean hotCacheEnabled = false;
     private volatile int hotCacheDurationSec = DEFAULT_DURATION_SEC;
+    /**
+     * P4 (06.12.2026, VERTRAG_P4 §4): Warnung am Autobildschirm nur, wenn das Auto steht (Zündung aus, Gang P bzw. kein
+     * Fahrbetrieb, 0 km/h laut {@link DrivingSafetyGuard}). Zusätzlich zu {@link #isAccUnsafe()}, im Takt des Hot-Cache
+     * gelesen (≤ 1 Hz, nie im GL-Pfad). Unbekannt/Fehler = nicht stehend (fail closed).
+     */
+    private volatile boolean hotCacheSteht = false;
+    private volatile long letzteStandLog = Long.MIN_VALUE / 2;
     /** Ruhegrenze: Sitzung ≤ 30 s, danach Ruhezeit (Koordination 21.10.2026). */
     final AbschreckungsRegel regel = new AbschreckungsRegel();
 
@@ -210,6 +217,13 @@ public final class ScreenDeterrent {
         } catch (Throwable ignored) {
             // Keep last known good values on read failure.
         }
+        boolean steht;
+        try {
+            steht = !DrivingSafetyGuard.isMovementBlocked();
+        } catch (Throwable t) {
+            steht = false;
+        }
+        hotCacheSteht = steht;
     }
 
     public static ScreenDeterrent getInstance() {
@@ -362,6 +376,15 @@ public final class ScreenDeterrent {
         // an unknown or stale state fails closed.
         if (isAccUnsafe()) {
             logger.warn("Screen deterrent suppressed — ACC is ON or unknown");
+            return;
+        }
+        // P4: zusätzlich „steht“ (P / kein Fahrbetrieb / 0 km/h), gelesen im Hot-Cache-Takt
+        if (!hotCacheSteht) {
+            long n = SystemClock.elapsedRealtime();
+            if (n - letzteStandLog >= UNTERDRUECKT_LOG_MS) {
+                letzteStandLog = n;
+                logger.warn("Screen deterrent suppressed — vehicle not confirmed parked");
+            }
             return;
         }
 

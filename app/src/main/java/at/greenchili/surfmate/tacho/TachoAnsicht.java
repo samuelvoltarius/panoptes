@@ -55,6 +55,8 @@ public final class TachoAnsicht {
     static {
         List<String> alle = new java.util.ArrayList<>(Arrays.asList(KLAR, SPORT, NACHT, HORIZONT, ROUTE));
         alle.addAll(GALERIE);
+        // P2 (06.12.2026): Design „Zwilling“ mit Seiten-Reitern (TachoSeiten), Renderer tacho-zwilling.js
+        alle.addAll(TachoSeiten.DESIGNS);
         alle.addAll(VORLAGEN);
         DESIGNS = Collections.unmodifiableList(alle);
     }
@@ -230,6 +232,7 @@ public final class TachoAnsicht {
         long km = -1;
         double zelleMittel = Double.NaN, zelleHoch = Double.NaN, zelleTief = Double.NaN;
         int modus = -1;
+        double steigungGrad = Double.NaN;
         try {
             at.greenchili.surfmate.byd.BydVehicleData v =
                     at.greenchili.surfmate.byd.BydDataCollector.getInstance().getData();
@@ -248,6 +251,7 @@ public final class TachoAnsicht {
                 zelleHoch = v.highCellTempC;
                 zelleTief = v.lowCellTempC;
                 modus = v.operationMode;
+                steigungGrad = v.slopeDegrees;
             }
         } catch (Throwable ignored) { }
         JSONObject r = antwort(aktiv, kmh, soc, rw, design(), kw, gang, aussen, km);
@@ -275,6 +279,8 @@ public final class TachoAnsicht {
         naviUndBlitzer(r, opt, jetzt);
         // 0.1.43.30: Waechter-Meldung nach dem Parken (TachoWaechter), nur mit Element im Design oder Hinweis-Schalter.
         waechter(r, cmd, eigenDesign, opt, gang(gang), jetzt);
+        // P2: Seiten des Designs „Zwilling“, Live-Steigung, Live-Umgebung (nur sichtbar und nur auf ihrer Seite).
+        try { TachoSeiten.daten(r, aktiv || mitte, steigungGrad); } catch (Throwable ignored) { }
         if (mitte) {
             // Mittelbildschirm: nie Video oder App-Fenster (die gehoeren nur zur Projektion), Karte und Werte ja.
             // 0.1.43.30: Kamera nur mit eigenem Schalter (TachoKameraAnsicht.K_MITTE, ab Werk aus), gleiche Regeln wie im

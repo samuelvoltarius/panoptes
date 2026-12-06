@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.44 (P1 Lücken-Paket, Launcher): eigene Texte, eigener Block (Clean-Room, keine fremden Texte). -->
+<resources>
+    <string name="p1_widget_steigung">Gradient</string>
+    <string name="p1_steigung_bergauf">Uphill</string>
+    <string name="p1_steigung_bergab">Downhill</string>
+    <string name="p1_steigung_eben">Level</string>
+    <string name="p1_steigung_kein_wert">No value right now (sensor reads only while this tile is visible)</string>
+    <string name="p1_wohin_titel">Where to?</string>
+    <string name="p1_wohin_zuhause">Home</string>
+    <string name="p1_wohin_arbeit">Work</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Good morning</string>
+    <string name="p1_gruss_tag">Hello</string>
+    <string name="p1_gruss_abend">Good evening</string>
+    <string name="p1_gruss_nacht">Good night</string>
+    <string name="p1_zustand_laedt">Charging</string>
+    <string name="p1_zustand_versperrt">Locked</string>
+    <string name="p1_zustand_offen">Unlocked</string>
+    <string name="p1_zeichen_tueren">Doors</string>
+    <string name="p1_zeichen_kofferraum">Boot</string>
+    <string name="p1_zeichen_schloss">Lock</string>
+    <string name="p1_zeichen_fenster">Windows</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Bright studio scene, values right at the wheels, frosted cards and “Where to?”.</string>
+    <string name="p1_groesse_genau">Exact size …</string>
+    <string name="p1_zustand_parken">Parked</string>
+    <string name="p1_zustand_fahren">Driving</string>
+    <string name="p1_zustand_laden">Charging</string>
+    <string name="p1_zustand_bearbeiten">You are editing the home screen for: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Delete the own layout for “%1$s”? The home screen is then the same as when parked.</string>
+    <string name="p1_zustand_auto">Home screen per state (parked/driving/charging) automatically</string>
+    <string name="p1_split_titel">Third area in split screen</string>
+    <string name="p1_split_hinweis">Android lets only two apps share the screen. The launcher half then shows the status column and this tile as a third area.</string>
+</resources>

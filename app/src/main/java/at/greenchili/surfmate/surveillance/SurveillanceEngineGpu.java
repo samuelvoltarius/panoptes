@@ -6573,6 +6573,20 @@ public class SurveillanceEngineGpu {
                         if (triggerEvidenceFound && (!MultiBatchConfirmationShadow.SCHARF
                                 || mehrbildBestaetigt || mehrbildFehler)) {
                             lastAiConfirmationElapsedMs = detectionObservationElapsedMs;
+                            // P4 Wächter-Radar (VERTRAG_P4): nur bestätigte Läufe, Quadranten-Raum 320×240 (cqtDetections),
+                            // nur lesend und nur, wenn die Koordinaten abbildbar sind. Ein Fehler ändert hier nichts.
+                            if (!(usedFoveated && !fovMapValid)) {
+                                try {
+                                    int[] radarSpuren = new int[tracked.size()];
+                                    for (int ri = 0; ri < radarSpuren.length; ri++) {
+                                        radarSpuren[ri] = tracked.get(ri).trackId;
+                                    }
+                                    WaechterRadar.get().melden(cqtDetections, radarSpuren, qIdx, 320, 240,
+                                            System.currentTimeMillis());
+                                } catch (Throwable radarT) {
+                                    // Radar ist nur Anzeige
+                                }
+                            }
                         }
 
                         // ActorTracker + ThumbnailBuffer want bboxes in cropData's

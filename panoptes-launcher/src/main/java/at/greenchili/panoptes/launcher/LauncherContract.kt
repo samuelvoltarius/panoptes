@@ -41,7 +41,9 @@ data class LauncherSummary(
     val tempolimit: LauncherTempolimit? = null,
     val tempoWarnung: Boolean = false,
     /** 0.1.43.4 (Rang 4): Gurt laut Kern (nur lesen), null = kein Wert. */
-    val gurt: LauncherGurt? = null
+    val gurt: LauncherGurt? = null,
+    /** 0.1.44 (P1): Live-Steigung (nur frisch, nur wenn eine Steigungs-Anzeige sichtbar ist), null = kein Wert. */
+    val steigung: LauncherSteigung? = null
 )
 
 /** 0.1.43.4 (Rang 4): true = angelegt, false = nicht angelegt, null = unbekannt (Beifahrer nur bei belegtem Sitz). */
@@ -181,7 +183,8 @@ object LauncherContract {
             koerper = root.optJSONObject("koerper")?.let { koerper(it) },
             tempolimit = Tempolimit.parse(root.optJSONObject("tempolimit")),
             tempoWarnung = root.optBoolean("tempoWarnung", false),
-            gurt = root.optJSONObject("gurt")?.let { gurt(it) }
+            gurt = root.optJSONObject("gurt")?.let { gurt(it) },
+            steigung = Steigung.parse(root.optJSONObject("steigung"))
         )
     }
 

@@ -40,7 +40,7 @@ public class TachoGalerieTest {
         String js = lies(GAL);
         assertEquals("gleiche Namen, gleiche Reihenfolge", TachoAnsicht.GALERIE, registriert(js));
         assertEquals(18, TachoAnsicht.GALERIE.size());
-        assertEquals(35, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi
+        assertEquals(36, TachoAnsicht.DESIGNS.size());   // 0.1.43.30: + 12 Tacho-Vorlagen, + Navi; P2: + Zwilling
         for (String d : TachoAnsicht.GALERIE) {
             assertEquals(d, TachoAnsicht.design(d));
             assertEquals("design", TachoAuswahl.ziel("design:" + d)[0]);

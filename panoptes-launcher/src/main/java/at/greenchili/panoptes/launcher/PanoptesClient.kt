@@ -7,6 +7,11 @@ import java.net.URL
 
 class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
     fun summary(): LauncherSummary = LauncherContract.parseSummary(get("/api/launcher/v1/summary"))
+    /** 0.1.44 (P1): mit sichtbarer Steigungs-Kachel liest der Kern den Neigungssensor kurz live. */
+    fun summary(steigung: Boolean): LauncherSummary =
+        if (steigung) LauncherContract.parseSummary(get("/api/launcher/v1/summary?steigung=1")) else summary()
+    /** 0.1.44 (P1): Schnellziele Zuhause/Arbeit für „Wohin?“ (nur die Launcher-APK am Auto bekommt sie). */
+    fun ziele(): String = get("/api/launcher/v1/ziele")
     fun traffic(): LauncherTraffic = LauncherContract.parseTraffic(get("/api/launcher/v1/traffic"))
     fun history(): LauncherHistory = LauncherContract.parseHistory(get("/api/launcher/v1/history"))
     fun appearance(): LauncherAppearance = LauncherContract.parseAppearance(get("/api/launcher/v1/appearance"))

@@ -44,7 +44,8 @@ public final class WebHandyGuard {
             "/api/tacho/groesse",   // 0.1.38.11 „Größe im Fahrerdisplay“ sendet sofort ans Fahrerdisplay: nur am Auto oder mit vollem Login
             "/api/tacho/eigen",   // 0.1.41 „Tacho gestalten“: aendert das Fahrerdisplay, nur am Auto oder mit vollem Login
             "/api/tacho/abschnitte",   // 0.1.43.28 „3 Abschnitte“: aendert das Fahrerdisplay, nur am Auto oder mit vollem Login
-            "/api/tacho/optionen",   // 0.1.43.28 Warnungen, Mittelbildschirm, Kartenstil: nur am Auto oder mit vollem Login
+            "/api/tacho/optionen",
+            "/api/tacho/seite",   // P2 Seiten-Reiter „Zwilling“ und Schalter Live-Umgebung: nur am Auto oder mit vollem Login   // 0.1.43.28 Warnungen, Mittelbildschirm, Kartenstil: nur am Auto oder mit vollem Login
             "/api/tacho/hud",   // 0.1.43.28 HUD-Pfeile (inoffiziell): nur am Auto oder mit vollem Login
             "/api/tacho/mitte",   // 0.1.43.28 Tacho am Mittelbildschirm oeffnen: nur am Auto oder mit vollem Login
             "/api/tacho/sicht",   // 0.1.43.20 Pflichtfrage „Warnleuchten und Tempo sichtbar?“: nur am Auto oder mit vollem Login
@@ -68,7 +69,9 @@ public final class WebHandyGuard {
             // 0.1.43.20 Tacho-Sichtprüfung/Tester-Freigabe: nur über /api/tacho/sicht am Auto
             "tachoSicht",
             // 0.1.38.8 Hupe/Licht/Aufsperren-Schalter: einschalten nur am Auto oder mit Login, aus geht übers Handy
-            "fahrzeugAktionen"};
+            "fahrzeugAktionen",
+            // P3 (06.12.2026): Regel-Aktion „HTTP an fremde Adresse“ (Zielliste, verschlüsselte Kopfzeile)
+            "httpExtern"};
 
     /** POST/PUT {@code /api/settings/unified} mit einem geheimen Abschnitt. */
     public static boolean blocksEinstellungsAbschnitt(String method, String pathOnly, String body) {

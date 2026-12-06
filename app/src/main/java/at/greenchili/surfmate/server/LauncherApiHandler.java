@@ -87,6 +87,8 @@ public final class LauncherApiHandler {
         String cleanPath = path.contains("?") ? path.substring(0, path.indexOf("?")) : path;
         try {
             if (cleanPath.equals("/api/launcher/v1/summary") && "GET".equals(method)) {
+                // 0.1.44 (P1): ?steigung=1 = eine Steigungs-Anzeige ist sichtbar, Sensor kurz live lesen
+                if (path.contains("steigung=1")) at.greenchili.surfmate.byd.SteigungLive.anfordern(System.currentTimeMillis());
                 sendSummary(out);
                 return true;
             }
@@ -137,6 +139,12 @@ public final class LauncherApiHandler {
             // nur von der Launcher-APK mit Panoptes-Signatur (LauncherAufrufer), über den Router-Fensterbefehl.
             // 0.1.44 (L1): Live-Umgebung. GET = Kachel sichtbar + letztes Ergebnis (Skizze, keine Bilder);
             // POST {an} = Schalter (ab Werk aus), nur von der Launcher-APK.
+            // 0.1.44 (P1): „Wohin?“ – Zuhause/Arbeit aus den Orten, nur für die Launcher-APK am Auto (Koordinaten)
+            if (cleanPath.equals(ZIELE_PFAD) && "GET".equals(method)) {
+                if (!launcherDarf(out)) return true;
+                HttpResponse.sendJson(out, LauncherZiele.aus(at.greenchili.surfmate.orte.OrteDaemon.listeOhneAbgleich()).toString());
+                return true;
+            }
             if (cleanPath.equals(UMGEBUNG_PFAD)) {
                 if ("GET".equals(method)) {
                     // Nur die Launcher-APK haelt die Erkennung wach (jede Abfrage = „Kachel sichtbar“).
@@ -414,6 +422,8 @@ public final class LauncherApiHandler {
     }
     /** 0.1.44 (L1): Live-Umgebung im Launcher. */
     static final String UMGEBUNG_PFAD = "/api/launcher/v1/umgebung";
+    /** 0.1.44 (P1): Schnellziele Zuhause/Arbeit für „Wohin?“ ({@link LauncherZiele}). */
+    static final String ZIELE_PFAD = "/api/launcher/v1/ziele";
     static final String UPDATE_PFAD = "/api/launcher/v1/update";
     static final String HOME_PFAD = "/api/launcher/v1/home";
     static final String TACHO_NORMAL_PFAD = "/api/launcher/v1/tacho/normal";
@@ -629,6 +639,8 @@ public final class LauncherApiHandler {
         Object limit = at.greenchili.surfmate.navmap.nav.TempolimitStand.json(System.currentTimeMillis());
         root.put("tempolimit", limit == null ? JSONObject.NULL : limit);
         root.put("tempoWarnung", tempoWarnung());
+        // 0.1.44 (P1): Live-Steigung nur frisch (SteigungLive), sonst null; keine Koordinaten
+        root.put("steigung", at.greenchili.surfmate.byd.SteigungLive.stand(System.currentTimeMillis()));
         HttpResponse.sendJson(out, root.toString());
     }
 

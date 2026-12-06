@@ -77,6 +77,12 @@ class SurfMateApplication : Application() {
             } catch (error: Throwable) {
                 Log.w("SurfMateApplication", "Webcam-Dienst nicht gestartet: ${error.message}")
             }
+            // P3 (06.12.2026) Innenraum-Motorsound: ab Werk aus; fragt nur selten den Schalter beim Kern ab, sonst nichts
+            try {
+                at.greenchili.surfmate.innenklang.InnenKlangDienst.starten(this)
+            } catch (error: Throwable) {
+                Log.w("SurfMateApplication", "Innenklang nicht gestartet: ${error.message}")
+            }
         }
 
         // Apply persisted theme mode (Auto / Light / Dark) before any Activity
