@@ -327,12 +327,12 @@
             <button class="btn btn-secondary" id="tgBtn" onclick="telegramAnmelden()" style="margin-top:10px;">
                 <span data-i18n="login.telegram_btn">Per Telegram anmelden</span>
             </button>
-            <!-- 07.12.2026 Fern-Vollzugriff: Telegram mit Zahlenabgleich, nur wenn „Fernvollzugriff erlauben“ am Auto an ist -->
+            <!-- 0.1.43.36 Fern-Vollzugriff einfach: Telegram fragt „bist du das?“ mit Ja/Nein, nur wenn am Auto einmal erlaubt -->
             <button class="btn btn-secondary" id="tgVollBtn" onclick="telegramAnmelden(true)" style="margin-top:10px;">
-                <span data-i18n="login.telegram_voll_btn">Per Telegram mit Vollzugriff</span>
+                <span data-i18n="login.telegram_voll_btn">Per Telegram anmelden (voller Zugriff)</span>
             </button>
             <div id="tgBox" class="device-info" style="display:none; margin-top:12px;">
-                <div class="device-info-label" data-i18n="login.telegram_pruefzahl">Prüfzahl in Telegram</div>
+                <div class="device-info-label" id="tgPruefzahlLabel" data-i18n="login.telegram_pruefzahl">Prüfzahl in Telegram</div>
                 <div class="device-info-value" id="tgPruefzahl" style="font-size:24px; letter-spacing:0.2em;"></div>
                 <p class="form-hint" id="tgHinweis" data-i18n="login.telegram_warte">Vergleiche die Zahl und tippe in Telegram auf „Erlauben“. Diese Anmeldung kann nicht aufsperren und keine Sicherheits-Einstellungen ändern.</p>
             </div>
@@ -542,17 +542,19 @@
                     showStatus(g === 'kein_telegram' ? t('login.telegram_kein', 'Telegram ist am Auto nicht eingerichtet.')
                         : g === 'ratenlimit' ? t('login.telegram_limit', 'Zu viele Versuche. Bitte später noch einmal.')
                         : g === 'zu_viele_offen' ? t('login.telegram_offen', 'Es warten schon Anfragen. Bitte kurz warten.')
-                        : g === 'vollzugriff_aus' ? t('login.telegram_voll_aus', 'Fernvollzugriff ist am Auto ausgeschaltet. Einschalten geht nur am Autobildschirm oder mit dem Zugangscode.')
-                        : g === 'gesperrt' ? t('login.telegram_voll_gesperrt', 'Nach einer falschen Zahl ist der Vollzugriff kurz gesperrt.')
+                        : g === 'vollzugriff_aus' ? t('login.telegram_voll_aus', 'Erlaube das einmal am Autobildschirm.')
                         : t('login.connection_retry', 'Connection error. Please try again.'), 'error');
                     btn.disabled = false;
                     vollBtn.disabled = false;
                     return;
                 }
                 document.getElementById('tgHinweis').textContent = d.voll
-                    ? t('login.telegram_voll_warte', 'Tippe in Telegram genau diese Zahl. Eine falsche Zahl lehnt ab und sperrt kurz. Der Vollzugriff gilt, bis du ihn widerrufst.')
+                    ? t('login.telegram_voll_warte', 'Tippe in Telegram auf „Ja, ich“.')
                     : t('login.telegram_warte', 'Vergleiche die Zahl und tippe in Telegram auf „Erlauben“. Diese Anmeldung kann nicht aufsperren und keine Sicherheits-Einstellungen ändern.');
-                document.getElementById('tgPruefzahl').textContent = d.pruefzahl;
+                // 0.1.43.36: beim vollen Zugriff keine Zahl – Telegram fragt nur „bist du das?“
+                document.getElementById('tgPruefzahlLabel').style.display = d.voll ? 'none' : '';
+                document.getElementById('tgPruefzahl').style.display = d.voll ? 'none' : '';
+                document.getElementById('tgPruefzahl').textContent = d.voll ? '' : d.pruefzahl;
                 document.getElementById('tgBox').style.display = 'block';
                 tgWarten(d.id);
             } catch (e) {

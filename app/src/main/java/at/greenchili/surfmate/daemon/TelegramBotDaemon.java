@@ -1931,29 +1931,21 @@ public class TelegramBotDaemon {
                 }
 
                 case "notifyFernvollAnfrage": {
-                    // 07.12.2026 Fern-Vollzugriff: drei Zahl-Knöpfe (Zahlenabgleich) + Ablehnen, nur an den Besitzer-Chat
+                    // 0.1.43.36 Fern-Vollzugriff einfach: „bist du das?“ mit grober Herkunft + [Ja, ich] [Nein], nur Besitzer-Chat
                     String vRef = cmd.optString("ref", "");
-                    org.json.JSONArray vz = cmd.optJSONArray("zahlen");
-                    if (ownerChatId <= 0 || !vRef.matches("^[0-9a-f]{16}$") || vz == null || vz.length() != 3) {
+                    if (ownerChatId <= 0 || !vRef.matches("^[0-9a-f]{16}$")) {
                         response.put("status", "error");
                         response.put("message", ownerChatId <= 0 ? "Owner not set" : "bad request");
                         break;
                     }
-                    String[][] zeile = new String[3][];
-                    boolean vGut = true;
-                    for (int i = 0; i < 3; i++) {
-                        String z = vz.optString(i, "");
-                        if (!z.matches("^[1-9][0-9]$")) vGut = false;
-                        zeile[i] = new String[]{z, at.greenchili.surfmate.telegram.AnmeldungsKnopf.datenZahl(vRef, z)};
-                    }
-                    if (!vGut) {
-                        response.put("status", "error");
-                        response.put("message", "bad request");
-                        break;
-                    }
-                    boolean vOk = sendMessageWithButtons(ownerChatId, tr("fernvoll.anfrage"),
-                            new String[][][]{zeile, {{tr("kopplung.knopf_ablehnen"),
-                                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.daten(vRef, false)}}});
+                    String vText = tr("fernvoll.anfrage", at.greenchili.surfmate.telegram.FernvollHerkunft.text(
+                            cmd.optString("art", ""), cmd.optString("system", ""), cmd.optString("browser", ""),
+                            TelegramBotDaemon::tr), at.greenchili.surfmate.telegram.FernvollHerkunft.zeit(cmd.optString("zeit", "")));
+                    boolean vOk = sendMessageWithButtons(ownerChatId, vText,
+                            new String[][][]{{{tr("fernvoll.knopf_ja"),
+                                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.datenVoll(vRef, true)},
+                                    {tr("fernvoll.knopf_nein"),
+                                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.datenVoll(vRef, false)}}});
                     response.put("status", vOk ? "ok" : "error");
                     break;
                 }
@@ -3142,9 +3134,9 @@ public class TelegramBotDaemon {
             answerCallbackQuery(callbackId, tr("callback.not_authorized"));
             return;
         }
-        boolean erlauben = "j".equals(k[1]);
-        // 07.12.2026 Vollzugriff: Zahl-Knopf (Zahlenabgleich), der Kamera-Daemon prüft die Zahl
-        boolean zahl = k[1].startsWith("z");
+        boolean erlauben = at.greenchili.surfmate.telegram.AnmeldungsKnopf.erlauben(k[1]);
+        // 0.1.43.36 Vollzugriff: [Ja, ich]/[Nein] mit eigenen Antworttexten (Nein → Warnung)
+        boolean voll = at.greenchili.surfmate.telegram.AnmeldungsKnopf.voll(k[1]);
         int code = 0;
         java.net.HttpURLConnection c = null;
         try {
@@ -3160,10 +3152,10 @@ public class TelegramBotDaemon {
         } finally {
             if (c != null) c.disconnect();
         }
-        String ergebnis = tr(zahl ? at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluesselZahl(code)
+        String ergebnis = tr(voll ? at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluesselVoll(code, erlauben)
                 : at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluessel(code, erlauben));
         answerCallbackQuery(callbackId, ergebnis);
-        log("Anmelde-Knopf: " + (zahl ? "zahl" : erlauben ? "erlauben" : "ablehnen") + " -> " + code);
+        log("Anmelde-Knopf: " + (voll ? "voll_" : "") + (erlauben ? "erlauben" : "ablehnen") + " -> " + code);
         if (msg != null && code != 0) {
             editMessageRemoveButtons(chatId, msg.optLong("message_id", 0), msg.optString("text", "") + "\n\n" + ergebnis);
         }

@@ -270,7 +270,7 @@ public final class BefehlsLog {
     /** Ereignisse des Fern-Vollzugriffs (Pflicht-Zeile). */
     static final Set<String> FERNVOLL_EREIGNISSE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "anfrage", "erlaubt", "abgelehnt", "falsche_zahl", "abgeholt", "widerrufen", "abgemeldet", "alle_widerrufen",
-            "schalter_an", "schalter_aus", "handy")));
+            "schalter_an", "schalter_aus", "handy", "frage_spaeter")));
 
     /**
      * 07.12.2026 Fern-Vollzugriff: eigene Pflicht-Zeile {@code fernvoll.<ereignis>.<weg>} (Anfrage, Erlauben, falsche Zahl,

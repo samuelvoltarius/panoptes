@@ -447,6 +447,7 @@ public class HttpServer {
             // before forwarding, and stashes the original public hostname in
             // X-Forwarded-Host. Captured here so isPwaOrigin can match it.
             String forwardedHostHeader = null;
+            String userAgentHeader = null;
 
             while (!(line = head.readHeaderLine()).isEmpty()) {
                 framing.accept(line);
@@ -465,6 +466,9 @@ public class HttpServer {
                     cookieHeader = line.substring(7).trim();
                 } else if (lower.startsWith("authorization:")) {
                     authHeader = line.substring(14).trim();
+                } else if (lower.startsWith("user-agent:")) {
+                    // 0.1.43.36: nur für die grobe Herkunft einer Vollzugriff-Anfrage (GeraeteArt), nie gespeichert
+                    userAgentHeader = line.substring(11).trim();
                 } else if (lower.startsWith("accept-language:")) {
                     // First-touch locale hint. Only used if the user has never
                     // explicitly chosen via the picker (LocaleManager file empty).
@@ -681,7 +685,12 @@ public class HttpServer {
                     // source port, which gave every connection its own bucket.
                     identity = client.getInetAddress().getHostAddress();
                 }
-                AuthApiHandler.handle(method, path, body, out, identity, authHeader);
+                AuthApiHandler.setzeUserAgent(userAgentHeader);
+                try {
+                    AuthApiHandler.handle(method, path, body, out, identity, authHeader);
+                } finally {
+                    AuthApiHandler.setzeUserAgent(null);
+                }
                 client.close();
                 return;
             }
@@ -1750,28 +1759,23 @@ public class HttpServer {
         // 07.12.2026 Fern-Vollzugriff: Schalter, Sitzungen, Widerruf, Abmelden
         if (path.startsWith(FernVollzugriffApiHandler.PRAEFIX) && FernVollzugriffApiHandler.handle(method, path, body, out)) return true;
         // 0.1.21 Web-Anmeldung per Telegram: Entscheidung nur mit vollem Login (Telegram-Knopf über den Daemon)
-        if (path.matches("/api/telegram-anmeldung/[0-9a-f]{16}/(erlauben|ablehnen|zahl/[0-9]{2})") && "POST".equals(method)) {
+        if (path.matches("/api/telegram-anmeldung/[0-9a-f]{16}/(erlauben|ablehnen)") && "POST".equals(method)) {
             if (AuthMiddleware.isExternRequest() || AuthMiddleware.isHandyWebRequest() || AuthMiddleware.isFernVollRequest()) {
                 HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"nur_besitzer\"}");
                 return true;
             }
             String rest = path.substring("/api/telegram-anmeldung/".length());
             String ref = rest.substring(0, 16);
-            at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid e;
-            if (rest.contains("/zahl/")) {
-                // 07.12.2026 Vollzugriff: Zahlenabgleich (falsche Zahl → abgelehnt, Sperre, Warnung im Melder)
-                e = AuthApiHandler.telegramAnmeldung().entscheidenZahl(ref, rest.substring(rest.lastIndexOf('/') + 1),
-                        System.currentTimeMillis());
-                if (e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.OK) {
-                    BefehlsLog.fernvoll("erlaubt", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
-                }
-            } else {
-                e = AuthApiHandler.telegramAnmeldung().entscheiden(ref, path.endsWith("/erlauben"), System.currentTimeMillis());
+            // 0.1.43.36 Vollzugriff einfach: Ja/Nein wie bei der normalen Anmeldung (Herkunft steht in der Nachricht)
+            boolean erlauben = path.endsWith("/erlauben");
+            boolean vollAnfrage = AuthApiHandler.telegramAnmeldung().istVoll(ref);
+            at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid e =
+                    AuthApiHandler.telegramAnmeldung().entscheiden(ref, erlauben, System.currentTimeMillis());
+            if (vollAnfrage && erlauben && e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.OK) {
+                BefehlsLog.fernvoll("erlaubt", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
             }
             int code = e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.OK ? 200
                     : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.SCHON_ENTSCHIEDEN ? 409
-                    : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.FALSCHE_ZAHL ? 403
-                    : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.ZAHL_NOETIG ? 428
                     : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.ABGELAUFEN ? 410 : 404;
             HttpResponse.sendJson(out, code, "{\"ok\":" + (code == 200) + "}");
             return true;

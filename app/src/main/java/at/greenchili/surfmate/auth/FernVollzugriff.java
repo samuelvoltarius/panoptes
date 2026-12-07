@@ -22,8 +22,10 @@ import java.util.List;
  *   <li>Sitzung gilt bis zum Widerruf (Entscheid: „bis widerrufen“); Notbremse: nach {@link #LEERLAUF_MS}
  *       ohne Benutzung endet sie von selbst.</li>
  *   <li>Höchstens {@link #MAX_SITZUNGEN} gleichzeitig; eine neue Sitzung derselben Kopplung ersetzt die alte.</li>
- *   <li>Vollzugriff-Anfragen über Telegram: höchstens {@link #MAX_ANFRAGEN_TAG} am Tag; falsche Zahl im
- *       Zahlenabgleich sperrt neue Anfragen für {@link #SPERRE_MS}.</li>
+ *   <li>Vollzugriff-Anfragen über Telegram (0.1.43.36: Ja/Nein mit Herkunft): höchstens {@link #MAX_ANFRAGEN_TAG}
+ *       am Tag, still im Hintergrund; keine Sperre nach „Nein“.</li>
+ *   <li>0.1.43.36 Einmal-Frage am Autobildschirm ({@link #frageZeigen}): „Ja“ schaltet ein, „Später“ fragt nach
+ *       {@link #FRAGE_SPAETER_MS} wieder. Einschalten nur dort oder im Schalter (Aufrufer prüft „am Auto“).</li>
  * </ul>
  * Gespeichert im Config-Abschnitt {@code fernvoll} (für Web-Sitzungen und Vollzugriff gesperrt).
  */
@@ -34,7 +36,8 @@ public final class FernVollzugriff {
     public static final long LEERLAUF_MS = 30L * 24 * 3600 * 1000;
     public static final int MAX_SITZUNGEN = 3;
     public static final int MAX_ANFRAGEN_TAG = 5;
-    public static final long SPERRE_MS = 15L * 60 * 1000;
+    /** „Nein, später“ bei der Einmal-Frage: erst nach so langer Zeit wieder fragen. */
+    public static final long FRAGE_SPAETER_MS = 7L * 24 * 3600 * 1000;
     /** „zuletzt“ auf Platte höchstens so oft. */
     static final long SPEICHER_TAKT_MS = 10L * 60 * 1000;
     /** JWT-Laufzeit; {@code /api/sitzung/erneuern} stellt mit derselben Sitzung neu aus. */
@@ -72,7 +75,8 @@ public final class FernVollzugriff {
     private boolean geladen;
     private boolean schalter;
     private final List<Sitzung> sitzungen = new ArrayList<>();
-    private long gesperrtBis;
+    private boolean frageBeantwortet;
+    private long frageSpaeterBis;
     private final ArrayDeque<Long> anfragen = new ArrayDeque<>();
     private long zuletztGespeichert;
 
@@ -90,7 +94,8 @@ public final class FernVollzugriff {
         }
         if (s == null) return;
         schalter = s.optBoolean("schalter", false);
-        gesperrtBis = s.optLong("gesperrtBis", 0);
+        frageBeantwortet = s.optBoolean("frageBeantwortet", false);
+        frageSpaeterBis = s.optLong("frageSpaeterBis", 0);
         JSONArray a = s.optJSONArray("sitzungen");
         for (int i = 0; a != null && i < a.length(); i++) {
             JSONObject x = a.optJSONObject(i);
@@ -103,7 +108,8 @@ public final class FernVollzugriff {
 
     private boolean speichern(long jetzt) {
         try {
-            JSONObject s = new JSONObject().put("schalter", schalter).put("gesperrtBis", gesperrtBis);
+            JSONObject s = new JSONObject().put("schalter", schalter).put("frageBeantwortet", frageBeantwortet)
+                    .put("frageSpaeterBis", frageSpaeterBis);
             JSONArray a = new JSONArray();
             for (Sitzung x : sitzungen) {
                 a.put(new JSONObject().put("sid", x.sid).put("kid", x.kid).put("weg", x.weg).put("seit", x.seit)
@@ -132,6 +138,8 @@ public final class FernVollzugriff {
     public synchronized boolean schalterSetzen(boolean an, long jetzt) {
         laden();
         schalter = an;
+        // wer einmal bewusst eingeschaltet hat, wird nach einem späteren Aus nicht wieder gefragt
+        if (an) frageBeantwortet = true;
         if (!an) sitzungen.clear();
         return speichern(jetzt);
     }
@@ -221,29 +229,43 @@ public final class FernVollzugriff {
         if (weg) speichern(jetzt);
     }
 
-    // ------------------------------------------------------------------ Anfragen (Telegram-Zahlenabgleich)
+    // ------------------------------------------------------------------ Einmal-Frage am Autobildschirm (0.1.43.36)
 
-    /** Darf jetzt eine Vollzugriff-Anfrage gestellt werden? null = ja, sonst Grund (Zählt die Anfrage mit). */
+    /**
+     * Soll der Autobildschirm fragen „Willst du dein Auto auch vom Handy und PC aus komplett steuern?“ Nur solange
+     * der Schalter aus ist, nie nach einem „Ja“, nach „Später“ erst nach {@link #FRAGE_SPAETER_MS}. Ob der Aufrufer
+     * am Auto ist und das Auto steht, prüft er selbst.
+     */
+    public synchronized boolean frageZeigen(long jetzt) {
+        laden();
+        return !schalter && !frageBeantwortet && jetzt >= frageSpaeterBis;
+    }
+
+    /** Antwort auf die Einmal-Frage: ja = Schalter EIN; nein = in {@link #FRAGE_SPAETER_MS} wieder fragen. */
+    public synchronized boolean frageAntwort(boolean ja, long jetzt) {
+        laden();
+        if (ja) {
+            schalter = true;
+            frageBeantwortet = true;
+        } else {
+            frageSpaeterBis = jetzt + FRAGE_SPAETER_MS;
+        }
+        return speichern(jetzt);
+    }
+
+    // ------------------------------------------------------------------ Anfragen (Telegram Ja/Nein)
+
+    /**
+     * Darf jetzt eine Vollzugriff-Anfrage gestellt werden? null = ja, sonst Grund {@code vollzugriff_aus} oder
+     * {@code ratenlimit} (Tagesgrenze). Zählt die Anfrage mit. Seit 0.1.43.36 keine Sperre mehr nach „Nein“.
+     */
     public synchronized String anfrageErlaubt(long jetzt) {
         laden();
         if (!schalter) return "vollzugriff_aus";
-        if (jetzt < gesperrtBis) return "gesperrt";
         while (!anfragen.isEmpty() && jetzt - anfragen.peekFirst() >= 86_400_000L) anfragen.pollFirst();
         if (anfragen.size() >= MAX_ANFRAGEN_TAG) return "ratenlimit";
         anfragen.addLast(jetzt);
         return null;
-    }
-
-    /** Falsche Zahl getippt: neue Vollzugriff-Anfragen {@link #SPERRE_MS} gesperrt. */
-    public synchronized void falscheZahl(long jetzt) {
-        laden();
-        gesperrtBis = jetzt + SPERRE_MS;
-        speichern(jetzt);
-    }
-
-    public synchronized long gesperrtBis() {
-        laden();
-        return gesperrtBis;
     }
 
     // ------------------------------------------------------------------ Laufzeit

@@ -591,15 +591,18 @@ public class TelegramNotifier {
     }
 
     /** 07.12.2026 Fern-Vollzugriff: Zahlenabgleich mit drei Zahl-Knöpfen (eine richtig) an den Besitzer-Chat. */
-    public static void notifyFernvollAnfrage(String ref, String[] zahlen) {
+    /** 0.1.43.36: „Jemand will dein Auto im Browser komplett steuern – bist du das?“ mit Herkunft + [Ja, ich] [Nein]. */
+    public static void notifyFernvollAnfrage(String ref, String[] herkunft, String uhrzeit) {
         criticalExecutor.execute(() -> {
             try {
                 JSONObject cmd = new JSONObject();
                 cmd.put("cmd", "notifyFernvollAnfrage");
                 cmd.put("ref", ref);
-                org.json.JSONArray z = new org.json.JSONArray();
-                for (String x : zahlen) z.put(x);
-                cmd.put("zahlen", z);
+                // nur feste Kennwörter aus GeraeteArt, nie der User-Agent selbst
+                cmd.put("art", herkunft != null && herkunft.length > 0 ? herkunft[0] : "unbekannt");
+                cmd.put("system", herkunft != null && herkunft.length > 1 ? herkunft[1] : "");
+                cmd.put("browser", herkunft != null && herkunft.length > 2 ? herkunft[2] : "");
+                cmd.put("zeit", uhrzeit == null ? "" : uhrzeit);
                 sendIpc(cmd, /*spoolOnDaemonDown=*/false);
             } catch (Exception e) {
                 Log.e(TAG, "notifyFernvollAnfrage IPC error", e);

@@ -18,6 +18,9 @@ import java.io.OutputStream;
  *       Vollzugriff, keine Web-Sitzung); AUS auch aus einer Vollzugriff-Sitzung. AUS beendet alle Sitzungen.</li>
  *   <li>{@code POST /api/fernvoll/widerrufen {sid}} bzw. {@code {alle:true}} – Login/Autobildschirm oder Vollzugriff.</li>
  *   <li>{@code POST /api/fernvoll/abmelden} – eigene Vollzugriff-Sitzung beenden, Cookie löschen.</li>
+ *   <li>0.1.43.36 {@code GET /api/fernvoll/frage} → {@code {zeigen}}: Einmal-Frage am Autobildschirm (nur direkt am
+ *       Auto, nur im Stand). {@code POST /api/fernvoll/frage {ja}}: „Ja“ schaltet ein, „Später“ fragt in 7 Tagen
+ *       wieder – nur direkt am Auto und im Stand.</li>
  * </ul>
  */
 public final class FernVollzugriffApiHandler {
@@ -30,6 +33,8 @@ public final class FernVollzugriffApiHandler {
     static final class Wer {
         final boolean vollerLogin, fernvoll, web;
         final String sid;
+        /** 0.1.43.36: direkt am Autobildschirm ({@link AuthMiddleware#isDirektAmAuto}) und Auto steht. */
+        boolean amAuto, imStand;
 
         Wer(boolean vollerLogin, boolean fernvoll, boolean web, String sid) {
             this.vollerLogin = vollerLogin;
@@ -39,8 +44,17 @@ public final class FernVollzugriffApiHandler {
         }
 
         static Wer jetzt() {
-            return new Wer(AuthMiddleware.isVollerLoginOhneBindung(), AuthMiddleware.isFernVollRequest(),
+            Wer w = new Wer(AuthMiddleware.isVollerLoginOhneBindung(), AuthMiddleware.isFernVollRequest(),
                     AuthMiddleware.isHandyWebRequest(), AuthMiddleware.requestFernVollSid());
+            w.amAuto = AuthMiddleware.isDirektAmAuto();
+            if (w.amAuto) {
+                try {
+                    w.imStand = at.greenchili.surfmate.byd.routing.DrivingSafetyGuard.getMovementBlockReason() == null;
+                } catch (Throwable e) {
+                    w.imStand = false;
+                }
+            }
+            return w;
         }
 
         boolean verwaltet() {
@@ -105,8 +119,6 @@ public final class FernVollzugriffApiHandler {
                     .put("voll", wer.fernvoll).put("darfEinschalten", wer.vollerLogin).put("darfVerwalten", wer.verwaltet());
             // Der Knopf „Vollzugriff anfragen“ (gesperrte Karten): nur sinnvoll, wenn Schalter an und Telegram da
             r.put("anfragbar", !wer.fernvoll && fv.schalter() && telegram);
-            long gesperrt = fv.gesperrtBis();
-            if (gesperrt > jetzt) r.put("gesperrtBis", gesperrt);
             if (wer.fernvoll) {
                 FernVollzugriff.Sitzung s = fv.sitzung(wer.sid);
                 if (s != null) r.put("ich", new JSONObject().put("weg", s.weg).put("seit", s.seit));
@@ -121,7 +133,22 @@ public final class FernVollzugriffApiHandler {
             }
             return new Antwort(200, r);
         }
+        if (p.equals(PRAEFIX + "frage") && "GET".equals(method)) {
+            // Einmal-Frage nur am Autobildschirm selbst und nur im Stand; überall sonst nie
+            return new Antwort(200, new JSONObject().put("ok", true)
+                    .put("zeigen", wer.amAuto && wer.imStand && fv.frageZeigen(jetzt)));
+        }
         if (!"POST".equals(method)) return null;
+        if (p.equals(PRAEFIX + "frage")) {
+            if (!wer.amAuto) return new Antwort(403, fehler("nur_am_auto"));
+            if (!wer.imStand) return new Antwort(409, fehler("nicht_waehrend_der_fahrt"));
+            boolean ja = req.optBoolean("ja", false);
+            boolean ok = fv.frageAntwort(ja, jetzt);
+            BefehlsLog.fernvoll(ja ? "schalter_an" : "frage_spaeter", null, null);
+            JSONObject r = new JSONObject().put("ok", true).put("schalter", fv.schalter());
+            if (!ok) r.put("grund", "nicht_gespeichert");
+            return new Antwort(200, r);
+        }
         if (p.equals(PRAEFIX + "schalter")) {
             boolean an = req.optBoolean("an", false);
             // Einschalten nur am Auto oder mit Zugangscode – nie aus der Ferne über Web-Sitzung oder Vollzugriff

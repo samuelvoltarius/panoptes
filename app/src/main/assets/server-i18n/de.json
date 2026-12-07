@@ -603,7 +603,7 @@
       "menu": "/menue – Alle Knöpfe auf einen Blick",
       "updates": "/updates – Panoptes und Launcher aktualisieren",
       "kopplungen": "/kopplungen – Gekoppelte Geräte zeigen und entfernen (Handy verloren)",
-      "vollzugriff": "/vollzugriff – Fern-Vollzugriff zeigen, beenden oder ausschalten",
+      "vollzugriff": "/vollzugriff – Zugriff vom Handy und PC zeigen, abmelden oder ausschalten",
       "bilder": "/bilder – Bilder und Videos an Telegram (`/bilder aus` schaltet ab)",
       "fehler": "/fehler – Fehlerbericht schicken, auch wenn die Anzeige hängt (`/fehler Karte hängt`)"
     },
@@ -1015,24 +1015,29 @@
       "abgelehnt": "❌ Anmeldung abgelehnt."
     },
     "fernvoll": {
-      "anfrage": "🔓 Fern-Vollzugriff angefragt.\nJemand möchte Panoptes aus der Ferne voll steuern (Updates, Netz, Kopplungen, Einstellungen).\n\nTippe die Zahl, die auf dem Bildschirm steht. Warst du das nicht: Ablehnen.",
-      "erlaubt": "✅ Fern-Vollzugriff erlaubt.",
-      "falsche_zahl": "⛔ Falsche Zahl – abgelehnt, neue Anfragen kurz gesperrt.",
-      "zahl_noetig": "Bitte die Zahl vom Bildschirm tippen."
+      "anfrage": "🔓 Jemand will dein Auto im Browser komplett steuern – bist du das?\n({0}, {1})",
+      "erlaubt": "✅ Erlaubt. Der Browser ist jetzt angemeldet.",
+      "knopf_ja": "✅ Ja, ich",
+      "knopf_nein": "⛔ Nein",
+      "abgelehnt": "⛔ Abgelehnt. Wenn du das nicht warst, ändere dein Telegram-Passwort.",
+      "art_handy": "Browser am Handy",
+      "art_tablet": "Browser am Tablet",
+      "art_pc": "Browser am PC",
+      "art_unbekannt": "Browser"
     },
     "vollzugriff": {
-      "status": "🔓 *Fern-Vollzugriff*",
-      "schalter_an": "Schalter „Fernvollzugriff erlauben“: 🟢 an",
-      "schalter_aus": "Schalter „Fernvollzugriff erlauben“: ⚪ aus",
-      "sitzungen": "Aktive Sitzungen: {0}",
+      "status": "🔓 *Voller Zugriff aus der Ferne*",
+      "schalter_an": "Vom Handy und PC aus steuern: 🟢 an",
+      "schalter_aus": "Vom Handy und PC aus steuern: ⚪ aus",
+      "sitzungen": "Angemeldete Geräte: {0}",
       "weg_telegram": "Telegram",
-      "weg_handy": "Besitzer-Handy",
-      "aus_ok": "✅ Fern-Vollzugriff ist jetzt aus. Beendete Sitzungen: {0}.",
-      "beendet_ok": "✅ Alle Vollzugriff-Sitzungen beendet: {0}. Der Schalter bleibt an.",
-      "failed": "⚠️ Den Fern-Vollzugriff konnte ich gerade nicht abfragen.",
-      "nur_auto": "Einschalten geht nur am Auto oder mit dem Zugangscode, hier nur Beenden und Ausschalten.",
-      "btn_beenden": "⏹ Sitzungen beenden",
-      "btn_aus": "⛔ Vollzugriff aus"
+      "weg_handy": "Panoptes-App",
+      "aus_ok": "✅ Voller Zugriff aus der Ferne ist jetzt aus. Abgemeldete Geräte: {0}.",
+      "beendet_ok": "✅ Alle Geräte abgemeldet: {0}. Es bleibt erlaubt.",
+      "failed": "⚠️ Das konnte ich gerade nicht abfragen.",
+      "nur_auto": "Einschalten geht nur am Autobildschirm. Hier kannst du nur abmelden und ausschalten.",
+      "btn_beenden": "⏹ Alle abmelden",
+      "btn_aus": "⛔ Ausschalten"
     },
     "cloud_uebergabe": {
       "anfrage": "☁️ *„{0}“ will deine BYD-Cloud-Anmeldung an Panoptes übergeben*\nPrüfzahl: *{1}*\n\nStimmt die Zahl mit der im Cockpit überein? Deine Zugangsdaten kommen verschlüsselt nur in dein Auto. Die Anfrage gilt 5 Minuten.",
@@ -3274,13 +3279,12 @@
     "sitz_teile_licht": "Nur Innenlicht"
   },
   "fernvoll": {
-    "nicht_mit_vollzugriff": "Das geht nicht mit Fern-Vollzugriff, nur am Auto oder mit dem Zugangscode.",
-    "geraet_name": "Telegram-Vollzugriff",
-    "aktiv_meldung": "Fern-Vollzugriff ist aktiv – Weg: {0}, Gerät: {1}. Er gilt bis zum Widerruf (Panoptes-Weboberfläche, Karte „Fernvollzugriff“). Sofort beenden: /vollzugriff aus",
-    "falsche_zahl_warnung": "Beim Fern-Vollzugriff wurde eine falsche Zahl getippt. Neue Anfragen sind {0} Minuten gesperrt. Warst du das nicht, schalte den Fernvollzugriff am Auto aus.",
+    "nicht_mit_vollzugriff": "Das geht nur direkt am Autobildschirm.",
+    "geraet_name": "Browser",
+    "aktiv_meldung": "Voller Zugriff aus der Ferne ist jetzt an – über {0}, Gerät: {1}. Es bleibt angemeldet, bis du es abmeldest (Seite „System“ in Panoptes). Sofort beenden: /vollzugriff aus",
     "weg": {
       "telegram": "Telegram",
-      "handy": "Besitzer-Handy"
+      "handy": "Panoptes-App"
     }
   }
 }

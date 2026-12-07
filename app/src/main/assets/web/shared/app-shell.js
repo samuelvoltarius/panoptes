@@ -255,16 +255,24 @@
         var SCHLOSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
             + 'stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/>'
             + '<path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        // 0.1.43.36 (Fern-Vollzugriff einfach): ein Satz und der Knopf „Vollzugriff holen“ – keine Fachwörter.
+        // Der Knopf ist ein Link zur Anmeldung; ist fernvoll.js da, öffnet er stattdessen „Vollzugriff holen“.
         function html(opt) {
             opt = opt || {};
-            var titel = tx('gesperrt.titel', 'Nur mit vollem Login');
-            var text = opt.text || tx('gesperrt.text', 'In dieser Sitzung ist das gesperrt. Melde dich mit dem Zugangscode des Autos an, dann siehst und änderst du es hier.');
-            var knopf = '<a class="btn btn-primary" href="' + esc(loginUrl()) + '">' + esc(tx('gesperrt.knopf', 'Mit Zugangscode anmelden')) + '</a>';
-            if (opt.klein) {
-                return SCHLOSS + '<p class="pn-gesperrt-text"><strong>' + esc(titel) + '.</strong> ' + esc(text) + '</p>' + knopf;
+            if (opt.json && opt.json.grund === 'nicht_mit_vollzugriff') {
+                return SCHLOSS + '<p class="pn-gesperrt-text">' + esc(tx('gesperrt.nur_am_auto', 'Das geht nur direkt am Autobildschirm.')) + '</p>';
             }
-            return SCHLOSS + '<p class="pn-gesperrt-titel">' + esc(titel) + '</p><p class="pn-gesperrt-text">' + esc(text) + '</p>' + knopf;
+            var text = opt.text || tx('gesperrt.text', 'Dafür brauchst du vollen Zugriff.');
+            var knopf = '<a class="btn btn-primary pn-gesperrt-holen" href="' + esc(loginUrl()) + '">' + esc(tx('gesperrt.knopf', 'Vollzugriff holen')) + '</a>';
+            return SCHLOSS + '<p class="pn-gesperrt-text">' + esc(text) + '</p>' + knopf;
         }
+        document.addEventListener('click', function (ev) {
+            var t = ev.target;
+            while (t && t !== document && !(t.className && String(t.className).indexOf('pn-gesperrt-holen') >= 0)) t = t.parentNode;
+            if (!t || t === document || !window.PanoptesFernvoll) return;
+            ev.preventDefault();
+            PanoptesFernvoll.holen();
+        });
         /**
          * Hinweis in {@code ziel} zeigen. opt.ersetzen: Inhalt von ziel ersetzen (sonst oben einfügen),
          * opt.klein: einzeilig, opt.text: eigener Satz, opt.json: 403-Antwort (für „Vollzugriff anfragen“). Mehrfacher Aufruf zeichnet denselben Hinweis neu.
@@ -297,9 +305,7 @@
             if (!ziel) return;
             var k = ziel.children || [];
             if (an) {
-                var hinweisEl = zeige(ziel, opt);
-                // 0.1.43.35: 403 nur_auto_oder_pin mit vollzugriff:true → Knopf „Vollzugriff anfragen“ (fernvoll.js)
-                if (window.PanoptesFernvoll && opt && opt.json && hinweisEl) PanoptesFernvoll.beiSperre(opt.json, hinweisEl);
+                zeige(ziel, opt);
                 for (var i = 0; i < k.length; i++) {
                     if (k[i].className && String(k[i].className).indexOf('pn-gesperrt') >= 0) continue;
                     if (!k[i].hasAttribute('data-pn-gesperrt-weg')) {
@@ -450,7 +456,7 @@
         // 07.12.2026 Fern-Vollzugriff: Band „Vollzugriff aktiv · Abmelden“ und Knopf „Vollzugriff anfragen“ (nicht am Login)
         if (!/login\.html$/.test(location.pathname)) {
             var fv = document.createElement('script');
-            fv.src = '../shared/fernvoll.js?v=1';
+            fv.src = '../shared/fernvoll.js?v=2';
             document.head.appendChild(fv);
         }
     })();
@@ -1609,11 +1615,13 @@
                 .then(function (t) {
                     // Web-Feinschliff 07.12.2026 (Befund B8): klar sagen, warum – und die Pille führt zur Anmeldung per Zugangscode
                     if (t && t.gesperrt) {
-                        setPill('pnPillTail', tr('shell.pill_tail_login', 'Fernzugang: nur mit vollem Login'), '');
+                        // 0.1.43.36: die Pille holt vollen Zugriff (fernvoll.js), sonst führt sie zur Anmeldung
+                        setPill('pnPillTail', tr('shell.pill_tail_login', 'Fernzugang: nur mit vollem Zugriff'), '');
                         var pill = document.getElementById('pnPillTail');
                         if (pill && window.PanoptesGesperrt) {
                             pill.setAttribute('href', PanoptesGesperrt.loginUrl());
-                            pill.setAttribute('title', tr('gesperrt.knopf', 'Mit Zugangscode anmelden'));
+                            pill.setAttribute('title', tr('gesperrt.knopf', 'Vollzugriff holen'));
+                            if (String(pill.className || '').indexOf('pn-gesperrt-holen') < 0) pill.className += ' pn-gesperrt-holen';
                         }
                     }
                     else if (t && t.success && t.online) setPill('pnPillTail', tr('shell.pill_tail_on', 'Fernzugang · verbunden'), 'aq');

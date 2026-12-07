@@ -48,8 +48,8 @@
   "v": "pn12"
  },
  "app-shell.js": {
-  "sha256": "5fdead36c7b27461ce3be3bde77de9dc79023da249acd42de1e27cc2e9aa635d",
-  "v": "pn46"
+  "sha256": "16ae1cfbda10a53d7bc9ede39f2056e1c474ae672dcc32b49953e060987e416b",
+  "v": "pn47"
  },
  "app-tabs.css": {
   "sha256": "c1c58a5a60677b6106d06ed00e9c8b4d5f6d4b12add55f44c8b9ce9508d08f98",
@@ -84,8 +84,8 @@
   "v": "av54"
  },
  "automations.js": {
-  "sha256": "5cdee62c7e1302aaec99d5cb563d30773d52d6048a1650e645b1128d3a5b0484",
-  "v": "av76"
+  "sha256": "fc3a3eefcb2fdafd8e5cf48c1bfd55c2101f0cc7d21f6e136818a0d0b194e3dc",
+  "v": "av77"
  },
  "backup-flow.js": {
   "sha256": "46fc5be33c98371822b0553449647ba6b4879895ba37fbab6e24fc1f070722a4",
@@ -200,8 +200,8 @@
   "v": "2"
  },
  "fernvoll.js": {
-  "sha256": "80cbe6c22da6dc3c92fbe9d48a3eb7a41bdbd7b1cca43ef303b23f4c56eaac51",
-  "v": "1"
+  "sha256": "3ba40a311975f78f59bf03c2e93effb18843212b2424dc88117dde5a3a83d0b4",
+  "v": "2"
  },
  "genai.js": {
   "sha256": "6e66c65f8a158f6d46572717c0c41a586d58ea28d0c3737ad6918f0ef1d970e4",

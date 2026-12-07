@@ -1,5 +1,6 @@
 package at.greenchili.surfmate.auth;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -106,17 +107,44 @@ public class FernVollzugriffTest {
     }
 
     @Test
-    public void anfrageTagesgrenzeUndSperreNachFalscherZahl() {
+    public void anfrageTagesgrenzeOhneSperre() {
         FernVollzugriff fv = new FernVollzugriff(new Mem());
+        assertEquals("vollzugriff_aus", fv.anfrageErlaubt(5L));
         fv.schalterSetzen(true, 1L);
         for (int i = 0; i < FernVollzugriff.MAX_ANFRAGEN_TAG; i++) assertNull(fv.anfrageErlaubt(10L + i));
         assertEquals("ratenlimit", fv.anfrageErlaubt(20L));
         long tag = 24L * 3600 * 1000;
-        assertNull(fv.anfrageErlaubt(tag + 20L));
-        fv.falscheZahl(tag + 30L);
-        assertEquals("gesperrt", fv.anfrageErlaubt(tag + 31L));
-        assertEquals("gesperrt", fv.anfrageErlaubt(tag + 30L + FernVollzugriff.SPERRE_MS - 1));
-        assertNull(fv.anfrageErlaubt(tag + 30L + FernVollzugriff.SPERRE_MS));
+        assertNull("am nächsten Tag wieder", fv.anfrageErlaubt(tag + 20L));
+    }
+
+    /** 0.1.43.36 Einmal-Frage am Autobildschirm: Ja schaltet ein und fragt nie wieder, Später nach 7 Tagen. */
+    @Test
+    public void einmalFrage() {
+        Mem m = new Mem();
+        FernVollzugriff fv = new FernVollzugriff(m);
+        assertTrue("ab Werk: fragen", fv.frageZeigen(1L));
+        assertFalse(fv.schalter());
+        assertTrue(fv.frageAntwort(false, 10L));
+        assertFalse("später: Schalter bleibt aus", fv.schalter());
+        assertFalse(fv.frageZeigen(11L));
+        assertFalse(fv.frageZeigen(10L + FernVollzugriff.FRAGE_SPAETER_MS - 1));
+        assertTrue("nach 7 Tagen wieder", fv.frageZeigen(10L + FernVollzugriff.FRAGE_SPAETER_MS));
+        // übersteht den Neustart
+        assertFalse(new FernVollzugriff(m).frageZeigen(12L));
+        assertTrue(fv.frageAntwort(true, 20L + FernVollzugriff.FRAGE_SPAETER_MS));
+        assertTrue("ja: eingeschaltet", fv.schalter());
+        assertFalse(fv.frageZeigen(Long.MAX_VALUE / 2));
+        fv.schalterSetzen(false, 30L + FernVollzugriff.FRAGE_SPAETER_MS);
+        assertFalse("nach Ja und späterem Aus nicht wieder fragen", fv.frageZeigen(Long.MAX_VALUE / 2));
+        assertFalse(new FernVollzugriff(m).frageZeigen(Long.MAX_VALUE / 2));
+    }
+
+    @Test
+    public void schalterImSystemZaehltAlsAntwort() {
+        FernVollzugriff fv = new FernVollzugriff(new Mem());
+        fv.schalterSetzen(true, 1L);
+        fv.schalterSetzen(false, 2L);
+        assertFalse(fv.frageZeigen(3L));
     }
 
     @Test
@@ -192,11 +220,11 @@ public class FernVollzugriffTest {
         assertNull(v.sid);
     }
 
-    // ------------------------------------------------------------------ Telegram-Zahlenabgleich
+    // ------------------------------------------------------------------ Telegram Ja/Nein mit Herkunft (0.1.43.36)
 
     private static final class Ausgabe implements TelegramAnmeldung.Ausgeber, TelegramAnmeldung.Melder {
-        int normal, voll, falsch;
-        String[] zahlen;
+        int normal, voll, abgelehnt;
+        String[] herkunft;
         final List<String> log = new ArrayList<>();
 
         public String[] ausstellen(long now) {
@@ -211,12 +239,12 @@ public class FernVollzugriffTest {
 
         public void neu(String ref, String pruefzahl, String absender) {}
 
-        public void neuVoll(String ref, String[] z, String absender) {
-            zahlen = z;
+        public void neuVoll(String ref, String[] h, String absender) {
+            herkunft = h;
         }
 
-        public void falscheZahl(String ref) {
-            falsch++;
+        public void abgelehntVoll(String ref) {
+            abgelehnt++;
         }
 
         public void protokoll(String zeile) {
@@ -231,21 +259,16 @@ public class FernVollzugriffTest {
     }
 
     @Test
-    public void vollzugriffNurMitRichtigerZahl() {
+    public void vollzugriffMitJaUndHerkunft() {
         Ausgabe a = new Ausgabe();
         TelegramAnmeldung t = new TelegramAnmeldung(a, a);
-        TelegramAnmeldung.Neu n = t.anfrage("1.2.3.4", 1L, true);
+        TelegramAnmeldung.Neu n = t.anfrage("x", 1L, true, new String[]{"pc", "Windows", "Chrome"});
         assertTrue(n.voll);
-        assertTrue(n.pruefzahl.matches("[1-9][0-9]"));
-        assertEquals(3, a.zahlen.length);
-        int treffer = 0;
-        for (String z : a.zahlen) if (z.equals(n.pruefzahl)) treffer++;
-        assertEquals("genau eine richtige Zahl", 1, treffer);
+        assertEquals("Herkunft geht an Telegram", "Windows", a.herkunft[1]);
         String r = ref(t, a);
-
-        assertEquals("bloßes Erlauben reicht nicht", TelegramAnmeldung.Entscheid.ZAHL_NOETIG, t.entscheiden(r, true, 2L));
+        assertTrue(t.istVoll(r));
         assertEquals(TelegramAnmeldung.Status.WARTET, t.abholen(n.abholId, 2L).status);
-        assertEquals(TelegramAnmeldung.Entscheid.OK, t.entscheidenZahl(r, n.pruefzahl, 3L));
+        assertEquals(TelegramAnmeldung.Entscheid.OK, t.entscheiden(r, true, 3L));
         TelegramAnmeldung.Abholung ab = t.abholen(n.abholId, 4L);
         assertTrue(ab.voll);
         assertEquals("jwt-voll", ab.jwt);
@@ -255,19 +278,46 @@ public class FernVollzugriffTest {
     }
 
     @Test
-    public void falscheZahlLehntAbUndMeldet() {
+    public void neinLehntAbOhneSperre() {
         Ausgabe a = new Ausgabe();
         TelegramAnmeldung t = new TelegramAnmeldung(a, a);
-        TelegramAnmeldung.Neu n = t.anfrage("1.2.3.4", 1L, true);
+        TelegramAnmeldung.Neu n = t.anfrage("x", 1L, true, null);
+        assertEquals("ohne User-Agent: unbekannt", GeraeteArt.UNBEKANNT, a.herkunft[0]);
         String r = ref(t, a);
-        String falsch = null;
-        for (String z : a.zahlen) if (!z.equals(n.pruefzahl)) falsch = z;
-        assertEquals(TelegramAnmeldung.Entscheid.FALSCHE_ZAHL, t.entscheidenZahl(r, falsch, 2L));
-        assertEquals(1, a.falsch);
+        assertEquals(TelegramAnmeldung.Entscheid.OK, t.entscheiden(r, false, 2L));
+        assertEquals(1, a.abgelehnt);
         assertEquals(TelegramAnmeldung.Status.ABGELEHNT, t.abholen(n.abholId, 3L).status);
-        assertEquals("kein zweiter Versuch", TelegramAnmeldung.Entscheid.SCHON_ENTSCHIEDEN,
-                t.entscheidenZahl(r, n.pruefzahl, 4L));
+        assertEquals("kein zweiter Versuch", TelegramAnmeldung.Entscheid.SCHON_ENTSCHIEDEN, t.entscheiden(r, true, 4L));
         assertEquals(0, a.voll);
+        // sofort neue Anfrage möglich (keine 15-Minuten-Sperre mehr)
+        assertNull(t.anfrage("y", 5L, true, null).grund);
+    }
+
+    @Test
+    public void anfrageVerfaelltNachZweiMinuten() {
+        Ausgabe a = new Ausgabe();
+        TelegramAnmeldung t = new TelegramAnmeldung(a, a);
+        TelegramAnmeldung.Neu n = t.anfrage("x", 1L, true, null);
+        assertEquals(2 * 60_000L, TelegramAnmeldung.GUELTIG_MS);
+        String r = ref(t, a);
+        assertEquals(TelegramAnmeldung.Entscheid.ABGELAUFEN, t.entscheiden(r, true, 1L + TelegramAnmeldung.GUELTIG_MS + 1));
+        assertNull(t.abholen(n.abholId, 2L + TelegramAnmeldung.GUELTIG_MS).jwt);
+    }
+
+    @Test
+    public void geraeteArtNurFesteWoerter() {
+        assertArrayEquals(new String[]{"pc", "Windows", "Chrome"}, GeraeteArt.aus(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"));
+        assertArrayEquals(new String[]{"handy", "Android", "Chrome"}, GeraeteArt.aus(
+                "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"));
+        assertArrayEquals(new String[]{"handy", "iPhone", "Safari"}, GeraeteArt.aus(
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"));
+        assertArrayEquals(new String[]{"pc", "Mac", "Firefox"}, GeraeteArt.aus(
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 14.5; rv:132.0) Gecko/20100101 Firefox/132.0"));
+        assertArrayEquals(new String[]{"pc", "Windows", "Edge"}, GeraeteArt.aus(
+                "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Edg/131.0"));
+        assertArrayEquals(new String[]{"unbekannt", "", ""}, GeraeteArt.aus("*boese* [x](y) 10.0.0.1"));
+        assertArrayEquals(new String[]{"unbekannt", "", ""}, GeraeteArt.aus(null));
     }
 
     @Test
@@ -277,7 +327,7 @@ public class FernVollzugriffTest {
         TelegramAnmeldung.Neu n = t.anfrage("1.2.3.4", 1L);
         assertFalse(n.voll);
         String r = ref(t, a);
-        assertEquals("Zahl gilt nur für Vollzugriff", TelegramAnmeldung.Entscheid.UNBEKANNT, t.entscheidenZahl(r, "42", 2L));
+        assertFalse(t.istVoll(r));
         assertEquals(TelegramAnmeldung.Entscheid.OK, t.entscheiden(r, true, 2L));
         TelegramAnmeldung.Abholung ab = t.abholen(n.abholId, 3L);
         assertFalse(ab.voll);

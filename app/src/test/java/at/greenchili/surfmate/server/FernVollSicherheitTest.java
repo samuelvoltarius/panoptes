@@ -133,6 +133,59 @@ public class FernVollSicherheitTest {
                 wer, f, k, true, 10L);
     }
 
+    private static FernVollzugriffApiHandler.Wer display(boolean imStand) {
+        FernVollzugriffApiHandler.Wer w = login();
+        w.amAuto = true;
+        w.imStand = imStand;
+        return w;
+    }
+
+    /** 0.1.43.36 Einmal-Frage: nur direkt am Autobildschirm und im Stand – nie aus der Ferne, nie während der Fahrt. */
+    @Test
+    public void einmalFrageNurAmAutoUndImStand() throws Exception {
+        FernVollzugriff f = fv();
+        Kopplungen k = kopplungen();
+        java.util.function.Function<FernVollzugriffApiHandler.Wer, Boolean> zeigen = w -> {
+            try {
+                return FernVollzugriffApiHandler.bearbeite("GET", "/api/fernvoll/frage", new JSONObject(), w, f, k, true, 10L)
+                        .json.getBoolean("zeigen");
+            } catch (Exception e) {
+                throw new AssertionError(e);
+            }
+        };
+        assertTrue(zeigen.apply(display(true)));
+        assertFalse("während der Fahrt nicht", zeigen.apply(display(false)));
+        assertFalse("Login aus der Ferne nicht", zeigen.apply(login()));
+        assertFalse(zeigen.apply(web()));
+        assertFalse(zeigen.apply(voll("x")));
+
+        // Antworten: nur am Auto und im Stand
+        for (FernVollzugriffApiHandler.Wer w : new FernVollzugriffApiHandler.Wer[]{login(), web(), voll("x")}) {
+            assertEquals(403, post("frage", "{\"ja\":true}", w, f, k).code);
+        }
+        assertEquals(409, post("frage", "{\"ja\":true}", display(false), f, k).code);
+        assertFalse("nichts eingeschaltet", f.schalter());
+
+        assertEquals(200, post("frage", "{\"ja\":false}", display(true), f, k).code);
+        assertFalse(f.schalter());
+        assertFalse("später: erst in 7 Tagen wieder", zeigen.apply(display(true)));
+
+        FernVollzugriff g = fv();
+        FernVollzugriffApiHandler.Antwort a = FernVollzugriffApiHandler.bearbeite("POST", "/api/fernvoll/frage",
+                new JSONObject("{\"ja\":true}"), display(true), g, k, true, 10L);
+        assertEquals(200, a.code);
+        assertTrue(a.json.getBoolean("schalter"));
+        assertTrue(g.schalter());
+    }
+
+    @Test
+    public void standOhneSperreFeld() throws Exception {
+        FernVollzugriff f = fv();
+        JSONObject st = FernVollzugriffApiHandler.bearbeite("GET", "/api/fernvoll/stand", new JSONObject(), web(), f,
+                kopplungen(), true, 10L).json;
+        assertFalse(st.has("gesperrtBis"));
+    }
+
     @Test
     public void schalterEinNurAmAutoOderMitZugangscode() throws Exception {
         FernVollzugriff f = fv();

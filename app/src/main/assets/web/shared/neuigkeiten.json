@@ -2070,6 +2070,40 @@
         "Maandrapport: „Totale kosten” is de som van de bekende delen; thuisladen zonder ingestelde prijs staat apart eronder. Bedragen in het gebruikelijke formaat, en waar voor de bewaker geen getal is, staat een uitleg met een link naar de gebeurtenissen.",
         "Beveiliging: „Shell-opdrachten toestaan” is alleen nog op het autoscherm of met de toegangscode te wijzigen, niet meer vanuit de beperkte websessie. Een websessie van de telefoon kreeg bij het vernieuwen meer rechten dan ze had; dat is opgelost. Alles in deze versie is met automatische tests gecontroleerd maar nog niet in een auto uitgeprobeerd."
       ]
+    },
+    {
+      "version": "0.1.43.36",
+      "versionCode": 120,
+      "de": [
+        "Dein Auto vom Handy und PC aus steuern ist jetzt einfacher. Ab Werk ist es aus. Der Autobildschirm fragt dich einmal: „Willst du dein Auto auch vom Handy und PC aus komplett steuern?“ Ein Tipp auf „Ja“ genügt, „Nein, später“ fragt in 7 Tagen wieder. Ausschalten kannst du es jederzeit auf der Seite System.",
+        "Im Browser: Wo dir etwas fehlt, steht „Dafür brauchst du vollen Zugriff.“ mit dem Knopf „Vollzugriff holen“. Dann tippst du in der Panoptes-App auf „Im Browser öffnen“ oder bestätigst die Nachricht in Telegram.",
+        "Telegram fragt jetzt einfach „Jemand will dein Auto im Browser komplett steuern – bist du das?“ mit Ja oder Nein und sagt dazu, von welchem Gerät die Anfrage kommt. Keine Zahlen mehr zum Abtippen.",
+        "Angemeldete Geräte siehst du auf der Seite System und meldest sie dort mit „Abmelden“ ab. Alles in dieser Version ist mit automatischen Tests geprüft, aber noch nicht in einem Auto ausprobiert."
+      ],
+      "en": [
+        "Controlling your car from your phone and PC is now simpler. It is off by default. The car screen asks you once: “Do you want to fully control your car from your phone and PC too?” One tap on “Yes” is enough; “No, later” asks again in 7 days. You can switch it off at any time on the System page.",
+        "In the browser: where something is missing, you see “You need full access for this.” with the button “Get full access”. Then tap “Open in browser” in the Panoptes app or confirm the message in Telegram.",
+        "Telegram now simply asks “Someone wants to fully control your car in a browser – is that you?” with Yes or No and tells you which device the request comes from. No more numbers to type.",
+        "You see signed-in devices on the System page and sign them out there with “Sign out”. Everything in this version has passed automated tests but has not been tried in a car yet."
+      ],
+      "fr": [
+        "Piloter votre voiture depuis votre téléphone et votre PC est désormais plus simple. C'est désactivé par défaut. L'écran de la voiture vous demande une fois : « Voulez-vous aussi piloter entièrement votre voiture depuis votre téléphone et votre PC ? » Un appui sur « Oui » suffit ; « Non, plus tard » redemande dans 7 jours. Vous pouvez le désactiver à tout moment sur la page Système.",
+        "Dans le navigateur : là où il vous manque quelque chose, vous voyez « Il vous faut l'accès complet pour cela. » avec le bouton « Obtenir l'accès complet ». Touchez alors « Ouvrir dans le navigateur » dans l'application Panoptes ou confirmez le message dans Telegram.",
+        "Telegram demande maintenant simplement « Quelqu'un veut piloter entièrement votre voiture dans un navigateur – est-ce vous ? » avec Oui ou Non et indique de quel appareil vient la demande. Plus de nombres à recopier.",
+        "Vous voyez les appareils connectés sur la page Système et les déconnectez là avec « Déconnecter ». Tout dans cette version a passé les tests automatiques mais n'a pas encore été essayé dans une voiture."
+      ],
+      "it": [
+        "Controllare l'auto da telefono e PC ora è più semplice. Di fabbrica è spento. Lo schermo dell'auto ti chiede una volta: «Vuoi controllare completamente la tua auto anche da telefono e PC?» Basta toccare «Sì»; «No, più tardi» chiede di nuovo tra 7 giorni. Puoi disattivarlo in qualsiasi momento nella pagina Sistema.",
+        "Nel browser: dove manca qualcosa, compare «Per questo ti serve l'accesso completo.» con il pulsante «Ottieni accesso completo». Poi tocca «Apri nel browser» nell'app Panoptes oppure conferma il messaggio in Telegram.",
+        "Telegram ora chiede semplicemente «Qualcuno vuole controllare completamente la tua auto in un browser – sei tu?» con Sì o No e indica da quale dispositivo arriva la richiesta. Niente più numeri da digitare.",
+        "I dispositivi connessi li vedi nella pagina Sistema e li disconnetti lì con «Disconnetti». Tutto in questa versione ha superato i test automatici ma non è ancora stato provato in un'auto."
+      ],
+      "nl": [
+        "Je auto bedienen vanaf je telefoon en pc is nu eenvoudiger. Standaard staat het uit. Het autoscherm vraagt je één keer: „Wil je je auto ook vanaf je telefoon en pc volledig bedienen?” Eén tik op „Ja” is genoeg; „Nee, later” vraagt het over 7 dagen opnieuw. Je kunt het altijd weer uitzetten op de pagina Systeem.",
+        "In de browser: waar iets ontbreekt, staat „Hiervoor heb je volledige toegang nodig.” met de knop „Volledige toegang krijgen”. Tik dan in de Panoptes-app op „Openen in browser” of bevestig het bericht in Telegram.",
+        "Telegram vraagt nu gewoon „Iemand wil je auto in een browser volledig bedienen – ben jij dat?” met Ja of Nee en zegt van welk apparaat het verzoek komt. Geen getallen meer om over te typen.",
+        "Aangemelde apparaten zie je op de pagina Systeem en meld je daar af met „Afmelden”. Alles in deze versie is met automatische tests gecontroleerd maar nog niet in een auto uitgeprobeerd."
+      ]
     }
   ]
 }

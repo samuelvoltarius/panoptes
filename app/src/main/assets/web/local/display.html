@@ -6,7 +6,7 @@
     <title data-i18n="shell.page_display">Display</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn46"></script>
+    <script src="../shared/app-shell.js?v=pn47"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         /* 0.1.38 „Apps & Display → Display“: alles, was das Display im Auto betrifft, auf einer Seite (REGEL 50+). */
@@ -418,7 +418,7 @@
                 var auswahl = document.getElementById('tachoAuswahl');
                 if (auswahl && auswahl.parentNode) auswahl.parentNode.insertBefore(platz, auswahl.nextSibling);
                 G.zeige(platz, { klein: true, text: (window.BYD && BYD.i18n && BYD.i18n.t && BYD.i18n.t('gesperrt.tacho_rest') !== 'gesperrt.tacho_rest' && BYD.i18n.t('gesperrt.tacho_rest'))
-                    || 'Größe, Abschnitte, Seiten und eigenes Design am Fahrerdisplay stellst du mit dem Zugangscode oder direkt am Auto ein.' });
+                    || 'Für Größe, Abschnitte, Seiten und eigenes Design am Fahrerdisplay brauchst du vollen Zugriff.' });
             });
         });
         probe('/api/display').then(function (zu) { if (zu) G.sperre(body('hintergrund'), true); });

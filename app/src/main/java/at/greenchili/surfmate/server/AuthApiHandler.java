@@ -510,26 +510,21 @@ public class AuthApiHandler {
                     }
 
                     @Override public String[] ausstellenVoll(long now) {
+                        // 0.1.43.36: Gerätename = grobe Herkunft des abholenden Browsers („Browser am PC, Windows, Chrome“)
                         return vollzugriffAusstellen(at.greenchili.surfmate.auth.Kopplungen.get().anlegen(
-                                Messages.get("fernvoll.geraet_name"), at.greenchili.surfmate.auth.Kopplungen.ART_WEB, now),
+                                geraetName(USER_AGENT.get()), at.greenchili.surfmate.auth.Kopplungen.ART_WEB, now),
                                 at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, true, now);
                     }
                 }, new at.greenchili.surfmate.auth.TelegramAnmeldung.Melder() {
-                    @Override public void neuVoll(String ref, String[] zahlen, String absender) {
+                    @Override public void neuVoll(String ref, String[] herkunft, String absender) {
                         try {
-                            at.greenchili.surfmate.telegram.TelegramNotifier.notifyFernvollAnfrage(ref, zahlen);
+                            at.greenchili.surfmate.telegram.TelegramNotifier.notifyFernvollAnfrage(ref, herkunft,
+                                    uhrzeit(System.currentTimeMillis()));
                         } catch (Throwable ignored) { }
                     }
 
-                    @Override public void falscheZahl(String ref) {
-                        long jetzt = System.currentTimeMillis();
-                        at.greenchili.surfmate.auth.FernVollzugriff.get().falscheZahl(jetzt);
-                        BefehlsLog.fernvoll("falsche_zahl", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
-                        try {
-                            at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage("⚠️ "
-                                    + Messages.get("fernvoll.falsche_zahl_warnung",
-                                    at.greenchili.surfmate.auth.FernVollzugriff.SPERRE_MS / 60_000L), "CRITICAL");
-                        } catch (Throwable ignored) { }
+                    @Override public void abgelehntVoll(String ref) {
+                        BefehlsLog.fernvoll("abgelehnt", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
                     }
 
                     @Override public void neu(String ref, String pruefzahl, String absender) {
@@ -574,6 +569,31 @@ public class AuthApiHandler {
         return new String[]{kid, jwt};
     }
 
+    /** 0.1.43.36: User-Agent der laufenden Anfrage (setzt HttpServer), nur für die grobe Herkunft in Telegram. */
+    private static final ThreadLocal<String> USER_AGENT = new ThreadLocal<>();
+
+    /** Gerätename für die Liste „Angemeldete Geräte“: nur feste Wörter aus dem User-Agent, sonst der alte Name. */
+    static String geraetName(String userAgent) {
+        String[] h = at.greenchili.surfmate.auth.GeraeteArt.aus(userAgent);
+        if (at.greenchili.surfmate.auth.GeraeteArt.UNBEKANNT.equals(h[0]) && h[1].isEmpty()) {
+            return Messages.get("fernvoll.geraet_name");
+        }
+        return at.greenchili.surfmate.telegram.FernvollHerkunft.text(h[0], h[1], h[2],
+                at.greenchili.surfmate.telegram.TelegramMessages::get);
+    }
+
+    static void setzeUserAgent(String ua) {
+        if (ua == null) USER_AGENT.remove();
+        else USER_AGENT.set(ua.length() > 600 ? ua.substring(0, 600) : ua);
+    }
+
+    /** Uhrzeit HH:mm in der Zeitzone des Autos (für „bist du das?“ in Telegram). */
+    static String uhrzeit(long ms) {
+        java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT);
+        f.setTimeZone(java.util.TimeZone.getDefault());
+        return f.format(new java.util.Date(ms));
+    }
+
     /** POST /auth/telegram/anfrage – ohne Login; nur wenn Telegram mit Besitzer eingerichtet ist. */
     private static boolean handleTelegramAnfrage(String body, OutputStream out, String identity) throws Exception {
         if (!at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.hasOwner()) {
@@ -586,16 +606,16 @@ public class AuthApiHandler {
         } catch (Exception ignored) { }
         long jetzt = System.currentTimeMillis();
         if (voll) {
-            // Schalter, Sperre nach falscher Zahl, Tagesgrenze (zählt mit)
+            // Schalter, Tagesgrenze (zählt mit); seit 0.1.43.36 keine Sperre nach „Nein“
             String g = at.greenchili.surfmate.auth.FernVollzugriff.get().anfrageErlaubt(jetzt);
             if (g != null) {
-                JSONObject a = new JSONObject().put("ok", false).put("grund", g);
-                if ("gesperrt".equals(g)) a.put("bis", at.greenchili.surfmate.auth.FernVollzugriff.get().gesperrtBis());
-                HttpResponse.sendJson(out, "vollzugriff_aus".equals(g) ? 409 : 429, a.toString());
+                HttpResponse.sendJson(out, "vollzugriff_aus".equals(g) ? 409 : 429,
+                        new JSONObject().put("ok", false).put("grund", g).toString());
                 return true;
             }
         }
-        at.greenchili.surfmate.auth.TelegramAnmeldung.Neu n = telegramAnmeldung().anfrage(identity, jetzt, voll);
+        at.greenchili.surfmate.auth.TelegramAnmeldung.Neu n = telegramAnmeldung().anfrage(identity, jetzt, voll,
+                voll ? at.greenchili.surfmate.auth.GeraeteArt.aus(USER_AGENT.get()) : null);
         if (n.grund == null && voll) BefehlsLog.fernvoll("anfrage", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
         if (n.grund != null) {
             HttpResponse.sendJson(out, "ratenlimit".equals(n.grund) ? 429 : 409,

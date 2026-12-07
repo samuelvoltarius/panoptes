@@ -551,7 +551,7 @@
       "menu": "/menue – All buttons at a glance",
       "updates": "/updates – Update Panoptes and the launcher",
       "kopplungen": "/kopplungen – Show and remove paired devices (lost phone)",
-      "vollzugriff": "/vollzugriff – Show, end or switch off full remote access",
+      "vollzugriff": "/vollzugriff – show, sign out or switch off control from phone and PC",
       "bilder": "/bilder – Pictures and videos to Telegram (`/bilder aus` turns them off)",
       "fehler": "/fehler – Send a bug report, even when the screen is frozen (`/fehler map frozen`)"
     },
@@ -1015,24 +1015,29 @@
       "abgelehnt": "❌ Sign-in declined."
     },
     "fernvoll": {
-      "anfrage": "🔓 Full remote access requested.\nSomeone wants to fully control Panoptes remotely (updates, network, pairings, settings).\n\nTap the number shown on the screen. If this was not you: Decline.",
-      "erlaubt": "✅ Full remote access allowed.",
-      "falsche_zahl": "⛔ Wrong number – declined, new requests briefly blocked.",
-      "zahl_noetig": "Please tap the number shown on the screen."
+      "anfrage": "🔓 Someone wants to fully control your car in a browser – is that you?\n({0}, {1})",
+      "erlaubt": "✅ Allowed. The browser is now signed in.",
+      "knopf_ja": "✅ Yes, me",
+      "knopf_nein": "⛔ No",
+      "abgelehnt": "⛔ Declined. If that was not you, change your Telegram password.",
+      "art_handy": "Browser on a phone",
+      "art_tablet": "Browser on a tablet",
+      "art_pc": "Browser on a PC",
+      "art_unbekannt": "Browser"
     },
     "vollzugriff": {
       "status": "🔓 *Full remote access*",
-      "schalter_an": "Switch “Allow full remote access”: 🟢 on",
-      "schalter_aus": "Switch “Allow full remote access”: ⚪ off",
-      "sitzungen": "Active sessions: {0}",
+      "schalter_an": "Control from phone and PC: 🟢 on",
+      "schalter_aus": "Control from phone and PC: ⚪ off",
+      "sitzungen": "Signed-in devices: {0}",
       "weg_telegram": "Telegram",
-      "weg_handy": "Owner phone",
-      "aus_ok": "✅ Full remote access is now off. Sessions ended: {0}.",
-      "beendet_ok": "✅ All full access sessions ended: {0}. The switch stays on.",
-      "failed": "⚠️ I could not check full remote access right now.",
-      "nur_auto": "Switching on only works at the car or with the access code; here you can only end and switch off.",
-      "btn_beenden": "⏹ End sessions",
-      "btn_aus": "⛔ Full access off"
+      "weg_handy": "Panoptes app",
+      "aus_ok": "✅ Full remote access is now off. Devices signed out: {0}.",
+      "beendet_ok": "✅ All devices signed out: {0}. It stays allowed.",
+      "failed": "⚠️ I could not check that right now.",
+      "nur_auto": "Switching on only works on the car screen. Here you can only sign out and switch off.",
+      "btn_beenden": "⏹ Sign out all",
+      "btn_aus": "⛔ Switch off"
     },
     "cloud_uebergabe": {
       "anfrage": "☁️ *“{0}” wants to hand your BYD cloud login to Panoptes*\nCheck number: *{1}*\n\nDoes it match the number in the cockpit? Your login goes encrypted to your car only. The request is valid for 5 minutes.",
@@ -3274,13 +3279,12 @@
     "sitz_teile_licht": "Ambient light only"
   },
   "fernvoll": {
-    "nicht_mit_vollzugriff": "Not possible with full remote access, only in the car or with the access code.",
-    "geraet_name": "Telegram full access",
-    "aktiv_meldung": "Full remote access is active – via: {0}, device: {1}. It stays valid until revoked (Panoptes web interface, card “Full remote access”). End it right away: /vollzugriff aus",
-    "falsche_zahl_warnung": "A wrong number was tapped for full remote access. New requests are blocked for {0} minutes. If this was not you, switch off full remote access in the car.",
+    "nicht_mit_vollzugriff": "This only works directly on the car screen.",
+    "geraet_name": "Browser",
+    "aktiv_meldung": "Full remote access is now on – via {0}, device: {1}. It stays signed in until you sign it out (page “System” in Panoptes). Stop it right away: /vollzugriff aus",
     "weg": {
       "telegram": "Telegram",
-      "handy": "Owner phone"
+      "handy": "Panoptes app"
     }
   }
 }

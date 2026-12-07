@@ -210,7 +210,7 @@ BYD.automations = {
             box.className = 'pn-shell-sperre';
             row.parentNode.insertBefore(box, row.nextSibling);
             PanoptesGesperrt.zeige(box, { klein: true, text: (BYD.i18n && BYD.i18n.t && BYD.i18n.t('gesperrt.shell') !== 'gesperrt.shell' && BYD.i18n.t('gesperrt.shell'))
-                || 'Diesen Sicherheitsschalter stellst du mit dem Zugangscode oder direkt am Auto um.' });
+                || 'Diesen Sicherheitsschalter stellst du direkt am Auto um.' });
         });
     },
 

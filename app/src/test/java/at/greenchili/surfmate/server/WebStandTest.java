@@ -25,7 +25,7 @@ public class WebStandTest {
     @Test
     public void zaehlerAusDenAusgeliefertenSeiten() {
         Map<String, String> z = WebStand.auslesen(new File(basis(), WEB));
-        assertEquals("pn46", z.get("app-shell.js"));   // 0.1.43.35: Web-Feinschliff (Hinweis „Nur mit vollem Login“) + lädt fernvoll.js (pn44 = Fernansicht ganzes Display im Menü)
+        assertEquals("pn47", z.get("app-shell.js"));   // 0.1.43.36: Fern-Vollzugriff einfach (Knopf „Vollzugriff holen“); 0.1.43.35: Web-Feinschliff (Hinweis „Nur mit vollem Login“) + lädt fernvoll.js (pn44 = Fernansicht ganzes Display im Menü)
         assertEquals("0.1.43.8 H3: @import aus styles.css", "pn12", z.get("app-shell.css"));
         assertEquals("14", z.get("theme.js"));
         assertEquals("aus theme.js geladen", "1", z.get("stil-launcher.css"));
