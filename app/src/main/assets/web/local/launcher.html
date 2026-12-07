@@ -6,8 +6,8 @@
     <title data-i18n="launcherlayout.titel">Launcher einrichten</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-shell.js?v=pn46"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         .ll-status { min-height:24px; margin:4px 0 12px; color:var(--text-muted); line-height:1.45; font-size:15px; }
         .ll-status.error { color:var(--status-error); }
@@ -433,6 +433,14 @@
 
     function laden() {
         Promise.all([anfrage(API), anfrage(API + '/apps')]).then(function (r) {
+            // Web-Feinschliff 07.12.2026 (Befund B1/B7): gesperrt → kein Satz mitten im leeren Raster und keine bedienbar wirkenden Karten
+            // darunter, sondern nur der Hinweis „Nur mit vollem Login“ mit Knopf zur Anmeldung per Zugangscode
+            if (r[0].status === 403 && window.PanoptesGesperrt) {
+                var b = r[0].body || {};
+                PanoptesGesperrt.sperre(document.querySelector('.page-body'), true,
+                    b.grund && b.grund !== 'nur_auto_oder_pin' && b.text ? { text: b.text, json: b } : { json: b });
+                return;
+            }
             if (r[0].status !== 200) { fehler(r[0]); if (r[0].status !== 403) zeige(t('laden_fehler', 'Der Aufbau konnte nicht geladen werden.'), 'error'); return; }
             apps = (r[1].body.apps || []).slice();
             apps.forEach(function (a) { namen[a.paket] = a.name; });

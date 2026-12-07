@@ -23,6 +23,11 @@ import java.util.Map;
  *       je Tag {@link #MAX_TAG} insgesamt.</li>
  *   <li>Entscheidung wirkt einmal. Nur im Speicher.</li>
  * </ul>
+ *
+ * <p>07.12.2026 Fern-Vollzugriff ({@code voll}, KONZEPT_BESITZER_VOLLZUGRIFF): die Seite zeigt eine zweistellige Zahl,
+ * Telegram bietet drei Zahl-Knöpfe. Nur die richtige Zahl erlaubt ({@link #entscheidenZahl}); ein bloßes „Erlauben“
+ * reicht nicht, eine falsche Zahl lehnt ab und meldet {@link Melder#falscheZahl}. Abgeholt wird dann über
+ * {@link Ausgeber#ausstellenVoll} eine Vollzugriff-Sitzung statt der Web-Sitzung.
  */
 public final class TelegramAnmeldung {
 
@@ -36,12 +41,17 @@ public final class TelegramAnmeldung {
 
     public enum Status { WARTET, ERLAUBT, ABGEHOLT, ABGELEHNT, ABGELAUFEN }
 
-    public enum Entscheid { OK, UNBEKANNT, SCHON_ENTSCHIEDEN, ABGELAUFEN }
+    public enum Entscheid { OK, UNBEKANNT, SCHON_ENTSCHIEDEN, ABGELAUFEN, ZAHL_NOETIG, FALSCHE_ZAHL }
 
     /** Erzeugt beim Abholen die Kopplung (Art web, nur Recht „web“) + Web-JWT. */
     public interface Ausgeber {
         /** @return {kid, jwt} oder null. */
         String[] ausstellen(long nowMs);
+
+        /** Vollzugriff: {kid, jwt} oder null (z. B. Schalter inzwischen aus). */
+        default String[] ausstellenVoll(long nowMs) {
+            return null;
+        }
     }
 
     /** Meldet neue Anfragen (Telegram) und schreibt das Protokoll (nur ref/Grund, nie Schlüssel). */
@@ -49,11 +59,19 @@ public final class TelegramAnmeldung {
         void neu(String ref, String pruefzahl, String absender);
 
         void protokoll(String zeile);
+
+        /** Vollzugriff-Anfrage: drei Zahl-Knöpfe (eine richtig) an den Besitzer-Chat. */
+        default void neuVoll(String ref, String[] zahlen, String absender) {}
+
+        /** Falsche Zahl getippt (Sperre + Warnung macht der Aufrufer). */
+        default void falscheZahl(String ref) {}
     }
 
     static final class Anfrage {
         final String abholId, ref, pruefzahl;
         final long angelegt;
+        boolean voll;
+        String[] zahlen;
         Status status = Status.WARTET;
         long entschieden;
 
@@ -69,6 +87,7 @@ public final class TelegramAnmeldung {
     public static final class Neu {
         public final String abholId, pruefzahl, grund;
         public final long gueltigBis;
+        public boolean voll;
 
         Neu(String abholId, String pruefzahl, String grund, long gueltigBis) {
             this.abholId = abholId;
@@ -82,6 +101,7 @@ public final class TelegramAnmeldung {
     public static final class Abholung {
         public final Status status;   // null = unbekannt
         public String jwt;
+        public boolean voll;
 
         Abholung(Status s) {
             status = s;
@@ -101,6 +121,14 @@ public final class TelegramAnmeldung {
 
     /** POST /auth/telegram/anfrage (ohne Login). */
     public Neu anfrage(String absender, long now) {
+        return anfrage(absender, now, false);
+    }
+
+    /**
+     * Wie oben; {@code voll} = Vollzugriff mit Zahlenabgleich. Ob Vollzugriff überhaupt erlaubt ist (Schalter, Sperre,
+     * Tagesgrenze), prüft der Aufrufer vorher ({@code FernVollzugriff.anfrageErlaubt}).
+     */
+    public Neu anfrage(String absender, long now, boolean voll) {
         Anfrage a;
         synchronized (this) {
             aufraeumen(now);
@@ -112,23 +140,86 @@ public final class TelegramAnmeldung {
             if (offen() >= MAX_OFFEN) return new Neu(null, null, "zu_viele_offen", 0);
             q.addLast(now);
             jeTag.addLast(now);
-            a = new Anfrage(id(32), hex(8), String.format(java.util.Locale.ROOT, "%04d", ZUFALL.nextInt(10_000)), now);
+            if (voll) {
+                String[] z = dreiZahlen();
+                a = new Anfrage(id(32), hex(8), z[0], now);
+                a.voll = true;
+                // gemischt: die richtige steht nicht immer vorne
+                a.zahlen = mischen(z);
+            } else {
+                a = new Anfrage(id(32), hex(8), String.format(java.util.Locale.ROOT, "%04d", ZUFALL.nextInt(10_000)), now);
+            }
             anfragen.put(a.abholId, a);
         }
-        melder.protokoll("telegram-anmeldung " + a.ref + " anfrage");
-        melder.neu(a.ref, a.pruefzahl, absender);
-        return new Neu(a.abholId, a.pruefzahl, null, now + GUELTIG_MS);
+        melder.protokoll("telegram-anmeldung " + a.ref + (a.voll ? " anfrage_voll" : " anfrage"));
+        if (a.voll) melder.neuVoll(a.ref, a.zahlen.clone(), absender);
+        else melder.neu(a.ref, a.pruefzahl, absender);
+        Neu n = new Neu(a.abholId, a.pruefzahl, null, now + GUELTIG_MS);
+        n.voll = a.voll;
+        return n;
+    }
+
+    /** Drei verschiedene zweistellige Zahlen 10–99; [0] ist die richtige. */
+    static String[] dreiZahlen() {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        while (l.size() < 3) {
+            int x = 10 + ZUFALL.nextInt(90);
+            if (!l.contains(x)) l.add(x);
+        }
+        return new String[]{String.valueOf(l.get(0)), String.valueOf(l.get(1)), String.valueOf(l.get(2))};
+    }
+
+    private static String[] mischen(String[] z) {
+        String[] m = z.clone();
+        for (int i = m.length - 1; i > 0; i--) {
+            int j = ZUFALL.nextInt(i + 1);
+            String t = m[i];
+            m[i] = m[j];
+            m[j] = t;
+        }
+        return m;
+    }
+
+    /**
+     * Vollzugriff: Telegram-Knopf mit Zahl. Richtig → erlaubt; falsch → abgelehnt + {@link Melder#falscheZahl}.
+     * Für normale Anfragen gilt die Zahl nicht ({@link Entscheid#UNBEKANNT}).
+     */
+    public Entscheid entscheidenZahl(String ref, String zahl, long now) {
+        boolean richtig;
+        synchronized (this) {
+            aufraeumen(now);
+            Anfrage a = finde(ref);
+            if (a == null || !a.voll) return Entscheid.UNBEKANNT;
+            if (a.status == Status.ABGELAUFEN) return Entscheid.ABGELAUFEN;
+            if (a.status != Status.WARTET) return Entscheid.SCHON_ENTSCHIEDEN;
+            richtig = zahl != null && zahl.equals(a.pruefzahl);
+            a.status = richtig ? Status.ERLAUBT : Status.ABGELEHNT;
+            a.entschieden = now;
+        }
+        melder.protokoll("telegram-anmeldung " + ref + (richtig ? " erlaubt_voll" : " falsche_zahl"));
+        if (!richtig) {
+            melder.falscheZahl(ref);
+            return Entscheid.FALSCHE_ZAHL;
+        }
+        return Entscheid.OK;
+    }
+
+    private Anfrage finde(String ref) {
+        Anfrage a = null;
+        for (Anfrage x : anfragen.values()) if (ref != null && ref.equals(x.ref)) a = x;
+        return a;
     }
 
     /** Erlauben/Ablehnen über {@code ref} (Telegram-Besitzer oder Panoptes-Web mit vollem Login). */
     public Entscheid entscheiden(String ref, boolean erlauben, long now) {
         synchronized (this) {
             aufraeumen(now);
-            Anfrage a = null;
-            for (Anfrage x : anfragen.values()) if (ref != null && ref.equals(x.ref)) a = x;
+            Anfrage a = finde(ref);
             if (a == null) return Entscheid.UNBEKANNT;
             if (a.status == Status.ABGELAUFEN) return Entscheid.ABGELAUFEN;
             if (a.status != Status.WARTET) return Entscheid.SCHON_ENTSCHIEDEN;
+            // Vollzugriff nur mit der richtigen Zahl; Ablehnen geht immer
+            if (a.voll && erlauben) return Entscheid.ZAHL_NOETIG;
             a.status = erlauben ? Status.ERLAUBT : Status.ABGELEHNT;
             a.entschieden = now;
         }
@@ -146,7 +237,7 @@ public final class TelegramAnmeldung {
             if (a.status != Status.ERLAUBT) return new Abholung(a.status);
             a.status = Status.ABGEHOLT;   // einmal – auch wenn das Ausstellen scheitert
         }
-        String[] r = ausgeber.ausstellen(now);
+        String[] r = a.voll ? ausgeber.ausstellenVoll(now) : ausgeber.ausstellen(now);
         if (r == null) {
             melder.protokoll("telegram-anmeldung " + a.ref + " ausstellen_fehlgeschlagen");
             return new Abholung(Status.ABGELAUFEN);
@@ -154,6 +245,7 @@ public final class TelegramAnmeldung {
         melder.protokoll("telegram-anmeldung " + a.ref + " abgeholt kopplung=" + r[0]);
         Abholung ab = new Abholung(Status.ERLAUBT);
         ab.jwt = r[1];
+        ab.voll = a.voll;
         return ab;
     }
 

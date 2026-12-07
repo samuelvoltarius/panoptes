@@ -408,6 +408,11 @@ public final class AutomationApiHandler {
         return true;
     }
 
+    /** Web-Feinschliff 07.12.2026: Shell-Schalter nur am Display oder mit vollem Login (nicht Web-Sitzung, nicht Kopplung). */
+    static boolean shellSchalterGesperrt(boolean handyWeb, boolean extern) {
+        return handyWeb || extern;
+    }
+
     /** POST a partial automation-wide settings update. */
     private static boolean saveSettings(String body, OutputStream out) throws Exception {
         if (body == null || body.isBlank()) { HttpResponse.sendJsonError(out, "Empty request body"); return true; }
@@ -450,6 +455,12 @@ public final class AutomationApiHandler {
             }
         }
 
+        // Web-Feinschliff 07.12.2026 (Befund B6): „Shell-Befehle erlauben“ ist ein Sicherheitsschalter. Die
+        // eingeschränkte Web-Sitzung (handyweb) und gekoppelte Geräte schalten ihn nie, nur das Display oder der volle Login.
+        if (allowShell != null && shellSchalterGesperrt(AuthMiddleware.isHandyWebRequest(), AuthMiddleware.isExternRequest())) {
+            WebHandyGuard.sendeGesperrt(out, "/api/automations/settings");
+            return true;
+        }
         if (allowShell == null && safetyUpdate == null) {
             HttpResponse.sendJsonError(out, "No supported automation settings supplied");
             return true;

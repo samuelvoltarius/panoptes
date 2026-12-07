@@ -10,7 +10,8 @@
  *   - Steht auf einer Seite nur EIN sichtbarer Abschnitt, ist er offen (nichts zum Aufklappen suchen).
  *   - Sprungziel (`seite.html#id`, auch ein Element IN einem Abschnitt) und die Einstellungs-Suche öffnen den
  *     passenden Abschnitt von selbst und scrollen hin.
- *   - Kein Merken über Seitenwechsel: jede Seite startet aufgeräumt (eingeklappt).
+ *   - Kein Merken über Seitenwechsel: jede Seite startet aufgeräumt. Web-Feinschliff 07.12.2026: der wichtigste Abschnitt
+ *     (`data-collapse-wichtig`, sonst der erste sichtbare) ist dabei offen.
  *
  * Ausnahmen je Karte: `data-collapse="off"` (nie einklappen), `data-collapse-default="open"` (startet offen).
  * Schnittstelle (auch für Handy-App/Cockpit-Weboberflächen, siehe EINKLAPPEN_MUSTER.md):
@@ -120,6 +121,25 @@
         if (sicht.length === 1 && sicht[0].classList.contains('is-collapsed')) setze(sicht[0], false, false);
     }
 
+    /**
+     * Web-Feinschliff 07.12.2026 (Befund C): Ist auf der Seite (bzw. im offenen Reiter) kein Abschnitt offen, geht der wichtigste auf:
+     * der mit `data-collapse-wichtig`, sonst der erste sichtbare. So steht nie eine Seite aus lauter geschlossenen
+     * Kopfzeilen da. Weiter gilt: höchstens einer offen.
+     */
+    var vonHand = false;
+    function wichtigsterOffen() {
+        if (vonHand) return;
+        var sicht = [], wichtig = null;
+        for (var i = 0; i < karten.length; i++) {
+            if (!sichtbar(karten[i])) continue;
+            if (!karten[i].classList.contains('is-collapsed')) return;
+            sicht.push(karten[i]);
+            if (!wichtig && karten[i].hasAttribute('data-collapse-wichtig')) wichtig = karten[i];
+        }
+        var ziel = wichtig || sicht[0];
+        if (ziel) setze(ziel, false, false);
+    }
+
     function zielAusAdresse() {
         var id = (window.location.hash || '').replace(/^#/, '').split('=')[0];
         if (id) oeffne(id, { ohneAnimation: true });
@@ -134,8 +154,17 @@
         neu();
         zielAusAdresse();
         // Seiten blenden Karten oft erst nach dem Laden ein (Kern-Antwort): dann noch einmal prüfen
-        setTimeout(function () { neu(); einzigeOffen(); }, 800);
-        setTimeout(function () { neu(); einzigeOffen(); }, 2500);
+        setTimeout(function () { neu(); einzigeOffen(); wichtigsterOffen(); }, 800);
+        setTimeout(function () { neu(); einzigeOffen(); wichtigsterOffen(); }, 2500);
+        // Wer selbst zuklappt, bekommt nichts mehr aufgeklappt; ein neuer Reiter startet wieder mit dem wichtigsten
+        document.addEventListener('click', function (ev) {
+            var t = ev.target;
+            while (t && t !== document) { if (t.classList && t.classList.contains('card-header-collapsible')) { vonHand = true; return; } t = t.parentNode; }
+        }, true);
+        document.addEventListener('ot-tabs:active-changed', function () {
+            vonHand = false;
+            setTimeout(function () { neu(); wichtigsterOffen(); }, 60);
+        });
         window.addEventListener('hashchange', zielAusAdresse);
         document.addEventListener('app-shell:ready', neu);
     }

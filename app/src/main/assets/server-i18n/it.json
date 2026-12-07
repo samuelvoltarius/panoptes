@@ -557,6 +557,7 @@
       "menu": "/menue – Tutti i pulsanti a colpo d’occhio",
       "updates": "/updates – Aggiornare Panoptes e il launcher",
       "kopplungen": "/kopplungen – Mostra e rimuovi i dispositivi associati (telefono perso)",
+      "vollzugriff": "/vollzugriff – Mostra, termina o disattiva l'accesso completo da remoto",
       "bilder": "/bilder – Foto e video a Telegram (`/bilder aus` disattiva)",
       "fehler": "/fehler – Invia una segnalazione di errore, anche se lo schermo è bloccato (`/fehler mappa bloccata`)"
     },
@@ -1018,6 +1019,26 @@
       "anfrage": "🔑 Un browser vuole accedere a Panoptes.\nNumero di controllo: {0}\nConsenti solo se sul tuo schermo c’è lo stesso numero. Questo accesso non può sbloccare né modificare le impostazioni di sicurezza.",
       "erlaubt": "✅ Accesso consentito.",
       "abgelehnt": "❌ Accesso rifiutato."
+    },
+    "fernvoll": {
+      "anfrage": "🔓 Richiesto accesso completo da remoto.\nQualcuno vuole controllare completamente Panoptes da remoto (aggiornamenti, rete, abbinamenti, impostazioni).\n\nTocca il numero mostrato sullo schermo. Se non sei stato tu: Rifiuta.",
+      "erlaubt": "✅ Accesso completo da remoto consentito.",
+      "falsche_zahl": "⛔ Numero sbagliato – rifiutato, nuove richieste bloccate per poco.",
+      "zahl_noetig": "Tocca il numero mostrato sullo schermo."
+    },
+    "vollzugriff": {
+      "status": "🔓 *Accesso completo da remoto*",
+      "schalter_an": "Interruttore “Consenti accesso completo da remoto”: 🟢 attivo",
+      "schalter_aus": "Interruttore “Consenti accesso completo da remoto”: ⚪ spento",
+      "sitzungen": "Sessioni attive: {0}",
+      "weg_telegram": "Telegram",
+      "weg_handy": "Telefono del proprietario",
+      "aus_ok": "✅ L'accesso completo da remoto ora è spento. Sessioni terminate: {0}.",
+      "beendet_ok": "✅ Tutte le sessioni di accesso completo terminate: {0}. L'interruttore resta attivo.",
+      "failed": "⚠️ Non riesco a verificare l'accesso completo da remoto in questo momento.",
+      "nur_auto": "Si attiva solo in auto o con il codice di accesso; qui solo terminare e spegnere.",
+      "btn_beenden": "⏹ Termina sessioni",
+      "btn_aus": "⛔ Accesso completo spento"
     },
     "cloud_uebergabe": {
       "anfrage": "☁️ *“{0}” vuole passare a Panoptes il tuo accesso al cloud BYD*\nNumero di controllo: *{1}*\n\nIl numero corrisponde a quello nel cockpit? I tuoi dati arrivano cifrati solo nella tua auto. La richiesta vale 5 minuti.",
@@ -3257,5 +3278,15 @@
     "sitz_teile_sitz_lenkrad": "Sedile e volante",
     "sitz_teile_spiegel_lenkrad": "Specchietti e volante",
     "sitz_teile_licht": "Solo luce ambiente"
+  },
+  "fernvoll": {
+    "nicht_mit_vollzugriff": "Non possibile con l'accesso completo da remoto, solo in auto o con il codice di accesso.",
+    "geraet_name": "Accesso completo Telegram",
+    "aktiv_meldung": "L'accesso completo da remoto è attivo – tramite: {0}, dispositivo: {1}. Vale fino alla revoca (interfaccia web Panoptes, scheda “Accesso completo da remoto”). Per terminarlo subito: /vollzugriff aus",
+    "falsche_zahl_warnung": "È stato toccato un numero sbagliato per l'accesso completo da remoto. Le nuove richieste sono bloccate per {0} minuti. Se non sei stato tu, disattiva l'accesso completo da remoto in auto.",
+    "weg": {
+      "telegram": "Telegram",
+      "handy": "Telefono del proprietario"
+    }
   }
 }

@@ -32,10 +32,13 @@ public final class WebSitzung {
     private static final class Offen {
         final String kid;
         final long bis;
+        /** 07.12.2026: Einmal-Code für den Fern-Vollzugriff des Besitzer-Handys (signiert, {@code FernVollzugriff}). */
+        final boolean voll;
 
-        Offen(String kid, long bis) {
+        Offen(String kid, long bis, boolean voll) {
             this.kid = kid;
             this.bis = bis;
+            this.voll = voll;
         }
     }
 
@@ -44,6 +47,11 @@ public final class WebSitzung {
 
     /** Neuer Einmal-Code für die Kopplung; null bei Ratenlimit. */
     public synchronized String erzeugen(String kid, long jetzt) {
+        return erzeugen(kid, jetzt, false);
+    }
+
+    /** Wie oben; {@code voll} = Code für eine Vollzugriff-Sitzung (der Aufrufer hat Besitzer + Signatur geprüft). */
+    public synchronized String erzeugen(String kid, long jetzt, boolean voll) {
         if (kid == null || kid.isEmpty()) return null;
         long[] z = zaehler.get(kid);
         if (z == null || jetzt - z[0] >= 60_000L) {
@@ -57,16 +65,22 @@ public final class WebSitzung {
         byte[] b = new byte[32];
         ZUFALL.nextBytes(b);
         String code = Base64.getUrlEncoder().withoutPadding().encodeToString(b);
-        offen.put(code, new Offen(kid, jetzt + GUELTIG_CODE_MS));
+        offen.put(code, new Offen(kid, jetzt + GUELTIG_CODE_MS, voll));
         return code;
     }
 
     /** Einlösen: Kopplungs-id genau einmal, solange gültig; sonst null. */
     public synchronized String einloesen(String code, long jetzt) {
+        String[] e = einloesenMitArt(code, jetzt);
+        return e == null ? null : e[0];
+    }
+
+    /** Einlösen: {kid, "voll"|"web"} genau einmal, solange gültig; sonst null. */
+    public synchronized String[] einloesenMitArt(String code, long jetzt) {
         if (code == null || code.length() != 43) return null;
         Offen o = offen.remove(code);
         if (o == null || jetzt > o.bis) return null;
-        return o.kid;
+        return new String[]{o.kid, o.voll ? "voll" : "web"};
     }
 
     /** Offene Codes einer Kopplung verwerfen (Widerruf). */

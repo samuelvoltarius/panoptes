@@ -718,6 +718,10 @@
     "invalid_code": "Ce code ne correspond pas",
     "connection_retry": "Connexion impossible. Veuillez réessayer.",
     "telegram_btn": "Se connecter via Telegram",
+    "telegram_voll_btn": "Via Telegram avec accès complet",
+    "telegram_voll_aus": "L'accès complet à distance est désactivé dans la voiture. Activation uniquement sur l'écran de la voiture ou avec le code d'accès.",
+    "telegram_voll_gesperrt": "Après un mauvais nombre, l'accès complet est bloqué pendant un court moment.",
+    "telegram_voll_warte": "Touchez exactement ce nombre dans Telegram. Un mauvais nombre refuse et bloque brièvement. L'accès complet reste valable jusqu'à ce que vous le révoquiez.",
     "telegram_pruefzahl": "Code de contrôle dans Telegram",
     "telegram_warte": "Comparez le nombre et touchez « Autoriser » dans Telegram. Cette connexion ne peut pas déverrouiller ni modifier les réglages de sécurité.",
     "telegram_kein": "Telegram n’est pas configuré dans la voiture. Connectez-vous avec le code d’accès.",
@@ -5086,6 +5090,7 @@
     "kwh_akku_saeule": "Batterie {a} · borne {s} kWh"
   },
   "shell": {
+    "pill_tail_login": "Accès à distance : uniquement avec connexion complète",
     "greet_night": "Bonne nuit",
     "greet_morning": "Bonjour",
     "greet_day": "Bon après-midi",
@@ -6277,6 +6282,11 @@
     "about_title": "Nouveautés"
   },
   "report": {
+    "cost_without_home": "sans domicile (aucun prix enregistré)",
+    "cost_without_away": "sans trajets (aucun prix enregistré)",
+    "guard_not_counted": "Le rapport mensuel ne compte pas encore les événements de surveillance. La barre en haut indique si la surveillance est active.",
+    "guard_events_link": "Voir les événements",
+    "fail_retry": "Nouvel essai automatique dans un instant.",
     "title": "Bilan mensuel",
     "print": "Imprimer / PDF",
     "note": "Tout est calculé dans la voiture. Le bilan reste chez vous. Les valeurs que votre voiture ne fournit pas s'affichent comme « non disponible ».",
@@ -7512,6 +7522,7 @@
     "w_display": "Écran de la voiture",
     "w_installer": "Installateur (application mobile via ADB)",
     "w_login": "Navigateur connecté",
+    "w_voll": "Accès complet",
     "w_telegram": "Telegram",
     "w_ha": "Home Assistant",
     "w_automation": "Automatisme",
@@ -8600,5 +8611,49 @@
     "m_geschuetzt": "protégé",
     "m_kein_clip": "aucun enregistrement à ce moment",
     "m_wartet": "enregistrement en cours …"
+  },
+  "gesperrt": {
+    "titel": "Uniquement avec connexion complète",
+    "text": "C’est verrouillé dans cette session. Connecte-toi avec le code d’accès de la voiture pour le voir et le modifier ici.",
+    "knopf": "Se connecter avec le code d’accès",
+    "badge": "verrouillé",
+    "tacho_rest": "La taille, les sections, les pages et ton propre design de l’écran conducteur se règlent avec le code d’accès ou directement dans la voiture.",
+    "shell": "Ce commutateur de sécurité se change uniquement avec le code d’accès ou directement dans la voiture."
+  },
+  "langsam": {
+    "text": "Connexion lente – recharger",
+    "auto": "nouvel essai dans {n} s",
+    "knopf": "Recharger"
+  },
+  "fernvoll": {
+    "titel": "Accès complet à distance",
+    "anfrage_titel": "Demander l'accès complet",
+    "abbrechen": "Annuler",
+    "frage_laeuft": "Envoi de la demande …",
+    "aus_text": "L'accès complet à distance est désactivé. Il ne peut être activé que dans la voiture ou avec le code d'accès.",
+    "kein_telegram": "Telegram n'est pas configuré dans la voiture.",
+    "gesperrt": "Après un mauvais nombre, les demandes sont bloquées pendant un court moment.",
+    "limit": "Trop de demandes. Réessayez plus tard.",
+    "fehler": "Cela n'a pas fonctionné. Réessayez.",
+    "zahl_text": "Touchez exactement ce nombre dans Telegram. Un mauvais nombre refuse et bloque brièvement.",
+    "erlaubt": "Accès complet actif. La page se recharge.",
+    "abgelehnt": "Refusé.",
+    "abgelaufen": "La demande a expiré. Veuillez la renouveler.",
+    "anfragen": "Demander l'accès complet",
+    "abmelden": "Se déconnecter",
+    "band": "Accès complet à distance actif",
+    "nicht_verfuegbar": "Seulement dans la voiture ou une fois connecté.",
+    "erklaerung": "Vous permet de tout faire à distance, comme avec le code d'accès : via Telegram avec vérification du nombre ou depuis le téléphone du propriétaire avec l'empreinte digitale. Valable jusqu'à révocation. Restent interdits : la sauvegarde, la configuration de Telegram et tout ce qui ne fonctionne que sur l'écran de la voiture.",
+    "schalter": "Autoriser l'accès complet à distance",
+    "aus_frage": "La désactivation met fin à toutes les sessions d'accès complet, y compris celle-ci. Continuer ?",
+    "nur_am_auto": "Activation uniquement sur l'écran de la voiture ou avec le code d'accès.",
+    "gesperrt_bis": "Bloqué après un mauvais nombre jusqu'à {zeit}.",
+    "sitzungen": "Sessions actives",
+    "keine": "Aucune.",
+    "diese": "cette session",
+    "seit": "depuis {seit}, dernière utilisation {zuletzt}",
+    "widerrufen": "Révoquer",
+    "weg_handy": "Téléphone du propriétaire",
+    "weg_telegram": "Telegram"
   }
 }

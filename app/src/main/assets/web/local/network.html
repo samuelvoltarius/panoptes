@@ -6,7 +6,7 @@
     <title data-i18n="app.network_title">Netz – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
+    <script src="../shared/app-shell.js?v=pn46"></script>
     <!--
       Bottom-tab manifest for Network & Hotspot — three task-based tabs:
         Hotspot — master switch, live state, network name / password
@@ -22,8 +22,8 @@
             { id: 'limits',  label: 'Limits',  i18n: 'network.tab_limits',  svg: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' }
         ];
     </script>
-    <script src="../shared/app-tabs.js"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-tabs.js?v=2"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         .hs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .hs-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
@@ -283,7 +283,7 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/network.js?v=4"></script>
+    <script src="../shared/network.js?v=5"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

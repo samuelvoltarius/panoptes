@@ -718,6 +718,10 @@
     "invalid_code": "Der Zugangscode stimmt nicht",
     "connection_retry": "Verbindung fehlgeschlagen. Versuch es bitte nochmal.",
     "telegram_btn": "Per Telegram anmelden",
+    "telegram_voll_btn": "Per Telegram mit Vollzugriff",
+    "telegram_voll_aus": "Fernvollzugriff ist am Auto ausgeschaltet. Einschalten geht nur am Autobildschirm oder mit dem Zugangscode.",
+    "telegram_voll_gesperrt": "Nach einer falschen Zahl ist der Vollzugriff kurz gesperrt.",
+    "telegram_voll_warte": "Tippe in Telegram genau diese Zahl. Eine falsche Zahl lehnt ab und sperrt kurz. Der Vollzugriff gilt, bis du ihn widerrufst.",
     "telegram_pruefzahl": "Prüfzahl in Telegram",
     "telegram_warte": "Vergleiche die Zahl und tippe in Telegram auf „Erlauben“. Diese Anmeldung kann nicht aufsperren und keine Sicherheits-Einstellungen ändern.",
     "telegram_kein": "Telegram ist am Auto nicht eingerichtet. Melde dich mit dem Zugangscode an.",
@@ -5086,6 +5090,7 @@
     "kwh_akku_saeule": "Akku {a} · Säule {s} kWh"
   },
   "shell": {
+    "pill_tail_login": "Fernzugang: nur mit vollem Login",
     "greet_night": "Gute Nacht",
     "greet_morning": "Guten Morgen",
     "greet_day": "Guten Tag",
@@ -6277,6 +6282,11 @@
     "about_title": "Was ist neu"
   },
   "report": {
+    "cost_without_home": "ohne Zuhause (kein Preis hinterlegt)",
+    "cost_without_away": "ohne Unterwegs (kein Preis hinterlegt)",
+    "guard_not_counted": "Der Monatsbericht zählt die Wächter-Ereignisse noch nicht mit. Ob der Wächter läuft, zeigt die Leiste oben.",
+    "guard_events_link": "Ereignisse ansehen",
+    "fail_retry": "Neuer Versuch gleich von selbst.",
     "title": "Monatsbericht",
     "print": "Drucken / PDF",
     "note": "Alles im Auto gerechnet. Der Bericht bleibt bei dir. Werte, die dein Auto nicht liefert, stehen als „nicht verfügbar“ da.",
@@ -7512,6 +7522,7 @@
     "w_display": "Autobildschirm",
     "w_installer": "Installer (Handy-App über ADB)",
     "w_login": "Browser mit Anmeldung",
+    "w_voll": "Vollzugriff",
     "w_telegram": "Telegram",
     "w_ha": "Home Assistant",
     "w_automation": "Automatik",
@@ -8600,5 +8611,49 @@
     "m_geschuetzt": "geschützt",
     "m_kein_clip": "keine Aufnahme zu diesem Zeitpunkt",
     "m_wartet": "wird gesichert …"
+  },
+  "gesperrt": {
+    "titel": "Nur mit vollem Login",
+    "text": "In dieser Sitzung ist das gesperrt. Melde dich mit dem Zugangscode des Autos an, dann siehst und änderst du es hier.",
+    "knopf": "Mit Zugangscode anmelden",
+    "badge": "gesperrt",
+    "tacho_rest": "Größe, Abschnitte, Seiten und eigenes Design am Fahrerdisplay stellst du mit dem Zugangscode oder direkt am Auto ein.",
+    "shell": "Diesen Sicherheitsschalter stellst du mit dem Zugangscode oder direkt am Auto um."
+  },
+  "langsam": {
+    "text": "Verbindung langsam – neu laden",
+    "auto": "neuer Versuch in {n} s",
+    "knopf": "Neu laden"
+  },
+  "fernvoll": {
+    "titel": "Fernvollzugriff",
+    "anfrage_titel": "Vollzugriff anfragen",
+    "abbrechen": "Abbrechen",
+    "frage_laeuft": "Anfrage wird gesendet …",
+    "aus_text": "Fernvollzugriff ist ausgeschaltet. Einschalten geht nur am Auto oder mit dem Zugangscode.",
+    "kein_telegram": "Telegram ist am Auto nicht eingerichtet.",
+    "gesperrt": "Nach einer falschen Zahl sind Anfragen für kurze Zeit gesperrt.",
+    "limit": "Zu viele Anfragen. Bitte später noch einmal.",
+    "fehler": "Das hat nicht geklappt. Bitte noch einmal.",
+    "zahl_text": "Tippe in Telegram genau diese Zahl. Eine falsche Zahl lehnt ab und sperrt kurz.",
+    "erlaubt": "Vollzugriff aktiv. Die Seite lädt neu.",
+    "abgelehnt": "Abgelehnt.",
+    "abgelaufen": "Die Anfrage ist abgelaufen. Bitte neu anfragen.",
+    "anfragen": "Vollzugriff anfragen",
+    "abmelden": "Abmelden",
+    "band": "Vollzugriff aus der Ferne aktiv",
+    "nicht_verfuegbar": "Nur am Auto oder mit Anmeldung.",
+    "erklaerung": "Erlaubt dir aus der Ferne alles wie mit dem Zugangscode: per Telegram mit Zahlenabgleich oder vom Besitzer-Handy mit Fingerabdruck. Gilt bis zum Widerruf. Nicht erlaubt bleiben: Sicherung, Telegram-Einrichtung und alles, was nur am Autobildschirm geht.",
+    "schalter": "Fernvollzugriff erlauben",
+    "aus_frage": "Ausschalten beendet alle Vollzugriff-Sitzungen, auch diese. Weiter?",
+    "nur_am_auto": "Einschalten geht nur am Autobildschirm oder mit dem Zugangscode.",
+    "gesperrt_bis": "Nach einer falschen Zahl gesperrt bis {zeit}.",
+    "sitzungen": "Aktive Sitzungen",
+    "keine": "Keine.",
+    "diese": "diese Sitzung",
+    "seit": "seit {seit}, zuletzt {zuletzt}",
+    "widerrufen": "Widerrufen",
+    "weg_handy": "Besitzer-Handy",
+    "weg_telegram": "Telegram"
   }
 }

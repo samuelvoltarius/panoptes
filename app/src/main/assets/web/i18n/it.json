@@ -718,6 +718,10 @@
     "invalid_code": "Il codice non è corretto",
     "connection_retry": "Impossibile connettersi. Riprova.",
     "telegram_btn": "Accedi con Telegram",
+    "telegram_voll_btn": "Tramite Telegram con accesso completo",
+    "telegram_voll_aus": "L'accesso completo da remoto è disattivato nell'auto. Si attiva solo sullo schermo dell'auto o con il codice di accesso.",
+    "telegram_voll_gesperrt": "Dopo un numero sbagliato l'accesso completo è bloccato per poco tempo.",
+    "telegram_voll_warte": "Tocca esattamente questo numero in Telegram. Un numero sbagliato rifiuta e blocca per poco tempo. L'accesso completo vale finché non lo revochi.",
     "telegram_pruefzahl": "Numero di controllo in Telegram",
     "telegram_warte": "Confronta il numero e tocca “Consenti” in Telegram. Questo accesso non può sbloccare né modificare le impostazioni di sicurezza.",
     "telegram_kein": "Telegram non è configurato nell’auto. Accedi con il codice di accesso.",
@@ -5086,6 +5090,7 @@
     "kwh_akku_saeule": "Batteria {a} · colonnina {s} kWh"
   },
   "shell": {
+    "pill_tail_login": "Accesso remoto: solo con accesso completo",
     "greet_night": "Buonanotte",
     "greet_morning": "Buongiorno",
     "greet_day": "Buon pomeriggio",
@@ -6277,6 +6282,11 @@
     "about_title": "Novità"
   },
   "report": {
+    "cost_without_home": "senza casa (nessun prezzo impostato)",
+    "cost_without_away": "senza in viaggio (nessun prezzo impostato)",
+    "guard_not_counted": "Il resoconto mensile non conta ancora gli eventi di sorveglianza. Se la sorveglianza è attiva lo mostra la barra in alto.",
+    "guard_events_link": "Vedi eventi",
+    "fail_retry": "Nuovo tentativo automatico tra poco.",
     "title": "Resoconto mensile",
     "print": "Stampa / PDF",
     "note": "Tutto viene calcolato nell'auto. Il resoconto resta con te. I valori che la tua auto non fornisce compaiono come “non disponibile”.",
@@ -7512,6 +7522,7 @@
     "w_display": "Schermo dell’auto",
     "w_installer": "Installer (app per telefono tramite ADB)",
     "w_login": "Browser con accesso",
+    "w_voll": "Accesso completo",
     "w_telegram": "Telegram",
     "w_ha": "Home Assistant",
     "w_automation": "Automazione",
@@ -8600,5 +8611,49 @@
     "m_geschuetzt": "protetto",
     "m_kein_clip": "nessuna registrazione in quel momento",
     "m_wartet": "salvataggio in corso …"
+  },
+  "gesperrt": {
+    "titel": "Solo con accesso completo",
+    "text": "In questa sessione è bloccato. Accedi con il codice di accesso dell’auto per vederlo e modificarlo qui.",
+    "knopf": "Accedi con il codice di accesso",
+    "badge": "bloccato",
+    "tacho_rest": "Dimensione, sezioni, pagine e design personale del display conducente si impostano con il codice di accesso o direttamente in auto.",
+    "shell": "Questo interruttore di sicurezza si cambia solo con il codice di accesso o direttamente in auto."
+  },
+  "langsam": {
+    "text": "Connessione lenta – ricarica",
+    "auto": "nuovo tentativo tra {n} s",
+    "knopf": "Ricarica"
+  },
+  "fernvoll": {
+    "titel": "Accesso completo da remoto",
+    "anfrage_titel": "Richiedi l'accesso completo",
+    "abbrechen": "Annulla",
+    "frage_laeuft": "Invio della richiesta …",
+    "aus_text": "L'accesso completo da remoto è disattivato. Si può attivare solo in auto o con il codice di accesso.",
+    "kein_telegram": "Telegram non è configurato nell'auto.",
+    "gesperrt": "Dopo un numero sbagliato le richieste sono bloccate per poco tempo.",
+    "limit": "Troppe richieste. Riprova più tardi.",
+    "fehler": "Non ha funzionato. Riprova.",
+    "zahl_text": "Tocca esattamente questo numero in Telegram. Un numero sbagliato rifiuta e blocca per poco tempo.",
+    "erlaubt": "Accesso completo attivo. La pagina si ricarica.",
+    "abgelehnt": "Rifiutato.",
+    "abgelaufen": "La richiesta è scaduta. Richiedila di nuovo.",
+    "anfragen": "Richiedi l'accesso completo",
+    "abmelden": "Esci",
+    "band": "Accesso completo da remoto attivo",
+    "nicht_verfuegbar": "Solo in auto o dopo l'accesso.",
+    "erklaerung": "Ti permette di fare tutto da remoto come con il codice di accesso: tramite Telegram con verifica del numero o dal telefono del proprietario con l'impronta digitale. Vale fino alla revoca. Restano esclusi: backup, configurazione di Telegram e tutto ciò che funziona solo sullo schermo dell'auto.",
+    "schalter": "Consenti l'accesso completo da remoto",
+    "aus_frage": "Disattivando terminano tutte le sessioni di accesso completo, anche questa. Continuare?",
+    "nur_am_auto": "Si attiva solo sullo schermo dell'auto o con il codice di accesso.",
+    "gesperrt_bis": "Bloccato dopo un numero sbagliato fino alle {zeit}.",
+    "sitzungen": "Sessioni attive",
+    "keine": "Nessuna.",
+    "diese": "questa sessione",
+    "seit": "dal {seit}, ultimo uso {zuletzt}",
+    "widerrufen": "Revoca",
+    "weg_handy": "Telefono del proprietario",
+    "weg_telegram": "Telegram"
   }
 }

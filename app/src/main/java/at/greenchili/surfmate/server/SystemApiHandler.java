@@ -452,6 +452,12 @@ public class SystemApiHandler {
         try {
             c.put("p3", 1);
         } catch (Exception ignored) { }
+        // Fern-Vollzugriff (VERTRAG_FERNVOLL): Handy zeigt „Vollzugriff im Browser“ nur, wenn hier fernvoll.v >= 1 steht.
+        // schalter = „Fernvollzugriff erlauben“ (nur am Auto einschaltbar); aus → Knopf mit Hinweis statt Anfrage.
+        try {
+            c.put("fernvoll", new JSONObject().put("v", 1)
+                    .put("schalter", at.greenchili.surfmate.auth.FernVollzugriff.get().schalter()));
+        } catch (Throwable ignored) { }
         // P4 Wächter (VERTRAG_P4 §1): eigener Block, damit das Zusammenführen mit anderen Paketen leicht bleibt.
         try {
             JSONObject ha = c.optJSONObject("handyAktionen");

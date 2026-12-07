@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-shell.js?v=pn46"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         .mb-nav { display: flex; align-items: center; flex-wrap: wrap; }
         .mb-nav > * { margin: 4px 5px; }   /* statt flex-gap (Chromium 74) */
@@ -29,7 +29,10 @@
         .mb-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--border-subtle); }
         .mb-row:first-of-type { margin-top: 8px; }
         .mb-row span:last-child { font-family: var(--family-mono, monospace); color: var(--text-primary); text-align: right; white-space: nowrap; }
-        .mb-na { color: var(--text-muted) !important; font-family: inherit !important; font-style: italic; }
+        /* Web-Feinschliff 07.12.2026 (Befund B4): „nicht verfügbar“ in normaler Schrift, nicht in der Ziffern-Schrift (wirkte wie ein Fehler) */
+        .mb-na { color: var(--text-muted) !important; font-family: var(--family-sans, system-ui, sans-serif) !important; font-style: normal; }
+        .mb-hinweis { font-size: 12px; line-height: 1.4; padding: 2px 0 4px; color: var(--text-muted); text-align: right; }
+        .mb-tile a { color: var(--primary, inherit); }
         .mb-big .mb-na { font-size: 15px; font-weight: 600; }
         .mb-delta { font-size: 12px; margin-top: 4px; color: var(--text-muted); }
         .mb-delta.gut { color: var(--status-success); }
@@ -101,10 +104,15 @@
                 try { return Number(x).toLocaleString(this.lang(), { minimumFractionDigits: n || 0, maximumFractionDigits: n || 0 }); }
                 catch (e) { return Number(x).toFixed(n || 0); }
             },
+            // Web-Feinschliff 07.12.2026 (Befund B4): Betrag immer in der Schreibweise der Sprache (15,41 €). Der Kern liefert die Währung
+            // teils als Zeichen („€“) statt als ISO-Code – dann warf toLocaleString und der Rückfall zeigte „15.41 €“.
             geld: function (x, w) {
                 if (!this.da(x)) return null;
-                try { return Number(x).toLocaleString(this.lang(), { style: 'currency', currency: w || 'EUR' }); }
-                catch (e) { return Number(x).toFixed(2) + ' ' + (w || 'EUR'); }
+                var code = /^[A-Za-z]{3}$/.test(w || '') ? String(w).toUpperCase() : (w === '€' || !w ? 'EUR' : null);
+                if (code) {
+                    try { return Number(x).toLocaleString(this.lang(), { style: 'currency', currency: code }); } catch (e) { /* unten */ }
+                }
+                return this.zahl(x, 2) + ' ' + (w || '€');
             },
             monatName: function (m) {
                 var p = String(m || '').split('-');
@@ -158,14 +166,29 @@
                         + this.reihe(this.t('report.charges', 'Ladevorgänge'), this.zahl(l.anzahl, 0))
                         + this.reihe(this.t('report.home', 'Zuhause'), teil(zu))
                         + this.reihe(this.t('report.away', 'Unterwegs'), teil(un));
-                    var sum = this.da(zu.kosten) && this.da(un.kosten) ? zu.kosten + un.kosten : null;
+                    // Web-Feinschliff 07.12.2026 (Befund B4): kein „nicht verfügbar“, wenn ein Teil einen Preis hat. Summe der bekannten Teile,
+                    // und ehrlich dazuschreiben, welcher Teil ohne Preis fehlt (Teil ohne Laden zählt als 0).
+                    var ohnePreis = function (x) { return self.da(x.kwh) && x.kwh > 0 && !self.da(x.kosten); };
+                    var bekannt = (this.da(zu.kosten) ? 1 : 0) + (this.da(un.kosten) ? 1 : 0);
+                    var sum = bekannt ? (this.da(zu.kosten) ? zu.kosten : 0) + (this.da(un.kosten) ? un.kosten : 0) : null;
+                    var fehlt = ohnePreis(zu) && ohnePreis(un) ? null : ohnePreis(zu) ? this.t('report.cost_without_home', 'ohne Zuhause (kein Preis hinterlegt)')
+                        : ohnePreis(un) ? this.t('report.cost_without_away', 'ohne Unterwegs (kein Preis hinterlegt)') : null;
                     lh += this.reihe(this.t('report.cost_total', 'Kosten gesamt'), this.geld(sum, l.waehrung));
+                    if (sum !== null && fehlt) lh += '<div class="mb-hinweis">' + this.esc(fehlt) + '</div>';
                 }
                 h += this.kachel(this.t('report.charged', 'Geladen'), lh);
                 h += this.kachel(this.t('report.standby', 'Standverlust'), this.gross(s && this.da(s.prozent) ? this.zahl(s.prozent, 1) : null, '%')
                     + this.reihe(this.t('report.standby_kwh', 'Energie im Stand'), s && this.da(s.kwh) ? this.zahl(s.kwh, 1) + ' kWh' : null));
-                h += this.kachel(this.t('report.guard', 'Wächter'), this.gross(w ? this.zahl(w.ereignisse, 0) : null, this.t('report.events', 'Ereignisse'))
-                    + this.reihe(this.t('report.recordings', 'Aufnahmen'), w ? this.zahl(w.aufnahmen, 0) : null));
+                // Web-Feinschliff 07.12.2026 (Befund B4): Der Bericht zählt die Wächter-Ereignisse (noch) nicht – das heißt nicht, dass der
+                // Wächter aus ist. Statt „nicht verfügbar“ das sagen und zu den Ereignissen führen.
+                if (w && this.da(w.ereignisse)) {
+                    h += this.kachel(this.t('report.guard', 'Wächter'), this.gross(this.zahl(w.ereignisse, 0), this.t('report.events', 'Ereignisse'))
+                        + this.reihe(this.t('report.recordings', 'Aufnahmen'), this.zahl(w.aufnahmen, 0)));
+                } else {
+                    h += this.kachel(this.t('report.guard', 'Wächter'), '<p class="mb-empty" style="padding:4px 0 0">'
+                        + this.esc(this.t('report.guard_not_counted', 'Der Monatsbericht zählt die Wächter-Ereignisse noch nicht mit. Ob der Wächter läuft, zeigt die Leiste oben.'))
+                        + ' <a href="events.html">' + this.esc(this.t('report.guard_events_link', 'Ereignisse ansehen')) + '</a></p>');
+                }
                 h += this.kachel(this.t('report.battery', 'Akku'), this.gross(a && this.da(a.sohProzent) ? this.zahl(a.sohProzent, 0) : null, '% ' + this.t('report.soh', 'Gesundheit'))
                     + this.reihe(this.t('report.v12min', 'Starterbatterie, niedrigster Wert'), a && this.da(a.v12Min) ? this.zahl(a.v12Min, 1) + ' V' : null));
                 h += '</div>';
@@ -185,14 +208,26 @@
                         return;
                     }
                     if (!d || !d.monat) {
-                        document.getElementById('mbBody').innerHTML = '<div class="mb-empty">' + self.esc(self.t('report.fail', 'Der Bericht lässt sich gerade nicht laden.')) + '</div>';
+                        self.fehler(monat);
                         return;
                     }
                     self.zeichne(d);
                     try { history.replaceState(null, '', '#' + d.monat); } catch (e) {}
                 }, function () {
-                    document.getElementById('mbBody').innerHTML = '<div class="mb-empty">' + self.esc(self.t('report.fail', 'Der Bericht lässt sich gerade nicht laden.')) + '</div>';
+                    self.fehler(monat);
                 });
+            },
+
+            // Web-Feinschliff 07.12.2026 (Befund B2): bei langsamer Verbindung nicht still „lässt sich nicht laden“, sondern Knopf und
+            // ein automatischer zweiter Versuch nach 8 s (die Abfrage selbst wiederholt app-shell.js schon zweimal)
+            fehler: function (monat) {
+                var self = this, body = document.getElementById('mbBody');
+                body.innerHTML = '<div class="mb-empty">' + this.esc(this.t('report.fail', 'Der Bericht lässt sich gerade nicht laden.'))
+                    + ' ' + this.esc(this.t('report.fail_retry', 'Neuer Versuch gleich von selbst.'))
+                    + '<div style="margin-top:10px"><button class="btn" type="button" id="mbNochmal">' + this.esc(this.t('langsam.knopf', 'Neu laden')) + '</button></div></div>';
+                document.getElementById('mbNochmal').onclick = function () { clearTimeout(self.wieder); self.laden(monat); };
+                clearTimeout(this.wieder);
+                if (!this.versucht) { this.versucht = true; this.wieder = setTimeout(function () { self.laden(monat); }, 8000); }
             },
 
             blaettern: function (schritt) {

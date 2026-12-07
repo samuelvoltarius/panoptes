@@ -468,13 +468,35 @@ public final class HandyApiHandler {
      * Einmal-Code (60 s) für {@code /auth/web}; nur mit Recht „web“, Ratenlimit je Kopplung. Optional
      * {@code {"ziel":"/trips.html"}} – geprüft wird beim Einlösen ({@code WebSitzung.ziel}: nur Pfade dieses Panoptes).
      */
+    /**
+     * Darf diese Kopplung jetzt einen Vollzugriff-Code holen? null = ja, sonst Grund: {@code nicht_besitzer} (kein
+     * Handy, kein Besitzer, Schlüssel nicht am Auto bestätigt), {@code vollzugriff_aus} (Schalter), oder ein Grund der
+     * Signaturprüfung ({@code signatur_noetig}, {@code schluessel_*}, {@code signatur*}, {@code zu_oft}).
+     */
+    static String vollzugriffGrund(Kopplungen kk, String kid, JSONObject req, long jetzt) {
+        if (!kk.istHandy(kid) || !at.greenchili.surfmate.auth.AuthManager.vollzugriffArtOk(kk, kid)) return "nicht_besitzer";
+        if (!at.greenchili.surfmate.auth.FernVollzugriff.get().schalter()) return "vollzugriff_aus";
+        return BesitzerSignatur.pruefe(kk, kid, BesitzerSignatur.PFAD_WEBVOLL, req, jetzt);
+    }
+
     static void websitzung(JSONObject req, OutputStream out, String kid) throws Exception {
         if (!k().hatRecht(kid, Kopplungen.RECHT_WEB)) {
             HttpResponse.sendJson(out, 403, fehler("nicht_erlaubt").toString());
             return;
         }
         long jetzt = System.currentTimeMillis();
-        String code = at.greenchili.surfmate.auth.WebSitzung.get().erzeugen(kid, jetzt);
+        // 07.12.2026 Fern-Vollzugriff: {"voll":true} nur vom Besitzer-Handy mit bestätigtem Schlüssel, Schalter an und
+        // Biometrie-Signatur (Zweck besitzer.webvoll); sonst klare Ablehnung, nie stiller Rückfall auf die Web-Sitzung
+        boolean voll = req.optBoolean("voll", false);
+        if (voll) {
+            String g = vollzugriffGrund(k(), kid, req, jetzt);
+            if (g != null) {
+                HttpResponse.sendJson(out, "vollzugriff_aus".equals(g) ? 409 : 403, fehler(g).toString());
+                return;
+            }
+            BefehlsLog.fernvoll("handy", at.greenchili.surfmate.auth.FernVollzugriff.WEG_HANDY, null);
+        }
+        String code = at.greenchili.surfmate.auth.WebSitzung.get().erzeugen(kid, jetzt, voll);
         if (code == null) {
             HttpResponse.sendJson(out, 429, fehler("ratenlimit").toString());
             return;
@@ -491,7 +513,9 @@ public final class HandyApiHandler {
                 .put("url", "/auth/web?einmal=" + code + (req.optString("ziel", "").isEmpty() ? ""
                         : "&ziel=" + java.net.URLEncoder.encode(req.optString("ziel"), "UTF-8")))
                 .put("gueltigS", at.greenchili.surfmate.auth.WebSitzung.GUELTIG_CODE_MS / 1000)
-                .put("sitzungS", at.greenchili.surfmate.auth.WebSitzung.GUELTIG_JWT_S);
+                .put("sitzungS", voll ? at.greenchili.surfmate.auth.FernVollzugriff.JWT_S
+                        : at.greenchili.surfmate.auth.WebSitzung.GUELTIG_JWT_S)
+                .put("voll", voll);
         HttpResponse.sendJson(out, r.toString());
     }
 

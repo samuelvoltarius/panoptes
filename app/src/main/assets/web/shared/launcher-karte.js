@@ -8,7 +8,7 @@
  * nur als App. Standard-Startbildschirm wird sie nur, wenn der Nutzer es selbst einschaltet (Schalter
  * launcher.startbildschirm darunter oder „Als Startbildschirm einrichten“ im Launcher, E5 13.11.).
  * Ohne WLAN fragt die Karte vorher mit Größe, die Einwilligung gilt nur für diesen einen Download. Fehlt die API
- * (älteres Panoptes) oder gibt es 403, bleibt die Karte unsichtbar. ES5, deutscher Rückfall eingebaut.
+ * (älteres Panoptes), bleibt die Karte unsichtbar; bei 403 der eingeschränkten Sitzung steht „Nur mit vollem Login“. ES5, deutscher Rückfall eingebaut.
  */
 (function () {
     'use strict';
@@ -36,14 +36,18 @@
             return fetch('/api/appupdate/launcher', { cache: 'no-store' }).then(function (r) {
                 if (r.status === 403) {
                     // ohne Recht „launcher“: den Satz des Kerns zeigen, sonst Karte weglassen
-                    return r.json().then(function (j) { return j && j.recht === 'launcher' ? { ohneRecht: j.text || '' } : null; },
-                        function () { return null; });
+                    // Web-Feinschliff 07.12.2026 (Befund B1): sonst eingeschränkte Sitzung → Karte mit „Nur mit vollem Login“ statt weglassen
+                    return r.json().then(function (j) { return j && j.recht === 'launcher' ? { ohneRecht: j.text || '' } : { gesperrt: true, json: j }; },
+                        function () { return { gesperrt: true }; });
                 }
                 if (r.status === 404 || r.status === 503) return null;
                 return r.ok ? r.json() : null;
             }).then(function (d) {
                 $('launcherKarte').style.display = d ? '' : 'none';
-                if (d && d.ohneRecht != null) self.ohneRecht(d.ohneRecht);
+                var body = $('launcherKarte').querySelector('.card-body');
+                if (window.PanoptesGesperrt && body) PanoptesGesperrt.sperre(body, !!(d && d.gesperrt), { json: d && d.json });
+                if (d && d.gesperrt) { self.gesperrt = true; if ($('lncBadge')) $('lncBadge').textContent = t('gesperrt.badge', 'gesperrt'); }
+                else if (d && d.ohneRecht != null) self.ohneRecht(d.ohneRecht);
                 else if (d) self.zeige(d);
                 return d;
             }, function () { return null; });

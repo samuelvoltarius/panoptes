@@ -157,6 +157,8 @@ public class AuthManager {
         public String scope;
         /** Claim {@code kid} = Kopplungs-id (nur bei scope "kopplung"). */
         public String kid;
+        /** Claim {@code sid} = Vollzugriff-Sitzung (nur bei scope {@link FernVollzugriff#SCOPE}). */
+        public String sid;
 
         public static JwtValidation success(String deviceId) {
             JwtValidation v = new JwtValidation();
@@ -423,6 +425,11 @@ public class AuthManager {
 
     /** 0.1.20: wie oben mit eigener Laufzeit (Web-Sitzung der Handy-App: 30 min). */
     public static String generateJwt(String scope, String kid, long gueltigSekunden) {
+        return generateJwt(scope, kid, gueltigSekunden, null);
+    }
+
+    /** Fern-Vollzugriff: zusätzlich Sitzungs-id {@code sid} ({@link FernVollzugriff}), bei jeder Anfrage geprüft. */
+    public static String generateJwt(String scope, String kid, long gueltigSekunden, String sid) {
         AuthState state = getState();
         if (state == null) {
             return null;
@@ -442,6 +449,7 @@ public class AuthManager {
             payload.put("exp", exp);
             if (scope != null && !scope.isEmpty()) payload.put("scope", scope);
             if (kid != null && !kid.isEmpty()) payload.put("kid", kid);
+            if (sid != null && !sid.isEmpty()) payload.put("sid", sid);
 
             String headerB64 = base64UrlEncode(header.toString().getBytes(StandardCharsets.UTF_8));
             String payloadB64 = base64UrlEncode(payload.toString().getBytes(StandardCharsets.UTF_8));
@@ -632,8 +640,27 @@ public class AuthManager {
      * Kopplungs-JWTs ohne kid (vor dem Widerruf ausgestellt) gelten nicht mehr: neu koppeln.
      */
     static JwtValidation kopplungPruefen(JwtValidation ok, JSONObject payload, Kopplungen kopplungen, long nowMs) {
+        return kopplungPruefen(ok, payload, kopplungen, FernVollzugriff.get(), nowMs);
+    }
+
+    static JwtValidation kopplungPruefen(JwtValidation ok, JSONObject payload, Kopplungen kopplungen,
+                                         FernVollzugriff fernVoll, long nowMs) {
         if (ok.scope == null) return ok;
         String kid = payload.optString("kid", "");
+        if (FernVollzugriff.SCOPE.equals(ok.scope)) {
+            // Fern-Vollzugriff: Schalter an, Sitzung lebt, Kopplung gültig; Handy nur als Besitzer mit bestätigtem
+            // Geräteschlüssel, sonst nur die Telegram-Kopplung (Art web). Widerruf wirkt bei der nächsten Anfrage.
+            String sid = payload.optString("sid", "");
+            if (kid.isEmpty() || sid.isEmpty()) return JwtValidation.failure("Vollzugriff ohne Sitzung");
+            if (!kopplungen.pruefe(kid, nowMs)) return JwtValidation.failure("Vollzugriff beendet (Kopplung widerrufen)");
+            if (!vollzugriffArtOk(kopplungen, kid)) return JwtValidation.failure("Vollzugriff beendet (kein Besitzer)");
+            if (fernVoll == null || !fernVoll.pruefe(sid, kid, nowMs)) {
+                return JwtValidation.failure("Vollzugriff beendet oder widerrufen");
+            }
+            ok.kid = kid;
+            ok.sid = sid;
+            return ok;
+        }
         if (WebSitzung.SCOPE.equals(ok.scope)) {
             // 0.1.20 Web-Sitzung: gilt nur, solange die Handy-Kopplung besteht und das Recht „web“ hat
             if (kid.isEmpty()) return JwtValidation.failure("Web-Sitzung ohne Kopplung");
@@ -648,6 +675,16 @@ public class AuthManager {
         if (!kopplungen.pruefe(kid, nowMs)) return JwtValidation.failure("Kopplung widerrufen oder abgelaufen");
         ok.kid = kid;
         return ok;
+    }
+
+    /**
+     * Darf diese Kopplung eine Vollzugriff-Sitzung tragen? Telegram-Anmeldung (Art {@code web}) oder Besitzer-Handy
+     * mit am Auto bestätigtem Geräteschlüssel. Nie Cockpit, Home Assistant, PC, Dienst oder fremde Handys.
+     */
+    public static boolean vollzugriffArtOk(Kopplungen kopplungen, String kid) {
+        String art = kopplungen.art(kid);
+        if (Kopplungen.ART_WEB.equals(art)) return true;
+        return Kopplungen.ART_HANDY.equals(art) && kopplungen.istBesitzer(kid) && kopplungen.schluesselBesitzer(kid);
     }
 
     // ==================== UNIFIED CONFIG I/O ====================

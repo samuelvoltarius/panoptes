@@ -6,8 +6,8 @@
     <title data-i18n="shell.page_display">Display</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-shell.js?v=pn46"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         /* 0.1.38 „Apps & Display → Display“: alles, was das Display im Auto betrifft, auf einer Seite (REGEL 50+). */
         .dp-sprung { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
@@ -283,8 +283,8 @@
 <script src="../shared/tacho-ausbau.js?v=2"></script>
 <script src="../shared/tacho-seiten.js?v=1"></script>
 <script src="../shared/tacho-ansichten.js?v=2"></script>
-<script src="../shared/display-werkzeuge.js?v=2"></script>
-<script src="../shared/launcher-karte.js?v=4"></script>
+<script src="../shared/display-werkzeuge.js?v=3"></script>
+<script src="../shared/launcher-karte.js?v=5"></script>
 <script src="../shared/einstellungen.js?v=pn9"></script>
 <script src="../shared/home-layout.js?v=2"></script>
 <script src="../shared/reinigung.js?v=1"></script>
@@ -397,8 +397,36 @@
         });
     }
 
+    // Web-Feinschliff 07.12.2026 (Befund B1): in der eingeschränkten Sitzung sind Tacho- und Display-Wege gesperrt (403). Statt leerer
+    // Flächen steht dort „Nur mit vollem Login“ mit Knopf zur Anmeldung per Zugangscode. Nur Anzeige, der Kern prüft selbst.
+    function sperrenZeigen() {
+        var G = window.PanoptesGesperrt;
+        if (!G) return;
+        function body(id) { var k = document.getElementById(id); return k && k.querySelector('.card-body'); }
+        function probe(url) { return fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.status === 403; }, function () { return false; }); }
+        probe('/api/tacho/auswahl').then(function (ganz) {
+            if (ganz) { G.sperre(body('tacho'), true); return; }
+            // „Was zeigt der Tacho?“ geht (Recht „tacho“), die Fahrerdisplay-Einstellungen darunter nicht
+            probe('/api/tacho/abschnitte').then(function (zu) {
+                if (!zu) return;
+                ['tachoGroesse', 'tachoAusbau', 'tachoSeiten', 'tachoErweitert'].forEach(function (id) {
+                    var e = document.getElementById(id);
+                    if (e) e.style.display = 'none';
+                });
+                var platz = document.createElement('div');
+                platz.style.marginTop = '14px';
+                var auswahl = document.getElementById('tachoAuswahl');
+                if (auswahl && auswahl.parentNode) auswahl.parentNode.insertBefore(platz, auswahl.nextSibling);
+                G.zeige(platz, { klein: true, text: (window.BYD && BYD.i18n && BYD.i18n.t && BYD.i18n.t('gesperrt.tacho_rest') !== 'gesperrt.tacho_rest' && BYD.i18n.t('gesperrt.tacho_rest'))
+                    || 'Größe, Abschnitte, Seiten und eigenes Design am Fahrerdisplay stellst du mit dem Zugangscode oder direkt am Auto ein.' });
+            });
+        });
+        probe('/api/display').then(function (zu) { if (zu) G.sperre(body('hintergrund'), true); });
+    }
+
     function start() {
         aussehen();
+        sperrenZeigen();
         if (window.PanoptesLauncherKarte) PanoptesLauncherKarte.init();
         // 0.1.38.7: Launcher als Startbildschirm (Opt-in, Standard aus)
         if (window.PanoptesEinstellungen) PanoptesEinstellungen.laden().then(function (store) {

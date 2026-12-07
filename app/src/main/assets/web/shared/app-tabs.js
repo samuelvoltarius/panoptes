@@ -85,6 +85,39 @@
         catch (e) { /* ignore quota / private mode */ }
     }
 
+    // Web-Feinschliff 07.12.2026 (Befund B3): Beschriftung erst zeigen, wenn die Übersetzung da ist – sonst blitzt kurz
+    // „Automations / Add / Groups …“ auf. Ist sie schon geladen, steht gleich der richtige Text da.
+    function uebersetzt(t) {
+        try {
+            if (t.i18n && window.BYD && BYD.i18n && BYD.i18n.t) {
+                var v = BYD.i18n.t(t.i18n);
+                if (v && v !== t.i18n) return v;
+            }
+        } catch (e) { /* Rückfall unten */ }
+        return null;
+    }
+
+    // Web-Feinschliff 07.12.2026 (Befund C, höchstens 2 Ebenen am PC): auf breiten Bildschirmen keine untere Leiste – die Reiter der
+    // Seite stehen in der Reiter-Reihe oben, direkt hinter dem Reiter dieser Seite. Am Auto-Display und am Handy bleibt
+    // die Leiste unten (dort gibt es keine Leiste links). Klassen bleiben gleich, die Seiten-Skripte merken nichts.
+    function obenAmPc() {
+        var de = document.documentElement;
+        if (de.getAttribute('data-anzeige') === 'auto' || de.getAttribute('data-android-embed') === '1') return false;
+        try { return !!(window.matchMedia && window.matchMedia('(min-width: 1100px)').matches); } catch (e) { return false; }
+    }
+
+    function obenEinhaengen(nav) {
+        var sub = document.querySelector('.pn-head .pn-subnav');
+        var head = document.querySelector('.pn-head');
+        if (sub) {
+            var on = sub.querySelector('.pn-tab.on');
+            if (on && on.nextSibling) sub.insertBefore(nav, on.nextSibling); else sub.appendChild(nav);
+            return true;
+        }
+        if (head) { head.appendChild(nav); return true; }
+        return false;
+    }
+
     function buildBar(tabs, active) {
         var nav = document.createElement('nav');
         nav.className = 'bottom-tabs';
@@ -101,7 +134,7 @@
                 +   '<svg class="bottom-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
                 +     (t.svg || '')
                 +   '</svg>'
-                +   '<span class="bottom-tab-label"' + (t.i18n ? ' data-i18n="' + t.i18n + '"' : '') + '>' + (t.label || t.id) + '</span>'
+                +   '<span class="bottom-tab-label"' + (t.i18n ? ' data-i18n="' + t.i18n + '"' : '') + '>' + (uebersetzt(t) || t.label || t.id) + '</span>'
                 + '</button>';
         }
         nav.innerHTML = html;
@@ -302,13 +335,49 @@
         // first tab as a final fallback.
         var active = readHashTab(tabs) || readSavedTab(tabs) || tabs[0].id;
         var nav = buildBar(tabs, active);
+        var fertig = true;
+        for (var u = 0; u < tabs.length; u++) if (tabs[u].i18n && !uebersetzt(tabs[u])) fertig = false;
+        if (!fertig) {
+            nav.classList.add('ot-wartet');
+            var zeigen = function () { nav.classList.remove('ot-wartet'); };
+            var p = null;
+            try { p = window.BYD && BYD.i18n && BYD.i18n.init ? BYD.i18n.init() : null; } catch (e) { p = null; }
+            if (p && typeof p.then === 'function') p.then(function () {
+                try { BYD.i18n.hydrate(nav); } catch (e) { /* applyAll unten */ }
+                zeigen();
+            }, zeigen);
+            setTimeout(zeigen, 2500);   // spätestens dann, auch ohne Übersetzung
+        }
 
-        // Mount the tab bar at the END of <body> so it visually sits above
-        // the main content. CSS pins it to position:fixed bottom.
-        document.body.appendChild(nav);
+        var oben = obenAmPc() && (function () { nav.classList.add('ot-oben'); return obenEinhaengen(nav); })();
+        if (!oben) {
+            nav.classList.remove('ot-oben');
+            // Mount the tab bar at the END of <body> so it visually sits above
+            // the main content. CSS pins it to position:fixed bottom.
+            document.body.appendChild(nav);
+        } else {
+            // Wird die Reiter-Reihe neu gebaut (Modus „Einfach / Alle“), wieder einhängen
+            document.addEventListener('panoptes:umfang', function () { if (!nav.parentNode || !document.body.contains(nav)) obenEinhaengen(nav); });
+        }
 
         applyActive(tabs, active, main);
         var refreshApply = relocateApplyButton(nav, tabs);
+        if (oben) {
+            // „Übernehmen“/eigene Aktion: schwebend unten rechts, damit sie beim Scrollen erreichbar bleibt
+            var slot = nav.querySelector('.bottom-tab-action');
+            if (slot) {
+                var schwebe = document.createElement('div');
+                schwebe.className = 'ot-aktion-schwebend';
+                schwebe.appendChild(slot);
+                document.body.appendChild(schwebe);
+                var leer = function () {
+                    var aus = slot.classList.contains('is-hidden') || !slot.children.length;
+                    if (aus) schwebe.classList.add('ot-leer'); else schwebe.classList.remove('ot-leer');
+                };
+                leer();
+                if (typeof MutationObserver !== 'undefined') new MutationObserver(leer).observe(slot, { attributes: true, attributeFilter: ['class'] });
+            }
+        }
         refreshApply(active);
         bindClicks(nav, tabs, main, function () { return active; }, function (next) { active = next; }, refreshApply);
 
@@ -321,7 +390,7 @@
 
         // Add a class on <body> so CSS can give .main-content padding-bottom
         // equal to the tab bar height.
-        document.body.classList.add('ot-tabs-on');
+        document.body.classList.add(oben ? 'ot-tabs-oben' : 'ot-tabs-on');
     }
 
     if (document.readyState === 'loading') {

@@ -25,8 +25,8 @@ public class WebStandTest {
     @Test
     public void zaehlerAusDenAusgeliefertenSeiten() {
         Map<String, String> z = WebStand.auslesen(new File(basis(), WEB));
-        assertEquals("pn44", z.get("app-shell.js"));   // Fernansicht ganzes Display im Menü (pn43 = 0.1.43.28 Support-Paket)
-        assertEquals("0.1.43.8 H3: @import aus styles.css", "pn11", z.get("app-shell.css"));
+        assertEquals("pn46", z.get("app-shell.js"));   // 0.1.43.35: Web-Feinschliff (Hinweis „Nur mit vollem Login“) + lädt fernvoll.js (pn44 = Fernansicht ganzes Display im Menü)
+        assertEquals("0.1.43.8 H3: @import aus styles.css", "pn12", z.get("app-shell.css"));
         assertEquals("14", z.get("theme.js"));
         assertEquals("aus theme.js geladen", "1", z.get("stil-launcher.css"));
         assertTrue("alle geteilten Dateien: " + z.size(), z.size() > 80);

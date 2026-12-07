@@ -11,7 +11,7 @@
     <title data-i18n="app.notifications_title">Meldungen – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
+    <script src="../shared/app-shell.js?v=pn46"></script>
     <!--
       WebView detection MUST run before app-tabs.js builds the tab bar so
       we can filter OT_TABS to the Telegram-only flow on the head unit.
@@ -58,8 +58,8 @@
             ? __OT_ALL_TABS.filter(function (t) { return t.id === 'telegram' || t.id === 'log'; })
             : __OT_ALL_TABS;
     </script>
-    <script src="../shared/app-tabs.js"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-tabs.js?v=2"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <link rel="manifest" href="/manifest.json">
     <style>
         .notif-page-body { max-width: 720px; margin: 0 auto; }

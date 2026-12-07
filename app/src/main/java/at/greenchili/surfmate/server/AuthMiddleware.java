@@ -72,6 +72,8 @@ public class AuthMiddleware {
     private static final ThreadLocal<String> REQUEST_SCOPE = new ThreadLocal<>();
     /** Kopplungs-id ({@code kid}) der laufenden Anfrage, nur bei Kopplungs-JWT. */
     private static final ThreadLocal<String> REQUEST_KID = new ThreadLocal<>();
+    /** Vollzugriff-Sitzung ({@code sid}) der laufenden Anfrage, nur bei scope fernvoll. */
+    private static final ThreadLocal<String> REQUEST_SID = new ThreadLocal<>();
     /** Gegenstelle der laufenden Anfrage; null, wenn sie Tunnel-Merkmale trägt. */
     private static final ThreadLocal<java.net.SocketAddress> REQUEST_PEER = new ThreadLocal<>();
 
@@ -88,6 +90,32 @@ public class AuthMiddleware {
     /** 0.1.20: true, wenn die laufende Anfrage aus der Web-Sitzung der Handy-App kommt (scope handyweb, Stufe B). */
     public static boolean isHandyWebRequest() {
         return at.greenchili.surfmate.auth.WebSitzung.SCOPE.equals(REQUEST_SCOPE.get());
+    }
+
+    /**
+     * Fern-Vollzugriff (07.12.2026): true, wenn die laufende Anfrage aus einer bestätigten Vollzugriff-Sitzung kommt
+     * (scope {@code fernvoll}). Sie gilt wie der Login mit Zugangscode, aber nie als „direkt am Auto“.
+     */
+    public static boolean isFernVollRequest() {
+        return at.greenchili.surfmate.auth.FernVollzugriff.SCOPE.equals(REQUEST_SCOPE.get());
+    }
+
+    /** Kopplung hinter der Vollzugriff-Sitzung oder null. */
+    public static String requestFernVollKopplungsId() {
+        return isFernVollRequest() ? REQUEST_KID.get() : null;
+    }
+
+    /** Sitzungs-id der Vollzugriff-Sitzung oder null. */
+    public static String requestFernVollSid() {
+        return isFernVollRequest() ? REQUEST_SID.get() : null;
+    }
+
+    /**
+     * Voller Login ohne jede Bindung: Autobildschirm oder Login mit Zugangscode (JWT ohne scope oder Loopback). Nicht
+     * Kopplung, nicht Web-Sitzung, nicht Vollzugriff. Nur so darf man den Fern-Vollzugriff einschalten.
+     */
+    public static boolean isVollerLoginOhneBindung() {
+        return REQUEST_SCOPE.get() == null;
     }
 
     /** true, wenn die laufende Anfrage mit einem Kopplungs-JWT kam (EV-Cockpit u. a.). */
@@ -111,7 +139,7 @@ public class AuthMiddleware {
      */
     public static boolean isLoopbackAmAuto() {
         java.net.SocketAddress peer = REQUEST_PEER.get();
-        return peer != null && !isExternRequest() && !isHandyWebRequest()
+        return peer != null && !isExternRequest() && !isHandyWebRequest() && !isFernVollRequest()
                 && istLoopback(peer) && !relayedByTailscaled(peer);
     }
 
@@ -144,6 +172,11 @@ public class AuthMiddleware {
     /** Für Tests und Handler-Prüfungen. */
     static void setRequestScopeForTest(String scope) {
         REQUEST_SCOPE.set(scope);
+    }
+
+    /** Für Tests: Vollzugriff-Sitzung der laufenden Anfrage. */
+    static void setRequestSidForTest(String sid) {
+        REQUEST_SID.set(sid);
     }
 
     /** Für Tests: Kopplungs-id der laufenden Anfrage. */
@@ -186,6 +219,7 @@ public class AuthMiddleware {
         // Jede Anfrage beginnt ohne Scope (Threads werden wiederverwendet).
         REQUEST_SCOPE.remove();
         REQUEST_KID.remove();
+        REQUEST_SID.remove();
         if (hasTunnelHeaders || clientAddress == null) REQUEST_PEER.remove();
         else REQUEST_PEER.set(clientAddress);
         // Tier 0 — public paths (login UI, static assets, login submission)
@@ -238,6 +272,7 @@ public class AuthMiddleware {
             if (validation.valid) {
                 REQUEST_SCOPE.set(validation.scope);
                 REQUEST_KID.set(validation.kid);
+                REQUEST_SID.set(validation.sid);
                 return true;
             }
             // JWT was provided but invalid — log and fall through to Tier 2
@@ -274,6 +309,7 @@ public class AuthMiddleware {
                                        OutputStream out) throws Exception {
         REQUEST_SCOPE.remove();
         REQUEST_KID.remove();
+        REQUEST_SID.remove();
         REQUEST_PEER.remove();
         String jwt = jwtFromHeaders(cookieHeader, authHeader);
         if (jwt != null && !jwt.isEmpty()) {
@@ -281,6 +317,7 @@ public class AuthMiddleware {
             if (validation.valid) {
                 REQUEST_SCOPE.set(validation.scope);
                 REQUEST_KID.set(validation.kid);
+                REQUEST_SID.set(validation.sid);
                 return true;
             }
             log("JWT invalid for " + path + ": " + validation.error);

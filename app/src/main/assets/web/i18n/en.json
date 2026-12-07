@@ -718,6 +718,10 @@
     "invalid_code": "That code doesn't fit",
     "connection_retry": "Couldn't connect. Please try once more.",
     "telegram_btn": "Sign in with Telegram",
+    "telegram_voll_btn": "Via Telegram with full access",
+    "telegram_voll_aus": "Full remote access is switched off in the car. It can only be switched on at the car screen or with the access code.",
+    "telegram_voll_gesperrt": "After a wrong number, full access is blocked for a short time.",
+    "telegram_voll_warte": "Tap exactly this number in Telegram. A wrong number declines and blocks for a short time. Full access stays valid until you revoke it.",
     "telegram_pruefzahl": "Check number in Telegram",
     "telegram_warte": "Compare the number and tap “Allow” in Telegram. This sign-in cannot unlock and cannot change security settings.",
     "telegram_kein": "Telegram is not set up in the car. Sign in with the access code.",
@@ -5086,6 +5090,7 @@
     "kwh_akku_saeule": "Battery {a} · charger {s} kWh"
   },
   "shell": {
+    "pill_tail_login": "Remote access: full login only",
     "greet_night": "Good night",
     "greet_morning": "Good morning",
     "greet_day": "Good afternoon",
@@ -6277,6 +6282,11 @@
     "about_title": "What’s new"
   },
   "report": {
+    "cost_without_home": "without home (no price set)",
+    "cost_without_away": "without on the road (no price set)",
+    "guard_not_counted": "The monthly report does not count guard events yet. Whether the guard is running is shown in the bar at the top.",
+    "guard_events_link": "View events",
+    "fail_retry": "Trying again automatically in a moment.",
     "title": "Monthly report",
     "print": "Print / PDF",
     "note": "Everything is calculated in the car. The report stays with you. Values your car does not provide show as “not available”.",
@@ -7512,6 +7522,7 @@
     "w_display": "Car display",
     "w_installer": "Installer (phone app via ADB)",
     "w_login": "Signed-in browser",
+    "w_voll": "Full access",
     "w_telegram": "Telegram",
     "w_ha": "Home Assistant",
     "w_automation": "Automation",
@@ -8600,5 +8611,49 @@
     "m_geschuetzt": "protected",
     "m_kein_clip": "no recording at this moment",
     "m_wartet": "being saved …"
+  },
+  "gesperrt": {
+    "titel": "Full login only",
+    "text": "This is locked in this session. Sign in with the car's access code to see and change it here.",
+    "knopf": "Sign in with access code",
+    "badge": "locked",
+    "tacho_rest": "Size, sections, pages and your own design on the driver display are set with the access code or directly in the car.",
+    "shell": "This safety switch can only be changed with the access code or directly in the car."
+  },
+  "langsam": {
+    "text": "Slow connection – reload",
+    "auto": "retrying in {n} s",
+    "knopf": "Reload"
+  },
+  "fernvoll": {
+    "titel": "Full remote access",
+    "anfrage_titel": "Request full access",
+    "abbrechen": "Cancel",
+    "frage_laeuft": "Sending request …",
+    "aus_text": "Full remote access is switched off. It can only be switched on in the car or with the access code.",
+    "kein_telegram": "Telegram is not set up in the car.",
+    "gesperrt": "After a wrong number, requests are blocked for a short time.",
+    "limit": "Too many requests. Please try again later.",
+    "fehler": "That did not work. Please try again.",
+    "zahl_text": "Tap exactly this number in Telegram. A wrong number declines and blocks for a short time.",
+    "erlaubt": "Full access active. Reloading the page.",
+    "abgelehnt": "Declined.",
+    "abgelaufen": "The request has expired. Please request again.",
+    "anfragen": "Request full access",
+    "abmelden": "Sign out",
+    "band": "Full remote access active",
+    "nicht_verfuegbar": "Only in the car or when signed in.",
+    "erklaerung": "Lets you do everything remotely, just like with the access code: via Telegram with number matching or from the owner phone with your fingerprint. Valid until revoked. Still not allowed: backup, Telegram setup and anything that only works on the car screen.",
+    "schalter": "Allow full remote access",
+    "aus_frage": "Switching off ends all full-access sessions, including this one. Continue?",
+    "nur_am_auto": "Can only be switched on at the car screen or with the access code.",
+    "gesperrt_bis": "Blocked after a wrong number until {zeit}.",
+    "sitzungen": "Active sessions",
+    "keine": "None.",
+    "diese": "this session",
+    "seit": "since {seit}, last used {zuletzt}",
+    "widerrufen": "Revoke",
+    "weg_handy": "Owner phone",
+    "weg_telegram": "Telegram"
   }
 }

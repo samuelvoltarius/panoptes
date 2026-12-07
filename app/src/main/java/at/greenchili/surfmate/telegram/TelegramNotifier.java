@@ -590,6 +590,23 @@ public class TelegramNotifier {
         });
     }
 
+    /** 07.12.2026 Fern-Vollzugriff: Zahlenabgleich mit drei Zahl-Knöpfen (eine richtig) an den Besitzer-Chat. */
+    public static void notifyFernvollAnfrage(String ref, String[] zahlen) {
+        criticalExecutor.execute(() -> {
+            try {
+                JSONObject cmd = new JSONObject();
+                cmd.put("cmd", "notifyFernvollAnfrage");
+                cmd.put("ref", ref);
+                org.json.JSONArray z = new org.json.JSONArray();
+                for (String x : zahlen) z.put(x);
+                cmd.put("zahlen", z);
+                sendIpc(cmd, /*spoolOnDaemonDown=*/false);
+            } catch (Exception e) {
+                Log.e(TAG, "notifyFernvollAnfrage IPC error", e);
+            }
+        });
+    }
+
     /** 0.1.21 BYD-Cloud-Übergabe vom EV-Cockpit: Rückfrage mit Prüfzahl (Knöpfe wie beim Koppeln). Nie Zugangsdaten. */
     public static void notifyCloudUebergabe(String ref, String geraet, String pruefzahl) {
         criticalExecutor.execute(() -> {

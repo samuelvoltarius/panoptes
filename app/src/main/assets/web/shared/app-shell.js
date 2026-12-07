@@ -216,6 +216,221 @@
         }).catch(function () { /* ohne Antwort: der Kern sperrt trotzdem */ });
     })();
 
+    // Web-Feinschliff 07.12.2026 (Befund B1): Gesperrtes in der eingeschränkten Web-Sitzung (403 „nur_auto_oder_pin“)
+    // nicht still verstecken, sondern überall derselbe Hinweis „Nur mit vollem Login“ mit Knopf zur Anmeldung per
+    // Zugangscode. Nur Anzeige: die Rechte prüft der Kern (WebHandyGuard) wie bisher.
+    (function () {
+        function tx(k, f) {
+            try { if (window.BYD && BYD.i18n && BYD.i18n.t) { var x = BYD.i18n.t(k); if (x && x !== k) return x; } } catch (e) { /* Rückfall */ }
+            return f;
+        }
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+                return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+            });
+        }
+        var stilDa = false;
+        function stil() {
+            if (stilDa) return;
+            stilDa = true;
+            var st = document.createElement('style');
+            st.textContent = '.pn-gesperrt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;'
+                + 'padding:22px 18px;margin:8px 0;border:1px dashed var(--outline-variant,rgba(127,127,127,.4));border-radius:14px;'
+                + 'background:var(--surface-container-low,rgba(127,127,127,.06));color:var(--on-surface,inherit)}'
+                + '.pn-gesperrt svg{width:32px;height:32px;opacity:.75;margin-bottom:4px}'
+                + '.pn-gesperrt .pn-gesperrt-titel{font-size:16px;font-weight:600;margin:0}'
+                + '.pn-gesperrt .pn-gesperrt-text{font-size:14px;line-height:1.45;margin:0 0 8px;max-width:46ch;'
+                + 'color:var(--on-surface-variant,inherit)}'
+                + '.pn-gesperrt .btn{text-decoration:none}'
+                + '.pn-gesperrt.pn-klein{flex-direction:row;text-align:left;padding:10px 12px;gap:10px}'
+                + '.pn-gesperrt.pn-klein svg{width:20px;height:20px;margin:0;flex:none}'
+                + '.pn-gesperrt.pn-klein .pn-gesperrt-text{margin:0;flex:1}';
+            (document.head || document.documentElement).appendChild(st);
+        }
+        function loginUrl() {
+            var ziel = '/';
+            try { ziel = location.pathname + location.search + location.hash; } catch (e) { /* Start */ }
+            return '/login.html?redirect=' + encodeURIComponent(ziel);
+        }
+        var SCHLOSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+            + 'stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/>'
+            + '<path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        function html(opt) {
+            opt = opt || {};
+            var titel = tx('gesperrt.titel', 'Nur mit vollem Login');
+            var text = opt.text || tx('gesperrt.text', 'In dieser Sitzung ist das gesperrt. Melde dich mit dem Zugangscode des Autos an, dann siehst und änderst du es hier.');
+            var knopf = '<a class="btn btn-primary" href="' + esc(loginUrl()) + '">' + esc(tx('gesperrt.knopf', 'Mit Zugangscode anmelden')) + '</a>';
+            if (opt.klein) {
+                return SCHLOSS + '<p class="pn-gesperrt-text"><strong>' + esc(titel) + '.</strong> ' + esc(text) + '</p>' + knopf;
+            }
+            return SCHLOSS + '<p class="pn-gesperrt-titel">' + esc(titel) + '</p><p class="pn-gesperrt-text">' + esc(text) + '</p>' + knopf;
+        }
+        /**
+         * Hinweis in {@code ziel} zeigen. opt.ersetzen: Inhalt von ziel ersetzen (sonst oben einfügen),
+         * opt.klein: einzeilig, opt.text: eigener Satz, opt.json: 403-Antwort (für „Vollzugriff anfragen“). Mehrfacher Aufruf zeichnet denselben Hinweis neu.
+         */
+        function zeige(ziel, opt) {
+            if (!ziel) return null;
+            opt = opt || {};
+            stil();
+            var el = ziel.querySelector ? ziel.querySelector(':scope > .pn-gesperrt') : null;
+            if (opt.ersetzen) { ziel.innerHTML = ''; el = null; }
+            if (!el) {
+                el = document.createElement('div');
+                el.setAttribute('role', 'note');
+                if (ziel.firstChild) ziel.insertBefore(el, ziel.firstChild); else ziel.appendChild(el);
+            }
+            el.className = 'pn-gesperrt' + (opt.klein ? ' pn-klein' : '');
+            el.innerHTML = html(opt);
+            return el;
+        }
+        function weg(ziel) {
+            if (!ziel || !ziel.querySelectorAll) return;
+            var a = ziel.querySelectorAll('.pn-gesperrt');
+            for (var i = 0; i < a.length; i++) if (a[i].parentNode === ziel) ziel.removeChild(a[i]);
+        }
+        /**
+         * Ganze Karte/Fläche sperren (an=true): übrige Kinder von {@code ziel} ausblenden, Hinweis zeigen; an=false holt
+         * alles zurück. Die Elemente bleiben im DOM, damit die Seite sie später wieder füllen kann.
+         */
+        function sperre(ziel, an, opt) {
+            if (!ziel) return;
+            var k = ziel.children || [];
+            if (an) {
+                var hinweisEl = zeige(ziel, opt);
+                // 0.1.43.35: 403 nur_auto_oder_pin mit vollzugriff:true → Knopf „Vollzugriff anfragen“ (fernvoll.js)
+                if (window.PanoptesFernvoll && opt && opt.json && hinweisEl) PanoptesFernvoll.beiSperre(opt.json, hinweisEl);
+                for (var i = 0; i < k.length; i++) {
+                    if (k[i].className && String(k[i].className).indexOf('pn-gesperrt') >= 0) continue;
+                    if (!k[i].hasAttribute('data-pn-gesperrt-weg')) {
+                        k[i].setAttribute('data-pn-gesperrt-weg', k[i].style.display || '-');
+                        k[i].style.display = 'none';
+                    }
+                }
+            } else {
+                weg(ziel);
+                for (var j = 0; j < k.length; j++) {
+                    var alt = k[j].getAttribute('data-pn-gesperrt-weg');
+                    if (alt == null) continue;
+                    k[j].style.display = alt === '-' ? '' : alt;
+                    k[j].removeAttribute('data-pn-gesperrt-weg');
+                }
+            }
+        }
+        var sitzungP = null;
+        window.PanoptesGesperrt = {
+            sperre: sperre,
+            /** 403 = in dieser Sitzung gesperrt (nur_auto_oder_pin, Recht fehlt). */
+            ist: function (r) { return !!r && r.status === 403; },
+            loginUrl: loginUrl,
+            html: html,
+            zeige: zeige,
+            weg: weg,
+            /** Promise → true, wenn dies die eingeschränkte Web-Sitzung ist (GET /api/sitzung/rechte, einmal je Seite). */
+            eingeschraenkt: function () {
+                if (!sitzungP) {
+                    sitzungP = window.fetch ? fetch('/api/sitzung/rechte', { cache: 'no-store', credentials: 'same-origin' })
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (d) { return !!(d && d.web); }, function () { return false; })
+                        : Promise.resolve(false);
+                }
+                return sitzungP;
+            }
+        };
+    })();
+
+    // Web-Feinschliff 07.12.2026 (Befund B2): Bricht bei langsamer Verbindung ein Skript oder eine Abfrage ab, bleibt die
+    // Seite nicht still leer. Abfragen (GET) werden zweimal wiederholt; ein fehlendes Skript lädt die Seite nach einem
+    // kurzen Hinweis neu (höchstens zweimal in 2 Minuten, dann nur noch der Knopf).
+    (function () {
+        if (!window.fetch || window.PanoptesLangsam) return;
+        function tx(k, f, v) {
+            var s = f;
+            try { if (window.BYD && BYD.i18n && BYD.i18n.t) { var x = BYD.i18n.t(k, v); if (x && x !== k) return x; } } catch (e) { /* Rückfall */ }
+            if (v) for (var n in v) s = s.split('{' + n + '}').join(v[n]);
+            return s;
+        }
+        var band = null, timer = null, gesehen = 0;
+        function versuche() {
+            try {
+                var a = JSON.parse(sessionStorage.getItem('pn.langsam') || '[]'), jetzt = Date.now(), r = [];
+                for (var i = 0; i < a.length; i++) if (jetzt - a[i] < 120000) r.push(a[i]);
+                return r;
+            } catch (e) { return [0, 0, 0]; }
+        }
+        function merke() {
+            try { var a = versuche(); a.push(Date.now()); sessionStorage.setItem('pn.langsam', JSON.stringify(a)); } catch (e) { /* ohne Speicher */ }
+        }
+        function neuLaden() { merke(); try { location.reload(); } catch (e) { /* nichts */ } }
+        function zeige(skript) {
+            if (!document.body) {
+                document.addEventListener('DOMContentLoaded', function () { zeige(skript); });
+                return;
+            }
+            if (!skript && Date.now() - gesehen < 60000 && band && band.style.display !== 'none') return;
+            gesehen = Date.now();
+            if (!band) {
+                band = document.createElement('div');
+                band.id = 'pnLangsam';
+                band.setAttribute('role', 'alert');
+                band.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:10000;max-width:calc(100% - 24px);'
+                    + 'display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:12px;'
+                    + 'background:#3a2f12;color:#fff;border:1px solid #d9a521;font:15px/1.35 sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+                band.innerHTML = '<span id="pnLangsamText"></span>'
+                    + '<button type="button" id="pnLangsamKnopf" style="flex:none;border:0;border-radius:8px;padding:8px 14px;'
+                    + 'background:#d9a521;color:#1a1400;font:600 14px sans-serif;cursor:pointer"></button>'
+                    + '<button type="button" id="pnLangsamZu" aria-label="x" style="flex:none;border:0;background:none;color:#fff;'
+                    + 'font:20px sans-serif;cursor:pointer;padding:0 4px">×</button>';
+                document.body.appendChild(band);
+                document.getElementById('pnLangsamKnopf').onclick = neuLaden;
+                document.getElementById('pnLangsamZu').onclick = function () { clearInterval(timer); band.style.display = 'none'; };
+            }
+            document.getElementById('pnLangsamKnopf').textContent = tx('langsam.knopf', 'Neu laden');
+            var text = document.getElementById('pnLangsamText');
+            clearInterval(timer);
+            band.style.display = 'flex';
+            if (skript && versuche().length < 2) {
+                var n = 5;
+                var setze = function () {
+                    text.textContent = tx('langsam.text', 'Verbindung langsam – neu laden') + ' · '
+                        + tx('langsam.auto', 'neuer Versuch in {n} s', { n: n });
+                };
+                setze();
+                timer = setInterval(function () { n--; if (n <= 0) { clearInterval(timer); neuLaden(); } else setze(); }, 1000);
+            } else {
+                text.textContent = tx('langsam.text', 'Verbindung langsam – neu laden');
+            }
+        }
+        function gut() { if (band && band.style.display !== 'none' && !timer) band.style.display = 'none'; }
+        // Skript der eigenen Seite lädt nicht (Abbruch, Zeitüberschreitung)
+        window.addEventListener('error', function (e) {
+            var t = e && e.target;
+            if (!t || t === window || t.tagName !== 'SCRIPT' || !t.src) return;
+            try { if (new URL(t.src, location.href).origin !== location.origin) return; } catch (x) { return; }
+            zeige(true);
+        }, true);
+        var echt = window.fetch;
+        function lesend(url, opt) {
+            if (typeof url !== 'string') return false;
+            var m = opt && opt.method ? String(opt.method).toUpperCase() : 'GET';
+            return (m === 'GET' || m === 'HEAD') && !(opt && opt.signal);
+        }
+        window.fetch = function (url, opt) {
+            var self = this, args = arguments;
+            if (!lesend(url, opt)) return echt.apply(self, args);
+            var nr = 0;
+            function versuch() {
+                return echt.apply(self, args).then(function (r) { if (nr) gut(); return r; }, function (err) {
+                    if (nr >= 2) { zeige(false); throw err; }
+                    nr++;
+                    return new Promise(function (ok) { setTimeout(ok, nr === 1 ? 1500 : 4000); }).then(versuch);
+                });
+            }
+            return versuch();
+        };
+        window.PanoptesLangsam = { zeige: zeige };
+    })();
+
     // The Android app supplies its own navigation rail and injects
     // AndroidBridge before the page starts loading. Its post-load CSS hides
     // this web sidebar, so rendering the sidebar's 3D vehicle there wastes a
@@ -232,6 +447,12 @@
         var k = document.createElement('script');
         k.src = '../shared/kompat.js?v=1';
         document.head.appendChild(k);
+        // 07.12.2026 Fern-Vollzugriff: Band „Vollzugriff aktiv · Abmelden“ und Knopf „Vollzugriff anfragen“ (nicht am Login)
+        if (!/login\.html$/.test(location.pathname)) {
+            var fv = document.createElement('script');
+            fv.src = '../shared/fernvoll.js?v=1';
+            document.head.appendChild(fv);
+        }
     })();
 
     var anzeigeAuto = false;
@@ -1117,6 +1338,22 @@
             if (seiteAus(p) && p.href !== base) continue;
             if (!zeigeSeite(p, base)) continue;   // E4: Modus „Einfach“
             var label = p.label, key = p.i18n, on = p.href === base;
+            // Web-Feinschliff 07.12.2026 (Befund C, höchstens 2 Ebenen): der offene Teil zeigt seine Seiten direkt in dieser Reihe,
+            // statt eine zweite Reihe „Unterreiter“ darunter. Andere Teile bleiben ein Reiter.
+            if (p.teil && found.page && found.page.teil === p.teil) {
+                var seiten = teilSeiten(found.section, p.teil, base);
+                if (seiten.length > 1) {
+                    if (gesehen[p.teil]) continue;
+                    gesehen[p.teil] = 1;
+                    for (var j = 0; j < seiten.length; j++) {
+                        var q = seiten[j], qOn = q.href === base;
+                        n++;
+                        html += '<a href="' + q.href + '" class="pn-tab pn-tab-teil' + (qOn ? ' on' : '') + (j === 0 ? ' pn-tab-teil-erst' : '') + '"'
+                            + (qOn ? ' aria-current="page"' : '') + ' data-i18n="' + q.i18n + '">' + esc(q.label) + '</a>';
+                    }
+                    continue;
+                }
+            }
             if (p.teil) {
                 // Ein Reiter je Teil: führt zur ersten Seite, leuchtet auf jeder Seite des Teils
                 if (gesehen[p.teil]) continue;
@@ -1129,23 +1366,7 @@
             html += '<a href="' + p.href + '" class="pn-tab' + (on ? ' on' : '') + '"'
                 + (on ? ' aria-current="page"' : '') + ' data-i18n="' + key + '">' + esc(label) + '</a>';
         }
-        var nav = n > 1 ? '<nav class="pn-subnav" aria-label="' + esc(found.section.label) + '">' + html + '</nav>' : '';
-        return nav + buildTeilwahl(found, base);
-    }
-
-    // Umschalter innerhalb eines Teils (z. B. Laden: Unterwegs · Wallbox · Zu Hause laden). Die Seiten bleiben eigene
-    // Dateien mit eigener Adresse, die Handy-App und alte Lesezeichen finden sie weiter.
-    function buildTeilwahl(found, base) {
-        if (!found.page || !found.page.teil) return '';
-        var seiten = teilSeiten(found.section, found.page.teil, base);
-        if (seiten.length < 2) return '';
-        var html = '';
-        for (var i = 0; i < seiten.length; i++) {
-            var p = seiten[i], on = p.href === base;
-            html += '<a href="' + p.href + '" class="pn-teil' + (on ? ' on' : '') + '"'
-                + (on ? ' aria-current="page"' : '') + ' data-i18n="' + p.i18n + '">' + esc(p.label) + '</a>';
-        }
-        return '<nav class="pn-teilwahl" aria-label="' + esc(TEILE[found.page.teil].label) + '">' + html + '</nav>';
+        return n > 1 ? '<nav class="pn-subnav" aria-label="' + esc(found.section.label) + '">' + html + '</nav>' : '';
     }
 
     function findMount() {
@@ -1386,7 +1607,15 @@
                 return r.status === 403 ? { gesperrt: true } : r.json();
             })
                 .then(function (t) {
-                    if (t && t.gesperrt) setPill('pnPillTail', tr('shell.pill_tail_hidden', 'Fernzugang · hier nicht sichtbar'), '');
+                    // Web-Feinschliff 07.12.2026 (Befund B8): klar sagen, warum – und die Pille führt zur Anmeldung per Zugangscode
+                    if (t && t.gesperrt) {
+                        setPill('pnPillTail', tr('shell.pill_tail_login', 'Fernzugang: nur mit vollem Login'), '');
+                        var pill = document.getElementById('pnPillTail');
+                        if (pill && window.PanoptesGesperrt) {
+                            pill.setAttribute('href', PanoptesGesperrt.loginUrl());
+                            pill.setAttribute('title', tr('gesperrt.knopf', 'Mit Zugangscode anmelden'));
+                        }
+                    }
                     else if (t && t.success && t.online) setPill('pnPillTail', tr('shell.pill_tail_on', 'Fernzugang · verbunden'), 'aq');
                     else if (t && t.success) setPill('pnPillTail', tr('shell.pill_tail_wait', 'Fernzugang · getrennt'), 'warn');
                     else setPill('pnPillTail', tr('shell.pill_tail_off', 'Fernzugang aus'), '');
@@ -2374,7 +2603,7 @@
     function ensureCollapseScript() {
         if (document.querySelector('script[data-surfmate-collapse]')) return;
         var s = document.createElement('script');
-        s.src = '../shared/app-collapse.js?v=2';   // 0.1.38.4: standardmäßig eingeklappt, nur einer offen
+        s.src = '../shared/app-collapse.js?v=3';   // 0.1.38.4: standardmäßig eingeklappt, nur einer offen
         s.setAttribute('data-surfmate-collapse', '1');
         s.async = false;
         // Place it next to app-shell.js so the relative path resolves the

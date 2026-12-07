@@ -7,8 +7,8 @@
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=14"></script>
     <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn44"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn16">
+    <script src="../shared/app-shell.js?v=pn46"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
     <style>
         .sys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .sys-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
@@ -423,6 +423,14 @@
                     </div></div>
                     <div class="card-body" id="protokollInhalt"></div>
                 </div>
+                <!-- 07.12.2026 Fern-Vollzugriff: Schalter (ab Werk aus), aktive Sitzungen, Widerrufen (web/shared/fernvoll.js) -->
+                <div class="card" id="fernvoll">
+                    <div class="card-header"><div class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+                        <span data-i18n="fernvoll.titel">Fernvollzugriff</span>
+                    </div></div>
+                    <div class="card-body" id="fernvollInhalt"></div>
+                </div>
                 <div class="card" id="homeassistant">
                     <div class="card-header">
                         <div class="card-title">
@@ -719,12 +727,12 @@
     <script src="../shared/alles-verbinden.js?v=1"></script>
     <script src="../shared/einstellungen.js?v=pn9"></script>
     <script src="../shared/home-layout.js?v=2"></script>
-    <script src="../shared/app-updates.js?v=8"></script>
+    <script src="../shared/app-updates.js?v=9"></script>
     <script src="../shared/blitzer.js?v=5"></script>
     <script src="../shared/einrichtung-web.js?v=13"></script>
     <script src="../shared/overdrive-verlauf.js?v=2"></script>
     <script src="../shared/notzugang.js?v=1"></script>
-    <script src="../shared/befehlslog.js?v=6"></script>
+    <script src="../shared/befehlslog.js?v=7"></script>
     <script src="../shared/reinigung.js?v=1"></script>
     <script src="../shared/zusatzknoepfe.js?v=1"></script>
     <script src="../shared/sprachmodell.js?v=2"></script>

@@ -7,8 +7,9 @@
  *   POST /api/appupdate/hinweis         {aktion:"zuruecknehmen"} – vorgemerktes Update (Karte am Display) doch nicht
  *
  * Kanal und Modus kommen aus dem Einstellungs-Schema (Gruppe „update“) und werden mit einstellungen.js
- * gezeichnet – so stehen sie auch im EV-Cockpit. Fehlt die API (älteres Panoptes) oder gibt es 403
- * (gekoppeltes Gerät ohne Recht), bleibt die Karte unsichtbar.
+ * gezeichnet – so stehen sie auch im EV-Cockpit. Fehlt die API (älteres Panoptes), bleibt die Karte unsichtbar.
+ * Web-Feinschliff 07.12.2026: Bei 403 (eingeschränkte Web-Sitzung ohne Recht „update“) steht die Karte mit dem Hinweis „Nur mit vollem
+ * Login“ und dem Knopf zur Anmeldung per Zugangscode da (PanoptesGesperrt in app-shell.js).
  *
  * Regeln: Beim Öffnen wird nichts gesucht und nichts installiert. Installieren nur nach Rückfrage.
  * Der Knopf erscheint nur, wenn der Server „installierbar“ meldet (Auto steht sicher in P oder ist aus).
@@ -35,15 +36,24 @@
     function mb(b) { return b ? (Math.round(b / 104857.6) / 10).toLocaleString(lang()) + ' MB' : ''; }
 
     var U = {
-        stand: null, timer: null, warteNeustart: false, alteVersion: null,
+        stand: null, gesperrt: false, timer: null, warteNeustart: false, alteVersion: null,
 
         laden: function () {
             var self = this;
             return fetch('/api/appupdate/status?lang=' + encodeURIComponent(lang()), { cache: 'no-store' }).then(function (r) {
-                if (r.status === 404 || r.status === 403) return null;
+                // Web-Feinschliff 07.12.2026 (Befund B1): 403 = eingeschränkte Sitzung → Karte zeigen, mit „Nur mit vollem Login“
+                if (r.status === 403) return r.json().then(function (j) { return { gesperrt: true, json: j }; }, function () { return { gesperrt: true }; });
+                if (r.status === 404) return null;
                 return r.ok ? r.json() : null;
             }).then(function (d) {
-                $('updates').style.display = d ? '' : 'none';
+                var karte = $('updates'), body = karte && karte.querySelector('.card-body');
+                karte.style.display = d ? '' : 'none';
+                if (window.PanoptesGesperrt && body) PanoptesGesperrt.sperre(body, !!(d && d.gesperrt), { json: d && d.json });
+                self.gesperrt = !!(d && d.gesperrt);
+                if (d && d.gesperrt) {
+                    $('updBadge').textContent = t('gesperrt.badge', 'gesperrt');
+                    return null;
+                }
                 if (d) self.zeige(d);
                 return d;
             }, function () { return null; });
@@ -292,7 +302,7 @@
                 if (location.hash === '#updates') $('updates').scrollIntoView();
             });
             // Ruhig nachsehen, solange die Seite offen ist (nur lesen, kein Suchen).
-            setInterval(function () { if (!document.hidden && !self.laeuft(self.stand)) self.laden(); }, 60000);
+            setInterval(function () { if (!document.hidden && !self.gesperrt && !self.laeuft(self.stand)) self.laden(); }, 60000);
         }
     };
 

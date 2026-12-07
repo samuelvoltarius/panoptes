@@ -43,6 +43,8 @@ const NetworkPage = {
     async refresh() {
         try {
             const resp = await fetch('/api/hotspot');
+            // Web-Feinschliff 07.12.2026 (Befund B1): eingeschränkte Sitzung → statt „--“/„—“ der Hinweis „Nur mit vollem Login“
+            if (resp.status === 403) { this.gesperrt(await resp.json().catch(() => null)); return; }
             const data = await resp.json();
             if (!data || !data.success || !data.status) return;
             this.status = data.status;
@@ -51,6 +53,20 @@ const NetworkPage = {
         } catch (e) {
             console.warn('[Network] status fetch failed:', e);
         }
+    },
+
+    gesperrt(json) {
+        if (this.pollTimer) { clearInterval(this.pollTimer); this.pollTimer = null; }
+        if (!window.PanoptesGesperrt) return;
+        const karten = document.querySelectorAll('.card[data-tab]');
+        const reiter = {};   // je Reiter die erste Karte groß, die übrigen einzeilig
+        for (let i = 0; i < karten.length; i++) {
+            const body = karten[i].querySelector('.card-body'), tab = karten[i].getAttribute('data-tab');
+            if (body) PanoptesGesperrt.sperre(body, true, { klein: !!reiter[tab], json: reiter[tab] ? null : json });
+            reiter[tab] = true;
+        }
+        const badge = document.getElementById('hsStateBadge');
+        if (badge) badge.textContent = this.t('gesperrt.badge', 'gesperrt');
     },
 
     render() {

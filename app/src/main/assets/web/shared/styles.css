@@ -8,8 +8,8 @@
  * translucent panel-overlays, layout dimensions) and the actual CSS rules.
  */
 @import url("design-tokens.css?v=pn2");
-@import url("app-shell.css?v=pn11");
-@import url("app-tabs.css?v=5");
+@import url("app-shell.css?v=pn12");
+@import url("app-tabs.css?v=6");
 @import url("app-collapse.css?v=pn3");
 
 :root {
@@ -4723,7 +4723,9 @@ h1, h2, h3, .page-title, .card-title, [class$="-value"], [class*="-value "], .st
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .card-header { border-bottom-color: var(--sm-line); }
-.card-title { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on-surface-variant); }
+/* Web-Feinschliff 07.12.2026 (Befund C): Abschnitts-Überschriften in normaler Schrift, größer und in voller Textfarbe (Kontrast über
+   4,5:1 in beiden Themen) statt kleiner grauer Versalien. */
+.card-title { font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--on-surface); }
 .card-title svg { color: var(--tertiary); }
 
 /* Seitenleiste: dunkles Glas, aktive Zeile in Aqua */

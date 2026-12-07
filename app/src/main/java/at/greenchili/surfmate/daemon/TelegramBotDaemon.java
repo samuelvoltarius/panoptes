@@ -1930,6 +1930,34 @@ public class TelegramBotDaemon {
                     break;
                 }
 
+                case "notifyFernvollAnfrage": {
+                    // 07.12.2026 Fern-Vollzugriff: drei Zahl-Knöpfe (Zahlenabgleich) + Ablehnen, nur an den Besitzer-Chat
+                    String vRef = cmd.optString("ref", "");
+                    org.json.JSONArray vz = cmd.optJSONArray("zahlen");
+                    if (ownerChatId <= 0 || !vRef.matches("^[0-9a-f]{16}$") || vz == null || vz.length() != 3) {
+                        response.put("status", "error");
+                        response.put("message", ownerChatId <= 0 ? "Owner not set" : "bad request");
+                        break;
+                    }
+                    String[][] zeile = new String[3][];
+                    boolean vGut = true;
+                    for (int i = 0; i < 3; i++) {
+                        String z = vz.optString(i, "");
+                        if (!z.matches("^[1-9][0-9]$")) vGut = false;
+                        zeile[i] = new String[]{z, at.greenchili.surfmate.telegram.AnmeldungsKnopf.datenZahl(vRef, z)};
+                    }
+                    if (!vGut) {
+                        response.put("status", "error");
+                        response.put("message", "bad request");
+                        break;
+                    }
+                    boolean vOk = sendMessageWithButtons(ownerChatId, tr("fernvoll.anfrage"),
+                            new String[][][]{zeile, {{tr("kopplung.knopf_ablehnen"),
+                                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.daten(vRef, false)}}});
+                    response.put("status", vOk ? "ok" : "error");
+                    break;
+                }
+
                 case "notifyGuardStop": {
                     // Wächter-Stopp (Config guardStop, Logik in den Daemons):
                     // {reason: soc|v12|park_hours|window|quiet_zone|resumed|other, value, detail}
@@ -3115,11 +3143,13 @@ public class TelegramBotDaemon {
             return;
         }
         boolean erlauben = "j".equals(k[1]);
+        // 07.12.2026 Vollzugriff: Zahl-Knopf (Zahlenabgleich), der Kamera-Daemon prüft die Zahl
+        boolean zahl = k[1].startsWith("z");
         int code = 0;
         java.net.HttpURLConnection c = null;
         try {
             c = at.greenchili.surfmate.util.DaemonHttpClient.open(
-                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.pfad(k[0], erlauben), "POST", 3000, 5000);
+                    at.greenchili.surfmate.telegram.AnmeldungsKnopf.pfad(k[0], k[1]), "POST", 3000, 5000);
             c.setDoOutput(true);
             try (java.io.OutputStream o = c.getOutputStream()) {
                 o.write(new byte[0]);
@@ -3130,9 +3160,10 @@ public class TelegramBotDaemon {
         } finally {
             if (c != null) c.disconnect();
         }
-        String ergebnis = tr(at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluessel(code, erlauben));
+        String ergebnis = tr(zahl ? at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluesselZahl(code)
+                : at.greenchili.surfmate.telegram.AnmeldungsKnopf.ergebnisSchluessel(code, erlauben));
         answerCallbackQuery(callbackId, ergebnis);
-        log("Anmelde-Knopf: " + (erlauben ? "erlauben" : "ablehnen") + " -> " + code);
+        log("Anmelde-Knopf: " + (zahl ? "zahl" : erlauben ? "erlauben" : "ablehnen") + " -> " + code);
         if (msg != null && code != 0) {
             editMessageRemoveButtons(chatId, msg.optLong("message_id", 0), msg.optString("text", "") + "\n\n" + ergebnis);
         }

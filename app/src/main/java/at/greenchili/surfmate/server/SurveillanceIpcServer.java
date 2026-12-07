@@ -652,6 +652,19 @@ public class SurveillanceIpcServer implements Runnable {
                     break;
                 }
 
+                case "FERNVOLL": {
+                    // Telegram /vollzugriff: Stand, alle Sitzungen beenden, Schalter AUS – nie einschalten
+                    JSONObject r = FernVollzugriffApiHandler.telegram(request.optString("aktion", "status"),
+                            at.greenchili.surfmate.auth.FernVollzugriff.get(), at.greenchili.surfmate.auth.Kopplungen.get(),
+                            System.currentTimeMillis());
+                    java.util.Iterator<String> it = r.keys();
+                    while (it.hasNext()) {
+                        String k = it.next();
+                        response.put(k, r.get(k));
+                    }
+                    break;
+                }
+
                 case "STATUS": {
                     // Get surveillance status (from Telegram /status command)
                     // Read from persisted config (not in-memory flag which can get stale)

@@ -130,7 +130,7 @@ public class AuthApiHandler {
 
         // 0.1.21 Anmeldung per Telegram-Erlauben (Web-Sitzung ohne Sicherheitsrechte, Stufe B)
         if (path.equals("/auth/telegram/anfrage") && method.equals("POST")) {
-            return handleTelegramAnfrage(out, rateLimitIdentity);
+            return handleTelegramAnfrage(body, out, rateLimitIdentity);
         }
         if (path.startsWith("/auth/telegram/abholen") && method.equals("GET")) {
             return handleTelegramAbholen(path, out);
@@ -441,8 +441,26 @@ public class AuthApiHandler {
             else if (n.equals("ziel")) ziel = v;
         }
         long jetzt = System.currentTimeMillis();
-        String kid = at.greenchili.surfmate.auth.WebSitzung.get().einloesen(code, jetzt);
+        String[] eingeloest = at.greenchili.surfmate.auth.WebSitzung.get().einloesenMitArt(code, jetzt);
+        String kid = eingeloest == null ? null : eingeloest[0];
         at.greenchili.surfmate.auth.Kopplungen kk = at.greenchili.surfmate.auth.Kopplungen.get();
+        // 07.12.2026 Fern-Vollzugriff des Besitzer-Handys: nur Handy, Besitzer, bestätigter Schlüssel, Schalter an
+        if (eingeloest != null && "voll".equals(eingeloest[1])) {
+            String[] v = kk.istHandy(kid) && kk.hatRecht(kid, at.greenchili.surfmate.auth.Kopplungen.RECHT_WEB)
+                    ? vollzugriffAusstellen(kid, at.greenchili.surfmate.auth.FernVollzugriff.WEG_HANDY, false, jetzt) : null;
+            if (v != null) {
+                String cookie = "byd_session=" + v[1] + "; Path=/; Max-Age=" + at.greenchili.surfmate.auth.FernVollzugriff.JWT_S
+                        + "; SameSite=Strict";
+                out.write(("HTTP/1.1 302 Found\r\nLocation: " + at.greenchili.surfmate.auth.WebSitzung.ziel(ziel) + "\r\n"
+                        + "Set-Cookie: " + cookie + "\r\n"
+                        + "Set-Cookie: " + at.greenchili.surfmate.auth.WebSitzung.EINBETTUNG_COOKIE + "; Path=/; Max-Age="
+                        + at.greenchili.surfmate.auth.FernVollzugriff.JWT_S + "; SameSite=Strict\r\nCache-Control: no-store\r\n"
+                        + "Referrer-Policy: no-referrer\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
+                out.flush();
+                return true;
+            }
+            kid = null;   // kein Rückfall auf eine Web-Sitzung: die App hat ausdrücklich Vollzugriff verlangt
+        }
         // 0.1.39: auch die PC-Kopplung (Browser über die Brücke) – gleiche Web-Sitzung, gleicher WebHandyGuard
         boolean pc = kid != null && kk.istPc(kid);
         String jwt = kid == null || (!kk.istHandy(kid) && !pc) || !kk.hatRecht(kid, at.greenchili.surfmate.auth.Kopplungen.RECHT_WEB)
@@ -483,12 +501,37 @@ public class AuthApiHandler {
         synchronized (AuthApiHandler.class) {
             t = at.greenchili.surfmate.auth.TelegramAnmeldung.get();
             if (t == null) {
-                t = new at.greenchili.surfmate.auth.TelegramAnmeldung(now -> {
-                    String kid = at.greenchili.surfmate.auth.Kopplungen.get().anlegen(
-                            Messages.get("telegram_login.geraet_name"), at.greenchili.surfmate.auth.Kopplungen.ART_WEB, now);
-                    if (kid == null) return null;
-                    return new String[]{kid, AuthManager.generateJwt(at.greenchili.surfmate.auth.WebSitzung.SCOPE, kid, TELEGRAM_SITZUNG_S)};
+                t = new at.greenchili.surfmate.auth.TelegramAnmeldung(new at.greenchili.surfmate.auth.TelegramAnmeldung.Ausgeber() {
+                    @Override public String[] ausstellen(long now) {
+                        String kid = at.greenchili.surfmate.auth.Kopplungen.get().anlegen(
+                                Messages.get("telegram_login.geraet_name"), at.greenchili.surfmate.auth.Kopplungen.ART_WEB, now);
+                        if (kid == null) return null;
+                        return new String[]{kid, AuthManager.generateJwt(at.greenchili.surfmate.auth.WebSitzung.SCOPE, kid, TELEGRAM_SITZUNG_S)};
+                    }
+
+                    @Override public String[] ausstellenVoll(long now) {
+                        return vollzugriffAusstellen(at.greenchili.surfmate.auth.Kopplungen.get().anlegen(
+                                Messages.get("fernvoll.geraet_name"), at.greenchili.surfmate.auth.Kopplungen.ART_WEB, now),
+                                at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, true, now);
+                    }
                 }, new at.greenchili.surfmate.auth.TelegramAnmeldung.Melder() {
+                    @Override public void neuVoll(String ref, String[] zahlen, String absender) {
+                        try {
+                            at.greenchili.surfmate.telegram.TelegramNotifier.notifyFernvollAnfrage(ref, zahlen);
+                        } catch (Throwable ignored) { }
+                    }
+
+                    @Override public void falscheZahl(String ref) {
+                        long jetzt = System.currentTimeMillis();
+                        at.greenchili.surfmate.auth.FernVollzugriff.get().falscheZahl(jetzt);
+                        BefehlsLog.fernvoll("falsche_zahl", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
+                        try {
+                            at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage("⚠️ "
+                                    + Messages.get("fernvoll.falsche_zahl_warnung",
+                                    at.greenchili.surfmate.auth.FernVollzugriff.SPERRE_MS / 60_000L), "CRITICAL");
+                        } catch (Throwable ignored) { }
+                    }
+
                     @Override public void neu(String ref, String pruefzahl, String absender) {
                         try {
                             at.greenchili.surfmate.telegram.TelegramNotifier.notifyTelegramAnmeldung(ref, pruefzahl);
@@ -505,20 +548,62 @@ public class AuthApiHandler {
         }
     }
 
+    /**
+     * Vollzugriff-Sitzung für die Kopplung {@code kid} anlegen ({@link at.greenchili.surfmate.auth.FernVollzugriff}) und den
+     * JWT (scope fernvoll) ausstellen; Protokoll + Telegram-Hinweis. Scheitert es (Schalter aus, zu viele Sitzungen),
+     * wird eine eigens angelegte Kopplung ({@code eigeneKopplung}) wieder entfernt. @return {kid, jwt} oder null.
+     */
+    static String[] vollzugriffAusstellen(String kid, String weg, boolean eigeneKopplung, long now) {
+        if (kid == null) return null;
+        at.greenchili.surfmate.auth.Kopplungen kk = at.greenchili.surfmate.auth.Kopplungen.get();
+        String sid = AuthManager.vollzugriffArtOk(kk, kid)
+                ? at.greenchili.surfmate.auth.FernVollzugriff.get().anlegen(kid, weg, now) : null;
+        String jwt = sid == null ? null : AuthManager.generateJwt(at.greenchili.surfmate.auth.FernVollzugriff.SCOPE, kid,
+                at.greenchili.surfmate.auth.FernVollzugriff.JWT_S, sid);
+        if (jwt == null) {
+            if (sid != null) at.greenchili.surfmate.auth.FernVollzugriff.get().widerrufen(sid, now);
+            if (eigeneKopplung) kk.widerrufen(kid);
+            return null;
+        }
+        BefehlsLog.fernvoll("abgeholt", weg, sid);
+        log("Fern-Vollzugriff geöffnet (" + weg + ")");
+        try {
+            at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage("🔓 " + Messages.get("fernvoll.aktiv_meldung",
+                    Messages.get("fernvoll.weg." + weg), kk.anzeigeName(kid)), "CRITICAL");
+        } catch (Throwable ignored) { }
+        return new String[]{kid, jwt};
+    }
+
     /** POST /auth/telegram/anfrage – ohne Login; nur wenn Telegram mit Besitzer eingerichtet ist. */
-    private static boolean handleTelegramAnfrage(OutputStream out, String identity) throws Exception {
+    private static boolean handleTelegramAnfrage(String body, OutputStream out, String identity) throws Exception {
         if (!at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.hasOwner()) {
             HttpResponse.sendJson(out, 409, new JSONObject().put("ok", false).put("grund", "kein_telegram").toString());
             return true;
         }
-        at.greenchili.surfmate.auth.TelegramAnmeldung.Neu n = telegramAnmeldung().anfrage(identity, System.currentTimeMillis());
+        boolean voll = false;
+        try {
+            voll = new JSONObject(body == null || body.isEmpty() ? "{}" : body).optBoolean("voll", false);
+        } catch (Exception ignored) { }
+        long jetzt = System.currentTimeMillis();
+        if (voll) {
+            // Schalter, Sperre nach falscher Zahl, Tagesgrenze (zählt mit)
+            String g = at.greenchili.surfmate.auth.FernVollzugriff.get().anfrageErlaubt(jetzt);
+            if (g != null) {
+                JSONObject a = new JSONObject().put("ok", false).put("grund", g);
+                if ("gesperrt".equals(g)) a.put("bis", at.greenchili.surfmate.auth.FernVollzugriff.get().gesperrtBis());
+                HttpResponse.sendJson(out, "vollzugriff_aus".equals(g) ? 409 : 429, a.toString());
+                return true;
+            }
+        }
+        at.greenchili.surfmate.auth.TelegramAnmeldung.Neu n = telegramAnmeldung().anfrage(identity, jetzt, voll);
+        if (n.grund == null && voll) BefehlsLog.fernvoll("anfrage", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
         if (n.grund != null) {
             HttpResponse.sendJson(out, "ratenlimit".equals(n.grund) ? 429 : 409,
                     new JSONObject().put("ok", false).put("grund", n.grund).toString());
             return true;
         }
         HttpResponse.sendJson(out, 201, new JSONObject().put("ok", true).put("id", n.abholId)
-                .put("pruefzahl", n.pruefzahl).put("gueltigBis", n.gueltigBis).toString());
+                .put("pruefzahl", n.pruefzahl).put("gueltigBis", n.gueltigBis).put("voll", n.voll).toString());
         return true;
     }
 
@@ -539,8 +624,9 @@ public class AuthApiHandler {
             return true;
         }
         // Cookie nicht HttpOnly: auth.js liest den Token aus document.cookie (wie die Web-Sitzung der Handy-App)
-        String cookie = "byd_session=" + a.jwt + "; Path=/; Max-Age=" + TELEGRAM_SITZUNG_S + "; SameSite=Strict";
-        byte[] b = new JSONObject().put("ok", true).put("status", "erlaubt").toString().getBytes("UTF-8");
+        String cookie = "byd_session=" + a.jwt + "; Path=/; Max-Age="
+                + (a.voll ? at.greenchili.surfmate.auth.FernVollzugriff.JWT_S : TELEGRAM_SITZUNG_S) + "; SameSite=Strict";
+        byte[] b = new JSONObject().put("ok", true).put("status", "erlaubt").put("voll", a.voll).toString().getBytes("UTF-8");
         out.write(("HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nSet-Cookie: " + cookie
                 + "\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nContent-Length: " + b.length
                 + "\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));

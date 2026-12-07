@@ -291,3 +291,9 @@ html.shell-ready { visibility: visible; }
     html[data-pn-shell] .sidebar.pn-rail { background: var(--bg-base, #0A2238); }
     .app-bar, .bottom-tabs { background: var(--bg-base, #0A2238); }
 }
+
+/* Web-Feinschliff 07.12.2026 (Befund C): die Seiten des offenen Teils (z. B. Laden: Unterwegs · Wallbox · Zu Hause) stehen direkt in
+   der Reiter-Reihe statt in einer zweiten Reihe darunter – höchstens 2 Ebenen. Kleine Klammer links zeigt die Gruppe. */
+.pn-tab-teil { font-weight: 600; }
+.pn-tab-teil-erst { margin-left: 2px; box-shadow: inset 2px 0 0 var(--sm-line); }
+.pn-tab-teil-erst.on { box-shadow: inset 0 -2px 0 var(--sm-aqua), inset 2px 0 0 var(--sm-line); }

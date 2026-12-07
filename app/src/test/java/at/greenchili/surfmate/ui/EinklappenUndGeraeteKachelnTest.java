@@ -33,7 +33,7 @@ public class EinklappenUndGeraeteKachelnTest {
         assertTrue(js.contains("window.PanoptesEinklappen = { oeffne: oeffne, schliesseAlle: schliesseAlle, neu: neu };"));
         assertFalse("kein Merken über Seitenwechsel", js.contains("localStorage"));
         assertTrue("app-shell lädt den Baustein auf jeder Seite", lies("app/src/main/assets/web/shared/app-shell.js")
-                .contains("s.src = '../shared/app-collapse.js?v=2';"));
+                .contains("s.src = '../shared/app-collapse.js?v=3';"));
         assertTrue("Suche öffnet den Abschnitt", lies("app/src/main/assets/web/shared/system-overview.js")
                 .contains("PanoptesEinklappen.oeffne(card, { scrollen: false });"));
     }

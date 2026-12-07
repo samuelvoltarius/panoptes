@@ -138,11 +138,20 @@ public final class BefehlsLog {
      */
     public static void beginne(String methode, String path, String body, String kid, boolean web, boolean direkt,
                                boolean bruecke, OutputStream out, long nowMs) {
+        beginne(methode, path, body, kid, web, false, direkt, bruecke, out, nowMs);
+    }
+
+    /**
+     * Wie oben; {@code voll} = Fern-Vollzugriff (scope fernvoll): Art {@code voll}, Kopplung dahinter als „wer“, damit
+     * jede Anfrage einer Vollzugriff-Sitzung im Protokoll erkennbar ist.
+     */
+    public static void beginne(String methode, String path, String body, String kid, boolean web, boolean voll,
+                               boolean direkt, boolean bruecke, OutputStream out, long nowMs) {
         LAUFEND.remove();
         if (SchreibProtokoll.pfadOhneWerte(methode, path) == null) return;
         try {
             at.greenchili.surfmate.auth.Kopplungen k = at.greenchili.surfmate.auth.Kopplungen.get();
-            beginne(methode, path, body, kid, kid == null ? null : web ? "web" : k.art(kid),
+            beginne(methode, path, body, kid, kid == null ? null : voll ? "voll" : web ? "web" : k.art(kid),
                     kid == null ? null : k.anzeigeName(kid), direkt, bruecke, out, nowMs);
             Anfrage r = LAUFEND.get();
             if (r != null && r.ziel != null) r.zielName = sauber(k.anzeigeName(r.ziel));
@@ -253,6 +262,38 @@ public final class BefehlsLog {
             String e = ergebnisKlasse(o);
             z.put("ergebnis", e);
             if (!OK.equals(e)) z.put("grund", grund != null && KENNWORT.matcher(grund).matches() ? grund : o);
+            schreibe(PFLICHT, z);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Ereignisse des Fern-Vollzugriffs (Pflicht-Zeile). */
+    static final Set<String> FERNVOLL_EREIGNISSE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "anfrage", "erlaubt", "abgelehnt", "falsche_zahl", "abgeholt", "widerrufen", "abgemeldet", "alle_widerrufen",
+            "schalter_an", "schalter_aus", "handy")));
+
+    /**
+     * 07.12.2026 Fern-Vollzugriff: eigene Pflicht-Zeile {@code fernvoll.<ereignis>.<weg>} (Anfrage, Erlauben, falsche Zahl,
+     * Abholen, Widerruf, Schalter). Nur Kennwörter; die Sitzung als 8-stellige Kurz-Ref, nie der JWT.
+     */
+    public static void fernvoll(String ereignis, String weg, String sidKurz) {
+        try {
+            String ev = ereignis != null && FERNVOLL_EREIGNISSE.contains(ereignis) ? ereignis : "?";
+            String w = "telegram".equals(weg) || "handy".equals(weg) ? weg : "web";
+            JSONObject z = new JSONObject();
+            Anfrage r = LAUFEND.get();
+            if (r != null) {
+                z.put("t", System.currentTimeMillis()).put("wer", r.wer);
+                if (r.name != null) z.put("name", r.name);
+                z.put("art", r.art).put("weg", r.weg);
+            } else {
+                z.put("t", System.currentTimeMillis()).put("wer", w).put("art", "intern").put("weg", "lokal");
+            }
+            String k = sidKurz == null ? "" : sidKurz.replaceAll("[^0-9a-f]", "");
+            z.put("ereignisse", new JSONArray().put("fernvoll." + ev + "." + w + (k.isEmpty() ? ""
+                    : ":" + k.substring(0, Math.min(8, k.length())))));
+            boolean abgelehnt = ev.equals("abgelehnt") || ev.equals("falsche_zahl");
+            z.put("ergebnis", abgelehnt ? "abgelehnt" : OK);
             schreibe(PFLICHT, z);
         } catch (Throwable ignored) {
         }

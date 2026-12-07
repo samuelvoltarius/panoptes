@@ -34,8 +34,13 @@ public final class BesitzerSignatur {
     private static final java.util.Map<String, java.util.ArrayDeque<Long>> FEHL = new java.util.HashMap<>();
 
     /** Muss dieser Aufruf signiert sein? Ablehnen einer Anfrage nie (damit man sich nie ausbremst), Wächter/Dienst nicht. */
+    /** 07.12.2026: Pseudo-Pfad für den Fern-Vollzugriff ({@code /api/handy/v1/websitzung} mit {@code voll:true}). */
+    public static final String PFAD_WEBVOLL = "/api/handy/v1/websitzung#voll";
+
     static boolean pflicht(String pfad, JSONObject req) {
         switch (pfad) {
+            case PFAD_WEBVOLL:
+                return true;
             case BesitzerApiHandler.CODE:
             case BesitzerApiHandler.ENTFERNEN:
             case BesitzerApiHandler.WEITERGEBEN:
@@ -58,6 +63,11 @@ public final class BesitzerSignatur {
         String kurz;
         List<String> teile = new ArrayList<>();
         switch (pfad) {
+            case PFAD_WEBVOLL:
+                // eigener Zweck: eine Besitzer-Bestätigung für etwas anderes gilt nie für den Vollzugriff
+                kurz = "webvoll";
+                teile.add(feld("voll", "1"));
+                break;
             case BesitzerApiHandler.CODE:
                 kurz = "code";
                 teile.add(feld("art", req.optString("art", "")));

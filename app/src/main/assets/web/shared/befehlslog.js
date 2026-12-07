@@ -84,7 +84,7 @@
                 automation: ['protokoll.w_automation', 'Automatik'] }[e.wer];
             return q ? T(q[0], q[1]) : T('protokoll.w_automation', 'Automatik');
         }
-        var art = { handy: 'Handy', web: 'Handy-Web', dienst: 'Dienst', homeassistant: 'Home Assistant', cockpit: 'Cockpit' }[e.art] || '';
+        var art = { handy: 'Handy', web: 'Handy-Web', voll: T('protokoll.w_voll', 'Vollzugriff'), dienst: 'Dienst', homeassistant: 'Home Assistant', cockpit: 'Cockpit' }[e.art] || '';
         return (e.name || e.wer || '?') + (art ? ' · ' + art : '');
     }
 

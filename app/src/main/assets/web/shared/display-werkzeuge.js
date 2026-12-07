@@ -241,6 +241,8 @@
         function laden() {
             holeJson('/api/apps/verwaltung').then(function (d) {
                 liste.innerHTML = '';
+                // Web-Feinschliff 07.12.2026 (Befund B1): eingeschränkte Sitzung → „Nur mit vollem Login“ statt Fehlersatz
+                if (d.status === 403 && window.PanoptesGesperrt) { PanoptesGesperrt.sperre(mount, true, { json: d }); return; }
                 if (!d.success) { status(box, grund(d.grund), 'error'); return; }
                 if (!(d.apps || []).length) { status(box, t('display.apps_leer', 'Keine eigenen Apps gefunden.')); return; }
                 (d.apps || []).forEach(function (a) {

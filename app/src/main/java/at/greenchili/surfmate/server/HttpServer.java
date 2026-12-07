@@ -750,8 +750,10 @@ public class HttpServer {
             }
             // 0.1.34 Befehls-Log: wer (Kopplung + Name + Art), welcher Weg, welche Aktion – Zeile im finally
             BefehlsLog.beginne(method, path, body, AuthMiddleware.isExternRequest() ? AuthMiddleware.requestKopplungsId()
+                    : AuthMiddleware.isFernVollRequest() ? AuthMiddleware.requestFernVollKopplungsId()
                     : AuthMiddleware.requestWebKopplungsId(), AuthMiddleware.isHandyWebRequest(),
-                    AuthMiddleware.isDirektAmAuto(), ueberBruecke, out, System.currentTimeMillis());
+                    AuthMiddleware.isFernVollRequest(), AuthMiddleware.isDirektAmAuto(), ueberBruecke, out,
+                    System.currentTimeMillis());
             // Fernansicht (05.12.): über welchen Weg kam die Anfrage? Nur Brücke und Tailscale sind verschlüsselt.
             FernansichtApiHandler.setzeWeg(pathOnly.startsWith("/api/fernansicht")
                     ? at.greenchili.surfmate.remote.FernansichtRegel.weg(ueberBruecke,
@@ -780,6 +782,14 @@ public class HttpServer {
                     client.close();
                     return;
                 }
+            }
+            // 07.12.2026 Fern-Vollzugriff: wie Zugangscode, außer Geräteschlüssel/Sicherung, Bestätigungsweg Telegram,
+            // weitere Anmeldungen erlauben und Roh-Schreiben heikler Abschnitte (FernVollGuard)
+            if (AuthMiddleware.isFernVollRequest() && FernVollGuard.blocks(method, pathOnly, body)) {
+                BefehlsLog.grund("nicht_mit_vollzugriff");
+                FernVollGuard.sendeGesperrt(out);
+                client.close();
+                return;
             }
             // 0.1.20 Web-Sitzung der Handy-App (Stufe B): Sicherheits-Einstellungen nur am Auto oder mit PIN
             // 0.1.26.1: Update-Pfade nur mit Recht „update“ der Kopplung dahinter (WebHandyGuard.updateErlaubt)
@@ -1737,17 +1747,31 @@ public class HttpServer {
         // Ladeplan zu Hause (LADEPLAN_KONZEPT, 0.1.20)
         if (path.startsWith("/api/ladeplan") && LadeplanApiHandler.handle(method, path, body, out)) return true;
         if (path.startsWith("/api/gewohnheiten") && GewohnheitenApiHandler.handle(method, path, body, out)) return true;
+        // 07.12.2026 Fern-Vollzugriff: Schalter, Sitzungen, Widerruf, Abmelden
+        if (path.startsWith(FernVollzugriffApiHandler.PRAEFIX) && FernVollzugriffApiHandler.handle(method, path, body, out)) return true;
         // 0.1.21 Web-Anmeldung per Telegram: Entscheidung nur mit vollem Login (Telegram-Knopf über den Daemon)
-        if (path.matches("/api/telegram-anmeldung/[0-9a-f]{16}/(erlauben|ablehnen)") && "POST".equals(method)) {
-            if (AuthMiddleware.isExternRequest() || AuthMiddleware.isHandyWebRequest()) {
+        if (path.matches("/api/telegram-anmeldung/[0-9a-f]{16}/(erlauben|ablehnen|zahl/[0-9]{2})") && "POST".equals(method)) {
+            if (AuthMiddleware.isExternRequest() || AuthMiddleware.isHandyWebRequest() || AuthMiddleware.isFernVollRequest()) {
                 HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"nur_besitzer\"}");
                 return true;
             }
-            String ref = path.substring("/api/telegram-anmeldung/".length(), path.lastIndexOf('/'));
-            at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid e = AuthApiHandler.telegramAnmeldung()
-                    .entscheiden(ref, path.endsWith("/erlauben"), System.currentTimeMillis());
+            String rest = path.substring("/api/telegram-anmeldung/".length());
+            String ref = rest.substring(0, 16);
+            at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid e;
+            if (rest.contains("/zahl/")) {
+                // 07.12.2026 Vollzugriff: Zahlenabgleich (falsche Zahl → abgelehnt, Sperre, Warnung im Melder)
+                e = AuthApiHandler.telegramAnmeldung().entscheidenZahl(ref, rest.substring(rest.lastIndexOf('/') + 1),
+                        System.currentTimeMillis());
+                if (e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.OK) {
+                    BefehlsLog.fernvoll("erlaubt", at.greenchili.surfmate.auth.FernVollzugriff.WEG_TELEGRAM, null);
+                }
+            } else {
+                e = AuthApiHandler.telegramAnmeldung().entscheiden(ref, path.endsWith("/erlauben"), System.currentTimeMillis());
+            }
             int code = e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.OK ? 200
                     : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.SCHON_ENTSCHIEDEN ? 409
+                    : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.FALSCHE_ZAHL ? 403
+                    : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.ZAHL_NOETIG ? 428
                     : e == at.greenchili.surfmate.auth.TelegramAnmeldung.Entscheid.ABGELAUFEN ? 410 : 404;
             HttpResponse.sendJson(out, code, "{\"ok\":" + (code == 200) + "}");
             return true;

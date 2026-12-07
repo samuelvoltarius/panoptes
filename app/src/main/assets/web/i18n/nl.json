@@ -718,6 +718,10 @@
     "invalid_code": "Die code klopt niet",
     "connection_retry": "Verbinden is niet gelukt. Probeer het nog eens.",
     "telegram_btn": "Aanmelden via Telegram",
+    "telegram_voll_btn": "Via Telegram met volledige toegang",
+    "telegram_voll_aus": "Volledige toegang op afstand staat uit in de auto. Aanzetten kan alleen op het autoscherm of met de toegangscode.",
+    "telegram_voll_gesperrt": "Na een verkeerd getal is volledige toegang korte tijd geblokkeerd.",
+    "telegram_voll_warte": "Tik in Telegram precies dit getal. Een verkeerd getal weigert en blokkeert kort. Volledige toegang blijft geldig tot je het intrekt.",
     "telegram_pruefzahl": "Controlegetal in Telegram",
     "telegram_warte": "Vergelijk het getal en tik in Telegram op „Toestaan”. Deze aanmelding kan niet ontgrendelen en geen beveiligingsinstellingen wijzigen.",
     "telegram_kein": "Telegram is niet ingesteld in de auto. Meld je aan met de toegangscode.",
@@ -5086,6 +5090,7 @@
     "kwh_akku_saeule": "Accu {a} · paal {s} kWh"
   },
   "shell": {
+    "pill_tail_login": "Toegang op afstand: alleen met volledige login",
     "greet_night": "Goedenacht",
     "greet_morning": "Goedemorgen",
     "greet_day": "Goedemiddag",
@@ -6277,6 +6282,11 @@
     "about_title": "Wat is er nieuw"
   },
   "report": {
+    "cost_without_home": "zonder thuis (geen prijs ingesteld)",
+    "cost_without_away": "zonder onderweg (geen prijs ingesteld)",
+    "guard_not_counted": "Het maandrapport telt de bewakingsgebeurtenissen nog niet mee. Of de bewaking draait, zie je in de balk bovenaan.",
+    "guard_events_link": "Gebeurtenissen bekijken",
+    "fail_retry": "Zo meteen automatisch een nieuwe poging.",
     "title": "Maandrapport",
     "print": "Afdrukken / PDF",
     "note": "Alles wordt in de auto berekend. Het rapport blijft bij jou. Waarden die je auto niet levert, staan als “niet beschikbaar”.",
@@ -7512,6 +7522,7 @@
     "w_display": "Autoscherm",
     "w_installer": "Installer (telefoonapp via ADB)",
     "w_login": "Aangemelde browser",
+    "w_voll": "Volledige toegang",
     "w_telegram": "Telegram",
     "w_ha": "Home Assistant",
     "w_automation": "Automatisering",
@@ -8600,5 +8611,49 @@
     "m_geschuetzt": "beschermd",
     "m_kein_clip": "geen opname op dit moment",
     "m_wartet": "wordt bewaard …"
+  },
+  "gesperrt": {
+    "titel": "Alleen met volledige login",
+    "text": "Dit is in deze sessie vergrendeld. Meld je aan met de toegangscode van de auto om het hier te zien en te wijzigen.",
+    "knopf": "Aanmelden met toegangscode",
+    "badge": "vergrendeld",
+    "tacho_rest": "Grootte, secties, pagina's en je eigen ontwerp op het bestuurdersdisplay stel je in met de toegangscode of direct in de auto.",
+    "shell": "Deze veiligheidsschakelaar wijzig je alleen met de toegangscode of direct in de auto."
+  },
+  "langsam": {
+    "text": "Trage verbinding – opnieuw laden",
+    "auto": "nieuwe poging over {n} s",
+    "knopf": "Opnieuw laden"
+  },
+  "fernvoll": {
+    "titel": "Volledige toegang op afstand",
+    "anfrage_titel": "Volledige toegang aanvragen",
+    "abbrechen": "Annuleren",
+    "frage_laeuft": "Aanvraag wordt verzonden …",
+    "aus_text": "Volledige toegang op afstand staat uit. Aanzetten kan alleen in de auto of met de toegangscode.",
+    "kein_telegram": "Telegram is niet ingesteld in de auto.",
+    "gesperrt": "Na een verkeerd getal zijn aanvragen korte tijd geblokkeerd.",
+    "limit": "Te veel aanvragen. Probeer het later opnieuw.",
+    "fehler": "Dat is niet gelukt. Probeer het opnieuw.",
+    "zahl_text": "Tik in Telegram precies dit getal. Een verkeerd getal weigert en blokkeert kort.",
+    "erlaubt": "Volledige toegang actief. De pagina wordt herladen.",
+    "abgelehnt": "Geweigerd.",
+    "abgelaufen": "De aanvraag is verlopen. Vraag opnieuw aan.",
+    "anfragen": "Volledige toegang aanvragen",
+    "abmelden": "Afmelden",
+    "band": "Volledige toegang op afstand actief",
+    "nicht_verfuegbar": "Alleen in de auto of na aanmelden.",
+    "erklaerung": "Hiermee kun je op afstand alles doen zoals met de toegangscode: via Telegram met getalcontrole of vanaf de telefoon van de eigenaar met je vingerafdruk. Geldig tot je het intrekt. Niet toegestaan blijven: back-up, Telegram-instelling en alles wat alleen op het autoscherm werkt.",
+    "schalter": "Volledige toegang op afstand toestaan",
+    "aus_frage": "Uitzetten beëindigt alle sessies met volledige toegang, ook deze. Doorgaan?",
+    "nur_am_auto": "Aanzetten kan alleen op het autoscherm of met de toegangscode.",
+    "gesperrt_bis": "Geblokkeerd na een verkeerd getal tot {zeit}.",
+    "sitzungen": "Actieve sessies",
+    "keine": "Geen.",
+    "diese": "deze sessie",
+    "seit": "sinds {seit}, laatst gebruikt {zuletzt}",
+    "widerrufen": "Intrekken",
+    "weg_handy": "Telefoon van de eigenaar",
+    "weg_telegram": "Telegram"
   }
 }

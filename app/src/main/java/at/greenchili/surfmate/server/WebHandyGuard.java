@@ -71,7 +71,12 @@ public final class WebHandyGuard {
             // 0.1.38.8 Hupe/Licht/Aufsperren-Schalter: einschalten nur am Auto oder mit Login, aus geht übers Handy
             "fahrzeugAktionen",
             // P3 (06.12.2026): Regel-Aktion „HTTP an fremde Adresse“ (Zielliste, verschlüsselte Kopfzeile)
-            "httpExtern"};
+            "httpExtern",
+            // Web-Feinschliff 07.12.2026 (Befund B6): „Shell-Befehle erlauben“ (automation.allowShell) nur am Display
+            // oder mit vollem Login; der direkte Weg POST /api/automations/settings sperrt AutomationApiHandler
+            "automation",
+            // 07.12.2026 Fern-Vollzugriff: Schalter und Sitzungen nur über /api/fernvoll/
+            "fernvoll"};
 
     /** POST/PUT {@code /api/settings/unified} mit einem geheimen Abschnitt. */
     public static boolean blocksEinstellungsAbschnitt(String method, String pathOnly, String body) {
@@ -111,11 +116,22 @@ public final class WebHandyGuard {
     }
 
     /** 403 mit dem Satz „Das geht nur am Auto oder mit PIN“ – als Seite oder als JSON. */
+    /** Schalter „Fernvollzugriff erlauben“ an und Telegram-Besitzer eingerichtet (Zahlenabgleich möglich). */
+    static boolean vollzugriffAnfragbar() {
+        try {
+            return at.greenchili.surfmate.auth.FernVollzugriff.get().schalter()
+                    && at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.hasOwner();
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     public static void sendeGesperrt(java.io.OutputStream out, String pathOnly) throws Exception {
         String text = Messages.get("errors.only_car_or_pin");
         if (pathOnly != null && pathOnly.startsWith("/api/")) {
+            // 07.12.2026: „vollzugriff“ sagt der Oberfläche, ob sie „Vollzugriff anfragen“ anbieten kann (web/shared/fernvoll.js)
             HttpResponse.sendJson(out, 403, new org.json.JSONObject().put("ok", false).put("grund", "nur_auto_oder_pin")
-                    .put("text", text).toString());
+                    .put("text", text).put("vollzugriff", vollzugriffAnfragbar()).toString());
             return;
         }
         byte[] b = ("<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width\">"

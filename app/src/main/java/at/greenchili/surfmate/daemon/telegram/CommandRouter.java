@@ -45,6 +45,8 @@ public class CommandRouter {
         alias("/tier", "/haustier", "/hund", "/pet", "/dog");
         // 0.1.38.8 Fahrzeug-Aktionen: nur Stand und sofort aus, nie auslösen
         alias("/aktionen", "/actions", "/notaus");
+        // Fern-Vollzugriff: Stand, alle Sitzungen beenden, Schalter aus - nie an (nur Besitzer-Chat)
+        alias("/vollzugriff", "/fullaccess", "/fernvoll");
         // 0.1.38.8 Bot auch bei abgestelltem Auto erreichbar (Frage nach der Kopplung)
         alias("/erreichbar", "/reachable");
         // 0.1.38.11 Bilder und Videos an Telegram (Standard an): Stand, ausschalten, nach Hinweis einschalten
@@ -93,6 +95,7 @@ public class CommandRouter {
         handlers.add(new CampingCommandHandler());
         handlers.add(new TierCommandHandler());
         handlers.add(new AktionenCommandHandler());
+        handlers.add(new VollzugriffCommandHandler());
         handlers.add(new ErreichbarCommandHandler());
         handlers.add(new BilderCommandHandler());
         handlers.add(new UpdateCommandHandler());

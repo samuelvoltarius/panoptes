@@ -557,6 +557,7 @@
       "menu": "/menue – Alle knoppen in één oogopslag",
       "updates": "/updates – Panoptes en launcher bijwerken",
       "kopplungen": "/kopplungen – Gekoppelde apparaten tonen en verwijderen (telefoon kwijt)",
+      "vollzugriff": "/vollzugriff – Volledige toegang op afstand tonen, beëindigen of uitschakelen",
       "bilder": "/bilder – Foto's en video's naar Telegram (`/bilder aus` zet ze uit)",
       "fehler": "/fehler – Foutmelding sturen, ook als het scherm vastloopt (`/fehler kaart hangt`)"
     },
@@ -1018,6 +1019,26 @@
       "anfrage": "🔑 Een browser wil zich aanmelden bij Panoptes.\nControlegetal: {0}\nSta het alleen toe als hetzelfde getal op je scherm staat. Deze aanmelding kan niet ontgrendelen en geen beveiligingsinstellingen wijzigen.",
       "erlaubt": "✅ Aanmelding toegestaan.",
       "abgelehnt": "❌ Aanmelding geweigerd."
+    },
+    "fernvoll": {
+      "anfrage": "🔓 Volledige toegang op afstand aangevraagd.\nIemand wil Panoptes op afstand volledig bedienen (updates, netwerk, koppelingen, instellingen).\n\nTik het getal dat op het scherm staat. Was jij dit niet: Weigeren.",
+      "erlaubt": "✅ Volledige toegang op afstand toegestaan.",
+      "falsche_zahl": "⛔ Verkeerd getal – geweigerd, nieuwe aanvragen kort geblokkeerd.",
+      "zahl_noetig": "Tik het getal dat op het scherm staat."
+    },
+    "vollzugriff": {
+      "status": "🔓 *Volledige toegang op afstand*",
+      "schalter_an": "Schakelaar „Volledige toegang op afstand toestaan”: 🟢 aan",
+      "schalter_aus": "Schakelaar „Volledige toegang op afstand toestaan”: ⚪ uit",
+      "sitzungen": "Actieve sessies: {0}",
+      "weg_telegram": "Telegram",
+      "weg_handy": "Telefoon van de eigenaar",
+      "aus_ok": "✅ Volledige toegang op afstand staat nu uit. Beëindigde sessies: {0}.",
+      "beendet_ok": "✅ Alle sessies met volledige toegang beëindigd: {0}. De schakelaar blijft aan.",
+      "failed": "⚠️ Ik kon de volledige toegang op afstand nu niet opvragen.",
+      "nur_auto": "Inschakelen kan alleen in de auto of met de toegangscode; hier alleen beëindigen en uitschakelen.",
+      "btn_beenden": "⏹ Sessies beëindigen",
+      "btn_aus": "⛔ Volledige toegang uit"
     },
     "cloud_uebergabe": {
       "anfrage": "☁️ *‘{0}’ wil je BYD-cloudaanmelding aan Panoptes overdragen*\nControlegetal: *{1}*\n\nKomt het getal overeen met dat in de cockpit? Je gegevens gaan versleuteld alleen naar je auto. Het verzoek geldt 5 minuten.",
@@ -3257,5 +3278,15 @@
     "sitz_teile_sitz_lenkrad": "Stoel en stuur",
     "sitz_teile_spiegel_lenkrad": "Spiegels en stuur",
     "sitz_teile_licht": "Alleen sfeerverlichting"
+  },
+  "fernvoll": {
+    "nicht_mit_vollzugriff": "Niet mogelijk met volledige toegang op afstand, alleen in de auto of met de toegangscode.",
+    "geraet_name": "Telegram volledige toegang",
+    "aktiv_meldung": "Volledige toegang op afstand is actief – via: {0}, apparaat: {1}. Geldig tot intrekking (Panoptes-webinterface, kaart „Volledige toegang op afstand”). Direct beëindigen: /vollzugriff aus",
+    "falsche_zahl_warnung": "Er is een verkeerd getal getikt voor volledige toegang op afstand. Nieuwe aanvragen zijn {0} minuten geblokkeerd. Was jij dit niet, zet volledige toegang op afstand dan uit in de auto.",
+    "weg": {
+      "telegram": "Telegram",
+      "handy": "Telefoon van de eigenaar"
+    }
   }
 }

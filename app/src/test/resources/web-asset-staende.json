@@ -40,24 +40,28 @@
   "v": "pn3"
  },
  "app-collapse.js": {
-  "sha256": "62fa50219cc4cbe989af1bf6a727d8bdbb7705daa6edf44594814db8b5e4f975",
-  "v": "2"
+  "sha256": "f75865f763b410e1c11cac1c9d662841adac5df8d7f0306e1174e41cda831c5b",
+  "v": "3"
  },
  "app-shell.css": {
-  "sha256": "3a186c261b04d00b2566b56e78c6d0661611f601a8f8d08325041afb914f9d4a",
-  "v": "pn11"
+  "sha256": "8e48bbe4b4de67b5c85c957c795b9687004307c035ead2baedc9d4e2fdd8dcd0",
+  "v": "pn12"
  },
  "app-shell.js": {
-  "sha256": "c1c699a36a7b5d5abe4ac2a9fb85b2d99e623de7228bcd645cc440e4a961fe64",
-  "v": "pn44"
+  "sha256": "5fdead36c7b27461ce3be3bde77de9dc79023da249acd42de1e27cc2e9aa635d",
+  "v": "pn46"
  },
  "app-tabs.css": {
-  "sha256": "27e60dceef92b7966fbf30e9dd95fb1d274b597dd77bfd015911446f7591d081",
-  "v": "5"
+  "sha256": "c1c58a5a60677b6106d06ed00e9c8b4d5f6d4b12add55f44c8b9ce9508d08f98",
+  "v": "6"
+ },
+ "app-tabs.js": {
+  "sha256": "40173ded47dcc2773d721ff283aec33fddc5311c46aa3b831c90728dd583b7f0",
+  "v": "2"
  },
  "app-updates.js": {
-  "sha256": "c96cb56e7597eca766e65b5f628264dbca8395fa6f48cd1870c8e72e9c5395fc",
-  "v": "8"
+  "sha256": "c72f93034b473501cd8c8a670227cc19b569c9f71e2cd37e1bc971b5adefac3a",
+  "v": "9"
  },
  "assistenz-hinweis.js": {
   "sha256": "eb08f98acf32bc2fe76d9c2a714ed24f642e57396b18b90d867056e0d6eb6821",
@@ -80,8 +84,8 @@
   "v": "av54"
  },
  "automations.js": {
-  "sha256": "1b9ff186ded47c8b96597ba207237ca6115643807b0c6a54342d79a84115d15e",
-  "v": "av75"
+  "sha256": "5cdee62c7e1302aaec99d5cb563d30773d52d6048a1650e645b1128d3a5b0484",
+  "v": "av76"
  },
  "backup-flow.js": {
   "sha256": "46fc5be33c98371822b0553449647ba6b4879895ba37fbab6e24fc1f070722a4",
@@ -96,8 +100,8 @@
   "v": "1"
  },
  "befehlslog.js": {
-  "sha256": "42a7bfdf6173a2d86260e0d0d0ec48667f518a13634350d7cf2655b4943a5734",
-  "v": "6"
+  "sha256": "71a01b30cfc9121696384828d02ad9cdc00b0115d0b2308c336d4aa4503fc82b",
+  "v": "7"
  },
  "belegung.js": {
   "sha256": "e790948feae9e705587dabe0e776b650ae7e3a8ca5a2bd0b473291832af3f9fc",
@@ -160,8 +164,8 @@
   "v": "pn2"
  },
  "display-werkzeuge.js": {
-  "sha256": "9796ee8368e47cec33c9eea4629219d46a7167cdbe7bb66fc999daad0c7f9ff4",
-  "v": "2"
+  "sha256": "09eeb1ef2837386fa83fbeb3623bea32b049cd1fed049116c340398cf9ac8c83",
+  "v": "3"
  },
  "einrichtung-web.js": {
   "sha256": "a3f93fcddad987126deb245fce0599594df29c4ce7b1f66333c6c8c1b33909e8",
@@ -194,6 +198,10 @@
  "fahrzeug-foto.js": {
   "sha256": "6e69e803a5af0d069ff69e1ad8577f84a34204b8c56911b3cf9c56b25b2d640d",
   "v": "2"
+ },
+ "fernvoll.js": {
+  "sha256": "80cbe6c22da6dc3c92fbe9d48a3eb7a41bdbd7b1cca43ef303b23f4c56eaac51",
+  "v": "1"
  },
  "genai.js": {
   "sha256": "6e66c65f8a158f6d46572717c0c41a586d58ea28d0c3737ad6918f0ef1d970e4",
@@ -256,8 +264,8 @@
   "v": "1"
  },
  "launcher-karte.js": {
-  "sha256": "c894085aae8cc61b9bbc38ac8f3f611010813f9469313a1d89a31ef6770366eb",
-  "v": "4"
+  "sha256": "6ad75753aa828b9aebf0b21ea7a2a9d75dbfde0d4df5ac176f157028cc6b401f",
+  "v": "5"
  },
  "map.js": {
   "sha256": "00a5f9c3d54ce582321d85465cac481a50083049307012d62a2d46d85c6d2ec9",
@@ -276,8 +284,8 @@
   "v": "1"
  },
  "network.js": {
-  "sha256": "a54486f7a6be4de2257b25b9484cee355443b8c99445e573a53dbcb864660161",
-  "v": "4"
+  "sha256": "3d93d75983b69a6817878746c0292450a5965b3a188577ba59941f45eb7bb87e",
+  "v": "5"
  },
  "neuigkeiten.js": {
   "sha256": "7ba8443e0ccf170162552d1e4b9a5ed8f5ba7f8780313a6786e4699cb52d7b0f",
@@ -392,8 +400,8 @@
   "v": "index6"
  },
  "styles.css": {
-  "sha256": "6e8575540f35a8a60f037664067f1d1f619a55594fd106fd08cd83b88b396eb9",
-  "v": "pn16"
+  "sha256": "c2bb496146f6dea2adf8d4ebc812cb878f9f4de7a116699a87b758c417a058c5",
+  "v": "pn17"
  },
  "surveillance.js": {
   "sha256": "8b44c22e03a6f5172dde0cab2857a1cc48720d989befcb7224387c4880e00272",

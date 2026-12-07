@@ -372,14 +372,31 @@ public final class EinstellungenApiHandler {
         }
         if (pathOnly.equals("/api/sitzung/erneuern") && method.equals("POST")) {
             // Gleitende Laufzeit: Kopplung bleibt dieselbe (gleiche id), nur exp wird neu gesetzt.
-            String jwt = AuthMiddleware.isExternRequest()
-                    ? AuthManager.generateJwt(PairingCodes.SCOPE, AuthMiddleware.requestKopplungsId())
-                    : AuthManager.generateJwt();
+            // 07.12.2026: Jede Sitzung bekommt nur ihresgleichen zurück. Vorher stellte dieser Weg einer Web-Sitzung
+            // (handyweb: Telegram, Handy-App, PC) einen JWT OHNE scope aus = voller Login für 30 Tage.
+            String jwt;
+            long laufzeit;
+            if (AuthMiddleware.isExternRequest()) {
+                jwt = AuthManager.generateJwt(PairingCodes.SCOPE, AuthMiddleware.requestKopplungsId());
+                laufzeit = AuthManager.JWT_EXPIRY_SECONDS;
+            } else if (AuthMiddleware.isHandyWebRequest()) {
+                String kid = AuthMiddleware.requestWebKopplungsId();
+                laufzeit = Kopplungen.ART_WEB.equals(Kopplungen.get().art(kid)) ? AuthApiHandler.TELEGRAM_SITZUNG_S
+                        : at.greenchili.surfmate.auth.WebSitzung.GUELTIG_JWT_S;
+                jwt = AuthManager.generateJwt(at.greenchili.surfmate.auth.WebSitzung.SCOPE, kid, laufzeit);
+            } else if (AuthMiddleware.isFernVollRequest()) {
+                laufzeit = at.greenchili.surfmate.auth.FernVollzugriff.JWT_S;
+                jwt = AuthManager.generateJwt(at.greenchili.surfmate.auth.FernVollzugriff.SCOPE,
+                        AuthMiddleware.requestFernVollKopplungsId(), laufzeit, AuthMiddleware.requestFernVollSid());
+            } else {
+                jwt = AuthManager.generateJwt();
+                laufzeit = AuthManager.JWT_EXPIRY_SECONDS;
+            }
             JSONObject res = new JSONObject();
             res.put("success", jwt != null);
             if (jwt != null) {
                 res.put("jwt", jwt);
-                res.put("expiresIn", AuthManager.JWT_EXPIRY_SECONDS);
+                res.put("expiresIn", laufzeit);
             }
             HttpResponse.sendJson(out, jwt != null ? 200 : 500, res.toString());
             return true;

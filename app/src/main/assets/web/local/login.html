@@ -327,6 +327,10 @@
             <button class="btn btn-secondary" id="tgBtn" onclick="telegramAnmelden()" style="margin-top:10px;">
                 <span data-i18n="login.telegram_btn">Per Telegram anmelden</span>
             </button>
+            <!-- 07.12.2026 Fern-Vollzugriff: Telegram mit Zahlenabgleich, nur wenn „Fernvollzugriff erlauben“ am Auto an ist -->
+            <button class="btn btn-secondary" id="tgVollBtn" onclick="telegramAnmelden(true)" style="margin-top:10px;">
+                <span data-i18n="login.telegram_voll_btn">Per Telegram mit Vollzugriff</span>
+            </button>
             <div id="tgBox" class="device-info" style="display:none; margin-top:12px;">
                 <div class="device-info-label" data-i18n="login.telegram_pruefzahl">Prüfzahl in Telegram</div>
                 <div class="device-info-value" id="tgPruefzahl" style="font-size:24px; letter-spacing:0.2em;"></div>
@@ -523,28 +527,38 @@
         
         // 0.1.21 Anmeldung per Telegram (ohne Zugangscode, ohne Sicherheitsrechte)
         let tgTimer = null;
-        async function telegramAnmelden() {
+        async function telegramAnmelden(voll) {
             const btn = document.getElementById('tgBtn');
+            const vollBtn = document.getElementById('tgVollBtn');
             hideStatus();
             btn.disabled = true;
+            vollBtn.disabled = true;
             try {
-                const r = await fetch('/auth/telegram/anfrage', { method: 'POST' });
+                const r = await fetch('/auth/telegram/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ voll: !!voll }) });
                 const d = await r.json().catch(() => ({}));
                 if (!d.ok) {
                     const g = d.grund || '';
                     showStatus(g === 'kein_telegram' ? t('login.telegram_kein', 'Telegram ist am Auto nicht eingerichtet.')
                         : g === 'ratenlimit' ? t('login.telegram_limit', 'Zu viele Versuche. Bitte später noch einmal.')
                         : g === 'zu_viele_offen' ? t('login.telegram_offen', 'Es warten schon Anfragen. Bitte kurz warten.')
+                        : g === 'vollzugriff_aus' ? t('login.telegram_voll_aus', 'Fernvollzugriff ist am Auto ausgeschaltet. Einschalten geht nur am Autobildschirm oder mit dem Zugangscode.')
+                        : g === 'gesperrt' ? t('login.telegram_voll_gesperrt', 'Nach einer falschen Zahl ist der Vollzugriff kurz gesperrt.')
                         : t('login.connection_retry', 'Connection error. Please try again.'), 'error');
                     btn.disabled = false;
+                    vollBtn.disabled = false;
                     return;
                 }
+                document.getElementById('tgHinweis').textContent = d.voll
+                    ? t('login.telegram_voll_warte', 'Tippe in Telegram genau diese Zahl. Eine falsche Zahl lehnt ab und sperrt kurz. Der Vollzugriff gilt, bis du ihn widerrufst.')
+                    : t('login.telegram_warte', 'Vergleiche die Zahl und tippe in Telegram auf „Erlauben“. Diese Anmeldung kann nicht aufsperren und keine Sicherheits-Einstellungen ändern.');
                 document.getElementById('tgPruefzahl').textContent = d.pruefzahl;
                 document.getElementById('tgBox').style.display = 'block';
                 tgWarten(d.id);
             } catch (e) {
                 showStatus(t('login.connection_retry', 'Connection error. Please try again.'), 'error');
                 btn.disabled = false;
+                vollBtn.disabled = false;
             }
         }
 
@@ -553,6 +567,7 @@
             tgTimer = null;
             document.getElementById('tgBox').style.display = 'none';
             document.getElementById('tgBtn').disabled = false;
+            document.getElementById('tgVollBtn').disabled = false;
             showStatus(text, art);
         }
 

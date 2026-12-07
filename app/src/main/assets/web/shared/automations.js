@@ -158,6 +158,7 @@ BYD.automations = {
             }
             const el = document.getElementById('autoAllowShell');
             if (el) el.checked = !!data.allowShell;
+            this.shellSperre(el);
             const safety = data.drivingSafety;
             const toggles = document.querySelectorAll('[data-safety-key]');
             for (let i = 0; i < toggles.length; i++) {
@@ -194,6 +195,23 @@ BYD.automations = {
         } finally {
             if (timeoutId) clearTimeout(timeoutId);
         }
+    },
+
+    // Web-Feinschliff 07.12.2026 (Befund B6): „Shell-Befehle erlauben“ schaltet nur das Display oder der volle Login (Kern:
+    // AutomationApiHandler.shellSchalterGesperrt). In der eingeschränkten Sitzung Schalter sperren, Hinweis darunter.
+    shellSperre(el) {
+        if (!el || !window.PanoptesGesperrt) return;
+        PanoptesGesperrt.eingeschraenkt().then(function (web) {
+            if (!web) return;
+            el.disabled = true;
+            const row = el.closest ? el.closest('.setting-row') : null;
+            if (!row || !row.parentNode || row.nextSibling && row.nextSibling.className === 'pn-shell-sperre') return;
+            const box = document.createElement('div');
+            box.className = 'pn-shell-sperre';
+            row.parentNode.insertBefore(box, row.nextSibling);
+            PanoptesGesperrt.zeige(box, { klein: true, text: (BYD.i18n && BYD.i18n.t && BYD.i18n.t('gesperrt.shell') !== 'gesperrt.shell' && BYD.i18n.t('gesperrt.shell'))
+                || 'Diesen Sicherheitsschalter stellst du mit dem Zugangscode oder direkt am Auto um.' });
+        });
     },
 
     async saveSettings() {
