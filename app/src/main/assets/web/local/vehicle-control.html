@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
+    <script src="../shared/theme.js?v=15"></script>
     <script src="../shared/skeleton.js?v=4"></script>
     <!-- View-mode bootstrap. Runs before first paint so the lite/immersive
          chrome renders without flicker. 'lite' (default) boots controls-only:
@@ -31,10 +31,10 @@
             }
         })();
     </script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
-    <link rel="stylesheet" href="../shared/vehicle-control.css?v=50">
-    <link rel="stylesheet" href="../shared/befehle-kacheln.css?v=1">
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <link rel="stylesheet" href="../shared/vehicle-control.css?v=51">
+    <link rel="stylesheet" href="../shared/befehle-kacheln.css?v=2">
 </head>
 <body>
     <div class="app-layout">
@@ -73,7 +73,7 @@
 
                     <div class="vc-status-bar">
                         <div class="vc-status-slot vc-status-slot--start">
-                            <div class="vc-pill compact-status-pill is-sk">
+                            <div class="vc-pill compact-status-pill is-sk" style="display:none;">
                                 <span class="dot grey compact-status-pill__dot"></span><span id="lockStatus">—</span>
                                 <div class="sk sk-cover vc-sk-pill" data-sk-group="vcLock"></div>
                             </div>
@@ -165,25 +165,25 @@
                     <div class="vc-tyre-strip" id="vcTyreOverlay">
                         <div class="vc-tyre-cell is-sk" data-corner="fl" data-state="muted" id="tyreFL">
                             <div class="vc-tyre-head compact-status-pill"><span class="vc-tyre-dot compact-status-pill__dot"></span><span class="vc-tyre-label" data-i18n="vehicle.pos_front_left">Vorn links</span><span class="vc-tyre-state">—</span></div>
-                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">PSI</span></div>
+                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">bar</span></div>
                             <div class="vc-tyre-sub"><span class="vc-tyre-kpa">— kPa</span><span class="vc-tyre-temp"><span class="vc-tyre-temp-val">—</span><span class="vc-tyre-temp-unit">°C</span></span></div>
                             <div class="sk sk-cover vc-sk-tyre-fill" data-sk-group="vcTyres"></div>
                         </div>
                         <div class="vc-tyre-cell is-sk" data-corner="fr" data-state="muted" id="tyreFR">
                             <div class="vc-tyre-head compact-status-pill"><span class="vc-tyre-dot compact-status-pill__dot"></span><span class="vc-tyre-label" data-i18n="vehicle.pos_front_right">Vorn rechts</span><span class="vc-tyre-state">—</span></div>
-                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">PSI</span></div>
+                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">bar</span></div>
                             <div class="vc-tyre-sub"><span class="vc-tyre-kpa">— kPa</span><span class="vc-tyre-temp"><span class="vc-tyre-temp-val">—</span><span class="vc-tyre-temp-unit">°C</span></span></div>
                             <div class="sk sk-cover vc-sk-tyre-fill" data-sk-group="vcTyres"></div>
                         </div>
                         <div class="vc-tyre-cell is-sk" data-corner="rl" data-state="muted" id="tyreRL">
                             <div class="vc-tyre-head compact-status-pill"><span class="vc-tyre-dot compact-status-pill__dot"></span><span class="vc-tyre-label" data-i18n="vehicle.pos_rear_left">Hinten links</span><span class="vc-tyre-state">—</span></div>
-                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">PSI</span></div>
+                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">bar</span></div>
                             <div class="vc-tyre-sub"><span class="vc-tyre-kpa">— kPa</span><span class="vc-tyre-temp"><span class="vc-tyre-temp-val">—</span><span class="vc-tyre-temp-unit">°C</span></span></div>
                             <div class="sk sk-cover vc-sk-tyre-fill" data-sk-group="vcTyres"></div>
                         </div>
                         <div class="vc-tyre-cell is-sk" data-corner="rr" data-state="muted" id="tyreRR">
                             <div class="vc-tyre-head compact-status-pill"><span class="vc-tyre-dot compact-status-pill__dot"></span><span class="vc-tyre-label" data-i18n="vehicle.pos_rear_right">Hinten rechts</span><span class="vc-tyre-state">—</span></div>
-                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">PSI</span></div>
+                            <div class="vc-tyre-psi"><span class="vc-tyre-psi-val">—</span><span class="vc-tyre-psi-unit">bar</span></div>
                             <div class="vc-tyre-sub"><span class="vc-tyre-kpa">— kPa</span><span class="vc-tyre-temp"><span class="vc-tyre-temp-val">—</span><span class="vc-tyre-temp-unit">°C</span></span></div>
                             <div class="sk sk-cover vc-sk-tyre-fill" data-sk-group="vcTyres"></div>
                         </div>
@@ -196,7 +196,7 @@
                         <div class="vc-panel-row" id="panelSecurity" style="display:none;">
                             <button class="vc-tile" id="btnLock" title="Lock" data-requires-cloud="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                <span data-i18n="vehicle.lock">Abschließen</span>
+                                <span data-i18n="vehicle.lock">Zusperren</span>
                             </button>
                             <button class="vc-tile" id="btnFlash" title="Blinken" data-i18n-attr="title:vehicle.flash" data-requires-cloud="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -698,7 +698,7 @@
     <!-- core.js polls /status every 5s and populates the sidebar status card
          (12V, ACC, SOC, range, SOH, fuel, network). Without it those values
          all stay unread since vehicle-control.js only manages the 3D scene. -->
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/tacho-sicht.js?v=2"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
     <script src="../shared/assistenz-hinweis.js?v=1"></script>
@@ -722,8 +722,8 @@
                 '../shared/vendor/gsap.min.js?v=12'
             ];
             var chain = window.VC_LITE ? [] : window.VC_VENDOR_CHAIN.slice();
-            chain.push('../shared/fahrzeug-foto.js?v=2');
-            chain.push('../shared/vehicle-control.js?v=vclite42');
+            chain.push('../shared/fahrzeug-foto.js?v=3');
+            chain.push('../shared/vehicle-control.js?v=vclite43');
             for (var i = 0; i < chain.length; i++) {
                 var s = document.createElement('script');
                 s.src = chain[i];

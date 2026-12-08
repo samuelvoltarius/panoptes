@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <title data-i18n="app.notifications_title">Meldungen – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       WebView detection MUST run before app-tabs.js builds the tab bar so
       we can filter OT_TABS to the Telegram-only flow on the head unit.
@@ -59,19 +59,19 @@
             : __OT_ALL_TABS;
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <link rel="manifest" href="/manifest.json">
     <style>
         .notif-page-body { max-width: 720px; margin: 0 auto; }
         .notif-section { margin-bottom: 28px; }
         .notif-section h2 {
-            font-size: 12px; font-weight: 600;
+            font-size: 14px; font-weight: 600;
             letter-spacing: 0.08em; text-transform: uppercase;
             color: var(--text-secondary);
             margin: 0 0 4px;
         }
         .notif-section-sub {
-            font-size: 13px; color: var(--text-muted);
+            font-size: 14px; color: var(--text-muted);
             line-height: 1.5; margin: 0 0 14px;
         }
         .notif-card {
@@ -94,13 +94,13 @@
             flex-wrap: wrap;
         }
         .notif-row-note {
-            font-size: 12px; color: var(--text-secondary);
+            font-size: 14px; color: var(--text-secondary);
             margin-top: 2px;
         }
         .notif-sev-pill {
             position: relative;
             display: inline-block;
-            font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+            font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
             padding: 2px 8px; border-radius: 999px;
             background: var(--bg-hover);
             color: var(--text-secondary);
@@ -128,7 +128,7 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: var(--text-primary);
-            font-size: 11px; font-weight: 400; line-height: 1.45;
+            font-size: 14px; font-weight: 400; line-height: 1.45;
             text-transform: none; letter-spacing: 0;
             white-space: normal; text-align: left;
             opacity: 0; pointer-events: none;
@@ -173,7 +173,7 @@
             padding: 0 18px;
             border: 1px solid rgba(0,229,255,0.4); border-radius: 8px;
             background: rgba(0,229,255,0.08); color: #00E5FF;
-            font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer;
+            font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer;
             white-space: nowrap;
             font-family: inherit;
         }
@@ -192,7 +192,7 @@
             padding: 10px 12px;
             border: 0; border-left: 1px solid var(--border-subtle);
             background: transparent; color: var(--text-secondary);
-            font-family: inherit; font-size: 13px; font-weight: 500;
+            font-family: inherit; font-size: 14px; font-weight: 500;
             line-height: 1.2; cursor: pointer; white-space: nowrap;
             text-overflow: ellipsis; overflow: hidden;
         }
@@ -202,7 +202,7 @@
             background: rgba(0,229,255,0.15); color: #00E5FF;
         }
         .notif-seg.disabled { opacity: 0.5; pointer-events: none; }
-        .notif-seg-hint { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+        .notif-seg-hint { font-size: 14px; color: var(--text-muted); margin-top: 10px; }
         /* Compact variant: sits inline on the right of a .notif-row (like
            .notif-range does) instead of spanning the card. Same look,
            fixed-size segments. */
@@ -210,10 +210,10 @@
             width: auto; flex-shrink: 0;
         }
         .notif-seg-compact .notif-seg-btn {
-            flex: 0 0 auto; padding: 8px 14px; font-size: 12px;
+            flex: 0 0 auto; padding: 8px 14px; font-size: 14px;
         }
         .notif-status {
-            font-size: 13px; padding: 12px 16px; border-radius: 8px;
+            font-size: 14px; padding: 12px 16px; border-radius: 8px;
             margin: 12px 0; line-height: 1.5;
         }
         .notif-status.ok    { background: rgba(0,229,255,0.08); color: #00E5FF; }
@@ -221,7 +221,7 @@
         .notif-status.error { background: rgba(255,107,107,0.08); color: #FF6B6B; }
         .notif-status code {
             background: var(--bg-elevated); padding: 2px 6px; border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace; font-size: 12px;
+            font-family: 'JetBrains Mono', monospace; font-size: 14px;
         }
         .notif-permission-row {
             display: grid;
@@ -252,7 +252,7 @@
         .device-row:last-child { border-bottom: 0; }
         .device-row-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .device-row-label { font-weight: 500; }
-        .device-row-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .device-row-meta { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
         /* "(this device)" tag — small tonal chip inline with the device label
            so the user can identify the row corresponding to the current
            browser before clicking Remove. */
@@ -260,7 +260,7 @@
             display: inline-block;
             margin-left: 8px;
             padding: 1px 8px;
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -272,7 +272,7 @@
         }
         .empty-state {
             padding: 24px 16px; text-align: center;
-            color: var(--text-secondary); font-size: 13px;
+            color: var(--text-secondary); font-size: 14px;
         }
 
         /* ============================================================
@@ -294,7 +294,7 @@
             background: var(--bg-base);
             color: var(--text-primary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 13px; text-align: center;
+            font-size: 14px; text-align: center;
             /* Chrome 58 in the head-unit WebView still paints spinners on
                number inputs; they'd overlap the 68px field. */
             -moz-appearance: textfield;
@@ -313,15 +313,15 @@
             border-color: #FF6B6B;
             box-shadow: 0 0 0 2px rgba(255,107,107,0.18);
         }
-        .notif-range-sep { color: var(--text-muted); font-size: 12px; }
+        .notif-range-sep { color: var(--text-muted); font-size: 14px; }
         .notif-num-unit {
-            color: var(--text-muted); font-size: 11px;
+            color: var(--text-muted); font-size: 14px;
             width: 26px; text-align: left;
         }
         /* Live PSI echo under each axle label, so a user thinking in PSI can
            sanity-check a kPa entry without leaving the page. */
         .notif-row-conv {
-            font-size: 11px; color: var(--text-muted);
+            font-size: 14px; color: var(--text-muted);
             margin-top: 3px;
             font-family: 'JetBrains Mono', monospace;
         }
@@ -331,7 +331,7 @@
             padding: 14px 16px;
         }
         .notif-card-actions .notif-hint {
-            font-size: 12px; color: var(--text-muted);
+            font-size: 14px; color: var(--text-muted);
             margin-right: auto; max-width: 60%;
         }
         @media (max-width: 520px) {
@@ -496,7 +496,7 @@
         .nl-fchip {
             display: inline-flex; align-items: center; height: 36px; padding: 0 12px;
             border-radius: var(--radius-full); background: var(--bg-surface); border: 1px solid var(--border-subtle);
-            color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer;
+            color: var(--text-secondary); font-size: 14px; font-weight: 600; cursor: pointer;
             transition: background .2s, color .2s, border-color .2s; white-space: nowrap; max-width: 46vw;
             -webkit-tap-highlight-color: transparent; touch-action: manipulation;
         }
@@ -511,7 +511,7 @@
         .nl-fchip-reset > svg:first-child { margin-right: 0; }
         /* Narrow phones: tighten chips so all three + reset fit the row. */
         @media (max-width: 400px) {
-            .nl-fchip { padding: 0 10px; height: 34px; font-size: 12px; }
+            .nl-fchip { padding: 0 10px; height: 34px; font-size: 14px; }
             .nl-fchip > svg:first-child { margin-right: 5px; width: 14px; height: 14px; }
             .nl-fchip-caret { margin-left: 3px; }
             .nl-filterbar > * + * { margin-left: 6px; }
@@ -557,8 +557,8 @@
         .calendar-nav button { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--bg-elevated); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; transition: all .2s; }
         .calendar-nav button:hover { background: var(--bg-hover); color: var(--text-primary); }
         .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-        .calendar-weekday { text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 8px 0; text-transform: uppercase; }
-        .calendar-day { aspect-ratio: 1; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; position: relative; transition: all .2s; min-height: 40px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .calendar-weekday { text-align: center; font-size: 14px; font-weight: 600; color: var(--text-muted); padding: 8px 0; text-transform: uppercase; }
+        .calendar-day { aspect-ratio: 1; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; color: var(--text-secondary); cursor: pointer; position: relative; transition: all .2s; min-height: 40px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
         .calendar-day:hover { background: var(--bg-hover); }
         .calendar-day:active { background: var(--bg-elevated); transform: scale(.95); }
         .calendar-day.other-month { color: var(--text-muted); opacity: .5; }
@@ -578,7 +578,7 @@
         }
         .nl-date-preset:hover { color: var(--text-primary); }
         .nl-date-preset.active { background: var(--brand-primary); color: var(--bg-base); border-color: var(--brand-primary); }
-        .nl-date-divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+        .nl-date-divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
         .nl-date-divider::before, .nl-date-divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--border-subtle); }
         .nl-date-divider span { padding: 0 10px; }
         .nl-date-summary { text-align: center; font-size: 14px; font-weight: 600; color: var(--text-primary); padding: 6px 0; }
@@ -589,8 +589,8 @@
         .nl-bulk-bar { display: none; align-items: center; justify-content: space-between; padding: 10px 14px; margin-bottom: 12px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--border-default); position: sticky; top: 0; z-index: 6; }
         .nl-bulk-left { display: flex; align-items: center; }
         .nl-bulk-left > * + * { margin-left: 10px; }
-        .nl-bulk-count { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-        .nl-bulk-link { font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; background: none; }
+        .nl-bulk-count { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .nl-bulk-link { font-size: 14px; font-weight: 600; color: var(--text-secondary); cursor: pointer; background: none; }
         .nl-bulk-link:hover { color: var(--text-primary); }
 
         /* ---- The cards ---- */
@@ -623,18 +623,18 @@
         .nl-title { font-size: 15px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .nl-jump { margin-left: 8px; color: var(--text-muted); flex: 0 0 auto; }
         .nl-jump svg { width: 15px; height: 15px; vertical-align: middle; }
-        .nl-text { font-size: 13px; color: var(--text-secondary); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .nl-text { font-size: 14px; color: var(--text-secondary); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         .nl-meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px; }
         .nl-meta > * { margin-right: 8px; margin-top: 4px; }
-        .nl-time { font-size: 12px; color: var(--text-muted); margin-left: auto; margin-right: 0; }
+        .nl-time { font-size: 14px; color: var(--text-muted); margin-left: auto; margin-right: 0; }
 
-        .nl-sev-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: .03em; }
+        .nl-sev-pill { font-size: 14px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: .03em; }
         .nl-sev-pill.sev-info { background: rgba(133,207,255,0.16); color: var(--status-info); }
         .nl-sev-pill.sev-warn { background: rgba(255,184,112,0.16); color: var(--status-warning); }
         .nl-sev-pill.sev-critical { background: rgba(255,180,171,0.16); color: var(--status-danger); }
-        .nl-group-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--text-secondary); }
-        .nl-place { font-size: 12px; color: var(--text-secondary); }
-        .nl-chip { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: var(--radius-sm); background: var(--bg-elevated); color: var(--text-secondary); }
+        .nl-group-pill { font-size: 14px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); background: var(--bg-elevated); color: var(--text-secondary); }
+        .nl-place { font-size: 14px; color: var(--text-secondary); }
+        .nl-chip { font-size: 14px; font-weight: 600; padding: 2px 7px; border-radius: var(--radius-sm); background: var(--bg-elevated); color: var(--text-secondary); }
         .nl-chip.prox-veryclose { background: rgba(255,180,171,0.18); color: var(--status-danger); }
         .nl-chip.prox-close { background: rgba(255,184,112,0.18); color: var(--status-warning); }
 
@@ -652,13 +652,13 @@
         /* Pagination (events-style Prev / Next). */
         .nl-pagination { display: none; justify-content: center; align-items: center; padding: 16px; margin-top: 8px; border-top: 1px solid var(--border-subtle); }
         .nl-pagination > * + * { margin-left: 8px; }
-        .pagination-btn { padding: 8px 16px; background: var(--bg-elevated); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 13px; font-weight: 500; transition: all .2s; display: flex; align-items: center; cursor: pointer; }
+        .pagination-btn { padding: 8px 16px; background: var(--bg-elevated); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 14px; font-weight: 500; transition: all .2s; display: flex; align-items: center; cursor: pointer; }
         .pagination-btn svg { width: 14px; height: 14px; }
         .pagination-btn.prev svg { margin-right: 6px; }
         .pagination-btn.next svg { margin-left: 6px; }
         .pagination-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
         .pagination-btn:disabled { opacity: .4; cursor: not-allowed; }
-        .pagination-info { font-size: 13px; color: var(--text-muted); padding: 0 12px; }
+        .pagination-info { font-size: 14px; color: var(--text-muted); padding: 0 12px; }
 
         /* Skeleton + empty */
         .nl-skel-card { height: 76px; border-radius: var(--radius-lg); background: var(--bg-surface); opacity: .5; animation: nlPulse 1.3s ease-in-out infinite; }
@@ -773,7 +773,7 @@
                             <div class="nl-empty" id="nlEmpty" style="display:none;">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                                 <div data-i18n="notiflog.empty">Noch nichts da</div>
-                                <div style="font-size:13px;margin-top:6px;" data-i18n="notiflog.empty_hint">Jede Meldung, die du bekommst, bleibt hier, damit du sie jederzeit nachlesen kannst.</div>
+                                <div style="font-size:14px;margin-top:6px;" data-i18n="notiflog.empty_hint">Jede Meldung, die du bekommst, bleibt hier, damit du sie jederzeit nachlesen kannst.</div>
                             </div>
 
                             <!-- Pagination -->
@@ -1067,14 +1067,14 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/ts-https.js?v=2"></script>
+    <script src="../shared/ts-https.js?v=3"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <!-- surveillance.js owns the SurvSettings module that backs the Telegram
          tier toggles. We load it here so the v2TelegramSendStartPing /
          v2TelegramTierGroup controls hooked into surveillance.js wiring
          keep firing without a per-page bridge. -->
-    <script src="../shared/surveillance.js?v=survtoggle15"></script>
+    <script src="../shared/surveillance.js?v=survtoggle16"></script>
     <script src="../shared/notif-log.js?v=3"></script>
     <script>
         function toggleSidebar() {
@@ -2339,7 +2339,7 @@
                 var row = document.createElement('div');
                 row.className = 'device-row';
                 var lastSeen = s.lastSeenAt
-                    ? new Date(s.lastSeenAt).toLocaleString()
+                    ? (window.BYD && BYD.fmt ? BYD.fmt.dateTime(s.lastSeenAt) : new Date(s.lastSeenAt).toLocaleString())
                     : BYD.i18n.t('notif.device_never');
                 var isThis = localId && s.id === localId;
                 // "(this device)" tag is rendered as a small subdued chip so

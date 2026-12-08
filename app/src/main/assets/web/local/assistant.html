@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-i18n="app.assistant_title">Frag Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <script>
         window.OT_TABS = [
             { id: 'assistant', label: 'Assistant', i18n: 'genai.tab_assistant', svg: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>' },
@@ -19,7 +19,7 @@
         };
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .ai-state {
             display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
@@ -36,7 +36,7 @@
         .ai-state-icon svg { width: 19px; height: 19px; }
         .ai-state-copy { flex: 1; min-width: 0; }
         .ai-state-title { font-size: 14px; font-weight: 650; color: var(--text-primary); }
-        .ai-state-desc { margin-top: 3px; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+        .ai-state-desc { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
         .ai-state-action { flex: 0 0 auto; }
 
         .ai-quick-actions {
@@ -49,7 +49,7 @@
         .ai-chip {
             flex: 0 0 auto; border: 1px solid var(--border-color);
             border-radius: 999px; background: var(--bg-elevated);
-            color: var(--text-secondary); font: inherit; font-size: 12px;
+            color: var(--text-secondary); font: inherit; font-size: 14px;
             padding: 8px 12px; cursor: pointer; white-space: nowrap;
         }
         .ai-chip:active { transform: scale(.98); }
@@ -68,7 +68,7 @@
         }
         .ai-empty svg { width: 42px; height: 42px; opacity: .45; margin-bottom: 12px; }
         .ai-empty strong { color: var(--text-primary); font-size: 15px; }
-        .ai-empty span { max-width: 420px; margin-top: 6px; font-size: 12px; line-height: 1.5; }
+        .ai-empty span { max-width: 420px; margin-top: 6px; font-size: 14px; line-height: 1.5; }
         .ai-message { display: flex; min-width: 0; margin: 10px 0; }
         .ai-message.user { justify-content: flex-end; }
         .ai-bubble {
@@ -116,7 +116,7 @@
         }
         .ai-grounding-label {
             margin: -2px 0 8px; color: var(--brand-primary);
-            font-size: 10px; font-weight: 700; letter-spacing: .05em;
+            font-size: 14px; font-weight: 700; letter-spacing: .05em;
             text-transform: uppercase;
         }
         .ai-result-card {
@@ -126,23 +126,23 @@
             border: 1px solid var(--border-color); border-radius: 10px;
             background: var(--bg-base);
         }
-        .ai-result-card strong { display: block; font-size: 13px; }
+        .ai-result-card strong { display: block; font-size: 14px; }
         .ai-result-detail {
             margin-top: 5px; color: var(--text-secondary);
-            font-size: 12px; line-height: 1.4;
+            font-size: 14px; line-height: 1.4;
         }
         .ai-result-meta {
-            margin-top: 6px; color: var(--text-muted); font-size: 11px;
+            margin-top: 6px; color: var(--text-muted); font-size: 14px;
         }
         .ai-result-actions {
             display: flex; flex-wrap: wrap; margin-top: 9px;
         }
         .ai-result-actions > * { margin: 0 7px 7px 0; }
-        .ai-result-actions .btn { padding: 7px 10px; font-size: 11px; }
+        .ai-result-actions .btn { padding: 7px 10px; font-size: 14px; }
         .ai-draft-safety {
             margin-top: 8px; padding: 7px 8px; border-radius: 7px;
             color: var(--status-warning); background: var(--bg-elevated);
-            font-size: 11px; line-height: 1.35;
+            font-size: 14px; line-height: 1.35;
         }
         .ai-community-results { margin-top: 8px; }
         .ai-local-grid {
@@ -151,7 +151,7 @@
         }
         .ai-local-list {
             display: flex; flex-direction: column; gap: 8px;
-            color: var(--text-secondary); font-size: 12px;
+            color: var(--text-secondary); font-size: 14px;
         }
         .ai-local-list .ai-result-card { margin-top: 0; }
 
@@ -175,7 +175,7 @@
         .ai-inline-note {
             margin-top: 10px; padding: 9px 10px; border-radius: 9px;
             color: var(--text-secondary); background: var(--bg-elevated);
-            font-size: 11px; line-height: 1.45;
+            font-size: 14px; line-height: 1.45;
         }
 
         .ai-composer {
@@ -209,7 +209,7 @@
             color: #fff; border-color: transparent; background: var(--danger);
             box-shadow: 0 0 0 4px rgba(239, 68, 68, .18);
         }
-        .ai-voice-note { margin: 8px 2px 0; font-size: 11px; color: var(--text-muted); }
+        .ai-voice-note { margin: 8px 2px 0; font-size: 14px; color: var(--text-muted); }
         .ai-voice-note.is-live { color: var(--danger); font-weight: 650; }
 
         .ai-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -230,13 +230,13 @@
             padding: 10px 12px; border-radius: 10px;
             background: var(--bg-elevated); min-width: 0;
         }
-        .ai-runtime-item span { display: block; font-size: 11px; color: var(--text-muted); }
+        .ai-runtime-item span { display: block; font-size: 14px; color: var(--text-muted); }
         .ai-runtime-item strong {
-            display: block; margin-top: 3px; font-size: 13px;
+            display: block; margin-top: 3px; font-size: 14px;
             color: var(--text-primary); overflow-wrap: anywhere;
         }
         .ai-privacy-list { margin: 0; padding-left: 20px; color: var(--text-secondary); }
-        .ai-privacy-list li { margin: 9px 0; line-height: 1.5; font-size: 13px; }
+        .ai-privacy-list li { margin: 9px 0; line-height: 1.5; font-size: 14px; }
         @media (max-width: 1100px) {
             .ai-local-grid { grid-template-columns: 1fr; }
             .ai-insight-grid { grid-template-columns: 1fr; }
@@ -256,7 +256,7 @@
             }
             .ai-state-action .btn {
                 min-height: 36px; padding: 7px 12px;
-                font-size: 12px;
+                font-size: 14px;
             }
             .ai-quick-actions {
                 display: flex; margin: 0 -4px 2px;
@@ -712,9 +712,9 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
-    <script src="../shared/genai.js?v=13"></script>
+    <script src="../shared/genai.js?v=14"></script>
     <script>
         // Datenschutz (0.1.8): an der Schlüssel-Eingabe klar sagen, wohin die Anfragen gehen.
         (function () {

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.3 (Rang 7) „Was kann ich sagen?“ und Assistent-Knopf (SprachHilfe.kt, SprachKnopf.kt) -->
+<resources>
+    <string name="sh_titel">Ne diyebilirim?</string>
+    <string name="sh_laedt">Yükleniyor …</string>
+    <string name="sh_noch_nicht_kurz">henüz değil</string>
+    <string name="sh_sprache_beschr" formatted="true">Dil: %1$s</string>
+    <string name="sh_schliessen">Kapat</string>
+    <string name="sh_fehlt">Panoptes yanıt vermiyor. Sesli komutlar Panoptes gerektirir.</string>
+    <string name="sh_aus">Sesli komutlar kapalı. Panoptes içinde Veri paylaşımı altından açabilirsin.</string>
+    <string name="sh_noch_nicht">Konuşma tanıma bu dilde henüz çalışmıyor (yalnızca Almanca ve İngilizce). Bir cümleye dokunmak çalışır.</string>
+    <string name="sh_kein_modell">Konuşma modeli eksik. Panoptes içinde Veri paylaşımı altından yükleyebilirsin.</string>
+    <string name="sh_bereit">Hazır: mikrofona ya da bir cümleye dokun.</string>
+    <string name="sh_weck" formatted="true">Ya da “%1$s” de.</string>
+    <string name="sh_panoptes_oeffnen">Panoptes\'te aç</string>
+    <string name="sh_jetzt">Şimdi konuş</string>
+    <string name="sh_suche">Komut ara</string>
+    <string name="sh_alle">Tümü</string>
+    <string name="sh_k_klima">Klima</string>
+    <string name="sh_k_navigation">Navigasyon</string>
+    <string name="sh_k_medien">Medya</string>
+    <string name="sh_k_allgemein">Genel</string>
+    <string name="sh_probieren">Dene</string>
+    <string name="sh_tipp_ausfuehren">Çalıştırmak için bir cümleye dokun, tıpkı söylemek gibi. Klima her zaman önce sorar.</string>
+    <string name="sh_keine">Bir şey bulunamadı.</string>
+    <string name="sh_sag">Örneğin şunu söyle:</string>
+    <string name="sh_ausfuehren_beschr" formatted="true">“%1$s” çalıştır</string>
+    <string name="sh_nie">Sesle asla: korna, sinyaller, farlar ve alarm.</string>
+    <string name="sh_b_lesen">Yalnızca okuma</string>
+    <string name="sh_b_rueckfrage">Önce sorar</string>
+    <string name="sh_b_vorschau">Önizleme açar</string>
+    <string name="sh_b_medien">Müziği kontrol eder</string>
+    <string name="sh_knopf_beschr">Konuş (sesli komutlar)</string>
+    <string name="sh_knopf_zeigen">Konuş düğmesini göster</string>
+    <string name="sh_t_klima_an">Klima açık</string>
+    <string name="sh_e_klima_an">Klimayı açar. Panoptes önce “Evet/Hayır” diye sorar.</string>
+    <string name="sh_t_klima_aus">Klima kapalı</string>
+    <string name="sh_e_klima_aus">Sorduktan sonra klimayı kapatır.</string>
+    <string name="sh_t_waermer">Daha sıcak</string>
+    <string name="sh_e_waermer">Klima bir kademe daha sıcak – asla uydurulmuş bir sıcaklık değil. Önce sorar.</string>
+    <string name="sh_t_kaelter">Daha serin</string>
+    <string name="sh_e_kaelter">Klima bir kademe daha serin. Önce sorar.</string>
+    <string name="sh_t_navi_heim">Eve git</string>
+    <string name="sh_e_navi_heim">Kayıtlı evine giden rotayı gösterir. Yönlendirme yalnızca Başlat’a dokunduğunda başlar.</string>
+    <string name="sh_t_musik_weiter">Sonraki şarkı</string>
+    <string name="sh_e_musik_weiter">Çalan müziğin sonraki şarkısına geçer.</string>
+    <string name="sh_t_musik_zurueck">Önceki şarkı</string>
+    <string name="sh_e_musik_zurueck">Önceki şarkıya döner.</string>
+    <string name="sh_t_musik_pause">Müziği duraklat</string>
+    <string name="sh_e_musik_pause">Çalan müziği duraklatır.</string>
+    <string name="sh_t_wo_bin_ich">Neredeyim?</string>
+    <string name="sh_e_wo_bin_ich">Yer zaten çevrimdışı biliniyorsa adını söyler. Yalnızca okur.</string>
+    <string name="sh_t_reichweite">Menzil</string>
+    <string name="sh_e_reichweite">Elektrikli menzili km olarak söyler. Yalnızca okur.</string>
+</resources>

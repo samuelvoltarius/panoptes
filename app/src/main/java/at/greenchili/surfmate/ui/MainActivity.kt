@@ -1144,6 +1144,19 @@ open class MainActivity : AppCompatActivity() {
     }
 
     private fun fallbackToSettingsRequest() {
+        // Rundgang U-3: Vor der fremden Android-Seite in einem Satz sagen, was dort zu tun ist und wozu.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            val gezeigt = at.greenchili.surfmate.ui.dialog.GrosseRueckfrage.zeigen(
+                this, getString(R.string.speicher_erklaerung), true) { ok ->
+                if (ok) speicherSeiteOeffnen()
+                else android.util.Log.i("MainActivity", "All-Files-Access: Erklärung abgebrochen, bleibt im Legacy-Modus")
+            }
+            if (gezeigt) return
+        }
+        speicherSeiteOeffnen()
+    }
+
+    private fun speicherSeiteOeffnen() {
         when (StorageSetup.requestStoragePermission(this)) {
             StorageSetup.RequestOutcome.REQUESTED_RUNTIME,
             StorageSetup.RequestOutcome.OPENED_SETTINGS -> {

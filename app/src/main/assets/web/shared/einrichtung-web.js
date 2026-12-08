@@ -163,7 +163,7 @@
         var erl = el('button', 'btn', t('erledigt_knopf'));
         erl.type = 'button';
         erl.setAttribute('data-erledigt', id);
-        erl.style.cssText = 'font-size:13px;padding:4px 10px;min-height:36px;flex:none;margin-left:8px';
+        erl.style.cssText = 'font-size:14px;padding:4px 10px;min-height:36px;flex:none;margin-left:8px';
         erl.onclick = function () {
             erl.disabled = true;
             fetch('/api/einrichtung/erledigt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) })

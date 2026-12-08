@@ -33,11 +33,16 @@ object Frei {
     /** Rechteck [x, y, b, h] in Einheiten: die feine Lage, sonst die Zellen. */
     fun rect(e: Element): IntArray =
         if (e.fx != null && e.fy != null && e.fb != null && e.fh != null) intArrayOf(e.fx, e.fy, e.fb, e.fh)
-        else intArrayOf(e.x * FEIN, e.y * FEIN, e.b * FEIN, e.h * FEIN)
+        else intArrayOf(fein(e.x), fein(e.y), fein(e.b), fein(e.h))
+
+    /** Rundgang 08.12. (D-1): Zelle × [FEIN] ohne Überlauf (riesige Werte aus einer Datei bleiben riesig statt negativ/0). */
+    private fun fein(v: Int): Int = (v.toLong() * FEIN).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
 
     fun ueberlappt(a: IntArray, b: IntArray) = a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
 
-    fun imRand(r: IntArray) = r[2] >= 1 && r[3] >= 1 && r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= BREITE && r[1] + r[3] <= HOEHE
+    // Rundgang 08.12. (D-1): Summe als Long, sonst ließ fx = 2^31-10, fb = 100 den Rand per Überlauf durch
+    fun imRand(r: IntArray) = r[2] >= 1 && r[3] >= 1 && r[0] >= 0 && r[1] >= 0 &&
+        r[0].toLong() + r[2] <= BREITE && r[1].toLong() + r[3] <= HOEHE
 
     fun passt(seite: List<Element>, r: IntArray, ohne: String? = null): Boolean = imRand(r) && seite.none { it.id != ohne && ueberlappt(rect(it), r) }
 

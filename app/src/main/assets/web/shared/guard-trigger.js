@@ -77,20 +77,20 @@
         s.id = 'pn-trigger-style';
         s.textContent = [
             '.pn-trig h3{font-family:var(--family-display,sans-serif);font-size:18px;margin:0 0 8px;color:var(--on-surface)}',
-            '.pn-trig .intro,.pn-trig .foot{color:var(--on-surface-variant);font-size:13.5px;margin:0 0 12px}',
+            '.pn-trig .intro,.pn-trig .foot{color:var(--on-surface-variant);font-size:14px;margin:0 0 12px}',
             '.pn-trig label.opt{display:flex;align-items:flex-start;padding:12px;border:1px solid var(--sm-line);border-radius:14px;margin:0 0 10px;cursor:pointer}',
             '.pn-trig label.opt.on{border-color:var(--sm-aqua);background:rgba(95,214,230,.08)}',
             '.pn-trig label.opt.off{opacity:.5;cursor:not-allowed}',
             '.pn-trig label.opt input{margin:4px 12px 0 0;flex:none}',
             '.pn-trig label.opt b{display:block;color:var(--on-surface);font-size:14.5px}',
-            '.pn-trig label.opt small{display:block;color:var(--on-surface-variant);font-size:12.5px;margin-top:3px}',
-            '.pn-trig .warn{color:var(--status-warning);font-size:12.5px;margin-top:6px}',
+            '.pn-trig label.opt small{display:block;color:var(--on-surface-variant);font-size:14px;margin-top:3px}',
+            '.pn-trig .warn{color:var(--status-warning);font-size:14px;margin-top:6px}',
             '.pn-trig .row{display:flex;flex-wrap:wrap;align-items:center;margin-top:6px}',
             '.pn-trig .row>*{margin:0 10px 8px 0}',
             '.pn-trig button{border:1px solid var(--sm-line);background:rgba(255,255,255,.075);color:var(--on-surface);border-radius:12px;padding:10px 14px;font:600 13.5px var(--family-body,sans-serif);cursor:pointer}',
             '.pn-trig button.lime{background:var(--sm-lime);color:#1d2a00;border-color:transparent}',
             '.pn-trig button:disabled{opacity:.5;cursor:default}',
-            '.pn-trig .msg{font-size:13px;color:var(--on-surface-variant)}'
+            '.pn-trig .msg{font-size:14px;color:var(--on-surface-variant)}'
         ].join('\n');
         document.head.appendChild(s);
     }

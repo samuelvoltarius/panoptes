@@ -57,7 +57,7 @@ public class ScreenshotPrivacyModeAssetTest {
         for (String page : pages) {
             assertTrue(page, readRepositoryFile(
                     "app/src/main/assets/web/local/" + page)
-                    .contains("../shared/core.js?v=pn6"));
+                    .contains("../shared/core.js?v=pn7"));
         }
     }
 

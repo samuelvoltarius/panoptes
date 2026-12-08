@@ -1215,7 +1215,7 @@ BYD.core = {
             // "Frakoblet") clip with ellipsis rather than push the row out
             // of the card.
             pill.style.cssText = 'padding:2px 6px;border-radius:10px;' +
-                'font-size:10px;font-weight:600;letter-spacing:.3px;' +
+                'font-size:14px;font-weight:600;letter-spacing:.3px;' +
                 'text-transform:uppercase;max-width:100%;display:inline-block;' +
                 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' +
                 'vertical-align:middle;';
@@ -1283,7 +1283,7 @@ BYD.core = {
         if (soc === null && status.vehicleDataReady === false && !this.hasEverHadVehicleData) {
             if (evPercentValue) {
                 evPercentValue.textContent = (BYD.i18n && BYD.i18n.t('status.waiting_vehicle')) || 'Warte auf das Auto …';
-                evPercentValue.style.fontSize = '11px';
+                evPercentValue.style.fontSize = '14px';
                 evPercentValue.style.fontWeight = '600';
                 evPercentValue.style.letterSpacing = '.3px';
             }
@@ -1745,7 +1745,8 @@ BYD.core = {
 
         const toast = document.createElement('div');
         toast.className = 'toast ' + type;
-        toast.textContent = text;
+        toast.textContent = (BYD.fmt && typeof text === 'string') ? BYD.fmt.klartext(text) : text;
+        if (typeof text === 'string' && toast.textContent !== text) toast.title = text;
         container.appendChild(toast);
 
         setTimeout(() => {
@@ -1754,6 +1755,68 @@ BYD.core = {
         }, duration);
     }
 };
+
+// U-13: Zahlen, Geld und Datum je Sprache (de: "3,16 kWh", "0,91 €", "8. Dez. 2026, 04:12"). ES5, Chrome 74.
+BYD.fmt = (function () {
+    function lang() {
+        try { return (BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de'; } catch (e) { return 'de'; }
+    }
+    function num(v, d) {
+        var n = Number(v);
+        if (!isFinite(n)) return String(v);
+        d = d == null ? 0 : d;
+        try { return n.toLocaleString(lang(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
+        catch (e) { return n.toFixed(d); }
+    }
+    function money(v, d, cur) {
+        var z = num(v, d == null ? 2 : d);
+        cur = cur || '€';
+        var l = lang();
+        if (l === 'en') return cur + z;
+        if (l === 'nl') return cur + ' ' + z;
+        return z + ' ' + cur;
+    }
+    function toDate(ts) {
+        if (ts instanceof Date) return ts;
+        if (typeof ts === 'string' && /^\d+$/.test(ts)) ts = Number(ts);
+        if (typeof ts === 'number' && ts > 0 && ts < 1e11) ts = ts * 1000;   // Sekunden -> ms
+        return new Date(ts);
+    }
+    function date(ts) {
+        var d = toDate(ts); if (isNaN(d.getTime())) return '';
+        try { return d.toLocaleDateString(lang(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d.toDateString(); }
+    }
+    function time(ts) {
+        var d = toDate(ts); if (isNaN(d.getTime())) return '';
+        try { return d.toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit', hour12: lang() === 'en' }); } catch (e) { return d.toTimeString().slice(0, 5); }
+    }
+    function dateTime(ts) {
+        var a = date(ts), b = time(ts);
+        return a && b ? a + ', ' + b : a || b;
+    }
+    // U-13: rohe Fehlertexte („HTTP 503“, „tailscale: inaccessible“, „Failed to fetch“) nie zeigen, sondern ein Satz.
+    function tr(key, de) {
+        var v = null;
+        try { v = BYD.i18n && BYD.i18n.t ? BYD.i18n.t(key) : null; } catch (e) { v = null; }
+        return v && v !== key ? v : de;
+    }
+    function klartext(raw) {
+        if (raw == null) return raw;
+        var s = String(raw);
+        if (/tailscale/i.test(s)) return tr('common.err_fernzugang', 'Fernzugang gerade nicht erreichbar.');
+        s = s.replace(/\bHTTP\s*5\d\d\b/ig, tr('common.err_server', 'Panoptes antwortet gerade nicht'))
+             .replace(/\bHTTP\s*(?:401|403)\b/ig, tr('common.err_recht', 'dafür fehlt die Berechtigung'))
+             .replace(/\bHTTP\s*404\b/ig, tr('common.err_404', 'gibt es auf diesem Auto nicht'))
+             .replace(/\bHTTP\s*\d{3}\b/ig, tr('common.err_antwort', 'unerwartete Antwort'))
+             .replace(/(?:TypeError: )?(?:failed to fetch|networkerror[^.:;]*|load failed)/ig, tr('common.err_netz', 'keine Verbindung zum Auto'));
+        return s;
+    }
+    return { num: num, money: money, date: date, time: time, dateTime: dateTime, klartext: klartext };
+})();
+// Wie toFixed, aber mit Dezimalzeichen der Sprache: (3.16).toFixedL(2) -> "3,16"
+if (!Number.prototype.toFixedL) {
+    Object.defineProperty(Number.prototype, 'toFixedL', { value: function (d) { return BYD.fmt.num(this.valueOf(), d); }, writable: true, configurable: true });
+}
 
 // Expose toast globally for convenience
 BYD.utils = BYD.utils || {};

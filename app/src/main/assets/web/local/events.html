@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.events_title">Wächter-Clips – Panoptes</title>
+    <title data-i18n="app.events_title">Aufnahmen – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Events Page Specific Styles */
 
@@ -219,7 +219,7 @@
         
         .calendar-weekday {
             text-align: center;
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-muted);
             padding: 8px 0;
@@ -233,7 +233,7 @@
             align-items: center;
             justify-content: center;
             border-radius: var(--radius-sm);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
@@ -298,7 +298,7 @@
             background: var(--bg-elevated);
             border-radius: var(--radius-md);
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             text-align: center;
             cursor: pointer;
@@ -333,7 +333,7 @@
             flex: 0 0 auto;
             padding: 8px 12px;
             border-radius: var(--radius-sm);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
             text-align: center;
@@ -366,7 +366,7 @@
             padding: 8px 14px;
             background: var(--bg-surface);
             border-radius: var(--radius-md);
-            font-size: 12px;
+            font-size: 14px;
             flex-wrap: wrap;
         }
         
@@ -466,7 +466,7 @@
         }
         
         .recordings-count {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
             font-weight: 500;
         }
@@ -537,7 +537,7 @@
             align-items: center;
             justify-content: center;
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 14px;
             gap: 4px;
         }
         
@@ -583,7 +583,7 @@
             right: 4px;
             background: var(--modal-backdrop);
             color: white;
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 600;
             padding: 2px 6px;
             border-radius: 4px;
@@ -610,7 +610,7 @@
             gap: 6px;
             background: rgba(95, 214, 230, 0.85);
             color: #0a0a0f;
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -653,7 +653,7 @@
         }
         
         .recording-name {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-primary);
             display: flex;
@@ -663,7 +663,7 @@
         }
         
         .recording-badge {
-            font-size: 9px;
+            font-size: 14px;
             font-weight: 600;
             padding: 2px 6px;
             border-radius: 4px;
@@ -701,7 +701,7 @@
         .recording-badge.sev-critical { background: rgba(239,68,68,0.25);   color: #ff6b6b; }
 
         .actor-summary {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             display: flex;
             flex-wrap: wrap;
@@ -713,7 +713,7 @@
             border: 1px solid var(--border-subtle);
             padding: 1px 6px;
             border-radius: 999px;
-            font-size: 10px;
+            font-size: 14px;
         }
         .actor-summary .prox-VERY_CLOSE { color: #ff6b6b; border-color: rgba(255,107,107,0.35); }
         .actor-summary .prox-CLOSE      { color: #ff9b3d; border-color: rgba(255,155,61,0.35); }
@@ -724,7 +724,7 @@
            RecordingsApiHandler. Hidden when empty so legacy clips and
            clips with no resolved place look identical to before. */
         .recording-place {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 2px;
             white-space: nowrap;
@@ -772,7 +772,7 @@
         .filter-row-label {
             flex: 0 0 auto;
             padding: 0 4px 0 2px;
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-muted);
             letter-spacing: 0.02em;
@@ -785,7 +785,7 @@
             border: 1px solid rgba(255,255,255,0.10);
             padding: 4px 10px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 14px;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -859,7 +859,7 @@
             border: 0;
             outline: none;
             color: var(--text-primary, #fff);
-            font-size: 12px;
+            font-size: 14px;
             font-family: inherit;
             padding: 4px 0;
             line-height: 1.2;
@@ -899,7 +899,7 @@
            something even when zero chips are visible. */
         .place-search-hits {
             flex: 0 0 auto;
-            font-size: 10px;
+            font-size: 14px;
             color: var(--text-muted);
             padding: 3px 8px;
             border-radius: 999px;
@@ -914,7 +914,7 @@
 
 
         .recording-meta {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             display: flex;
             gap: 10px;
@@ -935,7 +935,7 @@
             gap: 3px;
             padding: 1px 7px 1px 5px;
             border-radius: 999px;
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 600;
             letter-spacing: 0.02em;
             line-height: 1.5;
@@ -1000,7 +1000,7 @@
             background: var(--bg-elevated);
             border-radius: var(--radius-sm);
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             transition: all 0.2s;
             display: flex;
@@ -1019,7 +1019,7 @@
         }
         
         .pagination-info {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
             padding: 0 12px;
         }
@@ -1050,7 +1050,7 @@
         }
         
         .empty-text {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         
@@ -1593,7 +1593,7 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         
@@ -1607,7 +1607,7 @@
             
             .video-meta {
                 gap: 20px;
-                font-size: 13px;
+                font-size: 14px;
             }
         }
         
@@ -1660,7 +1660,7 @@
            .loading + .spinner but left-aligned and compact. */
         .warming-banner { padding: 16px 12px; justify-content: flex-start; }
         .warming-banner .spinner { width: 18px; height: 18px; border-width: 2px; flex: none; margin-right: 12px; }
-        .warming-banner-text { font-size: 13px; color: var(--text-secondary); }
+        .warming-banner-text { font-size: 14px; color: var(--text-secondary); }
         
         .spinner {
             width: 32px;
@@ -1823,7 +1823,7 @@
 
         .video-time {
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-secondary);
             white-space: nowrap;
             padding: 0 4px;
@@ -1839,7 +1839,7 @@
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 10px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         
@@ -1892,7 +1892,7 @@
         }
         
         .selected-count {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--brand-primary);
             white-space: nowrap;
@@ -1907,7 +1907,7 @@
         .select-action-btn {
             padding: 6px 12px;
             border-radius: var(--radius-sm);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 500;
             background: var(--bg-surface);
             color: var(--text-secondary);
@@ -2347,9 +2347,9 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/events.js?v=zurueck14d"></script>
-    <script src="../shared/clip-keep.js?v=pn8"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/events.js?v=zurueck14d1"></script>
+    <script src="../shared/clip-keep.js?v=pn9"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

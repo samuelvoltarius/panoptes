@@ -1082,6 +1082,14 @@ public class TripAnalyticsManager {
                     }
                 }
 
+                // Rundgang V-1: Verbrauchsfaktor lernen (nur mit Einwilligung planner.faktorSenden; Fahrten bleiben im Auto).
+                try {
+                    at.greenchili.surfmate.planer.FaktorLernen.laufzeit()
+                            .fahrtBeendet(at.greenchili.surfmate.planer.FaktorLernen.ausFahrt(trip));
+                } catch (Throwable t) {
+                    logger.warn("Faktor lernen übersprungen (" + t.getClass().getSimpleName() + ")");
+                }
+
                 logger.info("Trip saved — id=" + dbId
                         + " scores=[A=" + trip.anticipationScore
                         + " S=" + trip.smoothnessScore

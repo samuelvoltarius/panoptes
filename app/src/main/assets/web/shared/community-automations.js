@@ -1167,7 +1167,7 @@ BYD.communityAutomations = {
         if (diff < hr) return this._t('community.time_minutes').replace('{n}', Math.floor(diff / min));
         if (diff < day) return this._t('community.time_hours').replace('{n}', Math.floor(diff / hr));
         if (diff < 30 * day) return this._t('community.time_days').replace('{n}', Math.floor(diff / day));
-        try { return new Date(ms).toLocaleDateString(); } catch (e) { return ''; }
+        try { return (window.BYD && BYD.fmt ? BYD.fmt.date(ms) : new Date(ms).toLocaleDateString()); } catch (e) { return ''; }
     },
 
     _t: function (key) {

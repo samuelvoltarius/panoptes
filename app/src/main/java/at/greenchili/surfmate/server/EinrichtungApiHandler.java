@@ -800,6 +800,12 @@ public final class EinrichtungApiHandler {
                 if (fehlt.length() == 0) {
                     einst.put("hinweise.version", Katalog.HINWEISE_VERSION);
                     bestaetigt.put("hinweise.version");
+                    // Rundgang U-3: Erstes Ja überhaupt = frische Einrichtung. Update-Hinweise („Ladekosten jetzt
+                    // mit Ladeverlust“) erklären nur Änderungen, die eine Neue gar nicht kennt: gleich abschalten.
+                    JSONObject hw = root == null ? null : root.optJSONObject("hinweise");
+                    if (hw == null || hw.optString("version", "").trim().isEmpty()) {
+                        direkt.computeIfAbsent("laden", x -> new HashMap<>()).put("verlustHinweis", false);
+                    }
                 }
                 break;
             case "auto":

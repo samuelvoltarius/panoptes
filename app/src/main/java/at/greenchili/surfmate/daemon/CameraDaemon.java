@@ -1220,6 +1220,8 @@ public class CameraDaemon {
         at.greenchili.surfmate.reichweite.RangeWatchDienst.start();
         // Vertrag 9 (0.1.9): Auto-Zustand an den Planer – sendet nur mit Einwilligung planner.zustandSenden.
         at.greenchili.surfmate.planer.AutoZustand.laufzeit();
+        // Rundgang V-1: Verbrauchsfaktor an den Planer – nur mit Einwilligung planner.faktorSenden.
+        at.greenchili.surfmate.planer.FaktorLernen.laufzeit();
         at.greenchili.surfmate.blitzer.BlitzerDienst.start();
         at.greenchili.surfmate.gesundheit.GesundheitsDienst.start();
         // Rechte-Selbstheilung: 5 min nach dem Start und täglich prüfen, mit pm grant/appops wiederherstellen, sonst melden

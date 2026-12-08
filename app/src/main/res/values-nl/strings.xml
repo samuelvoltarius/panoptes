@@ -1577,4 +1577,6 @@
     <string name="ui_haenger_telegram">⚠️ Panoptes op het autoscherm reageert al %1$d s niet. Stuur /fehler, dan gaat er een foutmelding weg – ook als het scherm vastzit.</string>
     <string name="tacho_mitte_schliessen">Sluiten</string>
     <string name="tacho_mitte_nur_hier">Instrumentenpaneel niet bereikbaar in deze auto, weergave alleen hier</string>
+    <!-- Rundgang U-3: ein Satz vor der Android-Seite „Zugriff auf alle Dateien“ -->
+    <string name="speicher_erklaerung">Android opent zo de pagina ‘Toegang tot alle bestanden’. Zet daar Panoptes aan. Panoptes heeft dit alleen nodig om uw opnamen in de eigen map ‘Panoptes’ op te slaan. Druk daarna op Terug.</string>
 </resources>

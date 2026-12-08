@@ -8,7 +8,7 @@
     'use strict';
 
     var GROUPS = {
-        connections: ['zugangscode', 'tailscaleKarte', 'wireguardSetupCard', 'allesVerbinden', 'kopplung', 'protokoll', 'homeassistant', 'planerKarte'],
+        connections: ['zugangscode', 'tailscaleKarte', 'wireguardSetupCard', 'allesVerbinden', 'kopplung', 'protokoll', 'homeassistant', 'planerKarte', 'appHolenKarte'],
         vehicle: ['manualVehicleCard', 'nativeVehicleTools', 'anzeige', 'displayLink', 'kartenquelle', 'blitzer', 'navigation'],
         privacy: ['datenschutz', 'energie', 'updates'],
         advanced: ['einrichtung', 'notzugang', 'eingriffe', 'umzug', 'tunnelKarte', 'coreServicesCard', 'weitereEinstellungen']
@@ -357,6 +357,23 @@
         var buttons = document.querySelectorAll('[data-system-group]');
         for (var i = 0; i < buttons.length; i++) {
             buttons[i].onclick = function () { setGroup(this.getAttribute('data-system-group'), true); };
+        }
+        // U-4: Eintrag „Handy verbinden“ ganz vorn – springt zur Karte „Gerät koppeln“ (keine neue Navigation)
+        var sprung = document.querySelectorAll('[data-system-sprung]');
+        for (var sp = 0; sp < sprung.length; sp++) {
+            sprung[sp].onclick = function () {
+                var ziel = document.getElementById(this.getAttribute('data-system-sprung'));
+                setGroup('connections', false);
+                if (!ziel) return;
+                // Karte aufklappen (sonst sieht man nur die Überschrift) und unter dem festen Kopf zeigen
+                if (global.PanoptesEinklappen) PanoptesEinklappen.oeffne(ziel, { scrollen: false });
+                setTimeout(function () {
+                    ziel.scrollIntoView();
+                    var kopf = document.querySelector('.top-bar, .page-header, header');
+                    var h = kopf ? kopf.getBoundingClientRect().height : 0;
+                    if (h > 0 && h < 200) global.scrollBy(0, -(h + 8));
+                }, 60);
+            };
         }
         setGroup(groupForHash() || storedGroup() || 'connections', false);
         global.addEventListener('hashchange', function () {

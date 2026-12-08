@@ -136,7 +136,7 @@ public class EreignisClipAutoTest {
         assertTrue(js.contains("t('events.keep_ereignis_rest', { tage: restTage(this.clip, this.ereignisTage) })"));
         assertTrue(js.contains("t('events.keep_ereignis_kept')"));
         assertTrue(js.contains("t('guardLegal.keep.body_ereignis', { tage: this.ereignisTage })"));
-        assertTrue(asset("web/local/events.html").contains("clip-keep.js?v=pn8"));
+        assertTrue(asset("web/local/events.html").contains("clip-keep.js?v=pn9"));
         for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
             org.json.JSONObject j = new org.json.JSONObject(asset("web/i18n/" + l + ".json"));
             org.json.JSONObject ev = j.getJSONObject("events");

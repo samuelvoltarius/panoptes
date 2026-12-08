@@ -9,35 +9,35 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .mb-nav { display: flex; align-items: center; flex-wrap: wrap; }
         .mb-nav > * { margin: 4px 5px; }   /* statt flex-gap (Chromium 74) */
         .mb-nav h2 { font: 700 20px var(--family-display, sans-serif); margin: 0; min-width: 0; flex: 1; color: var(--text-primary); }
         .mb-nav .btn { min-width: 44px; min-height: 44px; }
         .mb-nav .btn:disabled { opacity: .35; }
-        .mb-tag { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .mb-tag { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
         .mb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
         @media (max-width: 860px) { .mb-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 540px) { .mb-grid { grid-template-columns: 1fr; } }
         .mb-tile { background: var(--bg-elevated); border-radius: 12px; padding: 14px 16px; min-width: 0; }
-        .mb-tile h3 { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 6px; }
+        .mb-tile h3 { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 6px; }
         .mb-big { font: 700 26px/1.2 var(--family-mono, monospace); color: var(--text-primary); overflow-wrap: anywhere; }
         .mb-big small { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
-        .mb-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 4px 0; border-top: 1px solid var(--border-subtle); }
+        .mb-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; border-top: 1px solid var(--border-subtle); }
         .mb-row:first-of-type { margin-top: 8px; }
         .mb-row span:last-child { font-family: var(--family-mono, monospace); color: var(--text-primary); text-align: right; white-space: nowrap; }
         /* Web-Feinschliff 07.12.2026 (Befund B4): „nicht verfügbar“ in normaler Schrift, nicht in der Ziffern-Schrift (wirkte wie ein Fehler) */
         .mb-na { color: var(--text-muted) !important; font-family: var(--family-sans, system-ui, sans-serif) !important; font-style: normal; }
-        .mb-hinweis { font-size: 12px; line-height: 1.4; padding: 2px 0 4px; color: var(--text-muted); text-align: right; }
+        .mb-hinweis { font-size: 14px; line-height: 1.4; padding: 2px 0 4px; color: var(--text-muted); text-align: right; }
         .mb-tile a { color: var(--primary, inherit); }
         .mb-big .mb-na { font-size: 15px; font-weight: 600; }
-        .mb-delta { font-size: 12px; margin-top: 4px; color: var(--text-muted); }
+        .mb-delta { font-size: 14px; margin-top: 4px; color: var(--text-muted); }
         .mb-delta.gut { color: var(--status-success); }
         .mb-delta.schlecht { color: var(--status-warning); }
-        .mb-note { font-size: 12px; color: var(--text-muted); margin-top: 14px; line-height: 1.5; }
+        .mb-note { font-size: 14px; color: var(--text-muted); margin-top: 14px; line-height: 1.5; }
         .mb-empty { padding: 18px 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
         @media print {
             .sidebar, .mobile-header, .pn-head, .header-actions, .mb-nav .btn, #mbPrint, .sidebar-overlay, .toast-container { display: none !important; }
@@ -84,7 +84,7 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

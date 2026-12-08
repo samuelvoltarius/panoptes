@@ -69,6 +69,8 @@ public class FernVollSicherheitTest {
     @Test
     public void vollzugriffIstNieDirektAmAuto() throws Exception {
         AuthMiddleware.RelayProbe original = AuthMiddleware.relayProbe;
+        AuthMiddleware.AufruferProbe aufAlt = AuthMiddleware.aufruferProbe;
+        AuthMiddleware.aufruferProbe = (aufC, aufS) -> true;   // Rundgang C-3: eigene App
         AuthMiddleware.relayProbe = (c, s) -> false;
         try {
             AuthMiddleware.setRequestPeerForTest(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), 50000));
@@ -89,6 +91,7 @@ public class FernVollSicherheitTest {
             assertEquals("s1", AuthMiddleware.requestFernVollSid());
         } finally {
             AuthMiddleware.relayProbe = original;
+            AuthMiddleware.aufruferProbe = aufAlt;
         }
     }
 

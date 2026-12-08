@@ -2,7 +2,7 @@
 
 Panoptes' own source code is licensed under the MIT License (see [LICENSE](LICENSE)). This includes the DiLink 5 camera library `libdilink5_camera.so`: since version 0.1.9 its connection to `fast_cam_capture` is Panoptes' own clean-room code (see "DiLink 5 camera library" below).
 
-**The APK as a whole contains GPL-3.0 and AGPL-3.0 parts**: the separate program `fast_cam_capture` (GPL-3.0) and the detection models YOLO11n/YOLO26n (AGPL-3.0). The complete source code of Panoptes is published in this repository; the license texts are in [LICENSES/](LICENSES/) and inside the app (`assets/licenses/`).
+**The APK as a whole contains GPL-3.0 and AGPL-3.0 parts**: the separate program `fast_cam_capture` (GPL-3.0) and the detection model YOLO26n (AGPL-3.0; the unused fallback YOLO11n was removed in December 2026, replacing both parts with Apache-2.0/MIT components is planned, see docs/ENTSCHEIDUNG_GPL_AGPL_C2.md). The complete source code of Panoptes is published in this repository; the license texts are in [LICENSES/](LICENSES/) and inside the app (`assets/licenses/`).
 
 Panoptes is based on **OverDrive** by Yash Srivastava, published under the MIT License. Its copyright
 and permission notice is retained in [LICENSE](LICENSE) and in the app (`app/src/main/assets/licenses/LICENSES.txt`).
@@ -47,7 +47,6 @@ contained three files derived from [FAST_CAM_CAPTURE](https://github.com/frances
 
 | Component | Upstream | License |
 |-----------|----------|---------|
-| YOLO11n (`yolo11n.tflite`) | https://github.com/ultralytics/ultralytics | **AGPL-3.0** |
 | YOLO26n (`yolo26n.tflite`) | https://github.com/ultralytics/ultralytics | **AGPL-3.0** |
 | Signage text detection/recognition (`signage_det.tflite`, `signage_rec.tflite`, `signage_charset.txt`) | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) en_PP-OCRv3 mobile det/rec, converted to TFLite (fp16) by OverDrive | Apache-2.0 (modified: format conversion) |
 
@@ -175,7 +174,7 @@ device data were taken from the following projects as specifications, with attri
 
 ## Corresponding source (copyleft components)
 
-**FAST_CAM_CAPTURE v1.0.0** is licensed under **GPL-3.0-or-later**; **YOLO11n** and **YOLO26n** are licensed under **AGPL-3.0**.
+**FAST_CAM_CAPTURE v1.0.0** is licensed under **GPL-3.0-or-later**; **YOLO26n** is licensed under **AGPL-3.0**.
 `fast_cam_capture` runs as a separate program (own process) started by Panoptes; Panoptes' own code talks to it only through its command line and IPC socket.
 The complete source code of Panoptes itself is published in this repository.
 The corresponding source of FAST_CAM_CAPTURE is [tag v1.0.0](https://github.com/francescodoffizi/FAST_CAM_CAPTURE/tree/v1.0.0); the Ultralytics models come from https://github.com/ultralytics/ultralytics.

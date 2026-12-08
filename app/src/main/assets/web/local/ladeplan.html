@@ -10,14 +10,14 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <meta name="robots" content="noindex">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .lpl { padding: 0 28px 60px; max-width: 760px; box-sizing: border-box; }
         .tc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-        .tc h2 { font-family: var(--family-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
-        .tc p, .tc label, .hint { color: var(--on-surface-variant); font-size: 13.5px; }
+        .tc h2 { font-family: var(--family-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
+        .tc p, .tc label, .hint { color: var(--on-surface-variant); font-size: 14px; }
         .tc label { display: block; margin: 12px 0 4px; }
         [hidden] { display: none !important; }
         .tc input[type=text], .tc input[type=number], .tc input[type=time], .tc select {
@@ -32,14 +32,14 @@
         .tbtn:disabled { opacity: .5; cursor: default; }
         .gross { font: 700 22px var(--family-display); color: var(--on-surface); margin: 4px 0; }
         .werte { color: var(--on-surface); font-size: 15px; }
-        .warn { color: var(--status-warning); font-size: 13.5px; margin: 8px 0 0; }
+        .warn { color: var(--status-warning); font-size: 14px; margin: 8px 0 0; }
         .balken { display: flex; align-items: flex-end; gap: 3px; height: 110px; margin: 12px 0 4px; }
         .balken div { flex: 1; background: rgba(255,255,255,.16); border-radius: 3px 3px 0 0; min-height: 3px; }
         .balken .lad { background: var(--sm-lime); }
-        .achse { display: flex; justify-content: space-between; color: var(--on-surface-variant); font-size: 12px; }
-        .schritt { font: 700 12px var(--family-display); letter-spacing: .06em; text-transform: uppercase; color: var(--sm-aqua); margin: 18px 0 2px; }
+        .achse { display: flex; justify-content: space-between; color: var(--on-surface-variant); font-size: 14px; }
+        .schritt { font: 700 14px var(--family-display); letter-spacing: .06em; text-transform: uppercase; color: var(--sm-aqua); margin: 18px 0 2px; }
         .band { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
-        .log { font-size: 12.5px; color: var(--on-surface-variant); margin: 0; padding-left: 18px; }
+        .log { font-size: 14px; color: var(--on-surface-variant); margin: 0; padding-left: 18px; }
         #dlg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; /* Chrome 83: inset erst ab 87 */ inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 50; }
         #dlg .box { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 22px; max-width: 420px; margin: 16px; }
         #dlg .box p { color: var(--on-surface); font-size: 16px; margin: 0 0 16px; }
@@ -180,7 +180,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script>
 (function () {
     'use strict';
@@ -207,8 +207,8 @@
     var FEHLER = { nur_am_auto: 'Das geht nur am Auto bzw. mit deinem eigenen Login.', ladepunkt_fehlt: 'Bitte zuerst eine Wallbox wählen.' };
     var st = null, tarifArt = 'fest', baender = [];
 
-    function zeit(ms) { return new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
-    function tag(ms) { return new Date(ms).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }); }
+    function zeit(ms) { return new Date(ms).toLocaleTimeString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { hour: '2-digit', minute: '2-digit' }); }
+    function tag(ms) { return new Date(ms).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { weekday: 'short', hour: '2-digit', minute: '2-digit' }); }
     function geld(v) { var w = (st && st.tarif && st.tarif.waehrung) || '€'; return v == null ? '–' : v.toFixed(2).replace('.', ',') + ' ' + w; }
 
     function zeige(d) {
@@ -283,11 +283,11 @@
         // Schritt 3
         var fr = e.freigabe;
         $('btnFrei').hidden = fr.an; $('btnNichtFrei').hidden = !fr.an;
-        $('freiSeit').textContent = fr.an && fr.zeit ? t('ladeplan.allowed_since', 'Erlaubt seit {zeit}', { zeit: new Date(fr.zeit).toLocaleString() }) : '';
+        $('freiSeit').textContent = fr.an && fr.zeit ? t('ladeplan.allowed_since', 'Erlaubt seit {zeit}', { zeit: (window.BYD && BYD.fmt ? BYD.fmt.dateTime(fr.zeit) : new Date(fr.zeit).toLocaleString()) }) : '';
         zeigeVorklima(d);
         $('log').innerHTML = (d.letzte || []).slice(0, 12).map(function (x) {
             var was = x.aktion === 'start' ? t('ladeplan.l_start', 'Start') : t('ladeplan.l_stop', 'Stopp');
-            return '<li>' + esc(new Date(x.zeit).toLocaleString()) + ' – ' + esc(was) + ' · ' + esc(x.grund) + (x.ok ? '' : ' ✗') + '</li>';
+            return '<li>' + esc((window.BYD && BYD.fmt ? BYD.fmt.dateTime(x.zeit) : new Date(x.zeit).toLocaleString())) + ' – ' + esc(was) + ' · ' + esc(x.grund) + (x.ok ? '' : ' ✗') + '</li>';
         }).join('');
     }
     // 0.1.28 (P6) Warm zur Abfahrt – Stufe im Cloud-Weg bis zur Messung nur „Heizen“/„Kühlen“

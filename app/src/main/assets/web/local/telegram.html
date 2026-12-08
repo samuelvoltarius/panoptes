@@ -9,27 +9,27 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .tg-page .main-content { padding: 0; }
         .tw { padding: 0 28px 60px; max-width: 1100px; box-sizing: border-box; }
         .tw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 16px; }
         .gc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; min-width: 0; }
         .gc.wide { grid-column: span 2; }
-        .gc h2 { font-family: var(--family-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+        .gc h2 { font-family: var(--family-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
                  color: var(--outline); margin: 0 0 6px; }
-        .gc .lead { color: var(--on-surface-variant); font-size: 13.5px; margin: 0 0 14px; line-height: 1.5; }
+        .gc .lead { color: var(--on-surface-variant); font-size: 14px; margin: 0 0 14px; line-height: 1.5; }
         .state { display: flex; align-items: center; }
         .state .big { font-family: var(--family-display); font-size: 24px; font-weight: 700; color: var(--on-surface); margin-left: 12px; }
         .state .pn-dot { width: 12px; height: 12px; }
-        .sub { color: var(--on-surface-variant); font-size: 13.5px; margin-top: 6px; }
+        .sub { color: var(--on-surface-variant); font-size: 14px; margin-top: 6px; }
         .row { display: flex; align-items: center; padding: 12px 0; border-top: 1px solid var(--sm-line); }
         .row.first { border-top: 0; }
         .row .txt { flex: 1; min-width: 0; padding-right: 12px; }
         .row .txt b { display: block; font-weight: 600; color: var(--on-surface); font-size: 14.5px; }
-        .row .txt small { display: block; color: var(--outline); font-size: 12.5px; margin-top: 2px; line-height: 1.45; }
+        .row .txt small { display: block; color: var(--outline); font-size: 14px; margin-top: 2px; line-height: 1.45; }
         .row.locked { opacity: .55; }
         .sw { position: relative; width: 46px; height: 28px; flex: none; }
         .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
@@ -41,20 +41,20 @@
         .sw input:disabled + i { cursor: not-allowed; }
         .sw input:focus-visible + i { outline: 2px solid var(--sm-aqua); outline-offset: 2px; }
         .gbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
-                padding: 10px 14px; font: 600 13.5px var(--family-body, sans-serif); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+                padding: 10px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
         .gbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
         .gbtn.danger { color: var(--status-error, #ff8a80); }
-        .gbtn.small { padding: 6px 10px; font-size: 12.5px; }
+        .gbtn.small { padding: 6px 10px; font-size: 14px; }
         .gbtn:disabled { opacity: .5; cursor: default; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 14px; }
         .actions > * { margin: 0 10px 8px 0; }
-        .note { font-size: 12.5px; color: var(--on-surface-variant); line-height: 1.5; }
+        .note { font-size: 14px; color: var(--on-surface-variant); line-height: 1.5; }
         .note.ok { color: var(--sm-lime); }
         .note.err { color: var(--status-error, #ff8a80); }
         .note a, .lead a, .steps a { color: var(--sm-aqua); }
         /* Einrichtung in drei Schritten */
         .stepbar { display: flex; margin: 4px 0 18px; }
-        .stepbar .sb { flex: 1; display: flex; align-items: center; min-width: 0; color: var(--outline); font-size: 12.5px; font-weight: 600; }
+        .stepbar .sb { flex: 1; display: flex; align-items: center; min-width: 0; color: var(--outline); font-size: 14px; font-weight: 600; }
         .stepbar .sb span.n { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--sm-line); display: flex;
                                align-items: center; justify-content: center; margin-right: 8px; }
         .stepbar .sb.on { color: var(--on-surface); }
@@ -63,7 +63,7 @@
         .stepbar .sb .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .steps { margin: 0 0 14px; padding-left: 20px; color: var(--on-surface); font-size: 14px; line-height: 1.6; }
         .steps li { margin-bottom: 4px; }
-        .steps code, .note code, .lead code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; background: rgba(255, 255, 255, .07);
+        .steps code, .note code, .lead code { font-family: 'JetBrains Mono', monospace; font-size: 14px; background: rgba(255, 255, 255, .07);
                                               border-radius: 6px; padding: 1px 6px; }
         .field { display: flex; flex-wrap: wrap; align-items: center; }
         .field input[type=password], .field input[type=text] { flex: 1; min-width: 200px; background: rgba(255, 255, 255, .07); border: 1px solid var(--sm-line);
@@ -74,13 +74,13 @@
         @media (max-width: 420px) { .pin { font-size: 21px; letter-spacing: 1px; } }
         .who { display: flex; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin: 4px 0 6px; }
         .who b { color: var(--on-surface); }
-        .who small { display: block; color: var(--outline); font-size: 12.5px; }
+        .who small { display: block; color: var(--outline); font-size: 14px; }
         .times { display: flex; align-items: center; flex-wrap: wrap; }
         .times input[type=time] { background: rgba(255, 255, 255, .07); border: 1px solid var(--sm-line); border-radius: 10px; color: var(--on-surface);
                                   font: 600 14px var(--family-body, sans-serif); padding: 7px 8px; margin: 4px 8px 4px 0; }
         .times input:disabled { opacity: .45; }
         details.more { margin-top: 10px; }
-        details.more summary { cursor: pointer; color: var(--on-surface-variant); font-size: 13px; }
+        details.more summary { cursor: pointer; color: var(--on-surface-variant); font-size: 14px; }
         .dlg-back { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, .6); z-index: 9000;
                     display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
         .dlg { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 22px; max-width: 460px; width: 100%;
@@ -252,7 +252,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script>
 // ES5 (Chrome 58 / Android 7.1 am Autoschirm).
 (function () {
@@ -321,7 +321,7 @@
                 gruppe = k.gruppe;
                 var h = document.createElement('h3');
                 h.className = 'tg-gruppe';
-                h.style.cssText = 'margin:14px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--outline,#8aa)';
+                h.style.cssText = 'margin:14px 0 4px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--outline,#8aa)';
                 h.textContent = GRUPPEN[gruppe] ? t(GRUPPEN[gruppe][0], GRUPPEN[gruppe][1]) : gruppe;
                 a.appendChild(h);
                 erste = true;

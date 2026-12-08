@@ -31,6 +31,8 @@ import java.nio.charset.StandardCharsets;
  * {@code VehicleControlApiHandler} without either needing to know about the other.
  */
 public final class DrivingSafetyGuard {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("DrivingSafetyGuard");
 
     private DrivingSafetyGuard() {}
 
@@ -101,12 +103,14 @@ public final class DrivingSafetyGuard {
         try {
             configured = UnifiedConfigManager.getDrivingSafety();
         } catch (Throwable ignored) {
+            logger.warn("DrivingSafetyGuard.getGuardSettings: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         JSONObject resolved = new JSONObject();
         for (String key : GUARD_KEYS) {
             try {
                 resolved.put(key, isGuardEnabled(configured, key));
             } catch (Exception ignored) {
+                logger.warn("DrivingSafetyGuard.getGuardSettings: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
             }
         }
         return resolved;

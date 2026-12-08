@@ -9,10 +9,10 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .navi-page .main-content { padding: 0; }
         .navi { position: relative; margin: 0 28px 28px; height: calc(100vh - 190px); min-height: 460px;
@@ -36,29 +36,29 @@
         .n-results { list-style: none; margin: 8px 0 0; padding: 0; }
         .n-fav { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
         .n-fav button { border: 1px solid var(--sm-line); background: rgba(255,255,255,.06); color: var(--on-surface); border-radius: 999px;
-                        padding: 6px 12px; font: 600 13px var(--family-body, sans-serif); cursor: pointer; }
+                        padding: 6px 12px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; }
         .n-results li { padding: 10px 8px; border-radius: 10px; cursor: pointer; font-size: 14px; color: var(--on-surface); }
         .n-results li:hover, .n-results li:focus { background: rgba(95, 214, 230, .1); outline: 0; }
-        .n-results li small { display: block; color: var(--outline); font-size: 12px; margin-top: 2px;
+        .n-results li small { display: block; color: var(--outline); font-size: 14px; margin-top: 2px;
                               white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .n-row { display: flex; align-items: center; margin-top: 12px; font-size: 13px; color: var(--on-surface-variant); }
+        .n-row { display: flex; align-items: center; margin-top: 12px; font-size: 14px; color: var(--on-surface-variant); }
         .n-row label { margin-right: 8px; }
         .n-row select { background: rgba(255, 255, 255, .07); color: var(--on-surface); border: 1px solid var(--sm-line);
-                        border-radius: 10px; padding: 6px 8px; font: 600 13px var(--family-body, sans-serif); }
+                        border-radius: 10px; padding: 6px 8px; font: 600 14px var(--family-body, sans-serif); }
         .n-row .grow { flex: 1; }
         .n-dest { margin-top: 14px; }
         .n-dest h3 { font-family: var(--family-display); font-size: 18px; margin: 0; color: var(--on-surface); }
-        .n-dest p { margin: 2px 0 0; color: var(--on-surface-variant); font-size: 13px; }
+        .n-dest p { margin: 2px 0 0; color: var(--on-surface-variant); font-size: 14px; }
         .n-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 8px; margin-top: 12px; }
         .n-tile { background: rgba(4, 16, 27, .45); border-radius: 12px; padding: 10px 12px; }
-        .n-tile .k { font-size: 11.5px; color: var(--outline); font-weight: 600; }
+        .n-tile .k { font-size: 14px; color: var(--outline); font-weight: 600; }
         .n-tile .v { font-family: var(--family-display); font-size: 20px; font-weight: 700; color: var(--on-surface); margin-top: 3px; }
-        .n-tile .v small { font-size: 12px; color: var(--on-surface-variant); margin-left: 2px; }
+        .n-tile .v small { font-size: 14px; color: var(--on-surface-variant); margin-left: 2px; }
         .n-tile .v.ok { color: var(--sm-lime); } .n-tile .v.warn { color: var(--status-warning); }
         .n-btns { display: flex; flex-wrap: wrap; margin-top: 12px; }
         .n-btns > * { margin: 0 8px 8px 0; }
         .nbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
-                padding: 11px 14px; font: 600 13.5px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; }
+                padding: 11px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; }
         .nbtn svg { width: 16px; height: 16px; margin-right: 8px; }
         .nbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
         .nbtn:disabled { opacity: .5; cursor: default; }
@@ -66,27 +66,27 @@
         .n-gross .nbtn { min-height: 56px; font-size: 16px; padding: 14px 18px; }
         /* zweiter Knopf (Im Werksnavi öffnen / Erste Etappe) gut sichtbar: Rahmen und Schrift in Aqua */
         .n-gross #nSendStop { border: 2px solid var(--sm-aqua); color: var(--sm-aqua); }
-        .n-karte-aus { margin-bottom: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--sm-line); font-size: 13px; color: var(--on-surface-variant); }
-        .n-mehr { background: transparent; border: 0; color: var(--sm-aqua); font: 600 13px var(--family-body, sans-serif); padding: 8px 0; cursor: pointer; }
+        .n-karte-aus { margin-bottom: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--sm-line); font-size: 14px; color: var(--on-surface-variant); }
+        .n-mehr { background: transparent; border: 0; color: var(--sm-aqua); font: 600 14px var(--family-body, sans-serif); padding: 8px 0; cursor: pointer; }
         .n-stops { list-style: none; margin: 10px 0 0; padding: 0; }
-        .n-stops li { display: flex; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--sm-line); font-size: 13px; color: var(--on-surface); }
+        .n-stops li { display: flex; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--sm-line); font-size: 14px; color: var(--on-surface); }
         .n-stops .no { width: 24px; height: 24px; border-radius: 50%; background: var(--sm-lime); color: #1d2a00; flex: none;
-                       display: flex; align-items: center; justify-content: center; font: 700 12px var(--family-display); margin-right: 10px; }
-        .n-stops small { display: block; color: var(--outline); font-size: 12px; margin-top: 2px; }
+                       display: flex; align-items: center; justify-content: center; font: 700 14px var(--family-display); margin-right: 10px; }
+        .n-stops small { display: block; color: var(--outline); font-size: 14px; margin-top: 2px; }
         .n-stops small.n-occ.ok { color: var(--sm-lime); }
         .n-stops small.n-occ.warn { color: #FFB86B; }
-        .n-occ-q { color: var(--outline); font-size: 11px; margin-top: 6px; }
+        .n-occ-q { color: var(--outline); font-size: 14px; margin-top: 6px; }
         /* 0.1.38.10 (N1): Zwischenstopps Start → Z1…Z5 → Ziel, Bedienung nur über Knöpfe (kein Ziehen) */
         .n-via { margin-top: 10px; }
-        .n-via-kopf { display: flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+        .n-via-kopf { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--on-surface-variant); }
         .n-via-kopf .grow { flex: 1; }
         .n-via ol { list-style: none; margin: 6px 0 0; padding: 0; }
-        .n-via li { padding: 8px 0; border-top: 1px solid var(--sm-line); font-size: 13px; color: var(--on-surface); }
+        .n-via li { padding: 8px 0; border-top: 1px solid var(--sm-line); font-size: 14px; color: var(--on-surface); }
         .n-via li.fest { color: var(--on-surface-variant); }
         .n-via .zeile { display: flex; align-items: center; }
         .n-via .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .n-via .no, .n-etappen .no.z { width: 26px; height: 24px; border-radius: 12px; background: var(--sm-aqua); color: #04101b; flex: none;
-                       display: flex; align-items: center; justify-content: center; font: 700 11px var(--family-display); margin-right: 10px; }
+                       display: flex; align-items: center; justify-content: center; font: 700 14px var(--family-display); margin-right: 10px; }
         .n-via li.fest .no { background: rgba(255, 255, 255, .12); color: var(--on-surface); }
         .n-via .ctl { display: flex; flex-wrap: wrap; align-items: center; margin: 6px 0 0 36px; }
         .n-via .ctl > * { margin: 0 6px 6px 0; }
@@ -95,26 +95,26 @@
                        min-width: 40px; height: 40px; padding: 0 10px; font: 700 14px var(--family-body, sans-serif); cursor: pointer; }
         .n-via .mini.on { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
         .n-via .mini:disabled { opacity: .35; cursor: default; }
-        .n-via-hint { margin-top: 6px; font-size: 12.5px; color: var(--sm-aqua); }
-        .n-via-hilfe { margin-top: 6px; font-size: 11.5px; color: var(--outline); line-height: 1.4; }
-        .n-et-kopf { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+        .n-via-hint { margin-top: 6px; font-size: 14px; color: var(--sm-aqua); }
+        .n-via-hilfe { margin-top: 6px; font-size: 14px; color: var(--outline); line-height: 1.4; }
+        .n-et-kopf { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--on-surface-variant); }
         .n-etappen .no.ziel { background: #FF8A6B; }
         .n-etappen small.warn { color: var(--status-warning); }
         .pn-marker-via { border-color: var(--sm-aqua); color: #04101b; background: var(--sm-aqua); border-radius: 50%; }
         .n-nah { margin-top: 10px; }
         .n-tabs { display: flex; gap: 6px; }
         .n-tabs button { border: 1px solid var(--sm-line); background: rgba(255,255,255,.06); color: var(--on-surface); border-radius: 999px;
-                         padding: 5px 12px; font: 600 12px var(--family-body, sans-serif); cursor: pointer; }
+                         padding: 5px 12px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; }
         .n-tabs button.on { background: var(--sm-aqua); color: #04101b; border-color: var(--sm-aqua); }
         .n-nah li { cursor: pointer; }
-        .n-nah .basis { color: var(--outline); font-size: 11px; margin-top: 6px; }
-        details.n-turns { margin-top: 10px; font-size: 13px; color: var(--on-surface-variant); }
+        .n-nah .basis { color: var(--outline); font-size: 14px; margin-top: 6px; }
+        details.n-turns { margin-top: 10px; font-size: 14px; color: var(--on-surface-variant); }
         details.n-turns summary { cursor: pointer; color: var(--sm-aqua); font-weight: 600; padding: 6px 0; }
         details.n-turns ol { margin: 6px 0 0; padding-left: 20px; max-height: 240px; overflow-y: auto; }
         details.n-turns li { padding: 3px 0; }
-        .n-msg { margin-top: 10px; font-size: 13px; color: var(--on-surface-variant); }
+        .n-msg { margin-top: 10px; font-size: 14px; color: var(--on-surface-variant); }
         .n-msg.err { color: var(--status-danger); }
-        .n-warn { margin-top: 8px; font-size: 12px; color: var(--status-warning); }
+        .n-warn { margin-top: 8px; font-size: 14px; color: var(--status-warning); }
         .n-busy { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--sm-aqua); border-right-color: transparent;
                   border-radius: 50%; animation: n-spin .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
         @keyframes n-spin { to { transform: rotate(360deg); } }
@@ -123,30 +123,33 @@
         .pn-marker-free { border-color: var(--sm-lime); color: var(--sm-lime); }
         .pn-marker-busy { border-color: var(--status-warning); color: var(--status-warning); }
         .n-uw { background: rgba(4, 16, 27, .55); border: 1px solid var(--sm-line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-        .n-uw .hd { display: flex; align-items: center; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); }
+        .n-uw .hd { display: flex; align-items: center; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); }
         .n-uw .hd .grow { flex: 1; }
-        .n-uw .chip { border-radius: 999px; padding: 3px 10px; font: 700 12px var(--family-body, sans-serif); letter-spacing: 0; text-transform: none; }
+        .n-uw .chip { border-radius: 999px; padding: 3px 10px; font: 700 14px var(--family-body, sans-serif); letter-spacing: 0; text-transform: none; }
         .n-uw .chip.passt { background: var(--sm-lime); color: #1d2a00; }
         .n-uw .chip.knapp { background: var(--status-warning); color: #2a1a00; }
         .n-uw .chip.reicht_nicht { background: var(--status-danger); color: #fff; }
         .n-uw .big { font-family: var(--family-display); font-size: 20px; font-weight: 700; color: var(--on-surface); margin-top: 8px; }
-        .n-uw .big small { font-size: 13px; font-weight: 600; color: var(--on-surface-variant); margin-left: 6px; }
+        .n-uw .big small { font-size: 14px; font-weight: 600; color: var(--on-surface-variant); margin-left: 6px; }
         .n-uw .pr-act { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-        .n-uw .ln { font-size: 12.5px; color: var(--on-surface-variant); margin-top: 4px; }
+        .n-uw .ln { font-size: 14px; color: var(--on-surface-variant); margin-top: 4px; }
         .n-uw .bar { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .08); margin-top: 10px; }
         .n-uw .bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--sm-aqua); }
         .n-uw .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--on-surface); }
         .n-uw .bar u { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--status-danger); text-decoration: none; }
         .n-uw .ln.warn { color: var(--status-warning); font-weight: 600; }
-        .n-uw details { margin-top: 8px; font-size: 12.5px; }
+        .n-uw details { margin-top: 8px; font-size: 14px; }
         .n-uw details summary { cursor: pointer; color: var(--sm-aqua); font-weight: 600; }
         .n-fg { background: rgba(4, 16, 27, .72); border: 1px solid var(--sm-aqua); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
         .n-fg h3 { margin: 0 0 6px; font: 700 15px var(--family-display); color: var(--on-surface); }
-        .n-fg p { margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--on-surface-variant); }
+        .n-fg p { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: var(--on-surface-variant); }
         .n-fg .pr-act { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-        .n-fg-weg { margin-top: 10px; font-size: 12px; }
+        .n-fg-weg { margin-top: 10px; font-size: 14px; }
         .n-fg-weg a { color: var(--sm-aqua); cursor: pointer; }
+        /* Rundgang U-1: Der Kartenquelle-Hinweis liegt in der Karte; das Suchfeld links darf ihn nicht verdecken. */
+        #nMap .pn-kq-box { padding-left: 388px; }
         @media (max-width: 720px) {
+            #nMap .pn-kq-box { padding-left: 12px; padding-bottom: calc(55% + 16px); }
             .navi { margin: 0 0 0; border-radius: 0; border-left: 0; border-right: 0; height: calc(100vh - 230px); min-height: 520px; }
             .n-panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 55%; }
         }
@@ -195,11 +198,11 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script src="../shared/belegung.js?v=2"></script>
 <script src="../shared/navi-etappen.js?v=1"></script>
 <script src="../shared/panoptes-map.js?v=13"></script>
-<script src="../shared/einstellungen.js?v=pn9"></script>
+<script src="../shared/einstellungen.js?v=pn10"></script>
 <script>
 (function () {
     'use strict';
@@ -1111,13 +1114,8 @@
         PR.start();
         FU.start();
         if (imAuto()) document.body.className += ' n-gross';
-        // 0.1.38.14: Kartenquelle „keine“ → kurzer Hinweis mit dem Weg zum Einschalten (kartenquelle.js bleibt unverändert)
-        try {
-            if (window.PanoptesKartenquelle && PanoptesKartenquelle.get() === 'keine') {
-                $('nKarteAus').textContent = t('navi.karte_aus', 'Die Karte ist aus. Einschalten: Einstellungen → Alle Einstellungen → Auto & Anzeige → Kartenquelle.');
-                $('nKarteAus').hidden = false;
-            }
-        } catch (e) {}
+        // Rundgang U-2: Kein zweiter Hinweis mit Pfad-Satz im Suchfeld – die Karte zeigt selbst den Knopf
+        // „Kartenquelle wählen“ (kartenquelle.js), der direkt zur Auswahl führt. nKarteAus bleibt verborgen.
         setInterval(function () { PB.auffrischen(document, t); }, 30000);   // „Stand vor x min“ mitlaufen lassen
     });
 })();

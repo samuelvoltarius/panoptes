@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Rundgang 08.12. (D-4): Klartext (http) nur zum Panoptes-Kern auf demselben Gerät (Launcher-Schnittstelle, 3D-Seite,
+    Datei-QR). Alles andere (Update-Prüfung auf GitHub) geht nur über https.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

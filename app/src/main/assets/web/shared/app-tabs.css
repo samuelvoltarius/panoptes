@@ -126,7 +126,7 @@ html[data-app-shell="1"] .bottom-tabs {
     border-radius: var(--radius-md, 14px);
     color: var(--on-surface-variant);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.02em;
     cursor: pointer;
@@ -284,7 +284,7 @@ body.ot-tabs-on .toast-container { bottom: 96px; }
         display: none;
     }
     .bottom-tab { min-width: 56px; padding: 6px 6px; }
-    .bottom-tab-label { font-size: 10px; }
+    .bottom-tab-label { font-size: 14px; }
     .bottom-tab-icon { width: 20px; height: 20px; }
 }
 
@@ -316,7 +316,7 @@ body.ot-tabs-on .toast-container { bottom: 96px; }
 .bottom-tabs.ot-oben::before { display: none; }
 .bottom-tabs.ot-oben .bottom-tab {
     flex: none; flex-direction: row; min-height: 0; padding: 8px 12px; margin-right: 4px;
-    border-radius: 12px; border: 1px solid transparent; font-size: 13.5px; font-weight: 600; letter-spacing: 0;
+    border-radius: 12px; border: 1px solid transparent; font-size: 14px; font-weight: 600; letter-spacing: 0;
 }
 .bottom-tabs.ot-oben .bottom-tab-icon { display: none; }
 .bottom-tabs.ot-oben .bottom-tab-label { white-space: nowrap; max-height: none; }

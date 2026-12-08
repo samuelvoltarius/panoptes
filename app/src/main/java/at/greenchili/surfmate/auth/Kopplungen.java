@@ -17,6 +17,8 @@ import java.security.SecureRandom;
  * geschrieben, damit nicht jede Anfrage die Config umschreibt.
  */
 public final class Kopplungen {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("Kopplungen");
 
     public static final long GUELTIG_OHNE_NUTZUNG_MS = 30L * 24 * 3600 * 1000;
     static final long SPEICHER_TAKT_MS = 10L * 60 * 1000;
@@ -40,7 +42,7 @@ public final class Kopplungen {
     private JSONArray liste() {
         if (geraete == null) {
             JSONArray l = null;
-            try { l = speicher.lade(); } catch (Throwable ignored) { }
+            try { l = speicher.lade(); } catch (Throwable ignored) { logger.warn("Kopplungen.liste: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             geraete = l == null ? new JSONArray() : l;
             rechteStandHeben();
             besitzerStandHeben();
@@ -69,7 +71,7 @@ public final class Kopplungen {
                 g.put("einstellungenBestand", true).put(MARKE_01388, 1);
                 geaendert = true;
                 vor01388 = true;
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("Kopplungen.besitzerStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         boolean frage = false;
         // 0.1.38.8 hat genau die älteste Handy-Kopplung des Bestands automatisch zum Besitzer gemacht. Ein Besitzer, den
@@ -87,7 +89,7 @@ public final class Kopplungen {
                     g.put("besitzerAusMigration", true);
                     frage = true;
                 }
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("Kopplungen.besitzerStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (!geaendert) return;
         // Frage nur, wenn es Handy-Kopplungen gibt: ohne Besitzer (Bestand) oder mit Besitzer aus der Migration
@@ -95,15 +97,15 @@ public final class Kopplungen {
             for (int i = 0; i < geraete.length(); i++) {
                 JSONObject g = geraete.optJSONObject(i);
                 if (g != null && ART_HANDY.equals(g.optString("art"))) {
-                    try { g.put(FRAGE, true); } catch (Exception ignored) { }
+                    try { g.put(FRAGE, true); } catch (Exception ignored) { logger.warn("Kopplungen.besitzerStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 }
             }
         }
-        try { speicher.speichere(geraete); } catch (Throwable ignored) { }
+        try { speicher.speichere(geraete); } catch (Throwable ignored) { logger.warn("Kopplungen.besitzerStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         if (besitzerFrageOffen()) {
             java.util.function.Consumer<Boolean> m = besitzerFrageMelder;
             if (m != null) {
-                try { m.accept(frage); } catch (Throwable ignored) { }
+                try { m.accept(frage); } catch (Throwable ignored) { logger.warn("Kopplungen.besitzerStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
         }
     }
@@ -140,7 +142,7 @@ public final class Kopplungen {
                         .put("automatisch", auto));
             }
             o.put("offen", besitzerFrageOffen()).put("bestaetigen", bestaetigen).put("geraete", a);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { logger.warn("Kopplungen.besitzerFrage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -178,7 +180,7 @@ public final class Kopplungen {
         if (r == null) return;
         JSONArray neu = new JSONArray();
         for (int i = 0; i < r.length(); i++) if (!RECHT_BESITZER.equals(r.optString(i))) neu.put(r.optString(i));
-        try { g.put("rechte", neu); } catch (Exception ignored) { }
+        try { g.put("rechte", neu); } catch (Exception ignored) { logger.warn("Kopplungen.besitzerWeg: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /**
@@ -198,10 +200,10 @@ public final class Kopplungen {
             try {
                 ((JSONObject) x[0]).put("rechte", x[1]).put("rechteStand", RECHTE_STAND);
                 geaendert = true;
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("Kopplungen.rechteStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (geaendert) {
-            try { speicher.speichere(geraete); } catch (Throwable ignored) { }
+            try { speicher.speichere(geraete); } catch (Throwable ignored) { logger.warn("Kopplungen.rechteStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
     }
 
@@ -238,7 +240,7 @@ public final class Kopplungen {
             }
             g.put(MARKE_01388, 1).put(MARKE_01389, 1);   // 0.1.38.8: neue Kopplungen ohne Bestandsschutz für Einstellungen
             g.put(MARKE_0139SIG, 1);   // 0.1.39: ein später gemeldeter Schlüssel ist kein Bestand
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { logger.warn("Kopplungen.anlegen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         boolean besitzer = darfBesitzerWerden && ART_HANDY.equals(art) && besitzerIds().isEmpty();
         if (besitzer) {
             besitzerDazu(g);
@@ -281,7 +283,7 @@ public final class Kopplungen {
         JSONObject g = id == null ? null : finde(id);
         if (g == null) return id;
         if (ablaufFest > 0) {
-            try { g.put("ablaufFest", ablaufFest); } catch (Exception ignored) { }
+            try { g.put("ablaufFest", ablaufFest); } catch (Exception ignored) { logger.warn("Kopplungen.anlegenGebunden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         JSONArray r = new JSONArray();
         java.util.List<String> erlaubt = rechteDerArt(art);
@@ -289,7 +291,7 @@ public final class Kopplungen {
             // 0.1.38.8 Nachzug: nie besitzer, nie Fahrzeug-Aktionen/geraete_steuern per Code (zweite Sperre zum Handler)
             if (rechte != null && rechte.contains(x) && !RECHT_BESITZER.equals(x) && !NUR_DISPLAY_RECHTE.contains(x)) r.put(x);
         }
-        try { g.put("rechte", r).put("rechteStand", RECHTE_STAND); } catch (Exception ignored) { }
+        try { g.put("rechte", r).put("rechteStand", RECHTE_STAND); } catch (Exception ignored) { logger.warn("Kopplungen.anlegenGebunden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         speichernSofort();
         return id;
     }
@@ -303,7 +305,7 @@ public final class Kopplungen {
         at.greenchili.surfmate.server.BefehlsLog.ereignis("kopplung.besitzer." + wie, "gesetzt", id, anzeigeName(id));
         java.util.function.BiConsumer<String, String> m = besitzerMelder;
         if (m == null) return;
-        try { m.accept(anzeigeName(id), wie); } catch (Throwable ignored) { }
+        try { m.accept(anzeigeName(id), wie); } catch (Throwable ignored) { logger.warn("Kopplungen.besitzerGemeldet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     private static void besitzerDazu(JSONObject g) {
@@ -312,7 +314,7 @@ public final class Kopplungen {
         try {
             if (r == null) g.put("rechte", r = new JSONArray(HANDY_STANDARD)).put("rechteStand", RECHTE_STAND);
             if (!enthaelt(r, RECHT_BESITZER)) r.put(RECHT_BESITZER);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { logger.warn("Kopplungen.besitzerDazu: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /** Alle Kopplungen mit Recht {@code besitzer} (nur Art handy). */
@@ -422,7 +424,7 @@ public final class Kopplungen {
             // 0.1.39 PC über die Brücke: nur solange „Am PC anmelden“ an ist und „Nur heute“ nicht vorbei
             if (ART_PC.equals(g.optString("art")) && (!PcZugang.erlaubt(nowMs)
                     || (g.optLong("ablaufFest", 0) > 0 && nowMs >= g.optLong("ablaufFest", 0)))) return false;
-            try { g.put("zuletzt", nowMs); } catch (Exception ignored) { }
+            try { g.put("zuletzt", nowMs); } catch (Exception ignored) { logger.warn("Kopplungen.pruefe: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             if (nowMs - zuletztGespeichert >= SPEICHER_TAKT_MS) {
                 if (speicher.speichere(kopie(l))) zuletztGespeichert = nowMs;
             }
@@ -468,19 +470,19 @@ public final class Kopplungen {
         // 0.1.20: Brücken-Zugang des Handys am Server löschen und offene Kanäle schließen
         try {
             at.greenchili.surfmate.bruecke.Bruecke.kopplungWeg(id);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { logger.warn("Kopplungen.widerrufen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         // 0.1.18: Push-Abo der Handy-Kopplung mit weg (Schlüssel und Rechte gehen mit dem Eintrag)
         if (pushId != null && !pushId.isEmpty()) {
             try {
                 at.greenchili.surfmate.handy.HandyPush.entfernen(pushId);
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { logger.warn("Kopplungen.widerrufen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         int r = speicher.speichere(kopie(neu)) ? WIDERRUFEN : NUR_IM_SPEICHER;
         // 0.1.38.8: Kopplung mit Nähe-Schlüssel weg → Aufsperren beim Annähern schaltet sich selbst ab
         if (naehe) {
             try {
                 at.greenchili.surfmate.handy.Annaeherung.selbstAus("kopplung_entfernt");
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { logger.warn("Kopplungen.widerrufen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         // 0.1.34 Befehls-Log
         at.greenchili.surfmate.server.BefehlsLog.ereignis("kopplung.widerrufen", r == WIDERRUFEN ? "widerrufen" : "nur_im_speicher",
@@ -528,7 +530,7 @@ public final class Kopplungen {
                     JSONObject f = at.greenchili.surfmate.handy.PasskeyFenster.get().zustand(g.optString("id"), nowMs);
                     if (f != null) o.put("passkeyFenster", f);
                 }
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("Kopplungen.alle: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             out.put(o);
         }
         return out;
@@ -689,7 +691,7 @@ public final class Kopplungen {
             at.greenchili.surfmate.ha.HaGeraeteSpeicher sp = at.greenchili.surfmate.ha.HaGeraeteSpeicher.get();
             org.json.JSONObject b = sp.lies();
             if (b != null && id != null && id.equals(b.optString("kid"))) sp.loeschen();
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { logger.warn("Kopplungen.geraeteVergessen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /**
@@ -1136,10 +1138,10 @@ public final class Kopplungen {
                 g.put(MARKE_0139SIG, 1);
                 if (!g.optString("geraeteSchluessel", "").isEmpty()) g.put(SCHLUESSEL_BESITZER, true);
                 geaendert = true;
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("Kopplungen.signaturStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (geaendert) {
-            try { speicher.speichere(geraete); } catch (Throwable ignored) { }
+            try { speicher.speichere(geraete); } catch (Throwable ignored) { logger.warn("Kopplungen.signaturStandHeben: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
     }
 

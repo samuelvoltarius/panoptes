@@ -2071,6 +2071,7 @@ public final class VehicleCommandRouter {
                     r == null || r.outcome == null ? null : r.outcome.name(),
                     r == null || r.path == null ? null : r.path.name());
         } catch (Throwable ignored) {
+            logger.warn("VehicleCommandRouter.befehlsLog: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         // 0.1.37: jede Abschaltung eines Assistenzsystems eigens, mit Herkunft (nutzer, handy, automation, ha …)
         try {
@@ -2080,6 +2081,7 @@ public final class VehicleCommandRouter {
                         r == null || r.outcome == null ? null : r.outcome.name(), r == null ? null : r.grund);
             }
         } catch (Throwable ignored) {
+            logger.warn("VehicleCommandRouter.befehlsLog: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 
@@ -2244,6 +2246,7 @@ public final class VehicleCommandRouter {
             at.greenchili.surfmate.byd.AcAutoOffTimer.cancel();
         } catch (Throwable t) {
             // Never let timer bookkeeping affect the command's own reported outcome.
+            logger.warn("VehicleCommandRouter.retireAcAutoOffWindow: Ausnahme ignoriert (" + t.getClass().getSimpleName() + ")");
         }
     }
 

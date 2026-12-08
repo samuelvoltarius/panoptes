@@ -29,6 +29,8 @@ import java.util.Map;
  * Rein bis auf {@link #get()}; die Uhr kommt von außen.
  */
 public final class KopplungsAnfragen {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("KopplungsAnfragen");
 
     public static final long GUELTIG_MS = 2 * 60_000L;
     public static final long ABHOLEN_MS = 2 * 60_000L;
@@ -144,7 +146,7 @@ public final class KopplungsAnfragen {
         }
         Beobachter b = beobachter;
         if (b != null) {
-            try { b.neu(a.ref, a.geraet, a.pruefzahl, a.art); } catch (Throwable ignored) { }
+            try { b.neu(a.ref, a.geraet, a.pruefzahl, a.art); } catch (Throwable ignored) { logger.warn("KopplungsAnfragen.anlegen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return n;
     }
@@ -189,7 +191,7 @@ public final class KopplungsAnfragen {
                 erlauben ? "erlaubt" : "abgelehnt", null, null);
         Beobachter b = beobachter;
         if (b != null) {
-            try { b.entschieden(ref, erlauben); } catch (Throwable ignored) { }
+            try { b.entschieden(ref, erlauben); } catch (Throwable ignored) { logger.warn("KopplungsAnfragen.entscheiden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return Entscheid.OK;
     }
@@ -210,7 +212,7 @@ public final class KopplungsAnfragen {
             }
             a.status = Status.ABGEHOLT;
             if (a.aufsperren || a.wallbox || a.update) {
-                try { ausgeber.zusatzRechte(k[0], a.aufsperren, a.wallbox, a.update); } catch (Throwable ignored) { }
+                try { ausgeber.zusatzRechte(k[0], a.aufsperren, a.wallbox, a.update); } catch (Throwable ignored) { logger.warn("KopplungsAnfragen.abholen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
             r.kid = k[0];
             r.jwt = k[1];
@@ -232,7 +234,7 @@ public final class KopplungsAnfragen {
                 if (a.art != null) o.put("art", a.art);
                 o.put("angelegt", a.angelegt);
                 o.put("gueltigBis", a.angelegt + GUELTIG_MS);
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { logger.warn("KopplungsAnfragen.offeneListe: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             out.put(o);
         }
         return out;

@@ -39,7 +39,7 @@
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; }); });
     }
     function zeit(ms) {
-        try { return new Date(ms).toLocaleString([], { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+        try { return new Date(ms).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
         catch (e) { return String(ms); }
     }
     function wegText(w) {
@@ -198,7 +198,7 @@
             b.id = 'pnFernvollBand';
             b.setAttribute('role', 'status');
             b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:10040;'
-                + 'background:var(--warning, #b26a00);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;'
+                + 'background:var(--warning, #b26a00);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;'
                 + 'display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);';
             b.appendChild(el('span', '', T('fernvoll.band', 'Voller Zugriff aus der Ferne')));
             var a = el('button', '', T('fernvoll.abmelden', 'Abmelden'));

@@ -25,12 +25,13 @@
     'use strict';
 
     var KEY = 'pn.karte.quelle';
+    var ERKLAERT = 'pn.karte.quelleErklaert';   // Rundgang U-2: lange Erklärung schon einmal gezeigt
     var QUELLEN = ['community', 'osm', 'keine'];
 
     var DE = {
         titel: 'Kartenquelle wählen',
         text: 'Für die Karte lädt Panoptes Kartenbilder aus dem Netz. Die gewählte Quelle sieht deine IP-Adresse und den Kartenausschnitt, also ungefähr, wo dein Auto steht. Solange du nichts wählst, bleibt die Karte leer und es geht nichts raus.',
-        dauer: 'Wie lange die Quelle Zugriffe speichert, bestimmt ihr Betreiber. Du kannst die Wahl jederzeit unter Einstellungen → Alle Einstellungen → Auto & Anzeige → Kartenquelle ändern.',
+        dauer: 'Wie lange die Quelle Zugriffe speichert, bestimmt ihr Betreiber. Ändern geht jederzeit: in den Einstellungen nach „Kartenquelle“ suchen.',
         waehlen: 'Kartenquelle wählen',
         nicht_erreichbar_titel: 'Karte nicht erreichbar',
         nicht_erreichbar_text: 'Die gewählte Kartenquelle antwortet gerade nicht. Panoptes wechselt nicht von selbst auf eine andere Quelle.',
@@ -183,7 +184,7 @@
             '.pn-kq-box.klein .pn-kq-lang,.pn-kq-box.klein .pn-kq-neben,.pn-kq-box:not(.klein) .pn-kq-kurz{display:none}' +
             '.pn-kq-in h3{margin:0 0 8px;font-size:16px}' +
             '.pn-kq-in p{margin:0 0 8px}' +
-            '.pn-kq-klein{opacity:.75;font-size:13px;margin-top:10px!important}' +
+            '.pn-kq-klein{opacity:.75;font-size:14px;margin-top:10px!important}' +
             '.pn-kq-btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--outline,#2a6474);' +
             'background:var(--primary,#5FD6E6);color:var(--on-primary,#06283a);font-weight:600;font-size:15px;cursor:pointer}' +
             '.pn-kq-liste{display:block}' +
@@ -191,9 +192,9 @@
             '.pn-kq-opt{display:block;width:100%;text-align:left;min-height:48px;margin:0 0 8px;padding:10px 14px;border-radius:12px;' +
             'border:1px solid var(--outline,#2a6474);background:transparent;color:inherit;font-size:14px;cursor:pointer}' +
             '.pn-kq-opt b{display:block;font-size:15px;margin-bottom:2px}' +
-            '.pn-kq-opt span{display:block;opacity:.8;font-size:13px}' +
+            '.pn-kq-opt span{display:block;opacity:.8;font-size:14px}' +
             '.pn-kq-opt.on{border-color:var(--primary,#5FD6E6);box-shadow:inset 0 0 0 1px var(--primary,#5FD6E6)}' +
-            '.pn-kq-opt .pn-kq-akt{display:inline;margin-left:6px;font-size:12px;color:var(--primary,#5FD6E6);opacity:1}';
+            '.pn-kq-opt .pn-kq-akt{display:inline;margin-left:6px;font-size:14px;color:var(--primary,#5FD6E6);opacity:1}';
         document.head.appendChild(s);
     }
 
@@ -279,6 +280,16 @@
         mapEl.appendChild(box);
         // Kleines Kartenfeld: nur Titel und Knopf; der Erklärtext kommt mit der Auswahl.
         if (box.clientHeight && box.clientHeight < 260) box.className = 'pn-kq-box klein';
+        // Rundgang U-2: Die lange Erklärung nur einmal (die erste Karte, die sie zeigt). Danach überall nur
+        // „Keine Kartenquelle gewählt“ und der Knopf, der direkt zur Auswahl führt; der Knopf zeigt den Text wieder.
+        if (art !== 'nicht_erreichbar') {
+            var erklaert = false;
+            try { erklaert = window.localStorage.getItem(ERKLAERT) === '1'; } catch (e) { erklaert = false; }
+            if (erklaert) box.className = 'pn-kq-box klein';
+            else if (box.className.indexOf('klein') < 0) {
+                try { window.localStorage.setItem(ERKLAERT, '1'); } catch (e2) {}
+            }
+        }
         return box;
     }
 

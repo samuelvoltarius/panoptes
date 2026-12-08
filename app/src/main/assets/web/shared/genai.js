@@ -1616,7 +1616,7 @@
                 meta.className = 'ai-result-meta';
                 var created = Number(pack.createdAt || 0);
                 meta.textContent = created > 0
-                    ? new Date(created).toLocaleString()
+                    ? (window.BYD && BYD.fmt ? BYD.fmt.dateTime(created) : new Date(created).toLocaleString())
                     : tx('genai.pack_saved_on_vehicle', 'Im Auto gespeichert');
                 card.appendChild(meta);
                 var controls = document.createElement('div');
@@ -2511,14 +2511,14 @@
                     if (item.distanceKm != null) {
                         var distance = Number(item.distanceKm);
                         if (isFinite(distance)) {
-                            detailParts.push(distance.toFixed(1) + ' km');
+                            detailParts.push(distance.toFixedL(1) + ' km');
                         }
                     }
                     if (item.energyUsedKwh != null) {
                         var tripEnergy = Number(item.energyUsedKwh);
                         if (isFinite(tripEnergy)) {
                             detailParts.push(
-                                tripEnergy.toFixed(1) + ' kWh');
+                                tripEnergy.toFixedL(1) + ' kWh');
                         }
                     }
                     if (item.overallScore != null) {
@@ -2532,7 +2532,7 @@
                         var chargeEnergy = Number(item.energyAdded);
                         if (isFinite(chargeEnergy)) {
                             detailParts.push(
-                                chargeEnergy.toFixed(1) + ' kWh');
+                                chargeEnergy.toFixedL(1) + ' kWh');
                         }
                     }
                     if (item.peakPower != null) {
@@ -2575,7 +2575,7 @@
                 var metaParts = [];
                 if (when > 0) {
                     try {
-                        metaParts.push(new Date(when).toLocaleString());
+                        metaParts.push((window.BYD && BYD.fmt ? BYD.fmt.dateTime(when) : new Date(when).toLocaleString()));
                     } catch (error) {}
                 }
                 if (item.place) {

@@ -20,6 +20,8 @@ import at.greenchili.surfmate.byd.BydVehicleData;
  * has a local leg) or not at all, with a message. Remote unlock is never allowed.
  */
 public final class CloudPowerGate {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("CloudPowerGate");
 
     public static final long MAX_AGE_MS = 180_000L;
     /**
@@ -127,6 +129,7 @@ public final class CloudPowerGate {
             }
         } catch (Throwable ignored) {
             // unknown -> blocked below
+            logger.warn("CloudPowerGate.evaluateLive: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         boolean authoritative = false;
         boolean accOn = false;
@@ -135,6 +138,7 @@ public final class CloudPowerGate {
             accOn = at.greenchili.surfmate.monitor.AccMonitor.isAccOn();
         } catch (Throwable ignored) {
             // the power reading alone still has to prove "off"
+            logger.warn("CloudPowerGate.evaluateLive: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         long now = System.currentTimeMillis();
         Decision d = evaluate(commandName, level, readAt, authoritative, accOn, now);

@@ -23,7 +23,7 @@
     align-items: flex-start;
     padding: 10px var(--card-pad) 12px;
     border-top: 1px solid var(--outline-variant);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.4;
     color: var(--on-surface-variant);
 }
@@ -79,7 +79,7 @@
 
 .sp-now-main { -webkit-flex: 1; flex: 1; min-width: 0; }
 .sp-now-eyebrow {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -113,7 +113,7 @@
     background: var(--surface-container);
     color: var(--on-surface-variant);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -162,7 +162,7 @@
     -webkit-flex: none;
     flex: none;
     margin: 2px 10px 2px 0;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -171,12 +171,12 @@
 [dir="rtl"] .sp-axis-group { margin: 2px 0 2px 10px; }
 .sp-axis {
     margin: 2px 14px 2px 0;
-    font-size: 11px;
+    font-size: 14px;
     color: var(--on-surface-variant);
 }
 .sp-axis .v {
     margin-left: 5px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--on-surface);
@@ -197,7 +197,7 @@
     display: inline-flex;
     -webkit-align-items: center;
     align-items: center;
-    font-size: 11px;
+    font-size: 14px;
     padding: 4px 8px;
     border-radius: var(--radius-md);
     border: 1px solid var(--outline-variant);
@@ -217,8 +217,8 @@
 
 /* ── List ────────────────────────────────────────────────────────────────────── */
 .sp-group-head { padding: 4px 2px 10px; }
-.sp-group-title { font-size: 13px; font-weight: 650; color: var(--on-surface); }
-.sp-group-meta { margin-left: 8px; font-size: 12px; color: var(--outline); }
+.sp-group-title { font-size: 14px; font-weight: 650; color: var(--on-surface); }
+.sp-group-meta { margin-left: 8px; font-size: 14px; color: var(--outline); }
 
 .sp-row {
     display: -webkit-flex;
@@ -246,7 +246,7 @@
 .sp-name { font-weight: 650; font-size: 15px; }
 .sp-carname {
     margin-top: 2px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--on-surface-variant);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -254,7 +254,7 @@
 }
 
 .sp-chip {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 650;
     padding: 2px 8px;
     border-radius: var(--radius-md);
@@ -318,7 +318,7 @@
     border: 0;
     background: transparent;
     font: inherit;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--on-surface);
     text-align: left;
     padding: 9px 12px;
@@ -349,7 +349,7 @@
     border: 1px solid var(--outline-variant);
 }
 .sp-use > * + * { margin-left: 10px; }
-.sp-use-name { font-weight: 600; font-size: 13.5px; }
+.sp-use-name { font-weight: 600; font-size: 14px; }
 
 .sp-empty {
     display: -webkit-flex;
@@ -388,7 +388,7 @@
 .sp-empty-hint {
     margin-top: 6px;
     max-width: 360px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--on-surface-variant);
     line-height: 1.45;
 }
@@ -403,7 +403,7 @@
     display: flex;
     -webkit-align-items: center;
     align-items: center;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--on-surface-variant);
 }
 .sp-row-axes { margin-top: 0; }
@@ -438,7 +438,7 @@
 .sp-part-text { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-width: 0; }
 .sp-part-text > * + * { margin-top: 2px; }
 .sp-part-label { font-weight: 600; font-size: 14px; }
-.sp-part-hint { font-size: 12px; color: var(--on-surface-variant); }
+.sp-part-hint { font-size: 14px; color: var(--on-surface-variant); }
 
 .sp-colour-pick { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; margin-top: 4px; }
 .sp-colour-pick > * + * { margin-top: 10px; }
@@ -484,7 +484,7 @@
     display: flex;
     -webkit-align-items: baseline;
     align-items: baseline;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--on-surface-variant);
 }
 .sp-colour-meta > * + * { margin-left: 4px; }

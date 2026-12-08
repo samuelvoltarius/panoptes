@@ -489,6 +489,12 @@ public final class Katalog {
         vorl.gruppe = "datenschutz"; vorl.reihenfolge = 22; vorl.standard = false;
         vorl.nurLesendExtern = true; vorl.bestaetigung = "planer.vorliebenEinwilligung";
         l.add(vorl);
+        // Rundgang 08.12. V-1: Verbrauchsfaktor lernen und an den Planer senden (planer/FaktorLernen). EIGENE
+        // Einwilligung, Standard AUS; Fahrten bleiben im Auto, zum Planer geht nur der fertige Faktor.
+        Feld faktor = new Feld("planner.faktorSenden", Feld.Typ.BOOL);
+        faktor.gruppe = "datenschutz"; faktor.reihenfolge = 23; faktor.standard = false;
+        faktor.nurLesendExtern = true; faktor.bestaetigung = "planer.faktorEinwilligung";
+        l.add(faktor);
         // 0.1.17 „Anonym mitzählen“ (27.10.2026): Standard AUS, Frage im Einrichten („Daten teilen“).
         // Einmal am Tag nur Zufallskennung + Version (analytics/Mitzaehlen). Kennung neu/löschen über kennungAktion.
         // 0.1.31: Einschalten nur mit dem Text, der Modell und DiLink nennt; alte Zustimmungen gelten dafür nicht.

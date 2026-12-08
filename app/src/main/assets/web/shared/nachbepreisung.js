@@ -103,7 +103,7 @@
             tab.style.cssText = 'max-height:280px;overflow-y:auto;margin:8px 0;border:1px solid var(--border-subtle);border-radius:10px;padding:4px 8px';
             liste.slice(0, MAX).forEach(function (l) {
                 var z = el('label');
-                z.style.cssText = 'display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid var(--border-subtle)';
+                z.style.cssText = 'display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;border-bottom:1px solid var(--border-subtle)';
                 var cb = el('input'); cb.type = 'checkbox';
                 cb.onchange = function () { if (cb.checked) gewaehlt[l.id] = true; else delete gewaehlt[l.id]; zaehle(); };
                 z.appendChild(cb);

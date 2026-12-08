@@ -1859,4 +1859,6 @@
     <string name="ui_haenger_telegram">⚠️ Panoptes am Auto-Bildschirm reagiert seit %1$d s nicht. Schick /fehler, dann geht ein Fehlerbericht raus – auch wenn die Anzeige hängt.</string>
     <string name="tacho_mitte_schliessen">Schließen</string>
     <string name="tacho_mitte_nur_hier">Kombi bei diesem Auto nicht erreichbar, Ansicht nur hier</string>
+    <!-- Rundgang U-3: ein Satz vor der Android-Seite „Zugriff auf alle Dateien“ -->
+    <string name="speicher_erklaerung">Gleich öffnet Android die Seite „Zugriff auf alle Dateien“. Bitte dort Panoptes einschalten. Panoptes braucht das nur, um deine Aufnahmen im eigenen Ordner „Panoptes“ zu speichern. Danach Zurück drücken.</string>
 </resources>

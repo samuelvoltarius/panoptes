@@ -36,8 +36,8 @@ public class AutomationManualModeAssetTest {
         assertTrue(css.contains(".automation-mode-select"));
         assertTrue(english.contains("\"mode_manual\": \"Only on tap\""));
         assertTrue(api.contains("/api/automations/mode/"));
-        assertTrue(html.contains("automations.css?v=av54"));
-        assertTrue(html.contains("automations.js?v=av77"));
+        assertTrue(html.contains("automations.css?v=av55"));
+        assertTrue(html.contains("automations.js?v=av78"));
     }
 
     private static String readRepositoryFile(String relativePath) throws IOException {

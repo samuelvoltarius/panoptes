@@ -937,7 +937,7 @@ BYD.performance = {
         const sampledAt = Number(data.timestamp);
         const duration = Number(data.durationMs);
         let updated = isFinite(sampledAt)
-            ? new Date(sampledAt).toLocaleTimeString()
+            ? (window.BYD && BYD.fmt ? BYD.fmt.time(sampledAt) : new Date(sampledAt).toLocaleTimeString())
             : ((BYD.i18n && BYD.i18n.t) ? BYD.i18n.t('performance.meta_updated') : 'Updated');
         if (isFinite(duration)) updated += ' · ' + Math.round(duration) + ' ms';
         this._setText('topUpdated', updated);
@@ -1197,7 +1197,7 @@ BYD.performance = {
         if (el) {
             if (typeof value === 'number' && !isNaN(value)) {
                 // Format number: show 1 decimal place, remove trailing .0
-                el.textContent = value.toFixed(1).replace(/\.0$/, '') + (suffix || '');
+                el.textContent = value.toFixedL(1).replace(/[.,]0$/, '') + (suffix || '');
             } else if (value === '--' || value == null || value === '') {
                 // Placeholder value
                 el.textContent = '--' + (suffix || '');
@@ -1301,14 +1301,14 @@ BYD.performance = {
             badgeText = BYD.i18n.t('performance.gpu_overloaded');
             card.classList.add('danger');
             subtitle.textContent = BYD.i18n.t('performance.gpu_sub_locked_high');
-            hintMessage = BYD.i18n.t('performance.gpu_hint_overloaded', {pct: usage.toFixed(0)});
+            hintMessage = BYD.i18n.t('performance.gpu_hint_overloaded', {pct: usage.toFixedL(0)});
             showHint = true;
         } else if (isOscillating && usage >= HIGH_USAGE) {
             // Oscillating with high peaks - this is HEALTHY
             status = 'efficient';
             badgeText = BYD.i18n.t('performance.gpu_healthy');
             subtitle.textContent = BYD.i18n.t('performance.gpu_sub_dynamic_scaling');
-            hintMessage = BYD.i18n.t('performance.gpu_hint_healthy', {pct: usage.toFixed(0)});
+            hintMessage = BYD.i18n.t('performance.gpu_hint_healthy', {pct: usage.toFixedL(0)});
             showHint = true;
         } else if (usage < 20 && freqMhz < LOW_FREQ) {
             // Idle - GPU barely working
@@ -1321,7 +1321,7 @@ BYD.performance = {
             status = 'efficient';
             badgeText = BYD.i18n.t('performance.gpu_efficient');
             subtitle.textContent = BYD.i18n.t('performance.gpu_sub_efficient');
-            hintMessage = BYD.i18n.t('performance.gpu_hint_efficient', {pct: usage.toFixed(0), freq: freqMhz.toFixed(0)});
+            hintMessage = BYD.i18n.t('performance.gpu_hint_efficient', {pct: usage.toFixedL(0), freq: freqMhz.toFixedL(0)});
             showHint = true;
         } else if (usage >= CRITICAL_USAGE && freqMhz >= HIGH_FREQ && !isOscillating) {
             // Critical only if NOT oscillating
@@ -1329,7 +1329,7 @@ BYD.performance = {
             badgeText = BYD.i18n.t('performance.gpu_heavy');
             card.classList.add('danger');
             subtitle.textContent = BYD.i18n.t('performance.gpu_sub_sustained');
-            hintMessage = BYD.i18n.t('performance.gpu_hint_heavy', {pct: usage.toFixed(0), freq: freqMhz.toFixed(0)});
+            hintMessage = BYD.i18n.t('performance.gpu_hint_heavy', {pct: usage.toFixedL(0), freq: freqMhz.toFixedL(0)});
             showHint = true;
         } else if (usage >= HIGH_USAGE && freqMhz >= HIGH_FREQ) {
             // High usage at high freq but oscillating = normal burst
@@ -1529,7 +1529,7 @@ BYD.performance = {
                 ctx.lineWidth = 2;
                 ctx.stroke();
 
-                tooltipData.push({ label: s.label, value: value.toFixed(1), color: s.color });
+                tooltipData.push({ label: s.label, value: value.toFixedL(1), color: s.color });
             }
         });
         
@@ -2020,7 +2020,7 @@ BYD.performance = {
         if (current == null && this.socData.history && this.socData.history.length > 0) {
             current = this.socData.history[this.socData.history.length - 1].soc;
         }
-        this.updateElement('socCurrent', current != null ? current.toFixed(0) + '%' : '--%');
+        this.updateElement('socCurrent', current != null ? current.toFixedL(0) + '%' : '--%');
         
         // Current kWh - from latest history point
         let currentKwh = null;
@@ -2036,19 +2036,19 @@ BYD.performance = {
             }
             isCharging = latest.charging;
         }
-        this.updateElement('socKwh', currentKwh != null ? currentKwh.toFixed(1) + ' kWh' : '-- kWh');
+        this.updateElement('socKwh', currentKwh != null ? currentKwh.toFixedL(1) + ' kWh' : '-- kWh');
         
         // Min/Max/Avg
-        this.updateElement('socMin', stats.minSoc != null ? stats.minSoc.toFixed(0) + '%' : '--%');
-        this.updateElement('socMax', stats.maxSoc != null ? stats.maxSoc.toFixed(0) + '%' : '--%');
-        this.updateElement('socAvg', stats.avgSoc != null ? stats.avgSoc.toFixed(0) + '%' : '--%');
+        this.updateElement('socMin', stats.minSoc != null ? stats.minSoc.toFixedL(0) + '%' : '--%');
+        this.updateElement('socMax', stats.maxSoc != null ? stats.maxSoc.toFixedL(0) + '%' : '--%');
+        this.updateElement('socAvg', stats.avgSoc != null ? stats.avgSoc.toFixedL(0) + '%' : '--%');
         
         // Charging sessions
         this.updateElement('chargingSessions', stats.chargingSessions != null ? stats.chargingSessions : '--');
         
         // Update EV Battery Card
-        this.updateElement('evSocValue', current != null ? current.toFixed(0) : '--');
-        this.updateElement('evKwhValue', currentKwh != null ? currentKwh.toFixed(1) : '--');
+        this.updateElement('evSocValue', current != null ? current.toFixedL(0) : '--');
+        this.updateElement('evKwhValue', currentKwh != null ? currentKwh.toFixedL(1) : '--');
         this.updateElement('evRangeValue', currentRange != null ? BYD.units.dist(currentRange) : '-- ' + BYD.units.distLabel());
         this.updateElement('evChargingStatus', isCharging ? BYD.i18n.t('performance.status_charging') : BYD.i18n.t('performance.status_idle'));
         
@@ -2072,17 +2072,17 @@ BYD.performance = {
             if (latest.soh && latest.soh > 0) {
                 const sohEl = document.getElementById('evSohValue');
                 if (sohEl && sohEl.textContent === '--%') {
-                    sohEl.textContent = latest.soh.toFixed(1) + '%';
+                    sohEl.textContent = latest.soh.toFixedL(1) + '%';
                 }
                 // Also update battery health card if not yet populated
                 const sohValEl = document.getElementById('sohValue');
                 if (sohValEl && sohValEl.textContent === '--%') {
-                    sohValEl.textContent = latest.soh.toFixed(1) + '%';
+                    sohValEl.textContent = latest.soh.toFixedL(1) + '%';
                 }
                 const badge = document.getElementById('sohBadge');
                 if (badge && badge.style.display === 'none') {
                     badge.style.display = '';
-                    badge.textContent = BYD.i18n.t('performance.soh_badge', {pct: latest.soh.toFixed(0)});
+                    badge.textContent = BYD.i18n.t('performance.soh_badge', {pct: latest.soh.toFixedL(0)});
                     if (latest.soh >= 90) badge.className = 'gpu-status-badge efficient';
                     else if (latest.soh >= 80) badge.className = 'gpu-status-badge optimal';
                     else if (latest.soh >= 70) badge.className = 'gpu-status-badge heavy';
@@ -2305,7 +2305,7 @@ BYD.performance = {
         ctx.fill();
         
         // SOTA: Current value label with smart positioning to stay in bounds
-        const labelText = lastPoint.soc.toFixed(0) + '%';
+        const labelText = lastPoint.soc.toFixedL(0) + '%';
         ctx.font = 'bold 11px JetBrains Mono, monospace';
         const textWidth = ctx.measureText(labelText).width;
         
@@ -2379,8 +2379,8 @@ BYD.performance = {
 
         // Format time
         const date = new Date(point.t);
-        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        const timeStr = date.toLocaleTimeString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = date.toLocaleDateString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { month: 'short', day: 'numeric' });
         
         // Draw tooltip
         this.drawSocTooltipBox(ctx, x, y, point, timeStr, dateStr, width, padding, chartWidth);
@@ -2441,14 +2441,14 @@ BYD.performance = {
         // SOC value
         ctx.fillStyle = this.colors.soc;
         ctx.font = 'bold 16px JetBrains Mono, monospace';
-        ctx.fillText(point.soc.toFixed(1) + '%', tooltipX + boxPadding, tooltipY + boxPadding + 30);
+        ctx.fillText(point.soc.toFixedL(1) + '%', tooltipX + boxPadding, tooltipY + boxPadding + 30);
         
         // kWh remaining (if available)
         let yOffset = 48;
         if (hasKwh) {
             ctx.fillStyle = '#fbbf24'; // Amber color for energy
             ctx.font = '11px Inter, sans-serif';
-            ctx.fillText('⚡ ' + point.kwh.toFixed(1) + ' kWh', tooltipX + boxPadding, tooltipY + boxPadding + yOffset);
+            ctx.fillText('⚡ ' + point.kwh.toFixedL(1) + ' kWh', tooltipX + boxPadding, tooltipY + boxPadding + yOffset);
             yOffset += 16;
         }
         
@@ -2461,7 +2461,7 @@ BYD.performance = {
         // Range if available
         if (point.range && point.range > 0) {
             ctx.fillStyle = this.colors.tooltipText;
-            ctx.fillText(BYD.i18n.t('performance.tooltip_range_km', {km: point.range.toFixed(0)}), tooltipX + boxPadding, tooltipY + boxPadding + yOffset);
+            ctx.fillText(BYD.i18n.t('performance.tooltip_range_km', {km: point.range.toFixedL(0)}), tooltipX + boxPadding, tooltipY + boxPadding + yOffset);
         }
     },
     
@@ -2554,22 +2554,22 @@ BYD.performance = {
         const vs = d.voltageStats || {};
 
         // 12V stats
-        this.updateElement('volt12vCurrent', c.voltage12v ? c.voltage12v.toFixed(2) + 'V' : '--V');
-        this.updateElement('volt12vMin', vs.min ? vs.min.toFixed(2) + 'V' : '--V');
-        this.updateElement('volt12vMax', vs.max ? vs.max.toFixed(2) + 'V' : '--V');
-        this.updateElement('volt12vAvg', vs.avg ? vs.avg.toFixed(2) + 'V' : '--V');
+        this.updateElement('volt12vCurrent', c.voltage12v ? c.voltage12v.toFixedL(2) + 'V' : '--V');
+        this.updateElement('volt12vMin', vs.min ? vs.min.toFixedL(2) + 'V' : '--V');
+        this.updateElement('volt12vMax', vs.max ? vs.max.toFixedL(2) + 'V' : '--V');
+        this.updateElement('volt12vAvg', vs.avg ? vs.avg.toFixedL(2) + 'V' : '--V');
 
         // SOH
         const soh = c.soh;
-        this.updateElement('sohValue', soh != null ? soh.toFixed(1) + '%' : '--%');
-        this.updateElement('evSohValue', soh != null ? soh.toFixed(1) + '%' : '--%');
-        this.updateElement('estCapacity', c.estimatedCapacityKwh ? c.estimatedCapacityKwh.toFixed(1) + ' kWh' : '-- kWh');
+        this.updateElement('sohValue', soh != null ? soh.toFixedL(1) + '%' : '--%');
+        this.updateElement('evSohValue', soh != null ? soh.toFixedL(1) + '%' : '--%');
+        this.updateElement('estCapacity', c.estimatedCapacityKwh ? c.estimatedCapacityKwh.toFixedL(1) + ' kWh' : '-- kWh');
 
         // SOH badge
         const badge = document.getElementById('sohBadge');
         if (badge && soh != null) {
             badge.style.display = '';
-            badge.textContent = BYD.i18n.t('performance.soh_badge', {pct: soh.toFixed(0)});
+            badge.textContent = BYD.i18n.t('performance.soh_badge', {pct: soh.toFixedL(0)});
             if (soh >= 90) { badge.className = 'gpu-status-badge efficient'; }
             else if (soh >= 80) { badge.className = 'gpu-status-badge optimal'; }
             else if (soh >= 70) { badge.className = 'gpu-status-badge heavy'; }
@@ -2577,9 +2577,9 @@ BYD.performance = {
         }
 
         // Thermal
-        this.updateElement('tempHighVal', c.tempHigh != null ? c.tempHigh.toFixed(1) + '°C' : '--°C');
-        this.updateElement('tempLowVal', c.tempLow != null ? c.tempLow.toFixed(1) + '°C' : '--°C');
-        this.updateElement('tempDeltaVal', c.tempDelta != null ? c.tempDelta.toFixed(1) + '°C' : '--°C');
+        this.updateElement('tempHighVal', c.tempHigh != null ? c.tempHigh.toFixedL(1) + '°C' : '--°C');
+        this.updateElement('tempLowVal', c.tempLow != null ? c.tempLow.toFixedL(1) + '°C' : '--°C');
+        this.updateElement('tempDeltaVal', c.tempDelta != null ? c.tempDelta.toFixedL(1) + '°C' : '--°C');
         
         const status = c.thermalStatus || '--';
         const statusEl = document.getElementById('thermalStatus');
@@ -2645,7 +2645,7 @@ BYD.performance = {
             ctx.fillStyle = this.colors.text;
             ctx.font = '11px Inter';
             ctx.textAlign = 'right';
-            ctx.fillText(v.toFixed(1) + 'V', padding.left - 6, y + 4);
+            ctx.fillText(v.toFixedL(1) + 'V', padding.left - 6, y + 4);
         }
 
         // Warning threshold
@@ -2820,8 +2820,8 @@ BYD.performance = {
 
         // Tooltip box
         const date = new Date(point.t);
-        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        const timeStr = date.toLocaleTimeString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = date.toLocaleDateString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { month: 'short', day: 'numeric' });
         const boxPadding = 10;
         const lineHeight = 16;
         const boxWidth = 130;
@@ -2846,7 +2846,7 @@ BYD.performance = {
 
         ctx.fillStyle = '#fbbf24';
         ctx.font = 'bold 16px JetBrains Mono, monospace';
-        ctx.fillText(point.voltage.toFixed(2) + 'V', tooltipX + boxPadding, tooltipY + boxPadding + 30);
+        ctx.fillText(point.voltage.toFixedL(2) + 'V', tooltipX + boxPadding, tooltipY + boxPadding + 30);
 
         let yOff = 48;
         if (point.charging) {
@@ -2901,8 +2901,8 @@ BYD.performance = {
 
         // Tooltip box
         const date = new Date(point.t);
-        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        const timeStr = date.toLocaleTimeString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = date.toLocaleDateString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { month: 'short', day: 'numeric' });
         const boxPadding = 10;
         const lineHeight = 16;
         const boxWidth = 140;
@@ -2933,19 +2933,19 @@ BYD.performance = {
         if (point.high != null) {
             ctx.fillStyle = '#ef4444';
             ctx.font = '12px JetBrains Mono, monospace';
-            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_hi', {value: point.high.toFixed(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
+            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_hi', {value: point.high.toFixedL(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
             yOff += lineHeight;
         }
         if (point.low != null) {
             ctx.fillStyle = '#22c55e';
             ctx.font = '12px JetBrains Mono, monospace';
-            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_lo', {value: point.low.toFixed(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
+            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_lo', {value: point.low.toFixedL(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
             yOff += lineHeight;
         }
         if (point.avg != null) {
             ctx.fillStyle = '#3b82f6';
             ctx.font = '12px JetBrains Mono, monospace';
-            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_avg', {value: point.avg.toFixed(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
+            ctx.fillText(BYD.i18n.t('performance.tooltip_temp_avg', {value: point.avg.toFixedL(1)}), tooltipX + boxPadding, tooltipY + boxPadding + yOff);
             yOff += lineHeight;
         }
         if (point.charging) {
@@ -3019,7 +3019,7 @@ BYD.performance = {
         // the user to configure capacity. Without a nominal the formula has
         // nothing to divide by.
         // Beide Werte nebeneinander: BYD-Index (oemSoh) und eigene Schätzung (estimatedSoh).
-        var bothFmt = function(v) { return (typeof v === 'number' && v > 0) ? v.toFixed(1) + '%' : BYD.i18n.t('soh.both_none'); };
+        var bothFmt = function(v) { return (typeof v === 'number' && v > 0) ? v.toFixedL(1) + '%' : BYD.i18n.t('soh.both_none'); };
         setEl('sohBothOem', bothFmt(data.oemSoh));
         setEl('sohBothEst', data.hasEstimate ? bothFmt(data.estimatedSoh) : BYD.i18n.t('soh.both_none'));
 
@@ -3057,7 +3057,7 @@ BYD.performance = {
             // verified date, every other source hides the fallback caption.
             if (percentEl) {
                 percentEl.style.display = '';
-                percentEl.textContent = displaySoh.toFixed(1) + '%';
+                percentEl.textContent = displaySoh.toFixedL(1) + '%';
             }
             if (fallbackEl) {
                 if (displaySource === 'calibration') {
@@ -3086,7 +3086,7 @@ BYD.performance = {
         var calEl = document.getElementById('sohCalibrationAnchor');
         if (calEl) {
             if (calSoh > 0 && displaySource !== 'calibration') {
-                calEl.textContent = BYD.i18n.t('soh.last_verified', {pct: calSoh.toFixed(1), date: calDateStr});
+                calEl.textContent = BYD.i18n.t('soh.last_verified', {pct: calSoh.toFixedL(1), date: calDateStr});
                 calEl.style.display = 'block';
             } else {
                 calEl.style.display = 'none';
@@ -3098,7 +3098,7 @@ BYD.performance = {
         var sourceEl = document.getElementById('sohCapacitySource');
         if (summaryEl) {
             if (nominalSet) {
-                var pieces = [data.nominalCapacityKwh.toFixed(1) + ' ' + BYD.i18n.t('soh.kwh_unit')];
+                var pieces = [data.nominalCapacityKwh.toFixedL(1) + ' ' + BYD.i18n.t('soh.kwh_unit')];
                 if (data.modelId) pieces.push(this._formatModelId(data.modelId));
                 summaryEl.textContent = pieces.join(' · ');
             } else {
@@ -3110,11 +3110,11 @@ BYD.performance = {
         }
 
         // Metadata
-        setEl('sohDetailNominal', nominalSet ? data.nominalCapacityKwh.toFixed(1) + ' kWh' : '--');
+        setEl('sohDetailNominal', nominalSet ? data.nominalCapacityKwh.toFixedL(1) + ' kWh' : '--');
 
         if (data.lastUpdated && data.lastUpdated > 0) {
             var d = new Date(data.lastUpdated);
-            setEl('sohDetailUpdated', d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}));
+            setEl('sohDetailUpdated', BYD.fmt.dateTime(d));
         } else {
             setEl('sohDetailUpdated', '--');
         }
@@ -3200,7 +3200,7 @@ BYD.performance = {
             if (r.ok) {
                 if (BYD.core && BYD.core.showToast) {
                     BYD.core.showToast(
-                        BYD.i18n.t('soh.observed_value_saved', { kwh: rounded.toFixed(1) }),
+                        BYD.i18n.t('soh.observed_value_saved', { kwh: rounded.toFixedL(1) }),
                         'success');
                 }
                 // Re-fetch so the banner hides and the headline updates without a reload.

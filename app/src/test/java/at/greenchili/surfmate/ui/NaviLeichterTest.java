@@ -24,10 +24,11 @@ public class NaviLeichterTest {
         int v = n.indexOf("viaZeigen: function () {");
         String f = n.substring(v, n.indexOf("var h = '<div class=\"n-via-kopf\">", v));
         assertTrue("ohne Stopps nur „Mehr“", f.contains("if (!L.length && !this.viaNeu && !this.viaMehr) {") && f.contains("data-v=\"mehr\""));
-        assertTrue(n.contains("PanoptesKartenquelle.get() === 'keine'") && n.contains("id=\"nKarteAus\""));
+        // Rundgang U-2 (08.12.2026): kein zweiter Pfad-Satz mehr in navi.html, die Kartenquellen-Box sagt es einmal
+        assertFalse(n.contains("PanoptesKartenquelle.get() === 'keine'"));
         assertTrue("große Knöpfe nur am Display", n.contains("if (imAuto()) document.body.className += ' n-gross';"));
         // 0.1.38.14 Integration: P3 hebt kartenquelle.js auf v=6 (alle Seiten einheitlich), P4 fasst die Datei nicht an
-        assertTrue("kartenquelle.js v=6 aus P3", n.contains("kartenquelle.js?v=6"));
+        assertTrue("kartenquelle.js v=7 (Rundgang U-2)", n.contains("kartenquelle.js?v=7"));
         for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
             JSONObject navi = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             assertFalse(l, navi.optString("via_mehr").isEmpty() || navi.optString("karte_aus").isEmpty());

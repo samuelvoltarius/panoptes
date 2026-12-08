@@ -116,7 +116,7 @@
     box-sizing: border-box;
     height: 48px;
     background: var(--vc-pill-bg); border: 1px solid var(--vc-border);
-    border-radius: var(--radius-md); padding: 0 12px; font-size: 12px; font-weight: 600; color: var(--vc-text-primary);
+    border-radius: var(--radius-md); padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--vc-text-primary);
     white-space: nowrap; -webkit-flex-shrink: 0; flex-shrink: 0;
 }
 .vc-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -181,7 +181,7 @@
     border: 1px solid var(--vc-border);
     background: var(--vc-pill-bg);
     color: var(--vc-text-primary);
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     cursor: pointer; touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
@@ -228,7 +228,7 @@
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--vc-text-primary);
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
@@ -244,7 +244,7 @@
 .vc-loading-spinner { width: 36px; height: 36px; margin: 0 auto 10px; border: 3px solid var(--vc-border-subtle); border-top-color: var(--primary); border-radius: 50%; -webkit-animation: spin .7s linear infinite; animation: spin .7s linear infinite; }
 @-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
-.vc-loading-text { font-size: 12px; color: var(--vc-text-secondary); max-width: 280px; }
+.vc-loading-text { font-size: 14px; color: var(--vc-text-secondary); max-width: 280px; }
 .vc-loading.hidden { display: none; }
 .vc-loading-retry {
     display: none;
@@ -255,7 +255,7 @@
     border: none;
     background: var(--primary);
     color: var(--on-primary);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -292,7 +292,7 @@
 .vc-3d-btn svg { width: 18px; height: 18px; -webkit-flex-shrink: 0; flex-shrink: 0; }
 .vc-3d-btn span {
     margin-left: 8px;
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     text-transform: none; letter-spacing: 0;
 }
 [dir="rtl"] .vc-3d-btn span { margin-left: 0; margin-right: 8px; }
@@ -337,7 +337,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     display: -webkit-flex; display: flex;
     -webkit-align-items: center; align-items: center;
     width: 100%;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-secondary);
 }
@@ -355,7 +355,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 .vc-tyre-state {
     margin-left: auto;
     padding-left: 8px;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: .4px;
     color: var(--primary);
@@ -376,7 +376,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 }
 .vc-tyre-psi-unit {
     margin-left: 7px;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-muted);
     letter-spacing: .8px;
@@ -390,7 +390,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     -webkit-align-items: baseline; align-items: baseline;
     -webkit-justify-content: space-between; justify-content: space-between;
     margin-top: 6px;
-    font-size: 11px;
+    font-size: 14px;
     color: var(--vc-text-muted);
 }
 .vc-tyre-kpa { letter-spacing: .3px; }
@@ -400,14 +400,14 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     color: var(--vc-text-secondary);
 }
 .vc-tyre-temp-val {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-strong);
     line-height: 1;
 }
 .vc-tyre-temp-unit {
     margin-left: 3px;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-muted);
     letter-spacing: .6px;
@@ -544,7 +544,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 .vc-sound-hint {
     -webkit-flex-basis: 100%; flex-basis: 100%;
     text-align: center;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--vc-text-muted);
     padding: 8px 12px;
 }
@@ -579,14 +579,14 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     margin-bottom: 8px;
 }
 .vc-window-label .label-area {
-    font-size: 12px; font-weight: 600; color: var(--vc-text-strong);
+    font-size: 14px; font-weight: 600; color: var(--vc-text-strong);
     overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
 }
 .vc-window-label .label-pct {
     -webkit-flex-shrink: 0; flex-shrink: 0;
     margin-left: 8px;
     font-family: var(--family-mono);
-    font-size: 12px; font-weight: 600; color: var(--vc-text-secondary);
+    font-size: 14px; font-weight: 600; color: var(--vc-text-secondary);
 }
 [dir="rtl"] .vc-window-label .label-pct { margin-left: 0; margin-right: 8px; }
 .vc-window-presets {
@@ -607,7 +607,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     border: 1px solid var(--vc-border-subtle);
     background: var(--surface-container);
     color: var(--vc-text-soft);
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     font-family: var(--family-mono);
     cursor: pointer;
     -webkit-transition: background .15s, border-color .15s, color .15s;
@@ -676,7 +676,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     position: relative;
 }
 .vc-tab svg { width: 20px; height: 20px; margin-bottom: 3px; }
-.vc-tab span { font-size: 10px; font-weight: 600; letter-spacing: 0; }
+.vc-tab span { font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .vc-tab:active { -webkit-transform: scale(.92); transform: scale(.92); }
 .vc-tab.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
 .vc-tab.has-active { color: var(--vc-text-secondary); }
@@ -725,9 +725,9 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 .vc-tile svg { width: 22px; height: 22px; margin-bottom: 2px; }
 /* 0.1.43.28: versteckte Kacheln bleiben versteckt (inline-flex schlägt sonst [hidden]); Rückmeldung Vorheizen + Entfrosten */
 .vc-tile[hidden], .vc-pd-hinweis[hidden] { display: none !important; }
-.vc-pd-hinweis { -webkit-flex-basis: 100%; flex-basis: 100%; text-align: center; font-size: 12px; margin: 2px 4px 6px; color: var(--vc-text-secondary, inherit); }
+.vc-pd-hinweis { -webkit-flex-basis: 100%; flex-basis: 100%; text-align: center; font-size: 14px; margin: 2px 4px 6px; color: var(--vc-text-secondary, inherit); }
 .vc-pd-hinweis.vc-pd-fehler { color: #f87171; }
-.vc-tile span { font-size: 10px; font-weight: 600; letter-spacing: 0; color: inherit; }
+.vc-tile span { font-size: 14px; font-weight: 600; letter-spacing: 0; color: inherit; }
 .vc-tile:hover { color: var(--vc-text-primary); background: var(--vc-tile-bg-hover); }
 .vc-tile:active { -webkit-transform: scale(.9); transform: scale(.9); }
 .vc-tile.on { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
@@ -826,7 +826,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     margin-bottom: 8px;
 }
 .ambient-title {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-strong);
 }
@@ -948,13 +948,13 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     margin-bottom: 8px;
 }
 .vc-block-title {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vc-text-strong);
 }
 .vc-block-caption {
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.4;
     color: var(--vc-text-muted);
@@ -1038,7 +1038,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     border: 1px solid var(--vc-border-subtle);
     background: var(--surface-container);
     color: var(--vc-text-secondary);
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     cursor: pointer;
 }
 [dir="rtl"] .vc-charge-switch { margin-left: 0; margin-right: 8px; }
@@ -1057,7 +1057,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     border: 1px solid var(--vc-border-subtle);
     background: var(--surface-container);
     color: var(--vc-text-strong);
-    font-size: 13px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     cursor: pointer;
 }
 .vc-charge-action.on,
@@ -1076,7 +1076,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 
 .vc-inline-control-label {
     color: var(--vc-text-secondary);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -1134,7 +1134,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 }
 .vc-schedule-bar .vc-tile svg { width: 18px; height: 18px; margin-bottom: 0; margin-right: 8px; }
 [dir="rtl"] .vc-schedule-bar .vc-tile svg { margin-right: 0; margin-left: 8px; }
-.vc-schedule-bar .vc-tile span { font-size: 13px; letter-spacing: normal; }
+.vc-schedule-bar .vc-tile span { font-size: 14px; letter-spacing: normal; }
 
 /* Charging schedule — stacked rows (window / repeat / days).
    Wraps the existing flex panel-row into a column grid for proper alignment
@@ -1194,7 +1194,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     border: none; border-radius: var(--radius-sm);
     background: transparent;
     color: var(--vc-text-secondary);
-    font-size: 11px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     cursor: pointer;
     -webkit-transition: background .12s, color .12s;
     transition: background .12s, color .12s;
@@ -1254,12 +1254,12 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
 [dir="rtl"] .vc-climate-actions > * + * { margin-left: 0; margin-right: 6px; }
 .vc-schedule-label {
     min-width: 64px;
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     color: var(--vc-text-secondary);
     -webkit-flex-shrink: 0; flex-shrink: 0;
 }
 .vc-schedule-unit {
-    font-size: 10px; font-weight: 600; color: var(--vc-text-muted);
+    font-size: 14px; font-weight: 600; color: var(--vc-text-muted);
     -webkit-flex-shrink: 0; flex-shrink: 0;
 }
 /* Day chips — only shown when repeat=custom. */
@@ -1272,7 +1272,7 @@ html.vc-mode-immersive .vc-view-to-3d { display: none; }
     border-radius: var(--radius-sm);
     background: var(--surface-container);
     color: var(--vc-text-secondary);
-    font-size: 10px; font-weight: 700;
+    font-size: 14px; font-weight: 700;
     text-transform: uppercase; letter-spacing: .3px;
     cursor: pointer;
 }
@@ -1364,21 +1364,21 @@ button.vc-pill:active { -webkit-transform: scale(.95); transform: scale(.95); }
     .vc-tile svg { width: 20px; height: 20px; }
     .vc-mini { width: 32px; height: 32px; }
     .vc-readout { font-size: 14px; min-width: 36px; }
-    .vc-pill { padding: 0 10px; font-size: 11px; }
+    .vc-pill { padding: 0 10px; font-size: 14px; }
     .vc-colors { padding: 0 6px; }
     .vc-swatch { width: 28px; height: 28px; margin: 0 2px; }
     .vc-swatch-custom { width: 28px; height: 28px; margin: 0 2px; }
-    .vc-model-menu__trigger { font-size: 11px; max-width: 140px; }
+    .vc-model-menu__trigger { font-size: 14px; max-width: 140px; }
     .vc-3d-btn { padding: 0 10px; }
     .vc-3d-btn svg { width: 16px; height: 16px; }
 
     /* Charging panel — narrow the readouts but keep the 48dp touch targets. */
     .vc-panel.open.vc-panel-tall { max-height: 390px; }
-    .vc-time { min-width: 76px; font-size: 13px; }
-    .vc-seg { padding: 0 10px; font-size: 11px; }
+    .vc-time { min-width: 76px; font-size: 14px; }
+    .vc-seg { padding: 0 10px; font-size: 14px; }
     #climateDurationSegmented .vc-seg { padding: 0 6px; }
     .vc-day { padding: 0 6px; }
-    .vc-schedule-label { min-width: 56px; font-size: 11px; }
+    .vc-schedule-label { min-width: 56px; font-size: 14px; }
     .vc-soc-slider { width: 100%; }
 
     /* Windows go single-column: two aperture cards side by side leave no room
@@ -1396,15 +1396,15 @@ button.vc-pill:active { -webkit-transform: scale(.95); transform: scale(.95); }
 
 @media (max-width: 480px) {
     .vc-status-bar { left: 66px; right: 8px; }
-    .vc-pill { padding: 0 8px; font-size: 10px; }
+    .vc-pill { padding: 0 8px; font-size: 14px; }
     .vc-pill .dot { width: 5px; height: 5px; }
     .vc-colors { padding: 0 5px; }
     .vc-swatch { width: 26px; height: 26px; margin: 0 1px; }
     .vc-swatch-custom { width: 26px; height: 26px; margin: 0 1px; }
-    .vc-model-menu__trigger { font-size: 11px; max-width: 110px; }
+    .vc-model-menu__trigger { font-size: 14px; max-width: 110px; }
     .vc-3d-btn { padding: 0 9px; }
     .vc-3d-btn svg { width: 14px; height: 14px; }
-    .vc-3d-btn span { font-size: 11px; margin-left: 6px; }
+    .vc-3d-btn span { font-size: 14px; margin-left: 6px; }
     .vc-bar { left: 0; right: 0; }
     .vc-tabs {
         padding: 5px 6px;
@@ -1412,28 +1412,28 @@ button.vc-pill:active { -webkit-transform: scale(.95); transform: scale(.95); }
     .vc-tabs > * { margin: 0 1px; }
     .vc-tab { height: 44px; }
     .vc-tab svg { width: 16px; height: 16px; }
-    .vc-tab span { font-size: 7px; }
+    .vc-tab span { font-size: 14px; }
     .vc-tile { width: 44px; height: 48px; }
     .vc-tile svg { width: 18px; height: 18px; }
-    .vc-tile span { font-size: 7px; }
+    .vc-tile span { font-size: 14px; }
     .vc-mini { width: 28px; height: 28px; }
-    .vc-readout { font-size: 12px; min-width: 30px; }
+    .vc-readout { font-size: 14px; min-width: 30px; }
 
     /* Charging panel at phone scale — fit everything in 320..480px. */
     .vc-charging-grid { padding: 0 6px; gap: 5px; }
     .vc-schedule-bar { gap: 4px; }
-    .vc-time { min-width: 64px; height: 30px; font-size: 12px; padding: 0 4px; }
-    .vc-schedule-arrow { font-size: 13px; }
+    .vc-time { min-width: 64px; height: 30px; font-size: 14px; padding: 0 4px; }
+    .vc-schedule-arrow { font-size: 14px; }
     .vc-segmented { padding: 1px; gap: 1px; }
-    .vc-seg { padding: 0 7px; height: 24px; font-size: 9px; }
-    .vc-day { height: 26px; min-width: 28px; font-size: 8px; padding: 0 4px; }
+    .vc-seg { padding: 0 7px; height: 24px; font-size: 14px; }
+    .vc-day { height: 26px; min-width: 28px; font-size: 14px; padding: 0 4px; }
 }
 
 /* Ultra-short viewports (landscape phone) — keep labels but compact heights. */
 @media (max-height: 500px) {
     .vc-tab { height: 40px; min-width: 56px; }
     .vc-tab svg { width: 14px; height: 14px; margin-bottom: 0; }
-    .vc-tab span { font-size: 8px; }
+    .vc-tab span { font-size: 14px; }
     .vc-panel.open { max-height: 160px; padding: 10px 8px; }
     .vc-panel.open.vc-panel-tall { max-height: 220px; }
     .vc-tile { width: 40px; height: 42px; }
@@ -1720,7 +1720,7 @@ html.vc-mode-lite .vc-lite-hero {
     margin-top: 4px;
     padding: 1px 8px;
     text-align: center;
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.3;
     opacity: 0.8;
 }

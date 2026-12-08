@@ -56,7 +56,11 @@ public final class LogUploader {
         // `device` (not just deviceid/did) catches "Device: <id>" — the
         // AuthManager logs the device id in that prose form.
         Pattern.compile("(?i)(token|secret|password|passwd|apikey|api_key|auth|device|deviceid|device_id|did|chat_?id)" +
-                "(\"?\\s*[:=]\\s*\"?)([A-Za-z0-9._:\\-]{4,})"),
+                // Rundgang C-1: Wert possessiv und nie selbst ein Schlüssel („AUTH: token=…“ schwärzte sonst das
+                // Wort „token“ und ließ den Wert stehen).
+                "(\"?\\s*[:=]\\s*\"?)([A-Za-z0-9._:\\-]{4,}+)(?!\"?\\s*[:=])"),
+        // Rundgang C-1: JWT ohne Schlüsselwort davor (Kopf.Nutzlast.Signatur, Base64url).
+        Pattern.compile("eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}"),
     };
 
     static String redact(String s) {
@@ -65,6 +69,7 @@ public final class LogUploader {
         // Telegram token → mask whole match (covers both bare and bot<token> URL forms).
         out = REDACTORS[0].matcher(out).replaceAll("[REDACTED_TOKEN]");
         out = REDACTORS[1].matcher(out).replaceAll("$1[REDACTED]");
+        out = REDACTORS[3].matcher(out).replaceAll("[REDACTED_JWT]");
         // key=value → keep the key, mask the value.
         Matcher m = REDACTORS[2].matcher(out);
         StringBuffer sb = new StringBuffer();

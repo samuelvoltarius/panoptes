@@ -39,6 +39,13 @@ object LauncherGroesse {
         return (auto * nutzer).coerceIn(MIN, MAX)
     }
 
+    /** Rundgang 08.12. (D-4): Tippflächen nie kleiner als bei diesem Faktor (44–48 dp bleiben ≥ 37–41 echte dp). */
+    const val BEDIEN_MIN = 0.85f
+
+    /** Ausgleich für Tippflächen bei Gesamtfaktor [faktor]: 1 ab [BEDIEN_MIN], darunter so viel, dass sie dort stehen bleiben. */
+    fun bedienAusgleich(faktor: Float): Float =
+        if (faktor.isNaN() || faktor <= 0f || faktor >= BEDIEN_MIN) 1f else BEDIEN_MIN / maxOf(faktor, MIN)
+
     /** Neue Dichte (densityDpi) für den Faktor; nie unter 80 dpi. */
     fun dichteDpi(basisDpi: Int, faktor: Float): Int = maxOf(80, Math.round(basisDpi * faktor))
 

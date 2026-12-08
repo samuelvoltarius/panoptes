@@ -97,7 +97,7 @@
         zeit.style.cssText = 'font-weight:600;';
         zeit.textContent = new Date(r.timestamp).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
         var was = document.createElement('div');
-        was.style.cssText = 'font-size:12px;color:var(--text-muted);';
+        was.style.cssText = 'font-size:14px;color:var(--text-muted);';
         was.textContent = art(r);
         text.appendChild(zeit);
         text.appendChild(was);
@@ -133,7 +133,7 @@
         kopf.style.cssText = 'font-size:15px;font-weight:600;color:var(--text-primary);';
         kopf.textContent = t('trip.fahrt_clips.titel', null, 'Aufnahmen dieser Fahrt');
         var stand = document.createElement('div');
-        stand.style.cssText = 'font-size:13px;color:var(--text-muted);margin-top:4px;';
+        stand.style.cssText = 'font-size:14px;color:var(--text-muted);margin-top:4px;';
         stand.textContent = t('trip.fahrt_clips.laedt', null, 'Aufnahmen werden gesucht …');
         k.appendChild(kopf);
         k.appendChild(stand);

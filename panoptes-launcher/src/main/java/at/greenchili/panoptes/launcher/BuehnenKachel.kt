@@ -50,6 +50,8 @@ class BuehnenKachel(
         var ersatz: View? = null
         var ring: View? = null
         var pausiert = false
+        /** Rundgang 08.12. (D-2): Renderer-Tode in diesem Lauf. */
+        var renderTot = 0
 
         fun pausieren(an: Boolean) {
             pausiert = an
@@ -127,7 +129,7 @@ class BuehnenKachel(
     private fun dreiD(flaeche: FrameLayout, root: View, s: LauncherSummary?) {
         val m = s?.modelId
         val url = m?.let { Buehne.url(it, s.farbe, ui.p.aqua, Buehne.drehen(ctx)) }
-        if (url == null || !online() || url == halter.fehlerFuer || !speicherOk()) {
+        if (url == null || !online() || url == halter.fehlerFuer || !speicherOk() || RendererWache.aus(halter.renderTot)) {
             if (url == null || !online()) halter.url = null
             halter.web?.let { (it.parent as? ViewGroup)?.removeView(it) }
             ersatzZeigen(true)
@@ -143,6 +145,17 @@ class BuehnenKachel(
             w.settings.allowContentAccess = false
             w.isVerticalScrollBarEnabled = false; w.isHorizontalScrollBarEnabled = false
             w.contentDescription = ctx.getString(R.string.buehne_drehen_hinweis)
+            // Rundgang 08.12. (D-2): Renderer tot → WebView weg, Lichtring-Bühne bleibt; die App lebt weiter
+            w.webViewClient = object : android.webkit.WebViewClient() {
+                override fun onRenderProcessGone(view: WebView?, detail: android.webkit.RenderProcessGoneDetail?): Boolean {
+                    halter.renderTot++
+                    (view?.parent as? ViewGroup)?.removeView(view)
+                    if (view === halter.web) { halter.web = null; halter.url = null; halter.bereit = false }
+                    runCatching { view?.destroy() }
+                    ersatzZeigen(true)
+                    return true
+                }
+            }
             // Die Seite meldet über den Titel „bereit“ (Modell gezeichnet) oder „fehler“ (kein WebGL, kein Speicher, kein Modell).
             w.webChromeClient = object : WebChromeClient() {
                 override fun onReceivedTitle(view: WebView?, title: String?) {

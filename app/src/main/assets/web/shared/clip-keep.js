@@ -77,7 +77,7 @@
         try {
             var lang = (window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de';
             return new Date(ms).toLocaleDateString(lang, { day: '2-digit', month: '2-digit', year: 'numeric' });
-        } catch (e) { return new Date(ms).toLocaleDateString(); }
+        } catch (e) { return (window.BYD && BYD.fmt ? BYD.fmt.date(ms) : new Date(ms).toLocaleDateString()); }
     }
 
     function toast(m, art) { if (window.BYD && BYD.utils && BYD.utils.toast) BYD.utils.toast(m, art); }

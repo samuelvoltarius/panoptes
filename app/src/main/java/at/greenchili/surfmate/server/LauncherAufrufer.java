@@ -69,6 +69,29 @@ final class LauncherAufrufer {
         return OK;
     }
 
+    /**
+     * Rundgang C-3: Gehört diese App-UID dem Panoptes-Launcher mit Panoptes-Signatur? Dieselbe Prüfung wie
+     * {@link #pruefe()}, aber ohne Rückgriff auf die laufende Anfrage (wird schon bei der Anmeldung gebraucht).
+     */
+    static boolean istLauncherUid(int uid) {
+        if (uid < 10_000) return false;
+        Quelle q = quelle;
+        long jetzt = q.jetzt();
+        synchronized (LauncherAufrufer.class) {
+            if (uid == gemerkteUid && jetzt < gemerktBis) return true;
+        }
+        LauncherPaket.Stand s = q.launcher();
+        if (s == null || !s.installiert() || s.uid != uid) return false;
+        String eigen = q.eigenesZertifikat();
+        String fremd = q.launcherZertifikat(s);
+        if (eigen == null || fremd == null || !eigen.equals(fremd)) return false;
+        synchronized (LauncherAufrufer.class) {
+            gemerkteUid = uid;
+            gemerktBis = jetzt + MERKEN_MS;
+        }
+        return true;
+    }
+
     /** Für Tests: Gedächtnis leeren. */
     static synchronized void vergessen() {
         gemerkteUid = -1;

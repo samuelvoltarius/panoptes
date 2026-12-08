@@ -11,11 +11,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <script src="../shared/home-layout.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Startseite nach design/mockup/start.html */
         .home-page .main-content { padding: 0; }
@@ -23,10 +23,10 @@
         .home-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-gap: 16px; }
         .hc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px;
               position: relative; overflow: hidden; min-width: 0; }
-        .hc h2 { font-family: var(--family-display); font-size: 13px; font-weight: 600; letter-spacing: .08em;
+        .hc h2 { font-family: var(--family-display); font-size: 14px; font-weight: 600; letter-spacing: .08em;
                  text-transform: uppercase; color: var(--outline); margin: 0 0 14px; display: flex; align-items: center; }
-        .hc h2 .more { margin-left: auto; text-transform: none; letter-spacing: 0; color: var(--sm-aqua);
-                       font-weight: 600; font-size: 13px; text-decoration: none; }
+        .hc h2 .more { margin-left: auto; display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; text-transform: none; letter-spacing: 0; color: var(--sm-aqua);
+                       font-weight: 600; font-size: 14px; text-decoration: none; }
         .c-7 { grid-column: span 7; } .c-5 { grid-column: span 5; } .c-12 { grid-column: span 12; }
 
         /* Pegel (Ladestand) */
@@ -53,7 +53,7 @@
                       align-items: center; justify-content: center; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
         .gauge .val b { font-family: var(--family-display); font-size: 48px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: #fff; }
         .gauge .val b small { font-size: 24px; }
-        .gauge .val span { font-size: 13px; line-height: 1.3; color: #E8FBFD; opacity: .85; margin-top: 4px;
+        .gauge .val span { font-size: 14px; line-height: 1.3; color: #E8FBFD; opacity: .85; margin-top: 4px;
                            max-width: 100%; box-sizing: border-box; padding: 0 16px; text-align: center; }
         .gauge .bolt { position: absolute; top: 18px; left: 50%; margin-left: -12px; width: 24px; height: 24px; color: var(--sm-lime);
                        display: none; filter: drop-shadow(0 0 6px rgba(181, 242, 61, .6)); }
@@ -65,7 +65,7 @@
         .h-range small { font-size: 22px; color: var(--on-surface-variant); font-weight: 600; margin-left: 4px; }
         .h-band { color: var(--on-surface-variant); font-size: 14px; margin: 8px 0 18px; }
         /* 0.1.26.1: „Auto zeigt …“ klein unter der eigenen Schätzung */
-        .h-band-auto { color: var(--on-surface-variant); font-size: 12px; margin: -14px 0 18px; opacity: .8; }
+        .h-band-auto { color: var(--on-surface-variant); font-size: 14px; margin: -14px 0 18px; opacity: .8; }
         .band-bar { height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .08); position: relative; margin-bottom: 18px; max-width: 420px; }
         .band-bar i { position: absolute; top: 0; bottom: 0; border-radius: 8px;
                       background: linear-gradient(90deg, rgba(95, 214, 230, .35), rgba(181, 242, 61, .55)); }
@@ -73,6 +73,8 @@
         .band-bar u { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--on-surface-variant); opacity: .7; text-decoration: none; }
         .chips { display: flex; flex-wrap: wrap; }
         .chips .pn-pill { margin: 0 8px 8px 0; }
+        .h-keine-daten p { margin: 0 0 10px; font-size: 18px; line-height: 1.4; color: var(--on-surface); }
+        .h-keine-daten .act { display: inline-flex; flex-direction: row; justify-content: center; align-items: center; min-height: 48px; min-width: 48px; padding: 10px 22px; font-size: 16px; }
         .home [hidden] { display: none !important; }
         .h-charge { display: none; margin-top: 4px; padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 14px;
                     background: rgba(181, 242, 61, .12); color: var(--sm-lime); border: 1px solid rgba(181, 242, 61, .3); }
@@ -81,7 +83,7 @@
         /* Schnellaktionen */
         .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 10px; }
         .act { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 16px;
-               padding: 14px 6px; display: flex; flex-direction: column; align-items: center; font: 600 13px var(--family-body, sans-serif);
+               padding: 14px 6px; display: flex; flex-direction: column; align-items: center; font: 600 14px var(--family-body, sans-serif);
                cursor: pointer; text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent; }
         .act svg { width: 24px; height: 24px; color: var(--sm-aqua); margin-bottom: 8px; }
         .act.primary { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
@@ -97,18 +99,18 @@
         .row { display: flex; align-items: center; flex-wrap: wrap; margin-top: 12px; }
         .row > * { margin: 4px 10px 0 0; }
         .row .grow { flex: 1; }
-        .hbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
-                padding: 10px 14px; font: 600 13px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+        .hbtn { min-height: 48px; border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
+                padding: 10px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
         .hbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
-        .muted { color: var(--on-surface-variant); font-size: 13px; }
+        .muted { color: var(--on-surface-variant); font-size: 14px; }
         /* Zustand */
         .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 10px; }
         .stat { background: rgba(4, 16, 27, .35); border-radius: 12px; padding: 14px; min-width: 0; text-decoration: none; color: inherit; display: block; }
-        .stat .k { font-size: 12px; color: var(--outline); font-weight: 600; }
+        .stat .k { font-size: 14px; color: var(--outline); font-weight: 600; }
         .stat .v { font-family: var(--family-display); font-size: 19px; font-weight: 600; margin-top: 6px; color: var(--on-surface);
                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .stat .v.ok { color: var(--sm-lime); } .stat .v.warn { color: var(--status-warning); } .stat .v.alert { color: var(--status-danger); }
-        .stat .s { font-size: 12px; color: var(--on-surface-variant); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .stat .s { font-size: 14px; color: var(--on-surface-variant); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* Bereits erzeugter KI-Tipp. Das Anzeigen fragt keinen Anbieter an;
            der Text kommt nur aus Panoptes' lokalem Tipp-Postfach. */
@@ -122,7 +124,7 @@
         .dash-ai-insight .ai-ic svg, .dash-ai-insight .ai-arrow { width: 22px; height: 22px; }
         .dash-ai-insight .ai-copy { min-width: 0; display: flex; flex-direction: column; }
         .dash-ai-insight .ai-copy small { color: var(--outline); margin-top: 5px; }
-        .dash-ai-insight .ai-kicker { color: var(--sm-lime); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .dash-ai-insight .ai-kicker { color: var(--sm-lime); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
         .dash-ai-insight .ai-text { color: var(--on-surface-variant); margin-top: 5px; line-height: 1.45; white-space: pre-line;
                               display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
         .dash-ai-insight.is-expanded .ai-text { display: block; overflow: visible; white-space: pre-wrap; -webkit-line-clamp: unset; }
@@ -139,10 +141,10 @@
                     justify-content: center; color: var(--sm-aqua); flex: none; margin-right: 12px; }
         .list .ic svg { width: 18px; height: 18px; }
         .list .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .list .t small { display: block; color: var(--outline); font-size: 12px; }
+        .list .t small { display: block; color: var(--outline); font-size: 14px; }
         .list .r { margin-left: auto; padding-left: 10px; text-align: right; font-family: var(--family-display); font-weight: 600; white-space: nowrap; }
-        .list .r small { display: block; font-family: var(--family-body, sans-serif); font-weight: 500; color: var(--outline); font-size: 12px; }
-        .list .empty { color: var(--on-surface-variant); font-size: 13px; }
+        .list .r small { display: block; font-family: var(--family-body, sans-serif); font-weight: 500; color: var(--outline); font-size: 14px; }
+        .list .empty { color: var(--on-surface-variant); font-size: 14px; }
         a.li { color: inherit; text-decoration: none; display: contents; }
 
         /* Fünf Startansichten, aber weiterhin genau ein Widget-Baum und ein Datenzyklus. */
@@ -260,7 +262,7 @@
             .stat .k, .stat .s, .muted, .hbtn, .list .empty { font-size: 14px; }
             .list li { flex-wrap: wrap; }
             .list .t { white-space: normal; overflow: visible; overflow-wrap: anywhere; flex: 1 1 60%; }
-            .list .t small, .list .r small { font-size: 13px; }
+            .list .t small, .list .r small { font-size: 14px; }
             .list .r { white-space: normal; }
             .gauge { width: 140px; height: 172px; border-radius: 70px 70px 28px 28px; }
             .map { height: 220px; }
@@ -324,6 +326,11 @@
                 </div>
                 <div class="hero-txt">
                     <img class="h-bild" id="hBydBild" alt="" hidden>
+                    <!-- U-7: ohne Fahrzeugdaten erklären statt nur „--“ zu zeigen -->
+                    <div class="h-keine-daten" id="hKeineDaten" hidden>
+                        <p data-i18n="home.no_data">Noch keine Daten vom Auto.</p>
+                        <a class="act" href="vehicle-control.html" id="hModellWaehlen"><span data-i18n="home.pick_model">Modell wählen</span></a>
+                    </div>
                     <div class="h-state"><i class="pn-dot" id="hStateDot"></i><span id="hState" data-i18n="home.waiting">Warte auf das Auto …</span></div>
                     <div class="h-range"><span id="hRange">--</span><small id="hRangeUnit">km</small></div>
                     <div class="h-band" id="hBand">&nbsp;</div>
@@ -342,7 +349,7 @@
             <article class="hc c-5" data-home-widget="quick">
                 <h2 data-i18n="home.quick">Schnell</h2>
                 <div class="acts">
-                    <button class="act primary" type="button" onclick="Home.command(this,'/api/vehicle/lock',null,'home.confirm_lock')"><svg><use href="#i-lock"/></svg><span data-i18n="home.lock">Zusperren</span></button>
+                    <button class="act" type="button" onclick="Home.command(this,'/api/vehicle/lock',null,'home.confirm_lock')"><svg><use href="#i-lock"/></svg><span data-i18n="home.lock">Zusperren</span></button>
                     <button class="act" type="button" id="hClimateBtn" onclick="Home.climate(this)"><svg><use href="#i-snow"/></svg><span id="hClimateLabel" data-i18n="home.climate_on">Vorklimatisieren</span></button>
                     <!-- 0.1.43.28: Vorheizen + Entfrosten; der Pfad im onclick lässt app-shell.js den Knopf ohne Recht „klima“ ausblenden -->
                     <button class="act" type="button" id="hPreheatDefrostBtn" onclick="Home.preheatDefrost(this,'/api/vehicle/climate')"><svg><use href="#i-defrost"/></svg><span id="hPreheatDefrostLabel" data-i18n="home.preheat_defrost">Vorheizen + Entfrosten</span></button>
@@ -423,7 +430,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script src="../shared/tacho-sicht.js?v=2"></script>
 <script src="../shared/ladeverlust-hinweis.js?v=2"></script>
 <script src="../shared/klima-stufe.js?v=2"></script>
@@ -522,6 +529,7 @@
             }
             this.renderState();
             this.renderRange();
+            this.renderKeineDaten();
 
             var bat = st.battery || {};
             var v = Number(bat.voltage);
@@ -577,8 +585,8 @@
             else if (c.plugged) { parts.push(t('home.st_plugged', 'Angesteckt')); dot = 'ok'; }
             else { parts.push(t('home.st_parked', 'Geparkt')); dot = 'ok'; }
             var doors = vs.doors || {};
-            if (doors.overall === 1) parts.push(t('home.st_locked', 'abgeschlossen'));
-            else if (doors.overall === 2) { parts.push(t('home.st_unlocked', 'offen')); dot = 'warn'; }
+            if (doors.overall === 1) parts.push(t('home.st_locked', 'zugesperrt'));
+            else if (doors.overall === 2) { parts.push(t('home.st_unlocked', 'aufgesperrt')); dot = 'warn'; }
             var cl = vs.climate || {};
             // 0.1.38.7: „Klima aus“ nur, wenn das Auto es meldet; sonst Fernklima laut Befehl oder „unbekannt“
             var fkt = window.PanoptesKlimaStufe && PanoptesKlimaStufe.fernText ? PanoptesKlimaStufe.fernText(cl) : { zustand: null, text: '' };
@@ -592,6 +600,18 @@
             if (stateEl) stateEl.textContent = parts[0] || '';
             var gEl = $('hGear');
             if (gear) { gEl.textContent = t('home.gear', 'Gang') + ' ' + gear; gEl.hidden = false; } else gEl.hidden = true;
+        },
+
+        // U-7: weder Ladestand noch Reichweite bekannt: Satz + Knopf „Modell wählen“ statt nur „--%“ und „-- km“
+        renderKeineDaten: function () {
+            var box = $('hKeineDaten');
+            if (!box) return;
+            var st = this.status || {};
+            var soc = st.soc && num(st.soc.percent) ? st.soc.percent : null;
+            var rng = st.range || {};
+            var kmAuto = rng.totalRangeKm > 0 || rng.elecRangeKm > 0;
+            var kmPers = this.range && this.range.predictedRangeKm > 0;
+            box.hidden = !(soc === null && !kmAuto && !kmPers);
         },
 
         // Persönliche Reichweite (aus den eigenen Fahrten) mit Spanne; sonst die des Autos.
@@ -629,6 +649,8 @@
                         band = band.replace(r.tempC + ' °C', r.tempC + ' °C ' + qt);
                     }
                     setText('hBand', band);
+                    // U-13: EINE Hauptzahl (auf 5 gerundet) – die Zeile darunter erklärt nur noch, Auto-Wert steht klein daneben
+                    setText('hRange', r5(r.predictedRangeKm));
                     if (carEl && carKm > 0) {
                         carEl.textContent = t('home.range_auto_klein', 'Auto zeigt {n} {u}', { n: fmt(distVal(carKm)), u: unit });
                         carEl.hidden = false;
@@ -662,7 +684,7 @@
         loadRange: function () {
             var self = this;
             fetch('/api/trips/range', { cache: 'no-store' }).then(function (r) { return r.json(); })
-                .then(function (d) { if (d && d.success && d.range) { self.range = d.range; self.renderRange(); } })
+                .then(function (d) { if (d && d.success && d.range) { self.range = d.range; self.renderRange(); self.renderKeineDaten(); } })
                 .catch(function () {});
         },
 
@@ -695,10 +717,10 @@
             if (openNames.length) {
                 setText('sDoors', t('home.open', 'Offen')); setCls('sDoors', 'v', 'alert'); setText('sDoorsS', openNames.join(', '));
             } else if (doors.overall === 1) {
-                setText('sDoors', t('home.closed', 'Zu')); setCls('sDoors', 'v', 'ok');
-                setText('sDoorsS', doors.scope && doors.scope !== 'vehicle' ? t('home.driver_locked', 'Fahrertür verriegelt') : t('home.all_locked', 'verriegelt'));
+                setText('sDoors', t('home.door_locked_v', 'Zugesperrt')); setCls('sDoors', 'v', 'ok');
+                setText('sDoorsS', doors.scope && doors.scope !== 'vehicle' ? t('home.driver_locked', 'Fahrertür zugesperrt') : t('home.doors_closed_sub', 'alle Türen zu'));
             } else if (doors.overall === 2) {
-                setText('sDoors', t('home.unlocked', 'Offen')); setCls('sDoors', 'v', 'warn'); setText('sDoorsS', t('home.not_locked', 'nicht verriegelt'));
+                setText('sDoors', t('home.unlocked', 'Aufgesperrt')); setCls('sDoors', 'v', 'warn'); setText('sDoorsS', t('home.not_locked', 'nicht zugesperrt'));
             }
             var w = d.windows || {}, known = 0, openW = 0;
             ['lf', 'rf', 'lr', 'rr'].forEach(function (k) { var v = w[k]; if (num(v) && v >= 0 && v <= 100) { known++; if (v > 0) openW++; } });

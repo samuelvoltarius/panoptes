@@ -64,7 +64,7 @@ const SystemPage = {
             if (window.SurfMateAppShell && SurfMateAppShell.refreshVehicle) SurfMateAppShell.refreshVehicle();
             await this.loadManualVehicle();
         } catch (e) {
-            error.textContent = BYD.i18n.t('system.not_saved', { error: e.message });
+            error.textContent = BYD.i18n.t('system.not_saved', { error: BYD.fmt.klartext(e.message) });
             error.style.display = '';
         } finally {
             button.disabled = false;
@@ -87,7 +87,9 @@ const SystemPage = {
             if (!ts.success) {
                 badge.textContent = BYD.i18n.t('system.off');
                 document.getElementById('tsIp').textContent = '--';
-                document.getElementById('tsDns').textContent = ts.error || '--';
+                var tsDnsEl = document.getElementById('tsDns');
+                tsDnsEl.textContent = ts.error ? BYD.fmt.klartext(/tailscale|inaccessible|not found|sh: /i.test(String(ts.error)) ? 'tailscale' : ts.error) : '--';
+                if (ts.error) tsDnsEl.title = String(ts.error);
                 document.getElementById('tsPeers').textContent = '--';
                 return;
             }

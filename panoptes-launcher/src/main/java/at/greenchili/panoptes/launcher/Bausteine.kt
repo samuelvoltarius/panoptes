@@ -34,8 +34,17 @@ class Ui(val ctx: Context, val p: Palette, val cockpit: Boolean, val bedien: Flo
     private val dichte = ctx.resources.displayMetrics.density
     fun dp(v: Int) = (v * dichte).toInt()
 
+    /**
+     * Rundgang 08.12. (D-4): Bei kleinen Bildschirmen verkleinert [LauncherGroesse] alles bis auf 0,7. Tippflächen
+     * schrumpfen dabei nicht unter das Maß von 0,85 ([LauncherGroesse.bedienAusgleich]); Bilder und Text schon.
+     */
+    private val ausgleich = LauncherGroesse.bedienAusgleich(dichte / android.content.res.Resources.getSystem().displayMetrics.density)
+
     /** 0.1.44 (P1): Maß eines Bedienelements (Knopf, Dock, Leiste) mit „Große Bedienung“ ([GrosseBedienung]). */
-    fun bd(v: Int) = dp(Math.round(v * bedien))
+    fun bd(v: Int) = dp(Math.round(v * bedien * ausgleich))
+
+    /** D-4: Tippfläche, die nicht mit „Große Bedienung“ wächst, aber auch nicht unter das 0,85-Maß schrumpft. */
+    fun tipp(v: Int) = dp(Math.round(v * ausgleich))
 
     /** 0.1.44 (P1): „Große Bedienung“ an = leise Beschriftungen und Titel kontrastreich. */
     val kontrast get() = bedien > 1f

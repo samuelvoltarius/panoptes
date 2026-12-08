@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rundgang 08.12.2026: sicherer Import (D-1), Notansicht (D-2), Rückgängig (D-3), Hinweis ohne Daten (U-8) -->
+<resources>
+    <string name="import_zu_gross">Het bestand is te groot voor een indeling (maximaal 256 kB).</string>
+    <string name="zurueckgesetzt">Indeling teruggezet naar standaard</string>
+    <string name="rueckgaengig_ok">Je vorige indeling is er weer</string>
+    <string name="notfall_titel">Panoptes Launcher is meerdere keren vastgelopen</string>
+    <string name="notfall_text">Zodat de auto bruikbaar blijft, opent in plaats daarvan dit eenvoudige scherm. Kies hoe je verdergaat.</string>
+    <string name="notfall_byd">Terug naar het BYD-startscherm</string>
+    <string name="notfall_home_wahl">Kies het standaard startscherm</string>
+    <string name="notfall_einstellungen">Android-instellingen</string>
+    <string name="notfall_layout_zurueck">Indeling resetten en opnieuw beginnen</string>
+    <string name="notfall_normal">Normaal starten</string>
+    <string name="daten_ohne_panoptes">Zonder Panoptes geen autogegevens (snelheid, accu, banden)</string>
+    <string name="daten_keine_verbindung">Panoptes antwoordt nu niet – snelheid, accu en banden volgen later</string>
+    <string name="daten_wartet">Wachten op autogegevens …</string>
+</resources>

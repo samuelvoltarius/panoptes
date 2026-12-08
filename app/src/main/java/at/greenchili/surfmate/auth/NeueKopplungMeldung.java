@@ -9,6 +9,8 @@ package at.greenchili.surfmate.auth;
  * Arbeitsspeicher), nie die Kopplungs-id; eingelöst wird er über {@code POST /api/kopplung/entfernen/<ref>} (nur Login).
  */
 public final class NeueKopplungMeldung {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("NeueKopplungMeldung");
 
     private NeueKopplungMeldung() {}
 
@@ -78,6 +80,7 @@ public final class NeueKopplungMeldung {
             String ref = kid == null ? null : griff(kid, System.currentTimeMillis());
             at.greenchili.surfmate.telegram.TelegramNotifier.notifyNeueKopplung(ref, n, pc);
         } catch (Throwable ignored) {
+            logger.warn("NeueKopplungMeldung.melden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         if (pc) {
             try {
@@ -89,6 +92,7 @@ public final class NeueKopplungMeldung {
                                         "Warst du das nicht? Unter Gekoppelte Geräte abmelden."),
                                 "pc-" + System.currentTimeMillis(), "/local/system.html", new org.json.JSONObject()));
             } catch (Throwable ignored) {
+                logger.warn("NeueKopplungMeldung.melden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
             }
         }
         try {
@@ -98,6 +102,7 @@ public final class NeueKopplungMeldung {
                             : "notifications.neue_kopplung_band_titel", n),
                     at.greenchili.surfmate.server.Messages.get("notifications.neue_kopplung_band_text"), "knapp", BAND_MS);
         } catch (Throwable ignored) {
+            logger.warn("NeueKopplungMeldung.melden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 }

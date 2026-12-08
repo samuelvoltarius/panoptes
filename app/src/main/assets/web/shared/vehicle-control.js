@@ -4220,14 +4220,23 @@ var VC = {
                 label = this.translatedText('vehicle.tyre_no_data', 'KEIN WERT');
             } else if (scope === 'driver_door') {
                 label = locked
-                    ? this.translatedText('vehicle.driver_door_locked', 'Fahrertür abgeschlossen')
-                    : this.translatedText('vehicle.driver_door_unlocked', 'Fahrertür aufgeschlossen');
+                    ? this.translatedText('vehicle.driver_door_locked', 'Fahrertür zugesperrt')
+                    : this.translatedText('vehicle.driver_door_unlocked', 'Fahrertür aufgesperrt');
             } else {
                 label = locked
-                    ? this.translatedText('vehicle.locked', 'Abgeschlossen')
-                    : this.translatedText('vehicle.unlocked', 'Aufgeschlossen');
+                    ? this.translatedText('vehicle.locked', 'Zugesperrt')
+                    : this.translatedText('vehicle.unlocked', 'Aufgesperrt');
             }
             lockStatus.textContent = label;
+            // U-7: ohne Daten kein Rätsel-Knopf „● –“; mit Daten sagt Titel/aria-label, was gemeint ist
+            var lockPill = lockStatus.parentNode;
+            if (lockPill && lockPill.style) {
+                var lockKnown = (locked === true || locked === false);
+                lockPill.style.display = lockKnown ? '' : 'none';
+                var lockTitel = this.translatedText('vehicle.lock_titel', 'Türschloss') + ': ' + label;
+                lockPill.setAttribute('title', lockTitel);
+                lockPill.setAttribute('aria-label', lockTitel);
+            }
             var dot = lockStatus.previousElementSibling;
             if (dot) {
                 // Colour tracks the lock state; the label carries the scope. Folding
@@ -6853,7 +6862,14 @@ var VC = {
             // historical PSI-primary / kPa-secondary layout.
             var U = (window.BYD && BYD.units && BYD.units.pressureLabel) ? BYD.units : null;
             var mode = U ? U.pressureMode : 'psi';
-            if (unitEl) unitEl.textContent = U ? U.pressureLabel() : 'PSI';
+            // U-5: Hauptanzeige in bar (1 Dezimale, Komma je Sprache); nur wer ausdrücklich kPa gewählt hat, behält kPa.
+            var barMain = mode !== 'kpa';
+            var barText = function (kPa) {
+                var v = (kPa / 100).toFixed(1);
+                var lang = (window.BYD && BYD.i18n && BYD.i18n.getLang) ? String(BYD.i18n.getLang() || '') : '';
+                return lang.indexOf('en') === 0 ? v : v.replace('.', ',');
+            };
+            if (unitEl) unitEl.textContent = barMain ? 'bar' : (U ? U.pressureLabel() : 'PSI');
 
             if (data.available && typeof data.psi === 'number') {
                 // Big value in the user's display unit; the sub-line keeps a
@@ -6861,8 +6877,8 @@ var VC = {
                 // user's primary IS kPa. All threshold comparisons above
                 // stay kPa, so colouring is unit-independent.
                 if (psiEl) {
-                    psiEl.textContent = U ? U.pressureVal(data.kPa || 0)
-                                          : data.psi.toFixed(1);
+                    psiEl.textContent = barMain ? barText(data.kPa || 0)
+                        : (U ? U.pressureVal(data.kPa || 0) : data.psi.toFixed(1));
                 }
                 if (kpaEl) {
                     kpaEl.textContent = (mode === 'kpa')

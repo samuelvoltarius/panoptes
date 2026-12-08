@@ -32,6 +32,8 @@ import java.util.Map;
  * Rein bis auf {@link #get()}; die Uhr kommt von außen.
  */
 public final class KopplungsBuendel {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("KopplungsBuendel");
 
     /** Wie lange ein Code nach der Bestätigung gilt (wie {@link PairingCodes#TTL_MS}). */
     public static final long CODE_MS = PairingCodes.TTL_MS;
@@ -187,7 +189,7 @@ public final class KopplungsBuendel {
         if (!direktAmAuto) {
             Beobachter x = beobachter;
             if (x != null) {
-                try { x.wartet(b.ref, b.pruefzahl, rechteJeArt(b)); } catch (Throwable ignored) { }
+                try { x.wartet(b.ref, b.pruefzahl, rechteJeArt(b)); } catch (Throwable ignored) { logger.warn("KopplungsBuendel.anlegen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
         }
         return new Neu(null, b.ref, direktAmAuto ? null : b.pruefzahl, codes,
@@ -209,7 +211,7 @@ public final class KopplungsBuendel {
         protokoll(erlauben ? "erlaubt" : "abgelehnt", b, null);
         Beobachter x = beobachter;
         if (x != null) {
-            try { x.entschieden(ref, erlauben); } catch (Throwable ignored) { }
+            try { x.entschieden(ref, erlauben); } catch (Throwable ignored) { logger.warn("KopplungsBuendel.entscheiden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return Entscheid.OK;
     }
@@ -235,7 +237,7 @@ public final class KopplungsBuendel {
                 o.put("codes", new JSONObject(b.klartext));
                 b.klartext = null;
             }
-        } catch (JSONException ignored) { }
+        } catch (JSONException ignored) { logger.warn("KopplungsBuendel.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -255,7 +257,7 @@ public final class KopplungsBuendel {
         protokoll("abgebrochen", b, null);
         Beobachter x = beobachter;
         if (x != null) {
-            try { x.entschieden(ref, false); } catch (Throwable ignored) { }
+            try { x.entschieden(ref, false); } catch (Throwable ignored) { logger.warn("KopplungsBuendel.abbrechen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return Entscheid.OK;
     }
@@ -412,7 +414,7 @@ public final class KopplungsBuendel {
         try {
             at.greenchili.surfmate.server.BefehlsLog.ereignis("kopplung.buendel=" + arten,
                     wie == null ? was : was + "_" + wie, null, null);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { logger.warn("KopplungsBuendel.protokoll: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     static String norm(String code) {

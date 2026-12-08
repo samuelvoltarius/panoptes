@@ -85,13 +85,13 @@ class StatusLeiste(private val ctx: Context, private val ui: Ui, private val akt
         // dem senkrechten Aufbau), und passt sie nach dem Layout nicht, zeigen alle Knöpfe nur das Symbol.
         fun knopf(res: Int, label: Int, f: () -> Unit) =
             z.addView(ui.act(res, ctx.getString(label)) { f() }.apply {
-                orientation = LinearLayout.HORIZONTAL; minimumHeight = ui.dp(48); minimumWidth = ui.dp(48)
+                orientation = LinearLayout.HORIZONTAL; minimumHeight = ui.tipp(48); minimumWidth = ui.tipp(48)
                 setPadding(ui.dp(10), 0, ui.dp(14), 0); contentDescription = ctx.getString(label)
                 (getChildAt(1) as? TextView)?.apply {
                     layoutParams = LinearLayout.LayoutParams(-2, -2); setPadding(ui.dp(6), 0, 0, 0); setSingleLine(); ellipsize = null
                     beschriftungen += this
                 }
-            }, ui.lp(-2, ui.dp(48), rechts = 8))
+            }, ui.lp(-2, ui.tipp(48), rechts = 8))
         // 0.1.40 (E2E G4): Knöpfe nach der Auswahl der Statusspalte; „Start“ ist immer da
         if ("musik" in spalte) knopf(R.drawable.ic_pn_music, R.string.leiste_musik) { aktionen.musik() }
         if ("kamera" in spalte) knopf(R.drawable.ic_pn_camera, R.string.leiste_kamera) { aktionen.kamera() }

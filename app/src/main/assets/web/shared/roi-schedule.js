@@ -281,7 +281,7 @@ var ScheduleEditor = (function() {
     function removeRule(i) { rules.splice(i, 1); renderRules(); }
     function mkSel(vals, sel, ri, f, w) {
         var s = document.createElement('select'); s.className = 'select-control';
-        s.style.cssText = 'width:'+w+'px;padding:4px 6px;font-size:13px;';
+        s.style.cssText = 'width:'+w+'px;padding:4px 6px;font-size:14px;';
         for (var i = 0; i < vals.length; i++) {
             var o = document.createElement('option'); o.value = vals[i]; o.textContent = pad(vals[i]);
             if (vals[i] === sel) o.selected = true; s.appendChild(o);
@@ -297,22 +297,22 @@ var ScheduleEditor = (function() {
             var rule = rules[r], div = document.createElement('div');
             div.style.cssText = 'background:var(--bg-secondary);border-radius:8px;padding:12px;margin-bottom:8px;border:1px solid var(--card-border);';
             var hdr = document.createElement('div'); hdr.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
-            var lbl = document.createElement('span'); lbl.style.cssText = 'font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;'; lbl.textContent = BYD.i18n.t('roi.window_n', {n: r+1});
+            var lbl = document.createElement('span'); lbl.style.cssText = 'font-size:14px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;'; lbl.textContent = BYD.i18n.t('roi.window_n', {n: r+1});
             hdr.appendChild(lbl);
             var rm = document.createElement('button'); rm.textContent = BYD.i18n.t('roi.remove');
-            rm.style.cssText = 'background:none;border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:11px;cursor:pointer;padding:2px 8px;border-radius:4px;';
+            rm.style.cssText = 'background:none;border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-size:14px;cursor:pointer;padding:2px 8px;border-radius:4px;';
             (function(ri){ rm.onclick = function(){ removeRule(ri); }; })(r); hdr.appendChild(rm); div.appendChild(hdr);
             var dr = document.createElement('div'); dr.style.cssText = 'display:flex;gap:3px;margin-bottom:10px;';
             for (var d = 0; d < 7; d++) {
                 var btn = document.createElement('button'); btn.textContent = dayNames[d];
                 var act = rule.days.indexOf(d) >= 0;
-                btn.style.cssText = 'flex:1;padding:6px 0;border-radius:6px;font-size:11px;font-weight:500;border:1px solid '+(act?'var(--brand-primary)':'var(--card-border)')+';cursor:pointer;background:'+(act?'var(--brand-primary)':'transparent')+';color:'+(act?'#fff':'var(--text-muted)')+';';
+                btn.style.cssText = 'flex:1;padding:6px 0;border-radius:6px;font-size:14px;font-weight:500;border:1px solid '+(act?'var(--brand-primary)':'var(--card-border)')+';cursor:pointer;background:'+(act?'var(--brand-primary)':'transparent')+';color:'+(act?'#fff':'var(--text-muted)')+';';
                 (function(ri,di){ btn.onclick = function(){ var idx=rules[ri].days.indexOf(di); if(idx>=0) rules[ri].days.splice(idx,1); else { rules[ri].days.push(di); rules[ri].days.sort(); } renderRules(); }; })(r,d);
                 dr.appendChild(btn);
             }
             div.appendChild(dr);
             var tr = document.createElement('div'); tr.style.cssText = 'display:flex;align-items:center;gap:4px;flex-wrap:wrap;';
-            function mkL(t){ var s=document.createElement('span'); s.textContent=t; s.style.cssText='font-size:11px;color:var(--text-muted);'; return s; }
+            function mkL(t){ var s=document.createElement('span'); s.textContent=t; s.style.cssText='font-size:14px;color:var(--text-muted);'; return s; }
             function mkC(){ var s=document.createElement('span'); s.textContent=':'; s.style.cssText='font-weight:bold;color:var(--text-muted);'; return s; }
             tr.appendChild(mkL(BYD.i18n.t('roi.from'))); tr.appendChild(mkSel(hrs(),rule.startHour,r,'startHour',58)); tr.appendChild(mkC()); tr.appendChild(mkSel(mns(),rule.startMin,r,'startMin',54));
             tr.appendChild(mkL(BYD.i18n.t('roi.to'))); tr.appendChild(mkSel(hrs(),rule.endHour,r,'endHour',58)); tr.appendChild(mkC()); tr.appendChild(mkSel(mns(),rule.endMin,r,'endMin',54));
@@ -324,7 +324,7 @@ var ScheduleEditor = (function() {
         }
         updateSummary(); updateSaveBtn();
     }
-    function mkW(t,col) { var d=document.createElement('div'); d.style.cssText='font-size:11px;color:'+col+';margin-top:6px;'; d.textContent=t; return d; }
+    function mkW(t,col) { var d=document.createElement('div'); d.style.cssText='font-size:14px;color:'+col+';margin-top:6px;'; d.textContent=t; return d; }
     function hasErr() { for(var i=0;i<rules.length;i++) { if(rules[i].days.length===0) return true; if(rules[i].startHour===rules[i].endHour&&rules[i].startMin===rules[i].endMin) return true; } return false; }
     function updateSaveBtn() {
         var btn = document.getElementById('scheduleSaveBtn'); if (!btn) return;

@@ -27,7 +27,7 @@
     }
     function zahl(v, stellen) {
         if (v == null || isNaN(v)) return '–';
-        try { return Number(v).toLocaleString(undefined, { minimumFractionDigits: stellen, maximumFractionDigits: stellen }); }
+        try { return Number(v).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || "de", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }); }
         catch (e) { return Number(v).toFixed(stellen); }
     }
     function holen(url) {
@@ -51,7 +51,7 @@
         if (punkte.length < 2) {
             ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;',
                 t('trip.statistik.temp_leer', 'Noch zu wenig Fahrten mit bekannter Außentemperatur.')));
-            ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:6px;', hinweis));
+            ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:6px;', hinweis));
             return;
         }
         var W = 600, H = 260, L = 48, R = 16, O = 16, U = 40;
@@ -94,7 +94,7 @@
             svg.appendChild(c);
         });
         ziel.appendChild(svg);
-        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:6px;', hinweis));
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:6px;', hinweis));
     }
 
     function stand(ziel, d) {
@@ -113,7 +113,7 @@
             if (!w || !w.parkzeiten) return;
             var name = el('div', 'font-size:14px;');
             name.appendChild(el('div', '', t('trip.statistik.' + z[1], z[2])));
-            name.appendChild(el('div', 'color:var(--text-muted);font-size:12px;',
+            name.appendChild(el('div', 'color:var(--text-muted);font-size:14px;',
                 t('trip.statistik.parkzeiten', '{n} Parkzeiten, {h} h', { n: w.parkzeiten, h: zahl(w.stunden, 0) })));
             tab.appendChild(name);
             tab.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:18px;font-weight:700;text-align:right;',
@@ -121,10 +121,10 @@
             tab.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:14px;color:var(--text-secondary);text-align:right;',
                 w.kwhProTag == null ? '–' : zahl(w.kwhProTag, 2) + ' kWh'));
         });
-        ziel.appendChild(el('div', 'align-self:flex-end;color:var(--text-muted);font-size:12px;margin-bottom:4px;',
+        ziel.appendChild(el('div', 'align-self:flex-end;color:var(--text-muted);font-size:14px;margin-bottom:4px;',
             t('trip.statistik.pro_tag', 'pro Tag')));
         ziel.appendChild(tab);
-        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:8px;',
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:8px;',
             t('trip.statistik.stand_hinweis', 'Aus „Zündung aus“ und „Zündung an“, ohne Ladezeiten, nur Parkzeiten ab {h} Stunden.', { h: h })));
     }
 
@@ -166,7 +166,7 @@
             var liste = el('div', 'display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;font-size:14px;');
             fahrten.forEach(function (f) {
                 var wann = '';
-                try { wann = new Date(f.start).toLocaleString(undefined, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+                try { wann = new Date(f.start).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || "de", { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
                 catch (e) { wann = new Date(f.start).toISOString().slice(0, 16).replace('T', ' '); }
                 liste.appendChild(el('div', '', wann));
                 liste.appendChild(el('div', 'text-align:right;color:var(--text-secondary);', zahl(f.km, 1) + ' km'));
@@ -180,7 +180,7 @@
             ? t('trip.statistik.byd_vergleich', 'Gleiche Fahrten ({n}): BYD {byd} kWh/100 km, Panoptes {pan} kWh/100 km.',
                 { n: v.paare, byd: zahl(v.bydKwhPro100km, 1), pan: zahl(v.panoptesKwhPro100km, 1) })
             : t('trip.statistik.byd_vergleich_leer', 'Noch keine Fahrt, die Panoptes und BYD beide kennen.')));
-        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:8px;',
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:8px;',
             t('trip.statistik.byd_hinweis', 'Aus BYDs eigenem Fahrtenbuch im Auto. Panoptes liest es nur und schickt es nirgendwohin.')));
     }
 
@@ -197,11 +197,11 @@
         var modell = w.modell && w.modell.length ? w.modell : null;
         var kopf = el('div', 'display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 10px;');
         var a = el('div', '');
-        a.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_mein', 'Dein Schnitt')));
+        a.appendChild(el('div', 'color:var(--text-secondary);font-size:14px;', t('trip.statistik.woche_mein', 'Dein Schnitt')));
         a.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:26px;font-weight:700;', bydWert(w.selbstSchnitt)));
         kopf.appendChild(a);
         var b = el('div', '');
-        b.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;', t('trip.statistik.woche_modell', 'Schnitt gleiches Modell')));
+        b.appendChild(el('div', 'color:var(--text-secondary);font-size:14px;', t('trip.statistik.woche_modell', 'Schnitt gleiches Modell')));
         b.appendChild(el('div', 'font-family:\'JetBrains Mono\',monospace;font-size:26px;font-weight:700;color:var(--text-secondary);',
             modell ? bydWert(w.modellSchnitt) : t('trip.statistik.woche_ohne_modell', 'Kein Vergleichswert von BYD')));
         kopf.appendChild(b);
@@ -227,9 +227,9 @@
             balken.appendChild(spalte);
         });
         ziel.appendChild(balken);
-        ziel.appendChild(el('div', 'color:var(--text-secondary);font-size:13px;margin-top:8px;',
+        ziel.appendChild(el('div', 'color:var(--text-secondary);font-size:14px;margin-top:8px;',
             t('trip.statistik.woche_tage', '{n} von {gesamt} Tagen mit Fahrt', { n: w.tageMitFahrt, gesamt: w.selbst.length })));
-        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:12px;margin-top:6px;',
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:6px;',
             t('trip.statistik.woche_hinweis', 'Laut BYD-Cloud, die letzten Tage von links (älter) nach rechts (neuer). Tage ohne Fahrt bleiben leer.')));
     }
 

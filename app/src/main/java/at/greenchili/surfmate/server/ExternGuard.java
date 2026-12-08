@@ -22,6 +22,8 @@ import java.util.Set;
  * </ul>
  */
 public final class ExternGuard {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("ExternGuard");
 
     private ExternGuard() {}
 
@@ -413,7 +415,7 @@ public final class ExternGuard {
                     : "Kamera-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.";
             String text = Messages.text(key, fallback);
             o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", text);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { logger.warn("ExternGuard.rechtFehltAntwort: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

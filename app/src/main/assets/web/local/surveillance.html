@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Per-page bottom-tab manifest. Five tabs grouped by user task:
         General   — mode toggle + schedule + deterrent (when/how surveillance runs)
@@ -35,7 +35,7 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Per-camera detection toggles — 2-column on tablets, single column on
            narrow phones so the toggle never runs out of room next to the label. */
@@ -150,12 +150,12 @@
                             </div>
                             <div class="setting-control">
                                 <div class="btn-group" id="armModeBtns">
-                                    <button class="btn-toggle" data-value="lock" onclick="SurvSettings.setArmMode('lock')" data-i18n="surveillance.arm_lock">Beim Abschließen</button>
+                                    <button class="btn-toggle" data-value="lock" onclick="SurvSettings.setArmMode('lock')" data-i18n="surveillance.arm_lock">Beim Zusperren</button>
                                     <button class="btn-toggle" data-value="power" onclick="SurvSettings.setArmMode('power')" data-i18n="surveillance.arm_power">Beim Ausschalten</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="setting-hint" id="armModeHint" data-i18n="surveillance.arm_hint_lock">Wacht auf, wenn du das Auto abschließt, und schläft wieder, wenn du aufsperrst – so filmt er dich nicht. Meldet dein Auto den Schlosszustand nicht, wacht er stattdessen 60 Sekunden nach dem Ausschalten auf.</div>
+                        <div class="setting-hint" id="armModeHint" data-i18n="surveillance.arm_hint_lock">Wacht auf, wenn du das Auto zusperrst, und schläft wieder, wenn du aufsperrst – so filmt er dich nicht. Meldet dein Auto den Schlosszustand nicht, wacht er stattdessen 60 Sekunden nach dem Ausschalten auf.</div>
 
                         <!-- ACC-OFF mode: Smart (motion + AI events) vs Continuous (plain rolling) -->
                         <div class="setting-row">
@@ -561,7 +561,7 @@
                         </div>
                         <div class="surv-camera-grid">
                             <div class="setting-row" style="border-bottom:none;padding:8px 0;">
-                                <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="surveillance.camera_front">Vorn</div></div>
+                                <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="surveillance.camera_front">Vorn</div></div>
                                 <div class="setting-control">
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="v2CameraFront" checked onchange="SurvSettings.updateV2Cameras()">
@@ -570,7 +570,7 @@
                                 </div>
                             </div>
                             <div class="setting-row" style="border-bottom:none;padding:8px 0;">
-                                <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="surveillance.camera_right">Rechts</div></div>
+                                <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="surveillance.camera_right">Rechts</div></div>
                                 <div class="setting-control">
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="v2CameraRight" checked onchange="SurvSettings.updateV2Cameras()">
@@ -579,7 +579,7 @@
                                 </div>
                             </div>
                             <div class="setting-row" style="border-bottom:none;padding:8px 0;">
-                                <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="surveillance.camera_left">Links</div></div>
+                                <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="surveillance.camera_left">Links</div></div>
                                 <div class="setting-control">
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="v2CameraLeft" checked onchange="SurvSettings.updateV2Cameras()">
@@ -588,7 +588,7 @@
                                 </div>
                             </div>
                             <div class="setting-row" style="border-bottom:none;padding:8px 0;">
-                                <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="surveillance.camera_rear">Hinten</div></div>
+                                <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="surveillance.camera_rear">Hinten</div></div>
                                 <div class="setting-control">
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="v2CameraRear" checked onchange="SurvSettings.updateV2Cameras()">
@@ -615,7 +615,7 @@
                         <div id="sideCamBoostControls" style="display:none;padding-bottom:16px;">
                             <div class="setting-row">
                                 <div class="setting-info">
-                                    <div class="setting-name" style="font-size:13px;" data-i18n="surveillance.sidecam_sens">Wachsamkeit seitlich</div>
+                                    <div class="setting-name" style="font-size:14px;" data-i18n="surveillance.sidecam_sens">Wachsamkeit seitlich</div>
                                 </div>
                                 <div class="setting-control">
                                     <div class="slider-control">
@@ -626,7 +626,7 @@
                             </div>
                             <div class="setting-row" style="border-bottom:none;">
                                 <div class="setting-info">
-                                    <div class="setting-name" style="font-size:13px;" data-i18n="surveillance.sidecam_zone">Bereich seitlich</div>
+                                    <div class="setting-name" style="font-size:14px;" data-i18n="surveillance.sidecam_zone">Bereich seitlich</div>
                                 </div>
                                 <div class="setting-control">
                                     <div class="btn-group" id="sideCamZoneBtns">
@@ -745,13 +745,13 @@
                             <!-- Buttons -->
                             <div style="display:flex; gap:8px; margin-top:8px;">
                                 <button class="btn btn-primary" style="flex:1;" onclick="RoiEditor.save()" data-i18n="surveillance.roi_save">Bereich speichern</button>
-                                <button class="btn" style="flex:0 0 auto; background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--card-border); padding:8px 12px; font-size:12px;" onclick="RoiEditor.selectAll()" data-i18n="surveillance.roi_all">Alles</button>
-                                <button class="btn" style="flex:0 0 auto; background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--card-border); padding:8px 12px; font-size:12px;" onclick="RoiEditor.clear()" data-i18n="surveillance.roi_none">Nichts</button>
+                                <button class="btn" style="flex:0 0 auto; background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--card-border); padding:8px 12px; font-size:14px;" onclick="RoiEditor.selectAll()" data-i18n="surveillance.roi_all">Alles</button>
+                                <button class="btn" style="flex:0 0 auto; background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--card-border); padding:8px 12px; font-size:14px;" onclick="RoiEditor.clear()" data-i18n="surveillance.roi_none">Nichts</button>
                             </div>
                         </div>
 
                         <!-- ROI status (always visible) -->
-                        <div style="margin-top:8px; font-size:12px; color:var(--text-muted);" id="roiStatus" data-i18n="surveillance.roi_status_front_off">Vorne: ganzes Bild (Bereich aus)</div>
+                        <div style="margin-top:8px; font-size:14px; color:var(--text-muted);" id="roiStatus" data-i18n="surveillance.roi_status_front_off">Vorne: ganzes Bild (Bereich aus)</div>
                     </div>
                 </div>
 
@@ -789,7 +789,7 @@
                                 <button class="btn btn-primary" id="scheduleSaveBtn" style="width:100%;" onclick="ScheduleEditor.save()" data-i18n="surveillance.schedule_save">Zeitplan speichern</button>
                             </div>
                             
-                            <div style="margin-top:8px; font-size:12px; color:var(--text-muted);" id="scheduleSummary"></div>
+                            <div style="margin-top:8px; font-size:14px; color:var(--text-muted);" id="scheduleSummary"></div>
                         </div>
                     </div>
                 </div>
@@ -843,12 +843,12 @@
                              Stacked with explicit OR divider + override banner so
                              the mutex is unmissable. -->
                         <div style="margin-top:8px; padding:12px; border:1px solid var(--card-border); border-radius:12px; background:var(--bg-secondary);">
-                            <div style="font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:8px;" data-i18n="surveillance.screen_deterrent_content_heading">Eigener Inhalt</div>
-                            <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;" data-i18n="surveillance.screen_deterrent_content_help">Wähle EINES: deinen eigenen Text auf dem roten Standard-Bildschirm ODER dein eigenes Bild, GIF oder MP4-Video. Wenn du beides einstellst, gilt der Upload.</div>
+                            <div style="font-size:14px; font-weight:600; color:var(--text-primary); margin-bottom:8px;" data-i18n="surveillance.screen_deterrent_content_heading">Eigener Inhalt</div>
+                            <div style="font-size:14px; color:var(--text-muted); margin-bottom:12px;" data-i18n="surveillance.screen_deterrent_content_help">Wähle EINES: deinen eigenen Text auf dem roten Standard-Bildschirm ODER dein eigenes Bild, GIF oder MP4-Video. Wenn du beides einstellst, gilt der Upload.</div>
 
                             <!-- Override banner: shown when image is set -->
                             <div id="screenDeterrentOverrideBanner" style="display:none; padding:10px 12px; border:1px solid var(--warning); background:rgba(245,158,11,0.12); border-radius:8px; margin-bottom:12px;">
-                                <div style="display:flex; align-items:center; gap:8px; color:var(--warning); font-size:13px;">
+                                <div style="display:flex; align-items:center; gap:8px; color:var(--warning); font-size:14px;">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; height:16px; flex-shrink:0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                                     <span data-i18n="surveillance.screen_deterrent_override_banner">Es ist eine Datei gesetzt, dein Text wird deshalb nicht verwendet. Entferne die Datei, um stattdessen Text zu nutzen.</span>
                                 </div>
@@ -866,7 +866,7 @@
                             </div>
 
                             <!-- OR divider -->
-                            <div style="display:flex; align-items:center; gap:8px; margin:8px 0; color:var(--text-muted); font-size:11px; font-weight:600; letter-spacing:0.08em;">
+                            <div style="display:flex; align-items:center; gap:8px; margin:8px 0; color:var(--text-muted); font-size:14px; font-weight:600; letter-spacing:0.08em;">
                                 <div style="flex:1; height:1px; background:var(--card-border);"></div>
                                 <span data-i18n="surveillance.screen_deterrent_or">ODER</span>
                                 <div style="flex:1; height:1px; background:var(--card-border);"></div>
@@ -882,15 +882,15 @@
                                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                                             <!-- Theme 1 -->
                                             <div style="border:1px solid var(--card-border); border-radius:8px; padding:8px; background:var(--bg-base); width: 140px; text-align: center;">
-                                                <div style="font-size:12px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_1">Wächter 1</div>
-                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:12px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry1.gif', this)">
+                                                <div style="font-size:14px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_1">Wächter 1</div>
+                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:14px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry1.gif', this)">
                                                     <span data-i18n="surveillance.download_set">Laden und verwenden</span>
                                                 </button>
                                             </div>
                                             <!-- Theme 2 -->
                                             <div style="border:1px solid var(--card-border); border-radius:8px; padding:8px; background:var(--bg-base); width: 140px; text-align: center;">
-                                                <div style="font-size:12px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_2">Wächter 2</div>
-                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:12px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry2.gif', this)">
+                                                <div style="font-size:14px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_2">Wächter 2</div>
+                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:14px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry2.gif', this)">
                                                     <span data-i18n="surveillance.download_set">Laden und verwenden</span>
                                                 </button>
                                             </div>
@@ -913,8 +913,8 @@
                             <div id="screenDeterrentPreview" style="display:none; margin-top:12px; text-align:center;">
                                 <img id="screenDeterrentPreviewImg" alt="" style="max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--card-border); background:var(--bg-secondary);" />
                                 <video id="screenDeterrentPreviewVideo" muted loop playsinline controls preload="auto" style="display:none; max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--card-border); background:var(--bg-secondary);"></video>
-                                <div id="screenDeterrentPreviewLabel" style="font-size:12px; color:var(--text-muted); margin-top:4px;" data-i18n="surveillance.screen_deterrent_preview_label">Aktuelle Datei</div>
-                                <button type="button" class="btn btn-secondary" style="margin-top:8px; font-size:12px;" onclick="SurvSettings.testScreenDeterrent()">
+                                <div id="screenDeterrentPreviewLabel" style="font-size:14px; color:var(--text-muted); margin-top:4px;" data-i18n="surveillance.screen_deterrent_preview_label">Aktuelle Datei</div>
+                                <button type="button" class="btn btn-secondary" style="margin-top:8px; font-size:14px;" onclick="SurvSettings.testScreenDeterrent()">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                                     <span data-i18n="surveillance.test_on_screen">Auf dem Bildschirm ausprobieren</span>
                                 </button>
@@ -1460,14 +1460,14 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/pip.js?v=3"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/pip.js?v=4"></script>
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
-    <script src="../shared/waechter-zustand.js?v=2"></script>
-    <script src="../shared/surveillance.js?v=survtoggle15"></script>
+    <script src="../shared/waechter-zustand.js?v=3"></script>
+    <script src="../shared/surveillance.js?v=survtoggle16"></script>
     <script src="../shared/safe-locations.js?v=ml4"></script>
-    <script src="../shared/roi-schedule.js?v=3"></script>
+    <script src="../shared/roi-schedule.js?v=4"></script>
     <script src="../shared/parking-settings.js?v=4"></script>
     <script>
         function toggleSidebar() {

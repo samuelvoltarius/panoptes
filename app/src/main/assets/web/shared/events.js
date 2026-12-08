@@ -836,6 +836,10 @@ BYD.events = {
         grid.appendChild(el);
     },
     
+    // U-13: Datum/Zeit in der Sprache der Oberfläche (der Kern liefert nur Englisch)
+    _recDatum(rec) { return rec && rec.timestamp && BYD.fmt ? BYD.fmt.date(rec.timestamp) : (rec.dateFormatted || ''); },
+    _recZeit(rec) { return rec && rec.timestamp && BYD.fmt ? BYD.fmt.time(rec.timestamp) : (rec.timeFormatted || ''); },
+
     formatDateKey(date) {
         return date.getFullYear() + '-' + 
                String(date.getMonth() + 1).padStart(2, '0') + '-' + 
@@ -1720,7 +1724,7 @@ BYD.events = {
                 '</div>' +
                 '<div class="recording-info">' +
                 '<div class="recording-name"><span class="recording-badge ' + rec.type + '">' + badge + '</span>' + sevBadge + fname + '</div>' +
-                '<div class="recording-meta"><span>' + rec.dateFormatted + '</span><span>' + rec.timeFormatted + '</span><span>' + rec.sizeFormatted + '</span>' + storageChip + '</div>' +
+                '<div class="recording-meta"><span>' + this._recDatum(rec) + '</span><span>' + this._recZeit(rec) + '</span><span>' + rec.sizeFormatted + '</span>' + storageChip + '</div>' +
                 placeRow +
                 actorRow +
                 '</div>' +
@@ -1803,8 +1807,8 @@ BYD.events = {
         if (!rec) return;
         
         document.getElementById('videoTitle').textContent = rec.filename;
-        document.getElementById('videoDate').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + rec.dateFormatted;
-        document.getElementById('videoTime').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ' + rec.timeFormatted;
+        document.getElementById('videoDate').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + this._recDatum(rec);
+        document.getElementById('videoTime').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ' + this._recZeit(rec);
         document.getElementById('videoSize').innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ' + rec.sizeFormatted;
         
         const downloadBtn = document.getElementById('downloadBtn');

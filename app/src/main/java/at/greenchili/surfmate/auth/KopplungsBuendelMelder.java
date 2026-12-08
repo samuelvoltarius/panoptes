@@ -10,6 +10,8 @@ import java.util.Map;
  * aus, zeigt die Karte „Alles verbinden“ am Display dasselbe ({@code GET /api/kopplung/buendel/wartend}).
  */
 final class KopplungsBuendelMelder implements KopplungsBuendel.Beobachter {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("KopplungsBuendelMelder");
 
     @Override
     public void wartet(String ref, String pruefzahl, Map<String, List<String>> teile) {
@@ -23,6 +25,7 @@ final class KopplungsBuendelMelder implements KopplungsBuendel.Beobachter {
                     at.greenchili.surfmate.server.Messages.get("notifications.kopplung_ablehnen"),
                     (int) (KopplungsBuendel.WARTEN_MS / 1000));
         } catch (Throwable ignored) {
+            logger.warn("KopplungsBuendelMelder.wartet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 
@@ -31,6 +34,7 @@ final class KopplungsBuendelMelder implements KopplungsBuendel.Beobachter {
         try {
             at.greenchili.surfmate.byd.MessageOverlayController.dismissKopplung(ref.startsWith("b-") ? ref.substring(2) : ref);
         } catch (Throwable ignored) {
+            logger.warn("KopplungsBuendelMelder.entschieden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 

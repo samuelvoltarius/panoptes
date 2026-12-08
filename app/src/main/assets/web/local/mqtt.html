@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.mqtt_title">Smart-Home-Anbindung – Panoptes</title>
+    <title data-i18n="app.mqtt_title">Smart Home – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest for MQTT — three task-based tabs:
         Connections — broker list (or empty-state with a CTA that switches to Add)
@@ -33,7 +33,7 @@
         };
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .conn-card { margin-bottom: 12px; }
         .conn-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
@@ -43,9 +43,9 @@
         .conn-dot.disconnected { background: var(--status-danger); }
         .conn-dot.reconnecting { background: var(--status-warning); animation: pulse 1.5s infinite; }
         .conn-dot.stopped { background: var(--outline); }
-        .conn-zustand { font-size: 12px; margin-top: 3px; color: var(--text-secondary); }
+        .conn-zustand { font-size: 14px; margin-top: 3px; color: var(--text-secondary); }
         .conn-zustand.warn { color: var(--status-warning); }
-        .conn-zustand-fehler { font-size: 11px; margin-top: 2px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .conn-zustand-fehler { font-size: 14px; margin-top: 2px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
         /* The connection name + broker URL stack inside a flex middle cell.
            That cell needs `min-width:0` so its children can shrink + ellipsis
@@ -56,13 +56,13 @@
             display: flex; flex-direction: column;
         }
         .conn-name { font-weight: 600; font-size: 14px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .conn-broker { font-size: 12px; color: var(--text-muted); font-family: var(--family-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .conn-broker { font-size: 14px; color: var(--text-muted); font-family: var(--family-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .conn-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .conn-detail { padding: 0 16px 16px; display: none; }
         .conn-detail.open { display: block; }
         .conn-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
         .conn-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
-        .conn-stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .conn-stat .label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .conn-stat .value { font-size: 16px; font-weight: 600; font-family: var(--family-mono); color: var(--text-primary); margin-top: 2px; word-break: break-all; }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .form-grid.full { grid-template-columns: 1fr; }
@@ -101,7 +101,7 @@
             .conn-card > div[style*="padding:0 16px 12px"] { padding: 0 14px 12px !important; }
         }
         .form-group { display: flex; flex-direction: column; gap: 4px; }
-        .form-group label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+        .form-group label { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
         .form-group input, .form-group select {
             padding: 10px 12px; background: var(--bg-elevated); border: 1px solid var(--border-color);
             border-radius: 8px; color: var(--text-primary); font-size: 14px; font-family: var(--family-sans);
@@ -142,14 +142,14 @@
            grows past the viewport on mobile and the card — which has
            overflow:hidden — clips its right edge and reads as off-center. */
         .telemetry-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        .telemetry-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+        .telemetry-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
         .telemetry-table tr:last-child td { border-bottom: none; }
         .telemetry-table td:first-child { color: var(--text-secondary); font-weight: 500; width: 42%; word-break: break-word; }
         .telemetry-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); word-break: break-all; overflow-wrap: anywhere; }
         @media (max-width: 540px) {
-            .telemetry-table td { padding: 8px 10px; font-size: 12px; }
+            .telemetry-table td { padding: 8px 10px; font-size: 14px; }
             .telemetry-table td:first-child { width: 46%; }
-            .telemetry-table td:last-child { font-size: 12px; }
+            .telemetry-table td:last-child { font-size: 14px; }
         }
         /* Internal scroller — payload now carries ~100 keys when the SDK is fully populated.
            Cap at 60vh so the card fits inside both 1080x1920 portrait and 1920x1080 landscape
@@ -163,11 +163,11 @@
         .telemetry-scroll::-webkit-scrollbar-track { background: transparent; }
         .telemetry-scroll::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
         .telemetry-scroll::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-        .badge-count { background: var(--brand-primary); color: var(--bg-base); font-size: 11px; font-weight: 600;
+        .badge-count { background: var(--brand-primary); color: var(--bg-base); font-size: 14px; font-weight: 600;
             padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
         .icon-btn {
             background: none; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px;
-            color: var(--text-secondary); cursor: pointer; font-size: 12px;
+            color: var(--text-secondary); cursor: pointer; font-size: 14px;
             display: inline-flex; align-items: center; justify-content: center;
             width: 32px; height: 32px; flex-shrink: 0;
         }
@@ -196,7 +196,7 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="mqtt.page_title">Smart-Home-Anbindung (MQTT)</h1>
+                <h1 class="page-title" data-i18n="mqtt.page_title">Smart Home</h1>
                 <!-- The form lives on the Add tab (see window.OT_TABS above);
                      the empty-state below has a CTA that switches to it. -->
             </header>
@@ -225,8 +225,8 @@
                     </div>
                     <div class="card-body">
                         <input type="hidden" id="formId" value="">
-                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;margin-bottom:2px;" data-i18n="mqtt.tailscale_hint">Für private Broker in deinem Tailnet: Schalte in den Einstellungen vom Fernzugang den Tailscale-Proxy ein. Dann klappt es ohne Port-Weiterleitung. Solange er an ist, sind öffentliche Broker nicht erreichbar.</div>
-                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;margin-bottom:2px;"><span data-i18n="mqtt.wireguard_hint">Lieber einen einfachen WireGuard-Zugang ins Heimnetz? Den richtest du auf der WireGuard-Seite ein.</span> <a href="wireguard.html" style="color:var(--brand-primary);" data-i18n="mqtt.wireguard_link">Lieber WireGuard nehmen</a></div>
+                        <div style="font-size:14px;color:var(--text-muted);margin-top:2px;margin-bottom:2px;" data-i18n="mqtt.tailscale_hint">Für private Broker in deinem Tailnet: Schalte in den Einstellungen vom Fernzugang den Tailscale-Proxy ein. Dann klappt es ohne Port-Weiterleitung. Solange er an ist, sind öffentliche Broker nicht erreichbar.</div>
+                        <div style="font-size:14px;color:var(--text-muted);margin-top:2px;margin-bottom:2px;"><span data-i18n="mqtt.wireguard_hint">Lieber einen einfachen WireGuard-Zugang ins Heimnetz? Den richtest du auf der WireGuard-Seite ein.</span> <a href="wireguard.html" style="color:var(--brand-primary);" data-i18n="mqtt.wireguard_link">Lieber WireGuard nehmen</a></div>
                         <div class="form-grid">
                             <div class="form-group" style="grid-column: span 2;">
                                 <label data-i18n="mqtt.field_name">Name der Verbindung</label>
@@ -279,12 +279,12 @@
                             <div class="form-group" style="grid-column: span 2;">
                                 <label><span data-i18n="mqtt.field_parked_interval">Lebenszeichen beim Parken (ACC aus)</span>: <span id="formParkedLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);" data-i18n="mqtt.interval_off">Aus</span></label>
                                 <input type="range" class="slider" id="formParkedInterval" min="0" max="3600" step="30" value="0" oninput="MQTT.onSlider()">
-                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.field_parked_interval_desc">Wie oft ein Lebenszeichen kommt, solange das Auto parkt. Aus = es gilt der längste Abstand. Höher = weniger Sendungen, weniger Daten.</div>
+                                <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.field_parked_interval_desc">Wie oft ein Lebenszeichen kommt, solange das Auto parkt. Aus = es gilt der längste Abstand. Höher = weniger Sendungen, weniger Daten.</div>
                             </div>
                             <div class="form-group" style="grid-column: span 2;">
                                 <label><span data-i18n="mqtt.field_charging_interval">Lebenszeichen beim Laden</span>: <span id="formChargingLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);" data-i18n="mqtt.interval_off">Aus</span></label>
                                 <input type="range" class="slider" id="formChargingInterval" min="0" max="3600" step="30" value="0" oninput="MQTT.onSlider()">
-                                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.field_charging_interval_desc">Wie oft ein Lebenszeichen kommt, solange das Auto lädt. Aus = es gilt der längste Abstand. Das hat Vorrang vor der Einstellung fürs Parken.</div>
+                                <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.field_charging_interval_desc">Wie oft ein Lebenszeichen kommt, solange das Auto lädt. Aus = es gilt der längste Abstand. Das hat Vorrang vor der Einstellung fürs Parken.</div>
                             </div>
                         </div>
 
@@ -293,7 +293,7 @@
                             <div style="display:flex;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.change_only">Nur senden, wenn sich etwas ändert</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.change_only_desc">Es wird nichts gesendet, wenn sich kein Wert geändert hat (das Lebenszeichen kommt trotzdem im längsten Abstand)</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.change_only_desc">Es wird nichts gesendet, wenn sich kein Wert geändert hat (das Lebenszeichen kommt trotzdem im längsten Abstand)</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formChangeOnly" checked>
@@ -303,7 +303,7 @@
                             <div style="display:flex;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.ha_discovery">Automatische Erkennung in Home Assistant</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.ha_discovery_desc">Legt die Geräte in Home Assistant von selbst an. Jedes Feld wird einzeln gesendet und vom Broker gemerkt (kein gesammeltes JSON).</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.ha_discovery_desc">Legt die Geräte in Home Assistant von selbst an. Jedes Feld wird einzeln gesendet und vom Broker gemerkt (kein gesammeltes JSON).</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formHaDiscovery" onchange="MQTT.onHaToggle()">
@@ -317,7 +317,7 @@
                             <div id="formHeartbeatSendAllRow" style="display:none;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.heartbeat_send_all">Alles beim Lebenszeichen senden</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.heartbeat_send_all_desc">Schickt bei jedem Lebenszeichen alle Werte noch einmal, auch ohne Änderung. So ist nach einem Verbindungsabbruch wieder alles aktuell.</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.heartbeat_send_all_desc">Schickt bei jedem Lebenszeichen alle Werte noch einmal, auch ohne Änderung. So ist nach einem Verbindungsabbruch wieder alles aktuell.</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formHeartbeatSendAll">
@@ -327,7 +327,7 @@
                             <div id="formFlushOnStateChangeRow" style="display:none;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.flush_on_state_change">Alles senden beim Wechsel</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.flush_on_state_change_desc">Schickt alle Werte noch einmal, wenn das Auto den Zustand wechselt (Motor an/aus, Laden beginnt/endet). So kommt der neue Zustand bei HA sicher an, auch wenn beim Netzwechsel eine Meldung verloren geht. Kostet kaum etwas, weil es nur beim Wechsel passiert.</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.flush_on_state_change_desc">Schickt alle Werte noch einmal, wenn das Auto den Zustand wechselt (Motor an/aus, Laden beginnt/endet). So kommt der neue Zustand bei HA sicher an, auch wenn beim Netzwechsel eine Meldung verloren geht. Kostet kaum etwas, weil es nur beim Wechsel passiert.</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formFlushOnStateChange">
@@ -337,7 +337,7 @@
                             <div id="formAllowControlRow" style="display:none;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.allow_control">Steuerung des Autos erlauben</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.allow_control_desc">Macht steuerbare Dinge sichtbar (Klima, Fenster, Sitze, Einstellungen …) und führt Befehle aus Home Assistant aus. Läuft nur über das lokale SDK, nie über das BYD-Konto. Standardmäßig aus.</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.allow_control_desc">Macht steuerbare Dinge sichtbar (Klima, Fenster, Sitze, Einstellungen …) und führt Befehle aus Home Assistant aus. Läuft nur über das lokale SDK, nie über das BYD-Konto. Standardmäßig aus.</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formAllowControl">
@@ -347,7 +347,7 @@
                             <div style="display:flex;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.retain">Nachrichten behalten</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.retain_desc">Der Broker merkt sich die letzte Nachricht für neue Empfänger</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.retain_desc">Der Broker merkt sich die letzte Nachricht für neue Empfänger</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formRetain">
@@ -357,7 +357,7 @@
                             <div style="display:flex;align-items:center;justify-content:space-between;">
                                 <div>
                                     <div style="font-size:14px;color:var(--text-primary);font-weight:500;" data-i18n="mqtt.enable_conn">Verbindung einschalten</div>
-                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.enable_desc">Nach dem Speichern sofort senden</div>
+                                    <div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="mqtt.enable_desc">Nach dem Speichern sofort senden</div>
                                 </div>
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="formEnabled" checked>
@@ -397,8 +397,8 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/mqtt.js?v=6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/mqtt.js?v=7"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

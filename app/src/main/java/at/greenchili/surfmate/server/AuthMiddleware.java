@@ -140,7 +140,7 @@ public class AuthMiddleware {
     public static boolean isLoopbackAmAuto() {
         java.net.SocketAddress peer = REQUEST_PEER.get();
         return peer != null && !isExternRequest() && !isHandyWebRequest() && !isFernVollRequest()
-                && istLoopback(peer) && !relayedByTailscaled(peer);
+                && istLoopback(peer) && !relayedByTailscaled(peer) && eigenerAufrufer(peer);
     }
 
     /** Fernansicht: Loopback-Verbindung, die tailscaled weitergereicht hat (Tailscale, userspace networking). */
@@ -291,7 +291,8 @@ public class AuthMiddleware {
         // alone is not proof of a local caller: reject loopback connections
         // whose client socket belongs to tailscaled (see LoopbackPeer).
         if (!hasTunnelHeaders && clientAddress != null) {
-            if (istLoopback(clientAddress) && !relayedByTailscaled(clientAddress)) {
+            if (istLoopback(clientAddress) && !relayedByTailscaled(clientAddress)
+                    && eigenerAufrufer(clientAddress)) {
                 return true;
             }
         }
@@ -333,6 +334,26 @@ public class AuthMiddleware {
 
     // Replaced in unit tests, which have no /proc.
     static volatile RelayProbe relayProbe = LoopbackPeer::isRelayedByTailscaled;
+
+    /**
+     * Rundgang 08.12. C-3: Loopback allein ist kein Beweis für „am Auto, eigene App“ – jede andere App im Auto erreicht
+     * 127.0.0.1:8180 ebenso. Ohne Login gilt eine Loopback-Verbindung nur noch für eigene Aufrufer: Panoptes-App,
+     * Panoptes-Launcher (gleiche Signatur), uid 1000 (Wächter-Daemons) und uid 2000 (Kamera-/Telegram-Daemon, adb
+     * shell; tailscaled schließt {@link #relayedByTailscaled} aus). Fremde Apps brauchen einen Login wie jedes Gerät
+     * im Netz. Fail-closed, Notschalter wie bei der IPC ({@link IpcAufrufer#NOTSCHALTER}). Siehe {@link LokalerAufrufer}.
+     */
+    interface AufruferProbe {
+        boolean istEigenerAufrufer(int clientPort, int serverPort);
+    }
+
+    // In Unit-Tests ersetzt (dort gibt es kein /proc).
+    static volatile AufruferProbe aufruferProbe = LokalerAufrufer::vertraut;
+
+    private static boolean eigenerAufrufer(java.net.SocketAddress clientAddress) {
+        if (!(clientAddress instanceof java.net.InetSocketAddress)) return false;
+        int clientPort = ((java.net.InetSocketAddress) clientAddress).getPort();
+        return aufruferProbe.istEigenerAufrufer(clientPort, CameraDaemon.HTTP_PORT);
+    }
 
     private static boolean relayedByTailscaled(java.net.SocketAddress clientAddress) {
         if (!(clientAddress instanceof java.net.InetSocketAddress)) {

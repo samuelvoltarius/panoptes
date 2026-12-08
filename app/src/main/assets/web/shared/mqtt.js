@@ -169,7 +169,7 @@ const MQTT = {
                 </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;gap:8px;" onclick="event.stopPropagation()">
-                <div style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);">${enabledHtml}</div>
+                <div style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary);">${enabledHtml}</div>
                 <label class="toggle-switch">
                     <input type="checkbox" ${conn.enabled ? 'checked' : ''} onchange="MQTT.toggleEnabled('${conn.id}', this.checked)">
                     <span class="toggle-slider"></span>
@@ -182,8 +182,8 @@ const MQTT = {
                     <div class="conn-stat"><div class="label">${BYD.i18n.t('mqtt.label_published')}</div><div class="value">${totalPub}</div></div>
                     <div class="conn-stat"><div class="label">${BYD.i18n.t('mqtt.label_failed')}</div><div class="value" style="${failedPub > 0 ? 'color:var(--danger)' : ''}">${failedPub}</div></div>
                 </div>
-                ${lastErr ? `<div style="font-size:12px;color:var(--danger);padding:8px 0;">${this.esc(lastErr)}</div>` : ''}
-                <div style="font-size:12px;color:var(--text-muted);display:flex;gap:16px;flex-wrap:wrap;">
+                ${lastErr ? `<div style="font-size:14px;color:var(--danger);padding:8px 0;">${this.esc(lastErr)}</div>` : ''}
+                <div style="font-size:14px;color:var(--text-muted);display:flex;gap:16px;flex-wrap:wrap;">
                     <span>${BYD.i18n.t('mqtt.label_qos')}: ${conn.qos}</span>
                     <span>${BYD.i18n.t('mqtt.label_interval')}: ${this.fmtInterval(conn.minIntervalSeconds || conn.publishIntervalSeconds || 5)}–${this.fmtInterval(conn.maxIntervalSeconds || 300)}${conn.changeOnly !== false ? ' (' + BYD.i18n.t('mqtt.change_short') + ')' : ''}</span>
                     ${(conn.parkedIntervalSeconds > 0 || conn.chargingIntervalSeconds > 0) ? '<span>' + BYD.i18n.t('mqtt.label_state_interval') + ': ' + (conn.parkedIntervalSeconds > 0 ? BYD.i18n.t('mqtt.state_parked_short') + ' ' + this.fmtInterval(conn.parkedIntervalSeconds) : '') + (conn.parkedIntervalSeconds > 0 && conn.chargingIntervalSeconds > 0 ? ' · ' : '') + (conn.chargingIntervalSeconds > 0 ? BYD.i18n.t('mqtt.state_charging_short') + ' ' + this.fmtInterval(conn.chargingIntervalSeconds) : '') + '</span>' : ''}

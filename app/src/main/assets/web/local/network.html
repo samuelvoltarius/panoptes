@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.network_title">Netz – Panoptes</title>
+    <title data-i18n="app.network_title">Hotspot &amp; WLAN – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest for Network & Hotspot — three task-based tabs:
         Hotspot — master switch, live state, network name / password
@@ -23,11 +23,11 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .hs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .hs-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
-        .hs-stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .hs-stat .label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .hs-stat .value { font-size: 18px; font-weight: 600; font-family: var(--family-mono); color: var(--text-primary); margin-top: 2px; word-break: break-all; }
         @media (max-width: 540px) { .hs-stats { grid-template-columns: 1fr 1fr; } }
 
@@ -38,11 +38,11 @@
         .hs-client-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--status-success); }
         .hs-client-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
         .hs-client-name { font-weight: 600; font-size: 14px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hs-client-meta { font-size: 12px; color: var(--text-muted); font-family: var(--family-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hs-empty { font-size: 13px; color: var(--text-secondary); padding: 8px 0; }
+        .hs-client-meta { font-size: 14px; color: var(--text-muted); font-family: var(--family-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hs-empty { font-size: 14px; color: var(--text-secondary); padding: 8px 0; }
 
         .hs-field { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
-        .hs-field label { font-size: 12px; color: var(--text-secondary); }
+        .hs-field label { font-size: 14px; color: var(--text-secondary); }
         .hs-field input {
             padding: 10px 14px; background: var(--bg-elevated); border: 1px solid var(--border-color);
             border-radius: 8px; color: var(--text-primary); font-size: 14px;
@@ -59,14 +59,14 @@
         }
         .hs-readonly:hover { border-color: var(--brand-primary); }
         .hs-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-        .hs-note { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+        .hs-note { font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
 
         /* Single-radio warning: shown until the user acknowledges it once. */
         .hs-warn {
             background: var(--status-warning-container, var(--bg-elevated));
             border: 1px solid var(--status-warning);
             border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;
-            font-size: 13px; color: var(--text-primary); line-height: 1.5;
+            font-size: 14px; color: var(--text-primary); line-height: 1.5;
         }
         .hs-warn .hs-actions { margin-top: 10px; }
     </style>
@@ -87,7 +87,7 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="network.page_title">Netz &amp; Hotspot</h1>
+                <h1 class="page-title" data-i18n="network.page_title">Hotspot &amp; WLAN</h1>
                 <div class="header-actions">
                     <div class="header-badge">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -282,8 +282,8 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/network.js?v=5"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/network.js?v=6"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

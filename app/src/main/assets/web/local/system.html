@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="nav.system">System</title>
+    <title data-i18n="nav.system">Alle Einstellungen</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .sys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .sys-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
-        .sys-stat .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .sys-stat .label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .sys-stat .value { font-size: 15px; font-weight: 600; font-family: var(--family-mono); color: var(--text-primary); margin-top: 2px; overflow-wrap: anywhere; }
         @media (max-width: 540px) { .sys-grid { grid-template-columns: 1fr; } }
 
@@ -24,7 +24,7 @@
         }
         .sys-field input:focus { outline: none; border-color: var(--brand-primary); }
         .sys-form-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin-top:14px; }
-        .sys-form-grid label { display:flex; flex-direction:column; gap:6px; color:var(--text-muted); font-size:13px; }
+        .sys-form-grid label { display:flex; flex-direction:column; gap:6px; color:var(--text-muted); font-size:14px; }
         .sys-form-grid input { min-height:52px; padding:10px 14px; background:var(--bg-elevated); border:1px solid var(--border-color); border-radius:8px; color:var(--text-primary); font:18px var(--family-mono); }
         .sys-form-grid input:focus { outline:3px solid var(--brand-primary); outline-offset:1px; }
         @media (max-width:680px) { .sys-form-grid { grid-template-columns:1fr; } }
@@ -36,14 +36,14 @@
         .sys-dot.wait { background: var(--status-warning); }
         .sys-info { flex: 1; min-width: 0; }
         .sys-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
-        .sys-meta { font-size: 12px; color: var(--text-muted); font-family: var(--family-mono); }
+        .sys-meta { font-size: 14px; color: var(--text-muted); font-family: var(--family-mono); }
         /* 0.1.26.1 Gekoppelte Geräte: je Recht ein großer Schalter, Text bricht um (REGEL DAU) */
         .pn-rechte { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
         .pn-recht { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
         .pn-recht-text { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
         .pn-recht-wort { display: block; font-size: 16px; font-weight: 600; color: var(--text-primary); }
         .pn-ha-knopf { margin: 4px 8px 4px 0; min-height: 44px; }
-        .pn-recht-info { display: block; font-size: 13px; color: var(--text-muted); line-height: 1.35; }
+        .pn-recht-info { display: block; font-size: 14px; color: var(--text-muted); line-height: 1.35; }
         .pn-rechte-mehr { margin-top: 6px; }
         .pn-rechte-mehr > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; color: var(--text-primary); }
         .pn-alt { margin-top: 8px; font-size: 14px; color: var(--text-primary); white-space: normal; }
@@ -67,10 +67,10 @@
             #pairRows .sys-info { flex-basis: calc(100% - 24px); }
             #pairRows .sys-row > button { margin-left: auto; }
         }
-        .sys-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+        .sys-note { font-size: 16px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
         .sys-warn {
             border: 1px solid var(--status-warning); border-radius: 8px; padding: 12px 14px;
-            margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--text-primary);
+            margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--text-primary);
             background: var(--status-warning-container, var(--bg-elevated));
         }
         .sys-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
@@ -86,12 +86,15 @@
             font: inherit; -webkit-tap-highlight-color: transparent;
         }
         .system-group-button strong { display: block; font-size: 18px; line-height: 1.25; }
-        .system-group-button span { display: block; margin-top: 5px; color: var(--text-muted); font-size: 13px; line-height: 1.35; }
+        .system-group-button span { display: block; margin-top: 5px; color: var(--text-muted); font-size: 16px; line-height: 1.35; }
         .system-group-button[aria-selected="true"] {
             border-color: var(--brand-primary); background: var(--brand-primary-container, var(--bg-elevated));
             box-shadow: inset 4px 0 0 var(--brand-primary);
         }
         .system-group-button:focus { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+        .system-group-sprung { grid-column: 1 / -1; }
+        .sys-erweitert { margin-top: 12px; }
+        .sys-erweitert > summary { display: block; min-height: 48px; box-sizing: border-box; padding: 12px 0; font-size: 16px; font-weight: 700; color: var(--brand-primary); cursor: pointer; }
         .system-group-status {
             min-height: 24px; margin: 14px 2px 0; color: var(--text-primary);
             font-size: 17px; font-weight: 700;
@@ -101,19 +104,21 @@
             .system-group-button { min-height: 68px; }
         }
         /* 0.1.20 Weboberfläche in der Handy-App (Stufe B): Sicherheits-Karten nur am Auto oder mit PIN */
-        .protokoll-zeile { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--outline-variant); font-size: 13px; }
+        .protokoll-zeile { display: grid; grid-template-columns: 9.5em 1fr auto; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--outline-variant); font-size: 14px; }
         .protokoll-zeit { color: var(--text-muted); font-variant-numeric: tabular-nums; }
         .protokoll-was { font-weight: 600; }
         .protokoll-wer { grid-column: 2 / 4; color: var(--text-muted); overflow-wrap: anywhere; }
         .protokoll-ergebnis { grid-column: 3; grid-row: 1; }
         .protokoll-nicht-ok .protokoll-ergebnis { color: var(--warning); font-weight: 600; }
         @media (max-width: 520px) { .protokoll-zeile { grid-template-columns: 1fr auto; } .protokoll-zeit { grid-column: 1 / 3; } .protokoll-wer { grid-column: 1 / 3; } .protokoll-ergebnis { grid-column: 2; grid-row: 2; } }
+        label.sys-note { min-height: 48px; padding: 6px 0; box-sizing: border-box; }
         .nur-handy-hinweis { display: none; }
         html[data-einbettung="handy"] .nur-handy-hinweis { display: block; }
         html[data-einbettung="handy"] #tailscaleKarte, html[data-einbettung="handy"] #kopplung,
         html[data-einbettung="handy"] #homeassistant, html[data-einbettung="handy"] #einrichtung,
         html[data-einbettung="handy"] #notzugang, html[data-einbettung="handy"] #updates,
-        html[data-einbettung="handy"] #tunnelKarte { display: none !important; }
+        html[data-einbettung="handy"] #tunnelKarte, html[data-einbettung="handy"] #appHolenKarte,
+        html[data-einbettung="handy"] .system-group-sprung { display: none !important; }
     </style>
 </head>
 <body>
@@ -126,7 +131,7 @@
                         <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
                     </svg>
                 </button>
-                <span style="font-weight:600;" data-i18n="nav.system">System</span>
+                <span style="font-weight:600;" data-i18n="nav.system">Alle Einstellungen</span>
                 <div style="width:40px;"></div>
             </div>
             <header class="page-header">
@@ -181,6 +186,10 @@
                     <h2 id="systemOverviewTitle" data-i18n="system.overview_title">Was möchtest du einstellen?</h2>
                     <p class="system-overview-lead" data-i18n="system.overview_lead">Wähle einen Bereich. Panoptes zeigt nur die passenden Einstellungen.</p>
                     <div class="system-groups" role="tablist" aria-label="Systembereiche" data-i18n-aria-label="system.overview_aria">
+                        <button class="system-group-button system-group-sprung" type="button" role="tab" data-system-sprung="kopplung" aria-selected="false">
+                            <strong data-i18n="system.sprung_handy">Handy verbinden</strong>
+                            <span data-i18n="system.sprung_handy_hint">QR-Code zeigen und die Handy-App koppeln</span>
+                        </button>
                         <button class="system-group-button" type="button" role="tab" data-system-group="connections" aria-selected="false">
                             <strong data-i18n="system.group_connections">Verbindungen</strong>
                             <span data-i18n="system.group_connections_hint">Fernzugang, Geräte und Home Assistant</span>
@@ -228,6 +237,8 @@
                         <span class="card-badge" id="tsBadge">--</span>
                     </div>
                     <div class="card-body">
+                        <details class="sys-erweitert">
+                        <summary data-i18n="system.group_advanced">Erweitert</summary>
                         <div class="sys-grid">
                             <div class="sys-stat"><div class="label" data-i18n="system.address">Adresse</div><div class="value" id="tsIp">--</div></div>
                             <div class="sys-stat"><div class="label" data-i18n="system.tailnet_name">Name im Tailnet</div><div class="value" id="tsDns">--</div></div>
@@ -238,6 +249,7 @@
                             <button class="btn btn-primary" onclick="SystemPage.saveHostname()" data-i18n="system.save_hostname">Gerätename speichern</button>
                         </div>
                         <div class="sys-note" data-i18n="system.hostname_note">Kleinbuchstaben, Ziffern und Bindestrich. Die Tailnet-Adresse bleibt beim Umbenennen gleich, nur der Name ändert sich.</div>
+                        </details>
                         <div class="sys-warn" id="tsLogin" style="display:none;">
                             <span data-i18n="system.login_waiting">Tailscale wartet auf eine Anmeldung:</span> <a id="tsLoginUrl" href="#" target="_blank" rel="noopener" data-i18n="system.login_open">Anmeldelink öffnen</a>
                         </div>
@@ -256,8 +268,11 @@
                     <div class="card-body">
                         <div class="sys-note" style="margin-top:0;" data-i18n="system.wireguard_setup_lead">Verbindet das Auto sicher mit deinem Heimnetz. Private Schlüssel bleiben im Auto.</div>
                         <div class="sys-note" id="wireguardSetupState" data-i18n="system.wireguard_setup_loading">Stand wird abgefragt …</div>
+                        <details class="sys-erweitert">
+                        <summary data-i18n="system.group_advanced">Erweitert</summary>
                         <div class="sys-note" id="wireguardSetupDetail" style="display:none;"></div>
                         <div class="sys-warn" id="wireguardSetupError" style="display:none;"></div>
+                        </details>
                         <div class="sys-actions">
                             <a class="btn btn-primary" id="wireguardSetupOpen" href="wireguard.html" data-i18n="system.wireguard_setup_action">WireGuard einrichten</a>
                             <button class="btn" id="wireguardSetupRetry" type="button" style="display:none;" onclick="SystemPage.loadWireGuard()" data-i18n="system.refresh">Aktualisieren</button>
@@ -341,7 +356,8 @@
                 <style>
                     #allesVerbinden .alles-zeile { padding: 10px 0; border-bottom: 1px solid var(--outline-variant, rgba(127,127,127,.25)); }
                     #allesVerbinden .alles-haken { display: flex; gap: 10px; align-items: center; font-size: 18px; }
-                    #allesVerbinden .alles-haken input { width: 24px; height: 24px; }
+                    #allesVerbinden .alles-haken input { width: 28px; height: 28px; }
+                    #allesVerbinden .alles-haken { min-height: 48px; }
                     #allesVerbinden .alles-rechte summary { cursor: pointer; margin-top: 6px; color: var(--primary, #0b57d0); }
                     #allesVerbinden .alles-zahl { font: 700 40px/1.2 var(--family-display, monospace); letter-spacing: .2em; margin: 8px 0; }
                     #allesVerbinden .alles-pruef { padding: 12px 14px; border-radius: 12px; background: var(--surface-container, rgba(127,127,127,.08)); }
@@ -363,22 +379,12 @@
                     <div class="card-body">
                         <div id="pairReq" style="display:none;margin-bottom:16px;"></div>
                         <div class="sys-note" data-i18n="system.pair_lead">Hier koppelst du die Panoptes-Handy-App oder z. B. das EV-Cockpit. Fernzugang, Passwort und Anschlüsse bleiben für gekoppelte Geräte gesperrt.</div>
-                        <!-- 0.1.38.3 (Alfred): Wo gibt es die Handy-App? Web-App groß, Android-Download, eigener QR nur zur Web-App -->
-                        <div id="appHolen" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--surface-container, rgba(127,127,127,.08));">
-                            <div style="flex:1;min-width:220px;">
-                                <div class="sys-name" data-i18n="system.app_holen_titel">Handy-App holen</div>
-                                <div style="font:700 26px/1.2 var(--family-display, sans-serif);margin:6px 0;word-break:break-all;">panoptes.serveone.at</div>
-                                <div class="sys-note" data-i18n="system.app_holen_web">Für iPhone und alle ohne Android-App: diese Adresse im Handy-Browser öffnen.</div>
-                                <div class="sys-note" style="margin-top:6px;"><span data-i18n="system.app_holen_android">Android-App zum Herunterladen:</span> <b>byd.serveone.at/app/</b></div>
-                            </div>
-                            <div style="text-align:center;">
-                                <div id="appHolenQr"></div>
-                                <div class="sys-note" style="max-width:160px;" data-i18n="system.app_holen_qr">Öffnet nur die Web-App. Zum Koppeln den Code unten nehmen.</div>
-                            </div>
-                        </div>
                         <!-- 0.1.20 Panoptes-Brücke (BRUECKE_VERTRAG §0a): Opt-in, Standard aus, ein Satz, was der Server sieht -->
+                        <!-- U-4: erst die Frage (unterwegs oder nur im WLAN?), dann der Code -->
+                        <div class="sys-name" style="margin-top:14px;" data-i18n="system.pair_frage">Willst du das Handy auch unterwegs nutzen?</div>
+                        <div class="sys-note" style="margin-top:4px;" data-i18n="system.pair_frage_hinweis">Dann zuerst das Häkchen setzen und danach den Code erzeugen. Ohne Häkchen geht der Code nur im gleichen WLAN.</div>
                         <div id="brueckeBox" style="margin:10px 0 14px;">
-                            <label class="sys-note" style="display:flex;gap:10px;align-items:center;font-weight:700;"><input type="checkbox" id="brueckeEin" style="width:22px;height:22px;"> <span data-i18n="system.bridge_title">Handy-App unterwegs nutzen</span></label>
+                            <label class="sys-note" style="display:flex;gap:10px;align-items:center;font-weight:700;"><input type="checkbox" id="brueckeEin" style="width:28px;height:28px;"> <span data-i18n="system.bridge_title">Handy-App unterwegs nutzen</span></label>
                             <div class="sys-note" data-i18n="system.bridge_note">Über den Panoptes-Server, Ende-zu-Ende verschlüsselt. Der Server sieht keine Inhalte, nur wann das Auto online ist, die IP-Adresse und die Datenmenge.</div>
                             <div class="sys-note" id="brueckeStatus"></div>
                             <!-- 0.1.25 Tagesgrenze für Bilder/Videos übers Internet (Datenvolumen am Auto) -->
@@ -386,7 +392,7 @@
                                 <select id="brueckeMedienMb" style="margin-left:8px;"><option value="0">0 MB</option><option value="100">100 MB</option><option value="250">250 MB</option><option value="500">500 MB</option><option value="-1" data-i18n="system.bridge_media_unlimited">Kein Limit</option><option value="1000">1 GB</option><option value="2000">2 GB</option></select></div>
                             <div class="sys-note" id="brueckeMedienHinweis" style="display:none;" data-i18n="system.bridge_media_hint">Die Größe steht vor dem Laden in der Liste. Im Mobilfunk kann ein Video viel Datenvolumen brauchen.</div>
                             <!-- 0.1.24 Zustimmung (28.10.): Häkchen vor dem Einschalten; Bestand: einmal nachfragen -->
-                            <label id="brueckeZustimmungBox" class="sys-note" style="display:none;gap:10px;align-items:flex-start;margin-top:8px;"><input type="checkbox" id="brueckeZustimmung" style="width:22px;height:22px;flex:none;"> <span><span data-i18n="system.bridge_consent">Ich möchte mein Handy übers Internet verbinden. Dafür läuft verschlüsselter Verkehr über unseren Server in Deutschland. Der Server sieht keine Fahrzeugdaten.</span> <a id="brueckeDatenschutz" href="https://byd.serveone.at/datenschutz#bruecke" target="_blank" rel="noopener" data-i18n="system.bridge_consent_link">Datenschutz ›</a></span></label>
+                            <label id="brueckeZustimmungBox" class="sys-note" style="display:none;gap:10px;align-items:flex-start;margin-top:8px;"><input type="checkbox" id="brueckeZustimmung" style="width:28px;height:28px;flex:none;"> <span><span data-i18n="system.bridge_consent">Ich möchte mein Handy übers Internet verbinden. Dafür läuft verschlüsselter Verkehr über unseren Server in Deutschland. Der Server sieht keine Fahrzeugdaten.</span> <a id="brueckeDatenschutz" href="https://byd.serveone.at/datenschutz#bruecke" target="_blank" rel="noopener" data-i18n="system.bridge_consent_link">Datenschutz ›</a></span></label>
                         </div>
                         <div class="sys-actions">
                             <button class="btn btn-primary" id="pairBtn" type="button" data-i18n="system.pair_btn">Neues Gerät koppeln</button>
@@ -411,6 +417,30 @@
                         </div>
                         <!-- 0.1.38: Zugriffe je Gerät der letzten Stunde (GET /api/system/zugriffe, zusatzknoepfe.js) -->
                         <div id="zugriffeBox" style="margin-top:12px;"></div>
+                    </div>
+                </div>
+
+                <!-- ===== U-4: App holen – eigene Karte, damit niemand den falschen QR-Code scannt (öffnet nur die Web-App) ===== -->
+                <div class="card" id="appHolenKarte">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                            <span data-i18n="system.app_holen_karte">App holen</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="appHolen" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0;padding:12px 14px;border-radius:12px;background:var(--surface-container, rgba(127,127,127,.08));">
+                            <div style="flex:1;min-width:220px;">
+                                <div class="sys-name" data-i18n="system.app_holen_titel">Handy-App holen</div>
+                                <div style="font:700 26px/1.2 var(--family-display, sans-serif);margin:6px 0;word-break:break-all;">panoptes.serveone.at</div>
+                                <div class="sys-note" data-i18n="system.app_holen_web">Für iPhone und alle ohne Android-App: diese Adresse im Handy-Browser öffnen.</div>
+                                <div class="sys-note" style="margin-top:6px;"><span data-i18n="system.app_holen_android">Android-App zum Herunterladen:</span> <b>byd.serveone.at/app/</b></div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div id="appHolenQr"></div>
+                                <div class="sys-note" style="max-width:200px;" data-i18n="system.app_holen_qr">Öffnet nur die Web-App. Zum Koppeln den Code in der Karte „Gerät koppeln“ nehmen.</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -644,7 +674,7 @@
                         <div class="sys-note" id="updLauncherHinweis" style="display:none;"><span id="updLauncherHinweisText"></span> <a href="launcher.html" data-i18n="shell.page_launcher">Launcher einrichten</a></div>
                         <div id="updNotes" style="display:none;margin-top:12px;">
                             <div class="sys-name" id="updNotesTitle"></div>
-                            <ul id="updNotesList" style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.5;"></ul>
+                            <ul id="updNotesList" style="margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.5;"></ul>
                         </div>
                         <div class="sys-note" id="updState"></div>
                         <!-- 0.1.38.9: die Regeln in einem Satz (Doku an das echte Verhalten, PLAN_ENTFLECHTEN_0139) -->
@@ -719,17 +749,17 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/system.js?v=5"></script>
-    <script src="../shared/system-overview.js?v=13"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/system.js?v=6"></script>
+    <script src="../shared/system-overview.js?v=15"></script>
     <script src="../shared/zugangscode.js?v=1"></script>
     <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
     <script src="../shared/alles-verbinden.js?v=1"></script>
-    <script src="../shared/einstellungen.js?v=pn9"></script>
+    <script src="../shared/einstellungen.js?v=pn10"></script>
     <script src="../shared/home-layout.js?v=2"></script>
-    <script src="../shared/app-updates.js?v=9"></script>
+    <script src="../shared/app-updates.js?v=10"></script>
     <script src="../shared/blitzer.js?v=5"></script>
-    <script src="../shared/einrichtung-web.js?v=13"></script>
+    <script src="../shared/einrichtung-web.js?v=14"></script>
     <script src="../shared/overdrive-verlauf.js?v=2"></script>
     <script src="../shared/notzugang.js?v=1"></script>
     <script src="../shared/befehlslog.js?v=7"></script>
@@ -737,7 +767,7 @@
     <script src="../shared/zusatzknoepfe.js?v=1"></script>
     <script src="../shared/sprachmodell.js?v=2"></script>
     <script src="../shared/sprache-cloud.js?v=2"></script>
-    <script src="../shared/p3-karten.js?v=1"></script>
+    <script src="../shared/p3-karten.js?v=2"></script>
     <script>
         (function () {
             // 0.1.38.4: Darstellung und Startansicht werden auf display.html gezeichnet (Abschnitt „Aussehen“)
@@ -1063,7 +1093,7 @@
             datum: function (ms) {
                 if (!ms) return '–';
                 try { return new Date(ms).toLocaleString(BYD.i18n.getLang(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
-                catch (e) { return new Date(ms).toLocaleString(); }
+                catch (e) { return (window.BYD && BYD.fmt ? BYD.fmt.dateTime(ms) : new Date(ms).toLocaleString()); }
             },
             // 0.1.38.4: Art eines gekoppelten Geräts für Symbol und Kurzname (Handy Android/iPhone/Browser, Cockpit/PC,
             // Home Assistant, Brille, Dienst; Kopplungen vor 0.1.25 ohne Art waren EV-Cockpits).
@@ -1122,7 +1152,7 @@
                                 ? self.t('system.besitzer_frage_bestaetigen', 'Panoptes hat beim Update ein Gerät als Besitzer-Handy gewählt. Stimmt das? Das Besitzer-Handy darf Panoptes ganz einstellen und neue Geräte koppeln.')
                                 : self.t('system.besitzer_frage_text', 'Das Besitzer-Handy darf Panoptes ganz einstellen und neue Geräte koppeln. Wähle dein eigenes Handy, keine Brille, kein Relay, keinen Bot.')) + '</div>';
                         d.geraete.forEach(function (g) {
-                            var wann = g.angelegt ? new Date(g.angelegt).toLocaleDateString() : '';
+                            var wann = g.angelegt ? (window.BYD && BYD.fmt ? BYD.fmt.date(g.angelegt) : new Date(g.angelegt).toLocaleDateString()) : '';
                             html += '<button class="btn" type="button" data-besitzer-wahl="' + self.esc(g.id) + '">' + self.esc(g.name || g.id)
                                 + (wann ? ' · ' + self.esc(self.t('system.besitzer_frage_seit', 'gekoppelt {d}', { d: wann })) : '')
                                 + (g.besitzer ? ' ✓' : '') + '</button> ';
@@ -1738,11 +1768,11 @@
                             : self.esc(self.t('system.req_title', '„{n}“ will sich verbinden', { n: a.geraet || '?' }))) + '</div>'
                         + '<div class="sys-note" style="margin-top:4px;">' + self.esc(self.t('system.req_check', 'Stimmt die Zahl mit der auf dem Gerät überein?')) + '</div>'
                         + '<div style="font:700 40px/1.2 var(--family-display, monospace);letter-spacing:.25em;margin:8px 0;">' + self.esc(a.pruefzahl) + '</div>'
-                        + (a.art === 'handy' ? '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-auf="' + self.esc(a.ref) + '" style="width:22px;height:22px;"> '
+                        + (a.art === 'handy' ? '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-auf="' + self.esc(a.ref) + '" style="width:28px;height:28px;"> '
                             + self.esc(self.t('system.req_unlock', 'Auch Aufsperren erlauben (mit Fingerabdruck am Handy; erlauben geht nur am Bildschirm im Auto, wegnehmen überall)')) + '</label>'
-                            + '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-wb="' + self.esc(a.ref) + '" style="width:22px;height:22px;"> '
+                            + '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-wb="' + self.esc(a.ref) + '" style="width:28px;height:28px;"> '
                             + self.esc(self.t('system.req_wallbox', 'Auch die Wallbox steuern (Laden starten/stoppen, Ladestrom; erlauben geht nur am Bildschirm im Auto, wegnehmen überall)')) + '</label>'
-                            + '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-upd="' + self.esc(a.ref) + '" style="width:22px;height:22px;"> '
+                            + '<label class="sys-note" style="display:flex;gap:10px;align-items:center;margin:4px 0 10px;"><input type="checkbox" data-upd="' + self.esc(a.ref) + '" style="width:28px;height:28px;"> '
                             + self.esc(self.t('system.req_update', 'Darf Panoptes aktualisieren (nie während der Fahrt, nur in P; später änderbar)')) + '</label>' : '')
                         + '<div class="sys-actions">'
                         + '<button class="btn btn-primary" type="button" style="min-width:140px;min-height:48px;font-size:16px;" data-req="' + self.esc(a.ref) + '" data-art="' + self.esc(a.art || '') + '" data-was="erlauben">' + self.esc(self.t('system.req_allow', 'Erlauben')) + '</button> '

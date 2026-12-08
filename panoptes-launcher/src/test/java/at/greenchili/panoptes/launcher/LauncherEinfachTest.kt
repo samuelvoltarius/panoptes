@@ -89,8 +89,10 @@ class LauncherEinfachTest {
         assertTrue(ErstStart.erledigt(true, false)); assertTrue(ErstStart.erledigt(false, true)); assertFalse(ErstStart.erledigt(false, false))
         val a = block("private fun startAngebot()", "private fun istStartbildschirm()")
         assertTrue("als gezeigt erst gemerkt, wenn es gezeigt wird",
-            a.indexOf("putBoolean(KEY_HOME_ANGEBOTEN, true)") in a.indexOf("darfBedienen(still = true)") until a.indexOf(".show()"))
-        assertTrue("„Später“ = nichts tun", a.contains(".setNegativeButton(R.string.einr_angebot_spaeter, null)"))
+            a.indexOf("putBoolean(KEY_HOME_ANGEBOTEN, true)") in a.indexOf("darfBedienen(still = true)") until a.indexOf("frage(getString(R.string.einr_angebot_titel)"))
+        // U-8 (Rundgang 08.12.): Launcher-Fenster statt Android-Standardfenster; „Später“ = nichts tun
+        assertTrue("„Später“ = nichts tun", a.contains("Frageknopf(getString(R.string.einr_angebot_spaeter)) {}"))
+        assertFalse("kein Android-Standardfenster", a.contains("AlertDialog"))
         assertTrue("„Einrichten“ = geführte Einrichtung", a.contains("EinrichtungActivity.starten(this)"))
         assertTrue("nicht über ein offenes Fenster", a.contains("overlay != null"))
         assertTrue("erneut beim Kern-Stand", block("private fun neueDaten(", "klimaFeldZeichnen?.invoke()").contains("if (angebotPruefen) startAngebot()"))

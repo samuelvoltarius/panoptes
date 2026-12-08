@@ -45,7 +45,7 @@
 }
 .community-sort-row > * + * { margin-left: 10px; }
 .community-sort-label {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary, #aaa);
     white-space: nowrap;
 }
@@ -86,7 +86,7 @@
     flex-direction: column;
 }
 .community-minfilter > * + * { margin-top: 4px; }
-.community-minfilter .community-sort-label { font-size: 12px; }
+.community-minfilter .community-sort-label { font-size: 14px; }
 
 /* Filter chips — mirror the events.js .filter-chip pattern. A WRAPPING row, so the
    Chrome-58 gap shim is the negative-inset idiom (per-child margin + a matching
@@ -106,7 +106,7 @@
     background: var(--bg-elevated, #1a1a1a);
     border: 1px solid var(--border-default, #333);
     color: var(--text-secondary, #aaa);
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
     transition: all 0.15s ease;
 }
@@ -155,7 +155,7 @@
     word-break: break-word;
 }
 .community-card-author {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #aaa);
     margin-top: 2px;
 }
@@ -173,7 +173,7 @@
 .community-badge-mine::before {
     content: "\2605"; /* ★ — no emoji per app convention, a plain glyph */
     margin-right: 4px;
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1;
 }
 
@@ -194,7 +194,7 @@
     border-radius: var(--radius-full, 999px);
     background: var(--bg-surface, #222);
     border: 1px solid var(--border-default, #333);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--text-secondary, #aaa);
     text-transform: capitalize;
@@ -202,7 +202,7 @@
 
 .community-card-desc {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
     color: var(--text-secondary, #bbb);
     /* Clamp to 3 lines (WebKit line-clamp works on Chrome 58). */
@@ -224,7 +224,7 @@
 }
 .community-card-meta > * { margin: 3px 5px; }
 .community-meta-chip {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #999);
 }
 
@@ -256,7 +256,7 @@
        Same specificity as the .community-stars shim above but declared later,
        so this value wins rather than adding to it. */
     margin-left: 8px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #999);
 }
 .community-stars.interactive .star-btn {
@@ -289,7 +289,7 @@
 }
 #communityPagination .pagination-btn:disabled { opacity: 0.4; cursor: default; }
 #communityPagination .pagination-info {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary, #aaa);
 }
 
@@ -310,7 +310,7 @@
     overflow-y: auto;
 }
 .community-detail-author {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary, #aaa);
     margin-bottom: 8px;
 }
@@ -325,7 +325,7 @@
     border: 1px solid var(--border-default, #333);
     border-radius: var(--radius-md, 12px);
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
     color: var(--text-primary, #eee);
     margin-bottom: 12px;
@@ -335,7 +335,7 @@
 .community-compat {
     padding: 8px 12px;
     border-radius: var(--radius-md, 12px);
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 12px;
 }
 .community-compat.ok {
@@ -361,7 +361,7 @@
 }
 .community-rate-wrap > * { margin: 3px 5px; }
 .community-rate-label {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary, #aaa);
 }
 
@@ -382,7 +382,7 @@
 }
 .community-publish-row > * + * { margin-top: 6px; }
 .community-publish-row .label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--text-secondary, #aaa);
 }

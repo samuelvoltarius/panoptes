@@ -163,7 +163,7 @@
     // Spiegel für den ersten Aufbau. Umschalten = Attribut data-stil an <html> + das Stylesheet stil-launcher.css, das nur
     // unter html[data-stil="launcher"] wirkt. Keine zweite Seite, keine Funktion ändert sich.
     var STIL_KEY = 'pn.stil';
-    var STIL_CSS = 'stil-launcher.css?v=1';
+    var STIL_CSS = 'stil-launcher.css?v=2';
     function stilGueltig(v) { return v === 'launcher' ? 'launcher' : 'panoptes'; }
     function readStoredStil() {
         try { return stilGueltig(localStorage.getItem(STIL_KEY)); } catch (e) { return 'panoptes'; }

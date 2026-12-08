@@ -17,7 +17,7 @@
     align-items: center;
     min-width: 0;
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -109,7 +109,7 @@
     align-items: center;
     gap: 6px;
     font: inherit;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 650;
     cursor: pointer;
 }
@@ -140,7 +140,7 @@
     display: none;
     align-items: center;
     color: var(--status-danger);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -257,7 +257,7 @@
     min-height: 20px;
     margin-top: 6px;
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
@@ -266,7 +266,7 @@
     min-height: 18px;
     margin-top: 5px;
     color: var(--primary);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
@@ -352,7 +352,7 @@
 
 .talk-output-option > label:first-child {
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 650;
 }
 
@@ -380,7 +380,7 @@
     min-width: 42px;
     color: var(--primary);
     font-family: var(--family-mono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-align: right;
 }
@@ -422,7 +422,7 @@
     min-height: 16px;
     margin-top: 4px;
     color: var(--text-secondary);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.35;
     text-align: right;
 }
@@ -465,14 +465,14 @@
 
 .message-readiness-title {
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
 .message-readiness-reason,
 .message-readiness-guidance {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
@@ -497,7 +497,7 @@
     display: block;
     margin-bottom: 7px;
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 650;
 }
 
@@ -519,7 +519,7 @@
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 650;
     cursor: pointer;
 }
@@ -561,7 +561,7 @@
     bottom: 9px;
     color: var(--text-muted);
     font-family: var(--family-mono);
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .message-options {
@@ -585,7 +585,7 @@
     background: var(--bg-elevated);
     color: var(--text-primary);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .message-actions {
@@ -609,7 +609,7 @@
     min-width: 0;
     max-width: 68%;
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 650;
     text-align: right;
     overflow-wrap: anywhere;
@@ -678,7 +678,7 @@
         align-items: center;
         justify-content: center;
         font: inherit;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
     }
 

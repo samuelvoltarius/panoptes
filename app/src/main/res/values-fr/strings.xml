@@ -1577,4 +1577,6 @@
     <string name="ui_haenger_telegram">⚠️ Panoptes sur l’écran de la voiture ne répond plus depuis %1$d s. Envoyez /fehler et un rapport d’erreur part – même si l’écran est figé.</string>
     <string name="tacho_mitte_schliessen">Fermer</string>
     <string name="tacho_mitte_nur_hier">Combiné non accessible sur cette voiture, affichage ici uniquement</string>
+    <!-- Rundgang U-3: ein Satz vor der Android-Seite „Zugriff auf alle Dateien“ -->
+    <string name="speicher_erklaerung">Android va ouvrir la page « Accès à tous les fichiers ». Activez-y Panoptes. Panoptes en a besoin uniquement pour enregistrer vos vidéos dans son propre dossier « Panoptes ». Appuyez ensuite sur Retour.</string>
 </resources>

@@ -112,6 +112,7 @@ public final class FahrzeugAktionen {
             for (String f : FUNKTIONEN) o.put(f, an(root, f));
             o.put(ANNAEHERUNG, an(root, ANNAEHERUNG));
         } catch (Exception ignored) {
+            logger.warn("FahrzeugAktionen.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         return o;
     }
@@ -130,6 +131,7 @@ public final class FahrzeugAktionen {
         try {
             at.greenchili.surfmate.server.BefehlsLog.ereignis("aktionen.aus", ok ? "gesetzt" : "fehler", null, null);
         } catch (Throwable ignored) {
+            logger.warn("FahrzeugAktionen.allesAus: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         if (ok) umgebung.melden(nurAutomatik ? "aktionen.automatik_aus" : "aktionen.alle_aus",
                 nurAutomatik ? "aktionen.push_automatik_aus" : "aktionen.push_alle_aus", kennwort(wer));
@@ -389,6 +391,7 @@ public final class FahrzeugAktionen {
         try {
             at.greenchili.surfmate.server.BefehlsLog.ereignis("aktion." + f + "." + quelle, ergebnis, null, null);
         } catch (Throwable ignored) {
+            logger.warn("FahrzeugAktionen.zuruecksetzen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         logger.info("Aktion " + f + " über " + quelle + ": " + ergebnis);
         return grund == null ? r : VehicleCommandRouter.CommandResult.aktionGesperrt(grund);
@@ -441,6 +444,7 @@ public final class FahrzeugAktionen {
                 at.greenchili.surfmate.telegram.TelegramNotifier.sendMessage(
                         at.greenchili.surfmate.telegram.TelegramMessages.get(telegramKey, args), "CRITICAL");
             } catch (Throwable ignored) {
+                logger.warn("FahrzeugAktionen.melden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
             }
             try {
                 at.greenchili.surfmate.notifications.NotificationBus.get().publish(
@@ -449,6 +453,7 @@ public final class FahrzeugAktionen {
                                 at.greenchili.surfmate.server.Messages.get(pushKey, args), "",
                                 "aktion-" + System.currentTimeMillis(), "/local/vehicle-control.html", new JSONObject()));
             } catch (Throwable ignored) {
+                logger.warn("FahrzeugAktionen.melden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
             }
         }
     }

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.abrp_title">Routenplaner-Anbindung (ABRP) – Panoptes</title>
+    <title data-i18n="app.abrp_title">Routenplaner (fremd) – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest for ABRP. Three task-based tabs:
         Status    — Vehicle telemetry summary + service on/off + connection state
@@ -24,10 +24,10 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .telemetry-table { width: 100%; border-collapse: collapse; }
-        .telemetry-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
+        .telemetry-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
         .telemetry-table tr:last-child td { border-bottom: none; }
         .telemetry-table td:first-child { color: var(--text-secondary); font-weight: 500; }
         .telemetry-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
@@ -43,7 +43,7 @@
         }
         .token-input-row input::placeholder { color: var(--text-muted); }
         .token-input-row input:focus { outline: none; border-color: var(--brand-primary); }
-        .status-text { margin-top: 12px; font-size: 13px; color: var(--text-secondary); min-height: 20px; }
+        .status-text { margin-top: 12px; font-size: 14px; color: var(--text-secondary); min-height: 20px; }
         /* Range sliders use the shared .slider chrome (themed track + brand
            webkit thumb from styles.css). abrp has no generic input rule that
            boxes them, so the class alone styles the track + webkit thumb;
@@ -77,7 +77,7 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="abrp.page_title">Routenplaner-Anbindung (ABRP)</h1>
+                <h1 class="page-title" data-i18n="abrp.page_title">Routenplaner (fremd)</h1>
                 <div class="header-actions">
                     <div class="header-badge">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -107,19 +107,19 @@
                         <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
                             <div style="flex:1;">
                                 <div style="font-size:36px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--text-primary);line-height:1;" id="vehicleSoc">--%</div>
-                                <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;" data-i18n="abrp.state_of_charge">Akku</div>
+                                <div style="font-size:14px;color:var(--text-secondary);margin-top:4px;" data-i18n="abrp.state_of_charge">Akku</div>
                             </div>
                             <div style="display:flex;flex-direction:column;gap:6px;text-align:right;">
-                                <div style="font-size:13px;color:var(--text-secondary);">
+                                <div style="font-size:14px;color:var(--text-secondary);">
                                     <span id="vehiclePower" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- kW</span>
                                 </div>
-                                <div style="font-size:13px;color:var(--text-secondary);">
+                                <div style="font-size:14px;color:var(--text-secondary);">
                                     <span id="vehicleSpeed" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- km/h</span>
                                 </div>
-                                <div style="font-size:13px;color:var(--text-secondary);">
+                                <div style="font-size:14px;color:var(--text-secondary);">
                                     <span id="vehicleTemp" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- °C</span> ext
                                 </div>
-                                <div style="font-size:13px;color:var(--text-secondary);">
+                                <div style="font-size:14px;color:var(--text-secondary);">
                                     <span id="vehicleBattTemp" style="font-family:'JetBrains Mono',monospace;color:var(--chart-warning);">-- °C</span> battery
                                 </div>
                             </div>
@@ -128,7 +128,7 @@
                         <div style="background:var(--bg-elevated);border-radius:6px;height:8px;overflow:hidden;">
                             <div id="vehicleBatteryBar" style="height:100%;width:0%;border-radius:6px;background:linear-gradient(90deg,var(--chart-batt-1),var(--chart-batt-2),var(--chart-batt-3));transition:width 0.6s ease;"></div>
                         </div>
-                        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text-muted);">
+                        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--text-muted);">
                             <span id="vehicleOdometer">-- km</span>
                             <span id="vehicleCharging" style="display:none;">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;vertical-align:middle;color:var(--brand-primary);" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -225,11 +225,11 @@
                             </div>
                         </div>
                         <div style="margin-top:14px;">
-                            <label style="font-size:12px;color:var(--text-secondary);"><span data-i18n="abrp.min_interval">Kürzester Abstand – am schnellsten</span>: <span id="abrpMinLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">5s</span></label>
+                            <label style="font-size:14px;color:var(--text-secondary);"><span data-i18n="abrp.min_interval">Kürzester Abstand – am schnellsten</span>: <span id="abrpMinLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">5s</span></label>
                             <input type="range" class="slider" id="abrpMinInterval" min="1" max="30" step="1" value="5" style="width:100%;" oninput="ABRP.onSlider()" onchange="ABRP.saveDataSaving()">
                         </div>
                         <div style="margin-top:14px;">
-                            <label style="font-size:12px;color:var(--text-secondary);"><span data-i18n="abrp.max_interval">Längster Abstand – Lebenszeichen</span>: <span id="abrpMaxLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">2m</span></label>
+                            <label style="font-size:14px;color:var(--text-secondary);"><span data-i18n="abrp.max_interval">Längster Abstand – Lebenszeichen</span>: <span id="abrpMaxLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">2m</span></label>
                             <input type="range" class="slider" id="abrpMaxInterval" min="30" max="1800" step="30" value="120" style="width:100%;" oninput="ABRP.onSlider()" onchange="ABRP.saveDataSaving()">
                         </div>
                     </div>
@@ -258,14 +258,14 @@
                         </div>
                         <div id="abrpGateOptions" style="display:none;">
                             <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;">
-                                <label style="font-size:12px;color:var(--text-secondary);" data-i18n="abrp.app_mode">Gilt, wenn</label>
+                                <label style="font-size:14px;color:var(--text-secondary);" data-i18n="abrp.app_mode">Gilt, wenn</label>
                                 <select id="abrpAppMode" onchange="ABRP.saveDataSaving()" style="padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border-color);border-radius:8px;color:var(--text-primary);font-size:14px;">
                                     <option value="foreground" data-i18n="abrp.app_mode_foreground">ABRP ist im Bild (empfohlen)</option>
                                     <option value="running" data-i18n="abrp.app_mode_running">ABRP läuft (auch im Hintergrund)</option>
                                 </select>
                             </div>
                             <div style="margin-top:14px;">
-                                <label style="font-size:12px;color:var(--text-secondary);"><span data-i18n="abrp.app_grace">Nachlaufzeit</span>: <span id="abrpGraceLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">90s</span></label>
+                                <label style="font-size:14px;color:var(--text-secondary);"><span data-i18n="abrp.app_grace">Nachlaufzeit</span>: <span id="abrpGraceLabel" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">90s</span></label>
                                 <input type="range" class="slider" id="abrpAppGrace" min="0" max="600" step="10" value="90" style="width:100%;" oninput="ABRP.onSlider()" onchange="ABRP.saveDataSaving()">
                             </div>
                             <div class="info-box" style="margin-top:12px;">
@@ -312,7 +312,7 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/abrp.js?v=apikey1"></script>
     <script>

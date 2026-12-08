@@ -30,7 +30,7 @@
         if (d >= 0 && d < 3600000) return t('system.upd_min_ago', 'vor {n} min', { n: Math.round(d / 60000) });
         if (d >= 0 && d < 86400000) return t('system.upd_h_ago', 'vor {n} h', { n: Math.round(d / 3600000) });
         try { return new Date(ms).toLocaleString(lang(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
-        catch (e) { return new Date(ms).toLocaleString(); }
+        catch (e) { return (window.BYD && BYD.fmt ? BYD.fmt.dateTime(ms) : new Date(ms).toLocaleString()); }
     }
 
     function mb(b) { return b ? (Math.round(b / 104857.6) / 10).toLocaleString(lang()) + ' MB' : ''; }

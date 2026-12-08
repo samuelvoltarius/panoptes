@@ -2241,6 +2241,10 @@
       "vorliebenSenden": {
         "title": "Lade-Vorlieben an den Routenplaner senden",
         "help": "Damit /ev/ im Browser deine Ladekarten und Ladenetze aus dem Auto kennt – nur zusammen mit „Zustand senden“."
+      },
+      "faktorSenden": {
+        "title": "Verbrauch lernen und an den Routenplaner senden",
+        "help": "Vergleicht nach jeder Fahrt deinen echten Verbrauch mit dem Modell des Routenplaners. Zum Planer geht nur ein Wert: dein Verbrauchsfaktor. Die Fahrten bleiben im Auto. Braucht die Verbindung zum Routenplaner."
       }
     },
     "community": {
@@ -2858,6 +2862,10 @@
     "vorliebenEinwilligung": {
       "title": "Lade-Vorlieben an den Routenplaner senden?",
       "text": "Was: deine Ladekarten (nur welche, keine Ladevorgänge), bevorzugte und gemiedene Ladenetze, Umweg, „nur geöffnet“, Mindestleistung, Stecker, Akku bei Ankunft, „Laden bis“, Planungsart. Keine Position. Wohin: byd.serveone.at (Ladeplaner), nur in dein Konto. Wie lange: bis zu 24 Stunden im Arbeitsspeicher, nie auf Platte, nicht protokolliert. Wofür: /ev/ im Browser plant mit den Vorlieben aus deinem Auto. Ausschalten löscht sie sofort am Server."
+    },
+    "faktorEinwilligung": {
+      "title": "Verbrauchsfaktor an den Routenplaner senden?",
+      "text": "Was: nach jeder Fahrt einmal Strecke in km, Dauer, Außentemperatur und Höhenmeter – ohne Ort, ohne Uhrzeit, ohne VIN. Daraus rechnet der Routenplaner den Modellwert und speichert nichts davon. Danach nur dein fertiger Faktor (eine Zahl wie 1,07) und die Zahl der Fahrten. Wohin: byd.serveone.at (Routenplaner), nur in dein Konto. Wofür: Der Planer rechnet deine Routen mit deinem echten Verbrauch. Die Fahrten bleiben im Auto. In den Durchschnitt aller Nutzer geht dein Faktor nur, wenn du das im Konto extra erlaubst."
     },
     "ladekurveEinwilligung": {
       "title": "Ladekurve anonym teilen?",

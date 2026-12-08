@@ -711,7 +711,15 @@ BYD.automations = {
         const zeile = (wort, html) => html
             ? '<div class="wd-zeile"><b class="wd-wort">' + escapeHtml(wort) + '</b><span class="wd-text">' + html + '</span></div>'
             : '';
-        return kopf + zeile(BYD.i18n.t('automation.wd_wenn'), teil(wenn)) + zeile(BYD.i18n.t('automation.wd_dann'), teil(dann));
+        const wdText = zeile(BYD.i18n.t('automation.wd_wenn'), teil(wenn)) + zeile(BYD.i18n.t('automation.wd_dann'), teil(dann));
+        const lesbar = kopf + wdText;
+        // U-13: die technische Schreibweise (a=b) nur im Aufklapper
+        this._rohModus = true;
+        let roh = '';
+        try { roh = zeile(BYD.i18n.t('automation.wd_wenn'), teil(wenn)) + zeile(BYD.i18n.t('automation.wd_dann'), teil(dann)); }
+        finally { this._rohModus = false; }
+        if (!roh || roh === wdText) return lesbar;
+        return lesbar + '<details class="wd-roh"><summary>' + escapeHtml(BYD.i18n.t('automation.wd_erweitert')) + '</summary>' + roh + '</details>';
     },
 
     buildAutomationText(automation, nur) {
@@ -732,7 +740,7 @@ BYD.automations = {
             // 0.1.37: Kennzeichnung für Regeln, die ein Assistenzsystem ausschalten
             if (mitKopf && window.PanoptesAssistenz && PanoptesAssistenz.schaltetAb(automation, this._assistenzGruppen())) {
                 result += '<span class="automation-assistenz" style="display:inline-block;margin:2px 0 4px;padding:1px 8px;'
-                    + 'border-radius:10px;font-size:12px;font-weight:600;background:var(--status-warning-bg,rgba(255,194,102,.18));'
+                    + 'border-radius:10px;font-size:14px;font-weight:600;background:var(--status-warning-bg,rgba(255,194,102,.18));'
                     + 'color:var(--status-warning,#FFC266);">' + escapeHtml(BYD.i18n.t('assistenz.kennzeichnung'))
                     + '</span><br>';
             }
@@ -827,11 +835,17 @@ BYD.automations = {
             if (gvar) out += '(' + this.automationValueToText(gvar, entryVars[gvar.id]) + ') ';
             return out;
         }
-        if (dataVars.length) out += '(';
-        for (const variable of dataVars) {
-            out += variable.label + '=' + this.automationValueToText(variable, entryVars[variable.id]) + ',';
+        // U-13: Klartext „Klima – Was tun: Ein, Innentemperatur: 22“ statt „Klima (Was tun=Ein,Innentemperatur=22)“.
+        // Die programmiererhafte Form (_rohModus) steht nur noch im Aufklapper „Erweitert“.
+        if (this._rohModus) {
+            if (dataVars.length) out += '(';
+            for (const variable of dataVars) {
+                out += variable.label + '=' + this.automationValueToText(variable, entryVars[variable.id]) + ',';
+            }
+            if (dataVars.length) out = out.slice(0, out.length - 1) + ') ';
+        } else if (dataVars.length) {
+            out += '– ' + dataVars.map(variable => variable.label + ': ' + this.automationValueToText(variable, entryVars[variable.id])).join(', ') + ' ';
         }
-        if (dataVars.length) out = out.slice(0, out.length - 1) + ') ';
         // comparator/value live directly on the entry (not under .variables).
         if (data.comparator && data.value) {
             for (const variable of ['comparator', 'value']) {

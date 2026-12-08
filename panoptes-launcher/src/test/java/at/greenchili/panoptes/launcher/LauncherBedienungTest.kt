@@ -45,7 +45,7 @@ class LauncherBedienungTest {
         assertEquals(1f, GrosseBedienung.faktor(false))
         assertEquals(1.25f, GrosseBedienung.faktor(true))
         val b = quelle("Bausteine.kt")
-        assertTrue(b.contains("fun bd(v: Int) = dp(Math.round(v * bedien))"))
+        assertTrue(b.contains("fun bd(v: Int) = dp(Math.round(v * bedien * ausgleich))"))   // D-4 (Rundgang 08.12.): Ausgleich bei Skalierung < 0,85
         assertTrue("Schrift wächst", b.contains("textSize = sp * bedien"))
         assertTrue("kontrastreiche Beschriftung (0.1.43.3: über leiseFarbe, sonst auf Mindestkontrast gesichert)", b.contains("val leiseFarbe get() = if (kontrast) p.onSurface else Kontrast.leise(p)"))
         assertTrue("große Zahlen in Kacheln bleiben", Regex("fun zahl\\(text: String, sp: Float\\) = TextView\\(ctx\\)\\.apply \\{\\s+this\\.text = text; textSize = sp;").containsMatchIn(b))

@@ -41,8 +41,8 @@
             z.txt = t('guard.st_paused', 'Wächter pausiert'); z.dot = 'aq';
             z.kurz = t('shell.pill_guard_paused', 'Wächter pausiert');
         } else if (g === 'passt_auf') {
-            z.txt = t('guard.st_active', 'Wächter passt auf'); z.dot = 'ok';
-            z.kurz = t('shell.pill_guard_on', 'Wächter aktiv');
+            z.txt = t('guard.st_active', 'Wächter ist scharf'); z.dot = 'ok';
+            z.kurz = t('shell.pill_guard_on', 'Wächter scharf');
         } else if (g === 'zuendung_an') {
             z.txt = t('guard.st_zuendung', 'Bereit – Zündung an. Passt auf, sobald du das Auto abstellst.'); z.dot = 'aq';
             z.kurz = t('shell.pill_guard_ready', 'Wächter bereit');
@@ -50,10 +50,10 @@
             z.txt = t('guard.st_ready', 'Bereit – startet beim Abstellen'); z.dot = 'aq';
             z.kurz = t('shell.pill_guard_ready', 'Wächter bereit');
         } else {
-            z.txt = t('guard.st_off', 'Wächter ist aus');
-            z.kurz = t('shell.pill_guard_off', 'Wächter aus');
+            z.txt = t('guard.st_off', 'Wächter ist nicht scharf');
+            z.kurz = t('shell.pill_guard_off', 'Wächter nicht scharf');
         }
-        if ((g === 'passt_auf' || g === 'bereit') && s.verriegelt === false) z.hinweis = t('guard.st_offen', 'Das Auto ist nicht verriegelt.');
+        if ((g === 'passt_auf' || g === 'bereit') && s.verriegelt === false) z.hinweis = t('guard.st_offen', 'Das Auto ist nicht zugesperrt.');
         return z;
     }
 

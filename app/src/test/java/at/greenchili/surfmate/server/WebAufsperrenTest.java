@@ -588,6 +588,8 @@ public class WebAufsperrenTest {
     @Test
     public void amAutoNurDerBildschirmSelbst() {
         AuthMiddleware.RelayProbe alt = AuthMiddleware.relayProbe;
+        AuthMiddleware.AufruferProbe aufAlt = AuthMiddleware.aufruferProbe;
+        AuthMiddleware.aufruferProbe = (aufC, aufS) -> true;   // Rundgang C-3: eigene App
         try {
             AuthMiddleware.relayProbe = (a, b) -> false;
             InetSocketAddress lokal = new InetSocketAddress("127.0.0.1", 40000);
@@ -608,6 +610,7 @@ public class WebAufsperrenTest {
             assertFalse("Web-Sitzung", AuthMiddleware.isDirektAmAuto());
         } finally {
             AuthMiddleware.relayProbe = alt;
+            AuthMiddleware.aufruferProbe = aufAlt;
         }
     }
 

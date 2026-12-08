@@ -2247,6 +2247,10 @@
       "vorliebenSenden": {
         "title": "Envoyer les préférences de recharge au planificateur",
         "help": "Pour que /ev/ dans le navigateur connaisse tes cartes et réseaux de recharge de la voiture – seulement avec « Envoyer l'état »."
+      },
+      "faktorSenden": {
+        "title": "Apprendre la consommation et l’envoyer au planificateur d’itinéraire",
+        "help": "Après chaque trajet, compare ta consommation réelle avec le modèle du planificateur. Une seule valeur part vers le planificateur : ton facteur de consommation. Les trajets restent dans la voiture. Nécessite la connexion au planificateur."
       }
     },
     "community": {
@@ -2864,6 +2868,10 @@
     "vorliebenEinwilligung": {
       "title": "Envoyer les préférences de recharge au planificateur ?",
       "text": "Quoi : tes cartes de recharge (seulement lesquelles, aucune recharge), réseaux préférés et évités, détour, « seulement ouvertes », puissance minimale, prises, niveau de charge à l'arrivée, « recharger jusqu'à », mode de planification. Aucune position. Où : byd.serveone.at (planificateur de recharge), uniquement dans ton compte. Combien de temps : jusqu'à 24 heures en mémoire vive, jamais sur disque, sans journalisation. Pourquoi : /ev/ dans le navigateur planifie avec les préférences de ta voiture. Désactiver les supprime aussitôt sur le serveur."
+    },
+    "faktorEinwilligung": {
+      "title": "Envoyer le facteur de consommation au planificateur ?",
+      "text": "Quoi : après chaque trajet, une fois la distance en km, la durée, la température extérieure et le dénivelé – sans lieu, sans heure, sans VIN. Le planificateur en calcule la valeur du modèle et n’en enregistre rien. Ensuite seulement ton facteur final (un nombre comme 1,07) et le nombre de trajets. Où : byd.serveone.at (planificateur), uniquement dans ton compte. Pourquoi : le planificateur calcule tes itinéraires avec ta consommation réelle. Les trajets restent dans la voiture. Ton facteur n’entre dans la moyenne de tous les utilisateurs que si tu l’autorises séparément dans ton compte."
     },
     "ladekurveEinwilligung": {
       "title": "Partager la courbe de recharge anonymement ?",

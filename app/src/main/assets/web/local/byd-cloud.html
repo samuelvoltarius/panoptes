@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest. Three task-based tabs:
         Account  — credential form (region, email, password, PIN, Save / Test)
@@ -27,7 +27,7 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
 </head>
 <body>
     <div class="app-layout">
@@ -180,7 +180,7 @@
                                 <span data-i18n="surveillance.test_connection">Verbindung testen</span>
                             </button>
                         </div>
-                        <div id="bydCloudStatus" style="display:none; margin-top:12px; padding:10px 14px; border-radius:10px; font-size:13px;"></div>
+                        <div id="bydCloudStatus" style="display:none; margin-top:12px; padding:10px 14px; border-radius:10px; font-size:14px;"></div>
                     </div>
                 </div>
 
@@ -199,7 +199,7 @@
                                 <div class="info-row"><span class="label" data-i18n="surveillance.byd_account">Konto</span><span class="value" id="bydAccountDisplay">—</span></div>
                             </div>
                         </div>
-                        <div id="bydCloudInfoEmpty" class="empty-state" style="text-align:center; padding:24px 16px; color:var(--text-muted); font-size:13px;" data-i18n="byd_cloud.empty_status">Melde dich unter Zugang an, dann siehst du hier deine Fahrgestellnummer und die letzte Meldung aus der Cloud.</div>
+                        <div id="bydCloudInfoEmpty" class="empty-state" style="text-align:center; padding:24px 16px; color:var(--text-muted); font-size:14px;" data-i18n="byd_cloud.empty_status">Melde dich unter Zugang an, dann siehst du hier deine Fahrgestellnummer und die letzte Meldung aus der Cloud.</div>
                     </div>
                 </div>
 
@@ -209,13 +209,13 @@
                         <div class="card-title">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                             <span data-i18n="surveillance.byd_cloud_push">Meldungen vom Auto</span>
-                            <span id="bydPushBadge" class="status-badge inactive" style="font-size:11px; padding:2px 8px;">—</span>
+                            <span id="bydPushBadge" class="status-badge inactive" style="font-size:14px; padding:2px 8px;">—</span>
                         </div>
-                        <span id="bydPushAge" style="font-size:12px; color:var(--text-muted);">—</span>
+                        <span id="bydPushAge" style="font-size:14px; color:var(--text-muted);">—</span>
                     </div>
                     <div class="card-body">
                         <div id="bydCloudPushSection">
-                            <div id="bydPushData" style="display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--text-secondary);">
+                            <div id="bydPushData" style="display:flex; gap:16px; flex-wrap:wrap; font-size:14px; color:var(--text-secondary);">
                                 <span id="bydPushLock">—</span>
                                 <span id="bydPushSoc">—</span>
                                 <span id="bydPushCharging">—</span>
@@ -272,7 +272,7 @@
                 <!-- Empty-state for Advanced tab when nothing's configured -->
                 <div class="card" data-tab="advanced" id="bydAdvancedEmpty">
                     <div class="card-body">
-                        <div class="empty-state" style="text-align:center; padding:24px 16px; color:var(--text-muted); font-size:13px;" data-i18n="byd_cloud.empty_advanced">Hier gibt es nichts, bis dein Zugang unter Zugang gespeichert ist.</div>
+                        <div class="empty-state" style="text-align:center; padding:24px 16px; color:var(--text-muted); font-size:14px;" data-i18n="byd_cloud.empty_advanced">Hier gibt es nichts, bis dein Zugang unter Zugang gespeichert ist.</div>
                     </div>
                 </div>
             </div>
@@ -284,10 +284,10 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <!-- BydCloud module + SurvSettings stubs live in surveillance.js. -->
-    <script src="../shared/surveillance.js?v=survtoggle15"></script>
+    <script src="../shared/surveillance.js?v=survtoggle16"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

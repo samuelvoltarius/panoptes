@@ -37,7 +37,7 @@ object DockPlatz {
     /** 0.1.43.3 (Rang 3): Dock mit Beschriftung unter den Symbolen. */
     const val HOEHE = 100
     const val SYMBOL = 56           // Kasten um das Symbol, darunter die Beschriftung
-    const val SCHRIFT = 12f         // sp, wächst über Ui.text mit „Große Bedienung“
+    const val SCHRIFT = 14f         // sp, wächst über Ui.text mit „Große Bedienung“ (U-8: vorher 12, zu klein)
     const val KLIMA_HOEHE = 72
     /** Knopf Sitz bzw. Luft in der festen Leiste (Symbol + Wort). */
     const val KOMFORT = 64
@@ -52,8 +52,15 @@ object DockPlatz {
         else 4 * k + 6 + 6 + WERT_TEMP + WERT_LUFT + POWER + INNEN
     }
 
-    /** Feste Teile des Docks: Rand, Startseite, Letzte App, Apps, Einstellungen, Abstand zur Klima-Leiste. */
-    fun fest(bedien: Float): Int = 24 + b(84, bedien) + 6 + b(76, bedien) + 6 + b(76, bedien) + 4 + b(76, bedien) + 10
+    /**
+     * Feste Teile des Docks: Rand, Startseite, Letzte App, Apps, Einstellungen, Abstand zur Klima-Leiste.
+     * Rundgang 08.12. (U-8): steht die Reiterzeile (mit „Apps“ und „Einstellungen“) da, fehlen die beiden im Dock.
+     */
+    fun fest(bedien: Float, ohneAppsEinstellungen: Boolean = false): Int =
+        24 + b(84, bedien) + 6 + b(76, bedien) + 10 + if (ohneAppsEinstellungen) 0 else 6 + b(76, bedien) + 4 + b(76, bedien)
+
+    /** U-8: „Apps“ und „Einstellungen“ nur einmal auf dem Bildschirm – im Dock nur, wenn die Reiterzeile fehlt. */
+    fun appsEinstellungenImDock(reiterZeileSichtbar: Boolean): Boolean = !reiterZeileSichtbar
 
     /** Platz, der für die Lieblings-Apps mindestens bleibt (zwei Knöpfe: eine App und „Hinzufügen“). */
     fun favsMin(bedien: Float): Int = 2 * (b(76, bedien) + 4)
@@ -62,11 +69,11 @@ object DockPlatz {
     fun komfortBreite(bedien: Float, n: Int): Int = n.coerceIn(0, 2) * b(KOMFORT, bedien)
 
     /** Sitz und Luft nur, wenn die volle Leiste mit beiden Knöpfen den Apps noch Platz lässt; sonst fallen sie zuerst weg. */
-    fun komfortPasst(breiteDp: Int, bedien: Float): Boolean =
-        fest(bedien) + klimaBreite(bedien, false) + komfortBreite(bedien, 2) + favsMin(bedien) <= breiteDp
+    fun komfortPasst(breiteDp: Int, bedien: Float, ohneAppsEinstellungen: Boolean = false): Boolean =
+        fest(bedien, ohneAppsEinstellungen) + klimaBreite(bedien, false) + komfortBreite(bedien, 2) + favsMin(bedien) <= breiteDp
 
     /** Kompakte Klima-Leiste, wenn die volle bei dieser Dockbreite den Apps den Platz nähme. */
-    fun kompakt(breiteDp: Int, bedien: Float): Boolean = fest(bedien) + klimaBreite(bedien, false) + favsMin(bedien) > breiteDp
+    fun kompakt(breiteDp: Int, bedien: Float, ohneAppsEinstellungen: Boolean = false): Boolean = fest(bedien, ohneAppsEinstellungen) + klimaBreite(bedien, false) + favsMin(bedien) > breiteDp
 }
 
 /**

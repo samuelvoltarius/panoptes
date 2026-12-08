@@ -191,6 +191,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Rundgang 08.12. (D-2): Abstürze zählen; nach 3 in 60 s statt des Startbildschirms die einfache Notansicht
+        Notfall.anmelden(this)
+        if (Notfall.istNotfall(this, System.currentTimeMillis())) {
+            startActivity(Intent(this, NotfallActivity::class.java))
+            notfallUmgeleitet = true
+            finish(); return
+        }
+        main.postDelayed({ Notfall.vergessen(this) }, Notfall.SAUBER_MS)
         SzenenBilder.anmelden(this)   // 0.1.43.4: gerenderte Szenen laden ohne eigenen Kontext
         // 0.1.43.4 (Integration Rang 4 + Fahrzeugbild): Tippzonen nutzen die Ankerpunkte des gerenderten Modells
         FahrzeugTippen.ankerQuelle = { m -> FahrzeugBild.punkte(this, m)?.mapValues { FahrzeugTippen.Punkt(it.value.x, it.value.y, it.value.sichtbar) } }
@@ -203,7 +211,9 @@ class MainActivity : AppCompatActivity() {
             Vorlagen.fragen(it.contains(KEY_LAYOUT), it.getBoolean(KEY_VORLAGE_GEFRAGT, false), launcherLief())
         }
         layout = ladeLayout()
-        baueAlles()
+        // Rundgang 08.12. (D-1): lässt sich das gespeicherte Layout nicht zeichnen, gilt das Standard-Layout (das alte
+        // bleibt unter KEY_LAYOUT_KAPUTT zur Fehlersuche liegen) statt eines Absturzes in jeder Startschleife.
+        try { baueAlles() } catch (t: Throwable) { layoutNotfall(t) }
         kernAbgleich()
         main.post { erstStart(ersterStart) }
         // 0.1.44 (P1): Haus-Taste startete den Launcher neu, während der Selbsttest darauf wartete
@@ -338,16 +348,21 @@ class MainActivity : AppCompatActivity() {
     private fun splitAbbruchLoggen(p: String, grund: String) =
         android.util.Log.w("PanoptesLauncher", "SPLIT_ABBRUCH paket=$p grund=$grund gang=${summary?.gear}")
 
+    /** D-2: onCreate hat in die Notansicht umgeleitet; nichts ist aufgebaut. */
+    private var notfallUmgeleitet = false
+
     override fun onDestroy() {
-        leiste?.aus()
-        schnellleiste.aus()
-        runCatching { getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayHoerer) }
-        io.shutdownNow()
-        sprachKnopf.ende()
-        klimaIo.shutdownNow()
-        layoutIo.shutdown()
-        webAuto?.destroy()
-        buehnenHalter.weg()
+        if (!notfallUmgeleitet) {
+            leiste?.aus()
+            schnellleiste.aus()
+            runCatching { getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayHoerer) }
+            io.shutdownNow()
+            sprachKnopf.ende()
+            klimaIo.shutdownNow()
+            layoutIo.shutdown()
+            webAuto?.destroy()
+            buehnenHalter.weg()
+        }
         super.onDestroy()
     }
 
@@ -362,6 +377,7 @@ class MainActivity : AppCompatActivity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         when {
+            frageEbene != null -> frageZu()   // U-8: offene Rückfrage zuerst
             overlay != null -> schliesseOverlay()
             bearbeiten -> { bearbeiten = false; baueAlles(); kernSpeichern() }
             else -> @Suppress("DEPRECATION") super.onBackPressed()
@@ -396,6 +412,7 @@ class MainActivity : AppCompatActivity() {
         // 0.1.41 (Nachtest N2): der Takt vergleicht minutengenau; nach dem Neuaufbau beim nächsten Schlag sicher aktualisieren
         taktStand = ""
         overlay = null
+        frageEbene = null   // U-8: hing an der alten Wurzel
         window.statusBarColor = if (cockpit) PanoptesStil.COCKPIT_SEITE[0] else pal.seiteVon
         window.navigationBarColor = window.statusBarColor
         if (pal.hell && !cockpit) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
@@ -427,7 +444,7 @@ class MainActivity : AppCompatActivity() {
         spalte.addView(seitenHost, ui.lp(-1, 0, 1f, oben = 6))
         punkte = LinearLayout(this).apply { gravity = Gravity.CENTER }
         spalte.addView(punkte, ui.lp(-1, ui.dp(18)))
-        if (layout.zeigeReiter && !bearbeiten && !Raster.hatWidget(layout, Kachel.REITERLEISTE)) spalte.addView(reiterZeile().also { if (szene()) FahrzeugKacheln.pillenLeiste(it, ui) }, ui.lp(-1, ui.bd(80), oben = 4))
+        if (reiterZeileSichtbar()) spalte.addView(reiterZeile().also { if (szene()) FahrzeugKacheln.pillenLeiste(it, ui) }, ui.lp(-1, ui.bd(80), oben = 4))
         if (!Raster.hatWidget(layout, Kachel.DOCKLEISTE)) spalte.addView(dock(), ui.lp(-1, ui.bd(DockPlatz.HOEHE), oben = 8).apply { bottomMargin = ui.dp(Mass.S) })   // L3: Dock schwebt
 
         hinweis = ui.text("", 15f, 600, ui.p.onSurface).apply {
@@ -447,6 +464,7 @@ class MainActivity : AppCompatActivity() {
         zeichneSeite()
         steigungSichtbarSetzen()
         hintergrundAnwenden()
+        rueckBalkenZeigen()   // D-3: „Rückgängig“ übersteht Neuaufbau und Neustart der Activity
     }
 
     private fun zeigeHinweis(text: String) {
@@ -494,7 +512,7 @@ class MainActivity : AppCompatActivity() {
         }
         // 0.1.43.3 (L3, H2): Platz für die Pille „Sprechen“ (SprachKnopf), statt eines Knopfs über der Musik-Karte
         sprachPlatz = FrameLayout(this).also { z.addView(it, ui.lp(rechts = 14)) }
-        listOf(ort, bt, wlan, glockeBox).forEachIndexed { i, v -> z.addView(v, ui.lp(ui.dp(44), ui.dp(44), rechts = if (i < 3) 14 else 0)) }
+        listOf(ort, bt, wlan, glockeBox).forEachIndexed { i, v -> z.addView(v, ui.lp(ui.tipp(44), ui.tipp(44), rechts = if (i < 3) 14 else 0)) }
         // 0.1.41 (Nachtest N2): sofort einmal füllen. Vorher blieb die neu gebaute Leiste leer (keine Uhr, nur ♫),
         // bis sich Minute oder Musik änderten – bei pausierter Musik bis zu 60 s.
         val fuellen: () -> Unit = {
@@ -516,7 +534,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun statusIcon(res: Int) = ui.icon(res, ui.p.onSurface, 26).apply {
-        layoutParams = LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)); setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9))
+        layoutParams = LinearLayout.LayoutParams(ui.tipp(44), ui.tipp(44)); setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9))
     }
 
     private fun wlanAn(): Boolean = try {
@@ -537,7 +555,7 @@ class MainActivity : AppCompatActivity() {
         // 0.1.44 (P1): Reiter Parken / Fahren / Laden – je Zustand eine eigene Startseite
         LayoutZustand.ALLE.forEach { zz ->
             z.addView(ui.pill(zustandName(zz), zz == zustand).apply {
-                minimumHeight = ui.dp(48); setOnClickListener { bearbeiteZustand(zz) }
+                minimumHeight = ui.tipp(48); setOnClickListener { bearbeiteZustand(zz) }
                 setOnLongClickListener { if (zz != LayoutZustand.PARKEN) zustandLoeschenFragen(zz); true }
             }, ui.lp(-2, -2, rechts = 6))
         }
@@ -573,6 +591,8 @@ class MainActivity : AppCompatActivity() {
     /** 0.1.44 (D1): Hintergrund ist eine der eigenen Szenen (Motive 11–14)? */
     private fun szene() = Szenen.ist(Motive.nummer(layout.hintergrund))
 
+    private fun reiterZeileSichtbar() = layout.zeigeReiter && !bearbeiten && !Raster.hatWidget(layout, Kachel.REITERLEISTE)
+
     private fun reiterZeile(): View {
         val z = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         // 0.1.43.3 (L3): Reiter als Pillen – Symbol links, Text rechts; aktiv in Akzent getönt mit Akzentrand, rund
@@ -605,8 +625,9 @@ class MainActivity : AppCompatActivity() {
         layout.schnell.forEach { p ->
             z.addView(appKnopf(p, mitName = true, gross = 44) { lange -> if (lange) leistenMenue(p, schnell = true) else starteApp(p) }, ui.lp(ui.dp(96), -1, rechts = 4))
         }
-        // Fixrunde 0.1.43b (G4): mit „Große Bedienung“ wächst der Knopf mit, damit „Hinzufügen“ ganz lesbar bleibt
-        z.addView(ui.act(R.drawable.ic_pn_plus, getString(R.string.hinzufuegen)) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { minimumWidth = ui.bd(104) }, ui.lp(-2, ui.bd(80)))
+        // U-8 (Rundgang 08.12.): „Hinzufügen“ steht schon im Dock; hier nur das Plus (Ansage „App für die Leiste wählen“)
+        z.addView(ui.act(R.drawable.ic_pn_plus, null) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { contentDescription = getString(R.string.waehle_schnell) },
+            ui.lp(ui.bd(Mass.TIPPFLAECHE + 8), ui.bd(80)))
         return z
     }
 
@@ -622,6 +643,8 @@ class MainActivity : AppCompatActivity() {
             } else ui.glas(Mass.RADIUS_GROSS)
             elevation = ui.dpf(Glas.schatten(ui.p.hell).toFloat())
         }
+        // U-8 (Rundgang 08.12.): „Apps“/„Einstellungen“ nicht doppelt (Reiterzeile darüber hat sie schon)
+        val mitAppsEinstellungen = DockPlatz.appsEinstellungenImDock(reiterZeileSichtbar())
         // Fest als erstes Icon, nicht entfernbar: Rückweg zum BYD-Startbildschirm.
         z.addView(dockIcon(R.drawable.ic_pn_home, getString(R.string.byd_home), hervor = true, kurz = getString(R.string.dock_byd)) { zumBydStart() }, ui.lp(ui.bd(84), -1, rechts = 6))
         // 0.1.44 (P1): „Letzte App“ (Tasten.kt). „Zurück“ gehört in die Leiste über den Apps; über dem Launcher selbst gibt es nichts zurückzugehen.
@@ -638,12 +661,14 @@ class MainActivity : AppCompatActivity() {
         // ihre Breite kommt erst dazu, wenn sie sichtbar sind (DockPlatz.komfortBreite), damit nie eine Lücke bleibt.
         if (layout.zeigeKlima && !KernVerbindung.ohnePanoptes()) {   // 0.1.43.4 (Paket S): ohne Panoptes keine leere Klima-Leiste
             val breiteDp = Math.round(resources.displayMetrics.widthPixels / resources.displayMetrics.density)
-            val kompakt = DockPlatz.kompakt(breiteDp, ui.bedien)
-            val mitKomfort = DockPlatz.komfortPasst(breiteDp, ui.bedien)
+            val kompakt = DockPlatz.kompakt(breiteDp, ui.bedien, !mitAppsEinstellungen)
+            val mitKomfort = DockPlatz.komfortPasst(breiteDp, ui.bedien, !mitAppsEinstellungen)
             z.addView(klimaBedienung(kompakt, mitKomfort), ui.lp(ui.dp(DockPlatz.klimaBreite(ui.bedien, kompakt)), ui.bd(DockPlatz.KLIMA_HOEHE), rechts = 10))
         }
-        z.addView(dockIcon(R.drawable.ic_pn_apps, getString(R.string.reiter_apps)) { schublade(null) }, ui.lp(ui.bd(76), -1, rechts = 4))
-        z.addView(dockIcon(R.drawable.ic_pn_settings, getString(R.string.reiter_einstellungen)) { einstellungen() }, ui.lp(ui.bd(76), -1))
+        if (mitAppsEinstellungen) {
+            z.addView(dockIcon(R.drawable.ic_pn_apps, getString(R.string.reiter_apps)) { schublade(null) }, ui.lp(ui.bd(76), -1, rechts = 4))
+            z.addView(dockIcon(R.drawable.ic_pn_settings, getString(R.string.reiter_einstellungen)) { einstellungen() }, ui.lp(ui.bd(76), -1))
+        }
         return z
     }
 
@@ -814,13 +839,13 @@ class MainActivity : AppCompatActivity() {
         eintraege.forEach { (paket, p, _) ->
             if (p.phase == null) karte.addView(ui.act(null, getString(R.string.update_installieren) + if (eintraege.size > 1) " · " + if (paket == "panoptes") "Panoptes" else "Launcher" else "", primary = true) {
                 updateInstallieren(paket, p)
-            }, ui.lp(h = ui.dp(56), rechts = 8))
+            }, ui.lp(h = ui.tipp(56), rechts = 8))
         }
         karte.addView(ui.act(null, getString(R.string.update_spaeter)) {
             val neu = (spaeter.split(',').filter { it.isNotBlank() } + eintraege.map { (paket, p, _) -> "$paket:${p.versionCode}" }).takeLast(6)
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(KEY_SPAETER, neu.joinToString(",")).apply()
             zeichneUpdateKarte()
-        }, ui.lp(h = ui.dp(56)))
+        }, ui.lp(h = ui.tipp(56)))
         updateHost.addView(karte, FrameLayout.LayoutParams(-1, -2))
     }
 
@@ -849,12 +874,12 @@ class MainActivity : AppCompatActivity() {
         texte.addView(ui.text(getString(R.string.update_launcher, f.versionName), 15f, 600).apply { maxLines = 1 })
         texte.addView(ui.leise(getString(if (eigenUpdateLaedt) R.string.eigen_update_laedt else R.string.eigen_update_text)).apply { maxLines = 2 })
         karte.addView(texte, ui.lp(0, -2, 1f))
-        if (!eigenUpdateLaedt) karte.addView(ui.act(null, getString(R.string.eigen_update_laden), primary = true) { eigenUpdateLaden(f) }, ui.lp(h = ui.dp(56), rechts = 8))
+        if (!eigenUpdateLaedt) karte.addView(ui.act(null, getString(R.string.eigen_update_laden), primary = true) { eigenUpdateLaden(f) }, ui.lp(h = ui.tipp(56), rechts = 8))
         karte.addView(ui.act(null, getString(R.string.update_spaeter)) {
             val neu = (spaeter.split(',').filter { it.isNotBlank() } + "launcher:${f.versionCode}").takeLast(6)
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(KEY_SPAETER, neu.joinToString(",")).apply()
             zeichneUpdateKarte()
-        }, ui.lp(h = ui.dp(56)))
+        }, ui.lp(h = ui.tipp(56)))
         updateHost.addView(karte, FrameLayout.LayoutParams(-1, -2))
     }
 
@@ -1150,7 +1175,7 @@ class MainActivity : AppCompatActivity() {
             background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(ui.p.lime) }
             addView(ui.icon(res, ui.p.onPrimary, 22), FrameLayout.LayoutParams(ui.dp(22), ui.dp(22), Gravity.CENTER))
             isClickable = true; setOnClickListener { f() }
-        }, FrameLayout.LayoutParams(ui.dp(48), ui.dp(48), schwerkraft).apply { setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4)) })
+        }, FrameLayout.LayoutParams(ui.tipp(48), ui.tipp(48), schwerkraft).apply { setMargins(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4)) })
         abzeichen(R.drawable.ic_pn_close, Gravity.TOP or Gravity.END) { aendern(Raster.entfernen(layout, e.id)); main.post { zeichneSeite() } }
         // 0.1.44 (P1): Etikett „Name · B×H“; Tipp öffnet die Größenleiste direkt über der Kachel
         if (e.typ == ElementTyp.WIDGET) box.addView(ui.text(Raster.etikett(titelVon(e), e), 13f, 700, ui.p.onPrimary).apply {
@@ -1181,7 +1206,7 @@ class MainActivity : AppCompatActivity() {
         Raster.moeglicheGroessen(layout, e.id).forEach { (b, h) ->
             val jetzt = b == e.b && h == e.h
             reihe.addView(ui.pill("$b×$h", jetzt).apply {
-                minimumHeight = ui.dp(48); minimumWidth = ui.dp(56); gravity = Gravity.CENTER
+                minimumHeight = ui.tipp(48); minimumWidth = ui.tipp(56); gravity = Gravity.CENTER
                 setOnClickListener {
                     val alt = this@MainActivity.layout
                     val neu = Raster.groesseSetzen(alt, e.id, b, h)
@@ -1691,6 +1716,9 @@ class MainActivity : AppCompatActivity() {
         val gesundStart = ui.text("", 16f, 600, ui.p.onSurfaceVariant).apply { maxLines = 1 }
         akkuBox.addView(gesundStart, LinearLayout.LayoutParams(-2, -2))
         unten.addView(akkuBox)
+        // U-8 (Rundgang 08.12.): ohne Daten ein Satz statt drei Striche
+        val ohneDaten = ui.text("", 19f, 600, ui.p.onSurfaceVariant).apply { visibility = View.GONE; gravity = Gravity.CENTER; maxLines = 2 }
+        unten.addView(ohneDaten, ui.lp(-2, -2))
         f.addView(unten, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         unten.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> buehneUeber(buehne, v.height) }
         reg {
@@ -1712,6 +1740,17 @@ class MainActivity : AppCompatActivity() {
             soc.text = s?.socPct?.let { "${nf.format(it)}%" } ?: "—"
             gesundStart.text = gesundheitWerte(s) ?: ""
             gesundStart.visibility = if (gesundStart.text.isEmpty()) View.GONE else View.VISIBLE
+            reifenBox.visibility = if (DatenHinweis.reifenZeigen(r)) View.VISIBLE else View.GONE
+            val grund = DatenHinweis.grund(s, online, KernVerbindung.ohnePanoptes())
+            ohneDaten.text = when (grund) {
+                DatenHinweis.Grund.OHNE_PANOPTES -> getString(R.string.daten_ohne_panoptes)
+                DatenHinweis.Grund.KEINE_VERBINDUNG -> getString(R.string.daten_keine_verbindung)
+                DatenHinweis.Grund.WARTET -> getString(R.string.daten_wartet)
+                null -> ""
+            }
+            ohneDaten.visibility = if (grund != null) View.VISIBLE else View.GONE
+            listOf(gaenge, tempoBox, akkuBox).forEach { it.visibility = if (grund != null) View.GONE else View.VISIBLE }
+            if (grund != null) tempoSchild.visibility = View.GONE   // sonst gilt, was Tempolimit.setze entschieden hat
             fahrzeug3d(mitte, ersatz, s)
         }
         return f
@@ -1732,7 +1771,7 @@ class MainActivity : AppCompatActivity() {
         // Bild wie die Vorlage „Fahrzeug“ – in Lackfarbe, mit Namensnennung – statt der 3D-Seite.
         val eigenes = modell != null && (FahrzeugBild.hat(this, modell) || FahrzeugBild.hatFoto(this, modell))
         standbildLaden(ersatz as? ImageView, modell, s?.farbe)
-        if (eigenes || !layout.zeige3d || modell == null || !online) {
+        if (eigenes || !layout.zeige3d || modell == null || !online || RendererWache.aus(renderTot)) {
             ersatz.visibility = View.VISIBLE
             webAuto?.let { (it.parent as? ViewGroup)?.removeView(it) }
             return
@@ -1750,6 +1789,17 @@ class MainActivity : AppCompatActivity() {
             isClickable = false; isFocusable = false
         }.also { webAuto = it }
         if (neu) {
+            // Rundgang 08.12. (D-2): stirbt der Renderer (WebGL, Speicher), nicht die ganze App mitnehmen: WebView weg,
+            // Standbild bleibt; nach [RendererWache.GRENZE] Toden bleibt das 3D für diesen Lauf aus.
+            w.webViewClient = object : android.webkit.WebViewClient() {
+                override fun onRenderProcessGone(view: WebView?, detail: android.webkit.RenderProcessGoneDetail?): Boolean {
+                    renderTot++
+                    (view?.parent as? ViewGroup)?.removeView(view)
+                    if (view === webAuto) { webAuto = null; webAutoUrl = null; autoGezeichnet = false; autoErsatz?.visibility = View.VISIBLE }
+                    runCatching { view?.destroy() }
+                    return true
+                }
+            }
             // Die Seite meldet über ihren Titel, ob das Modell wirklich gezeichnet ist („bereit“) oder nicht („fehler“).
             w.webChromeClient = object : android.webkit.WebChromeClient() {
                 override fun onReceivedTitle(view: WebView?, title: String?) {
@@ -1768,6 +1818,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var autoGezeichnet = false
+    /** D-2: so oft ist der WebView-Renderer in diesem Lauf gestorben (3D-Fahrzeug und Bühne zusammen). */
+    private var renderTot = 0
     private var standbildFuer: String? = null
 
     /**
@@ -2428,11 +2480,48 @@ class MainActivity : AppCompatActivity() {
         zeigeHinweis(getString(R.string.keine_dateiwahl))
     }
 
-    private fun zuruecksetzenFragen() {
-        AlertDialog.Builder(this).setTitle(R.string.zuruecksetzen).setMessage(R.string.zuruecksetzen_frage)
-            .setPositiveButton(R.string.zuruecksetzen) { _, _ -> schliesseOverlay(); aendern(Raster.standard(appearance?.startAnsicht)); seite = 0; bearbeiten = false; baueAlles() }
-            .setNegativeButton(R.string.abbrechen, null).show()
+    private fun zuruecksetzenFragen() = frage(getString(R.string.zuruecksetzen), getString(R.string.zuruecksetzen_frage), listOf(
+        Frageknopf(getString(R.string.abbrechen)) {},
+        Frageknopf(getString(R.string.zuruecksetzen), hervor = true) { if (darfBedienen()) layoutTauschen(Raster.standard(appearance?.startAnsicht), getString(R.string.zurueckgesetzt)) }))
+
+    /** Rundgang 08.12. (U-8): Knopf einer [frage]. */
+    private class Frageknopf(val text: String, val hervor: Boolean = false, val f: () -> Unit)
+
+    private var frageEbene: View? = null
+
+    /**
+     * Rundgang 08.12. (U-8): Rückfrage im Stil des Launchers (Karte in der Palette, große Knöpfe, mind. Tippfläche)
+     * statt des Android-Standardfensters mit kleinen Textknöpfen. Eigene Ebene ÜBER einem offenen Fenster (wie vorher
+     * der Android-Dialog): „Abbrechen“ oder Tipp daneben schließt nur die Frage, das Einstellungsfenster bleibt.
+     */
+    private fun frage(titel: String, text: String, knoepfe: List<Frageknopf>) {
+        frageEbene?.let { root.removeView(it) }
+        val inhalt = spalte(28)
+        inhalt.addView(ui.zahl(titel, 26f).apply { maxLines = 3 }, ui.lp(-1, -2))
+        inhalt.addView(ui.text(text, 18f, 500, ui.p.onSurfaceVariant), ui.lp(-1, -2, oben = 12))
+        val reihe = LinearLayout(this).apply { gravity = Gravity.END or Gravity.CENTER_VERTICAL }
+        knoepfe.forEachIndexed { i, k ->
+            reihe.addView(ui.act(null, k.text, primary = k.hervor) { frageZu(); k.f() }.apply {
+                (getChildAt(0) as? TextView)?.apply { textSize = 17f * ui.bedien; maxLines = 2 }
+                setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8))
+            }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE), rechts = if (i < knoepfe.size - 1) 12 else 0))
+        }
+        inhalt.addView(reihe, ui.lp(-1, -2, oben = 24))
+        val ebene = FrameLayout(this).apply {
+            setBackgroundColor(Color.argb(if (ui.p.hell) 90 else 170, 0, 0, 0)); isClickable = true
+            setOnClickListener { frageZu() }
+        }
+        val karte = FrameLayout(this).apply {
+            background = GradientDrawable().apply { cornerRadius = ui.radius(Mass.RADIUS_GROSS); setColor(ui.p.surface); setStroke(ui.dp(1), ui.p.line) }
+            isClickable = true
+            addView(inhalt, FrameLayout.LayoutParams(-1, -2))
+        }
+        ebene.addView(karte, FrameLayout.LayoutParams(ui.dp(600), -2, Gravity.CENTER))
+        root.addView(ebene, FrameLayout.LayoutParams(-1, -1))
+        frageEbene = ebene
     }
+
+    private fun frageZu() { frageEbene?.let { (it.parent as? ViewGroup)?.removeView(it) }; frageEbene = null }
 
     /**
      * Liste zum Antippen. 0.1.40 (L2-Fix): KEIN setMessage – bei AlertDialog verdrängt eine Nachricht die Liste aus
@@ -2484,7 +2573,7 @@ class MainActivity : AppCompatActivity() {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(KEY_VORLAGE_GEFRAGT, true).apply()
             ErstStart.vorlage(GrosseBedienung.an(this))?.let { v ->
                 val neustart = Vorlagen.groesse(v).let { g -> g != null && g != LauncherGroesse.wahl(this) }
-                vorlageSetzen(v)
+                vorlageSetzen(v, rueckweg = false)   // erster Start: nichts zum Zurückgehen
                 if (neustart) return   // die Activity startet mit der neuen Größe neu; dort kommt das Angebot
             }
         }
@@ -2506,9 +2595,10 @@ class MainActivity : AppCompatActivity() {
         if (overlay != null || !darfBedienen(still = true)) return   // später, beim nächsten Kern-Stand
         angebotPruefen = false
         prefs.edit().putBoolean(KEY_HOME_ANGEBOTEN, true).apply()
-        AlertDialog.Builder(this).setTitle(R.string.einr_angebot_titel).setMessage(R.string.einr_angebot_text)
-            .setPositiveButton(R.string.einr_angebot_ja) { _, _ -> if (darfBedienen()) EinrichtungActivity.starten(this) }
-            .setNegativeButton(R.string.einr_angebot_spaeter, null).show()
+        // U-8 (Rundgang 08.12.): im Launcher-Stil statt Android-Standardfenster mit kleinen Textknöpfen
+        frage(getString(R.string.einr_angebot_titel), getString(R.string.einr_angebot_text), listOf(
+            Frageknopf(getString(R.string.einr_angebot_spaeter)) {},
+            Frageknopf(getString(R.string.einr_angebot_ja), hervor = true) { if (darfBedienen()) EinrichtungActivity.starten(this) }))
     }
 
     /** Ist dieser Launcher schon der Startbildschirm des Systems? */
@@ -2529,23 +2619,108 @@ class MainActivity : AppCompatActivity() {
     /** Unter „Erweitert“: Vorlage wählen, vor dem Ersetzen fragen (mit Weg „erst als Datei sichern“). */
     private fun vorlageWaehlen() = auswahl(getString(R.string.vorlage), Vorlagen.WAHL.map { v ->
         (vorlageName(v) + " – " + vorlageText(v)) to {
-            AlertDialog.Builder(this).setTitle(getString(R.string.vorlage) + ": " + vorlageName(v)).setMessage(R.string.vorlage_ersetzen_frage)
-                .setPositiveButton(R.string.vorlage_ersetzen) { _, _ -> if (darfBedienen()) vorlageSetzen(v) }
-                .setNeutralButton(R.string.vorlage_erst_sichern) { _, _ -> vorlageNachExport = v; exportieren() }
-                .setNegativeButton(R.string.abbrechen, null).show()
+            frage(getString(R.string.vorlage) + ": " + vorlageName(v), getString(R.string.vorlage_ersetzen_frage), listOf(
+                Frageknopf(getString(R.string.abbrechen)) {},
+                Frageknopf(getString(R.string.vorlage_erst_sichern)) { vorlageNachExport = v; exportieren() },
+                Frageknopf(getString(R.string.vorlage_ersetzen), hervor = true) { if (darfBedienen()) vorlageSetzen(v) }))
         }
     }, fuss = getString(R.string.vorlage_hinweis))
 
-    private fun vorlageSetzen(v: String) {
+    private fun vorlageSetzen(v: String, rueckweg: Boolean = true) {
         val text = runCatching { assets.open(Vorlagen.datei(v)).use { String(it.readBytes(), Charsets.UTF_8) } }.getOrNull()
         val neu = Vorlagen.lesen(v, text)
         if (neu == null) { zeigeHinweis(getString(R.string.import_fehler)); return }
-        schliesseOverlay(); bearbeiten = false
-        aendern(Vorlagen.anwenden(layout, neu)); seite = 0
         val g = Vorlagen.groesse(v)
-        if (g != null && g != LauncherGroesse.wahl(this)) { LauncherGroesse.speichern(this, g); recreate(); return }
-        baueAlles()
-        zeigeHinweis(getString(R.string.vorlage_ok, vorlageName(v)))
+        layoutTauschen(Vorlagen.anwenden(layout, neu), getString(R.string.vorlage_ok, vorlageName(v)), rueckweg) {
+            if (g != null && g != LauncherGroesse.wahl(this)) { LauncherGroesse.speichern(this, g); recreate(); true } else false
+        }
+    }
+
+    // ==================== Rundgang 08.12.: Layout sicher tauschen (D-1, D-3) ====================
+
+    /**
+     * D-3: Import, Vorlage und Zurücksetzen ersetzen das ganze Layout. Vorher wird das alte gesichert ([Rueckweg]) und
+     * 10 s „Rückgängig“ angeboten. D-1: lässt sich das neue nicht zeichnen, bleibt das alte. [nachher] = true heißt:
+     * die Activity startet neu (Größe), dort erscheint der Balken mit der Restzeit.
+     */
+    private fun layoutTauschen(neu: StartLayout, text: String, rueckweg: Boolean = true, nachher: () -> Boolean = { false }) {
+        val alt = layout
+        schliesseOverlay(); bearbeiten = false
+        if (rueckweg) rueckwegMerken(Rueckweg.neu(Raster.toJson(alt), LauncherGroesse.wahl(this), zustand, text, System.currentTimeMillis()))
+        aendern(neu); seite = 0
+        if (nachher()) return
+        try { baueAlles() } catch (t: Throwable) {
+            android.util.Log.w("PanoptesLauncher", "Layout nicht zeichenbar, altes bleibt", t)
+            rueckwegMerken(null); aendern(alt); baueAlles(); zeigeHinweis(getString(R.string.import_fehler)); return
+        }
+        if (!rueckweg) zeigeHinweis(text)
+    }
+
+    /** D-1: Gespeichertes Layout lässt sich nicht zeichnen → Standard-Layout, das kaputte bleibt zur Fehlersuche liegen. */
+    private fun layoutNotfall(t: Throwable) {
+        android.util.Log.e("PanoptesLauncher", "Gespeichertes Layout nicht zeichenbar, Standard-Layout gilt", t)
+        val p = getSharedPreferences(PREFS, MODE_PRIVATE)
+        val schluessel = if (zustand == LayoutZustand.PARKEN) KEY_LAYOUT else LayoutZustand.schluessel(zustand, KEY_LAYOUT)
+        p.getString(schluessel, null)?.let { p.edit().putString(KEY_LAYOUT_KAPUTT, it).apply() }
+        bearbeiten = false; overlay = null; seite = 0
+        aendern(Raster.standard(null))
+        baueAlles()   // scheitert auch das, greift der Absturz-Wächter ([Notfall]) beim nächsten Start
+    }
+
+    /** Zeichnen mit Rückfall (Kern-Stand, Neuaufbau von außen): nie ein Absturz wegen eines Layouts. */
+    private fun sicherZeichnen() { try { baueAlles() } catch (t: Throwable) { layoutNotfall(t) } }
+
+    private fun rueckwegLesen(): Rueckweg.Stand? {
+        val p = getSharedPreferences(PREFS, MODE_PRIVATE)
+        val j = p.getString(KEY_RUECK_LAYOUT, null) ?: return null
+        return Rueckweg.Stand(j, p.getString(KEY_RUECK_GROESSE, null) ?: LauncherGroesse.AUTO,
+            p.getString(KEY_RUECK_ZUSTAND, null) ?: LayoutZustand.PARKEN, p.getString(KEY_RUECK_TEXT, null) ?: "", p.getLong(KEY_RUECK_BIS, 0L))
+    }
+
+    private fun rueckwegMerken(s: Rueckweg.Stand?) {
+        val e = getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+        if (s == null) e.remove(KEY_RUECK_LAYOUT).remove(KEY_RUECK_GROESSE).remove(KEY_RUECK_ZUSTAND).remove(KEY_RUECK_TEXT).remove(KEY_RUECK_BIS)
+        else e.putString(KEY_RUECK_LAYOUT, s.layoutJson).putString(KEY_RUECK_GROESSE, s.groesse).putString(KEY_RUECK_ZUSTAND, s.zustand)
+            .putString(KEY_RUECK_TEXT, s.text).putLong(KEY_RUECK_BIS, s.bis)
+        e.commit()   // vor einem recreate() sicher geschrieben
+    }
+
+    private var rueckBalken: View? = null
+    private val rueckBalkenWeg = Runnable { rueckBalken?.let { (it.parent as? ViewGroup)?.removeView(it) }; rueckBalken = null; rueckwegMerken(null) }
+
+    /** Balken unten: Text + großer Knopf „Rückgängig“, solange die Frist läuft. */
+    private fun rueckBalkenZeigen() {
+        main.removeCallbacks(rueckBalkenWeg)
+        rueckBalken = null
+        val s = rueckwegLesen() ?: return
+        val jetzt = System.currentTimeMillis()
+        if (!Rueckweg.offen(s, zustand, jetzt)) { rueckwegMerken(null); return }
+        val balken = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL; setPadding(ui.dp(20), ui.dp(8), ui.dp(8), ui.dp(8))
+            background = GradientDrawable().apply { cornerRadius = ui.radius(Mass.RADIUS_MITTEL); setColor(ui.p.surface); setStroke(ui.dp(1), ui.p.aqua) }
+            elevation = ui.dpf(8f); isClickable = true
+            addView(ui.text(s.text, 16f, 600, ui.p.onSurface).apply { maxLines = 2 }, ui.lp(-2, -2, rechts = 16))
+            addView(ui.act(R.drawable.ic_pn_prev, getString(R.string.rueckgaengig), primary = true) { rueckgaengigAusfuehren() }
+                .apply { orientation = LinearLayout.HORIZONTAL; setPadding(ui.dp(18), ui.dp(8), ui.dp(20), ui.dp(8)); (getChildAt(1) as? TextView)?.apply { setPadding(ui.dp(8), 0, 0, 0); textSize = 17f * ui.bedien } },
+                ui.lp(-2, ui.bd(Mass.TIPPFLAECHE)))
+        }
+        root.addView(balken, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = ui.dp(110) })
+        rueckBalken = balken
+        main.postDelayed(rueckBalkenWeg, Rueckweg.rest(s, jetzt))
+    }
+
+    private fun rueckgaengigAusfuehren() {
+        val s = rueckwegLesen()
+        main.removeCallbacks(rueckBalkenWeg)
+        rueckBalken?.let { (it.parent as? ViewGroup)?.removeView(it) }; rueckBalken = null
+        rueckwegMerken(null)
+        if (s == null || !Rueckweg.offen(s, zustand, System.currentTimeMillis()) || !darfBedienen()) return
+        val alt = LayoutDatei.gespeichert(s.layoutJson) ?: return
+        schliesseOverlay(); bearbeiten = false
+        aendern(alt); seite = 0
+        if (s.groesse != LauncherGroesse.wahl(this)) { LauncherGroesse.speichern(this, s.groesse); recreate(); return }
+        sicherZeichnen()
+        zeigeHinweis(getString(R.string.rueckgaengig_ok))
     }
 
     private fun tagNachtUmschalten() {
@@ -2561,8 +2736,9 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         if (prefs.contains("ordnung")) prefs.edit().remove("ordnung").apply() // Vorstufe (nur Testbuilds)
         // 0.1.44 (P1): Layout des geltenden Zustands; fehlt es, gilt Parken
-        if (zustand != LayoutZustand.PARKEN) Raster.fromJson(prefs.getString(LayoutZustand.schluessel(zustand, KEY_LAYOUT), null))?.let { return it }
-        return Raster.fromJson(prefs.getString(KEY_LAYOUT, null)) ?: Raster.standard(null)
+        // Rundgang 08.12. (D-1): gespeicherte Layouts laufen durch dieselbe Prüfung wie ein Import; Kaputtes = Standard
+        if (zustand != LayoutZustand.PARKEN) LayoutDatei.gespeichert(prefs.getString(LayoutZustand.schluessel(zustand, KEY_LAYOUT), null))?.let { return it }
+        return LayoutDatei.gespeichert(prefs.getString(KEY_LAYOUT, null)) ?: Raster.standard(null)
     }
 
     private fun aendern(neu: StartLayout, merken: Boolean = true) {
@@ -2610,7 +2786,7 @@ class MainActivity : AppCompatActivity() {
         if (!anders) return
         if (zustand != LayoutZustand.PARKEN) return   // 0.1.44 (P1): gilt erst wieder beim Parken
         layout = kern.layout
-        if (!bearbeiten && overlay == null) { seite = seite.coerceIn(0, layout.seiten.size - 1); baueAlles() }
+        if (!bearbeiten && overlay == null) { seite = seite.coerceIn(0, layout.seiten.size - 1); sicherZeichnen() }
         if (hinweis) zeigeHinweis(getString(R.string.layout_neuer_stand))
     }
 
@@ -2683,12 +2859,14 @@ class MainActivity : AppCompatActivity() {
                     if (ok && nachExport != null && darfBedienen()) vorlageSetzen(nachExport)
                 }
                 REQ_IMPORT -> {
-                    val text = contentResolver.openInputStream(uri)?.use { s -> String(s.readBytes().let { b -> if (b.size > 256 * 1024) ByteArray(0) else b }, Charsets.UTF_8) }
-                    val neu = Raster.fromJson(text)
-                    if (neu == null) zeigeHinweis(getString(R.string.import_fehler)) else { aendern(neu); seite = 0; schliesseOverlay(); baueAlles(); zeigeHinweis(getString(R.string.import_ok)) }
+                    // Rundgang 08.12. (D-1): höchstens 256 kB + 1 Byte lesen, Tiefe prüfen, nie eine Ausnahme bis hier
+                    val e = LayoutDatei.lesen(runCatching { contentResolver.openInputStream(uri) }.getOrNull())
+                    val neu = e.layout
+                    if (neu == null) zeigeHinweis(getString(if (e.fehler == LayoutDatei.Fehler.ZU_GROSS) R.string.import_zu_gross else R.string.import_fehler))
+                    else layoutTauschen(neu, getString(R.string.import_ok))
                 }
             }
-        } catch (_: Exception) {
+        } catch (_: Throwable) {   // D-1: auch Speicher-/Stapelfehler beim Import werfen den Startbildschirm nicht um
             zeigeHinweis(getString(R.string.import_fehler))
         }
     }
@@ -3670,9 +3848,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private companion object {
+    internal companion object {
         const val PREFS = "launcher"
         const val KEY_LAYOUT = "layout"
+        /** Rundgang 08.12. (D-1/D-3): zuletzt nicht zeichenbares Layout; gesicherter Stand für „Rückgängig“. */
+        const val KEY_LAYOUT_KAPUTT = "layout_kaputt"
+        const val KEY_RUECK_LAYOUT = "rueck_layout"
+        const val KEY_RUECK_GROESSE = "rueck_groesse"
+        const val KEY_RUECK_ZUSTAND = "rueck_zustand"
+        const val KEY_RUECK_TEXT = "rueck_text"
+        const val KEY_RUECK_BIS = "rueck_bis"
         /** 0.1.38 Kern-Abgleich: zuletzt gekanntes `geaendert`, lokale Änderung offen, Zeit der lokalen Änderung. */
         const val KEY_BASIS = "layout_basis"
         const val KEY_OFFEN = "layout_offen"

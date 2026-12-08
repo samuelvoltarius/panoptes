@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rundgang 08.12.2026: sicherer Import (D-1), Notansicht (D-2), Rückgängig (D-3), Hinweis ohne Daten (U-8) -->
+<resources>
+    <string name="import_zu_gross">Le fichier est trop volumineux pour une mise en page (256 Ko maximum).</string>
+    <string name="zurueckgesetzt">Mise en page remise par défaut</string>
+    <string name="rueckgaengig_ok">Votre ancienne mise en page est de retour</string>
+    <string name="notfall_titel">Panoptes Launcher a planté plusieurs fois</string>
+    <string name="notfall_text">Pour que la voiture reste utilisable, cette vue simple s\'ouvre à la place. Choisissez la suite.</string>
+    <string name="notfall_byd">Retour à l\'écran d\'accueil BYD</string>
+    <string name="notfall_home_wahl">Choisir l\'écran d\'accueil par défaut</string>
+    <string name="notfall_einstellungen">Paramètres Android</string>
+    <string name="notfall_layout_zurueck">Réinitialiser la mise en page et recommencer</string>
+    <string name="notfall_normal">Démarrer normalement</string>
+    <string name="daten_ohne_panoptes">Sans Panoptes, pas de données de la voiture (vitesse, batterie, pneus)</string>
+    <string name="daten_keine_verbindung">Panoptes ne répond pas pour l\'instant – vitesse, batterie et pneus suivront</string>
+    <string name="daten_wartet">En attente des données de la voiture …</string>
+</resources>

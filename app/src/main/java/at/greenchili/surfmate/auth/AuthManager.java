@@ -397,7 +397,8 @@ public class AuthManager {
         cachedConfigMtime = UnifiedConfigManager.getLastModified();
         stateVersion++;
 
-        log("Token regenerated. New token: " + state.getDeviceToken());
+        // Rundgang C-1: nie den Token selbst ins Log (das Log laesst sich hochladen und weitergeben).
+        log("Token regenerated (Fassung " + stateVersion + ")");
         return state.getDeviceToken();
     }
 
@@ -743,7 +744,7 @@ public class AuthManager {
             return false;
         } catch (Exception e) {
             log("Failed to write auth to unified config: " + e.getMessage());
-            try { UnifiedConfigManager.forceReload(); } catch (Exception ignored) {}
+            try { UnifiedConfigManager.forceReload(); } catch (Exception ignored) { log("WARN: AuthManager.writeToConfig: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return false;
         }
     }
@@ -788,7 +789,7 @@ public class AuthManager {
         String klar = "";
         try {
             klar = at.greenchili.surfmate.byd.cloud.crypto.CredentialCipher.decrypt(schatten);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { log("WARN: AuthManager.ausSchatten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         if (klar != null && !klar.isEmpty()) return klar;
         if (!istAppProzess() && !istSystemProzess()) return "";
         if (schatten.equals(ipcSchatten) && ipcSchluessel != null) return ipcSchluessel;

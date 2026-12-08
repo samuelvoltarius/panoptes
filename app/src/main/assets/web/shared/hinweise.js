@@ -85,7 +85,7 @@
         lab.appendChild(cb);
         lab.appendChild(document.createTextNode(t('disclaimer.setup.checkbox')));
         box.appendChild(lab);
-        var msg = el('div', 'color:var(--status-warning,#f5b942);font-size:13px;min-height:18px;margin:0 0 8px;');
+        var msg = el('div', 'color:var(--status-warning,#f5b942);font-size:14px;min-height:18px;margin:0 0 8px;');
         box.appendChild(msg);
         var btn = el('button', 'border:0;border-radius:12px;padding:12px 22px;font:700 15px var(--family-body,sans-serif);background:var(--sm-lime,#c6f432);color:#1d2a00;cursor:pointer;', t('disclaimer.setup.continue'));
         btn.type = 'button';
@@ -137,10 +137,24 @@
                 var w = d && d.werte && d.werte[FELD];
                 if (!w) return;
                 if (w.gesetzt && w.wert === version()) { sitzungOk(); return; }
+                // Rundgang U-3: In der App wurde die Zustimmung oft schon in der Einrichtung gegeben (Schritt 2), aber
+                // vor der USB-Freigabe nur lokal gemerkt. Erst nachreichen lassen und neu lesen, statt ein zweites Mal
+                // zu fragen. Nur einmal je Aufruf.
+                if (!nachgereicht && nachreichenInDerApp()) { nachgereicht = true; return pruefen(); }
                 var ex = document.getElementById('pnHinweise');
                 if (ex) ex.parentNode.removeChild(ex);
                 modal(d.etag || '');
             }, function () {});
+    }
+
+    var nachgereicht = false;
+    function nachreichenInDerApp() {
+        try {
+            return !!(window.AndroidBridge && typeof AndroidBridge.einrichtungNachreichen === 'function'
+                && AndroidBridge.einrichtungNachreichen());
+        } catch (e) {
+            return false;
+        }
     }
 
     window.PanoptesHinweise = { volltext: volltext, pruefen: pruefen, VERSION: VERSION };

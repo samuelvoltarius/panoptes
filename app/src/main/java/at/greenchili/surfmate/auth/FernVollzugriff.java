@@ -30,6 +30,8 @@ import java.util.List;
  * Gespeichert im Config-Abschnitt {@code fernvoll} (für Web-Sitzungen und Vollzugriff gesperrt).
  */
 public final class FernVollzugriff {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("FernVollzugriff");
 
     public static final String SCOPE = "fernvoll";
     public static final String WEG_TELEGRAM = "telegram", WEG_HANDY = "handy";
@@ -91,6 +93,7 @@ public final class FernVollzugriff {
         try {
             s = speicher.lade();
         } catch (Throwable ignored) {
+            logger.warn("FernVollzugriff.laden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         if (s == null) return;
         schalter = s.optBoolean("schalter", false);

@@ -878,7 +878,7 @@ var CHARGING = {
         this._setText('kwhHeroLabel',
             this._t('charge.hero_avg_power', 'Mittlere Leistung'));
         this._setText('kwhHeroValue', periodPower.value > 0
-            ? periodPower.value.toFixed(1) : '--');
+            ? periodPower.value.toFixedL(1) : '--');
         this._setText('kwhHeroUnit', 'kW');
         if (periodPower.live) {
             this._setText('kwhHeroSub',
@@ -936,7 +936,7 @@ var CHARGING = {
         this._setText('summarySessions', pSessions > 0 ? pSessions : '--');
         this._setText('summaryEnergy', pEnergy > 0
             ? (periodEnergyApproximate ? '~' : '')
-                + pEnergy.toFixed(1) + ' kWh'
+                + pEnergy.toFixedL(1) + ' kWh'
             : '--');
         this._setText('summaryCost', pCost > 0
             ? (periodEnergyApproximate || abgGeschaetzt ? '~' : '')
@@ -988,7 +988,7 @@ var CHARGING = {
         this._setText('lifetimeSessions', s.lifetimeSessions != null ? s.lifetimeSessions : '--');
         this._setText('lifetimeEnergy', (s.lifetimeEnergyKwh && s.lifetimeEnergyKwh > 0)
             ? (lifetimeEnergyApproximate ? '~' : '')
-                + s.lifetimeEnergyKwh.toFixed(0) + ' kWh'
+                + s.lifetimeEnergyKwh.toFixedL(0) + ' kWh'
             : '--');
         this._setText('lifetimeCost', (abgLifetimeCost && abgLifetimeCost > 0)
             ? (lifetimeEnergyApproximate || abgGeschaetzt ? '~' : '')
@@ -1256,7 +1256,7 @@ var CHARGING = {
                     && s.livePowerKw != null
                     && s.livePowerKw > 0;
                 var peakStr = chipKw > 0
-                    ? (powerEstimated ? '≈' : '') + chipKw.toFixed(1) + ' kW'
+                    ? (powerEstimated ? '≈' : '') + chipKw.toFixedL(1) + ' kW'
                     : '';
                 var energyApproximate = self._energyIsApproximate(s);
                 var estimateLabel = powerEstimated && energyApproximate
@@ -1269,7 +1269,7 @@ var CHARGING = {
                 var eKwh = self._energieKwh(s);
                 var energy = (!poisoned && eKwh > 0)
                     ? (energyApproximate || s.energyNachgerechnet ? '~' : '+')
-                        + eKwh.toFixed(1) + ' kWh'
+                        + eKwh.toFixedL(1) + ' kWh'
                     : '--';
                 var socRange = self._socRangeText(s);
                 var dur = (s.durationMinutes != null) ? self._fmtDuration(s.durationMinutes) : '';
@@ -1796,7 +1796,7 @@ var CHARGING = {
         var eKwhD = this._energieKwh(s);
         this._setText('detailEnergy', (!poisoned && eKwhD > 0)
             ? (energyApproximate || s.energyNachgerechnet ? '~' : '+')
-                + eKwhD.toFixed(1) + ' kWh' : '--');
+                + eKwhD.toFixedL(1) + ' kWh' : '--');
         // 0.1.11 (Kern 4): nur Anzeige – mit heutigem Akku-Nennwert nachgerechnet; gespeicherter Wert im Hinweis
         try {
             var eEl = document.getElementById('detailEnergy');
@@ -1813,11 +1813,11 @@ var CHARGING = {
                 ? (powerEstimated ? '≈' : '') + livePowerKw.toFixed(1) + ' kW'
                 : '--')
             : (!poisoned && s.avgPower != null && s.avgPower > 0
-                ? s.avgPower.toFixed(1) + ' kW'
+                ? s.avgPower.toFixedL(1) + ' kW'
                 : notMeasured));
         var displayedPeak = this._displayPeakKw(s);
         var peakText = displayedPeak > 0
-            ? displayedPeak.toFixed(1) + ' kW' : notMeasured;
+            ? displayedPeak.toFixedL(1) + ' kW' : notMeasured;
         this._setText('detailPeakPower', peakText);
         this._setText('detailChartPeak',
             peakText === notMeasured ? '--' : peakText);
@@ -1942,13 +1942,13 @@ var CHARGING = {
         if (avgCount > 0) avg = avgTotal / avgCount;
         this._setText('detailTempHigh',
             high != null && isFinite(high)
-                ? high.toFixed(1) + '°C' : '--');
+                ? high.toFixedL(1) + '°C' : '--');
         this._setText('detailTempLow',
             low != null && isFinite(low)
-                ? low.toFixed(1) + '°C' : '--');
+                ? low.toFixedL(1) + '°C' : '--');
         this._setText('detailTempAvg',
             avg != null && isFinite(avg)
-                ? avg.toFixed(1) + '°C' : '--');
+                ? avg.toFixedL(1) + '°C' : '--');
     },
 
     // Open the session's location in the system maps app. Uses window.open so
@@ -2682,7 +2682,7 @@ var CHARGING = {
             },
             lines: function (p) {
                 var L = [];
-                if (p.power != null) L.push(p.power.toFixed(1) + ' kW');
+                if (p.power != null) L.push(p.power.toFixedL(1) + ' kW');
                 if (p.soc != null) L.push(Math.round(p.soc) + '%');
                 L.push(selfP._fmtClock(p.t));
                 return L;
@@ -3114,7 +3114,7 @@ var CHARGING = {
                 c.fillStyle = selfS.colors.good; c.fill();
                 c.lineWidth = 2; c.strokeStyle = selfS.colors.dotStroke; c.stroke();
             },
-            lines: function (p) { return [p.soh.toFixed(1) + '%', selfS._fmtDay(p.t)]; }
+            lines: function (p) { return [p.soh.toFixedL(1) + '%', selfS._fmtDay(p.t)]; }
         });
     },
 
@@ -3167,7 +3167,7 @@ var CHARGING = {
                 var L = [prefix + selfC._money(p.cost || 0)];
                 if (p.energy != null && p.energy > 0) {
                     L.push(prefix
-                        + (Math.round(p.energy * 10) / 10)
+                        + BYD.fmt.num(p.energy, 1)
                         + ' kWh');
                 }
                 L.push(selfC._fmtDay(p.day));
@@ -3218,7 +3218,7 @@ var CHARGING = {
         if (maxK <= 0) { this._clearCanvas(canvas.id); return; }
         maxK *= 1.1;
 
-        var fmtNum = function (v) { return v >= 10 ? v.toFixed(0) : (Math.round(v * 10) / 10).toString(); };
+        var fmtNum = function (v) { return v >= 10 ? v.toFixedL(0) : BYD.fmt.num(Math.round(v * 10) / 10, v === Math.round(v) ? 0 : 1); };
         this._drawGrid(ctx, pad, plotW, plotH, [0, maxK / 2, maxK],
             function (v) { return fmtNum(v); }, maxK, 0);
 
@@ -3491,11 +3491,11 @@ var CHARGING = {
         // Rate line: AC always, DC only when this place bills it separately.
         var rateBits = [];
         if (t.acRate > 0) {
-            rateBits.push('<span class="mono">' + this._esc(cur) + t.acRate.toFixed(2) + '</span>'
+            rateBits.push('<span class="mono">' + this._esc(cur) + t.acRate.toFixedL(2) + '</span>'
                 + ' ' + this._esc(this._t('charge.tariff_ac_short', 'AC')));
         }
         if (t.dcRate > 0) {
-            rateBits.push('<span class="mono">' + this._esc(cur) + t.dcRate.toFixed(2) + '</span>'
+            rateBits.push('<span class="mono">' + this._esc(cur) + t.dcRate.toFixedL(2) + '</span>'
                 + ' ' + this._esc(this._t('charge.tariff_dc_short', 'DC')));
         }
         if (rateBits.length === 0) {
@@ -3510,7 +3510,7 @@ var CHARGING = {
                 t.useCount + '×', { count: t.useCount })));
         }
         if (t.lat != null && t.lng != null) {
-            subBits.push(t.lat.toFixed(3) + ', ' + t.lng.toFixed(3));
+            subBits.push(t.lat.toFixedL(3) + ', ' + t.lng.toFixedL(3));
         }
 
         var label = (t.label && t.label !== '')
@@ -3609,9 +3609,9 @@ var CHARGING = {
         if (!locText) return;
         var t = this._editingTariff;
         if (t && t.lat != null && t.lng != null) {
-            locText.textContent = t.lat.toFixed(5) + ', ' + t.lng.toFixed(5);
+            locText.textContent = t.lat.toFixedL(5) + ', ' + t.lng.toFixedL(5);
         } else if (this.tariffGpsLat != null && this.tariffGpsLng != null) {
-            locText.textContent = this.tariffGpsLat.toFixed(5) + ', ' + this.tariffGpsLng.toFixed(5);
+            locText.textContent = this.tariffGpsLat.toFixedL(5) + ', ' + this.tariffGpsLng.toFixedL(5);
         } else {
             locText.textContent = this._t('charge.tariff_no_gps', 'Suche GPS …');
         }
@@ -3850,7 +3850,7 @@ var CHARGING = {
     _money: function (v) {
         if (v == null) return '--';
         var sym = this.currency || '$';
-        return sym + v.toFixed(2);
+        return BYD.fmt.money(v, 2, sym);
     },
 
     _dist: function (km) {
@@ -3884,15 +3884,15 @@ var CHARGING = {
         if (!ts) return '';
         try {
             var d = new Date(ts);
-            return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' +
-                   d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+            return d.toLocaleDateString(BYD.i18n.getLang(), { month: 'short', day: 'numeric' }) + ' ' +
+                   d.toLocaleTimeString(BYD.i18n.getLang(), { hour: '2-digit', minute: '2-digit' });
         } catch (e) { return ''; }
     },
 
     _fmtClock: function (ts) {
         try {
             var d = new Date(ts);
-            return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+            return d.toLocaleTimeString(BYD.i18n.getLang(), { hour: '2-digit', minute: '2-digit' });
         } catch (e) { return ''; }
     },
 
@@ -3914,7 +3914,7 @@ var CHARGING = {
     _fmtDay: function (ts) {
         if (!ts) return '';
         try {
-            return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+            return new Date(ts).toLocaleDateString(BYD.i18n.getLang(), { month: 'short', day: 'numeric' });
         } catch (e) { return ''; }
     },
 
@@ -4047,7 +4047,7 @@ var CHARGING = {
         }
         if (s.placeLabel) return s.placeLabel;
         if (s.lat != null && s.lng != null) {
-            return s.lat.toFixed(3) + ', ' + s.lng.toFixed(3);
+            return s.lat.toFixedL(3) + ', ' + s.lng.toFixedL(3);
         }
         return '';
     },

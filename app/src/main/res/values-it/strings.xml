@@ -1577,4 +1577,6 @@
     <string name="ui_haenger_telegram">⚠️ Panoptes sullo schermo dell’auto non risponde da %1$d s. Invia /fehler e parte una segnalazione di errore – anche se lo schermo è bloccato.</string>
     <string name="tacho_mitte_schliessen">Chiudi</string>
     <string name="tacho_mitte_nur_hier">Quadro strumenti non raggiungibile su quest\'auto, vista solo qui</string>
+    <!-- Rundgang U-3: ein Satz vor der Android-Seite „Zugriff auf alle Dateien“ -->
+    <string name="speicher_erklaerung">Ora Android apre la pagina «Accesso a tutti i file». Attivi lì Panoptes. Panoptes ne ha bisogno solo per salvare le registrazioni nella propria cartella «Panoptes». Poi prema Indietro.</string>
 </resources>

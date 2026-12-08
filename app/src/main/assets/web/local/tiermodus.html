@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Tiermodus (03.11.2026). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator.
            Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, fünf Sprachen. */
@@ -22,7 +22,7 @@
         .tm-knopf { min-width: 160px; min-height: 56px; font-size: 18px; font-weight: 700; border-radius: 28px; }
         .tm-hinweis { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-top: 12px; }
         .tm-fehler { font-size: 16px; font-weight: 700; color: var(--status-warning, #FFC266); margin-top: 10px; }
-        .tm-garantie { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+        .tm-garantie { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
         #tmHinweis { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 10000;
             background: rgba(0,0,0,.72); }
         #tmHinweis.an { display: block; }
@@ -111,9 +111,9 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
-    <script src="../shared/einstellungen.js?v=pn9"></script>
+    <script src="../shared/einstellungen.js?v=pn10"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

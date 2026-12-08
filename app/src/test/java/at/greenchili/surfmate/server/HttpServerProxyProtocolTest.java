@@ -56,6 +56,8 @@ public class HttpServerProxyProtocolTest {
         InetSocketAddress loopback = new InetSocketAddress(
                 InetAddress.getByName("127.0.0.1"), 54321);
         AuthMiddleware.RelayProbe original = AuthMiddleware.relayProbe;
+        AuthMiddleware.AufruferProbe aufAlt = AuthMiddleware.aufruferProbe;
+        AuthMiddleware.aufruferProbe = (aufC, aufS) -> true;   // Rundgang C-3: eigene App
         AuthMiddleware.relayProbe = (clientPort, serverPort) -> false;
         try {
             assertTrue(AuthMiddleware.checkAuth(
@@ -69,6 +71,7 @@ public class HttpServerProxyProtocolTest {
             assertTrue(proxiedResponse.toString("UTF-8").contains("401 Unauthorized"));
         } finally {
             AuthMiddleware.relayProbe = original;
+            AuthMiddleware.aufruferProbe = aufAlt;
         }
     }
 
@@ -77,6 +80,8 @@ public class HttpServerProxyProtocolTest {
         InetSocketAddress loopback = new InetSocketAddress(
                 InetAddress.getByName("127.0.0.1"), 54321);
         AuthMiddleware.RelayProbe original = AuthMiddleware.relayProbe;
+        AuthMiddleware.AufruferProbe aufAlt = AuthMiddleware.aufruferProbe;
+        AuthMiddleware.aufruferProbe = (aufC, aufS) -> true;   // Rundgang C-3: eigene App
         int[] seen = new int[2];
         AuthMiddleware.relayProbe = (clientPort, serverPort) -> {
             seen[0] = clientPort;
@@ -98,6 +103,7 @@ public class HttpServerProxyProtocolTest {
                     new ByteArrayOutputStream(), loopback, false));
         } finally {
             AuthMiddleware.relayProbe = original;
+            AuthMiddleware.aufruferProbe = aufAlt;
         }
     }
 }

@@ -62,7 +62,7 @@
     function mb(bytes) {
         if (bytes == null) return '–';
         var m = bytes / (1024 * 1024);
-        return m >= 1024 ? (m / 1024).toFixed(2) + ' GB' : Math.round(m) + ' MB';
+        return m >= 1024 ? (m / 1024).toFixedL(2) + ' GB' : Math.round(m) + ' MB';
     }
 
     // ───────────── SIM ─────────────
@@ -83,7 +83,7 @@
                     + ' / ' + mb(s.volumenMb * 1024 * 1024)));
             }
             if (s.seitMs) {
-                b.appendChild(el('div', NOTIZ, t('p3.sim_seit', 'Gezählt seit') + ' ' + new Date(s.seitMs).toLocaleDateString()));
+                b.appendChild(el('div', NOTIZ, t('p3.sim_seit', 'Gezählt seit') + ' ' + (window.BYD && BYD.fmt ? BYD.fmt.date(s.seitMs) : new Date(s.seitMs).toLocaleDateString())));
             }
         }
         var vol = el('input', FELD);

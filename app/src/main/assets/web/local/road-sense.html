@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-i18n="app.road_sense_title">Straßenzustand – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest. Tabs grouping the RoadSense settings cards:
         General      — master enable + calibration mode
@@ -27,7 +27,7 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Blind-spot speed window: two narrow km/h fields on one row. .text-input is
            built for full-width fields (width:100% + min-width:200px), so a narrow
@@ -52,7 +52,7 @@
         .bs-speed-num::-webkit-inner-spin-button {
             -webkit-appearance: none; margin: 0;
         }
-        .bs-speed-unit { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+        .bs-speed-unit { color: var(--text-muted); font-size: 14px; white-space: nowrap; }
         .bs-speed-dash { color: var(--text-muted); }
         /* The live hint sits under the description. Give it its own top gap instead
            of a &nbsp; placeholder line, so an empty hint adds no dead height. */
@@ -89,7 +89,7 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="road_sense.page_title">Straßenzustand: Einstellungen</h1>
+                <h1 class="page-title" data-i18n="road_sense.page_title">Straßenzustand</h1>
             </header>
 
             <div class="page-body">
@@ -457,7 +457,7 @@
                             </div>
                         </div>
                         <div class="setting-row" style="padding:8px 0;">
-                            <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="road_sense.severity_minor">Klein</div></div>
+                            <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="road_sense.severity_minor">Klein</div></div>
                             <div class="setting-control">
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="rsSeverityMinor" onchange="RoadSenseSettings.toggleSeverity('minor')">
@@ -466,7 +466,7 @@
                             </div>
                         </div>
                         <div class="setting-row" style="padding:8px 0;">
-                            <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="road_sense.severity_moderate">Mittel</div></div>
+                            <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="road_sense.severity_moderate">Mittel</div></div>
                             <div class="setting-control">
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="rsSeverityModerate" onchange="RoadSenseSettings.toggleSeverity('moderate')">
@@ -475,7 +475,7 @@
                             </div>
                         </div>
                         <div class="setting-row" style="border-bottom:none;padding:8px 0;">
-                            <div class="setting-info"><div class="setting-name" style="font-size:13px;" data-i18n="road_sense.severity_severe">Schlimm</div></div>
+                            <div class="setting-info"><div class="setting-name" style="font-size:14px;" data-i18n="road_sense.severity_severe">Schlimm</div></div>
                             <div class="setting-control">
                                 <label class="toggle-switch">
                                     <input type="checkbox" id="rsSeveritySevere" onchange="RoadSenseSettings.toggleSeverity('severe')">
@@ -925,7 +925,7 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/road-sense.js?v=zugriff1"></script>
     <script>

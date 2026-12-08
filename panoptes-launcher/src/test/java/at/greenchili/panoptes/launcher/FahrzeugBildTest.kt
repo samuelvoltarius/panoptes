@@ -268,7 +268,7 @@ class FahrzeugBildTest {
         val s = main.substring(main.indexOf("private fun standbildLaden("), main.indexOf("private var standbild:"))
         assertTrue(s.indexOf("FahrzeugBild.holen(this, modell, FahrzeugStart.lack(farbe, ui.p), fertig)") in 1 until s.indexOf("client.fahrzeugBild(modell)"))
         assertTrue(s.contains("FahrzeugBild.fotoHolen(this, modell, fertig)") && s.contains("Namensnennung.lokal(this, it)"))
-        assertTrue(main.contains("if (eigenes || !layout.zeige3d || modell == null || !online) {"))
+        assertTrue(main.contains("if (eigenes || !layout.zeige3d || modell == null || !online || RendererWache.aus(renderTot)) {"))   // + D-2 (Rundgang 08.12.)
         assertTrue(main.contains("standbildLaden(ersatz as? ImageView, modell, s?.farbe)"))
         // Bitte → Installationsseite, in der Gerätesprache
         assertEquals(PanoptesSeite.DE, katalog.bitteUrl)

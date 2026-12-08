@@ -141,7 +141,7 @@
         var e = s.energy, parts = [];
         if (e.kwh != null) {
             // "≈" leads for the SoC-derived estimate: "≈−0.66 kWh", never "−≈0.66".
-            parts.push((e.source === 'soc' ? '≈' : '') + (e.kwh > 0 ? '+' : '−') + Math.abs(e.kwh).toFixed(2) + ' kWh');
+            parts.push((e.source === 'soc' ? '≈' : '') + (e.kwh > 0 ? '+' : '−') + Math.abs(e.kwh).toFixedL(2) + ' kWh');
         }
         // SoC only when the gauge itself moved (whole-percent on most trims): a
         // real BMS draw with a flat SoC must not print "−0.0% SoC" beside it.

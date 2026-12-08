@@ -59,13 +59,13 @@
         .bk-modal-bg { position:fixed; top:0;right:0;bottom:0;left:0; background:rgba(0,0,0,0.72); z-index:9000; display:flex; align-items:center; justify-content:center; padding:16px; }
         .bk-modal { background:#0e1218; color:#e8eef5; padding:24px; max-width:520px; width:100%; border-radius:14px; border:1px solid #232a35; box-shadow:0 24px 60px rgba(0,0,0,0.6); max-height:90vh; overflow:auto; }
         .bk-modal h2 { margin:0 0 6px; font-size:18px; font-weight:600; color:#fff; }
-        .bk-modal .bk-sub { color:#9aa6b3; font-size:12px; margin-bottom:14px; line-height:1.5; }
+        .bk-modal .bk-sub { color:#9aa6b3; font-size:14px; margin-bottom:14px; line-height:1.5; }
         .bk-warn { background:#1a1f28; border:1px solid #2a3340; border-radius:10px; padding:4px 14px; margin-bottom:6px; }
-        .bk-row { display:flex; gap:12px; align-items:flex-start; padding:12px 0; font-size:13px; line-height:1.5; }
+        .bk-row { display:flex; gap:12px; align-items:flex-start; padding:12px 0; font-size:14px; line-height:1.5; }
         .bk-row + .bk-row { border-top:1px solid #232a35; }
         .bk-row .bk-icon { font-size:18px; flex:none; line-height:1.2; }
         .bk-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-        .bk-btn { padding:10px 20px; border-radius:8px; font-weight:600; font-size:13px; border:0; cursor:pointer; font-family:inherit; }
+        .bk-btn { padding:10px 20px; border-radius:8px; font-weight:600; font-size:14px; border:0; cursor:pointer; font-family:inherit; }
         .bk-btn-cancel { background:transparent; color:#cdd6e0; }
         .bk-btn-cancel:hover { background:#1a1f28; }
         .bk-btn-primary { background:#3b82f6; color:#fff; }
@@ -86,7 +86,7 @@
                     width:5px; height:10px; border:solid var(--on-primary,#06130f);
                     border-width:0 2px 2px 0; transform:rotate(45deg); }
         .bk-opt input:focus + .bk-check { outline:2px solid var(--primary,#5FD6E6); outline-offset:2px; }
-        .bk-opt-text { font-size:13px; color:var(--text-secondary,#9aa6b3); line-height:1.4; }
+        .bk-opt-text { font-size:14px; color:var(--text-secondary,#9aa6b3); line-height:1.4; }
         .bk-opt-text b { color:var(--text-primary,#e8eef5); font-weight:600; display:block; margin-bottom:2px; }
         `;
         var s = document.createElement('style');

@@ -157,7 +157,7 @@ html[data-stil="launcher"]:not(#pn) .card, html[data-stil="launcher"]:not(#pn) .
 }
 /* Beschriftung wie Stufe BESCHRIFTUNG: Großbuchstaben, weit gesperrt, gedämpft, kräftig */
 html[data-stil="launcher"]:not(#pn) .card-title {
-    font-family: var(--family-sans); font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--on-surface-variant);
+    font-family: var(--family-sans); font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--on-surface-variant);
 }
 html[data-stil="launcher"]:not(#pn) .card-title svg { color: var(--primary); }
 
@@ -169,7 +169,7 @@ html[data-stil="launcher"]:not(#pn) .hc {
     box-shadow: var(--pn-glas-schatten), inset 0 1px 0 var(--pn-glas-licht);
 }
 html[data-stil="launcher"]:not(#pn) .hc h2 {
-    font-family: var(--family-sans); font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--on-surface-variant);
+    font-family: var(--family-sans); font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--on-surface-variant);
 }
 html[data-stil="launcher"]:not(#pn) .hc h2 .more { letter-spacing: 0; color: var(--primary); }
 html[data-stil="launcher"]:not(#pn) .c-hero {

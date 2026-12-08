@@ -31,7 +31,7 @@
 }
 .automations-section-actions > * + * { margin-left: 8px; }
 .automations-section-title {
-    font-size: 12px; font-weight: 600;
+    font-size: 14px; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--text-secondary);
     margin: 0;
@@ -48,7 +48,7 @@
 }
 .automations-sort-row > * + * { margin-left: 10px; }   /* flex gap ignored on Chrome-58 */
 .automations-sort-label {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
     white-space: nowrap;
 }
@@ -79,7 +79,7 @@
 .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
 .empty-state svg { width: 48px; height: 48px; margin-bottom: 16px; opacity: 0.4; }
 .empty-state p { font-size: 14px; margin-bottom: 6px; color: var(--text-secondary); }
-.empty-state .empty-state-hint { font-size: 13px; margin-bottom: 20px; color: var(--text-muted); }
+.empty-state .empty-state-hint { font-size: 14px; margin-bottom: 20px; color: var(--text-muted); }
 
 /* ===== STRING FIELD WITH WARNING (e.g. shell-command action) ===== */
 /* Wraps a string input + an amber caution box, matching the key-mapping shell
@@ -115,7 +115,7 @@
     padding: 8px 12px; border-radius: 10px;
     background: rgba(255, 179, 0, 0.10);
     border: 1px solid rgba(255, 179, 0, 0.35);
-    font-size: 12px; line-height: 1.45; color: var(--text-secondary);
+    font-size: 14px; line-height: 1.45; color: var(--text-secondary);
 }
 /* icon → text (flex gap ignored on Chrome-58, which butted the glyph against the copy). */
 .field-warning > * + * { margin-left: 8px; }
@@ -130,7 +130,7 @@
     padding: 8px 12px; border-radius: 10px; margin-top: 8px;
     background: rgba(59, 130, 246, 0.10);
     border: 1px solid rgba(59, 130, 246, 0.30);
-    font-size: 12px; line-height: 1.5; color: var(--text-secondary);
+    font-size: 14px; line-height: 1.5; color: var(--text-secondary);
 }
 /* icon → prose (flex gap ignored on Chrome-58). The icon-less variants of this box
    (zone hint, .cloud-warning) hold a bare text node, so this matches nothing there. */
@@ -141,19 +141,19 @@
 .field-help p { margin: 0 0 4px; }
 .field-help p:last-child { margin-bottom: 0; }
 .field-help code {
-    font-family: var(--font-mono, monospace); font-size: 11px;
+    font-family: var(--font-mono, monospace); font-size: 14px;
     padding: 0 3px; border-radius: 4px; background: rgba(127,127,127,0.18);
 }
 
 /* ===== ICON BUTTONS (automation-specific — no shared equivalent) ===== */
 .icon-btn {
     background: none; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 6px;
-    color: var(--text-secondary); cursor: pointer; font-size: 12px;
+    color: var(--text-secondary); cursor: pointer; font-size: 14px;
     display: inline-flex; align-items: center; justify-content: center;
-    width: 36px; height: 36px; flex-shrink: 0;
+    width: 48px; height: 48px; flex-shrink: 0;   /* Rundgang C-4: Tippfläche im Auto mindestens 48 px */
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.icon-btn svg { width: 16px; height: 16px; display: block; }
+.icon-btn svg { width: 20px; height: 20px; display: block; }
 .icon-btn:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--border-default); }
 .icon-btn.danger { color: var(--danger); }
 .icon-btn.danger:hover { border-color: var(--danger); background: rgba(239,68,68,0.08); color: var(--danger); }
@@ -221,7 +221,7 @@
     line-height: 1.2;
 }
 .form-grid .description {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-muted);
     line-height: 1.4;
     margin-top: 2px;
@@ -358,7 +358,7 @@
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
 }
 /* Ambient-colour swatch grid — matches the Vehicle Control page's colour picker
@@ -402,7 +402,7 @@
     margin-top: 8px;
     padding-top: 6px;
     border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-muted);
 }
 .description-tooltip .description-mqtt code {
@@ -495,7 +495,7 @@
 #automationList .status-text {
     display: inline-flex;
     align-items: center;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-secondary);
 }
 #automationList .status-text > * + * { margin-left: 8px; }
@@ -592,7 +592,7 @@
 }
 .nested-actions-label {
     font-weight: 600;
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 6px;
     color: var(--text-secondary);
 }
@@ -622,9 +622,9 @@
 .zone-new-form { display: flex; flex-wrap: wrap; margin-top: 6px; }
 .zone-new-form:empty { display: none; }
 .zone-field { display: flex; flex-direction: column; margin-right: 8px; margin-bottom: 6px; }
-.zone-field > span { font-size: 11px; opacity: 0.75; margin-bottom: 2px; }
+.zone-field > span { font-size: 14px; opacity: 0.75; margin-bottom: 2px; }
 .zone-field > .input { min-width: 120px; }
-.zone-error { flex-basis: 100%; color: #ff6b6b; font-size: 12px; min-height: 14px; }
+.zone-error { flex-basis: 100%; color: #ff6b6b; font-size: 14px; min-height: 14px; }
 .zone-picker .field-help { margin-top: 4px; }
 
 /* Per-attribute selectors of a chosen signal (side / area / seat / units …), used by both
@@ -662,7 +662,7 @@
        pattern used by some siblings here: --surface-2 is undefined in design-tokens.css,
        so those silently fall back to white-alpha and nearly vanish on the light theme. */
     background: var(--surface-container-high);
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.45;
 }
 .signal-hint:empty { display: none; }
@@ -686,7 +686,7 @@
 }
 /* 11px, not 10px: the page's smallest existing label is 12px, and this is read at
    arm's length in a car. */
-.signal-hint-mqtt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+.signal-hint-mqtt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
 .cond-mode-toggle {
     /* inline-flex + align-self:flex-start so the pill HUGS its 2-3 buttons instead of
        stretching to the full cell width (that stretch was the "elongated dark
@@ -702,7 +702,7 @@
     box-sizing: border-box;
 }
 .cond-mode-btn {
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.2;
     padding: 3px 8px;
     border: none;
@@ -745,7 +745,7 @@
     border-radius: 0 8px 8px 0;
     background: var(--warn-bg, rgba(224,160,48,0.12));
     color: var(--text-primary, #e8e8e8);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
@@ -776,7 +776,7 @@
     white-space: nowrap;
 }
 .group-card .group-card-meta {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #9aa);
     margin-top: 2px;
 }
@@ -798,7 +798,7 @@
 }
 .form-grid .name-row > .label {
     display: block;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #9aa);
     margin-bottom: 6px;
 }
@@ -814,7 +814,7 @@
 }
 .form-grid .name-section .row-label {
     display: block;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-secondary, #9aa);
     margin-bottom: 6px;
 }
@@ -833,3 +833,6 @@
 /* Same reason, on the live-signal hint's label→value pair (a flex row, so RTL
    reverses the order and a bare margin-right would land on the outer edge). */
 [dir="rtl"] .signal-hint-label { margin-right: 0; margin-left: 6px; }
+#automationList .wd-roh { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+#automationList .wd-roh summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; }
+#automationList .wd-roh .wd-zeile { opacity: .85; }

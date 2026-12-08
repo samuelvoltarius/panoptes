@@ -2247,6 +2247,10 @@
       "vorliebenSenden": {
         "title": "Laadvoorkeuren naar de routeplanner sturen",
         "help": "Zodat /ev/ in de browser je laadpassen en laadnetwerken uit de auto kent – alleen samen met ‘Status sturen’."
+      },
+      "faktorSenden": {
+        "title": "Verbruik leren en naar de routeplanner sturen",
+        "help": "Vergelijkt na elke rit je echte verbruik met het model van de routeplanner. Er gaat maar één waarde naar de planner: je verbruiksfactor. De ritten blijven in de auto. Heeft de verbinding met de routeplanner nodig."
       }
     },
     "community": {
@@ -2864,6 +2868,10 @@
     "vorliebenEinwilligung": {
       "title": "Laadvoorkeuren naar de routeplanner sturen?",
       "text": "Wat: je laadpassen (alleen welke, geen laadsessies), voorkeurs- en vermeden netwerken, omweg, ‘alleen open’, minimaal vermogen, stekkers, laadniveau bij aankomst, ‘laden tot’, planningswijze. Geen positie. Waarheen: byd.serveone.at (laadplanner), alleen in je account. Hoe lang: tot 24 uur in het werkgeheugen, nooit op schijf, niet gelogd. Waarvoor: /ev/ in de browser plant met de voorkeuren uit je auto. Uitzetten wist ze meteen op de server."
+    },
+    "faktorEinwilligung": {
+      "title": "Verbruiksfactor naar de routeplanner sturen?",
+      "text": "Wat: na elke rit één keer afstand in km, duur, buitentemperatuur en hoogtemeters – zonder plaats, zonder tijdstip, zonder VIN. De routeplanner berekent daaruit de modelwaarde en slaat niets op. Daarna alleen je uiteindelijke factor (een getal zoals 1,07) en het aantal ritten. Waarheen: byd.serveone.at (routeplanner), alleen in je account. Waarvoor: de planner berekent je routes met je echte verbruik. De ritten blijven in de auto. Je factor telt alleen mee in het gemiddelde van alle gebruikers als je dat apart in je account toestaat."
     },
     "ladekurveEinwilligung": {
       "title": "Laadcurve anoniem delen?",

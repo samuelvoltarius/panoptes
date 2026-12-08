@@ -173,7 +173,7 @@ class LauncherGestaltenTest {
         assertTrue("Dichtewechsel ohne Neustart", manifest.contains("|density|"))
         assertFalse(manifest.contains("android:debuggable=\"true\""))
         val leiste = lies("src/main/java/at/greenchili/panoptes/launcher/StatusLeiste.kt")
-        assertTrue("Kamera-Knopf bei 240 dpi nicht abgeschnitten", leiste.contains("setSingleLine(); ellipsize = null") && leiste.contains("ui.lp(-2, ui.dp(48), rechts = 8)"))
+        assertTrue("Kamera-Knopf bei 240 dpi nicht abgeschnitten", leiste.contains("setSingleLine(); ellipsize = null") && leiste.contains("ui.lp(-2, ui.tipp(48), rechts = 8)"))
         assertNotEquals(PanoptesStil.KONTRAST.onSurface, PanoptesStil.KONTRAST.background)
     }
 }

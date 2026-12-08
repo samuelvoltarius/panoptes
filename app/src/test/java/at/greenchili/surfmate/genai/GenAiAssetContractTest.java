@@ -121,7 +121,7 @@ public class GenAiAssetContractTest {
         assertTrue(html.contains("margin: 0 !important;"));
         assertTrue(html.contains(
                 "class=\"card ai-insight-card\""));
-        assertTrue(html.contains("core.js?v=pn6"));
+        assertTrue(html.contains("core.js?v=pn7"));
         assertTrue(html.contains("placeholder=\"Frag Panoptes …\""));
         assertTrue(html.contains("data-i18n-attr=\"placeholder:genai.input_placeholder\""));
         assertTrue(html.contains(
@@ -130,7 +130,7 @@ public class GenAiAssetContractTest {
                 "bottom: calc(90px + var(--safe-bottom, 0px))"));
         assertTrue(runtime.contains(
                 "Panoptes is the app name, not the user's name"));
-        assertTrue(html.contains("genai.js?v=13"));
+        assertTrue(html.contains("genai.js?v=14"));
         assertTrue(javascript.contains("BYD.utils.confirmDialog"));
     }
 

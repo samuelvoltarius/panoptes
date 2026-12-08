@@ -311,6 +311,18 @@ public class EinrichtungApiHandlerTest {
     }
 
     @Test
+    public void ersteHaftungSchaltetUpdateHinweisAbBestandNicht() throws Exception {
+        JSONObject an = new JSONObject().put("gelesen", true).put("version", Katalog.HINWEISE_VERSION);
+        // Frische Einrichtung: noch nie bestätigt → „Ladekosten“-Änderungshinweis gleich aus (Rundgang U-3)
+        Antwort neu = EinrichtungApiHandler.schritt(new JSONObject(), "haftung", an, FELDER, false, 1_800_000_000_000L);
+        assertEquals(Boolean.FALSE, neu.schreiben.get("laden").get("verlustHinweis"));
+        // Bestand (ältere Fassung schon bestätigt): Hinweis bleibt, wie er ist
+        JSONObject alt = new JSONObject().put("hinweise", new JSONObject().put("version", "alt"));
+        Antwort bestand = EinrichtungApiHandler.schritt(alt, "haftung", an, FELDER, false, 1_800_000_000_000L);
+        assertTrue(bestand.schreiben.get("laden") == null || !bestand.schreiben.get("laden").containsKey("verlustHinweis"));
+    }
+
+    @Test
     public void overdriveSchrittNurMitDaten() throws Exception {
         JSONObject s = sicht(new JSONObject());
         assertEquals("entfaellt", status(s, "extra_overdrive"));

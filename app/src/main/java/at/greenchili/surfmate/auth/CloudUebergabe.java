@@ -30,6 +30,8 @@ import javax.crypto.spec.SecretKeySpec;
  * abgelaufene zählen mit). Das Recht {@code cloud_uebergabe} gilt nur für genau diese ref bis zum Ablauf.
  */
 public final class CloudUebergabe {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("CloudUebergabe");
 
     public static final long GUELTIG_MS = 5 * 60_000L;
     static final int MAX_STUNDE_KOPPLUNG = 3;
@@ -296,7 +298,7 @@ public final class CloudUebergabe {
         for (String f : new String[]{"password", "controlPin", "username"}) {
             try {
                 if (j.has(f)) j.put(f, "");
-            } catch (JSONException ignored) { }
+            } catch (JSONException ignored) { logger.warn("CloudUebergabe.leeren: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
     }
 

@@ -124,14 +124,14 @@
             '.pn-es .r.blk{display:block}',
             '.pn-es .tx{flex:1;min-width:0;padding-right:12px}',
             '.pn-es .tx b{display:block;font-weight:600;color:var(--on-surface);font-size:14.5px}',
-            '.pn-es .tx small{display:block;color:var(--outline);font-size:12.5px;margin-top:2px}',
-            '.pn-es .tx .er{color:var(--status-error,#ff8a80);font-size:12.5px;margin-top:4px}',
-            '.pn-es .tx .ok{color:var(--sm-lime);font-size:12.5px;margin-top:4px}',
+            '.pn-es .tx small{display:block;color:var(--outline);font-size:14px;margin-top:2px}',
+            '.pn-es .tx .er{color:var(--status-error,#ff8a80);font-size:14px;margin-top:4px}',
+            '.pn-es .tx .ok{color:var(--sm-lime);font-size:14px;margin-top:4px}',
             '.pn-es .vl{display:flex;align-items:center;flex:none}',
             '.pn-es input[type=number],.pn-es input[type=text],.pn-es input[type=password],.pn-es select,.pn-es input[type=time]{background:rgba(255,255,255,.07);border:1px solid var(--sm-line);border-radius:10px;color:var(--on-surface);font:600 14px var(--family-body,sans-serif);padding:7px 8px}',
             '.pn-es input[type=number]{width:78px;text-align:right}',
             '.pn-es select option{color:#000}',
-            '.pn-es .un{margin-left:6px;color:var(--on-surface-variant);font-size:13px}',
+            '.pn-es .un{margin-left:6px;color:var(--on-surface-variant);font-size:14px}',
             '.pn-es .ro{color:var(--on-surface-variant);font:600 13.5px var(--family-body,sans-serif)}',
             '.pn-es .sw{position:relative;width:46px;height:28px;flex:none;display:inline-block}',
             '.pn-es .sw input{opacity:0;width:0;height:0;position:absolute}',
@@ -149,7 +149,7 @@
             '.pn-es .bt.lime{background:var(--sm-lime);color:#1d2a00;border-color:transparent}',
             '.pn-es .bt:disabled{opacity:.5;cursor:default}',
             '.pn-es .more{margin-top:10px}',
-            '.pn-es h3{font-family:var(--family-display,sans-serif);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--outline);margin:16px 0 4px}'
+            '.pn-es h3{font-family:var(--family-display,sans-serif);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--outline);margin:16px 0 4px}'
         ].join('\n');
         document.head.appendChild(s);
     }

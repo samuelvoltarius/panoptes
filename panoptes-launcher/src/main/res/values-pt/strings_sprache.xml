@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.3 (Rang 7) „Was kann ich sagen?“ und Assistent-Knopf (SprachHilfe.kt, SprachKnopf.kt) -->
+<resources>
+    <string name="sh_titel">O que posso dizer?</string>
+    <string name="sh_laedt">Carregando …</string>
+    <string name="sh_noch_nicht_kurz">ainda não</string>
+    <string name="sh_sprache_beschr" formatted="true">Idioma: %1$s</string>
+    <string name="sh_schliessen">Fechar</string>
+    <string name="sh_fehlt">O Panoptes não está respondendo. Os comandos de voz precisam do Panoptes.</string>
+    <string name="sh_aus">Os comandos de voz estão desligados. Ligue-os no Panoptes, em Compartilhamento de dados.</string>
+    <string name="sh_noch_nicht">O reconhecimento de voz ainda não funciona neste idioma (só alemão e inglês). Tocar em uma frase funciona.</string>
+    <string name="sh_kein_modell">O modelo de voz está faltando. Você pode carregá-lo no Panoptes, em Compartilhamento de dados.</string>
+    <string name="sh_bereit">Pronto: toque no microfone ou em uma frase.</string>
+    <string name="sh_weck" formatted="true">Ou diga “%1$s”.</string>
+    <string name="sh_panoptes_oeffnen">Abrir no Panoptes</string>
+    <string name="sh_jetzt">Fale agora</string>
+    <string name="sh_suche">Pesquisar comandos</string>
+    <string name="sh_alle">Todos</string>
+    <string name="sh_k_klima">Climatização</string>
+    <string name="sh_k_navigation">Navegação</string>
+    <string name="sh_k_medien">Mídia</string>
+    <string name="sh_k_allgemein">Geral</string>
+    <string name="sh_probieren">Experimente</string>
+    <string name="sh_tipp_ausfuehren">Toque em uma frase para executá-la, como se você a falasse. A climatização sempre pergunta antes.</string>
+    <string name="sh_keine">Nada encontrado.</string>
+    <string name="sh_sag">Diga, por exemplo:</string>
+    <string name="sh_ausfuehren_beschr" formatted="true">Executar “%1$s”</string>
+    <string name="sh_nie">Nunca por voz: buzina, setas, faróis e alarme.</string>
+    <string name="sh_b_lesen">Somente leitura</string>
+    <string name="sh_b_rueckfrage">Pergunta antes</string>
+    <string name="sh_b_vorschau">Abre uma prévia</string>
+    <string name="sh_b_medien">Controla a música</string>
+    <string name="sh_knopf_beschr">Falar (comandos de voz)</string>
+    <string name="sh_knopf_zeigen">Mostrar botão de falar</string>
+    <string name="sh_t_klima_an">Climatização ligada</string>
+    <string name="sh_e_klima_an">Liga a climatização. O Panoptes pergunta antes “Sim/Não”.</string>
+    <string name="sh_t_klima_aus">Climatização desligada</string>
+    <string name="sh_e_klima_aus">Desliga a climatização, depois de perguntar.</string>
+    <string name="sh_t_waermer">Mais quente</string>
+    <string name="sh_e_waermer">Um nível de climatização mais quente – nunca uma temperatura inventada. Pergunta antes.</string>
+    <string name="sh_t_kaelter">Mais fresco</string>
+    <string name="sh_e_kaelter">Um nível de climatização mais fresco. Pergunta antes.</string>
+    <string name="sh_t_navi_heim">Navegar para casa</string>
+    <string name="sh_e_navi_heim">Mostra a rota para a sua casa salva. A orientação só começa quando você toca em Iniciar.</string>
+    <string name="sh_t_musik_weiter">Próxima música</string>
+    <string name="sh_e_musik_weiter">Pula para a próxima música que está tocando.</string>
+    <string name="sh_t_musik_zurueck">Música anterior</string>
+    <string name="sh_e_musik_zurueck">Volta para a música anterior.</string>
+    <string name="sh_t_musik_pause">Pausar música</string>
+    <string name="sh_e_musik_pause">Pausa a música que está tocando.</string>
+    <string name="sh_t_wo_bin_ich">Onde estou?</string>
+    <string name="sh_e_wo_bin_ich">Diz o nome do lugar, se ele já for conhecido offline. Só lê.</string>
+    <string name="sh_t_reichweite">Autonomia</string>
+    <string name="sh_e_reichweite">Diz a autonomia elétrica em km. Só lê.</string>
+</resources>

@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest for Trips. Tabs apply to the LIST VIEW only;
       the DETAIL VIEW (#tripDetailView) is a sequential drill-in and
@@ -30,7 +30,7 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* ===== OLD WEBVIEW COMPAT (Chrome <88, Android 7.x) ===== */
         /* backdrop-filter needs -webkit- prefix on old Chrome */
@@ -81,7 +81,7 @@
             transition: width 0.3s;
         }
         .storage-usage-text {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
@@ -144,7 +144,7 @@
             font-weight: 700;
             color: var(--text-primary);
         }
-        .score-max { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+        .score-max { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
         .score-hero-label {
             font-size: 14px;
             font-weight: 600;
@@ -190,7 +190,7 @@
         .score-tier-pill {
             padding: 3px 10px;
             border-radius: var(--radius-full);
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
             opacity: 0.5;
         }
@@ -200,13 +200,13 @@
         .score-tier-pill.t-average { background: rgba(245,158,11,0.15); color: var(--warning); }
         .score-tier-pill.t-poor { background: rgba(239,68,68,0.15); color: var(--danger); }
         .score-hero-tooltip-desc {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
             line-height: 1.5;
             margin-bottom: 8px;
         }
         .score-hero-tooltip-tip {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--brand-primary);
             line-height: 1.4;
             padding-top: 8px;
@@ -245,7 +245,7 @@
             line-height: 1;
         }
         .range-hero-unit { font-size: 18px; color: var(--text-muted); }
-        .range-hero-confidence { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+        .range-hero-confidence { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
         .range-hero-comparison {
             display: flex;
             align-items: center;
@@ -255,7 +255,7 @@
             border-radius: var(--radius-sm);
             width: 100%;
         }
-        .range-hero-builtin-label { font-size: 12px; color: var(--text-muted); }
+        .range-hero-builtin-label { font-size: 14px; color: var(--text-muted); }
         .range-hero-builtin-value {
             font-family: 'JetBrains Mono', monospace;
             font-size: 16px;
@@ -263,7 +263,7 @@
             color: var(--text-secondary);
         }
         .range-hero-delta {
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             padding: 2px 8px;
             border-radius: var(--radius-full);
@@ -274,7 +274,7 @@
             text-align: center;
             padding: 20px 10px;
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 14px;
         }
         .range-hero-no-data svg { width: 32px; height: 32px; opacity: 0.5; margin-bottom: 8px; display: block; margin-left: auto; margin-right: auto; }
 
@@ -307,19 +307,19 @@
             justify-content: space-between;
             align-items: center;
             padding: 6px 0;
-            font-size: 13px;
+            font-size: 14px;
             border-bottom: 1px solid var(--border-subtle);
         }
         .range-tooltip-row:last-child { border-bottom: none; }
-        .range-tooltip-label { color: var(--text-muted); font-size: 12px; }
-        .range-tooltip-value { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--text-primary); font-size: 12px; }
+        .range-tooltip-label { color: var(--text-muted); font-size: 14px; }
+        .range-tooltip-value { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--text-primary); font-size: 14px; }
         .range-tooltip-conditions {
             margin-top: 10px;
             padding-top: 8px;
             border-top: 1px solid var(--border-subtle);
         }
         .range-tooltip-conditions-label {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-bottom: 6px;
         }
@@ -332,11 +332,11 @@
         .range-tooltip-pill {
             padding: 3px 8px;
             border-radius: var(--radius-full);
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
         }
         .range-tooltip-samples {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--brand-secondary);
             line-height: 1.4;
         }
@@ -347,7 +347,7 @@
             gap: 4px;
             padding: 4px 12px;
             border-radius: var(--radius-full);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             margin-top: 8px;
         }
@@ -361,7 +361,7 @@
             gap: 4px;
             padding: 4px 12px;
             border-radius: var(--radius-full);
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
             background: rgba(245,158,11,0.12);
             color: var(--warning);
@@ -428,7 +428,7 @@
         }
         .radar-tooltip.visible { opacity: 1; }
         .radar-tooltip-title {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--brand-primary);
             margin-bottom: 4px;
@@ -440,13 +440,13 @@
             color: var(--text-primary);
         }
         .radar-tooltip-desc {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 6px;
             line-height: 1.4;
         }
         .radar-tooltip-tip {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--brand-primary);
             margin-top: 6px;
             padding-top: 6px;
@@ -475,7 +475,7 @@
             color: var(--text-primary);
             line-height: 1;
         }
-        .summary-stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+        .summary-stat-label { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 
         /* ===== DATE PICKER — Calendar Toggle (events-style) ===== */
         .trips-top-bar {
@@ -494,7 +494,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
@@ -524,7 +524,7 @@
         .filter-tab {
             flex: 0 0 auto;
             padding: 8px 14px;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-muted);
             background: var(--bg-surface);
@@ -608,7 +608,7 @@
         }
         .calendar-weekday {
             text-align: center;
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             padding: 4px 0;
             font-weight: 600;
@@ -621,7 +621,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 14px;
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: all 0.15s;
@@ -665,7 +665,7 @@
                 gap: 8px;
             }
             .detail-stat-value { font-size: 16px; }
-            .detail-stat-label { font-size: 10px; }
+            .detail-stat-label { font-size: 14px; }
 
             /* Compact timeline slider */
             .timeline-slider-card { padding: 12px 14px; }
@@ -689,7 +689,7 @@
                 gap: 10px;
             }
             .trip-card { padding: 14px; }
-            .trip-capsule { font-size: 10px; }
+            .trip-capsule { font-size: 14px; }
         }
 
         /* Touch scrolling — allow horizontal scrub on charts, vertical scroll on page */
@@ -709,7 +709,7 @@
 
         /* ===== SOTA SQUARE TRIP CARDS ===== */
         .day-header {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-secondary);
             padding: 12px 0 8px;
@@ -744,7 +744,7 @@
             display: flex; align-items: center;
             margin-top: 8px; padding-top: 6px;
             border-top: 1px dashed var(--border-subtle);
-            font-size: 11px; line-height: 1.3; color: var(--text-secondary, #9aa4b2);
+            font-size: 14px; line-height: 1.3; color: var(--text-secondary, #9aa4b2);
             text-decoration: none; overflow: hidden;
         }
         .trip-park-gap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 6px; }
@@ -801,7 +801,7 @@
         }
         .trip-score-badge.recovered svg { width: 18px; height: 18px; }
         .trip-recovered-tag {
-            font-size: 9px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -820,7 +820,7 @@
             gap: 10px;
             margin: 12px 0;
             padding: 12px 14px;
-            font-size: 12px;
+            font-size: 14px;
             line-height: 1.5;
             color: var(--text-secondary);
             background: rgba(148,163,184,0.10);
@@ -844,7 +844,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-secondary);
         }
         .trip-capsule svg {
@@ -920,7 +920,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
@@ -948,7 +948,7 @@
             font-weight: 700;
             color: var(--text-primary);
         }
-        .detail-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .detail-stat-label { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
 
         /* ===== MAP with route + interactive marker ===== */
         .map-card {
@@ -969,7 +969,7 @@
             display: flex;
             gap: 16px;
             padding: 10px 20px;
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             border-top: 1px solid var(--border-subtle);
         }
@@ -1004,7 +1004,7 @@
             flex-wrap: wrap;
         }
         .timeline-slider-stat {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         .timeline-slider-stat .tval {
@@ -1061,7 +1061,7 @@
         .timeline-slider-labels {
             display: flex;
             justify-content: space-between;
-            font-size: 10px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 4px;
         }
@@ -1103,7 +1103,7 @@
         }
         .score-label {
             flex: 1;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
         }
@@ -1143,12 +1143,12 @@
             padding: 8px 44px 0;
         }
         .score-detail-text {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
             line-height: 1.5;
         }
         .score-detail-tip {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--brand-primary);
             margin-top: 4px;
         }
@@ -1175,7 +1175,7 @@
             display: flex;
             gap: 16px;
             margin-top: 10px;
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             flex-wrap: wrap;
         }
@@ -1194,7 +1194,7 @@
             padding: 6px 12px;
             background: var(--bg-elevated);
             border-radius: var(--radius-full);
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         .speed-hist-stat .shval {
@@ -1216,7 +1216,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px 0;
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-secondary);
         }
         .moment-item + .moment-item { border-top: 1px solid var(--border-subtle); }
@@ -1251,7 +1251,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            font-size: 13px;
+            font-size: 14px;
         }
         .route-comparison-item + .route-comparison-item { border-top: 1px solid var(--border-subtle); }
         .route-comparison-date { color: var(--text-muted); }
@@ -1261,7 +1261,7 @@
             color: var(--text-primary);
         }
         .route-comparison-delta {
-            font-size: 11px;
+            font-size: 14px;
             font-weight: 600;
             padding: 2px 6px;
             border-radius: var(--radius-full);
@@ -1271,11 +1271,11 @@
 
         /* Trip Breakdown */
         .breakdown-bar { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-        .breakdown-bar-label { width:80px; font-size:12px; color:var(--text-secondary); flex-shrink:0; }
+        .breakdown-bar-label { width:80px; font-size:14px; color:var(--text-secondary); flex-shrink:0; }
         .breakdown-bar-track { flex:1; height:20px; background:var(--bg-elevated); border-radius:10px; overflow:hidden; position:relative; }
         .breakdown-bar-fill { height:100%; border-radius:10px; transition:width 0.5s ease; }
-        .breakdown-bar-value { width:40px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--text-primary); text-align:right; }
-        .breakdown-stat { display:flex; justify-content:space-between; padding:6px 0; font-size:13px; border-bottom:1px solid var(--border-subtle); }
+        .breakdown-bar-value { width:40px; font-size:14px; font-family:'JetBrains Mono',monospace; color:var(--text-primary); text-align:right; }
+        .breakdown-stat { display:flex; justify-content:space-between; padding:6px 0; font-size:14px; border-bottom:1px solid var(--border-subtle); }
         .breakdown-stat:last-child { border-bottom:none; }
         .breakdown-stat-label { color:var(--text-secondary); }
         .breakdown-stat-value { font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--text-primary); }
@@ -1309,7 +1309,7 @@
         }
         .empty-state svg { width: 64px; height: 64px; color: var(--text-muted); opacity: 0.4; margin-bottom: 16px; }
         .empty-title { font-size: 16px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
-        .empty-text { font-size: 13px; color: var(--text-muted); }
+        .empty-text { font-size: 14px; color: var(--text-muted); }
 
         .detail-delete-btn {
             display: flex;
@@ -1411,7 +1411,7 @@
                                 <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;line-height:1;">
                                     <span style="font-size:20px;margin-bottom:2px;">⚡</span>
                                     <span id="rangeCircleValue" style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--text-primary);">--</span>
-                                    <span id="rangeCircleUnit" style="font-size:12px;color:var(--text-muted);margin-top:2px;">km</span>
+                                    <span id="rangeCircleUnit" style="font-size:14px;color:var(--text-muted);margin-top:2px;">km</span>
                                 </div>
                             </div>
                             <div id="rangeDeltaCapsule" class="range-delta-capsule neutral" style="display:none;"></div>
@@ -1429,7 +1429,7 @@
                             <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:12px;width:100%;">
                                 <span style="font-size:18px;">💰</span>
                                 <span id="kostenTitel" style="flex:1;">—</span>
-                                <select id="kostenZeitraum" class="text-input" style="width:auto;padding:4px 8px;font-size:13px;" onchange="TRIPS.kostenZeitraumSetzen(this.value)">
+                                <select id="kostenZeitraum" class="text-input" style="width:auto;padding:4px 8px;font-size:14px;" onchange="TRIPS.kostenZeitraumSetzen(this.value)">
                                     <option value="monat" data-i18n="trip.kosten.monat">Dieser Monat</option>
                                     <option value="30t" data-i18n="trip.kosten.30t">Letzte 30 Tage</option>
                                     <option value="jahr" data-i18n="trip.kosten.jahr">Dieses Jahr</option>
@@ -1438,8 +1438,8 @@
                             </div>
                             <div id="kostenWert" style="font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;color:var(--text-primary);line-height:1.1;">--</div>
                             <div id="kostenKwh" style="font-size:15px;color:var(--text-secondary);margin-top:4px;">--</div>
-                            <div id="kostenBasis" style="font-size:12px;color:var(--text-muted);margin-top:8px;"></div>
-                            <div id="kostenOhnePreis" style="display:none;font-size:13px;margin-top:8px;color:var(--warning);"></div>
+                            <div id="kostenBasis" style="font-size:14px;color:var(--text-muted);margin-top:8px;"></div>
+                            <div id="kostenOhnePreis" style="display:none;font-size:14px;margin-top:8px;color:var(--warning);"></div>
                         </div>
                     </div>
 
@@ -1656,7 +1656,7 @@
                                     <div class="setting-desc" data-i18n="trip.settings.tank_capacity_help">Größe des Tanks. Damit wird aus der %-Angabe des Autos der Verbrauch in Litern berechnet.</div>
                                 </div>
                                 <div class="setting-control" style="display:flex;gap:8px;align-items:center;">
-                                    <input type="number" id="tankCapacityInput" placeholder="0.0" step="0.1" min="0" onchange="TRIPS.showApplyNeeded()" style="width:80px;padding:8px 10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;font-family:'JetBrains Mono',monospace;">
+                                    <input type="number" id="tankCapacityInput" placeholder="0.0" step="0.1" min="0" onchange="TRIPS.showApplyNeeded()" style="width:80px;padding:8px 10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;">
                                     <div class="btn-group">
                                         <button class="btn-toggle active" id="fuelUnitL" onclick="TRIPS.setFuelUnit('L')" data-i18n="trip.settings.fuel_unit_l">L</button>
                                         <button class="btn-toggle" id="fuelUnitGal" onclick="TRIPS.setFuelUnit('gal')" data-i18n="trip.settings.fuel_unit_gal">gal</button>
@@ -1669,8 +1669,8 @@
                                     <div class="setting-desc" data-i18n="trip.settings.fuel_price_help">Preis pro Liter (oder Gallone), damit die Spritkosten berechnet werden können</div>
                                 </div>
                                 <div class="setting-control" style="display:flex;gap:8px;align-items:center;">
-                                    <input type="number" id="fuelPriceInput" placeholder="0.00" step="0.01" min="0" onchange="TRIPS.showApplyNeeded()" style="width:80px;padding:8px 10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;font-family:'JetBrains Mono',monospace;">
-                                    <span id="fuelPriceUnitLabel" style="font-size:11px;color:var(--text-muted);">/L</span>
+                                    <input type="number" id="fuelPriceInput" placeholder="0.00" step="0.01" min="0" onchange="TRIPS.showApplyNeeded()" style="width:80px;padding:8px 10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:var(--text-primary);font-size:14px;font-family:'JetBrains Mono',monospace;">
+                                    <span id="fuelPriceUnitLabel" style="font-size:14px;color:var(--text-muted);">/L</span>
                                 </div>
                             </div>
                             <!-- Distance Unit -->
@@ -1887,7 +1887,7 @@
                     <!-- Summary Header -->
                     <div class="detail-summary" id="detailSummary">
                         <div style="font-size:18px;font-weight:600;color:var(--text-primary);" id="detailTitle">--</div>
-                        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;" id="detailSubtitle">--</div>
+                        <div style="font-size:14px;color:var(--text-muted);margin-top:4px;" id="detailSubtitle">--</div>
                         <div class="detail-summary-grid">
                             <div class="detail-stat"><div class="detail-stat-value" id="detailDistance">--</div><div class="detail-stat-label" id="detailDistanceLabel">km</div></div>
                             <div class="detail-stat"><div class="detail-stat-value" id="detailDuration">--</div><div class="detail-stat-label" data-i18n="trip.detail.duration">Dauer</div></div>
@@ -1926,7 +1926,7 @@
                             <span id="detailRecoveredNote" data-i18n="trip.recovered.detail_note">Aus gespeicherten Daten zurückgeholt. Strecke, Tempo und Höhe wurden aus dem GPS neu aufgebaut. Akku, Energie, Kosten und Punkte für den Fahrstil wurden bei dieser Fahrt nie gespeichert.</span>
                             <!-- Shown only when the trip has telemetry but no
                                  driving scores: POST /api/trips/{id}/rescore -->
-                            <button type="button" class="btn btn-secondary" id="detailRescoreBtn" onclick="TRIPS.rescoreCurrentTrip()" style="display:none;align-self:flex-start;font-size:12px;padding:6px 12px;" data-i18n="trip.partial.rescore_button">Punkte für den Fahrstil berechnen</button>
+                            <button type="button" class="btn btn-secondary" id="detailRescoreBtn" onclick="TRIPS.rescoreCurrentTrip()" style="display:none;align-self:flex-start;font-size:14px;padding:6px 12px;" data-i18n="trip.partial.rescore_button">Punkte für den Fahrstil berechnen</button>
                         </div>
                     </div>
 
@@ -1975,7 +1975,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--brand-primary)"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                             <span data-i18n="trip.timeline.speed_pedal_title">Tempo und Pedale im Verlauf</span>
                         </div>
-                        <div style="display:flex;gap:12px;margin-bottom:8px;font-size:11px;color:var(--text-muted);">
+                        <div style="display:flex;gap:12px;margin-bottom:8px;font-size:14px;color:var(--text-muted);">
                             <span style="display:flex;align-items:center;gap:4px;"><span style="width:12px;height:3px;background:var(--brand-primary);border-radius:2px;display:inline-block;"></span> <span data-i18n="trip.timeline.legend_speed">Tempo</span></span>
                             <span style="display:flex;align-items:center;gap:4px;"><span style="width:12px;height:8px;background:rgba(14,165,233,0.3);border-radius:2px;display:inline-block;"></span> <span data-i18n="trip.timeline.legend_accel">Gas</span></span>
                             <span style="display:flex;align-items:center;gap:4px;"><span style="width:12px;height:8px;background:rgba(239,68,68,0.3);border-radius:2px;display:inline-block;"></span> <span data-i18n="trip.timeline.legend_brake">Bremse</span></span>
@@ -1985,9 +1985,9 @@
                             <canvas id="timelineChart"></canvas>
                         </div>
                         <div style="display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid var(--border-subtle);margin-top:10px;">
-                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--text-primary);" id="tlAccelPct">--%</span><div style="font-size:10px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.accelerating">Beschleunigen</div></div>
-                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--accent);" id="tlCoastPct">--%</span><div style="font-size:10px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.coasting">Rollen</div></div>
-                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--danger);" id="tlBrakePct">--%</span><div style="font-size:10px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.braking">Bremsen</div></div>
+                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--text-primary);" id="tlAccelPct">--%</span><div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.accelerating">Beschleunigen</div></div>
+                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--accent);" id="tlCoastPct">--%</span><div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.coasting">Rollen</div></div>
+                            <div style="text-align:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--danger);" id="tlBrakePct">--%</span><div style="font-size:14px;color:var(--text-muted);margin-top:2px;" data-i18n="trip.timeline.braking">Bremsen</div></div>
                         </div>
                     </div>
 
@@ -2026,7 +2026,7 @@
                         <div id="routeComparisonContent"></div>
                         <div id="routeMapOverlay" style="display:none;margin-top:12px;">
                             <div id="routeCompareMap" style="height:300px;border-radius:12px;overflow:hidden;"></div>
-                            <div id="routeMapLegend" style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--text-muted);"></div>
+                            <div id="routeMapLegend" style="display:flex;gap:12px;margin-top:8px;font-size:14px;color:var(--text-muted);"></div>
                         </div>
                     </div>
 
@@ -2037,7 +2037,7 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--brand-primary)"><polygon points="12 2 22 8.5 19 20 5 20 2 8.5"/></svg>
                                 <span data-i18n="trip.scores.breakdown_title">Dein Fahrstil im Detail</span>
                             </div>
-                            <span style="font-size:11px; color:var(--brand-primary); cursor:pointer;" data-i18n="trip.scores.tap_for_coaching">Tippe auf eine Zeile für einen Tipp 💡</span>
+                            <span style="font-size:14px; color:var(--brand-primary); cursor:pointer;" data-i18n="trip.scores.tap_for_coaching">Tippe auf eine Zeile für einen Tipp 💡</span>
                         </div>
                         <div id="scoreBreakdown">
                             <div class="score-row" onclick="TRIPS.toggleScoreDetail(this)">
@@ -2139,13 +2139,13 @@
     <script src="../shared/panoptes-map.js?v=13"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/storage-budget.js?v=8"></script>
-    <script src="../shared/ersparnis.js?v=2"></script>
-    <script src="../shared/fahrt-clips.js?v=1"></script>
-    <script src="../shared/trips.js?v=panoptes11"></script>
-    <script src="../shared/fahrt-statistik.js?v=4"></script>
+    <script src="../shared/ersparnis.js?v=3"></script>
+    <script src="../shared/fahrt-clips.js?v=2"></script>
+    <script src="../shared/trips.js?v=panoptes12"></script>
+    <script src="../shared/fahrt-statistik.js?v=5"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

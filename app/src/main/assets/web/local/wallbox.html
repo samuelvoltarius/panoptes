@@ -10,20 +10,20 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <meta name="robots" content="noindex">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .wb { padding: 0 28px 60px; max-width: 760px; box-sizing: border-box; }
         .tc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-        .tc h2 { font-family: var(--family-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
-        .tc p, .tc label, .hint { color: var(--on-surface-variant); font-size: 13.5px; }
+        .tc h2 { font-family: var(--family-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
+        .tc p, .tc label, .hint { color: var(--on-surface-variant); font-size: 14px; }
         .tc label { display: block; margin: 12px 0 4px; }
         [hidden] { display: none !important; }
         .tc input[type=text], .tc input[type=password], .tc input[type=number], .tc input[type=time], .tc input[type=datetime-local], .tc select, .tc textarea {
             width: 100%; box-sizing: border-box; background: rgba(255,255,255,.06); color: var(--on-surface); border: 1px solid var(--sm-line);
             border-radius: 10px; padding: 10px 12px; font: 14px var(--family-body, sans-serif); }
-        .tc textarea { min-height: 120px; font-family: monospace; font-size: 12.5px; }
+        .tc textarea { min-height: 120px; font-family: monospace; font-size: 14px; }
         .tc input.kurz { width: 110px; display: inline-block; }
         .reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
         .tbtn { border: 1px solid var(--sm-line); background: rgba(255,255,255,.075); color: var(--on-surface); border-radius: 12px;
@@ -34,21 +34,21 @@
         .lp { border-top: 1px solid var(--sm-line); padding-top: 14px; margin-top: 14px; }
         .lp h3 { margin: 0 0 4px; font: 700 17px var(--family-display); color: var(--on-surface); }
         .werte { color: var(--on-surface); font-size: 14px; }
-        .warn { color: var(--status-warning); font-size: 13.5px; margin: 8px 0 0; }
-        .log { font-size: 12.5px; color: var(--on-surface-variant); margin: 0; padding-left: 18px; }
+        .warn { color: var(--status-warning); font-size: 14px; margin: 8px 0 0; }
+        .log { font-size: 14px; color: var(--on-surface-variant); margin: 0; padding-left: 18px; }
         #dlg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; /* Chrome 83: inset erst ab 87 */ inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 50; }
         #dlg .box { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 22px; max-width: 420px; margin: 16px; }
         #dlg .box p { color: var(--on-surface); font-size: 16px; margin: 0 0 16px; }
         .feld2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
         details.erweitert { margin-top: 14px; }
-        details.erweitert summary { cursor: pointer; color: var(--sm-aqua); font-weight: 600; font-size: 13.5px; }
+        details.erweitert summary { cursor: pointer; color: var(--sm-aqua); font-weight: 600; font-size: 14px; }
         .aw { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 4px; }
         .aw button { text-align: left; border: 1px solid var(--sm-line); background: rgba(255,255,255,.05); color: var(--on-surface);
                      border-radius: 14px; padding: 12px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; min-height: 64px; }
-        .aw button small { display: block; font-weight: 400; font-size: 12px; color: var(--on-surface-variant); margin-top: 4px; }
+        .aw button small { display: block; font-weight: 400; font-size: 14px; color: var(--on-surface-variant); margin-top: 4px; }
         .aw button.an { outline: 2px solid var(--sm-lime); }
         .aw .cloud { color: var(--status-warning); }
-        .schritt { font: 700 12px var(--family-display); letter-spacing: .06em; text-transform: uppercase; color: var(--sm-aqua); margin: 18px 0 2px; }
+        .schritt { font: 700 14px var(--family-display); letter-spacing: .06em; text-transform: uppercase; color: var(--sm-aqua); margin: 18px 0 2px; }
         @media (max-width: 720px) { .wb { padding: 0 16px 24px; } .feld2 { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -259,7 +259,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
 <script>
 (function () {
@@ -706,7 +706,7 @@
             if (lp.stromA != null) werte.push(t('wallbox.current', 'Ladestrom') + ': ' + lp.stromA + ' A');
             if (lp.fahrzeug) werte.push(lp.fahrzeug + (lp.fahrzeugSoc != null ? ' ' + lp.fahrzeugSoc + ' %' : ''));
             if (lp.plan) werte.push(t('wallbox.plan', 'Ladeplan') + ': ' + (lp.plan.art === 'ziel_bis'
-                ? lp.plan.soc + ' % ' + t('wallbox.plan_until', 'bis') + ' ' + new Date(lp.plan.zeit).toLocaleString()
+                ? lp.plan.soc + ' % ' + t('wallbox.plan_until', 'bis') + ' ' + (window.BYD && BYD.fmt ? BYD.fmt.dateTime(lp.plan.zeit) : new Date(lp.plan.zeit).toLocaleString())
                 : t('wallbox.start_at', 'Start um') + ' ' + lp.plan.zeit));
             html += '<div class="lp" data-id="' + esc(lp.id) + '"><h3>' + esc(lp.titel) + '</h3><div class="werte">' + werte.map(esc).join(' · ') + '</div>';
             if (lp.weg) html += '<p class="hint">' + esc(t('wallbox.weg_' + lp.weg.art, WEG_TEXT[lp.weg.art] || lp.weg.art)) + '</p>';
@@ -770,7 +770,7 @@
     function ladeLog() {
         return api('GET', '/api/wallbox/protokoll').then(function (d) {
             $('log').innerHTML = (d.eintraege || []).slice(0, 15).map(function (e) {
-                return '<li>' + esc(new Date(e.zeit).toLocaleString()) + ' – ' + esc(e.ladepunkt) + ' ' + esc(e.aktion) + ' '
+                return '<li>' + esc((window.BYD && BYD.fmt ? BYD.fmt.dateTime(e.zeit) : new Date(e.zeit).toLocaleString())) + ' – ' + esc(e.ladepunkt) + ' ' + esc(e.aktion) + ' '
                     + esc(typeof e.wert === 'object' && e.wert ? JSON.stringify(e.wert) : e.wert) + ' → ' + esc(e.ergebnis) + '</li>';
             }).join('');
         });

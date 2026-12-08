@@ -10,33 +10,33 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <meta name="robots" content="noindex">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/kartenquelle.js?v=6"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/kartenquelle.js?v=7"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .or { padding: 0 28px 60px; max-width: 980px; box-sizing: border-box; }
         .tc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-        .tc h2 { font-family: var(--family-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
-        .tc p, .hint { color: var(--on-surface-variant); font-size: 13.5px; }
+        .tc h2 { font-family: var(--family-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); margin: 0 0 6px; }
+        .tc p, .hint { color: var(--on-surface-variant); font-size: 14px; }
         #orMap { height: 340px; border-radius: 14px; overflow: hidden; position: relative; z-index: 0; background: #0b2236; }
         .liste { list-style: none; margin: 0; padding: 0; }
         .liste li { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--sm-line); cursor: pointer; }
         .liste li:last-child { border-bottom: 0; }
         .liste li.aktiv b { color: var(--sm-aqua); }
         .liste .grow { flex: 1; min-width: 0; }
-        .liste small { display: block; color: var(--on-surface-variant); font-size: 12.5px; margin-top: 2px; }
-        .chip { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; margin: 4px 4px 0 0;
+        .liste small { display: block; color: var(--on-surface-variant); font-size: 14px; margin-top: 2px; }
+        .chip { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 14px; font-weight: 600; margin: 4px 4px 0 0;
                 border: 1px solid var(--sm-line); color: var(--on-surface); }
         .chip.privat { border-color: #a78bfa; color: #a78bfa; } .chip.ruhezone { border-color: #10b981; color: #10b981; }
         .chip.tarif { border-color: #f59e0b; color: #f59e0b; } .chip.zuhause { border-color: var(--sm-aqua); color: var(--sm-aqua); }
         .chip.favorit { border-color: #f472b6; color: #f472b6; }
-        .tc label.fl { display: block; margin: 12px 0 4px; color: var(--on-surface-variant); font-size: 13.5px; }
+        .tc label.fl { display: block; margin: 12px 0 4px; color: var(--on-surface-variant); font-size: 14px; }
         .tc input[type=text], .tc input[type=number] { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.06); color: var(--on-surface);
             border: 1px solid var(--sm-line); border-radius: 10px; padding: 10px 12px; font: 14px var(--family-body, sans-serif); }
         .eig { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
         .eig input { margin-top: 3px; width: 20px; height: 20px; }
-        .eig b { color: var(--on-surface); font-size: 14px; } .eig small { display: block; color: var(--on-surface-variant); font-size: 12.5px; }
+        .eig b { color: var(--on-surface); font-size: 14px; } .eig small { display: block; color: var(--on-surface-variant); font-size: 14px; }
         .tarif { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-left: 30px; }
         .reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
         .tbtn { border: 1px solid var(--sm-line); background: rgba(255,255,255,.075); color: var(--on-surface); border-radius: 12px;
@@ -44,7 +44,7 @@
         .tbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
         .tbtn.rot { color: var(--status-danger); }
         .tbtn:disabled { opacity: .5; cursor: default; }
-        .meld { margin-top: 10px; font-size: 13.5px; color: var(--status-warning); }
+        .meld { margin-top: 10px; font-size: 14px; color: var(--status-warning); }
         @media (max-width: 720px) { .or { padding: 0 16px 24px; } .tarif { grid-template-columns: 1fr; margin-left: 0; } }
     </style>
 </head>
@@ -101,7 +101,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script src="../shared/panoptes-map.js?v=13"></script>
 <script>
 // ES5 (WebView 74). ORTE_VERTRAG v1 (Kern 7): GET/POST /api/orte, PUT/DELETE /api/orte/{id}. Orte verlassen das Auto nie.

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-i18n="app.login_title">Anmelden – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
+    <script src="../shared/theme.js?v=15"></script>
     <link rel="stylesheet" href="../shared/design-tokens.css">
     <style>
         :root {
@@ -114,7 +114,7 @@
         
         .form-label {
             display: block;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
             margin-bottom: 8px;
@@ -144,13 +144,13 @@
         }
         
         .form-hint {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 8px;
         }
         
         .form-error {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--danger);
             margin-top: 8px;
             display: none;
@@ -197,7 +197,7 @@
         .status-message {
             padding: 12px 16px;
             border-radius: var(--radius-md);
-            font-size: 13px;
+            font-size: 14px;
             margin-bottom: 20px;
             display: none;
         }
@@ -251,7 +251,7 @@
             margin-top: 24px;
             padding-top: 24px;
             border-top: 1px solid var(--border-subtle);
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-muted);
         }
         
@@ -265,14 +265,14 @@
         }
         
         .device-info-label {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
         
         .device-info-value {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--brand-primary);
             font-family: monospace;
             margin-top: 4px;
@@ -281,7 +281,7 @@
     <!-- Load i18n runtime so BYD.i18n.init() resolves. The login page has no
          sidebar/status polling so we don't need the rest of core.js, but
          loading it here keeps the dependency graph consistent. -->
-    <script src="../shared/core.js?v=pn6"></script>
+    <script src="../shared/core.js?v=pn7"></script>
 </head>
 <body>
     <div class="login-container">

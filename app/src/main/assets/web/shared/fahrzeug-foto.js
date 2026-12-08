@@ -61,7 +61,7 @@
         var n = document.createElement('div');
         n.className = 'pn-fahrzeug-foto-nennung';
         n.textContent = nennung(e);
-        n.style.cssText = 'font-size:10px;line-height:1.3;opacity:.7;text-align:right;padding:0 4px';
+        n.style.cssText = 'font-size:14px;line-height:1.3;opacity:.7;text-align:right;padding:0 4px';
         box.appendChild(n);
         var url = manifest && manifest.modellBitteUrl;
         if (url && /^https:\/\//.test(url)) {
@@ -71,7 +71,7 @@
             a.target = '_blank';
             a.rel = 'noopener';
             a.textContent = bitteText();
-            a.style.cssText = 'font-size:10px;line-height:1.3;opacity:.7;text-align:right;padding:0 4px 2px;' +
+            a.style.cssText = 'font-size:14px;line-height:1.3;opacity:.7;text-align:right;padding:0 4px 2px;' +
                 'color:inherit;text-decoration:none;pointer-events:auto';
             box.appendChild(a);
         }

@@ -77,8 +77,8 @@ class LauncherFix0143bTest {
         assertTrue("feste Breite statt Inhaltsbreite", d.contains("z.addView(klimaBedienung(kompakt, mitKomfort), ui.lp(ui.dp(DockPlatz.klimaBreite(ui.bedien, kompakt)), ui.bd(DockPlatz.KLIMA_HOEHE), rechts = 10))"))
         assertFalse(d.contains("z.addView(klimaBedienung(), ui.lp(-2"))
         assertTrue("Mindestbreite der Temperatur passt zur Rechnung", main.contains("minWidth = ui.dp(64); gravity = Gravity.CENTER; maxLines = 1"))
-        // „Hinzufügen“ in der Reiterleiste: wächst mit, keine feste Breite mehr
-        assertTrue(main.contains("schublade(Ziel.SCHNELL) }.apply { minimumWidth = ui.bd(104) }, ui.lp(-2, ui.bd(80)))"))
+        // Plus in der Reiterleiste: wächst mit (ui.bd), keine feste Breite; U-8 (Rundgang 08.12.): nur Symbol, „Hinzufügen“ steht im Dock
+        assertTrue(main.contains("ui.lp(ui.bd(Mass.TIPPFLAECHE + 8), ui.bd(80)))"))
         assertFalse(main.contains("schublade(Ziel.SCHNELL) }, ui.lp(ui.dp(104), ui.dp(80)))"))
     }
 

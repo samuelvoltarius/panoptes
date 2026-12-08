@@ -71,7 +71,7 @@
             '.pn-ts{margin-bottom:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--outline,#2a6474);line-height:1.45}' +
             '.pn-ts h4{margin:0 0 8px;font-size:15px}' +
             '.pn-ts p{margin:0 0 8px}' +
-            '.pn-ts .klein{font-size:12px;opacity:.75}' +
+            '.pn-ts .klein{font-size:14px;opacity:.75}' +
             '.pn-ts .adr{font-family:monospace;word-break:break-all}' +
             '.pn-ts-btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--outline,#2a6474);' +
             'background:transparent;color:inherit;font-size:15px;font-weight:600;cursor:pointer;margin:4px 8px 4px 0}' +

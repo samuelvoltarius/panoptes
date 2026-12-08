@@ -78,15 +78,15 @@ public class WebAssetVersionTest {
     }
 
     @Test
-    public void festgehalteneZaehlerDerRunde01436() throws Exception {
+    public void festgehalteneZaehlerDerRunde01437() throws Exception {
         JSONObject stand = new JSONObject(new String(Files.readAllBytes(
                 new File(basis(), "src/test/resources/web-asset-staende.json").toPath()), StandardCharsets.UTF_8));
-        assertEquals("0.1.43.36: Fern-Vollzugriff einfach, Knopf „Vollzugriff holen“ (vorher pn46 = Web-Feinschliff + fernvoll.js)", "pn47", stand.getJSONObject("app-shell.js").getString("v"));
-        assertEquals("0.1.43.8 Paket H3: app-shell.css (aus styles.css per @import) steht in der Liste", "pn12", stand.getJSONObject("app-shell.css").getString("v"));
-        assertEquals("14", stand.getJSONObject("theme.js").getString("v"));
+        assertEquals("0.1.43.37: Rundgang 08.12.2026, Lesbarkeit für Ältere (vorher pn47 = 0.1.43.36 Fern-Vollzugriff einfach, Knopf „Vollzugriff holen“)", "pn49", stand.getJSONObject("app-shell.js").getString("v"));
+        assertEquals("0.1.43.8 Paket H3: app-shell.css (aus styles.css per @import) steht in der Liste (Rundgang 08.12.2026: vorher pn12)", "pn13", stand.getJSONObject("app-shell.css").getString("v"));
+        assertEquals("Rundgang 08.12.2026: theme.js 15 (vorher 14)", "15", stand.getJSONObject("theme.js").getString("v"));
         assertNotNull(stand.optJSONObject("stil-launcher.css"));
         String theme = new String(Files.readAllBytes(new File(basis(), "src/main/assets/web/shared/theme.js").toPath()), StandardCharsets.UTF_8);
-        assertTrue("stil-launcher.css wird aus theme.js mit Zähler geladen", theme.contains("var STIL_CSS = 'stil-launcher.css?v=1';"));
+        assertTrue("stil-launcher.css wird aus theme.js mit Zähler geladen", theme.contains("var STIL_CSS = 'stil-launcher.css?v=2';"));
     }
 
     private static List<File> alle(File d) {

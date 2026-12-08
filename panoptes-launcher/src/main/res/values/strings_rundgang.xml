@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rundgang 08.12.2026: sicherer Import (D-1), Notansicht (D-2), Rückgängig (D-3), Hinweis ohne Daten (U-8) -->
+<resources>
+    <string name="import_zu_gross">The file is too big for a layout (256 kB at most).</string>
+    <string name="zurueckgesetzt">Layout set to default</string>
+    <string name="rueckgaengig_ok">Your previous layout is back</string>
+    <string name="notfall_titel">Panoptes Launcher crashed several times</string>
+    <string name="notfall_text">To keep the car usable, this simple view opens instead. Choose how to continue.</string>
+    <string name="notfall_byd">Back to the BYD home screen</string>
+    <string name="notfall_home_wahl">Choose the default home screen</string>
+    <string name="notfall_einstellungen">Android settings</string>
+    <string name="notfall_layout_zurueck">Reset layout and start again</string>
+    <string name="notfall_normal">Start normally</string>
+    <string name="daten_ohne_panoptes">Without Panoptes there is no car data (speed, battery, tyres)</string>
+    <string name="daten_keine_verbindung">Panoptes is not answering right now – speed, battery and tyres will follow</string>
+    <string name="daten_wartet">Waiting for car data …</string>
+</resources>

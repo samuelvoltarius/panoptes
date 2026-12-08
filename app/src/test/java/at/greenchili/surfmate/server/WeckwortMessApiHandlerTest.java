@@ -32,6 +32,8 @@ public class WeckwortMessApiHandlerTest {
     @Test
     public void ausDerFerneUndFuerKopplungenGesperrt() throws Exception {
         AuthMiddleware.RelayProbe alt = AuthMiddleware.relayProbe;
+        AuthMiddleware.AufruferProbe aufAlt = AuthMiddleware.aufruferProbe;
+        AuthMiddleware.aufruferProbe = (aufC, aufS) -> true;   // Rundgang C-3: eigene App
         try {
             AuthMiddleware.relayProbe = (a, b) -> false;
             AuthMiddleware.setRequestScopeForTest(null);
@@ -51,6 +53,7 @@ public class WeckwortMessApiHandlerTest {
             assertTrue(ok.contains("\"schalter\""));
         } finally {
             AuthMiddleware.relayProbe = alt;
+            AuthMiddleware.aufruferProbe = aufAlt;
         }
     }
 

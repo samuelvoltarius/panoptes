@@ -99,7 +99,7 @@
         var kopf = el('div', 'display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:12px;width:100%;');
         kopf.appendChild(el('span', 'font-size:18px;', '🌱'));
         kopf.appendChild(el('span', 'flex:1;', E('titel', { kraftstoff: k })));
-        var sel = el('select', 'width:auto;padding:4px 8px;font-size:13px;');
+        var sel = el('select', 'width:auto;padding:4px 8px;font-size:14px;');
         sel.className = 'text-input';
         sel.id = 'ersparnisZeitraum';
         ZR.forEach(function (x) { var o = el('option', null, E(x)); o.value = x; sel.appendChild(o); });
@@ -119,7 +119,7 @@
         var wert = el('div', "font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:700;line-height:1.1;");
         wert.id = 'ersparnisWert';
         var unter = el('div', 'font-size:15px;color:var(--text-secondary);margin-top:4px;');
-        var notiz = el('div', 'font-size:13px;margin-top:8px;color:var(--warning);display:none;');
+        var notiz = el('div', 'font-size:14px;margin-top:8px;color:var(--warning);display:none;');
         if (r.ersparnis != null) {
             var e = r.ersparnis;
             wert.textContent = (e >= 0 ? '' : '−') + geld(Math.abs(e), w);
@@ -138,7 +138,7 @@
         box.appendChild(wert);
         box.appendChild(unter);
         box.appendChild(notiz);
-        box.appendChild(el('div', 'font-size:12px;color:var(--text-muted);margin-top:8px;', E('hinweis')));
+        box.appendChild(el('div', 'font-size:14px;color:var(--text-muted);margin-top:8px;', E('hinweis')));
         box.appendChild(einstellung(v, function () { karte(box); }));
     }
 
@@ -169,7 +169,7 @@
         f.appendChild(feld(E('kraftstoff'), ks));
         f.appendChild(feld(E('verbrauch'), vb));
         f.appendChild(feld(E('preis') + (v.waehrung ? ' (' + v.waehrung + ')' : ''), pr));
-        var stand = el('div', 'font-size:13px;color:var(--text-muted);');
+        var stand = el('div', 'font-size:14px;color:var(--text-muted);');
         if (v.preis_stand) stand.textContent = E('preis_stand', { datum: datum(v.preis_stand) });
         else if (v.preis_richtwert) {
             var rs = String(v.richtwert_stand || '');

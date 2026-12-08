@@ -2241,6 +2241,10 @@
       "vorliebenSenden": {
         "title": "Send charging preferences to the route planner",
         "help": "So /ev/ in the browser knows your charging cards and networks from the car – only together with “Send status”."
+      },
+      "faktorSenden": {
+        "title": "Learn consumption and send it to the route planner",
+        "help": "After each trip, compares your real consumption with the route planner's model. Only one value goes to the planner: your consumption factor. Trips stay in the car. Needs the connection to the route planner."
       }
     },
     "community": {
@@ -2858,6 +2862,10 @@
     "vorliebenEinwilligung": {
       "title": "Send charging preferences to the route planner?",
       "text": "What: your charging cards (only which ones, no charging sessions), preferred and avoided networks, detour, “only open”, minimum power, plugs, arrival charge level, “charge up to”, planning mode. No position. Where: byd.serveone.at (charging planner), only into your account. How long: up to 24 hours in memory, never on disk, not logged. What for: /ev/ in the browser plans with the preferences from your car. Switching off deletes them on the server right away."
+    },
+    "faktorEinwilligung": {
+      "title": "Send consumption factor to the route planner?",
+      "text": "What: after each trip, once the distance in km, duration, outside temperature and climb/descent – no location, no time of day, no VIN. The route planner calculates the model value from it and stores none of it. After that only your finished factor (a number like 1.07) and the number of trips. Where: byd.serveone.at (route planner), only into your account. Why: the planner calculates your routes with your real consumption. Trips stay in the car. Your factor is only included in the average of all users if you allow that separately in your account."
     },
     "ladekurveEinwilligung": {
       "title": "Share charging curve anonymously?",

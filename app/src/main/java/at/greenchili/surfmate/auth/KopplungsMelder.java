@@ -5,6 +5,8 @@ package at.greenchili.surfmate.auth;
  * (Zusatz, nur im Stand, ohne Ton). Panoptes-Web fragt selbst ab ({@code GET /api/kopplung/anfragen}).
  */
 final class KopplungsMelder implements KopplungsAnfragen.Beobachter {
+    private static final at.greenchili.surfmate.logging.DaemonLogger logger =
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("KopplungsMelder");
 
     @Override
     public void neu(String ref, String geraet, String pruefzahl) {
@@ -21,6 +23,7 @@ final class KopplungsMelder implements KopplungsAnfragen.Beobachter {
         try {
             at.greenchili.surfmate.telegram.TelegramNotifier.notifyKopplungsAnfrage(ref, geraet, pruefzahl, art);
         } catch (Throwable ignored) {
+            logger.warn("KopplungsMelder.neu: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         try {
             if (!at.greenchili.surfmate.byd.routing.DrivingSafetyGuard.isMovementBlocked()) {
@@ -32,6 +35,7 @@ final class KopplungsMelder implements KopplungsAnfragen.Beobachter {
                         (int) (KopplungsAnfragen.GUELTIG_MS / 1000));
             }
         } catch (Throwable ignored) {
+            logger.warn("KopplungsMelder.neu: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 
@@ -40,6 +44,7 @@ final class KopplungsMelder implements KopplungsAnfragen.Beobachter {
         try {
             at.greenchili.surfmate.byd.MessageOverlayController.dismissKopplung(ref);
         } catch (Throwable ignored) {
+            logger.warn("KopplungsMelder.entschieden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
     }
 }

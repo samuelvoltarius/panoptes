@@ -208,7 +208,7 @@ public class ErsparnisTest {
         for (String seite : new String[] {"local/trips.html", "local/charging.html"}) {
             String h = new String(java.nio.file.Files.readAllBytes(new java.io.File(web, seite).toPath()),
                     java.nio.charset.StandardCharsets.UTF_8);
-            assertTrue(seite, h.contains("ersparnis.js?v=2"));
+            assertTrue(seite, h.contains("ersparnis.js?v=3"));
         }
     }
 }

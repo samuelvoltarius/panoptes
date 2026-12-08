@@ -1268,6 +1268,34 @@ class WebViewFragment : Fragment() {
                     return true
                 }
 
+                /** Rundgang C-4: `confirm()` der Seiten als großes Rückfrage-Blatt statt des kleinen Standardfensters. */
+                override fun onJsConfirm(
+                    view: WebView?,
+                    url: String?,
+                    message: String?,
+                    result: android.webkit.JsResult?
+                ): Boolean {
+                    val act = activity ?: return false
+                    if (result == null) return false
+                    return at.greenchili.surfmate.ui.dialog.GrosseRueckfrage.zeigen(act, message, false) { ok ->
+                        if (ok) result.confirm() else result.cancel()
+                    }
+                }
+
+                /** Rundgang C-4: `alert()` der Seiten groß und mit einem großen OK-Knopf. */
+                override fun onJsAlert(
+                    view: WebView?,
+                    url: String?,
+                    message: String?,
+                    result: android.webkit.JsResult?
+                ): Boolean {
+                    val act = activity ?: return false
+                    if (result == null) return false
+                    return at.greenchili.surfmate.ui.dialog.GrosseRueckfrage.zeigen(act, message, true) {
+                        result.confirm()
+                    }
+                }
+
                 /**
                  * Bridge <input type="file"> clicks into the Android photo picker.
                  * Without this, the default WebChromeClient ignores the click and
@@ -1857,8 +1885,26 @@ class WebViewFragment : Fragment() {
             return if (isNight) "dark" else "light"
         }
 
+        /**
+         * Rundgang U-3: Antworten aus der Einrichtung, die vor der USB-Freigabe nur in der App gemerkt wurden (z. B. die
+         * Haftungs-Zustimmung aus Schritt 2), jetzt an den Kern schicken. Läuft im Bridge-Thread (nicht im UI-Thread).
+         * true = Nachreichen lief; die Seite liest danach neu, statt ein zweites Mal zu fragen.
+         */
+        @android.webkit.JavascriptInterface
+        fun einrichtungNachreichen(): Boolean {
+            val ctx = context ?: return false
+            return try {
+                at.greenchili.surfmate.onboarding.schritte.Vorlauf(ctx).nachreichen()
+                true
+            } catch (_: Throwable) {
+                false
+            }
+        }
+
         @android.webkit.JavascriptInterface
         fun httpRequest(urlStr: String, method: String, body: String, headers: String): String {
+            // Rundgang C-3: nur an den eigenen Webserver (die Brücke hängt den Sitzungs-Cookie an).
+            if (!WebBrueckeZiel.lokal(urlStr)) return "{\"_status\":403,\"error\":\"Request not allowed\"}"
             var conn: java.net.HttpURLConnection? = null
             try {
                 val url = java.net.URL(urlStr)

@@ -456,7 +456,7 @@
         // 07.12.2026 Fern-Vollzugriff: Band „Vollzugriff aktiv · Abmelden“ und Knopf „Vollzugriff anfragen“ (nicht am Login)
         if (!/login\.html$/.test(location.pathname)) {
             var fv = document.createElement('script');
-            fv.src = '../shared/fernvoll.js?v=2';
+            fv.src = '../shared/fernvoll.js?v=3';
             document.head.appendChild(fv);
         }
     })();
@@ -974,7 +974,7 @@
             n.style.cssText = 'display:block;font-size:15px';
             n.textContent = o[1];
             var s = document.createElement('span');
-            s.style.cssText = 'display:block;font-size:12px;opacity:.8';
+            s.style.cssText = 'display:block;font-size:14px;opacity:.8';
             s.textContent = nlT('navilink.hinweis', 'Öffnet {dienst}. Der Dienst sieht die Position.', { dienst: o[1] });
             b.appendChild(n); b.appendChild(s);
             b.onclick = function () { zu(); window.open(urls[o[0]], '_blank', 'noopener'); };
@@ -1052,7 +1052,7 @@
             { href: 'road-sense.html',      label: 'Straßenzustand',     i18n: 'shell.page_road', stufe: 'b' }
         ] },
         { id: 'car', label: 'Steuerung', i18n: 'shell.sec_steuerung', kurz: 'shell.kurz_steuerung', icon: 'car', pages: [
-            { href: 'vehicle-control.html', label: 'Befehle',            i18n: 'shell.page_befehle', stufe: 'a' },
+            { href: 'vehicle-control.html', label: 'Steuerung',          i18n: 'shell.page_befehle', stufe: 'a' },
             { href: 'seat-positions.html',  label: 'Sitze',              i18n: 'shell.page_seats', stufe: 'b' },
             { href: 'key-mapping.html',     label: 'Tasten',             i18n: 'shell.page_keys', stufe: 'b' },
             { href: 'camping.html',         label: 'Camping',            i18n: 'shell.page_camping', stufe: 'b' },
@@ -1060,7 +1060,7 @@
         ] },
         { id: 'guard', label: 'Kameras & Wächter', i18n: 'shell.sec_kameras', kurz: 'shell.kurz_kameras', icon: 'eye', pages: [
             // 0.1.26.1: Live zuerst – ein Tipp auf den Bereich öffnet das Live-Bild (Wunsch Alfred)
-            { href: 'live-view.html',       label: 'Live',               i18n: 'shell.page_live', stufe: 'a' },
+            { href: 'live-view.html',       label: 'Kameras live',               i18n: 'shell.page_live', stufe: 'a' },
             { href: 'events.html',          label: 'Aufnahmen',          i18n: 'nav.recordings', stufe: 'a' },
             // Eine Wächter-Seite wie bei der Vorlage: Übersicht, dahinter Einstellungen und Aufnahmequalität
             { href: 'waechter.html',        label: 'Übersicht',          i18n: 'shell.page_guard_home', teil: 'waechter', stufe: 'a' },
@@ -1316,7 +1316,7 @@
             + '<div class="pn-pills">'
             +   '<a class="pn-pill" id="pnPillGuard" href="surveillance.html"><i class="pn-dot"></i><span>' + esc(tr('shell.pill_guard', 'Wächter')) + '</span></a>'
             +   '<a class="pn-pill" id="pnPillTail" href="system.html#tailscaleKarte"><i class="pn-dot"></i><span>' + esc(tr('shell.pill_fern', 'Fernzugang')) + '</span></a>'
-            +   '<a class="pn-pill" id="pnPillNet" href="network.html"><span>' + esc(tr('shell.pill_net', 'Netz')) + '</span></a>'
+            +   '<a class="pn-pill" id="pnPillNet" href="network.html" title="Netz"><span>' + esc(tr('shell.pill_net', 'Netz')) + '</span></a>'
             +   '<a class="pn-pill" id="pnPillReq" href="system.html#kopplung" hidden><i class="pn-dot warn"></i><span>' + esc(tr('system.req_pill', 'Gerät will sich verbinden')) + '</span></a>'
             + '</div></header>';
     }
@@ -1499,11 +1499,11 @@
                     if (st.safeZoneSuppressed || st.inSafeZone) setPill('pnPillGuard', tr('shell.pill_guard_safe', 'Wächter · Zuhause'), 'aq');
                     else if (st.zustand === 'startet') setPill('pnPillGuard', tr('shell.pill_guard_starting', 'Wächter startet'), 'warn');
                     else if (st.zustand === 'unterdrueckt') setPill('pnPillGuard', tr('shell.pill_guard_paused', 'Wächter pausiert'), 'aq');
-                    else if (st.enabled && st.active) setPill('pnPillGuard', tr('shell.pill_guard_on', 'Wächter aktiv'), 'ok');
+                    else if (st.enabled && st.active) setPill('pnPillGuard', tr('shell.pill_guard_on', 'Wächter scharf'), 'ok');
                     // 0.1.43 (S2): „aus“ nur, wenn der Wächter in den Einstellungen aus ist (gewollt); bei Zündung an
                     // ist enabled immer false. Dieselbe Einstellung entscheidet, ob die Startkarte den Wächter führt.
                     else if (st.enabled || st.gewollt) setPill('pnPillGuard', tr('shell.pill_guard_ready', 'Wächter bereit'), 'aq');
-                    else setPill('pnPillGuard', tr('shell.pill_guard_off', 'Wächter aus'), '');
+                    else setPill('pnPillGuard', tr('shell.pill_guard_off', 'Wächter nicht scharf'), '');
                 }).catch(function () {
                     // Gleich nach dem Laden (Anmeldung/Übersetzung noch unterwegs) kurz nachfassen.
                     if (!guardFromApi && retries++ < 3) setTimeout(run, 3000);
@@ -1521,8 +1521,8 @@
         var cls = s.className || '';
         if (!s.textContent) return;
         if (cls.indexOf('safe') >= 0) setPill('pnPillGuard', tr('shell.pill_guard_safe', 'Wächter · Zuhause'), 'aq');
-        else if (cls.indexOf(' on') >= 0) setPill('pnPillGuard', tr('shell.pill_guard_on', 'Wächter aktiv'), 'ok');
-        else setPill('pnPillGuard', tr('shell.pill_guard_off', 'Wächter aus'), '');
+        else if (cls.indexOf(' on') >= 0) setPill('pnPillGuard', tr('shell.pill_guard_on', 'Wächter scharf'), 'ok');
+        else setPill('pnPillGuard', tr('shell.pill_guard_off', 'Wächter nicht scharf'), '');
     }
 
     function syncNetPill() {
@@ -1530,7 +1530,12 @@
         if (!n || !n.textContent || n.textContent === '--') return;
         // core.js schreibt „Name<span>IP</span>“ – in der Pille nur der Name.
         var ssid = n.querySelector('.net-ssid');
-        setPill('pnPillNet', ssid ? ssid.textContent : n.textContent, '');
+        var name = ssid ? ssid.textContent : n.textContent;
+        // U-7: sichtbare Beschriftung + Titel + aria-label („WLAN: Name“), sonst nur „Netz: Name“
+        var voll = ssid ? tr('shell.pill_net_wlan', 'WLAN: {name}', { name: name }) : tr('shell.pill_net_allg', 'Netz: {name}', { name: name });
+        setPill('pnPillNet', voll, '');
+        var pillNet = document.getElementById('pnPillNet');
+        if (pillNet) { pillNet.setAttribute('title', voll); pillNet.setAttribute('aria-label', voll); }
     }
 
     function syncConnPill() {
@@ -1661,7 +1666,7 @@
     }
     function spaeteBausteine() {
         var laden = function () {
-            if (!sitzungMerker('pn.hinweise.ok')) baustein('../shared/hinweise.js?v=pn10', function () {
+            if (!sitzungMerker('pn.hinweise.ok')) baustein('../shared/hinweise.js?v=pn11', function () {
                 if (window.PanoptesHinweise) window.PanoptesHinweise.pruefen();
             });
             if (!sitzungMerker('pn.neu.ok')) baustein('../shared/neuigkeiten.js?v=4', function () {

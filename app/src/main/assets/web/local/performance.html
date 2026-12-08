@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.performance_title">Leistung – Panoptes</title>
+    <title data-i18n="app.performance_title">Gerätezustand – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
     <!--
       Bottom-tab manifest — performance dashboard splits into 4 tabs
       so the long single-scroll page stops being a wall of charts:
@@ -27,7 +27,7 @@
         ];
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Performance Dashboard Specific Styles */
         .metrics-grid {
@@ -100,7 +100,7 @@
         }
         
         .metric-subtitle {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 8px;
         }
@@ -149,7 +149,7 @@
         .chart-legend {
             display: flex;
             gap: 16px;
-            font-size: 12px;
+            font-size: 14px;
         }
         
         .legend-item {
@@ -183,7 +183,7 @@
         
         /* Interactive chart hint */
         .chart-hint {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             text-align: center;
             margin-top: 8px;
@@ -206,10 +206,10 @@
         .du-toggle input:checked + .du-toggle-track { background: var(--brand-secondary); }
         .du-toggle input:checked + .du-toggle-track .du-toggle-thumb { transform: translateX(16px); }
         .du-toggle input:focus + .du-toggle-track { outline: 2px solid var(--primary); outline-offset: 2px; }
-        .du-toggle-label { font-size: 13px; color: var(--text-muted); }
+        .du-toggle-label { font-size: 14px; color: var(--text-muted); }
         .du-hint { padding: 18px 4px; }
-        .du-hint p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0; }
-        .du-note { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 10px; opacity: 0.8; }
+        .du-hint p { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+        .du-note { font-size: 14px; color: var(--text-muted); text-align: center; margin-top: 10px; opacity: 0.8; }
         
         /* Stats Grid */
         .stats-row {
@@ -228,7 +228,7 @@
         }
         
         .stat-label {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -264,7 +264,7 @@
         }
         
         .breakdown-label {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             margin-top: 4px;
         }
@@ -276,7 +276,7 @@
             padding: 8px 16px;
             background: var(--bg-elevated);
             border-radius: var(--radius-full);
-            font-size: 13px;
+            font-size: 14px;
         }
         
         .monitoring-dot {
@@ -333,7 +333,7 @@
         }
         
         .soc-stat-label {
-            font-size: 11px;
+            font-size: 14px;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -350,7 +350,7 @@
         
         .time-btn {
             padding: 6px 12px;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-secondary);
             background: transparent;
@@ -398,7 +398,7 @@
         
         /* GPU Health Indicator Styles */
         .gpu-status-badge {
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 10px;
@@ -431,7 +431,7 @@
             padding: 10px 12px;
             background: var(--bg-elevated);
             border-radius: var(--radius-sm);
-            font-size: 12px;
+            font-size: 14px;
             display: flex;
             align-items: flex-start;
             gap: 8px;
@@ -446,7 +446,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
+            font-size: 14px;
             margin-top: 1px;
         }
         
@@ -544,7 +544,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-full);
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 700;
             text-transform: uppercase;
         }
@@ -572,7 +572,7 @@
             margin-top: 5px;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
+            font-size: 14px;
         }
 
         .process-refresh {
@@ -623,7 +623,7 @@
 
         .process-summary-label {
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 600;
             text-transform: uppercase;
         }
@@ -642,7 +642,7 @@
             min-height: 14px;
             overflow: hidden;
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 14px;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -671,7 +671,7 @@
             padding: 10px 20px;
             color: var(--text-muted);
             border-bottom: 1px solid var(--border-subtle);
-            font-size: 10px;
+            font-size: 14px;
             font-weight: 700;
             text-transform: uppercase;
         }
@@ -695,7 +695,7 @@
             overflow: hidden;
             color: var(--text-primary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 600;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -705,7 +705,7 @@
             margin-top: 4px;
             overflow: hidden;
             color: var(--text-muted);
-            font-size: 10px;
+            font-size: 14px;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -713,14 +713,14 @@
         .process-number {
             color: var(--text-secondary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
+            font-size: 14px;
             text-align: right;
         }
 
         .process-cpu-value {
             color: var(--text-primary);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 700;
             text-align: right;
         }
@@ -743,7 +743,7 @@
         .process-empty {
             padding: 34px 20px;
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 14px;
             text-align: center;
         }
 
@@ -806,7 +806,7 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="performance.page_title">Leistung im Blick</h1>
+                <h1 class="page-title" data-i18n="performance.page_title">Gerätezustand</h1>
                 <div class="header-actions">
                     <div class="monitoring-status compact-status-pill">
                         <span class="monitoring-dot compact-status-pill__dot" id="monitoringDot"></span>
@@ -929,24 +929,24 @@
                             </svg>
                             <span data-i18n="performance.soh_card_title">Akku-Gesundheit</span>
                         </div>
-                        <button class="btn btn-danger" id="btnResetSoh" onclick="BYD.performance.resetSoh()" style="font-size:11px;padding:4px 10px;border-radius:6px;" data-i18n="performance.btn_reset">Zurücksetzen</button>
+                        <button class="btn btn-danger" id="btnResetSoh" onclick="BYD.performance.resetSoh()" style="font-size:14px;padding:4px 10px;border-radius:6px;" data-i18n="performance.btn_reset">Zurücksetzen</button>
                     </div>
 
                     <!-- Live SOH headline -->
                     <div style="display:flex;align-items:center;gap:16px;margin:16px 0;">
                         <div style="text-align:center;min-width:120px;">
                             <div id="sohDetailPercent" style="font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:700;color:var(--chart-soh);line-height:1;">--%</div>
-                            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;" data-i18n="performance.active_soh">Gilt gerade</div>
-                            <div id="sohCalibrationAnchor" style="font-size:11px;color:var(--text-muted);margin-top:2px;display:none;"></div>
+                            <div style="font-size:14px;color:var(--text-muted);margin-top:4px;" data-i18n="performance.active_soh">Gilt gerade</div>
+                            <div id="sohCalibrationAnchor" style="font-size:14px;color:var(--text-muted);margin-top:2px;display:none;"></div>
                             <div id="sohFallbackCaption" class="soh-caption" hidden></div>
                         </div>
                         <div style="flex:1;min-width:0;">
                             <!-- Battery capacity row — tappable, opens modal -->
                             <div id="sohCapacityRow" onclick="BYD.performance.openSohCapacityModal()"
                                  style="background:var(--bg-elevated);padding:14px 16px;border-radius:12px;cursor:pointer;border:1px solid var(--border-subtle);">
-                                <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;" data-i18n="soh.battery_capacity_label">Akkugröße</div>
+                                <div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;" data-i18n="soh.battery_capacity_label">Akkugröße</div>
                                 <div id="sohCapacitySummary" style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;color:var(--text-primary);margin-top:4px;" data-i18n="soh.tap_to_set">Zum Ändern tippen</div>
-                                <div id="sohCapacitySource" style="font-size:11px;color:var(--text-muted);margin-top:2px;"></div>
+                                <div id="sohCapacitySource" style="font-size:14px;color:var(--text-muted);margin-top:2px;"></div>
                             </div>
                         </div>
                     </div>
@@ -968,25 +968,25 @@
                     <!-- Metadata row -->
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                         <div style="background:var(--bg-elevated);padding:8px 10px;border-radius:6px;">
-                            <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;" data-i18n="performance.meta_nominal">Nennwert</div>
-                            <div id="sohDetailNominal" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--text-primary);margin-top:2px;">-- kWh</div>
+                            <div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;" data-i18n="performance.meta_nominal">Nennwert</div>
+                            <div id="sohDetailNominal" style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--text-primary);margin-top:2px;">-- kWh</div>
                         </div>
                         <div style="background:var(--bg-elevated);padding:8px 10px;border-radius:6px;">
-                            <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;" data-i18n="performance.meta_updated">Aktualisiert</div>
-                            <div id="sohDetailUpdated" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--text-primary);margin-top:2px;">--</div>
+                            <div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;" data-i18n="performance.meta_updated">Aktualisiert</div>
+                            <div id="sohDetailUpdated" style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--text-primary);margin-top:2px;">--</div>
                         </div>
                     </div>
 
-                    <div id="sohDetailHint" style="padding:8px 12px;background:var(--bg-elevated);border-radius:6px;font-size:12px;color:var(--text-secondary);margin-top:10px;display:none;"></div>
+                    <div id="sohDetailHint" style="padding:8px 12px;background:var(--bg-elevated);border-radius:6px;font-size:14px;color:var(--text-secondary);margin-top:10px;display:none;"></div>
 
                     <!-- Frame-mismatch banner — surfaces when the daemon detects
                          peakObserved/nominal < 0.85 (PHEV, anchor stable). The
                          notification's defaultClickUrl points here. JS wires
                          the button to /api/performance/soh/nominal directly. -->
                     <div id="sohFrameMismatchBanner" style="display:none;margin-top:10px;padding:12px 14px;background:rgba(255,176,0,0.08);border:1px solid rgba(255,176,0,0.4);border-radius:8px;">
-                        <div style="font-size:11px;font-weight:700;color:var(--chart-soh);text-transform:uppercase;letter-spacing:0.5px;" data-i18n="soh.frame_mismatch_title">Akkugröße passt nicht zu den Messwerten</div>
-                        <div id="sohFrameMismatchBody" style="font-size:12px;color:var(--text-primary);margin-top:6px;line-height:1.5;"></div>
-                        <button id="sohFrameMismatchAction" class="btn" style="margin-top:10px;font-size:12px;padding:6px 14px;border-radius:6px;background:var(--chart-soh);color:#000;border:none;cursor:pointer;font-weight:600;" data-i18n="soh.use_observed_value">Gemessenen Wert nehmen</button>
+                        <div style="font-size:14px;font-weight:700;color:var(--chart-soh);text-transform:uppercase;letter-spacing:0.5px;" data-i18n="soh.frame_mismatch_title">Akkugröße passt nicht zu den Messwerten</div>
+                        <div id="sohFrameMismatchBody" style="font-size:14px;color:var(--text-primary);margin-top:6px;line-height:1.5;"></div>
+                        <button id="sohFrameMismatchAction" class="btn" style="margin-top:10px;font-size:14px;padding:6px 14px;border-radius:6px;background:var(--chart-soh);color:#000;border:none;cursor:pointer;font-weight:600;" data-i18n="soh.use_observed_value">Gemessenen Wert nehmen</button>
                     </div>
                 </div>
 
@@ -1030,7 +1030,7 @@
                         <div class="metric-bar"><div class="metric-bar-fill" id="cpuBar" style="width: 0%"></div></div>
                         <!-- top-style (per-core) readout for cross-checking with a live `top`.
                              100% = one fully-busy core; ceiling = cores × 100 (e.g. 800% on 8 cores). -->
-                        <div class="metric-subtitle" style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:0.7;margin-top:4px">
+                        <div class="metric-subtitle" style="font-family:'JetBrains Mono',monospace;font-size:14px;opacity:0.7;margin-top:4px">
                             <span data-i18n="performance.cpu_top">Spitze</span> · <span data-i18n="performance.data_usage_app">App</span> <span id="cpuTopApp">--</span>% · <span data-i18n="performance.legend_system">System</span> <span id="cpuTopSys">--</span>% · <span id="cpuCores">--</span> <span data-i18n="performance.cpu_cores">Kerne</span> (<span data-i18n="performance.label_max">Max.</span> <span id="cpuTopMax">--</span>%)
                         </div>
                         <div class="stats-row">
@@ -1430,8 +1430,8 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn6"></script>
-    <script src="../shared/performance.js?v=14"></script>
+    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/performance.js?v=15"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

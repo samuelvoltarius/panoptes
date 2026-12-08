@@ -2104,6 +2104,45 @@
         "Telegram vraagt nu gewoon „Iemand wil je auto in een browser volledig bedienen – ben jij dat?” met Ja of Nee en zegt van welk apparaat het verzoek komt. Geen getallen meer om over te typen.",
         "Aangemelde apparaten zie je op de pagina Systeem en meld je daar af met „Afmelden”. Alles in deze versie is met automatische tests gecontroleerd maar nog niet in een auto uitgeprobeerd."
       ]
+    },
+    {
+      "version": "0.1.43.37",
+      "versionCode": 121,
+      "de": [
+        "Besser lesbar: größere Schrift, größere Knöpfe, Rückfragen als großes Fenster statt kleiner Android-Meldung. Menü und Seitentitel heißen gleich, Reifendruck in bar, Zahlen und Datum im gewohnten Format. Das Schloss heißt überall „zugesperrt“, der Wächter „scharf“.",
+        "Handy verbinden: eigener Eintrag ganz vorne, auf der Karte nur noch ein QR-Code zum Koppeln, die Frage „auch unterwegs?“ kommt vor dem Code. Technische Angaben stehen unter „Erweitert“. Ohne Fahrzeugdaten zeigt die Startseite einen Satz und den Knopf „Modell wählen“.",
+        "Sicherheit: Andere Apps im Auto kommen nicht mehr ohne Anmeldung an Panoptes heran, und der Gerätetoken steht nicht mehr im Protokoll.",
+        "Routenplaner: Wenn du es erlaubst (Einstellung „Eigenen Verbrauchsfaktor senden“, ab Werk aus), lernt der Planer nach jeder Fahrt deinen echten Verbrauch.",
+        "Launcher: Nach drei Abstürzen hintereinander startet eine einfache Notansicht. Nach Import, Vorlage oder Zurücksetzen kannst du 10 Sekunden lang „Rückgängig“ tippen. Rückfragen sehen aus wie der Launcher, das Dock zeigt keine doppelten Knöpfe mehr."
+      ],
+      "en": [
+        "Easier to read: larger text, larger buttons, confirmations as a large window instead of a small Android prompt. Menu and page titles match, tyre pressure in bar, numbers and dates in your usual format. The lock is always “locked”, the guard “armed”.",
+        "Connect phone: its own entry at the very front, only one QR code for pairing on the card, the question “use it on the go?” comes before the code. Technical details are under “Advanced”. Without vehicle data the start page shows a sentence and the button “Choose model”.",
+        "Security: other apps in the car can no longer reach Panoptes without signing in, and the device token no longer appears in the log.",
+        "Route planner: if you allow it (setting “Send own consumption factor”, off by default), the planner learns your real consumption after every trip.",
+        "Launcher: after three crashes in a row a simple emergency view starts. After an import, a template or a reset you can tap “Undo” for 10 seconds. Confirmations look like the launcher, and the dock no longer shows duplicate buttons."
+      ],
+      "fr": [
+        "Plus lisible : texte et boutons plus grands, confirmations dans une grande fenêtre au lieu d’un petit message Android. Menu et titres de page identiques, pression des pneus en bar, nombres et dates au format habituel. Le verrou s’appelle partout « verrouillé », le gardien « armé ».",
+        "Connecter le téléphone : une entrée tout devant, un seul QR code d’appairage sur la carte, la question « aussi en déplacement ? » vient avant le code. Les détails techniques sont sous « Avancé ». Sans données du véhicule, la page d’accueil affiche une phrase et le bouton « Choisir le modèle ».",
+        "Sécurité : les autres applis de la voiture n’accèdent plus à Panoptes sans connexion, et le jeton de l’appareil n’apparaît plus dans le journal.",
+        "Planificateur d’itinéraire : si vous l’autorisez (réglage « Envoyer mon facteur de consommation », désactivé par défaut), il apprend votre consommation réelle après chaque trajet.",
+        "Launcher : après trois plantages de suite, un affichage de secours simple démarre. Après un import, un modèle ou une réinitialisation, vous pouvez toucher « Annuler » pendant 10 secondes. Les confirmations ont le style du launcher et le dock n’affiche plus de boutons en double."
+      ],
+      "it": [
+        "Più leggibile: testo e pulsanti più grandi, conferme in una finestra grande invece di un piccolo messaggio Android. Menu e titoli di pagina coincidono, pressione pneumatici in bar, numeri e date nel formato consueto. La serratura è ovunque «chiusa», il guardiano «armato».",
+        "Collega il telefono: una voce tutta davanti, un solo codice QR per l’abbinamento sulla scheda, la domanda «anche in viaggio?» viene prima del codice. I dettagli tecnici sono in «Avanzate». Senza dati del veicolo la pagina iniziale mostra una frase e il pulsante «Scegli modello».",
+        "Sicurezza: le altre app dell’auto non raggiungono più Panoptes senza accesso, e il token del dispositivo non compare più nel registro.",
+        "Pianificatore di percorso: se lo consenti (impostazione «Invia il mio fattore di consumo», disattivata di fabbrica), impara il tuo consumo reale dopo ogni viaggio.",
+        "Launcher: dopo tre arresti anomali di fila si avvia una semplice vista di emergenza. Dopo un’importazione, un modello o un ripristino puoi toccare «Annulla» per 10 secondi. Le conferme hanno lo stile del launcher e il dock non mostra più pulsanti doppi."
+      ],
+      "nl": [
+        "Beter leesbaar: grotere tekst en knoppen, bevestigingen in een groot venster in plaats van een kleine Android-melding. Menu en paginatitels zijn gelijk, bandenspanning in bar, getallen en datums in het gewone formaat. Het slot heet overal „vergrendeld”, de bewaker „scherp”.",
+        "Telefoon verbinden: een eigen item helemaal vooraan, nog maar één QR-code voor het koppelen op de kaart, de vraag „ook onderweg?” komt vóór de code. Technische details staan onder „Geavanceerd”. Zonder voertuiggegevens toont de startpagina een zin en de knop „Model kiezen”.",
+        "Beveiliging: andere apps in de auto kunnen Panoptes niet meer bereiken zonder aanmelding, en het apparaattoken staat niet meer in het logboek.",
+        "Routeplanner: als je het toestaat (instelling „Eigen verbruiksfactor sturen”, standaard uit), leert de planner na elke rit je echte verbruik.",
+        "Launcher: na drie crashes op rij start een eenvoudige noodweergave. Na een import, een sjabloon of een reset kun je 10 seconden lang op „Ongedaan maken” tikken. Bevestigingen zien eruit als de launcher en het dock toont geen dubbele knoppen meer."
+      ]
     }
   ]
 }

@@ -576,8 +576,8 @@ const TRIPS = {
         const t = (k, fb) => (window.BYD && BYD.i18n && BYD.i18n.t(k) && BYD.i18n.t(k) !== k) ? BYD.i18n.t(k) : fb;
         if (src === 'fehlt') return { text: t('trip.preis_fehlt', 'Preis fehlt'), title: t('trip.preis_fehlt_title', 'Für diese Fahrt ist keine bepreiste Ladung bekannt.'), fehlt: true };
         if (label === 'gratis' && !(cost > 0)) return { text: t('trip.gratis', 'gratis'), title: '' };
-        if (src === 'nachgerechnet' && cost > 0) return { text: '~' + cur + cost.toFixed(2), title: t('trip.nachgerechnet_title', 'nachgerechnet aus der Ladung vor der Fahrt') };
-        if (src) return cost > 0 ? { text: cur + cost.toFixed(2), title: '' } : null;
+        if (src === 'nachgerechnet' && cost > 0) return { text: '~' + BYD.fmt.money(cost, 2, cur), title: t('trip.nachgerechnet_title', 'nachgerechnet aus der Ladung vor der Fahrt') };
+        if (src) return cost > 0 ? { text: BYD.fmt.money(cost, 2, cur), title: '' } : null;
         return null;
     },
 
@@ -715,7 +715,7 @@ const TRIPS = {
 
         if (this.lastChargeRate > 0) {
             const cur = this.lastChargeCurrency || this.currency || '$';
-            const rate = cur + this.lastChargeRate.toFixed(2);
+            const rate = BYD.fmt.money(this.lastChargeRate, 2, cur);
             const label = this.lastChargeTariffLabel;
             txt.textContent = label
                 ? tRC('trip.settings.rate_from_charge_named',
@@ -1098,8 +1098,8 @@ const TRIPS = {
 
     formatBytes(bytes) {
         if (!bytes) return '0 B';
-        if (bytes >= 1e9) return (bytes / 1e9).toFixed(1) + ' GB';
-        if (bytes >= 1e6) return (bytes / 1e6).toFixed(1) + ' MB';
+        if (bytes >= 1e9) return (bytes / 1e9).toFixedL(1) + ' GB';
+        if (bytes >= 1e6) return (bytes / 1e6).toFixedL(1) + ' MB';
         if (bytes >= 1e3) return (bytes / 1e3).toFixed(1) + ' KB';
         return bytes + ' B';
     },
@@ -1338,7 +1338,7 @@ const TRIPS = {
         this._cdrDirty.reservedSpaceMb = this.cdrConfig.reservedSpaceMb;
         this._cdrWriteVersion++;
         const el = document.getElementById('tripCdrReservedValue');
-        if (el) el.textContent = (val / 1000).toFixed(1) + ' GB';
+        if (el) el.textContent = (val / 1000).toFixedL(1) + ' GB';
         this.saveCdrConfig();
     },
 
@@ -1584,7 +1584,7 @@ const TRIPS = {
         if (typeof data.reservedSpaceMb === 'number') {
             this.cdrConfig.reservedSpaceMb = data.reservedSpaceMb;
             if (rs) rs.value = data.reservedSpaceMb;
-            this.setEl('tripCdrReservedValue', (data.reservedSpaceMb / 1000).toFixed(1) + ' GB');
+            this.setEl('tripCdrReservedValue', (data.reservedSpaceMb / 1000).toFixedL(1) + ' GB');
         }
         if (rs) {
             rs.disabled = !this._cdrReady || this._cdrCleanupPending
@@ -1887,7 +1887,7 @@ const TRIPS = {
             } else if (usedMb === 0 && count > 0) {
                 usedText.textContent = '< 1 MB / ' + limitMb + ' MB';
             } else {
-                usedText.textContent = usedMb.toFixed(1) + ' MB / ' + limitMb + ' MB';
+                usedText.textContent = usedMb.toFixedL(1) + ' MB / ' + limitMb + ' MB';
             }
         }
 
@@ -2249,7 +2249,7 @@ const TRIPS = {
 
         const startTime = new Date(trip.startTime || trip.start_time);
         const timeStr = startTime.toLocaleTimeString(BYD.i18n.getLang(), { hour: '2-digit', minute: '2-digit' });
-        const dist = (trip.distanceKm || trip.distance_km || 0).toFixed(2);
+        const dist = (trip.distanceKm || trip.distance_km || 0).toFixedL(2);
         const dur = this.formatDuration(trip.durationSeconds || trip.duration_seconds || 0);
         const avgScore = this.getAvgScore(trip);
         const scoreClass = avgScore >= 70 ? '' : avgScore >= 40 ? 'mid' : 'low';
@@ -2269,10 +2269,10 @@ const TRIPS = {
         const noScore = recovered || !this.hasScoreData(trip);
         // efficiency is "% per km" stored — convert to per-mi when needed
         const effRaw = trip.efficiencySocPerKm || trip.efficiency_soc_per_km || 0;
-        const eff = (BYD.units.mode === 'mi' ? effRaw / BYD.units.KM_TO_MI : effRaw).toFixed(2);
-        const avgSpd = (trip.avgSpeedKmh || trip.avg_speed_kmh || 0).toFixed(2);
-        const socStart = (trip.socStart || trip.soc_start || 0).toFixed(2);
-        const socEnd = (trip.socEnd || trip.soc_end || 0).toFixed(2);
+        const eff = (BYD.units.mode === 'mi' ? effRaw / BYD.units.KM_TO_MI : effRaw).toFixedL(2);
+        const avgSpd = (trip.avgSpeedKmh || trip.avg_speed_kmh || 0).toFixedL(2);
+        const socStart = (trip.socStart || trip.soc_start || 0).toFixedL(2);
+        const socEnd = (trip.socEnd || trip.soc_end || 0).toFixedL(2);
         const tripId = trip.id;
         const energyUsed = trip.energyUsedKwh || trip.energy_used_kwh || 0;
         const tripCost = trip.tripCost || trip.trip_cost || 0;
@@ -2284,10 +2284,10 @@ const TRIPS = {
         if (angabe) {
             costStr = this.esc(angabe.text); costTitle = angabe.title || '';
         } else if (tripCost > 0) {
-            costStr = cur + tripCost.toFixed(2);
+            costStr = BYD.fmt.money(tripCost, 2, cur);
         } else if (!(trip.rateSource || trip.rate_source) && energyUsed > 0 && this.electricityRate > 0) {
             // nur alte Fahrten ohne rateSource: bisherige Schätzung mit dem globalen Satz
-            costStr = cur + (energyUsed * this.electricityRate).toFixed(2);
+            costStr = BYD.fmt.money((energyUsed * this.electricityRate), 2, cur);
         } else if (!(trip.rateSource || trip.rate_source) && this.electricityRate > 0) {
             // Fallback: estimate from SoC delta for old trips without kWh data.
             // Requires BOTH bookends: a failed end read is stored as 0, and
@@ -2299,7 +2299,7 @@ const TRIPS = {
                 // Prefer per-trip kwhStart, then user/auto nominal, then 82.56 default
                 const nominal = this.estimateNominalKwh(trip);
                 const estEnergy = (socDelta / 100) * nominal;
-                costStr = '~' + cur + (estEnergy * this.electricityRate).toFixed(2);
+                costStr = '~' + BYD.fmt.money((estEnergy * this.electricityRate), 2, cur);
             }
         }
 
@@ -2314,19 +2314,19 @@ const TRIPS = {
         const litresVal = trip.litresUsed || trip.litres_used || 0;
         let breakdownStr = '';
         if (!recovered && fuelCostVal > 0 && electricCost > 0) {
-            breakdownStr = this.ICON_ELECTRIC + ' ' + cur + electricCost.toFixed(2)
-                + '  +  ' + this.ICON_PETROL + ' ' + cur + fuelCostVal.toFixed(2);
+            breakdownStr = this.ICON_ELECTRIC + ' ' + BYD.fmt.money(electricCost, 2, cur)
+                + '  +  ' + this.ICON_PETROL + ' ' + BYD.fmt.money(fuelCostVal, 2, cur);
         } else if (!recovered && fuelCostVal > 0) {
             // Petrol-only leg (charge-sustain / empty battery): label it so the
             // cost isn't mistaken for an electricity charge.
             // Respect the fuel-unit preference, as the detail tile already does —
             // otherwise the same trip reads "4.20 L" on its card and "1.11 gal"
             // when opened.
-            breakdownStr = this.ICON_PETROL + ' ' + cur + fuelCostVal.toFixed(2)
+            breakdownStr = this.ICON_PETROL + ' ' + BYD.fmt.money(fuelCostVal, 2, cur)
                 + (litresVal > 0
                     ? ' · ' + (this.fuelUnit === 'gal'
-                        ? (litresVal / this.LITRES_PER_GAL).toFixed(2) + ' gal'
-                        : litresVal.toFixed(2) + ' L')
+                        ? (litresVal / this.LITRES_PER_GAL).toFixedL(2) + ' gal'
+                        : litresVal.toFixedL(2) + ' L')
                     : '');
         }
 
@@ -2352,7 +2352,7 @@ const TRIPS = {
         let fuelStr = '';
         if (fuelStart >= 0 && fuelEnd >= 0) {
             fuelStr = '<span class="trip-capsule" style="color:var(--warning);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22h13M5 22V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M15 6V4a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v10a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V8.5"/></svg> '
-                + fuelStart.toFixed(2) + '<span class="rtl-flip-arrow">→</span>' + fuelEnd.toFixed(2) + '%</span>';
+                + fuelStart.toFixedL(2) + '<span class="rtl-flip-arrow">→</span>' + fuelEnd.toFixedL(2) + '%</span>';
         }
 
         // Energy capsule: real kWh > SoC-per-km efficiency. Dropped when
@@ -2364,7 +2364,7 @@ const TRIPS = {
         const capsuleEnergy = signedEnergyVal < 0 ? signedEnergyVal : energyUsed;
         const energyCapsule = (recovered || (capsuleEnergy === 0 && !(effRaw > 0)))
             ? ''
-            : '<span class="trip-capsule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> ' + (capsuleEnergy !== 0 ? capsuleEnergy.toFixed(2) + ' kWh' : eff + BYD.units.socPerDistLabel()) + '</span>';
+            : '<span class="trip-capsule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> ' + (capsuleEnergy !== 0 ? capsuleEnergy.toFixedL(2) + ' kWh' : eff + BYD.units.socPerDistLabel()) + '</span>';
         // SoC capsule: only when BOTH bookends were actually read (>0). The
         // daemon stores 0 for a failed read, and a recovery-finalized row never
         // has an end SoC — "55.00→0.00%" would show a phantom full drain, and
@@ -2547,8 +2547,8 @@ const TRIPS = {
         }
         const s = data.summary[0];
         this.setEl('summaryTrips', s.tripCount || s.trip_count || 0);
-        this.setEl('summaryDistance', BYD.units.distVal(s.totalDistanceKm || s.total_distance_km || 0).toFixed(1));
-        this.setEl('summaryTime', ((s.totalDurationSeconds || s.total_duration_seconds || 0) / 3600).toFixed(1));
+        this.setEl('summaryDistance', BYD.units.distVal(s.totalDistanceKm || s.total_distance_km || 0).toFixedL(1));
+        this.setEl('summaryTime', ((s.totalDurationSeconds || s.total_duration_seconds || 0) / 3600).toFixedL(1));
         // Compute overall from 5 sub-scores (matching backend integer division)
         const sA = s.avgAnticipation || s.avg_anticipation || 0;
         const sS = s.avgSmoothness || s.avg_smoothness || 0;
@@ -2640,21 +2640,21 @@ const TRIPS = {
         // otherwise pagination would replace full totals with the loaded subset.
         if (this.rangeFromMs != null) {
             this.setEl('summaryTrips', trips.length);
-            this.setEl('summaryDistance', BYD.units.distVal(totalDist).toFixed(1));
-            this.setEl('summaryTime', (totalDur / 3600).toFixed(1));
+            this.setEl('summaryDistance', BYD.units.distVal(totalDist).toFixedL(1));
+            this.setEl('summaryTime', (totalDur / 3600).toFixedL(1));
             this.setEl('summaryEfficiency', scoreCount > 0 ? Math.floor(scoreSum / scoreCount) : '--');
         }
-        this.setEl('summaryEnergy', totalEnergy > 0 ? totalEnergy.toFixed(1) : '--');
+        this.setEl('summaryEnergy', totalEnergy > 0 ? totalEnergy.toFixedL(1) : '--');
 
         // Average consumption: kWh/100km or kWh/100mi (works for BEV and PHEV)
         // Prefer direct kWh measurement, fall back to SOC-based estimate.
         if (totalDist > 0.5) {
             if (totalEnergy > 0) {
                 const kwhPer100km = (totalEnergy / totalDist) * 100;
-                this.setEl('summaryConsumption', BYD.units.per100Val(kwhPer100km).toFixed(1));
+                this.setEl('summaryConsumption', BYD.units.per100Val(kwhPer100km).toFixedL(1));
             } else if (totalSocDelta > 0) {
                 const socPer100km = (totalSocDelta / totalDist) * 100;
-                this.setEl('summaryConsumption', BYD.units.per100Val(socPer100km).toFixed(1) + '%');
+                this.setEl('summaryConsumption', BYD.units.per100Val(socPer100km).toFixedL(1) + '%');
             } else {
                 this.setEl('summaryConsumption', '--');
             }
@@ -2667,16 +2667,16 @@ const TRIPS = {
         // kWh, so no SoC fallback (that lives in the consumption tile above).
         if (totalDist > 0.5 && totalEnergy > 0) {
             const kmPerKwh = totalDist / totalEnergy;
-            this.setEl('summaryEfficiency2', BYD.units.effVal(kmPerKwh).toFixed(1));
+            this.setEl('summaryEfficiency2', BYD.units.effVal(kmPerKwh).toFixedL(1));
         } else {
             this.setEl('summaryEfficiency2', '--');
         }
 
         if (totalCost > 0) {
-            this.setEl('summaryCost', (this.currency || '$') + totalCost.toFixed(1));
+            this.setEl('summaryCost', (this.currency || '$') + totalCost.toFixedL(1));
         } else if (totalEnergy > 0 && this.electricityRate > 0) {
             const computed = totalEnergy * this.electricityRate;
-            this.setEl('summaryCost', (this.currency || '$') + computed.toFixed(1));
+            this.setEl('summaryCost', (this.currency || '$') + computed.toFixedL(1));
         } else {
             this.setEl('summaryCost', '--');
         }
@@ -2689,9 +2689,9 @@ const TRIPS = {
             if (anyPhev && totalLitres > 0) {
                 var label;
                 if (this.fuelUnit === 'gal') {
-                    label = (totalLitres / this.LITRES_PER_GAL).toFixed(1) + ' gal';
+                    label = (totalLitres / this.LITRES_PER_GAL).toFixedL(1) + ' gal';
                 } else {
-                    label = totalLitres.toFixed(1) + ' L';
+                    label = totalLitres.toFixedL(1) + ' L';
                 }
                 this.setEl('summaryFuel', label);
                 fuelTile.style.display = '';
@@ -3046,7 +3046,7 @@ const TRIPS = {
             container = document.createElement('div');
             container.id = 'petrolRangeSubline';
             container.className = 'range-petrol-subline';
-            container.style.cssText = 'margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;';
+            container.style.cssText = 'margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;';
             capsule.parentNode.insertBefore(container, capsule.nextSibling);
         }
 
@@ -3316,7 +3316,7 @@ const TRIPS = {
             this.setEl('detailSubtitle', start.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) +
                 ' – ' + new Date(trip.endTime || trip.end_time).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }));
             this.setEl('detailDuration', this.formatDuration(trip.durationSeconds || trip.duration_seconds || 0));
-            this.setEl('detailSocDelta', socPair ? ((trip.socStart || trip.soc_start || 0) - (trip.socEnd || trip.soc_end || 0)).toFixed(2) + '%' : '--');
+            this.setEl('detailSocDelta', socPair ? ((trip.socStart || trip.soc_start || 0) - (trip.socEnd || trip.soc_end || 0)).toFixedL(2) + '%' : '--');
             // Show energy kWh or efficiency
             const detailEnergy = trip.energyUsedKwh || trip.energy_used_kwh || 0;
             // Signed net energy: negative when the pack ended FULLER than it
@@ -3336,8 +3336,8 @@ const TRIPS = {
             // reads) fall through every real branch — show '--', not "0.00".
             const detailEffSoc = trip.efficiencySocPerKm || trip.efficiency_soc_per_km || 0;
             this.setEl('detailEfficiency', recovered ? '--'
-                : (displayEnergy !== 0 ? (energyMetered ? displayEnergy.toFixed(3) : displayEnergy.toFixed(2)) + ' kWh'
-                : (energyMetered ? '0.000 kWh' : (detailEffSoc > 0 ? detailEffSoc.toFixed(2) : '--'))));
+                : (displayEnergy !== 0 ? (energyMetered ? displayEnergy.toFixedL(3) : displayEnergy.toFixedL(2)) + ' kWh'
+                : (energyMetered ? '0.000 kWh' : (detailEffSoc > 0 ? detailEffSoc.toFixedL(2) : '--'))));
             // Average consumption: kWh/100km or %/100km — convert per-100 rate
             // when the user is on miles (kWh/100mi = kWh/100km / KM_TO_MI).
             const tripDist = trip.distanceKm || trip.distance_km || 0;
@@ -3345,19 +3345,19 @@ const TRIPS = {
                 this.setEl('detailConsumption', '--');
             } else if (tripDist > 0.1 && displayEnergy !== 0) {
                 const per100km = (displayEnergy / tripDist) * 100;
-                this.setEl('detailConsumption', BYD.units.per100Val(per100km).toFixed(2));
+                this.setEl('detailConsumption', BYD.units.per100Val(per100km).toFixedL(2));
             } else if (tripDist > 0.1 && energyMetered) {
                 // Metered zero over a real distance — report the rate as 0, not
                 // "--": the vehicle measured it and it genuinely drew nothing
                 // (e.g. a PHEV leg driven entirely on the engine).
-                this.setEl('detailConsumption', (0).toFixed(2));
+                this.setEl('detailConsumption', (0).toFixedL(2));
             } else if (tripDist > 0.1) {
                 // SoC-based consumption needs BOTH bookends — a failed end
                 // read (stored 0) would fabricate a full-pack consumption.
                 const socDelta = (trip.socStart || trip.soc_start || 0) - (trip.socEnd || trip.soc_end || 0);
                 if (socPair && socDelta > 0) {
                     const socPer100km = (socDelta / tripDist) * 100;
-                    this.setEl('detailConsumption', BYD.units.per100Val(socPer100km).toFixed(2) + '%');
+                    this.setEl('detailConsumption', BYD.units.per100Val(socPer100km).toFixedL(2) + '%');
                 } else {
                     this.setEl('detailConsumption', '--');
                 }
@@ -3368,20 +3368,20 @@ const TRIPS = {
             // only — mirrors the period-summary tile.
             if (!recovered && tripDist > 0.1 && detailEnergy > 0) {
                 const kmPerKwh = tripDist / detailEnergy;
-                this.setEl('detailEfficiency2', BYD.units.effVal(kmPerKwh).toFixed(1));
+                this.setEl('detailEfficiency2', BYD.units.effVal(kmPerKwh).toFixedL(1));
             } else {
                 this.setEl('detailEfficiency2', '--');
             }
-            this.setEl('detailDistance', BYD.units.distVal(trip.distanceKm || trip.distance_km || 0).toFixed(2));
-            this.setEl('detailAvgSpeed', BYD.units.speedVal(trip.avgSpeedKmh || trip.avg_speed_kmh || 0).toFixed(2));
-            this.setEl('detailMaxSpeed', BYD.units.speedVal(trip.maxSpeedKmh || trip.max_speed_kmh || 0).toFixed(2));
+            this.setEl('detailDistance', BYD.units.distVal(trip.distanceKm || trip.distance_km || 0).toFixedL(2));
+            this.setEl('detailAvgSpeed', BYD.units.speedVal(trip.avgSpeedKmh || trip.avg_speed_kmh || 0).toFixedL(2));
+            this.setEl('detailMaxSpeed', BYD.units.speedVal(trip.maxSpeedKmh || trip.max_speed_kmh || 0).toFixedL(2));
             // Each SoC bookend shows only if IT was read (>0): a recovery-
             // finalized row keeps a real start SoC but has no end read, and
             // rendering that missing side as "0.00%" reads as a dead pack.
             const detailSocStartVal = trip.socStart || trip.soc_start || 0;
             const detailSocEndVal = trip.socEnd || trip.soc_end || 0;
-            this.setEl('detailSocStart', detailSocStartVal > 0 ? detailSocStartVal.toFixed(2) + '%' : '--');
-            this.setEl('detailSocEnd', detailSocEndVal > 0 ? detailSocEndVal.toFixed(2) + '%' : '--');
+            this.setEl('detailSocStart', detailSocStartVal > 0 ? detailSocStartVal.toFixedL(2) + '%' : '--');
+            this.setEl('detailSocEnd', detailSocEndVal > 0 ? detailSocEndVal.toFixedL(2) + '%' : '--');
 
             // Odometer tiles — absolute start/end readings, unit-aware. Only
             // shown when both are present (>0); recovered trips and HALs that
@@ -3420,14 +3420,14 @@ const TRIPS = {
             const fuelEndTile = document.getElementById('detailFuelEndTile');
             const litresTile = document.getElementById('detailLitresUsedTile');
             if (detailFuelStart >= 0 && detailFuelEnd >= 0) {
-                this.setEl('detailFuelStart', detailFuelStart.toFixed(2) + '%');
-                this.setEl('detailFuelEnd', detailFuelEnd.toFixed(2) + '%');
+                this.setEl('detailFuelStart', detailFuelStart.toFixedL(2) + '%');
+                this.setEl('detailFuelEnd', detailFuelEnd.toFixedL(2) + '%');
                 if (fuelStartTile) fuelStartTile.style.display = '';
                 if (fuelEndTile) fuelEndTile.style.display = '';
                 if (detailLitres > 0) {
                     var litresLabel = this.fuelUnit === 'gal'
-                        ? (detailLitres / this.LITRES_PER_GAL).toFixed(2) + ' gal'
-                        : detailLitres.toFixed(2) + ' L';
+                        ? (detailLitres / this.LITRES_PER_GAL).toFixedL(2) + ' gal'
+                        : detailLitres.toFixedL(2) + ' L';
                     this.setEl('detailLitresUsed', litresLabel);
                     if (litresTile) litresTile.style.display = '';
                 } else if (litresTile) {
@@ -3452,7 +3452,7 @@ const TRIPS = {
                 const gradLabels = { FLAT: BYD.i18n.t('trip.grad_profile.flat'), HILLY: BYD.i18n.t('trip.grad_profile.hilly'), MOUNTAIN_CLIMB: BYD.i18n.t('trip.grad_profile.climb'), MOUNTAIN_DESCENT: BYD.i18n.t('trip.grad_profile.descent') };
                 const gradColors = { FLAT: 'rgba(34,197,94,0.15);color:#22C55E', HILLY: 'rgba(245,158,11,0.15);color:#F59E0B', MOUNTAIN_CLIMB: 'rgba(239,68,68,0.15);color:#EF4444', MOUNTAIN_DESCENT: 'rgba(14,165,233,0.15);color:#0EA5E9' };
                 gradEl.innerHTML = gradLabels[gradProfile] || gradProfile;
-                gradEl.style.cssText = 'display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;background:' + (gradColors[gradProfile] || gradColors.FLAT);
+                gradEl.style.cssText = 'display:inline-flex;padding:3px 10px;border-radius:20px;font-size:14px;font-weight:600;background:' + (gradColors[gradProfile] || gradColors.FLAT);
             } else if (gradEl) {
                 gradEl.style.display = 'none';
             }
@@ -3461,7 +3461,7 @@ const TRIPS = {
             const detailCost = trip.tripCost || trip.trip_cost || 0;
             const detailCurrency = trip.currency || this.currency || '$';
             const detailAngabe = this._kostenAngabe(trip);
-            this.setEl('detailCost', recovered ? '--' : (detailAngabe ? detailAngabe.text : (detailCost > 0 ? detailCurrency + detailCost.toFixed(2) : '--')));
+            this.setEl('detailCost', recovered ? '--' : (detailAngabe ? detailAngabe.text : (detailCost > 0 ? BYD.fmt.money(detailCost, 2, detailCurrency) : '--')));
             try { const dc = document.getElementById('detailCost'); if (dc) dc.title = (!recovered && detailAngabe && detailAngabe.title) || ''; } catch (e) {}
             if (recovered) { this.renderCostBreakdown(null, detailCurrency); } else { this.renderCostBreakdown(trip, detailCurrency); }
             // 0.1.43.20: „Gespart gegenüber Benzin“ nur mit bekanntem Strompreis und nicht bei Hybrid
@@ -3740,7 +3740,7 @@ const TRIPS = {
             const socE = parseFloat(tripData.socEnd || tripData.soc_end || 0);
             const totalSamples = samples.length - 1;
             const socAtIdx = totalSamples > 0 ? socS + (socE - socS) * (idx / totalSamples) : socS;
-            this.setEl('sliderSoc', socAtIdx.toFixed(1));
+            this.setEl('sliderSoc', socAtIdx.toFixedL(1));
         }
 
         // 2. Auto auf der Karte mitführen (Richtung geglättet, siehe _smoothedHeading)
@@ -3814,19 +3814,19 @@ const TRIPS = {
 
             // Summary banner
             var energyDelta = tripEnergy - avgEnergy;
-            var energyPct = avgEnergy > 0 ? Math.abs(energyDelta / avgEnergy * 100).toFixed(0) : 0;
+            var energyPct = avgEnergy > 0 ? Math.abs(energyDelta / avgEnergy * 100).toFixedL(0) : 0;
             var isBetter = energyDelta < 0;
 
             if (avgEnergy > 0 && tripEnergy > 0) {
                 if (isBetter) {
                     html += '<div style="padding:12px 14px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;margin-bottom:12px;">';
                     html += '<div style="font-size:14px;font-weight:600;color:#22C55E;">🎉 Used ' + energyPct + '% less energy than usual</div>';
-                    html += '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">#' + rank + ' of ' + totalOnRoute + ' trips on this route</div>';
+                    html += '<div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">#' + rank + ' of ' + totalOnRoute + ' trips on this route</div>';
                     html += '</div>';
                 } else {
                     html += '<div style="padding:12px 14px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:12px;margin-bottom:12px;">';
                     html += '<div style="font-size:14px;font-weight:600;color:var(--warning);">📊 Used ' + energyPct + '% more energy than usual</div>';
-                    html += '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">#' + rank + ' of ' + totalOnRoute + ' trips on this route</div>';
+                    html += '<div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">#' + rank + ' of ' + totalOnRoute + ' trips on this route</div>';
                     html += '</div>';
                 }
             }
@@ -3835,33 +3835,33 @@ const TRIPS = {
             html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
             // This trip
             html += '<div style="padding:12px;background:var(--bg-elevated);border-radius:10px;border:1px solid var(--border-subtle);">';
-            html += '<div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">This trip</div>';
-            if (tripEnergy > 0) html += '<div style="font-size:13px;color:var(--text-primary);margin-bottom:4px;">' + this.ICON_ELECTRIC + ' ' + tripEnergy.toFixed(1) + ' kWh</div>';
-            html += '<div style="font-size:13px;color:var(--text-primary);margin-bottom:4px;">⏱ ' + Math.round(tripDur/60) + BYD.units.minuteSuffix(false, false) + '</div>';
-            if (tripCost > 0) html += '<div style="font-size:13px;color:var(--text-primary);">💰 ' + currency + tripCost.toFixed(1) + '</div>';
+            html += '<div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">This trip</div>';
+            if (tripEnergy > 0) html += '<div style="font-size:14px;color:var(--text-primary);margin-bottom:4px;">' + this.ICON_ELECTRIC + ' ' + tripEnergy.toFixedL(1) + ' kWh</div>';
+            html += '<div style="font-size:14px;color:var(--text-primary);margin-bottom:4px;">⏱ ' + Math.round(tripDur/60) + BYD.units.minuteSuffix(false, false) + '</div>';
+            if (tripCost > 0) html += '<div style="font-size:14px;color:var(--text-primary);">💰 ' + BYD.fmt.money(tripCost, 1, currency) + '</div>';
             html += '</div>';
             // Route avg
             html += '<div style="padding:12px;background:var(--bg-elevated);border-radius:10px;border:1px solid var(--border-subtle);">';
-            html += '<div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Route average</div>';
-            if (avgEnergy > 0) html += '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">' + this.ICON_ELECTRIC + ' ' + avgEnergy.toFixed(1) + ' kWh</div>';
-            html += '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">⏱ ' + Math.round(avgDur/60) + BYD.units.minuteSuffix(false, false) + '</div>';
-            if (avgCost > 0) html += '<div style="font-size:13px;color:var(--text-secondary);">💰 ' + currency + avgCost.toFixed(1) + '</div>';
+            html += '<div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Route average</div>';
+            if (avgEnergy > 0) html += '<div style="font-size:14px;color:var(--text-secondary);margin-bottom:4px;">' + this.ICON_ELECTRIC + ' ' + avgEnergy.toFixedL(1) + ' kWh</div>';
+            html += '<div style="font-size:14px;color:var(--text-secondary);margin-bottom:4px;">⏱ ' + Math.round(avgDur/60) + BYD.units.minuteSuffix(false, false) + '</div>';
+            if (avgCost > 0) html += '<div style="font-size:14px;color:var(--text-secondary);">💰 ' + BYD.fmt.money(avgCost, 1, currency) + '</div>';
             html += '</div>';
             html += '</div>';
 
             // Sparkline
             if (similar.length >= 2) {
-                html += '<div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">Energy trend (oldest → newest)</div>';
+                html += '<div style="font-size:14px;color:var(--text-muted);margin-bottom:4px;">Energy trend (oldest → newest)</div>';
                 html += '<canvas id="routeSparkline" class="sparkline-container" style="width:100%;height:40px;"></canvas>';
             }
 
             // Compare on Map button
             if (stats.bestTripId > 0) {
-                html += '<button onclick="TRIPS.showRouteMapComparison(' + tripId + ',' + stats.bestTripId + ',' + (stats.worstTripId > 0 ? stats.worstTripId : -1) + ')" style="width:100%;padding:10px;margin:8px 0;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:8px;color:var(--brand-primary);font-size:13px;font-weight:600;cursor:pointer;">🗺️ Compare on Map</button>';
+                html += '<button onclick="TRIPS.showRouteMapComparison(' + tripId + ',' + stats.bestTripId + ',' + (stats.worstTripId > 0 ? stats.worstTripId : -1) + ')" style="width:100%;padding:10px;margin:8px 0;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:8px;color:var(--brand-primary);font-size:14px;font-weight:600;cursor:pointer;">🗺️ Compare on Map</button>';
             }
 
             // Recent trips — clickable links
-            html += '<div style="font-size:11px;color:var(--text-muted);margin:8px 0 6px;text-transform:uppercase;letter-spacing:0.5px;">Trips on this route (' + data.count + ')</div>';
+            html += '<div style="font-size:14px;color:var(--text-muted);margin:8px 0 6px;text-transform:uppercase;letter-spacing:0.5px;">Trips on this route (' + data.count + ')</div>';
             similar.slice(0, 5).forEach(function(t) {
                 var date = new Date(t.startTime || t.start_time).toLocaleDateString(BYD.i18n.getLang(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
                 var energy = (t.energyUsedKwh || t.energy_used_kwh || 0);
@@ -3869,8 +3869,8 @@ const TRIPS = {
                 var isBest = t.id === stats.bestTripId;
                 html += '<div class="route-comparison-item" style="cursor:pointer;" onclick="TRIPS.showDetail(' + t.id + ')">';
                 html += '<span class="route-comparison-date">' + date + (isBest ? ' 🏆' : '') + '</span>';
-                html += '<span class="route-comparison-eff">' + (energy > 0 ? energy.toFixed(1) + ' kWh' : '--') + (cost > 0 ? ' · ' + currency + cost.toFixed(0) : '') + '</span>';
-                html += '<span style="color:var(--brand-primary);font-size:12px;" class="rtl-flip-arrow">→</span>';
+                html += '<span class="route-comparison-eff">' + (energy > 0 ? energy.toFixedL(1) + ' kWh' : '--') + (cost > 0 ? ' · ' + BYD.fmt.money(cost, 0, currency) : '') + '</span>';
+                html += '<span style="color:var(--brand-primary);font-size:14px;" class="rtl-flip-arrow">→</span>';
                 html += '</div>';
             });
 
@@ -4164,37 +4164,37 @@ const TRIPS = {
         var curEsc = esc(currency);
 
         var rows = [];
-        var title = '<div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">'
+        var title = '<div style="font-size:14px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">'
             + esc(BYD.i18n.t('trip.cost_breakdown_title')) + '</div>';
 
         if (electricCost > 0) {
-            rows.push('<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:4px;">'
+            rows.push('<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-secondary);margin-bottom:4px;">'
                 + '<span>' + this.ICON_ELECTRIC + ' ' + esc(BYD.i18n.t('trip.cost_electric_line', {
-                    kwh: energyKwh.toFixed(1),
-                    rate: currency + rate.toFixed(2)
+                    kwh: energyKwh.toFixedL(1),
+                    rate: BYD.fmt.money(rate, 2, currency)
                   })) + '</span>'
-                + '<span style="color:var(--text-primary);">' + curEsc + electricCost.toFixed(2) + '</span>'
+                + '<span style="color:var(--text-primary);">' + BYD.fmt.money(electricCost, 2, curEsc) + '</span>'
                 + '</div>');
         }
         if (fuelCost > 0) {
-            rows.push('<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:4px;">'
+            rows.push('<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-secondary);margin-bottom:4px;">'
                 + '<span>' + this.ICON_PETROL + ' ' + esc(BYD.i18n.t('trip.cost_petrol_line', {
-                    litres: litres.toFixed(2),
-                    rate: currency + fuelPrice.toFixed(2)
+                    litres: litres.toFixedL(2),
+                    rate: BYD.fmt.money(fuelPrice, 2, currency)
                   })) + '</span>'
-                + '<span style="color:var(--text-primary);">' + curEsc + fuelCost.toFixed(2) + '</span>'
+                + '<span style="color:var(--text-primary);">' + BYD.fmt.money(fuelCost, 2, curEsc) + '</span>'
                 + '</div>');
         } else if (isPhev && litres <= 0 && this.tankCapacityL <= 0) {
             // PHEV with no metered fuel and no tank size set — surface a
             // one-line nudge so users know why the petrol leg is absent.
             // (When litres > 0 the burn is metered from the HAL accumulator
             // and tank capacity is irrelevant, so we don't nag here.)
-            rows.push('<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">'
+            rows.push('<div style="font-size:14px;color:var(--text-muted);margin-top:4px;">'
                 + esc(BYD.i18n.t('trip.cost_set_tank_hint')) + '</div>');
         }
-        rows.push('<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-primary);font-weight:600;border-top:1px solid var(--border-subtle);padding-top:6px;margin-top:6px;">'
+        rows.push('<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-primary);font-weight:600;border-top:1px solid var(--border-subtle);padding-top:6px;margin-top:6px;">'
             + '<span>' + esc(BYD.i18n.t('trip.cost_total_line')) + '</span>'
-            + '<span>' + curEsc + totalCost.toFixed(2) + '</span>'
+            + '<span>' + BYD.fmt.money(totalCost, 2, curEsc) + '</span>'
             + '</div>');
 
         // l/100km capsule + HEV mode share — these are useful diagnostics
@@ -4202,7 +4202,7 @@ const TRIPS = {
         var foot = [];
         if (litres > 0 && distKm > 0.1) {
             var lp100 = (litres * 100) / distKm;
-            foot.push(BYD.i18n.t('trip.consumption_l_per_100km', { value: lp100.toFixed(1) }));
+            foot.push(BYD.i18n.t('trip.consumption_l_per_100km', { value: lp100.toFixedL(1) }));
         }
         // HEV mode share. Prefer DISTANCE: the engine idles in traffic and runs at low speed, so
         // its share of the trip's TIME badly understates how far the car actually moved on it —
@@ -4246,7 +4246,7 @@ const TRIPS = {
             if (pct > 0) foot.push(BYD.i18n.t('trip.ice_share_time_label', { pct: pct }));
         }
         var footHtml = foot.length > 0
-            ? '<div style="font-size:11px;color:var(--text-muted);margin-top:8px;">' + foot.join(' · ') + '</div>'
+            ? '<div style="font-size:14px;color:var(--text-muted);margin-top:8px;">' + foot.join(' · ') + '</div>'
             : '';
 
         container.innerHTML = title + rows.join('') + footHtml;
@@ -4266,7 +4266,7 @@ const TRIPS = {
         }
 
         if (!moments) {
-            list.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:12px 0;">' + BYD.i18n.t('trip.no_micro_data') + '</div>';
+            list.innerHTML = '<div style="color:var(--text-muted);font-size:14px;padding:12px 0;">' + BYD.i18n.t('trip.no_micro_data') + '</div>';
             return;
         }
 
@@ -4282,14 +4282,14 @@ const TRIPS = {
             items.push({ icon: '🛑', label: 'Coast-Brake Events', value: moments.coastBrakeEvents.length });
             if (moments.coastBrakeEvents.length > 0) {
                 const avgGap = moments.coastBrakeEvents.reduce((s, e) => s + (e.coastGapMs || e.coast_gap_ms || 0), 0) / moments.coastBrakeEvents.length / 1000;
-                items.push({ icon: '⏳', label: 'Avg Coast Gap', value: avgGap.toFixed(1) + BYD.units.secondSuffix(true) });
+                items.push({ icon: '⏳', label: 'Avg Coast Gap', value: avgGap.toFixedL(1) + BYD.units.secondSuffix(true) });
             }
         }
         if (moments.pedalSmoothnessWindows) {
             const avgSmooth = moments.pedalSmoothnessWindows.length > 0
                 ? moments.pedalSmoothnessWindows.reduce((s, w) => s + (w.stdDev || w.std_dev || 0), 0) / moments.pedalSmoothnessWindows.length
                 : 0;
-            items.push({ icon: '📊', label: 'Pedal Smoothness (σ)', value: avgSmooth.toFixed(1) });
+            items.push({ icon: '📊', label: 'Pedal Smoothness (σ)', value: avgSmooth.toFixedL(1) });
         }
 
         items.forEach(item => {
@@ -4299,7 +4299,7 @@ const TRIPS = {
             const tip = tooltips[item.label] || '';
             el.innerHTML = '<span class="moment-icon">' + item.icon + '</span>' +
                 '<div style="flex:1;"><span>' + item.label + '</span>' +
-                (tip ? '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;line-height:1.3;">' + tip + '</div>' : '') +
+                (tip ? '<div style="font-size:14px;color:var(--text-muted);margin-top:2px;line-height:1.3;">' + tip + '</div>' : '') +
                 '</div>' +
                 '<span class="moment-value">' + item.value + '</span>';
             list.appendChild(el);
@@ -4750,8 +4750,8 @@ const TRIPS = {
             ctx.fillStyle = 'rgba(245,158,11,0.7)';
             ctx.font = '10px Inter, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText(socStart.toFixed(1) + '%', w - 2, pad.top + ch - ((socStart - socMin) / socRange) * ch + 3);
-            ctx.fillText(socEnd.toFixed(1) + '%', w - 2, pad.top + ch - ((socEnd - socMin) / socRange) * ch + 3);
+            ctx.fillText(socStart.toFixedL(1) + '%', w - 2, pad.top + ch - ((socStart - socMin) / socRange) * ch + 3);
+            ctx.fillText(socEnd.toFixedL(1) + '%', w - 2, pad.top + ch - ((socEnd - socMin) / socRange) * ch + 3);
 
             // SoC line
             ctx.beginPath();
@@ -4836,7 +4836,7 @@ const TRIPS = {
                 const progress = (s[axisKey] - tStart) / tRange;
                 const socAtPoint = socStart + (socEnd - socStart) * progress;
                 ctx.fillStyle = 'rgba(245,158,11,0.8)';
-                ctx.fillText('SoC: ' + socAtPoint.toFixed(1) + '%', tx + 8, ty + 60);
+                ctx.fillText('SoC: ' + socAtPoint.toFixedL(1) + '%', tx + 8, ty + 60);
             }
         } else {
             this.setupChartHover(canvas, telemetry, axisKey, tStart, tRange, cw, pad);

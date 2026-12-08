@@ -346,6 +346,7 @@ public final class AssistenzHinweis {
         try {
             r.put("ok", true).put("hinweisVersion", HINWEIS_VERSION).put("hinweisBestaetigt", bestaetigt());
         } catch (Exception ignored) {
+            logger.warn("AssistenzHinweis.status: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         return r;
     }
@@ -384,6 +385,7 @@ public final class AssistenzHinweis {
             try {
                 req = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
             } catch (Exception ignored) {
+                logger.warn("AssistenzHinweis.handle: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
             }
             JSONObject r = bestaetigen(req == null ? "" : req.optString("version", ""));
             at.greenchili.surfmate.server.HttpResponse.sendJson(out, r.toString());
@@ -406,6 +408,7 @@ public final class AssistenzHinweis {
                             : at.greenchili.surfmate.server.Messages.text("vehicle_control.assistenz_hinweis_fehlt",
                                     "Please confirm the notice about driver assistance systems first."));
         } catch (Exception ignored) {
+            logger.warn("AssistenzHinweis.ablehnung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")");
         }
         return r;
     }

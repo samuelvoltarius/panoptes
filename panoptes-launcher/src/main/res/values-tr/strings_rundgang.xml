@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rundgang 08.12.2026: sicherer Import (D-1), Notansicht (D-2), Rückgängig (D-3), Hinweis ohne Daten (U-8) -->
+<resources>
+    <string name="import_zu_gross">Dosya bir düzen için çok büyük (en fazla 256 kB).</string>
+    <string name="zurueckgesetzt">Düzen varsayılana ayarlandı</string>
+    <string name="rueckgaengig_ok">Eski düzenin geri geldi</string>
+    <string name="notfall_titel">Panoptes Launcher birkaç kez çöktü</string>
+    <string name="notfall_text">Araba kullanılabilir kalsın diye bunun yerine bu basit ekran açılıyor. Nasıl devam edeceğini seç.</string>
+    <string name="notfall_byd">BYD ana ekranına dön</string>
+    <string name="notfall_home_wahl">Varsayılan ana ekranı seç</string>
+    <string name="notfall_einstellungen">Android ayarları</string>
+    <string name="notfall_layout_zurueck">Düzeni sıfırla ve yeniden başla</string>
+    <string name="notfall_normal">Normal başlat</string>
+    <string name="daten_ohne_panoptes">Panoptes olmadan araç verileri yok (hız, batarya, lastikler)</string>
+    <string name="daten_keine_verbindung">Panoptes şu an yanıt vermiyor – hız, batarya ve lastikler sonra gelecek</string>
+    <string name="daten_wartet">Araç verileri bekleniyor …</string>
+</resources>

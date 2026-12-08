@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
     <title data-i18n="launcherlayout.titel">Launcher einrichten</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=14"></script>
-    <script src="../shared/app-shell.js?v=pn47"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn17">
+    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/app-shell.js?v=pn49"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .ll-status { min-height:24px; margin:4px 0 12px; color:var(--text-muted); line-height:1.45; font-size:15px; }
         .ll-status.error { color:var(--status-error); }
@@ -25,13 +25,13 @@
         .ll-kachel { position:relative; z-index:1; border-radius:12px; background:rgba(255,255,255,.10); color:#eaf4f4; display:flex;
             align-items:center; justify-content:center; text-align:center; padding:4px; font-size:15px; font-weight:600; cursor:grab;
             touch-action:none; user-select:none; -webkit-user-select:none; overflow:hidden; overflow-wrap:anywhere; }
-        .ll-kachel.app { background:rgba(255,255,255,.18); font-weight:500; font-size:13px; }
+        .ll-kachel.app { background:rgba(255,255,255,.18); font-weight:500; font-size:14px; }
         .ll-kachel.ordner { background:rgba(127,209,199,.22); }
         .ll-kachel.gewaehlt { outline:3px solid #7fd1c7; outline-offset:-3px; }
         .ll-kachel.zieht { opacity:.6; }
         .ll-dock { display:flex; align-items:center; gap:1.4%; height:17%; padding:1% 0; }
         .ll-dock span { flex:0 0 auto; min-width:9%; height:100%; border-radius:10px; background:rgba(255,255,255,.14); color:#eaf4f4;
-            display:flex; align-items:center; justify-content:center; font-size:11px; padding:0 4px; box-sizing:border-box; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+            display:flex; align-items:center; justify-content:center; font-size:14px; padding:0 4px; box-sizing:border-box; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
         .ll-dock span.haus { min-width:7%; background:rgba(127,209,199,.3); font-size:18px; }
         .ll-wahl { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
         .ll-wahl .btn { min-height:52px; font-size:16px; }
@@ -44,11 +44,11 @@
         .ll-schalter { display:flex; align-items:center; gap:12px; min-height:56px; cursor:pointer; }
         .ll-schalter-text { flex:1; min-width:0; }
         .ll-schalter-text b { display:block; font-size:16px; }
-        .ll-schalter-text small { display:block; color:var(--text-muted); font-size:13px; line-height:1.35; }
+        .ll-schalter-text small { display:block; color:var(--text-muted); font-size:14px; line-height:1.35; }
         .ll-hg { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
         .ll-hg .btn { min-height:56px; font-size:16px; }
         .ll-hg .btn.aktiv { background:var(--accent-primary, #2a9d8f); color:#fff; border-color:transparent; }
-        @media (max-width:520px) { .ll-kachel { font-size:11px; } .ll-kachel.app { font-size:10px; } }
+        @media (max-width:520px) { .ll-kachel { font-size:14px; } .ll-kachel.app { font-size:14px; } }
     </style>
 </head>
 <body>
@@ -106,7 +106,7 @@
         </div>
     </main>
 </div>
-<script src="../shared/core.js?v=pn6"></script>
+<script src="../shared/core.js?v=pn7"></script>
 <script>
 (function () {
     'use strict';
