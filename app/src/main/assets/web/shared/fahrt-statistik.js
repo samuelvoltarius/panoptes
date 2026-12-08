@@ -2,7 +2,7 @@
  * 03.11.2026: Zwei Karten im Reiter „Statistik“ der Fahrten-Seite.
  *  1. Verbrauch gegen Außentemperatur (GET /api/trips/verbrauch-temperatur): ein Punkt je 5 °C, gewichtet nach Strecke.
  *     Fahrten ohne bekannte Außentemperatur zählen nicht mit und werden nur genannt.
- *  2. Verlust im Stand (GET /api/trips/standverlust): % und kWh je Tag, Wächter wach/aus getrennt, wenn belegt.
+ *  2. Verlust im Stand (GET /api/trips/standverlust): % und kWh je Tag, Wächter scharf/aus getrennt, wenn belegt.
  *  3. 0.1.43.20 Verbrauch laut BYD (GET /api/trips/byd-verbrauch): BYDs Fahrtenbuch, still aus ohne Datei.
  *  4. 0.1.43.25 Woche im Vergleich (GET /api/trips/byd-woche): BYD-Wochenkurve gegen den Modellschnitt.
  * Nur Lesen, keine Orte. Lädt erst, wenn eine Karte sichtbar wird.
@@ -107,7 +107,7 @@
             return;
         }
         var tab = el('div', 'display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:baseline;width:100%;');
-        [['gesamt', 'stand_gesamt', 'Alle Parkzeiten'], ['an', 'stand_an', 'Wächter wach'],
+        [['gesamt', 'stand_gesamt', 'Alle Parkzeiten'], ['an', 'stand_an', 'Wächter scharf'],
          ['aus', 'stand_aus', 'Wächter aus'], ['unbekannt', 'stand_unbekannt', 'Wächter nicht belegt']].forEach(function (z) {
             var w = g[z[0]];
             if (!w || !w.parkzeiten) return;

@@ -101,6 +101,37 @@ public class NaviApiHandler {
             HttpResponse.sendJson(out, res.optBoolean("ok") ? 200 : 400, res.toString());
             return true;
         }
+        // 0.1.43.39 (V-5) „Ankunft teilen“: die Führung (App-Prozess, Loopback) meldet Restzeit + Namen, keine Position;
+        // teilen/beenden nur am Display oder mit Login (Web-Sitzung: WebSitzungRechte NIE), nie extern.
+        if (path.equals("/api/navi/ankunft") || path.equals("/api/navi/ankunft/stand")) {
+            if (AuthMiddleware.isExternRequest()) {
+                HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"verboten\"}");
+                return true;
+            }
+            at.greenchili.surfmate.planer.AnkunftTeilen ank = at.greenchili.surfmate.planer.AnkunftTeilen.laufzeit();
+            long jetzt = System.currentTimeMillis();
+            if (path.equals("/api/navi/ankunft") && "GET".equals(method)) {
+                HttpResponse.sendJson(out, ank.status(jetzt).toString());
+                return true;
+            }
+            if (!"POST".equals(method)) {
+                HttpResponse.sendError(out, 405, "Method Not Allowed");
+                return true;
+            }
+            JSONObject req;
+            try {
+                req = new JSONObject(body == null || body.isEmpty() || body.length() > 1024 ? "{}" : body);
+            } catch (Exception e) {
+                req = new JSONObject();
+            }
+            JSONObject res;
+            if (path.endsWith("/stand")) res = ank.stand(req, jetzt);
+            else if ("teilen".equals(req.optString("aktion"))) res = ank.teilen(jetzt);
+            else if ("beenden".equals(req.optString("aktion"))) res = ank.beenden(jetzt);
+            else res = new JSONObject().put("ok", false).put("grund", "aktion");
+            HttpResponse.sendJson(out, res.toString());
+            return true;
+        }
         // Ziel aus Google-Maps-, Waze- oder geo:-Link: im Auto gelesen, nie an den Planer. Kurzlinks nur mit
         // „aufloesen“: HEAD vom Auto, nur der Location-Kopf (ZielLink). Link und Koordinaten werden nicht geloggt.
         if (path.equals("/api/navi/link")) {
@@ -327,7 +358,7 @@ public class NaviApiHandler {
         long ms = 0;
         try {
             if (retryAfter != null) ms = Long.parseLong(retryAfter.trim()) * 1000L;
-        } catch (NumberFormatException ignored) { }
+        } catch (NumberFormatException ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("NaviApiHandler").warn("NaviApiHandler.fuehrungPauseMs: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         if (ms <= 0) ms = FUEHRUNG_PAUSE_429_MS;
         if (code == 503) ms = Math.max(ms, FUEHRUNG_PAUSE_503_MS);
         return Math.min(ms, FUEHRUNG_PAUSE_MAX_MS);
@@ -380,7 +411,7 @@ public class NaviApiHandler {
             JSONObject p = UnifiedConfigManager.loadConfig().optJSONObject("planner");
             String b = p != null ? p.optString("baseUrl", "") : "";
             if (b.startsWith("https://")) return b.endsWith("/") ? b : b + "/";
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("NaviApiHandler").warn("NaviApiHandler.baseUrlAusConfig: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return DEFAULT_BASE;
     }
 
@@ -570,7 +601,7 @@ public class NaviApiHandler {
         try {
             o.put("grund", "netz");
             o.put("wiederInS", s);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("NaviApiHandler").warn("NaviApiHandler.offline: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -580,7 +611,7 @@ public class NaviApiHandler {
         try {
             o.put("code", "routing_weg");
             o.put("warte_ms", Math.max(0L, warteMs));
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("NaviApiHandler").warn("NaviApiHandler.offlineFuehrung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -606,7 +637,7 @@ public class NaviApiHandler {
         try {
             o.put("ok", false);
             o.put("fehler", msg);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("NaviApiHandler").warn("NaviApiHandler.error: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 }

@@ -51,7 +51,7 @@
     <!-- Inverse / scrim -->
     <color name="md_sys_color_inverse_surface_dark">#EAF6F8</color>
     <color name="md_sys_color_inverse_on_surface_dark">#0A2238</color>
-    <color name="md_sys_color_inverse_primary_dark">#4E7F00</color>
+    <color name="md_sys_color_inverse_primary_dark">#3F7A00</color>
     <color name="md_sys_color_scrim_dark">#000000</color>
 
     <!-- Brand-aware status colors -->

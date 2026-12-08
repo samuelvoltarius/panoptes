@@ -944,7 +944,7 @@
     <string name="settings_action_check_update">Zoeken naar updates</string>
     <string name="settings_action_reset_data">Gegevens wissen…</string>
     <string name="cd_brand_logo">Panoptes</string>
-    <string name="dashboard_hero_headline">Bewaker waakt</string>
+    <string name="dashboard_hero_headline">Bewaker op scherp</string>
     <string name="dashboard_subtitle_all_systems">Alles draait</string>
     <string name="dashboard_subtitle_some_offline">%1$d van %2$d diensten actief</string>
     <string name="dashboard_subtitle_no_tunnel">Toegang op afstand niet verbonden</string>

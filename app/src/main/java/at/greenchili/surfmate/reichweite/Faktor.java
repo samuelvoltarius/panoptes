@@ -84,8 +84,7 @@ public final class Faktor {
             d.put("fahrten", liste.size());
             d.put("quelle", quelle);
             if (auto != null && !auto.isEmpty()) d.put("auto", auto);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Faktor").warn("Faktor.faktorMeldung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return d;
     }
 }

@@ -51,8 +51,7 @@ public final class Neuplanung {
                     o.put("lon", lon);
                 }
                 o.put("erstellt", erstelltMs);
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Neuplanung").warn("Neuplanung.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return o;
         }
 
@@ -163,8 +162,7 @@ public final class Neuplanung {
             b.put("soc_reserve", Math.round(reserve));
             if (fahrzeug != null && !fahrzeug.isEmpty()) b.put("fahrzeug", fahrzeug);
             if (autoId != null && autoId.matches("^a-[0-9a-f]{16}$")) b.put("auto", autoId);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Neuplanung").warn("Neuplanung.anfrage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return b;
     }
 

@@ -23,7 +23,7 @@ object FahrzeugModelle {
     /** Modelle mit eigenem Renderbild im Kern (wie `VehicleArt.drawableFor`, ohne den neutralen Rückfall). */
     val MIT_BILD = setOf("seal", "sealu", "sealudmi", "dolphin", "atto3", "seagull", "dolphinsurf")
 
-    /** Alle Modelle des Panoptes-Katalogs (manifest.json) und bekannte Namen mit ihrer Grundform. */
+    /** Rückfall ohne gemeinsame Fahrzeugliste: Modelle des Panoptes-Katalogs (manifest.json) und bekannte Namen mit Grundform. */
     val FORM: Map<String, FahrzeugStart.Form> = mapOf(
         // kompakt
         "dolphin" to FahrzeugStart.Form.KOMPAKT, "seagull" to FahrzeugStart.Form.KOMPAKT, "dolphinsurf" to FahrzeugStart.Form.KOMPAKT,
@@ -102,13 +102,14 @@ object FahrzeugModelle {
     fun hatBild(id: String?): Boolean = norm(id) in MIT_BILD || norm(kennung(id)) in MIT_BILD
 
     /**
-     * Grundform: bekanntes Modell aus der Tabelle, sonst laut gemeinsamer Fahrzeugliste (`form` über `aliase`), sonst nach
-     * Stichworten, sonst Kompakt (neutral, kein fremdes Modell).
+     * Grundform: 0.1.43.39 (V-3) zuerst laut gemeinsamer Fahrzeugliste (`form` über Kennung und `aliase`), nur ohne
+     * Liste oder für Namen, die sie nicht kennt (z. B. „Qin“), aus der Tabelle [FORM], sonst nach Stichworten, sonst
+     * Kompakt (neutral, kein fremdes Modell).
      */
     fun form(id: String?): FahrzeugStart.Form {
         val n = norm(id)
+        gemeinsam()?.let { g -> g.kennung(id)?.let { k -> g.form[k]?.let { return it } } }
         FORM[n]?.let { return it }
-        gemeinsam()?.let { g -> g.kennung(id)?.let { k -> (FORM[norm(k)] ?: g.form[k])?.let { return it } } }
         return when {
             listOf("sealu", "sealion", "atto", "tang", "song", "yuan", "suv", "shark").any { n.contains(it) } -> FahrzeugStart.Form.SUV
             listOf("seal", "han", "qin", "destroyer").any { n.contains(it) } -> FahrzeugStart.Form.LIMOUSINE

@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=15"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn50"></script>
+    <script src="../shared/app-shell.js?v=pn51"></script>
     <!--
       Per-page bottom-tab manifest. Five tabs grouped by user task:
         General   — mode toggle + schedule + deterrent (when/how surveillance runs)
@@ -137,8 +137,8 @@
                         <!-- Arm mode: Lock (arm on door-lock) vs Power (arm on power-off) -->
                         <div class="setting-row">
                             <div class="setting-info">
-                                <div class="setting-name" data-i18n="surveillance.arm_mode">Wann er aufwacht</div>
-                                <div class="setting-desc" data-i18n="surveillance.arm_mode_desc">Wann der Wächter aufwacht, nachdem das Auto ausgeschaltet ist. Beide Möglichkeiten beachten Ruhezonen und Zeitpläne.</div>
+                                <div class="setting-name" data-i18n="surveillance.arm_mode">Wann er scharf wird</div>
+                                <div class="setting-desc" data-i18n="surveillance.arm_mode_desc">Wann der Wächter scharf wird, nachdem das Auto ausgeschaltet ist. Beide Möglichkeiten beachten Ruhezonen und Zeitpläne.</div>
                             </div>
                             <div class="setting-control">
                                 <div class="btn-group" id="armModeBtns">
@@ -147,7 +147,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="setting-hint" id="armModeHint" data-i18n="surveillance.arm_hint_lock">Wacht auf, wenn du das Auto zusperrst, und schläft wieder, wenn du aufsperrst – so filmt er dich nicht. Meldet dein Auto den Schlosszustand nicht, wacht er stattdessen 60 Sekunden nach dem Ausschalten auf.</div>
+                        <div class="setting-hint" id="armModeHint" data-i18n="surveillance.arm_hint_lock">Wird scharf, wenn du das Auto zusperrst, und geht aus, wenn du aufsperrst – so filmt er dich nicht. Meldet dein Auto den Schlosszustand nicht, wird er stattdessen 60 Sekunden nach dem Ausschalten scharf.</div>
 
                         <!-- ACC-OFF mode: Smart (motion + AI events) vs Continuous (plain rolling) -->
                         <div class="setting-row">
@@ -288,7 +288,7 @@
                         <div class="setting-row">
                             <div class="setting-info">
                                 <div class="setting-name" data-i18n="surveillance.low_power_mode">Sparmodus beim Parken</div>
-                                <div class="setting-desc" data-i18n="surveillance.low_power_mode_desc">Spart Akku beim Parken: Wenn nichts los ist, läuft die Kamera mit niedriger Bildrate (etwa 5 Bilder pro Sekunde) und springt bei Bewegung sofort auf volle Qualität. Die Erkennung bleibt gleich, es werden also dieselben Vorfälle erfasst, nur wirkt das Bild in ruhigen Momenten ruckeliger. Gilt, solange das Auto parkt und der Wächter wach ist.</div>
+                                <div class="setting-desc" data-i18n="surveillance.low_power_mode_desc">Spart Akku beim Parken: Wenn nichts los ist, läuft die Kamera mit niedriger Bildrate (etwa 5 Bilder pro Sekunde) und springt bei Bewegung sofort auf volle Qualität. Die Erkennung bleibt gleich, es werden also dieselben Vorfälle erfasst, nur wirkt das Bild in ruhigen Momenten ruckeliger. Gilt, solange das Auto parkt und der Wächter scharf ist.</div>
                             </div>
                             <div class="setting-control">
                                 <label class="toggle-switch">
@@ -760,7 +760,7 @@
                         <div class="setting-row" style="border-bottom:none;">
                             <div class="setting-info">
                                 <div class="setting-name" data-i18n="surveillance.schedule_enable">Zeitplan nutzen</div>
-                                <div class="setting-desc" data-i18n="surveillance.schedule_enable_desc">Der Wächter ist nur an den Tagen und zu den Zeiten wach, die du wählst</div>
+                                <div class="setting-desc" data-i18n="surveillance.schedule_enable_desc">Der Wächter ist nur an den Tagen und zu den Zeiten scharf, die du wählst</div>
                             </div>
                             <div class="setting-control">
                                 <label class="toggle-switch">
@@ -771,7 +771,7 @@
                         </div>
 
                         <div id="scheduleContent" style="display:none;">
-                            <div class="setting-hint" style="margin-bottom:12px;" data-i18n="surveillance.schedule_hint">Trag die Zeiten ein, zu denen der Wächter wach sein soll. Außerhalb davon bleibt er auch bei ausgeschaltetem Auto aus.</div>
+                            <div class="setting-hint" style="margin-bottom:12px;" data-i18n="surveillance.schedule_hint">Trag die Zeiten ein, zu denen der Wächter scharf sein soll. Außerhalb davon bleibt er auch bei ausgeschaltetem Auto aus.</div>
 
                             <div id="scheduleRulesList"></div>
 

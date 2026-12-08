@@ -250,8 +250,7 @@ public final class AutoZustand {
                     PlanerVerbindung.Antwort a = netz.post(WIDERRUF_OP, token, new JSONObject().put("auto", autoId));
                     if (a != null && a.code == 200) { env.merkeGesendet(false); env.merkePositionGesendet(false); }
                     else naechsterVersuchMs = now + BACKOFF_START_MS;
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.takt: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
             if (env.hatVorliebenGesendet() && token != null && autoId != null && now >= naechsterVersuchMs) {
                 vorliebenWiderrufen(token, autoId, now);
@@ -414,8 +413,7 @@ public final class AutoZustand {
                 return true;
             }
             naechsterVersuchMs = now + BACKOFF_START_MS;
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.vorliebenWiderrufen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return false;
     }
 
@@ -426,8 +424,7 @@ public final class AutoZustand {
             o.put("status", status);
             if (letzterVersandMs > 0) o.put("letzterVersand", letzterVersandMs);
             if (netzFehler > 0) o.put("netzFehler", netzFehler);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.zustand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -448,7 +445,7 @@ public final class AutoZustand {
                         return t;
                     });
             ex.scheduleWithFixedDelay(() -> {
-                try { neu.takt(System.currentTimeMillis()); } catch (Throwable ignored) { }
+                try { neu.takt(System.currentTimeMillis()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.laufzeit: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }, 30, 60, java.util.concurrent.TimeUnit.SECONDS);
             instanz = neu;
             return neu;
@@ -496,8 +493,7 @@ public final class AutoZustand {
                 java.util.Map<String, Object> m = new java.util.HashMap<>();
                 m.put("zustandGesendet", v);
                 at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("planner", m);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.merkeGesendet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         public boolean hatPositionGesendet() {
             JSONObject p = planner();
@@ -508,8 +504,7 @@ public final class AutoZustand {
                 java.util.Map<String, Object> m = new java.util.HashMap<>();
                 m.put("positionGesendet", v);
                 at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("planner", m);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.merkePositionGesendet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         public String fahrzeug() {
             return FahrzeugWahl.wirksamJetzt();
@@ -525,8 +520,7 @@ public final class AutoZustand {
                             at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance();
                     at.greenchili.surfmate.abrp.SohEstimator e = db == null ? null : db.getSohEstimator();
                     if (e != null && e.getDisplaySoh() > 0) soh = e.getEstimatedCapacityKwh();
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.fahrzeugDaten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 return Fahrzeug.aus(modell, fahrzeug(), soh, FahrzeugKatalog.standard());
             } catch (Throwable t) {
                 return null;
@@ -551,8 +545,7 @@ public final class AutoZustand {
                 java.util.Map<String, Object> m = new java.util.HashMap<>();
                 m.put("vorliebenGesendet", v);
                 at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("planner", m);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.merkeVorliebenGesendet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         public Messung messung() {
             try {
@@ -563,7 +556,7 @@ public final class AutoZustand {
                 double rw = v.elecRangeKm > 0 ? v.elecRangeKm : Double.NaN;
                 boolean laedt = false;
                 try { laedt = at.greenchili.surfmate.monitor.ChargingDetector.getInstance().isCharging(); }
-                catch (Throwable ignored) { }
+                catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.messung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 double kw = v.chargingPowerKw > 0 ? v.chargingPowerKw : (v.chargePowerKw > 0 ? v.chargePowerKw : Double.NaN);
                 Messung m = new Messung(soc, rw, laedt, kw, v.timestamp);
                 try {
@@ -574,14 +567,12 @@ public final class AutoZustand {
                         m.mitPosition(f.latitude, f.longitude, fixZeitMs(System.currentTimeMillis(),
                                 android.os.SystemClock.elapsedRealtime(), f.fixElapsedMs, f.loadedFromCache));
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.messung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 try {
                     if (at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative()) {
                         m.mitAcc(at.greenchili.surfmate.monitor.AccMonitor.isAccOn());
                     }
-                } catch (Throwable ignored) {
-                }
+                } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.messung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 return m;
             } catch (Throwable t) {
                 return null;

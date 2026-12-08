@@ -448,7 +448,7 @@
       "ended_title": "Vous êtes de retour à la voiture",
       "ended_body": "Vous êtes resté absent {0}\n{1} enregistrements · {2} véhicules sont venus ou partis",
       "ended_body_short": "{0} véhicules sont arrivés ou partis",
-      "ended_body_unwatched": "Vous êtes resté absent {0}\nLe Gardien dormait ({1})",
+      "ended_body_unwatched": "Vous êtes resté absent {0}\nLe Gardien était désactivé ({1})",
       "ended_events": "{0} enregistrements",
       "nothing_critical": "Rien de grave",
       "no_place": "Lieu inconnu",
@@ -456,7 +456,7 @@
       "gps_recent": "GPS un peu ancien",
       "gps_stale": "GPS périmé — dans un garage ?",
       "gps_unknown": "Pas de signal GPS",
-      "sentry_off": "Le Gardien dormait ({0})",
+      "sentry_off": "Le Gardien était désactivé ({0})",
       "sentry_safe_zone": "zone calme",
       "sentry_schedule": "en dehors des horaires définis",
       "sentry_disabled": "Gardien désactivé",
@@ -539,8 +539,8 @@
     "help": {
       "title": "🧭 *Ce que vous pouvez m'envoyer*",
       "status": "/status – Comment va votre voiture",
-      "guard": "/guardian on · /guardian off – Réveiller le Gardien ou le laisser dormir",
-      "guard_view": "/guardian – Le Gardien est-il en éveil ?",
+      "guard": "/guardian on · /guardian off – Armer ou désactiver le Gardien",
+      "guard_view": "/guardian – Le Gardien est-il armé ?",
       "camping": "/camping on · /camping off – camping (Gardien occupé, batterie surveillée)",
       "camping_view": "/camping – Le camping est-il activé ?",
       "tier": "/tier – Comment va l’animal dans la voiture ? (`/tier ok` = Vu)",
@@ -567,18 +567,18 @@
       "events": "🎞 Enregistrements",
       "camera": "📷 Caméra",
       "location": "📍 Où est-elle ?",
-      "guard_on": "🛡 Réveiller le Gardien",
+      "guard_on": "🛡 Armer le Gardien",
       "guard_standard_an": "🛡 Compris – activer le Gardien",
-      "guard_off": "😴 Endormir le Gardien",
+      "guard_off": "😴 Désactiver le Gardien",
       "refresh": "🔄 Actualiser",
       "start_named": "▶️ Démarrer {0}",
       "stop_named": "⏹ Arrêter {0}"
     },
     "status": {
       "title": "📊 *Comment va votre voiture*",
-      "guard_awake": "🛡 Gardien : *en éveil* – veille en ce moment",
-      "guard_waiting": "🛡 Gardien : *activé* – se réveille dès que vous vous garez et éteignez",
-      "guard_asleep": "😴 Gardien : *endormi* – ne surveille pas",
+      "guard_awake": "🛡 Gardien : *armé* – veille en ce moment",
+      "guard_waiting": "🛡 Gardien : *prêt* – s'arme dès que vous vous garez et éteignez",
+      "guard_asleep": "😴 Gardien : *désactivé* – ne surveille pas",
       "soc": "🔋 Niveau de charge : {0} %",
       "soc_range": "🔋 Niveau de charge : {0} % · environ {1} km",
       "v12": "🔌 Batterie 12 V : {0} V",
@@ -602,22 +602,22 @@
     },
     "guard": {
       "standard_frage": "🛡 *Le Gardien doit-il surveiller ta voiture ?*\nNouveau dans cette version : le Gardien est désormais activé par défaut. Tu ne l'avais pas encore configuré, donc on demande une fois. Il n'enregistre qu'en cas de choc.\n\n*Avis juridique :* le Gardien est prévu pour ta propriété privée. Oriente les caméras de sorte que la rue, le trottoir et le terrain voisin ne soient pas dans l'image. Tu es seul responsable des enregistrements et de leur diffusion.\n\nIl s'éteint tout seul si la batterie 12 V est faible. Tu peux l'éteindre à tout moment.",
-      "standard_an_ok": "🛡 *Le Gardien est activé* (choc uniquement). Il se réveille dès que tu gares la voiture.",
+      "standard_an_ok": "🛡 *Le Gardien est prêt* (choc uniquement). Il s'arme dès que tu gares la voiture.",
       "standard_an_veraltet": "Cette question est réglée : le Gardien est déjà configuré ou volontairement éteint. Rien n'a été modifié.",
       "title": "🛡 *Gardien*",
-      "usage": "`/guardian on` le réveille, `/guardian off` le laisse dormir.",
-      "on": "🛡 *Le Gardien est en éveil* et veille sur votre voiture.",
-      "on_deferred": "🛡 *Le Gardien est activé.* La voiture roule – il se réveillera dès que vous l'éteindrez.",
-      "on_failed": "⚠️ Le Gardien ne s'est pas réveillé. Le service caméra fonctionne-t-il ? Regardez sous /services.",
-      "off": "😴 *Le Gardien est endormi.* Il ne filme plus jusqu'à ce que vous le réveilliez.",
-      "off_failed": "⚠️ Impossible d'endormir le Gardien. Veuillez réessayer."
+      "usage": "`/guardian on` l'arme, `/guardian off` le désactive.",
+      "on": "🛡 *Le Gardien est armé* et veille sur votre voiture.",
+      "on_deferred": "🛡 *Le Gardien est prêt.* La voiture roule – il s'armera dès que vous l'éteindrez.",
+      "on_failed": "⚠️ Le Gardien n'a pas pu être armé. Le service caméra fonctionne-t-il ? Regardez sous /services.",
+      "off": "😴 *Le Gardien est désactivé.* Il ne filme plus jusqu'à ce que vous le réarmiez.",
+      "off_failed": "⚠️ Impossible de désactiver le Gardien. Veuillez réessayer."
     },
     "common": {
       "camera_service_down": "⚠️ Le service caméra ne répond pas. Vous pouvez le démarrer sous /services.",
       "unknown_error": "erreur sans détails"
     },
     "guard_stop": {
-      "title": "😴 *Le Gardien s'est endormi*",
+      "title": "😴 *Le Gardien s'est désactivé de lui-même*",
       "reason": {
         "soc": "Raison : le niveau de charge est tombé à {0}.",
         "v12": "Raison : la batterie 12 V n’est plus qu’à {0}.",
@@ -627,8 +627,8 @@
         "quiet_zone_any": "Raison : la voiture se trouve dans l'une de vos zones calmes.",
         "other": "Raison : l'une de vos règles du Gardien."
       },
-      "hint": "_Cela ménage la batterie. Envoyez /guardian on pour le réveiller malgré tout._",
-      "resumed": "🛡 *Le Gardien est de nouveau en éveil.* La batterie s'est rétablie."
+      "hint": "_Cela ménage la batterie. Envoyez /guardian on pour l'armer malgré tout._",
+      "resumed": "🛡 *Le Gardien est de nouveau armé.* La batterie s'est rétablie."
     },
     "alerts": {
       "charging_full": "🔌 *Recharge terminée*",
@@ -655,7 +655,7 @@
     },
     "camera": {
       "caption": "📷 Autour de votre voiture en ce moment · {0}",
-      "off": "📷 Les caméras sont éteintes pour le moment. Vous recevez une image quand le Gardien est en éveil ou que la voiture est allumée.",
+      "off": "📷 Les caméras sont éteintes pour le moment. Vous recevez une image quand le Gardien est armé ou que la voiture est allumée.",
       "send_failed": "⚠️ L'image n'est pas passée. Veuillez réessayer."
     },
     "parking": {
@@ -944,7 +944,7 @@
       },
       "waechter_schlaf": {
         "label": "Surveillance en pause",
-        "note": "La surveillance s'est mise en veille (batterie 12 V, limite de temps) – avec la raison."
+        "note": "Le Gardien s'est désactivé de lui-même (batterie 12 V, limite de temps) – avec la raison."
       },
       "waechter_gesundheit": {
         "label": "État de la surveillance",
@@ -1009,8 +1009,8 @@
       "akku_jetzt": "Batterie : {0} %",
       "reichweite": "Autonomie (selon la voiture) : {0} km",
       "spannung": "Batterie 12 V : {0} V",
-      "sicherheit": "Gardien actif : {0} · Verrouillée : {1}",
-      "sicherheit_ohne_schloss": "Gardien actif : {0}",
+      "sicherheit": "Gardien armé : {0} · Verrouillée : {1}",
+      "sicherheit_ohne_schloss": "Gardien armé : {0}",
       "ja": "oui",
       "nein": "non",
       "unbekannt": "inconnu"
@@ -1801,8 +1801,8 @@
     "tyre_over": "Trop haute",
     "tyre_leak_slow": "Fuite lente",
     "tyre_leak_fast": "Fuite rapide",
-    "surveillance_armed": "Gardien en éveil",
-    "surveillance_armed_description": "Se déclenche quand le Gardien de la voiture stationnée se réveille ou s'endort. Servez-vous-en pour qu'une règle dépende de la protection de la voiture, par exemple uniquement lorsque le Gardien est en éveil.",
+    "surveillance_armed": "Gardien armé",
+    "surveillance_armed_description": "Se déclenche quand le Gardien de la voiture stationnée s'arme ou se désactive. Servez-vous-en pour qu'une règle dépende de la protection de la voiture, par exemple uniquement lorsque le Gardien est armé.",
     "surveillance_threat": "Niveau de menace du Gardien",
     "surveillance_threat_description": "Le niveau de menace du dernier événement enregistré par le Gardien : information, avertissement ou critique. Se déclenche une fois par événement, lorsque l'enregistrement est sauvegardé.",
     "surveillance_notice": "Information",
@@ -2485,7 +2485,7 @@
       },
       "abschaltBericht": {
         "title": "Rapport de stationnement dans Telegram",
-        "help": "À l’arrêt du véhicule, envoie un court message Telegram : distance, durée et consommation du trajet, batterie avant et après, autonomie, batterie 12 V, si le Gardien est actif et la voiture verrouillée. Sans lieu. Rien après une courte manœuvre. Par défaut : activé, uniquement avec Telegram configuré."
+        "help": "À l’arrêt du véhicule, envoie un court message Telegram : distance, durée et consommation du trajet, batterie avant et après, autonomie, batterie 12 V, si le Gardien est armé et la voiture verrouillée. Sans lieu. Rien après une courte manœuvre. Par défaut : activé, uniquement avec Telegram configuré."
       },
       "abschaltBerichtMinMeter": {
         "title": "Rapport seulement à partir de la distance",

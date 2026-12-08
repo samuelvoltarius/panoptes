@@ -17,8 +17,6 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
-        // sing-box library repository
-        maven { url = uri("https://maven.pkg.github.com/SagerNet/sing-box") }
     }
 }
 

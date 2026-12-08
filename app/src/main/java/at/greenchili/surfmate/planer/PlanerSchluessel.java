@@ -34,7 +34,7 @@ public final class PlanerSchluessel {
         String g = planner.optString("geraeteSchluessel", "");
         if (!g.isEmpty()) {
             String klar = null;
-            try { klar = e.klar(g); } catch (Throwable ignored) { }
+            try { klar = e.klar(g); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerSchluessel").warn("PlanerSchluessel.kopf: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             if (klar != null && klar.matches("^[0-9a-f]{64}$")) return new String[] {KOPF_GERAET, klar};
         }
         String m = planner.optString("memberToken", "").trim();
@@ -81,7 +81,7 @@ public final class PlanerSchluessel {
                     byte[] buf = new byte[4096];
                     int n, total = 0;
                     while ((n = i.read(buf)) > 0 && total < 64_000) { b.write(buf, 0, n); total += n; }
-                    try { j = new JSONObject(new String(b.toByteArray(), StandardCharsets.UTF_8)); } catch (Exception ignored) { }
+                    try { j = new JSONObject(new String(b.toByteArray(), StandardCharsets.UTF_8)); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerSchluessel").warn("PlanerSchluessel.post: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 }
             }
             return new PlanerVerbindung.Antwort(code, j);

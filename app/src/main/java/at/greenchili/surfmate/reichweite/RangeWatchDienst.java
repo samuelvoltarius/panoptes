@@ -140,8 +140,7 @@ public final class RangeWatchDienst {
                 }
             });
             o.put("ok", true);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.ablehnen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -154,8 +153,7 @@ public final class RangeWatchDienst {
                 kopie.remove("vorschlag");
                 kopie.remove("neuPlanen");
                 letzteAntwort = kopie;
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.ablehnenIntern: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (!war) return;
         JSONObject planner = plannerConfig();
@@ -166,8 +164,7 @@ public final class RangeWatchDienst {
             String autoId = planner.optString("autoId", "");
             if (autoId.matches("^a-[0-9a-f]{16}$")) b.put("auto", autoId);
             b.put("status", "abgelehnt");
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.ablehnenIntern: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         http("POST", "auto-status", token, b.toString());
         logger.info("Neuplanungs-Vorschlag verworfen");
     }
@@ -198,8 +195,7 @@ public final class RangeWatchDienst {
         try {
             faehrt = at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative()
                     && at.greenchili.surfmate.monitor.AccMonitor.isAccOn();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.takt: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         if (!faehrt) {
             letzteAntwort = inaktiv("steht");
             band.zuruecksetzen();
@@ -242,8 +238,7 @@ public final class RangeWatchDienst {
         if (l.aktiv && !l.naechsterIstZiel && belegung != null && l.naechsterName.equals(belegungFuer)) {
             try {
                 a.getJSONObject("naechsterStopp").put("belegung", belegung.alsJson(Math.max(0, now - belegungStand)));
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.takt: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (l.aktiv) {
             abweichungPruefen(now, token, planner, l, g.getLatitude(), g.getLongitude(), soc);
@@ -254,14 +249,12 @@ public final class RangeWatchDienst {
                     JSONObject h = Neuplanung.hinweis(letzterBefund, neuplanung.abweichungErlaubt(now),
                             planRoh == null ? null : planRoh.optJSONObject("ziel"));
                     if (h != null) a.put("neuPlanen", h);
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.takt: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
             if (vs != null) {
                 try {
                     a.put("vorschlag", vs.alsJson());
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.takt: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
             letzteAntwort = a;
             stoppMelden(token, planner.optString("autoId", ""), l);
@@ -411,8 +404,7 @@ public final class RangeWatchDienst {
             if (autoId.matches("^a-[0-9a-f]{16}$")) b.put("auto", autoId);
             b.put("status", "navigation");
             b.put("stopp", Math.min(20, idx));
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.stoppMelden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         http("POST", "auto-status", token, b.toString());
     }
 
@@ -443,8 +435,7 @@ public final class RangeWatchDienst {
                 v.put(q);
             }
             o.put("verlauf", v);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.antwort: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -453,8 +444,7 @@ public final class RangeWatchDienst {
         try {
             o.put("aktiv", false);
             o.put("grund", grund);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RangeWatchDienst").warn("RangeWatchDienst.inaktiv: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

@@ -63,7 +63,7 @@ public class GemeinsamFahrzeugeTest {
     @Test
     public void kopieUnveraendertLautQuelle() throws Exception {
         String quelle = lies(gemeinsam("QUELLE.txt"));
-        assertTrue(quelle.contains("58ce447"));
+        assertTrue(quelle.contains("c59e53c"));
         Matcher m = Pattern.compile("(?m)^sha256 ([0-9a-f]{64})  (\\S+)$").matcher(quelle);
         Set<String> dateien = new HashSet<>();
         while (m.find()) {

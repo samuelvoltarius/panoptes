@@ -43,8 +43,7 @@ public final class StoppBelegung {
             b.put("lon", Math.round(stoppLon * 20) / 20.0);
             b.put("radius", RADIUS_KM);
             b.put("limit", 200);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("StoppBelegung").warn("StoppBelegung.anfrage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return b;
     }
 
@@ -130,8 +129,7 @@ public final class StoppBelegung {
                 a.put("frei", ausweichFrei);
                 o.put("ausweich", a);
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("StoppBelegung").warn("StoppBelegung.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

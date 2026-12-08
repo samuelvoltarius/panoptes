@@ -157,6 +157,25 @@ public final class FahrzeugKatalog {
         return out;
     }
 
+    /**
+     * 0.1.43.39 (V-3): Name des Modells für einen Teil ({@code community}, {@code planer} …): der erste Alias, dessen
+     * {@code teile} den Teil nennen, sonst der Anzeigename ohne „BYD “. null bei unbekannter Kennung.
+     */
+    public String nameFuer(String modellId, String teil) {
+        JSONObject m = modell(modellId);
+        if (m == null) return null;
+        JSONArray al = m.optJSONArray("aliase");
+        for (int j = 0; al != null && teil != null && j < al.length(); j++) {
+            JSONObject a = al.optJSONObject(j);
+            JSONArray t = a == null ? null : a.optJSONArray("teile");
+            for (int n = 0; t != null && n < t.length(); n++) {
+                if (teil.equals(t.optString(n))) return a.optString("name");
+            }
+        }
+        String name = m.optString("name", modellId);
+        return name.startsWith("BYD ") ? name.substring(4) : name;
+    }
+
     /** Brutto-Akku der Variante laut Hersteller (kWh) oder NaN. */
     public double akkuBruttoKwh(String varianteId) {
         JSONObject v = variante(varianteId);
@@ -190,8 +209,7 @@ public final class FahrzeugKatalog {
                     }
                 }
                 if (json != null) standard = aus(json);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FahrzeugKatalog").warn("FahrzeugKatalog.standard: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return standard;
         }
     }

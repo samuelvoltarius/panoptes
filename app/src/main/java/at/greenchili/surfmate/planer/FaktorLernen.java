@@ -129,7 +129,7 @@ public final class FaktorLernen {
 
     private JSONObject zustand() {
         JSONObject z = null;
-        try { z = env.lade(); } catch (Exception ignored) { }
+        try { z = env.lade(); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.zustand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return z == null ? new JSONObject() : z;
     }
 
@@ -254,8 +254,7 @@ public final class FaktorLernen {
                 o.put("fahrten", v == null ? 0 : v.length());
                 if (p.has("gemeldet")) o.put("faktor", p.optDouble("gemeldet"));
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -277,7 +276,7 @@ public final class FaktorLernen {
                         return t;
                     });
             ex.scheduleWithFixedDelay(() -> {
-                try { neu.takt(System.currentTimeMillis()); } catch (Throwable ignored) { }
+                try { neu.takt(System.currentTimeMillis()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.laufzeit: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }, 90, 120, java.util.concurrent.TimeUnit.SECONDS);
             instanz = neu;
             return neu;
@@ -348,8 +347,7 @@ public final class FaktorLernen {
                 if (!tmp.renameTo(d)) {
                     java.nio.file.Files.move(tmp.toPath(), d.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
                 }
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.speichere: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
     }
 }

@@ -91,7 +91,7 @@ public final class HandyPlanVorschau {
                 e = stand("fehler", "intern");
             }
             synchronized (HandyPlanVorschau.this) {
-                try { e.put("zeit", jetzt); } catch (Exception ignored) { }
+                try { e.put("zeit", jetzt); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyPlanVorschau").warn("HandyPlanVorschau.starten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 staende.put(kid, e);
                 laeuft = false;
             }
@@ -230,7 +230,7 @@ public final class HandyPlanVorschau {
         try {
             o.put("status", status);
             if (grund != null) o.put("grund", grund).put("code", grund);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyPlanVorschau").warn("HandyPlanVorschau.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

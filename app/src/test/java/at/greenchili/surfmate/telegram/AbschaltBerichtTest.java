@@ -77,7 +77,7 @@ public class AbschaltBerichtTest {
         assertTrue(text, text.contains("Akku: 80 % → 74 %"));
         assertTrue(text, text.contains("Reichweite laut Auto: 245 km"));
         assertTrue(text, text.contains("Starterbatterie (12 V): 12,6 V"));
-        assertTrue(text, text.contains("Wächter wach: ja · Zugesperrt: nein"));
+        assertTrue(text, text.contains("Wächter scharf: ja · Zugesperrt: nein"));
         assertFalse("keine offenen Platzhalter", text.contains("{"));
     }
 
@@ -112,7 +112,7 @@ public class AbschaltBerichtTest {
         assertFalse(text.contains("Reichweite"));
         assertFalse(text.contains("12 V"));
         // 0.1.36.1: Schloss unbekannt -> „Zugesperrt“ fällt weg, Wächter bleibt ehrlich „unbekannt“.
-        assertTrue(text, text.contains("Wächter wach: unbekannt"));
+        assertTrue(text, text.contains("Wächter scharf: unbekannt"));
         assertFalse(text, text.contains("Zugesperrt"));
     }
 
@@ -120,7 +120,7 @@ public class AbschaltBerichtTest {
     public void englischMitPunktAndereMitKomma() throws Exception {
         String en = AbschaltBericht.text(AbschaltBericht.zeilen(voll(), Locale.ENGLISH), katalog("en"));
         assertTrue(en, en.contains("Drive: 12.4 km · 23 min · 15.3 kWh/100 km"));
-        assertTrue(en, en.contains("Guardian awake: yes · Locked: no"));
+        assertTrue(en, en.contains("Guardian armed: yes · Locked: no"));
         String fr = AbschaltBericht.text(AbschaltBericht.zeilen(voll(), Locale.FRENCH), katalog("fr"));
         assertTrue(fr, fr.contains("12,4 km"));
     }

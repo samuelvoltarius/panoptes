@@ -448,7 +448,7 @@
       "ended_title": "Sei tornato all'auto",
       "ended_body": "Sei stato via {0}\n{1} registrazioni · {2} veicoli arrivati o partiti",
       "ended_body_short": "{0} veicoli arrivati o partiti",
-      "ended_body_unwatched": "Sei stato via {0}\nIl Guardiano era a riposo ({1})",
+      "ended_body_unwatched": "Sei stato via {0}\nIl Guardiano era spento ({1})",
       "ended_events": "{0} registrazioni",
       "nothing_critical": "Niente di grave",
       "no_place": "Posizione non nota",
@@ -456,7 +456,7 @@
       "gps_recent": "GPS un po' datato",
       "gps_stale": "GPS non aggiornato — in un garage?",
       "gps_unknown": "Nessun segnale GPS",
-      "sentry_off": "Il Guardiano era a riposo ({0})",
+      "sentry_off": "Il Guardiano era spento ({0})",
       "sentry_safe_zone": "zona tranquilla",
       "sentry_schedule": "fuori dagli orari impostati",
       "sentry_disabled": "Guardiano disattivato",
@@ -539,8 +539,8 @@
     "help": {
       "title": "🧭 *Cosa puoi inviarmi*",
       "status": "/status – Come sta la tua auto",
-      "guard": "/guardian on · /guardian off – Sveglia il Guardiano o mettilo a riposo",
-      "guard_view": "/guardian – Il Guardiano è sveglio?",
+      "guard": "/guardian on · /guardian off – Inserisci o spegni il Guardiano",
+      "guard_view": "/guardian – Il Guardiano è inserito?",
       "camping": "/camping on · /camping off – campeggio (Guardiano abitato, batteria sorvegliata)",
       "camping_view": "/camping – Il campeggio è attivo?",
       "tier": "/tier – Come sta l’animale in auto? (`/tier ok` = Visto)",
@@ -567,18 +567,18 @@
       "events": "🎞 Registrazioni",
       "camera": "📷 Telecamera",
       "location": "📍 Dov'è?",
-      "guard_on": "🛡 Sveglia Guardiano",
+      "guard_on": "🛡 Inserisci il Guardiano",
       "guard_standard_an": "🛡 Capito – attiva il Guardiano",
-      "guard_off": "😴 Metti a riposo il Guardiano",
+      "guard_off": "😴 Spegni il Guardiano",
       "refresh": "🔄 Aggiorna",
       "start_named": "▶️ Avvia {0}",
       "stop_named": "⏹ Ferma {0}"
     },
     "status": {
       "title": "📊 *Come sta la tua auto*",
-      "guard_awake": "🛡 Guardiano: *sveglio* – sta vigilando ora",
-      "guard_waiting": "🛡 Guardiano: *attivo* – si sveglia appena parcheggi e spegni",
-      "guard_asleep": "😴 Guardiano: *a riposo* – non vigila",
+      "guard_awake": "🛡 Guardiano: *inserito* – sta vigilando ora",
+      "guard_waiting": "🛡 Guardiano: *pronto* – si inserisce appena parcheggi e spegni",
+      "guard_asleep": "😴 Guardiano: *spento* – non vigila",
       "soc": "🔋 Livello di carica: {0} %",
       "soc_range": "🔋 Livello di carica: {0} % · circa {1} km",
       "v12": "🔌 Batteria da 12 V: {0} V",
@@ -602,22 +602,22 @@
     },
     "guard": {
       "standard_frage": "🛡 *Il Guardiano deve sorvegliare la tua auto?*\nNovità di questa versione: il Guardiano ora è attivo di default. Non l'avevi ancora configurato, quindi chiediamo una volta. Registra solo in caso di urto.\n\n*Avviso legale:* il Guardiano è pensato per la tua proprietà privata. Orienta le telecamere in modo che strada, marciapiede e terreno confinante non siano nell'immagine. Sei l'unico responsabile delle registrazioni e della loro diffusione.\n\nSi spegne da solo se la batteria da 12 V è debole. Puoi spegnerlo in qualsiasi momento.",
-      "standard_an_ok": "🛡 *Il Guardiano è attivo* (solo urto). Si sveglia appena parcheggi.",
+      "standard_an_ok": "🛡 *Il Guardiano è pronto* (solo urto). Si inserisce appena parcheggi.",
       "standard_an_veraltet": "Questa domanda è chiusa: il Guardiano è già configurato o spento di proposito. Nulla è stato modificato.",
       "title": "🛡 *Guardiano*",
-      "usage": "`/guardian on` lo sveglia, `/guardian off` lo mette a riposo.",
-      "on": "🛡 *Il Guardiano è sveglio* e ora vigila sulla tua auto.",
-      "on_deferred": "🛡 *Il Guardiano è attivo.* L'auto è in funzione: si sveglierà appena la spegni.",
-      "on_failed": "⚠️ Il Guardiano non si è svegliato. Il servizio telecamere è attivo? Controlla in /services.",
-      "off": "😴 *Il Guardiano è a riposo.* Non registra più finché non lo risvegli.",
-      "off_failed": "⚠️ Impossibile mettere a riposo il Guardiano. Riprova subito."
+      "usage": "`/guardian on` lo inserisce, `/guardian off` lo spegne.",
+      "on": "🛡 *Il Guardiano è inserito* e ora vigila sulla tua auto.",
+      "on_deferred": "🛡 *Il Guardiano è pronto.* L'auto è in funzione: si inserirà appena la spegni.",
+      "on_failed": "⚠️ Non è stato possibile inserire il Guardiano. Il servizio telecamere è attivo? Controlla in /services.",
+      "off": "😴 *Il Guardiano è spento.* Non registra più finché non lo reinserisci.",
+      "off_failed": "⚠️ Impossibile spegnere il Guardiano. Riprova subito."
     },
     "common": {
       "camera_service_down": "⚠️ Il servizio telecamere non risponde. Puoi avviarlo in /services.",
       "unknown_error": "errore senza dettagli"
     },
     "guard_stop": {
-      "title": "😴 *Il Guardiano è andato a riposo*",
+      "title": "😴 *Il Guardiano si è spento da solo*",
       "reason": {
         "soc": "Motivo: il livello di carica è sceso a {0}.",
         "v12": "Motivo: la batteria da 12 V è scesa a {0}.",
@@ -627,8 +627,8 @@
         "quiet_zone_any": "Motivo: l'auto si trova in una delle tue zone tranquille.",
         "other": "Motivo: una delle tue regole del Guardiano."
       },
-      "hint": "_Così si risparmia la batteria. Invia /guardian on per svegliarlo comunque._",
-      "resumed": "🛡 *Il Guardiano è di nuovo sveglio.* La batteria si è ripresa."
+      "hint": "_Così si risparmia la batteria. Invia /guardian on per inserirlo comunque._",
+      "resumed": "🛡 *Il Guardiano è di nuovo inserito.* La batteria si è ripresa."
     },
     "alerts": {
       "charging_full": "🔌 *Ricarica terminata*",
@@ -655,7 +655,7 @@
     },
     "camera": {
       "caption": "📷 Intorno alla tua auto adesso · {0}",
-      "off": "📷 Al momento le telecamere sono spente. Ricevi un'immagine quando il Guardiano è sveglio o l'auto è accesa.",
+      "off": "📷 Al momento le telecamere sono spente. Ricevi un'immagine quando il Guardiano è inserito o l'auto è accesa.",
       "send_failed": "⚠️ L'immagine non è arrivata. Riprova subito."
     },
     "parking": {
@@ -944,7 +944,7 @@
       },
       "waechter_schlaf": {
         "label": "Sorveglianza in pausa",
-        "note": "La sorveglianza si è messa in pausa (batteria 12 V, limite di tempo) – con il motivo."
+        "note": "Il Guardiano si è spento da solo (batteria 12 V, limite di tempo) – con il motivo."
       },
       "waechter_gesundheit": {
         "label": "Stato della sorveglianza",
@@ -1009,8 +1009,8 @@
       "akku_jetzt": "Batteria: {0} %",
       "reichweite": "Autonomia (secondo l’auto): {0} km",
       "spannung": "Batteria da 12 V: {0} V",
-      "sicherheit": "Guardiano attivo: {0} · Chiusa: {1}",
-      "sicherheit_ohne_schloss": "Guardiano attivo: {0}",
+      "sicherheit": "Guardiano inserito: {0} · Chiusa: {1}",
+      "sicherheit_ohne_schloss": "Guardiano inserito: {0}",
       "ja": "sì",
       "nein": "no",
       "unbekannt": "sconosciuto"
@@ -1801,8 +1801,8 @@
     "tyre_over": "Troppo alta",
     "tyre_leak_slow": "Perdita lenta",
     "tyre_leak_fast": "Perdita rapida",
-    "surveillance_armed": "Guardiano sveglio",
-    "surveillance_armed_description": "Scatta quando il Guardiano dell'auto parcheggiata si sveglia o va a riposo. Serve per far dipendere una regola dal fatto che l'auto sia sorvegliata, per esempio solo quando il Guardiano è sveglio.",
+    "surveillance_armed": "Guardiano inserito",
+    "surveillance_armed_description": "Scatta quando il Guardiano dell'auto parcheggiata si inserisce o si spegne. Serve per far dipendere una regola dal fatto che l'auto sia sorvegliata, per esempio solo quando il Guardiano è inserito.",
     "surveillance_threat": "Livello di minaccia del Guardiano",
     "surveillance_threat_description": "Il livello di minaccia dell'ultimo evento registrato dal Guardiano: segnalazione, avviso o critico. Scatta una volta per evento, quando la registrazione viene salvata.",
     "surveillance_notice": "Segnalazione",
@@ -2485,7 +2485,7 @@
       },
       "abschaltBericht": {
         "title": "Resoconto di parcheggio su Telegram",
-        "help": "Allo spegnimento invia un breve messaggio Telegram: distanza, durata e consumo del viaggio, batteria prima e dopo, autonomia, batteria da 12 V, se il Guardiano è attivo e l’auto è chiusa. Senza luogo. Nulla dopo una breve manovra. Predefinito: attivo, funziona solo con Telegram configurato."
+        "help": "Allo spegnimento invia un breve messaggio Telegram: distanza, durata e consumo del viaggio, batteria prima e dopo, autonomia, batteria da 12 V, se il Guardiano è inserito e l’auto è chiusa. Senza luogo. Nulla dopo una breve manovra. Predefinito: attivo, funziona solo con Telegram configurato."
       },
       "abschaltBerichtMinMeter": {
         "title": "Resoconto solo da questa distanza",

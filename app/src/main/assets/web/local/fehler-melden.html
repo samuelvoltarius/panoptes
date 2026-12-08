@@ -11,7 +11,7 @@
     <title data-i18n="rueckmeldung.titel">Fehler melden</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn50"></script>
+    <script src="../shared/app-shell.js?v=pn51"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <link rel="manifest" href="/manifest.json">
     <style>
@@ -64,17 +64,27 @@
                 <button class="menu-toggle" onclick="toggleSidebar()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
                 </button>
-                <span style="font-weight:600;" data-i18n="rueckmeldung.titel">Fehler melden</span>
+                <span style="font-weight:600;" data-i18n="rueckmeldung.titel">Problem oder Wunsch melden</span>
                 <div style="width:40px;"></div>
             </div>
             <header class="page-header">
-                <h1 class="page-title" data-i18n="rueckmeldung.titel">Fehler melden</h1>
+                <h1 class="page-title" data-i18n="rueckmeldung.titel">Problem oder Wunsch melden</h1>
             </header>
             <div class="page-body">
                 <div class="fm-body">
                     <div class="fm-karte" id="fmFahrt" hidden>
                         <p class="fm-danke" data-i18n="rueckmeldung.fahrt">Bitte erst anhalten. Melden geht im Stand.</p>
                     </div>
+
+                    <!-- 0.1.43.39 (V-8): Wunsch oder Idee – dieselbe Stelle wie „Problem oder Wunsch melden“ auf byd.serveone.at -->
+                    <div class="fm-karte" id="wmKarte">
+                        <label class="fm-label" for="wmText" data-i18n="rueckmeldung.wunsch_frage">Wunsch oder Idee: Was fehlt oder soll besser werden?</label>
+                        <textarea class="fm-text" id="wmText" maxlength="1000" style="min-height:110px" data-i18n-placeholder="rueckmeldung.wunsch_platzhalter" placeholder="Zum Beispiel: Ladestopps nach Preis sortieren"></textarea>
+                        <p class="fm-leise" data-i18n="rueckmeldung.wunsch_hinweis">Geht nur mit dem Text an byd.serveone.at – dieselbe Stelle wie auf der Website. Kein Name, keine Kennung, kein Ort.</p>
+                        <button class="fm-knopf" type="button" id="wmSenden" style="margin-top:14px" data-i18n="rueckmeldung.wunsch_senden">Wunsch senden</button>
+                        <p class="fm-meldung" id="wmMeldung" role="status"></p>
+                    </div>
+                    <div class="fm-label" style="margin:6px 0 12px" data-i18n="rueckmeldung.problem_titel">Problem mit Panoptes</div>
 
                     <div id="fmForm">
                         <div class="fm-karte">
@@ -156,6 +166,7 @@
     <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
     <script src="../shared/community-karte.js?v=1"></script>
+    <script src="../shared/wunsch-melden.js?v=1"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

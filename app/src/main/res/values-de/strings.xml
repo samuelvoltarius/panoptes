@@ -932,7 +932,7 @@
     <!-- SOTA hero headline. Static identity statement (not a time-of-day
          greeting) — pairs with the PANOPTES overline above and the live
          status row of chips below. Locale catalogs auto-translate. -->
-    <string name="dashboard_hero_headline">Wächter wach</string>
+    <string name="dashboard_hero_headline">Wächter scharf</string>
     <string name="dashboard_subtitle_all_systems">Alles läuft</string>
     <string name="dashboard_subtitle_some_offline">%1$d von %2$d Diensten laufen</string>
     <string name="dashboard_subtitle_no_tunnel">Fernzugang nicht verbunden</string>

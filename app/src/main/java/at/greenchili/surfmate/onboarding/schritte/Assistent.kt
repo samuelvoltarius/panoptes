@@ -203,17 +203,25 @@ class Assistent(
         com.google.android.material.color.MaterialColors.getColor(activity, attr, rueckfall)
     } catch (_: Throwable) { rueckfall }
 
-    val farbeFlaeche: Int get() = farbe(com.google.android.material.R.attr.colorSurface, Color.parseColor("#0B1A26"))
+    // 0.1.43.39 (U-5): Farben wie die Web-Oberfläche (colors_m3 = gemeinsam/farben.json), Hintergrund statt Fläche
+    private fun res(id: Int, rueckfall: String): Int = try {
+        androidx.core.content.ContextCompat.getColor(activity, id)
+    } catch (t: Throwable) {
+        Log.w(TAG, "Farbe fehlt (${t.javaClass.simpleName})"); Color.parseColor(rueckfall)
+    }
+    val farbeHintergrund: Int get() = res(R.color.md_sys_color_background, "#071A2B")
+    val farbeFlaeche: Int get() = res(R.color.md_sys_color_surface, "#0A2238")
+    val farbeLinie: Int get() = res(R.color.md_sys_color_outline_variant, "#1F4256")
     val farbeText: Int get() = farbe(com.google.android.material.R.attr.colorOnSurface, Color.WHITE)
     val farbeLeise: Int get() = farbe(com.google.android.material.R.attr.colorOnSurfaceVariant, Color.parseColor("#B7C7D3"))
-    val farbeAkzent: Int get() = farbe(android.R.attr.colorPrimary, Color.parseColor("#5FD6E6"))
-    val farbeWarnung: Int get() = Color.parseColor("#FFB15E")
+    val farbeAkzent: Int get() = farbe(android.R.attr.colorPrimary, Color.parseColor("#B5F23D"))
+    val farbeWarnung: Int get() = EinrichtungStil.warnung(activity)
 
     fun text(s: CharSequence, sp: Float = 18f, fett: Boolean = false, leise: Boolean = false): TextView = TextView(activity).apply {
         text = s
         setTextSize(TypedValue.COMPLEX_UNIT_PX, schrift(sp))
         setTextColor(if (leise) farbeLeise else farbeText)
-        if (fett) typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        typeface = if (sp >= 24f) EinrichtungStil.titel(activity) else EinrichtungStil.text(activity, fett)
         setLineSpacing(0f, 1.15f)
     }
 
@@ -226,12 +234,21 @@ class Assistent(
             minimumHeight = knopfHoehe
             setTextSize(TypedValue.COMPLEX_UNIT_PX, schrift(18f))
             setPadding(px(24f), 0, px(24f), 0)
+            // U-5: wie `.btn` der Web-Oberfläche – Radius 12, Manrope 600; Nebenknopf = Kartenfläche mit Linie
+            typeface = EinrichtungStil.knopf(activity)
+            cornerRadius = px(EinrichtungStil.RADIUS_KNOPF_DP)
+            if (!primaer) {
+                backgroundTintList = android.content.res.ColorStateList.valueOf(farbeFlaeche)
+                strokeColor = android.content.res.ColorStateList.valueOf(farbeLinie)
+                strokeWidth = px(EinrichtungStil.RAND_DP).coerceAtLeast(1)
+                setTextColor(farbeText)
+            }
             setOnClickListener { klick() }
         }
 
     private fun aufbauen() {
         rahmen = FrameLayout(activity).apply {
-            setBackgroundColor(farbeFlaeche)
+            setBackgroundColor(farbeHintergrund)
             isClickable = true   // nichts darunter antippbar (einziger Vordergrund)
             isFocusable = true
             elevation = px(24f).toFloat()
@@ -312,10 +329,11 @@ class Assistent(
         karte.contentDescription = if (an) texte.res(R.string.einr_gewaehlt) else null
     }
 
+    /** U-5: Karte wie `.hc`/`.card` im Web – Fläche, Linie, Radius 20; gewählt mit Hauptfarbe. */
     private fun rahmenFlaeche(an: Boolean) = GradientDrawable().apply {
-        cornerRadius = px(14f).toFloat()
-        setColor(if (an) (farbeAkzent and 0x00FFFFFF) or 0x33000000 else Color.TRANSPARENT)
-        setStroke(px(if (an) 3f else 1.5f), if (an) farbeAkzent else farbeLeise)
+        cornerRadius = px(EinrichtungStil.RADIUS_KARTE_DP).toFloat()
+        setColor(if (an) (farbeAkzent and 0x00FFFFFF) or 0x33000000 else farbeFlaeche)
+        setStroke(px(if (an) EinrichtungStil.RAND_GEWAEHLT_DP else 1.5f), if (an) farbeAkzent else farbeLinie)
     }
 
     companion object {

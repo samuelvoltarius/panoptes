@@ -82,6 +82,9 @@ public final class WebSitzungRechte {
         m.put("/api/navi/fuehrung", NIE);
         // 0.1.44 (P3b): das Tempolimit der Führung meldet nur die App am Auto selbst, nie eine Web-Sitzung
         m.put("/api/navi/tempolimit", NIE);
+        // 0.1.43.39 (V-5): „Ankunft teilen“ nur am Display oder mit Login; den Stand meldet nur die App am Auto
+        m.put("/api/navi/ankunft", NIE);
+        m.put("/api/navi/ankunft/stand", NIE);
         PFADE = Collections.unmodifiableMap(m);
     }
 

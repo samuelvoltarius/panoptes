@@ -76,7 +76,7 @@ public final class PlanAbweichung {
             try {
                 o.put("ok", ok).put("neuPlanen", neuPlanen).put("gruende", gruende);
                 if (!Double.isNaN(abweichungPp)) o.put("abweichungPp", abweichungPp);
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanAbweichung").warn("PlanAbweichung.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return o;
         }
     }
@@ -107,7 +107,7 @@ public final class PlanAbweichung {
             if (b.has("soc_reserve")) b.put("soc_ziel_min", b.get("soc_reserve"));
             if (fahrzeug != null && !fahrzeug.isEmpty()) b.put("fahrzeug", fahrzeug);
             if (autoId != null && autoId.matches("^a-[0-9a-f]{16}$")) b.put("auto", autoId);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanAbweichung").warn("PlanAbweichung.planAnfrage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return b;
     }
 }

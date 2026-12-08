@@ -944,7 +944,7 @@
     <string name="settings_action_check_update">Cerca aggiornamenti</string>
     <string name="settings_action_reset_data">Elimina i dati…</string>
     <string name="cd_brand_logo">Panoptes</string>
-    <string name="dashboard_hero_headline">Guardiano sveglio</string>
+    <string name="dashboard_hero_headline">Guardiano inserito</string>
     <string name="dashboard_subtitle_all_systems">Tutto funziona</string>
     <string name="dashboard_subtitle_some_offline">%1$d servizi su %2$d in funzione</string>
     <string name="dashboard_subtitle_no_tunnel">Accesso remoto non connesso</string>

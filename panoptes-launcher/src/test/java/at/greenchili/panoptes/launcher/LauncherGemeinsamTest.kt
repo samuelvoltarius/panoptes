@@ -31,7 +31,7 @@ class LauncherGemeinsamTest {
     @Test
     fun kopieUnveraendertUndGleichWieInDerApp() {
         val quelle = gemeinsam("QUELLE.txt").readText(Charsets.UTF_8)
-        assertTrue(quelle.contains("58ce447"))
+        assertTrue(quelle.contains("c59e53c"))
         val zeilen = Regex("^sha256 ([0-9a-f]{64})  (\\S+)$", RegexOption.MULTILINE).findAll(quelle).toList()
         assertEquals(setOf("fahrzeuge.json", "glossar.json", "farben.json"), zeilen.map { it.groupValues[2] }.toSet())
         for (z in zeilen) {

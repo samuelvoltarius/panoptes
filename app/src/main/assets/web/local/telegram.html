@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn50"></script>
+    <script src="../shared/app-shell.js?v=pn51"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         .tg-page .main-content { padding: 0; }
@@ -191,7 +191,7 @@
             <!-- ============ Ruhezeiten ============ -->
             <article class="gc" id="quietCard">
                 <h2 data-i18n="tgp.quiet_title">Ruhezeit</h2>
-                <p class="lead" data-i18n="tgp.quiet_lead">Nachts nur das Wichtige: In der Ruhezeit kommen nur Alarme – jemand ganz nah am Auto, Abschreckung, Ladefehler, schwache Starterbatterie und wenn sich der Wächter schlafen legt.</p>
+                <p class="lead" data-i18n="tgp.quiet_lead">Nachts nur das Wichtige: In der Ruhezeit kommen nur Alarme – jemand ganz nah am Auto, Abschreckung, Ladefehler, schwache Starterbatterie und wenn der Wächter von selbst ausgeht.</p>
                 <div class="row first">
                     <div class="txt"><b data-i18n="tgp.quiet_on">Ruhezeit einschalten</b></div>
                     <label class="sw"><input type="checkbox" id="qOn"><i></i></label>
@@ -275,7 +275,7 @@
         ['parkingMessages',     'tgp.a_parking',      'Parkprotokoll',             'tgp.a_parking_hint',      '„Abgestellt“ und „Zurück am Auto“ (mit Rundum-Bild nur, wenn Bilder und Videos an sind).'],
         ['chargingAlerts',      'tgp.a_charging',     'Laden',                     'tgp.a_charging_hint',     'Laden fertig und Ladefehler.'],
         ['batteryAlerts',       'tgp.a_battery',      'Starterbatterie (12 V)',    'tgp.a_battery_hint',      'Warnt, bevor das Auto nicht mehr anspringt.'],
-        ['guardStopAlerts',     'tgp.a_guardstop',    'Wächter legt sich schlafen', 'tgp.a_guardstop_hint',   'Mit Grund, z. B. Ladestand oder Starterbatterie zu niedrig.'],
+        ['guardStopAlerts',     'tgp.a_guardstop',    'Wächter geht aus', 'tgp.a_guardstop_hint',   'Mit Grund, z. B. Ladestand oder Starterbatterie zu niedrig.'],
         ['healthAlerts',        'tgp.a_health',       'Wächter-Gesundheit',        'tgp.a_health_hint',       'Wenn der Wächter eine Weile nicht aufpassen konnte: „repariert“ oder „braucht Hilfe“.'],
         ['tyreAlerts',          'tgp.a_tyre',         'Reifendruck',               'tgp.a_tyre_hint',         'Zu wenig Luft oder ein Reifen verliert Druck.'],
         ['updateAlerts',        'tgp.a_update',       'Updates',                   'tgp.a_update_hint',       'Neue Version eingespielt oder zurückgenommen.'],
@@ -283,7 +283,7 @@
     ];
     // Fernbefehle: Schlüssel wie telegram.remote.
     var REMOTE = [
-        ['guard',    'tgp.r_guard',    'Wächter wecken / schlafen legen', 'tgp.r_guard_hint',    '/waechter an · /waechter aus'],
+        ['guard',    'tgp.r_guard',    'Wächter scharf schalten / ausschalten', 'tgp.r_guard_hint',    '/waechter an · /waechter aus'],
         ['camera',   'tgp.r_camera',   'Kamerabild und Aufnahmen',        'tgp.r_camera_hint',   '/kamera · /aufnahmen'],
         ['location', 'tgp.r_location', 'Standort',                        'tgp.r_location_hint', '/wo – zeigt, wo das Auto steht'],
         ['charging', 'tgp.r_charging', 'Ladestand',                       'tgp.r_charging_hint', '/laden – nur lesen'],

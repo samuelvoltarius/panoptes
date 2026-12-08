@@ -190,7 +190,7 @@
     "tiermodus_alarm_zu_warm": "Zu warm im Auto – Tier prüfen!",
     "tiermodus_alarm_unklar": "Klima unklar – Tier prüfen!",
     "tiermodus_alarm_innen_veraltet": "Innentemperatur nicht messbar – Tier prüfen!",
-    "tiermodus_grund_klima_aus": "Die Klimaanlage ist aus.",
+    "tiermodus_grund_klima_aus": "Das Klima ist aus.",
     "tiermodus_grund_auto_aus": "Das Auto ist ausgeschaltet.",
     "tiermodus_grund_klima_unbekannt": "Panoptes kann nicht prüfen, ob das Klima läuft.",
     "tiermodus_grund_zu_warm": "Innen {0} °C.",
@@ -380,7 +380,7 @@
       },
       "parking_session_ended": {
         "label": "Zurück am Auto – was war los",
-        "note": "Beim ersten Entsperren bzw. Türöffnen: wie lange du weg warst, wie viele Wächter-Ereignisse es gab und wie viele Fahrzeuge daneben kamen oder fuhren."
+        "note": "Beim ersten Aufsperren bzw. Türöffnen: wie lange du weg warst, wie viele Wächter-Ereignisse es gab und wie viele Fahrzeuge daneben kamen oder fuhren."
       },
       "network_hotspot_limit": {
         "label": "Hotspot-Datenlimit erreicht",
@@ -442,7 +442,7 @@
       "ended_title": "Du bist wieder am Auto",
       "ended_body": "Du warst {0} weg\n{1} Aufnahmen · {2} Fahrzeuge kamen oder gingen",
       "ended_body_short": "{0} Fahrzeuge kamen oder gingen",
-      "ended_body_unwatched": "Du warst {0} weg\nWächter hat geschlafen ({1})",
+      "ended_body_unwatched": "Du warst {0} weg\nWächter war aus ({1})",
       "ended_events": "{0} Aufnahmen",
       "nothing_critical": "Nichts Auffälliges",
       "no_place": "Ort unbekannt",
@@ -450,7 +450,7 @@
       "gps_recent": "GPS etwas älter",
       "gps_stale": "GPS veraltet – in einer Garage?",
       "gps_unknown": "Kein GPS-Signal",
-      "sentry_off": "Wächter hat geschlafen ({0})",
+      "sentry_off": "Wächter war aus ({0})",
       "sentry_safe_zone": "Ruhezone",
       "sentry_schedule": "außerhalb der eingestellten Zeiten",
       "sentry_disabled": "Wächter ausgeschaltet",
@@ -497,7 +497,7 @@
       "only_app": "Ein- und Ausschalten nur am Auto oder in der App.",
       "btn_seen": "✅ Gesehen",
       "btn_refresh": "🔄 Neu laden",
-      "problem_klima_aus": "Klimaanlage ist aus",
+      "problem_klima_aus": "Klima ist aus",
       "problem_auto_aus": "Auto ist ausgeschaltet",
       "problem_klima_unbekannt": "Klima-Zustand unbekannt",
       "problem_zu_warm": "Zu warm im Auto",
@@ -566,9 +566,9 @@
       "help": "🧭 Hilfe",
       "camera": "📷 Kamera",
       "location": "📍 Wo steht es?",
-      "guard_on": "🛡 Wächter wecken",
+      "guard_on": "🛡 Wächter scharf schalten",
       "guard_standard_an": "🛡 Verstanden – Wächter einschalten",
-      "guard_off": "😴 Wächter schlafen legen"
+      "guard_off": "😴 Wächter ausschalten"
     },
     "daemons": {
       "title": "⚙️ *Dienste*\n\n"
@@ -585,8 +585,8 @@
     "help": {
       "title": "🧭 *Was du mir schreiben kannst*",
       "status": "/status – Wie es dem Auto gerade geht",
-      "guard": "/waechter an · /waechter aus – Wächter wecken oder schlafen legen",
-      "guard_view": "/waechter – Ist der Wächter wach?",
+      "guard": "/waechter an · /waechter aus – Wächter scharf schalten oder ausschalten",
+      "guard_view": "/waechter – Ist der Wächter scharf?",
       "camping": "/camping an · /camping aus – Camping (Wächter bewohnt, Akku im Blick)",
       "camping_view": "/camping – Läuft Camping?",
       "tier": "/tier – Wie geht es dem Tier im Auto? (`/tier ok` = Gesehen)",
@@ -790,7 +790,7 @@
     },
     "legacy": {
       "connectivity": {
-        "connected": "📶 Wieder online über {0}",
+        "connected": "📶 Wieder verbunden über {0}",
         "disconnected": "📵 Keine Verbindung über {0}"
       },
       "critical_with_details": "{0}: {1}",
@@ -815,9 +815,9 @@
     },
     "status": {
       "title": "📊 *So steht es um dein Auto*",
-      "guard_awake": "🛡 Wächter: *wach* – passt gerade auf",
-      "guard_waiting": "🛡 Wächter: *an* – wird wach, sobald du das Auto abstellst",
-      "guard_asleep": "😴 Wächter: *schläft* – passt nicht auf",
+      "guard_awake": "🛡 Wächter: *scharf* – passt gerade auf",
+      "guard_waiting": "🛡 Wächter: *bereit* – wird scharf, sobald du das Auto abstellst",
+      "guard_asleep": "😴 Wächter: *aus* – passt nicht auf",
       "soc": "🔋 Akku: {0} %",
       "soc_range": "🔋 Akku: {0} % · etwa {1} km",
       "v12": "🔌 Starterbatterie: {0} V",
@@ -841,18 +841,18 @@
     },
     "guard": {
       "standard_frage": "🛡 *Soll der Wächter dein Auto bewachen?*\nNeu in dieser Version: Der Wächter ist jetzt standardmäßig an. Du hast ihn bisher nicht eingerichtet, deshalb fragen wir einmal nach. Er nimmt nur bei Erschütterung auf.\n\n*Rechtshinweis:* Der Wächter ist für deinen eigenen Privatgrund gedacht. Richte die Kameras so aus, dass Straße, Gehweg und Nachbargrund nicht im Bild sind. Für die Aufnahmen und ihre Weitergabe bist du allein verantwortlich.\n\nBei schwacher 12-V-Batterie schaltet er sich von selbst ab. Du kannst ihn jederzeit ausschalten.",
-      "standard_an_ok": "🛡 *Der Wächter ist eingeschaltet* (nur bei Erschütterung). Er wird wach, sobald du das Auto abstellst.",
+      "standard_an_ok": "🛡 *Der Wächter ist bereit* (nur bei Erschütterung). Er wird scharf, sobald du das Auto abstellst.",
       "standard_an_veraltet": "Diese Frage hat sich erledigt: Der Wächter ist schon eingerichtet oder bewusst aus. Es wurde nichts geändert.",
       "title": "🛡 *Wächter*",
-      "usage": "`/waechter an` weckt ihn, `/waechter aus` legt ihn schlafen.",
-      "on": "🛡 *Der Wächter ist wach* und passt jetzt auf dein Auto auf.",
-      "on_deferred": "🛡 *Wächter ist an.* Das Auto läuft gerade – er wird wach, sobald du es abstellst.",
-      "on_failed": "⚠️ Der Wächter ließ sich nicht wecken. Läuft der Kamera-Dienst? Schau unter /dienste.",
-      "off": "😴 *Der Wächter schläft.* Er filmt nicht mehr, bis du ihn wieder weckst.",
-      "off_failed": "⚠️ Der Wächter ließ sich nicht schlafen legen. Bitte gleich noch einmal versuchen."
+      "usage": "`/waechter an` schaltet ihn scharf, `/waechter aus` schaltet ihn aus.",
+      "on": "🛡 *Der Wächter ist scharf* und passt jetzt auf dein Auto auf.",
+      "on_deferred": "🛡 *Wächter ist bereit.* Das Auto läuft gerade – er wird scharf, sobald du es abstellst.",
+      "on_failed": "⚠️ Der Wächter ließ sich nicht scharf schalten. Läuft der Kamera-Dienst? Schau unter /dienste.",
+      "off": "😴 *Der Wächter ist aus.* Er filmt nicht mehr, bis du ihn wieder scharf schaltest.",
+      "off_failed": "⚠️ Der Wächter ließ sich nicht ausschalten. Bitte gleich noch einmal versuchen."
     },
     "guard_stop": {
-      "title": "😴 *Der Wächter hat sich schlafen gelegt*",
+      "title": "😴 *Der Wächter ist von selbst ausgegangen*",
       "reason": {
         "soc": "Grund: Der Akku ist auf {0} % gefallen.",
         "v12": "Grund: Die Starterbatterie hat nur noch {0}.",
@@ -862,8 +862,8 @@
         "quiet_zone_any": "Grund: Das Auto steht in einer Ruhezone.",
         "other": "Grund: eine deiner Wächter-Regeln."
       },
-      "hint": "_So schont er die Batterie. Mit /waechter an weckst du ihn trotzdem._",
-      "resumed": "🛡 *Der Wächter ist wieder wach.* Die Batterie hat sich erholt."
+      "hint": "_So schont er die Batterie. Mit /waechter an schaltest du ihn trotzdem scharf._",
+      "resumed": "🛡 *Der Wächter ist wieder scharf.* Die Batterie hat sich erholt."
     },
     "alerts": {
       "charging_full": "🔌 *Laden fertig*",
@@ -890,7 +890,7 @@
     },
     "camera": {
       "caption": "📷 So sieht es um dein Auto aus · {0}",
-      "off": "📷 Die Kameras sind gerade aus. Ein Bild gibt es, wenn der Wächter wach ist oder das Auto läuft.",
+      "off": "📷 Die Kameras sind gerade aus. Ein Bild gibt es, wenn der Wächter scharf ist oder das Auto läuft.",
       "send_failed": "⚠️ Das Bild kam nicht durch. Bitte gleich noch einmal versuchen."
     },
     "kopplung": {
@@ -938,7 +938,7 @@
       },
       "waechter_schlaf": {
         "label": "Wächter pausiert",
-        "note": "Der Wächter hat sich schlafen gelegt (12-V-Batterie, Zeitgrenze) – mit Grund."
+        "note": "Der Wächter ist von selbst ausgegangen (12-V-Batterie, Zeitgrenze) – mit Grund."
       },
       "waechter_gesundheit": {
         "label": "Wächter-Gesundheit",
@@ -966,7 +966,7 @@
       },
       "system_verbindung": {
         "label": "Verbindung",
-        "note": "Fernzugang ist online oder offline gegangen."
+        "note": "Fernzugang wurde verbunden oder getrennt."
       },
       "system_updates": {
         "label": "Updates",
@@ -1003,8 +1003,8 @@
       "akku_jetzt": "Akku: {0} %",
       "reichweite": "Reichweite laut Auto: {0} km",
       "spannung": "Starterbatterie (12 V): {0} V",
-      "sicherheit": "Wächter wach: {0} · Zugesperrt: {1}",
-      "sicherheit_ohne_schloss": "Wächter wach: {0}",
+      "sicherheit": "Wächter scharf: {0} · Zugesperrt: {1}",
+      "sicherheit_ohne_schloss": "Wächter scharf: {0}",
       "ja": "ja",
       "nein": "nein",
       "unbekannt": "unbekannt"
@@ -1188,7 +1188,7 @@
       "laeuft": "📝 Ich sammle den Fehlerbericht …",
       "gesendet": "✅ Fehlerbericht gesendet. Code: {0}",
       "gesendet_ohne": "✅ Fehlerbericht gesendet.",
-      "gemerkt": "📥 Kein Internet: Der Bericht ist gemerkt und geht raus, sobald das Auto online ist.",
+      "gemerkt": "📥 Kein Internet: Der Bericht ist gemerkt und geht raus, sobald das Auto verbunden ist.",
       "zuviel": "⏳ Heute sind schon genug Berichte unterwegs. Bitte morgen noch einmal.",
       "nicht": "⚠️ Der Fehlerbericht ging nicht raus. Panoptes antwortet gerade nicht – bitte gleich noch einmal /fehler."
     }
@@ -1205,7 +1205,7 @@
     "cloud_sent": "Über die Cloud gesendet",
     "cloud_unavailable_used_local": "Cloud nicht erreichbar – stattdessen direkt gesendet",
     "local_sent": "Direkt gesendet",
-    "cloud_offline_used_local": "Cloud ist offline – stattdessen direkt gesendet",
+    "cloud_offline_used_local": "Cloud nicht verbunden – stattdessen direkt gesendet",
     "local_unavailable_used_cloud": "Direktverbindung nicht verfügbar – stattdessen über die Cloud gesendet",
     "cloud_failed": "Das Auto hat nicht geantwortet – versuch es nochmal, wenn es wach ist",
     "gast_fernsteuerung_abgelehnt": "Gast-Konto: Die BYD-Cloud hat die Fernsteuerung abgelehnt (1001). Im Besitzer-Konto die Freigabe prüfen.",
@@ -1424,17 +1424,17 @@
     "cool": "Kühlung",
     "driver": "Fahrer",
     "passenger": "Beifahrer",
-    "ac": "Klimaanlage",
-    "ac_description": "Ob die Klimaanlage an oder aus ist. Sie läuft nur, wenn das Auto eingeschaltet ist.",
+    "ac": "Klima",
+    "ac_description": "Ob das Klima an oder aus ist. Es läuft nur, wenn das Auto eingeschaltet ist.",
     "temperature": "Innentemperatur",
     "temperature_description": "Die gemessene Temperatur im Auto in °C – nur mit echtem Innenraumfühler. Viele BYD haben keinen (z. B. Dolphin Surf: der Wert des Klimamoduls ist der eingestellte Sollwert). Dann ist die Bedingung nie erfüllt. Außentemperatur und eingestellte Klimatemperatur sind eigene Werte.",
     "outside_temperature": "Außentemperatur",
     "outside_temperature_description": "Die Temperatur draußen in °C. Sie kommt vom Außensensor, sonst vom örtlichen Wetter. Der Innensensor wird nie benutzt.",
     "celsius": "Wert 17–33 (25 = Neutral)",
     "ac_setpoint": "Eingestellte Klima-Stufe",
-    "ac_setpoint_description": "Worauf die Klimaanlage EINGESTELLT ist (der Regler), nicht die echte Temperatur im Auto. Wert 17–33: am Dolphin Surf ist das der Balken im Display, 17 = stärkstes Kühlen, 25 = Mitte (Neutral), 26–33 = Heizen Stufe 1–8. Nicht verfügbar, wenn das Auto ihn nicht meldet.",
-    "set_ac": "Klimaanlage ein/aus",
-    "set_ac_description": "Schaltet die Klimaanlage ein oder aus. Geht nicht, solange das Auto aus ist. Mit „Ausschalten nach“ geht sie nach der gewählten Zeit von selbst aus. So leert sie den Akku nicht, wenn du sie vergisst, etwa beim Vorheizen oder Lüften. „Kein Timer“ setzt hier keinen Timer. Einen laufenden Timer stoppst du mit der Aktion „Klima-Ausschalt-Timer“.",
+    "ac_setpoint_description": "Worauf das Klima EINGESTELLT ist (der Regler), nicht die echte Temperatur im Auto. Wert 17–33: am Dolphin Surf ist das der Balken im Display, 17 = stärkstes Kühlen, 25 = Mitte (Neutral), 26–33 = Heizen Stufe 1–8. Nicht verfügbar, wenn das Auto ihn nicht meldet.",
+    "set_ac": "Klima ein/aus",
+    "set_ac_description": "Schaltet das Klima ein oder aus. Geht nicht, solange das Auto aus ist. Mit „Ausschalten nach“ geht es nach der gewählten Zeit von selbst aus. So leert es den Akku nicht, wenn du es vergisst, etwa beim Vorheizen oder Lüften. „Kein Timer“ setzt hier keinen Timer. Einen laufenden Timer stoppst du mit der Aktion „Klima-Ausschalt-Timer“.",
     "remote_climate_schedule": "Fernklima planen",
     "remote_climate_schedule_description": "Plant über die Cloud einen Klima-Start für eine Zeit in der Zukunft, angegeben in Epoch-Sekunden.",
     "preheat_defrost": "Vorheizen + Entfrosten",
@@ -1461,7 +1461,7 @@
     "ac_auto_off_90": "1 Std. 30 Min.",
     "ac_auto_off_120": "2 Std.",
     "set_ac_auto_off": "Klima-Ausschalt-Timer",
-    "set_ac_auto_off_description": "Schaltet die Klimaanlage nach einer festgelegten Zeit von selbst aus. Jetzt ändert sich noch nichts. Mit „Kein Timer“ stoppst du einen Timer, der schon läuft. Läuft diese Aktion noch einmal, startet der Timer neu, es kommt kein zweiter dazu. Schaltest du die Klimaanlage von Hand aus, endet er ebenfalls. Der Timer übersteht einen Neustart. Die Klimaanlage geht also auch nach dem Abstellen des Autos noch aus.",
+    "set_ac_auto_off_description": "Schaltet das Klima nach einer festgelegten Zeit von selbst aus. Jetzt ändert sich noch nichts. Mit „Kein Timer“ stoppst du einen Timer, der schon läuft. Läuft diese Aktion noch einmal, startet der Timer neu, es kommt kein zweiter dazu. Schaltest du das Klima von Hand aus, endet er ebenfalls. Der Timer übersteht einen Neustart. Das Klima geht also auch nach dem Abstellen des Autos noch aus.",
     "set_ac_temp": "Klima-Stufe einstellen",
     "set_ac_temp_description": "Stellt die Klima-Stufe ein (17–33, 25 = Neutral, ab 26 heizt sie). Geht nicht, solange das Auto aus ist.",
     "step_ac_temp": "Klima-Stufe anpassen",
@@ -1471,13 +1471,13 @@
     "step_cooler": "1 Stufe kühler",
     "speed": "Geschwindigkeit",
     "set_ac_fan": "Gebläsestufe einstellen",
-    "set_ac_fan_description": "Stellt ein, wie stark das Gebläse der Klimaanlage bläst. Geht nicht, solange das Auto aus ist.",
+    "set_ac_fan_description": "Stellt ein, wie stark das Gebläse des Klimas bläst. Geht nicht, solange das Auto aus ist.",
     "step_ac_fan": "Gebläse eine Stufe ändern",
     "step_ac_fan_description": "Stellt das Gebläse eine Stufe stärker oder schwächer als jetzt, statt einen festen Wert zu setzen. Hört bei Stufe 1 und 7 auf und schaltet das Gebläse nie aus. Tut nichts, solange die Klima aus ist.",
     "step_faster": "1 Stufe stärker",
     "step_slower": "1 Stufe schwächer",
     "set_ac_auto": "Klima-Automatik",
-    "set_ac_auto_description": "Schaltet die Automatik der Klimaanlage ein oder aus. Geht nicht, solange das Auto aus ist.",
+    "set_ac_auto_description": "Schaltet die Klima-Automatik ein oder aus. Geht nicht, solange das Auto aus ist.",
     "set_ac_sync": "Klima SYNC",
     "set_ac_sync_description": "Koppelt die Temperatur des Beifahrers an die des Fahrers oder löst sie davon. Geht nicht, solange das Auto aus ist.",
     "set_fan_only": "Nur Lüften",
@@ -1795,8 +1795,8 @@
     "tyre_over": "Zu hoch",
     "tyre_leak_slow": "Langsames Leck",
     "tyre_leak_fast": "Schnelles Leck",
-    "surveillance_armed": "Wächter wach",
-    "surveillance_armed_description": "Löst aus, wenn der Wächter beim geparkten Auto aufwacht oder einschläft. Damit hängt eine Regel davon ab, ob das Auto bewacht wird, zum Beispiel nur bei wachem Wächter.",
+    "surveillance_armed": "Wächter scharf",
+    "surveillance_armed_description": "Löst aus, wenn der Wächter beim geparkten Auto scharf wird oder ausgeht. Damit hängt eine Regel davon ab, ob das Auto bewacht wird, zum Beispiel nur bei scharfem Wächter.",
     "surveillance_threat": "Gefahrenstufe des Wächters",
     "surveillance_threat_description": "Die Gefahrenstufe des letzten aufgezeichneten Ereignisses vom Wächter: Hinweis, Warnung oder kritisch. Löst einmal pro Ereignis aus, wenn die Aufnahme gespeichert wird.",
     "surveillance_notice": "Hinweis",
@@ -2236,7 +2236,7 @@
       },
       "abweichung": {
         "title": "Unterwegs neu planen",
-        "help": "Prüft während der Fahrt mit angenommener Route, ob du noch im Plan liegst: Alle 10 Minuten (bzw. je 5 % Akku) gehen die Route, deine Position (auf etwa 100 m gerundet) und der Akkustand an den Routenplaner auf byd.serveone.at, der nichts davon speichert. Liegst du deutlich daneben, schlägt Panoptes einen neuen Ladestopp vor – nie automatisch ins Navi. Braucht die Unterwegs-Hilfe. Standard aus."
+        "help": "Prüft während der Fahrt mit angenommener Route, ob du noch im Plan liegst: Alle 10 Minuten (bzw. je 5 % Akku) gehen die Route, deine Position (auf etwa 100 m gerundet) und der Akku in Prozent an den Routenplaner auf byd.serveone.at, der nichts davon speichert. Liegst du deutlich daneben, schlägt Panoptes einen neuen Ladestopp vor – nie automatisch ins Navi. Braucht die Unterwegs-Hilfe. Standard aus."
       },
       "vorliebenSenden": {
         "title": "Lade-Vorlieben an den Routenplaner senden",
@@ -2352,7 +2352,7 @@
       },
       "heizweg": {
         "title": "Heizweg",
-        "help": "Wie Panoptes heizt. „Nur bei Auto an“ schaltet die Klimaanlage lokal, solange das Auto eingeschaltet in P steht. „Auch über die BYD-Cloud“ startet bei ausgeschaltetem Auto Fernklima-Sitzungen (10–30 min, höchstens 12 je Nacht, Abstand mindestens 45 min); das weckt das Auto jedes Mal. „Probelauf“ schaltet nichts und zeigt nur, was passieren würde. Jede Cloud-Sitzung zählt nur mit Bestätigung von BYD; nach zwei Fehlschlägen ruht das Cloud-Heizen bis zum nächsten Camping.",
+        "help": "Wie Panoptes heizt. „Nur bei Auto an“ schaltet das Klima lokal, solange das Auto eingeschaltet in P steht. „Auch über die BYD-Cloud“ startet bei ausgeschaltetem Auto Fernklima-Sitzungen (10–30 min, höchstens 12 je Nacht, Abstand mindestens 45 min); das weckt das Auto jedes Mal. „Probelauf“ schaltet nichts und zeigt nur, was passieren würde. Jede Cloud-Sitzung zählt nur mit Bestätigung von BYD; nach zwei Fehlschlägen ruht das Cloud-Heizen bis zum nächsten Camping.",
         "probelauf": "Probelauf (schaltet nichts)",
         "auto_an": "Nur bei Auto an (lokal)",
         "auto_an_und_cloud": "Auch über die BYD-Cloud bei Auto aus"
@@ -2403,7 +2403,7 @@
     "tiermodus": {
       "wunsch": {
         "title": "Wunschtemperatur",
-        "help": "So stellt Panoptes die Klimaanlage ein; das Auto regelt selbst. Bei Autos mit Stufen-Anzeige (z. B. Dolphin Surf) ist der Wert eine Stufe: 21 = Kühlen Stufe 4, 25 = Neutral."
+        "help": "So stellt Panoptes das Klima ein; das Auto regelt selbst. Bei Autos mit Stufen-Anzeige (z. B. Dolphin Surf) ist der Wert eine Stufe: 21 = Kühlen Stufe 4, 25 = Neutral."
       },
       "alarmC": {
         "title": "Alarm ab Innentemperatur",
@@ -2479,7 +2479,7 @@
       },
       "abschaltBericht": {
         "title": "Abschaltbericht in Telegram",
-        "help": "Schickt beim Abstellen eine kurze Telegram-Nachricht: Strecke, Dauer und Verbrauch der Fahrt, Akku vorher und nachher, Reichweite, Starterbatterie (12 V), ob der Wächter wach und das Auto zugesperrt ist. Ohne Ort. Nach kurzem Rangieren kommt nichts. Standard: an, wirkt nur mit eingerichtetem Telegram."
+        "help": "Schickt beim Abstellen eine kurze Telegram-Nachricht: Strecke, Dauer und Verbrauch der Fahrt, Akku vorher und nachher, Reichweite, Starterbatterie (12 V), ob der Wächter scharf und das Auto zugesperrt ist. Ohne Ort. Nach kurzem Rangieren kommt nichts. Standard: an, wirkt nur mit eingerichtetem Telegram."
       },
       "abschaltBerichtMinMeter": {
         "title": "Abschaltbericht erst ab Strecke",

@@ -115,7 +115,8 @@ internal class AssistentAnbindung(
         fun px(v: Float) = (v * dp).toInt()
         val ebene = FrameLayout(activity).apply {
             id = WEB_EBENE_ID
-            setBackgroundColor(0xFF0B1A26.toInt())
+            // U-5: Farben wie die Web-Oberfläche (colors_m3 = gemeinsam/farben.json), hell und dunkel
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(activity, R.color.md_sys_color_background))
             isClickable = true
             elevation = 64f
         }
@@ -124,7 +125,7 @@ internal class AssistentAnbindung(
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(px(16f), px(8f), px(16f), px(8f))
-            setBackgroundColor(0xFF06121C.toInt())
+            setBackgroundColor(androidx.core.content.ContextCompat.getColor(activity, R.color.md_sys_color_surface))
         }
         kopf.addView(MaterialButton(activity).apply {
             text = "\u2190 " + activity.getString(R.string.einr_zurueck_zur_einrichtung)
@@ -141,12 +142,14 @@ internal class AssistentAnbindung(
             text = if (titel.isNullOrEmpty()) activity.getString(R.string.einr_ebene_titel_ohne)
                 else activity.getString(R.string.einr_ebene_titel, titel)
             textSize = 20f
-            setTextColor(0xFFEAF6F8.toInt())
+            typeface = EinrichtungStil.titel(activity)
+            setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.md_sys_color_on_surface))
         })
         texte.addView(TextView(activity).apply {
             text = activity.getString(R.string.einr_ebene_menue)
             textSize = 15f
-            setTextColor(0xFFA9C2CC.toInt())
+            typeface = EinrichtungStil.text(activity, false)
+            setTextColor(androidx.core.content.ContextCompat.getColor(activity, R.color.md_sys_color_on_surface_variant))
         })
         kopf.addView(texte, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         kopf.addView(MaterialButton(activity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {

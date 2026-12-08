@@ -65,7 +65,7 @@ object PanoptesStil {
         onSurfaceVariant = hex(0x3A5862),
         outline = hex(0x5F7C86),
         aqua = hex(0x00758A),
-        lime = hex(0x4E7F00),
+        lime = hex(0x3F7A00),
         onPrimary = hex(0xFFFFFF),
         warning = hex(0x9A5B00),
         danger = hex(0xB3361B),

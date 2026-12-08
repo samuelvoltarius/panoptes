@@ -7,8 +7,8 @@
 <resources>
 
     <!-- Primary -->
-    <!-- Hauptaktion hell #4E7F00 erreicht auf dem Hintergrund nur 4,4:1 (DesignSystemAssetTest verlangt 4,5:1 für Text);
-         nativ deshalb die dunklere Limette „erfolg“ aus farben.json (4,8:1, Weiß darauf 5,3:1). -->
+    <!-- Hauptaktion hell #3F7A00 (farben.json seit f7bd61d; vorher #4E7F00 mit nur 4,4:1 auf dem Hintergrund):
+         4,8:1, Weiß darauf 5,3:1 – Web, Einrichtung und Startbildschirm gleich. -->
     <color name="md_sys_color_primary_light">#3F7A00</color>
     <color name="md_sys_color_on_primary_light">#FFFFFF</color>
     <color name="md_sys_color_primary_container_light">#D7F59A</color>

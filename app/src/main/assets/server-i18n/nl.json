@@ -448,7 +448,7 @@
       "ended_title": "Je bent weer bij de auto",
       "ended_body": "Je was {0} weg\n{1} opnames · {2} voertuigen kwamen of gingen",
       "ended_body_short": "{0} voertuigen kwamen of gingen",
-      "ended_body_unwatched": "Je was {0} weg\nBewaker sliep ({1})",
+      "ended_body_unwatched": "Je was {0} weg\nBewaker stond uit ({1})",
       "ended_events": "{0} opnames",
       "nothing_critical": "Niets ernstigs",
       "no_place": "Locatie onbekend",
@@ -456,7 +456,7 @@
       "gps_recent": "GPS iets ouder",
       "gps_stale": "GPS verouderd — in een garage?",
       "gps_unknown": "Geen GPS-signaal",
-      "sentry_off": "Bewaker sliep ({0})",
+      "sentry_off": "Bewaker stond uit ({0})",
       "sentry_safe_zone": "rustzone",
       "sentry_schedule": "buiten de ingestelde tijden",
       "sentry_disabled": "Bewaker uitgeschakeld",
@@ -539,8 +539,8 @@
     "help": {
       "title": "🧭 *Wat je me kunt sturen*",
       "status": "/status – Hoe het met je auto gaat",
-      "guard": "/guardian on · /guardian off – Bewaker wekken of laten slapen",
-      "guard_view": "/guardian – Waakt de Bewaker?",
+      "guard": "/guardian on · /guardian off – Bewaker op scherp zetten of uitzetten",
+      "guard_view": "/guardian – Staat de bewaker op scherp?",
       "camping": "/camping aan · /camping uit – kamperen (bewaker bewoond, accu in de gaten)",
       "camping_view": "/camping – Staat kamperen aan?",
       "tier": "/tier – Hoe gaat het met het dier in de auto? (`/tier ok` = Gezien)",
@@ -567,18 +567,18 @@
       "events": "🎞 Opnames",
       "camera": "📷 Camera",
       "location": "📍 Waar staat hij?",
-      "guard_on": "🛡 Bewaker wekken",
+      "guard_on": "🛡 Bewaker op scherp zetten",
       "guard_standard_an": "🛡 Begrepen – Bewaker aanzetten",
-      "guard_off": "😴 Bewaker laten slapen",
+      "guard_off": "😴 Bewaker uitzetten",
       "refresh": "🔄 Vernieuwen",
       "start_named": "▶️ {0} starten",
       "stop_named": "⏹ {0} stoppen"
     },
     "status": {
       "title": "📊 *Hoe het met je auto gaat*",
-      "guard_awake": "🛡 Bewaker: *waakt* – let nu op",
-      "guard_waiting": "🛡 Bewaker: *aan* – wordt wakker zodra je parkeert en uitzet",
-      "guard_asleep": "😴 Bewaker: *slaapt* – let niet op",
+      "guard_awake": "🛡 Bewaker: *op scherp* – let nu op",
+      "guard_waiting": "🛡 Bewaker: *klaar* – gaat op scherp zodra je parkeert en uitzet",
+      "guard_asleep": "😴 Bewaker: *uit* – let niet op",
       "soc": "🔋 Laadniveau: {0} %",
       "soc_range": "🔋 Laadniveau: {0} % · ongeveer {1} km",
       "v12": "🔌 12 V-accu: {0} V",
@@ -602,22 +602,22 @@
     },
     "guard": {
       "standard_frage": "🛡 *Moet de Bewaker op je auto letten?*\nNieuw in deze versie: de Bewaker staat nu standaard aan. Je had hem nog niet ingesteld, daarom vragen we het één keer. Hij neemt alleen op bij een schok.\n\n*Juridische melding:* de Bewaker is bedoeld voor je eigen privéterrein. Richt de camera's zo dat straat, trottoir en het terrein van de buren niet in beeld zijn. Jij alleen bent verantwoordelijk voor de opnames en het delen ervan.\n\nBij een zwakke 12 V-accu schakelt hij zichzelf uit. Je kunt hem altijd uitzetten.",
-      "standard_an_ok": "🛡 *De Bewaker staat aan* (alleen bij een schok). Hij wordt wakker zodra je de auto parkeert.",
+      "standard_an_ok": "🛡 *De bewaker is klaar* (alleen bij een schok). Hij gaat op scherp zodra je de auto parkeert.",
       "standard_an_veraltet": "Deze vraag is afgehandeld: de Bewaker is al ingesteld of bewust uitgezet. Er is niets gewijzigd.",
       "title": "🛡 *Bewaker*",
-      "usage": "`/guardian on` wekt hem, `/guardian off` laat hem slapen.",
-      "on": "🛡 *De Bewaker waakt* en let nu op je auto.",
-      "on_deferred": "🛡 *Bewaker is aan.* De auto rijdt – hij wordt wakker zodra je uitzet.",
-      "on_failed": "⚠️ De Bewaker werd niet wakker. Draait de cameradienst? Kijk bij /services.",
-      "off": "😴 *De Bewaker slaapt.* Er wordt niet meer gefilmd tot je hem weer wekt.",
-      "off_failed": "⚠️ De Bewaker kon niet in slaap worden gebracht. Probeer het nog eens."
+      "usage": "`/guardian on` zet hem op scherp, `/guardian off` zet hem uit.",
+      "on": "🛡 *De bewaker staat op scherp* en let nu op je auto.",
+      "on_deferred": "🛡 *Bewaker is klaar.* De auto rijdt – hij gaat op scherp zodra je uitzet.",
+      "on_failed": "⚠️ De Bewaker kon niet op scherp worden gezet. Draait de cameradienst? Kijk bij /services.",
+      "off": "😴 *De bewaker staat uit.* Er wordt niet meer gefilmd tot je hem weer op scherp zet.",
+      "off_failed": "⚠️ De bewaker kon niet worden uitgezet. Probeer het nog eens."
     },
     "common": {
       "camera_service_down": "⚠️ De cameradienst antwoordt niet. Je kunt hem starten onder /services.",
       "unknown_error": "fout zonder details"
     },
     "guard_stop": {
-      "title": "😴 *De Bewaker is gaan slapen*",
+      "title": "😴 *De bewaker is vanzelf uitgegaan*",
       "reason": {
         "soc": "Reden: het laadniveau is gedaald tot {0}.",
         "v12": "Reden: de 12 V-accu is gezakt tot {0}.",
@@ -627,8 +627,8 @@
         "quiet_zone_any": "Reden: de auto staat in een van je rustzones.",
         "other": "Reden: een van je regels voor de Bewaker."
       },
-      "hint": "_Dit spaart de accu. Stuur /guardian on om hem toch te wekken._",
-      "resumed": "🛡 *De Bewaker waakt weer.* De accu is hersteld."
+      "hint": "_Dit spaart de accu. Stuur /guardian on om hem toch op scherp te zetten._",
+      "resumed": "🛡 *De bewaker staat weer op scherp.* De accu is hersteld."
     },
     "alerts": {
       "charging_full": "🔌 *Laden klaar*",
@@ -655,7 +655,7 @@
     },
     "camera": {
       "caption": "📷 Rond je auto op dit moment · {0}",
-      "off": "📷 De camera's staan nu uit. Je krijgt een foto zolang de Bewaker waakt of de auto aan is.",
+      "off": "📷 De camera's staan nu uit. Je krijgt een foto zolang de bewaker op scherp staat of de auto aan is.",
       "send_failed": "⚠️ De foto is niet aangekomen. Probeer het nog eens."
     },
     "parking": {
@@ -944,7 +944,7 @@
       },
       "waechter_schlaf": {
         "label": "Bewaking gepauzeerd",
-        "note": "De bewaking is gaan slapen (12V-accu, tijdslimiet) – met de reden."
+        "note": "De bewaker is vanzelf uitgegaan (12V-accu, tijdslimiet) – met de reden."
       },
       "waechter_gesundheit": {
         "label": "Gezondheid bewaking",
@@ -1009,8 +1009,8 @@
       "akku_jetzt": "Accu: {0} %",
       "reichweite": "Bereik (volgens auto): {0} km",
       "spannung": "12 V-accu: {0} V",
-      "sicherheit": "Bewaker actief: {0} · Vergrendeld: {1}",
-      "sicherheit_ohne_schloss": "Bewaker actief: {0}",
+      "sicherheit": "Bewaker op scherp: {0} · Vergrendeld: {1}",
+      "sicherheit_ohne_schloss": "Bewaker op scherp: {0}",
       "ja": "ja",
       "nein": "nee",
       "unbekannt": "onbekend"
@@ -1801,8 +1801,8 @@
     "tyre_over": "Te hoog",
     "tyre_leak_slow": "Langzaam lek",
     "tyre_leak_fast": "Snel lek",
-    "surveillance_armed": "Bewaker waakt",
-    "surveillance_armed_description": "Gaat af wanneer de Bewaker bij de geparkeerde auto wakker wordt of gaat slapen. Zo laat je een regel ervan afhangen of de auto wordt bewaakt, bijvoorbeeld alleen als de Bewaker waakt.",
+    "surveillance_armed": "Bewaker op scherp",
+    "surveillance_armed_description": "Gaat af wanneer de bewaker bij de geparkeerde auto op scherp gaat of uitgaat. Zo laat je een regel ervan afhangen of de auto wordt bewaakt, bijvoorbeeld alleen als de bewaker op scherp staat.",
     "surveillance_threat": "Dreigingsniveau van de Bewaker",
     "surveillance_threat_description": "Het dreigingsniveau van de laatst opgenomen gebeurtenis van de Bewaker: opmerking, waarschuwing of kritiek. Gaat één keer per gebeurtenis af, wanneer de opname wordt opgeslagen.",
     "surveillance_notice": "Opmerking",
@@ -2485,7 +2485,7 @@
       },
       "abschaltBericht": {
         "title": "Parkeerverslag in Telegram",
-        "help": "Stuurt bij het uitzetten een kort Telegram-bericht: afstand, duur en verbruik van de rit, accu voor en na, bereik, 12 V-accu, of de Bewaker actief is en de auto vergrendeld. Zonder locatie. Niets na kort manoeuvreren. Standaard: aan, werkt alleen met ingestelde Telegram."
+        "help": "Stuurt bij het uitzetten een kort Telegram-bericht: afstand, duur en verbruik van de rit, accu voor en na, bereik, 12 V-accu, of de bewaker op scherp staat en de auto vergrendeld. Zonder locatie. Niets na kort manoeuvreren. Standaard: aan, werkt alleen met ingestelde Telegram."
       },
       "abschaltBerichtMinMeter": {
         "title": "Parkeerverslag pas vanaf afstand",

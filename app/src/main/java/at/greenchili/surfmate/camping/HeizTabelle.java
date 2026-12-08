@@ -38,7 +38,7 @@ public final class HeizTabelle {
             try {
                 o.put("intervallMin", intervallMin).put("dauerMin", dauerMin).put("stufe", stufe)
                         .put("geblaese", geblaese).put("taktProzent", Math.round(takt() * 100));
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HeizTabelle").warn("HeizTabelle.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return o;
         }
     }

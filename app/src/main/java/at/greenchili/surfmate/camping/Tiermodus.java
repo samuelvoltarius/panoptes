@@ -141,7 +141,7 @@ public final class Tiermodus {
             try {
                 GearMonitor gm = GearMonitor.getInstance();
                 if (gm.isActive()) return gm.getCurrentGear() == GearMonitor.GEAR_P;
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.start: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             BydVehicleData v = t.daten.get();
             return v != null && v.gearMode == GearMonitor.GEAR_P;
         };
@@ -220,7 +220,7 @@ public final class Tiermodus {
         Tiermodus t = instance;
         if (t == null) {
             JSONObject o = new JSONObject();
-            try { o.put("aktiv", false).put("gestartet", false); } catch (Exception ignored) { }
+            try { o.put("aktiv", false).put("gestartet", false); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.status: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return o;
         }
         return t.statusJson();
@@ -293,7 +293,7 @@ public final class Tiermodus {
         speichern();
         logger.info("Gesehen (" + q + "): " + probleme);
         JSONObject o = ok();
-        try { o.put("quittiert", new JSONArray(quittiert)); } catch (Exception ignored) { }
+        try { o.put("quittiert", new JSONArray(quittiert)); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.quittierenIntern: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -428,7 +428,7 @@ public final class Tiermodus {
         l.jetztMs = uhr.getAsLong();
         BydVehicleData v = daten.get();
         double tempo = Double.NaN;
-        try { tempo = kmh.get(); } catch (Throwable ignored) { }
+        try { tempo = kmh.get(); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.lage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         l.kmh = tempo;
         l.gangP = gangP.getAsBoolean();
         l.fahrt = v == null ? CampingRegler.Fahrt.UNBEKANNT : Camping.fahrt(v, tempo);
@@ -438,7 +438,7 @@ public final class Tiermodus {
         }
         if (l.powerLevel == 2) {
             Integer k = null;
-            try { k = klimaLive.get(); } catch (Throwable ignored) { }
+            try { k = klimaLive.get(); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.lage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             if (k != null && (k == 0 || k == 1)) l.klimaLaeuft = k == 1;
         }
         if (v != null) {
@@ -552,13 +552,13 @@ public final class Tiermodus {
 
     private static JSONObject ok() {
         JSONObject o = new JSONObject();
-        try { o.put("ok", true); } catch (Exception ignored) { }
+        try { o.put("ok", true); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.ok: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
     private static JSONObject fehler(String grund) {
         JSONObject o = new JSONObject();
-        try { o.put("ok", false).put("fehler", grund); } catch (Exception ignored) { }
+        try { o.put("ok", false).put("fehler", grund); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Tiermodus").warn("Tiermodus.fehler: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

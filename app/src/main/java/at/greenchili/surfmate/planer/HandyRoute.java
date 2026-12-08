@@ -96,8 +96,7 @@ public final class HandyRoute {
                             .put("name", o.optString("name", ""));
                 }
             }
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyRoute").warn("HandyRoute.favoritAusOrten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return null;
     }
 
@@ -167,7 +166,7 @@ public final class HandyRoute {
                 e = stand("fehler", "intern");
             }
             synchronized (HandyRoute.this) {
-                try { e.put("zeit", jetzt); } catch (Exception ignored) { }
+                try { e.put("zeit", jetzt); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyRoute").warn("HandyRoute.starten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 staende.put(kid, e);
                 laeuft = false;
             }
@@ -202,7 +201,7 @@ public final class HandyRoute {
                 e = stand("fehler", "intern");
             }
             synchronized (HandyRoute.this) {
-                try { e.put("zeit", jetzt); } catch (Exception ignored) { }
+                try { e.put("zeit", jetzt); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyRoute").warn("HandyRoute.insAuto: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 staende.put(kid, e);
                 laeuft = false;
             }
@@ -350,7 +349,7 @@ public final class HandyRoute {
         try {
             o.put("status", status);
             if (grund != null) o.put("grund", grund);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyRoute").warn("HandyRoute.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

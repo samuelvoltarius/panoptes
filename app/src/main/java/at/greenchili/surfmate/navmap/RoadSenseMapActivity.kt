@@ -4818,6 +4818,13 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                 if (!clusterMode) {
                     at.greenchili.surfmate.navmap.nav.TempolimitMelder.aktualisiere(
                         if (state.offRoute || state.arrived) null else guidance.tempolimitKmh())
+                    // V-5 „Ankunft teilen“: Restzeit + Namen an den Kern (nur Loopback, keine Position); hinaus geht
+                    // erst etwas nach dem Tipp auf „Ankunft teilen“ (planer/AnkunftTeilen).
+                    if (!state.arrived && routeStops.isNotEmpty()) {
+                        val vor = remainingStopsAhead(fix.lat, fix.lng)
+                        at.greenchili.surfmate.navmap.nav.AnkunftMelder.aktualisiere(
+                            state.etaSeconds, routeStops.last().label, if (vor.size > 1) vor.first().label else null)
+                    }
                 }
                 // Feed the TRUTH fix into the motion estimator. The puck + camera are
                 // NOT painted here anymore — the ~12fps renderMotionFrame() glides
@@ -5508,6 +5515,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             at.greenchili.surfmate.navmap.oem.OemNavigationClient.stop()
             at.greenchili.surfmate.tacho.TachoAnsichtManoever.loesche()
             at.greenchili.surfmate.navmap.nav.TempolimitMelder.beenden()
+            at.greenchili.surfmate.navmap.nav.AnkunftMelder.beenden()
         }
         // Nav ended (arrived / end-nav) → drop the persisted trip so a later re-entry
         // opens fresh, not back into a finished route.

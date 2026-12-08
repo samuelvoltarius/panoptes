@@ -442,7 +442,7 @@
       "ended_title": "You're back at the car",
       "ended_body": "You were away {0}\n{1} clips · {2} vehicles came or went",
       "ended_body_short": "{0} vehicles arrived or left",
-      "ended_body_unwatched": "You were away {0}\nGuardian was asleep ({1})",
+      "ended_body_unwatched": "You were away {0}\nGuardian was off ({1})",
       "ended_events": "{0} clips",
       "nothing_critical": "Nothing serious",
       "no_place": "No location known",
@@ -450,7 +450,7 @@
       "gps_recent": "GPS a bit old",
       "gps_stale": "GPS out of date — in a garage?",
       "gps_unknown": "No GPS signal",
-      "sentry_off": "Guardian was asleep ({0})",
+      "sentry_off": "Guardian was off ({0})",
       "sentry_safe_zone": "quiet zone",
       "sentry_schedule": "outside the set times",
       "sentry_disabled": "Guardian switched off",
@@ -533,8 +533,8 @@
     "help": {
       "title": "🧭 *What you can send me*",
       "status": "/status – How your car is doing",
-      "guard": "/guardian on · /guardian off – Wake the Guardian or let it sleep",
-      "guard_view": "/guardian – Is the Guardian awake?",
+      "guard": "/guardian on · /guardian off – Arm the Guardian or switch it off",
+      "guard_view": "/guardian – Is the Guardian armed?",
       "camping": "/camping on · /camping off – camping (guardian occupied, battery watched)",
       "camping_view": "/camping – Is camping on?",
       "tier": "/tier – How is the pet in the car? (`/tier ok` = Seen)",
@@ -561,18 +561,18 @@
       "events": "🎞 Clips",
       "camera": "📷 Camera",
       "location": "📍 Where is it?",
-      "guard_on": "🛡 Wake Guardian",
+      "guard_on": "🛡 Arm Guardian",
       "guard_standard_an": "🛡 Understood – turn Guardian on",
-      "guard_off": "😴 Let Guardian sleep",
+      "guard_off": "😴 Switch Guardian off",
       "refresh": "🔄 Refresh",
       "start_named": "▶️ Start {0}",
       "stop_named": "⏹ Stop {0}"
     },
     "status": {
       "title": "📊 *How your car is doing*",
-      "guard_awake": "🛡 Guardian: *awake* – keeping watch now",
-      "guard_waiting": "🛡 Guardian: *on* – wakes up once you park and switch off",
-      "guard_asleep": "😴 Guardian: *asleep* – not watching",
+      "guard_awake": "🛡 Guardian: *armed* – keeping watch now",
+      "guard_waiting": "🛡 Guardian: *ready* – arms once you park and switch off",
+      "guard_asleep": "😴 Guardian: *off* – not watching",
       "soc": "🔋 Charge level: {0} %",
       "soc_range": "🔋 Charge level: {0} % · about {1} km",
       "v12": "🔌 12 V battery: {0} V",
@@ -596,22 +596,22 @@
     },
     "guard": {
       "standard_frage": "🛡 *Should the Guardian watch your car?*\nNew in this version: the Guardian is now on by default. You have not set it up yet, so we ask once. It only records on impact.\n\n*Legal notice:* the Guardian is meant for your own private property. Aim the cameras so that street, pavement and neighbouring property are not in the picture. You alone are responsible for the recordings and for sharing them.\n\nIt switches itself off when the 12 V battery is weak. You can turn it off at any time.",
-      "standard_an_ok": "🛡 *The Guardian is on* (impact only). It wakes up as soon as you park.",
+      "standard_an_ok": "🛡 *The Guardian is ready* (impact only). It arms as soon as you park.",
       "standard_an_veraltet": "This question is settled: the Guardian is already set up or was turned off on purpose. Nothing was changed.",
       "title": "🛡 *Guardian*",
-      "usage": "`/guardian on` wakes it, `/guardian off` lets it sleep.",
-      "on": "🛡 *The Guardian is awake* and watching your car now.",
-      "on_deferred": "🛡 *Guardian is on.* The car is running – it wakes up as soon as you switch off.",
-      "on_failed": "⚠️ The Guardian didn't wake up. Is the camera service running? Check /services.",
-      "off": "😴 *The Guardian is asleep.* No more filming until you wake it again.",
-      "off_failed": "⚠️ Couldn't put the Guardian to sleep. Please try once more."
+      "usage": "`/guardian on` arms it, `/guardian off` turns it off.",
+      "on": "🛡 *The Guardian is armed* and watching your car now.",
+      "on_deferred": "🛡 *Guardian is ready.* The car is running – it arms as soon as you switch off.",
+      "on_failed": "⚠️ The Guardian could not be armed. Is the camera service running? Check /services.",
+      "off": "😴 *The Guardian is off.* No more filming until you arm it again.",
+      "off_failed": "⚠️ Couldn't switch the Guardian off. Please try once more."
     },
     "common": {
       "camera_service_down": "⚠️ The camera service isn't answering. You can start it under /services.",
       "unknown_error": "error without details"
     },
     "guard_stop": {
-      "title": "😴 *The Guardian went to sleep*",
+      "title": "😴 *The Guardian switched itself off*",
       "reason": {
         "soc": "Why: the charge level dropped to {0}.",
         "v12": "Why: the 12 V battery is down to {0}.",
@@ -621,8 +621,8 @@
         "quiet_zone_any": "Why: the car is in one of your quiet zones.",
         "other": "Why: one of your Guardian rules."
       },
-      "hint": "_This saves the battery. Send /guardian on to wake it anyway._",
-      "resumed": "🛡 *The Guardian is awake again.* The battery has recovered."
+      "hint": "_This saves the battery. Send /guardian on to arm it anyway._",
+      "resumed": "🛡 *The Guardian is armed again.* The battery has recovered."
     },
     "alerts": {
       "charging_full": "🔌 *Charging done*",
@@ -649,7 +649,7 @@
     },
     "camera": {
       "caption": "📷 Around your car right now · {0}",
-      "off": "📷 The cameras are off right now. You get a picture while the Guardian is awake or the car is on.",
+      "off": "📷 The cameras are off right now. You get a picture while the Guardian is armed or the car is on.",
       "send_failed": "⚠️ The picture didn't get through. Please try once more."
     },
     "parking": {
@@ -938,7 +938,7 @@
       },
       "waechter_schlaf": {
         "label": "Guard paused",
-        "note": "The guard went to sleep (12 V battery, time limit) – with the reason."
+        "note": "The Guardian switched itself off (12 V battery, time limit) – with the reason."
       },
       "waechter_gesundheit": {
         "label": "Guard health",
@@ -1003,8 +1003,8 @@
       "akku_jetzt": "Battery: {0} %",
       "reichweite": "Range (from car): {0} km",
       "spannung": "12 V battery: {0} V",
-      "sicherheit": "Guardian awake: {0} · Locked: {1}",
-      "sicherheit_ohne_schloss": "Guardian awake: {0}",
+      "sicherheit": "Guardian armed: {0} · Locked: {1}",
+      "sicherheit_ohne_schloss": "Guardian armed: {0}",
       "ja": "yes",
       "nein": "no",
       "unbekannt": "unknown"
@@ -1795,8 +1795,8 @@
     "tyre_over": "Too high",
     "tyre_leak_slow": "Leaking slowly",
     "tyre_leak_fast": "Leaking fast",
-    "surveillance_armed": "Guardian awake",
-    "surveillance_armed_description": "Fires when the parked Guardian wakes up or goes to sleep. Use it to make a rule depend on the car being watched, for example only while the Guardian is awake.",
+    "surveillance_armed": "Guardian armed",
+    "surveillance_armed_description": "Fires when the parked Guardian arms or switches off. Use it to make a rule depend on the car being watched, for example only while the Guardian is armed.",
     "surveillance_threat": "Guardian threat level",
     "surveillance_threat_description": "The threat level of the latest recorded Guardian event: notice, warning or critical. Fires once per event, when the clip is saved.",
     "surveillance_notice": "Notice",
@@ -2479,7 +2479,7 @@
       },
       "abschaltBericht": {
         "title": "Parked report in Telegram",
-        "help": "When you switch the car off, sends a short Telegram message: distance, time and consumption of the drive, battery before and after, range, 12 V battery, whether the Guardian is awake and the car is locked. No location. Nothing after short manoeuvring. Default: on, only works with Telegram set up."
+        "help": "When you switch the car off, sends a short Telegram message: distance, time and consumption of the drive, battery before and after, range, 12 V battery, whether the Guardian is armed and the car is locked. No location. Nothing after short manoeuvring. Default: on, only works with Telegram set up."
       },
       "abschaltBerichtMinMeter": {
         "title": "Parked report only from distance",

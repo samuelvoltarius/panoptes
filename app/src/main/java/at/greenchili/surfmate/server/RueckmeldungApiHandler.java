@@ -42,7 +42,9 @@ public final class RueckmeldungApiHandler {
         boolean zaehlen = pathOnly.equals("/api/rueckmeldung/zaehlen");
         // 0.1.38.14 (P3): Telegram /fehler – nur lokal (Bot-Daemon), der Bot prüft vorher den Besitzer-Chat
         boolean telegram = pathOnly.equals(TELEGRAM_PFAD);
-        if (!fehler && !zaehlen && !telegram) return false;
+        // 0.1.43.39 (V-8): „Problem oder Wunsch melden“ – nur der Text an dieselbe Stelle wie die Website
+        boolean wunsch = pathOnly.equals("/api/rueckmeldung/wunsch");
+        if (!fehler && !zaehlen && !telegram && !wunsch) return false;
         if (AuthMiddleware.isExternRequest()) {
             HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"verboten\"}");
             return true;
@@ -53,6 +55,18 @@ public final class RueckmeldungApiHandler {
         }
         if (fehler && method.equals("POST")) {
             absenden(body, out);
+            return true;
+        }
+        if (wunsch && method.equals("POST")) {
+            JSONObject req;
+            try {
+                req = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
+            } catch (Exception e) {
+                req = new JSONObject();
+            }
+            String stand = faehrt() ? "fahrt"
+                    : at.greenchili.surfmate.rueckmeldung.WunschMelden.senden(req.optString("text", ""), FehlerMelden.NETZ);
+            HttpResponse.sendJson(out, new JSONObject().put("ok", "gesendet".equals(stand)).put("stand", stand).toString());
             return true;
         }
         if (telegram && method.equals("POST")) {

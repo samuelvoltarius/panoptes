@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0.0",
   "stand": "2026-12-08",
+  "aenderungen": ["2026-12-08: hell.hauptaktion #4E7F00 → #3F7A00 (auf dem Hintergrund nur 4,40:1, jetzt 4,8:1; Weiß darauf 5,3:1). Gleich wie erfolg."],
   "name": "Panoptes-Look (Ozean, Aqua, Limette)",
   "entscheidung": "Alle Teile nehmen die Farben aus der Auto-Weboberfläche (design-tokens.css, freigegeben 20.10.2026). Diese Palette nutzen heute schon Auto-Web, Launcher (DUNKEL/HELL), Routenplaner und die Hauptseite des EV-Cockpits – vier von sieben Oberflächen. Umstellen müssen Handy (Türkis #35D0E6), Website und Brücke (Blau #38BDF8, Grün #22C55E) sowie die native Android-Oberfläche im Auto (Teal #007A62).",
   "quelle": "auto:app/src/main/assets/web/shared/design-tokens.css:19-58 (dunkel), :125-164 (hell)",
@@ -37,7 +38,7 @@
       "text": "#0A2238",
       "text_leise": "#3A5862",
       "text_gedaempft": "#5F7C86",
-      "hauptaktion": "#4E7F00",
+      "hauptaktion": "#3F7A00",
       "auf_hauptaktion": "#FFFFFF",
       "info": "#00758A",
       "auf_info": "#FFFFFF",

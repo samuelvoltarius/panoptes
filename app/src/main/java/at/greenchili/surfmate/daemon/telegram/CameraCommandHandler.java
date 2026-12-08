@@ -4,7 +4,7 @@ import org.json.JSONObject;
 
 /**
  * {@code /kamera} – schickt ein aktuelles Standbild aller Kameras. Geht nur,
- * wenn die Kameras gerade laufen (Wächter wach oder Auto an); sonst ein
+ * wenn die Kameras gerade laufen (Wächter scharf oder Auto an); sonst ein
  * Hinweis statt eines alten Bildes.
  */
 public class CameraCommandHandler implements TelegramCommandHandler {

@@ -260,8 +260,7 @@ public final class VehicleActuatorBridge {
         if (!result.has("applied")) {
             try {
                 result.put("applied", false);
-            } catch (org.json.JSONException ignored) {
-            }
+            } catch (org.json.JSONException ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleActuatorBridge").warn("VehicleActuatorBridge.applyDiLink5Ambient: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return result;
     }
@@ -293,8 +292,7 @@ public final class VehicleActuatorBridge {
             if (json != null) {
                 try {
                     return new org.json.JSONObject(json);
-                } catch (org.json.JSONException ignored) {
-                }
+                } catch (org.json.JSONException ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleActuatorBridge").warn("VehicleActuatorBridge.dispatchDiLink5Json: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
         }
         try {

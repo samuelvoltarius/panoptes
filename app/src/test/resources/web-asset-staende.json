@@ -23,6 +23,10 @@
   "sha256": "e862c1d09a91ef31d355672a03c2e9c89209f0cbedf6f8d407ac5f0764b12999",
   "v": "1"
  },
+ "ankunft-teilen.js": {
+  "sha256": "8781ce701d8f6ba1c01169bcf67786b4adb1cedf5e8179ac079a79510176018a",
+  "v": "1"
+ },
  "anzeige.css": {
   "sha256": "ff1102f56d96ebb05febfc441641498bd12221d57b08892e10ef0715294fd9a1",
   "v": "6"
@@ -48,8 +52,8 @@
   "v": "pn13"
  },
  "app-shell.js": {
-  "sha256": "abdc94e5feced0d616f2cb8fb0d5300709528e76425a1cc32e7b1c505d80dd04",
-  "v": "pn50"
+  "sha256": "835234892d09ac028ddc660ac4da321bd743b76c14f030cdb24cff8b97d4112f",
+  "v": "pn51"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
@@ -160,8 +164,8 @@
   "v": "pn7"
  },
  "design-tokens.css": {
-  "sha256": "d1e397edbccc2e72c90693f6e0bef183eaf19e8bdb42f1f36b48db650a056088",
-  "v": "pn2"
+  "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
+  "v": "pn3"
  },
  "display-werkzeuge.js": {
   "sha256": "09eeb1ef2837386fa83fbeb3623bea32b049cd1fed049116c340398cf9ac8c83",
@@ -192,8 +196,8 @@
   "v": "2"
  },
  "fahrt-statistik.js": {
-  "sha256": "fd8803a9f6e55b052eb3758a3299b556d621981dfae77683c5e30eec7922d774",
-  "v": "5"
+  "sha256": "b28da0ae280d3b555a7e7a91acea32fd21ce10fb62dd2b4629b24c9e4d613aab",
+  "v": "6"
  },
  "fahrzeug-foto.js": {
   "sha256": "1efbef4b8ead6a9d36b63050d299357c607f3df1b5d3cd7318bd2b90f61747b7",
@@ -404,7 +408,7 @@
   "v": "index6"
  },
  "styles.css": {
-  "sha256": "e83559be3f16c0b550a09bf80c06a30339e2cec2baf83f3226c87828ca0e89ff",
+  "sha256": "6bc68b33b56357023c8ab6cbc12797f4d67c84dceb88bec2139175f0245b5dcf",
   "v": "pn19"
  },
  "surveillance.js": {
@@ -513,6 +517,10 @@
  },
  "wireguard.js": {
   "sha256": "c448ed4ad39b8de9cce2605a2e1e8ab5d5d64b2501ab431960174956b190d813",
+  "v": "1"
+ },
+ "wunsch-melden.js": {
+  "sha256": "e21cab3a1a7666760f7f45a81d2b6ee8f01e54b40df4957ad248bffdbfd0b631",
   "v": "1"
  },
  "zaehlen-frage.js": {

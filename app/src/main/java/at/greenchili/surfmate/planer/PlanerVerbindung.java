@@ -134,8 +134,7 @@ public final class PlanerVerbindung {
     static void autoIdSicherstellen() {
         try {
             at.greenchili.surfmate.server.EinstellungenApiHandler.autoId();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerVerbindung").warn("PlanerVerbindung.autoIdSicherstellen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /** GET /api/planer/verbindung (nie mit Schlüssel). */
@@ -163,8 +162,7 @@ public final class PlanerVerbindung {
             }
             o.put("status", letzterStatus == null || "verbunden".equals(letzterStatus) ? "getrennt" : letzterStatus);
             if ("abgelaufen".equals(letzterStatus) && letzterGrund != null) o.put("grund", letzterGrund);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerVerbindung").warn("PlanerVerbindung.status: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -178,8 +176,7 @@ public final class PlanerVerbindung {
         try {
             o.put("ok", ok);
             o.put("hinweis", "am_planer_entfernen");
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerVerbindung").warn("PlanerVerbindung.trennen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -199,8 +196,7 @@ public final class PlanerVerbindung {
             res.put("ok", false);
             res.put("grund", grund);
             res.put("http", code);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerVerbindung").warn("PlanerVerbindung.fehler: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return res;
     }
 
@@ -234,7 +230,7 @@ public final class PlanerVerbindung {
                             });
                     PlanerVerbindung pv = instanz;
                     ex.scheduleWithFixedDelay(() -> {
-                        try { pv.takt(System.currentTimeMillis()); } catch (Throwable ignored) { }
+                        try { pv.takt(System.currentTimeMillis()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerVerbindung").warn("PlanerVerbindung.get: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                     }, 1, 1, java.util.concurrent.TimeUnit.SECONDS);
                 }
                 p = instanz;

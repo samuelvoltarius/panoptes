@@ -44,8 +44,7 @@ public final class Zwischenziele {
                     if (!t.isEmpty()) e.put(k[1], PlanerRoute.millis(t));
                 }
                 out.put(e);
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Zwischenziele").warn("Zwischenziele.lies: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         return out;
     }
@@ -79,8 +78,7 @@ public final class Zwischenziele {
                 if (!Double.isNaN(km)) e.put("km", km);
                 else alleMitKm = false;
                 alle.add(e);
-            } catch (Exception ignored) {
-            }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Zwischenziele").warn("Zwischenziele.wegpunkte: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         if (alleMitKm) {
             // stabil: bei gleichem km bleibt die Eingangsreihenfolge (Zwischenziel vor Ladestopp)

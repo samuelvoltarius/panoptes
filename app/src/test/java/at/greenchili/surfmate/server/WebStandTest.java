@@ -25,7 +25,7 @@ public class WebStandTest {
     @Test
     public void zaehlerAusDenAusgeliefertenSeiten() {
         Map<String, String> z = WebStand.auslesen(new File(basis(), WEB));
-        assertEquals("pn50", z.get("app-shell.js"));   // Rundgang 08.12.2026: pn50 = Fenstertitel wie Menü, keine doppelte Überschrift (U-6/U-13); pn49 = 0.1.43.37 (Rundgang 08.12.2026): Lesbarkeit für Ältere, pn47 = 0.1.43.36: Fern-Vollzugriff einfach (Knopf „Vollzugriff holen“); 0.1.43.35: Web-Feinschliff (Hinweis „Nur mit vollem Login“) + lädt fernvoll.js (pn44 = Fernansicht ganzes Display im Menü)
+        assertEquals("pn51", z.get("app-shell.js"));   // 0.1.43.39: pn51 = Glossar-Texte (Problem oder Wunsch melden); Rundgang 08.12.2026: pn50 = Fenstertitel wie Menü, keine doppelte Überschrift (U-6/U-13); pn49 = 0.1.43.37 (Rundgang 08.12.2026): Lesbarkeit für Ältere, pn47 = 0.1.43.36: Fern-Vollzugriff einfach (Knopf „Vollzugriff holen“); 0.1.43.35: Web-Feinschliff (Hinweis „Nur mit vollem Login“) + lädt fernvoll.js (pn44 = Fernansicht ganzes Display im Menü)
         assertEquals("0.1.43.8 H3: @import aus styles.css", "pn13", z.get("app-shell.css"));   // Rundgang 08.12.2026: vorher pn12
         assertEquals("15", z.get("theme.js"));   // Rundgang 08.12.2026: vorher 14
         assertEquals("aus theme.js geladen", "2", z.get("stil-launcher.css"));   // Rundgang 08.12.2026: vorher 1

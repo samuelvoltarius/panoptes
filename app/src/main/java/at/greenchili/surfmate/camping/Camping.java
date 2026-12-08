@@ -253,7 +253,7 @@ public final class Camping {
         Camping c = instance;
         if (c == null) {
             JSONObject o = new JSONObject();
-            try { o.put("aktiv", false).put("gestartet", false); } catch (Exception ignored) { }
+            try { o.put("aktiv", false).put("gestartet", false); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.status: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             return o;
         }
         return c.statusJson();
@@ -339,7 +339,7 @@ public final class Camping {
         speichern();
         logger.info("Plan gesetzt: Start " + planStartMs + (planEndeMs > 0 ? ", Ende " + planEndeMs : ""));
         JSONObject o = ok();
-        try { o.put("geplant", CampingPlan.alsJson(planStartMs, planEndeMs)); } catch (Exception ignored) { }
+        try { o.put("geplant", CampingPlan.alsJson(planStartMs, planEndeMs)); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.planSetzen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -398,7 +398,7 @@ public final class Camping {
         try {
             r.put("uebernommen", geaendert);
             if (!geaendert) r.put("grund", "sperre_30_min");
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.rueckmelden: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return r;
     }
 
@@ -468,7 +468,7 @@ public final class Camping {
                         .put("phase", d.phase == null ? JSONObject.NULL : d.phase.name().toLowerCase())
                         .put("stufe", d.stufe).put("geblaese", d.geblaese).put("trockenlauf", probe)
                         .put("ergebnis", ergebnis);
-            } catch (Exception ignored) { }
+            } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.verarbeiten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             protokoll.addLast(p);
             while (protokoll.size() > 50) protokoll.removeFirst();
             if (schalten != null) schalter.execute(schalten);
@@ -489,7 +489,7 @@ public final class Camping {
         JSONObject letzter = protokoll.peekLast();
         try {
             if (letzter != null && "laeuft".equals(letzter.optString("ergebnis"))) letzter.put("ergebnis", e.toString());
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.ergebnisVerbuchen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         logger.info("Heizweg " + aktion + " → " + e);
         if (regler == null || !aktiv) return;
         if (aktion == CampingRegler.Aktion.EIN) {
@@ -596,8 +596,7 @@ public final class Camping {
                 }
             }
             letzteFenster = f.clone();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.fensterPruefen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     // ---------------------------------------------------------------- Lage und Einstellung
@@ -625,14 +624,12 @@ public final class Camping {
             double ruhe = Double.NaN;
             try {
                 ruhe = at.greenchili.surfmate.surveillance.GuardStopMonitor.ruheMedian12v();
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.lage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             l.v12Median = Double.isNaN(ruhe) ? v.voltage12v : ruhe;
         }
         try {
             l.v12Low = at.greenchili.surfmate.surveillance.GuardStopMonitor.v12Low();
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.lage: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         l.gelerntK = lernen.verschiebungK(l.aussenC);
         // Raten: gemessen, sonst Kennfeld × Kapazität (aus Fahrzeugwerten, nie fest)
         VerbrauchSchaetzer.Ergebnis e = verbrauch.schaetzen();
@@ -682,8 +679,7 @@ public final class Camping {
         try {
             JSONObject root = UnifiedConfigManager.loadConfig();
             c = root == null ? null : root.optJSONObject("camping");
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.einstellung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         if (c == null) c = new JSONObject();
         e.waerme = c.optString("waerme", HeizTabelle.WARM);
         e.vorheizenMin = clamp(c.optInt("vorheizenMinuten", 30), 0, 60);
@@ -703,8 +699,7 @@ public final class Camping {
             bewohnt = c == null || c.optBoolean("waechterBewohnt", true);
             String a = c == null ? AUSSEN_NICHTS : c.optString("aussenBewegung", AUSSEN_NICHTS);
             aussenBewegung = AUSSEN_NOTIZ.equals(a) ? AUSSEN_NOTIZ : AUSSEN_NICHTS;
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.einstellungUebernehmen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     static int minuten(String hhmm) {
@@ -807,8 +802,7 @@ public final class Camping {
             NotificationBus.get().publish(new NotificationEvent(KATEGORIE_HINWEIS, NotificationEvent.Severity.INFO,
                     Messages.get("notifications.camping_tuer_offen", bereich), "", "camping-tuer",
                     "/local/camping.html", null));
-        } catch (Throwable ignored) {
-        }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.tuerGeoeffnet: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     // ---------------------------------------------------------------- Dateien
@@ -821,7 +815,7 @@ public final class Camping {
             z.put("plan", new JSONObject().put("startMs", planStartMs).put("endeMs", planEndeMs)
                     .put("fehler", planFehler == null ? "" : planFehler).put("fehlerMs", planFehlerMs));
             z.put("sitzungSeitMs", sitzungSeitMs).put("sitzungEndeMs", sitzungEndeMs);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.speichern: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         schreibe(ZUSTAND_DATEI, z.toString());
     }
 
@@ -876,13 +870,13 @@ public final class Camping {
 
     private static JSONObject ok() {
         JSONObject o = new JSONObject();
-        try { o.put("ok", true); } catch (Exception ignored) { }
+        try { o.put("ok", true); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.ok: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
     private static JSONObject fehler(String grund) {
         JSONObject o = new JSONObject();
-        try { o.put("ok", false).put("fehler", grund); } catch (Exception ignored) { }
+        try { o.put("ok", false).put("fehler", grund); } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.fehler: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

@@ -673,7 +673,7 @@
         befehleAnsicht: {
             feld: 'anzeige.befehleAnsicht', lokal: 'pn.befehle.ansicht', std: 'automatisch',
             opt: [['automatisch', 'befehle_automatisch', 'Automatisch'], ['auto', 'befehle_auto', 'Auto zeigen'], ['kacheln', 'befehle_kacheln', 'Kacheln']],
-            titel: ['befehle_titel', 'Befehle-Ansicht'],
+            titel: ['befehle_titel', 'Steuerung-Ansicht'],
             hilfe: ['befehle_hilfe', 'Auf der Seite Steuerung: Automatisch richtet sich nach der Bildschirmbreite. Auto zeigt das Auto, Kacheln zeigt große Kacheln.']
         },
         fahrzeugAnsicht: {
@@ -1099,7 +1099,7 @@
             { href: 'mqtt.html',            label: 'Smart Home',         i18n: 'shell.page_smarthome', teil: 'verbindungen', stufe: 'c' },
             { href: 'wireguard.html',       label: 'Heimnetz',           i18n: 'shell.page_heimnetz', teil: 'verbindungen', hidden: true, stufe: 'c' },
             // 0.1.31 „Fehler melden“: zuerst unter „Hilfe & Info“, damit ihn jeder findet (REGEL DAU)
-            { href: 'fehler-melden.html',   label: 'Fehler melden',      i18n: 'shell.page_fehler', teil: 'hilfe', stufe: 'a' },
+            { href: 'fehler-melden.html',   label: 'Problem oder Wunsch melden', i18n: 'shell.page_fehler', teil: 'hilfe', stufe: 'a' },
             { href: 'support-paket.html',   label: 'Support-Paket',      i18n: 'shell.page_support', teil: 'hilfe', stufe: 'b' },
             // 0.1.38.10 Modellabdeckung: was bei welchem Modell und welcher Firmware geht (Hilfe, nur Anzeige)
             { href: 'auto-funktionen.html', label: 'Was geht bei meinem Auto', i18n: 'shell.page_auto_funktionen', teil: 'hilfe', stufe: 'b' },

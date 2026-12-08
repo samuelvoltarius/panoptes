@@ -249,7 +249,7 @@ final class RouterHeizweg implements Heizweg {
                     .put("letztes", letztesErgebnis == null ? JSONObject.NULL : letztesErgebnis)
                     .put("cloudFehlVersuche", cloudFehlVersuche).put("cloudPausiert", cloudPausiert)
                     .put("protokoll", new org.json.JSONArray(letzteEintraege));
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RouterHeizweg").warn("RouterHeizweg.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -276,7 +276,7 @@ final class RouterHeizweg implements Heizweg {
         BydVehicleData v = null;
         try {
             v = daten == null ? null : daten.get();
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RouterHeizweg").warn("RouterHeizweg.messen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         boolean lesbar = v != null && (v.klimaSollwertReadAt >= start || v.powerLevelAtMs >= start);
         put(o, "lesbar", lesbar);
         if (lesbar) {
@@ -312,7 +312,7 @@ final class RouterHeizweg implements Heizweg {
     private static void put(JSONObject o, String k, Object v) {
         try {
             o.put(k, v);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RouterHeizweg").warn("RouterHeizweg.put: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /** Protokoll jeder Cloud-Entscheidung (der erste echte Einsatz wird ausgewertet). Wirft nie. */
@@ -323,7 +323,7 @@ final class RouterHeizweg implements Heizweg {
         if (protokoll == null) return;
         try {
             protokoll.accept(o);
-        } catch (Throwable ignored) { }
+        } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("RouterHeizweg").warn("RouterHeizweg.protokollieren: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     /** Weg 2 lebt = ein VPN-Netz tun* ist da (wie Weg2Waechter). Unlesbar → null (keine Aussage). */

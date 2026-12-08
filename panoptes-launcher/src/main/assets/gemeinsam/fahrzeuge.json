@@ -179,7 +179,7 @@
           "quelle": {
             "akku_brutto": {
               "art": "hersteller",
-              "text": "Herstellerangabe Dolphin Surf Comfort/Boost, von Alfred bestätigt",
+              "text": "Herstellerangabe Dolphin Surf Comfort/Boost, vom Besitzer bestätigt",
               "url": null,
               "geprueft_am": "2026-10-22",
               "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:625"

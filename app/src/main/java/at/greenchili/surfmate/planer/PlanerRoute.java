@@ -229,8 +229,7 @@ public final class PlanerRoute {
         try {
             if (v instanceof Double && (((Double) v).isNaN() || ((Double) v).isInfinite())) v = JSONObject.NULL;
             o.put(k, v);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerRoute").warn("PlanerRoute.put: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
     }
 
     // ------------------------------------------------------------------ echte Umgebung
@@ -260,7 +259,7 @@ public final class PlanerRoute {
                     try {
                         String k = at.greenchili.surfmate.bruecke.Bruecke.get().klopfMerkmal();
                         if (k != null) c.setRequestProperty("X-Klopf", k);
-                    } catch (Throwable ignored) { }
+                    } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerRoute").warn("PlanerRoute.http: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 }
                 if (body != null) {
                     byte[] b = body.getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -319,8 +318,7 @@ public final class PlanerRoute {
                 java.util.Map<String, Object> v = new java.util.HashMap<>();
                 v.put(schluessel, id);
                 at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("planner", v);
-            } catch (Throwable ignored) {
-            }
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerRoute").warn("PlanerRoute.merke: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
 
         @Override

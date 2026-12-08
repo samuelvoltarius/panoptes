@@ -72,13 +72,13 @@ public final class CampingPlan {
         }
         try {
             return OffsetDateTime.parse(t).toInstant().toEpochMilli();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("CampingPlan").warn("CampingPlan.zeit: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         try {
             return Instant.parse(t).toEpochMilli();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("CampingPlan").warn("CampingPlan.zeit: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         try {
             return LocalDateTime.parse(t).atZone(ZoneId.of(tz.getID())).toInstant().toEpochMilli();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("CampingPlan").warn("CampingPlan.zeit: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return -1;
     }
 
@@ -131,7 +131,7 @@ public final class CampingPlan {
         JSONObject o = new JSONObject();
         try {
             o.put("start", startMs).put("ende", endeMs > 0 ? (Object) endeMs : JSONObject.NULL);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("CampingPlan").warn("CampingPlan.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 }

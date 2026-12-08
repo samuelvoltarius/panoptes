@@ -50,7 +50,7 @@
     --outline-variant: #1F4256;
     --inverse-surface: #EAF6F8;
     --inverse-on-surface: #0A2238;
-    --inverse-primary: #4E7F00;
+    --inverse-primary: #3F7A00;
     --scrim: #000000;
     --status-success: #B5F23D;
     --status-warning: #FFC266;
@@ -123,7 +123,7 @@
 }
 
 :root[data-theme="light"] {
-    --primary: #4E7F00;
+    --primary: #3F7A00;
     --on-primary: #FFFFFF;
     --primary-container: #D7F59A;
     --on-primary-container: #152200;

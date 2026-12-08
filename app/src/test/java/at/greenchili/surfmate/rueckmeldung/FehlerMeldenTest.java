@@ -205,7 +205,7 @@ public class FehlerMeldenTest {
                 .getJSONArray("models");
         for (int i = 0; i < m.length(); i++) {
             String id = m.getJSONObject(i).getString("id");
-            String name = AutoAngaben.NAMEN.get(id);
+            String name = AutoAngaben.name(id);
             assertNotNull("Manifest-Modell fehlt: " + id, name);
             assertTrue(name, name.matches("[A-Za-z0-9][A-Za-z0-9 +.-]{0,23}"));
         }

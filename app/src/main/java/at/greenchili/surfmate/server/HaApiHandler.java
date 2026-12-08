@@ -106,6 +106,8 @@ public final class HaApiHandler {
             g.put("modell", aussehen != null ? aussehen.optString("name") : JSONObject.NULL);
             g.put("modellId", aussehen != null ? aussehen.optString("modelId") : JSONObject.NULL);
             g.put("lack", aussehen != null ? aussehen.opt("paint") : JSONObject.NULL);
+            // 0.1.43.39 (V-3): Varianten-Kennung aus der gemeinsamen Fahrzeugliste (z. B. „seagull/boost“), sonst null
+            g.put("variante", nullSafe(varianteJetzt()));
             g.put("appVersion", at.greenchili.surfmate.BuildConfig.VERSION_NAME);
             g.put("dilink", JSONObject.NULL);
             z.put("geraet", g);
@@ -363,6 +365,26 @@ public final class HaApiHandler {
                 if (tmp.renameTo(datei)) kmGespeichert = w;
             }
         } catch (Throwable ignored) { }
+    }
+
+    /**
+     * 0.1.43.39 (V-3): Variante wie im Planer-Zustand ({@link at.greenchili.surfmate.planer.AutoZustand.Fahrzeug#aus}):
+     * gewähltes Modell + Planer-Profil, nur wenn beides zusammenpasst. Nichts geraten, sonst null.
+     */
+    static String varianteJetzt() {
+        try {
+            JSONObject root = UnifiedConfigManager.loadConfig();
+            String modell = at.greenchili.surfmate.config.VehicleModelSelection.gewaehlt(
+                    root == null ? null : root.optJSONObject("vehicle"));
+            at.greenchili.surfmate.planer.AutoZustand.Fahrzeug f = at.greenchili.surfmate.planer.AutoZustand.Fahrzeug.aus(
+                    modell, at.greenchili.surfmate.planer.FahrzeugWahl.wirksamJetzt(), Double.NaN,
+                    at.greenchili.surfmate.planer.FahrzeugKatalog.standard());
+            return f == null ? null : f.variante;
+        } catch (Throwable t) {
+            at.greenchili.surfmate.logging.DaemonLogger.log("HaApiHandler",
+                    "WARN: varianteJetzt: Ausnahme ignoriert (" + t.getClass().getSimpleName() + ")");
+            return null;
+        }
     }
 
     private static Object nullSafe(Object o) { return o == null ? JSONObject.NULL : o; }

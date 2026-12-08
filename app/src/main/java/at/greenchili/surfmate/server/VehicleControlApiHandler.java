@@ -657,7 +657,7 @@ public class VehicleControlApiHandler {
                         at.greenchili.surfmate.surveillance.ClusterViewMirrorService.getInstance();
                 pw = vm.currentClusterW();
                 ph = vm.currentClusterH();
-            } catch (Throwable ignored) {}
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleControlApiHandler").warn("VehicleControlApiHandler.handleClusterMirrorStatus: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             if (pw <= 1 || ph <= 1) {
                 try {
                     android.content.Context ctx = at.greenchili.surfmate.daemon.CameraDaemon.getAppContext();
@@ -666,7 +666,7 @@ public class VehicleControlApiHandler {
                                 at.greenchili.surfmate.surveillance.BsNativeLayer.clusterDisplaySize(ctx);
                         pw = p.x; ph = p.y;
                     }
-                } catch (Throwable ignored) {}
+                } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleControlApiHandler").warn("VehicleControlApiHandler.handleClusterMirrorStatus: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             }
             response.put("panelW", pw);
             response.put("panelH", ph);
@@ -982,7 +982,7 @@ public class VehicleControlApiHandler {
             climate.put("laeuft", laeuft.json());
             // 0.1.38.8: eine Entscheidung für den roten Stopp-Knopf (Web, Handy-App): nur zeigen, wenn etwas laufen könnte
             String sperre = null;
-            try { sperre = VehicleCommandRouter.getInstance().klimaAusSperre(); } catch (Throwable ignored) { }
+            try { sperre = VehicleCommandRouter.getInstance().klimaAusSperre(); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleControlApiHandler").warn("VehicleControlApiHandler.baueState: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
             JSONObject stopp = at.greenchili.surfmate.byd.StoppKnopf.json(laeuft, fern,
                     response.optBoolean("batteryHeat", false), sperre, System.currentTimeMillis());
             if (stopp != null) climate.put("stopp", stopp);
@@ -1385,8 +1385,7 @@ public class VehicleControlApiHandler {
         boolean bestaetigt = false;
         try {
             bestaetigt = new JSONObject(body == null || body.isEmpty() ? "{}" : body).optBoolean("bestaetigt", false);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleControlApiHandler").warn("VehicleControlApiHandler.aktionWeb: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         String quelle = null, wer = null;
         String herkunft = at.greenchili.surfmate.gewohnheiten.Herkunft.gesetzt();
         if (AuthMiddleware.isExternRequest() || HttpServer.isAutomationRequest()) {
@@ -4183,7 +4182,7 @@ public class VehicleControlApiHandler {
             } else if (!success) {
                 resp.put("error", r.displayMessage);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("VehicleControlApiHandler").warn("VehicleControlApiHandler.routedResponse: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return resp;
     }
 }

@@ -82,9 +82,10 @@
       "begruendung": "Vorgabe. Handy und Cockpit sagen schon „scharf“ (Rundgang U-9, U-13); „aktiv“ ist mehrdeutig (Dienst läuft ≠ Wächter passt auf).",
       "belege": [
         "Rundgang U-9",
-        "Rundgang U-13"
-      ],
-      "offen": "Widerspricht GLOSSAR.md:21 („Wächter wach / schläft“). Falls „schläft“ einen eigenen Zustand meint (Wächter scharf, aber Kameras im Energiesparen), braucht es dafür einen dritten Begriff."
+        "Rundgang U-13",
+        "Entscheidung Koordination 08.12.2026: überall „scharf / aus“, GLOSSAR.md angeglichen (Auto 0.1.43.39)",
+        "Wartend (eingeschaltet, Auto läuft noch): „bereit“ (en ready, fr prêt, it pronto, nl klaar)"
+      ]
     },
     {
       "id": "akku.prozent",

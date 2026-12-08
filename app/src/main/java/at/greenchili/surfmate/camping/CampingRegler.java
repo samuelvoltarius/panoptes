@@ -344,7 +344,7 @@ public final class CampingRegler {
             if (hoechstGemeldet) m.put("hoechst");
             if (gestrecktGemeldet) m.put("gestreckt");
             o.put("gemeldet", m);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("CampingRegler").warn("CampingRegler.zustand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

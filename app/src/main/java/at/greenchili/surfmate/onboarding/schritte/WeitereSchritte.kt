@@ -501,7 +501,8 @@ class FertigSchritt(a: Assistent, private val host: AssistentHost) : SchrittAnsi
     private fun empfehlung(id: String) {
         val karte = spalte().apply {
             background = android.graphics.drawable.GradientDrawable().apply {
-                cornerRadius = a.px(12f).toFloat(); setStroke(a.px(2f), a.farbeLeise)
+                // U-5: Karte wie im Web (Fläche, Linie, Radius 20)
+                cornerRadius = a.px(EinrichtungStil.RADIUS_KARTE_DP).toFloat(); setColor(a.farbeFlaeche); setStroke(a.px(1.5f), a.farbeLinie)
             }
             setPadding(a.px(20f), a.px(14f), a.px(20f), a.px(14f))
         }

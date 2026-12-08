@@ -98,9 +98,8 @@ public class FarbenGemeinsamTest {
         Map<String, String> hell = xmlFarben(lies("app/src/main/res/values/colors_m3.xml"));
         Map<String, String> dunkel = xmlFarben(lies("app/src/main/res/values-night/colors_m3.xml"));
         for (Map.Entry<String, String[]> r : ROLLEN.entrySet()) {
-            // Ausnahme hell: Hauptaktion #4E7F00 hat auf dem Hintergrund nur 4,4:1; nativ ist primary Text-/Linkfarbe
-            // (DesignSystemAssetTest: 4,5:1), daher die dunklere Limette „erfolg“ derselben Palette.
-            String rolleHell = r.getKey().equals("hauptaktion") ? "erfolg" : r.getKey();
+            // 0.1.43.39: keine Ausnahme mehr – farben.json hat hell.hauptaktion #3F7A00 (vorher #4E7F00, 4,4:1).
+            String rolleHell = r.getKey();
             assertEquals("hell " + r.getKey(), themen.getJSONObject("hell").getString(rolleHell).toUpperCase(),
                     hell.get(r.getValue()[1] + "_light"));
             assertEquals("dunkel " + r.getKey(), themen.getJSONObject("dunkel").getString(r.getKey()).toUpperCase(),

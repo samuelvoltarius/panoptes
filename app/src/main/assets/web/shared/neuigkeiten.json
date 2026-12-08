@@ -2177,6 +2177,45 @@
         "Staat de cameradienst uit, dan start een knop direct op die melding hem. Heb je hem zelf gestopt, dan zegt Panoptes dat en start hij pas als je tikt.",
         "Dezelfde woorden in auto, launcher en telefoon: het item heet nu „Telefoon koppelen”. Voertuiglijst en kleuren komen uit één gedeelde bron; de installatie gebruikt dezelfde kleuren als de interface."
       ]
+    },
+    {
+      "version": "0.1.43.39",
+      "versionCode": 123,
+      "de": [
+        "Ankunft teilen: Während die Panoptes-Führung läuft, erzeugt ein Tipp einen Link mit Ziel und Ankunftszeit für andere, als Text und QR-Code. Eine Position wird nicht gesendet.",
+        "„Problem oder Wunsch melden“: Wünsche gehen direkt an dieselbe Stelle wie auf byd.serveone.at. Gesendet wird nur dein Text.",
+        "Einheitliche Wörter: Der Wächter ist jetzt „scharf“ oder „aus“, dazu „Klima“, „Akku“, „Ladesäule“ und „verbunden“ überall gleich.",
+        "Die Einrichtung sieht aus wie die Oberfläche: gleiche Schriften, Rundungen und Farben. Die helle Hauptfarbe ist etwas dunkler und besser lesbar.",
+        "Die Fahrzeugnamen kommen aus der gemeinsamen Liste, die Handy-App erfährt auch die Ausstattung."
+      ],
+      "en": [
+        "Share arrival: while Panoptes guidance is running, one tap creates a link with destination and arrival time for others, as text and QR code. No position is sent.",
+        "“Report a problem or idea”: ideas go straight to the same place as on byd.serveone.at. Only your text is sent.",
+        "Consistent words: the Guard is now “armed” or “off”, and “climate”, “battery”, “charging point” and “connected” read the same everywhere.",
+        "Setup looks like the interface: same fonts, corners and colours. The light main colour is a little darker and easier to read.",
+        "Vehicle names come from the shared list, and the phone app also learns the trim."
+      ],
+      "fr": [
+        "Partager l’arrivée : pendant le guidage Panoptes, un geste crée un lien avec la destination et l’heure d’arrivée, en texte et en QR code. Aucune position n’est envoyée.",
+        "« Signaler un problème ou une idée » : les idées arrivent directement au même endroit que sur byd.serveone.at. Seul votre texte est envoyé.",
+        "Des mots cohérents : le Gardien est désormais « armé » ou « désactivé », et « climatisation », « batterie », « borne » et « connecté » sont identiques partout.",
+        "La configuration ressemble à l’interface : mêmes polices, arrondis et couleurs. La couleur principale claire est un peu plus foncée et plus lisible.",
+        "Les noms des véhicules viennent de la liste commune, et l’application mobile connaît aussi la finition."
+      ],
+      "it": [
+        "Condividi arrivo: durante la guida Panoptes, un tocco crea un link con destinazione e ora di arrivo per altri, come testo e codice QR. Nessuna posizione viene inviata.",
+        "«Segnala un problema o un desiderio»: i desideri arrivano direttamente allo stesso posto di byd.serveone.at. Viene inviato solo il tuo testo.",
+        "Parole uniformi: il Guardiano ora è «inserito» o «spento», e «clima», «batteria», «colonnina» e «connesso» sono uguali ovunque.",
+        "La configurazione ha l’aspetto dell’interfaccia: stessi caratteri, angoli e colori. Il colore principale chiaro è un po’ più scuro e più leggibile.",
+        "I nomi dei veicoli vengono dall’elenco comune e l’app per telefono conosce anche l’allestimento."
+      ],
+      "nl": [
+        "Aankomst delen: tijdens de Panoptes-navigatie maakt één tik een link met bestemming en aankomsttijd voor anderen, als tekst en QR-code. Er wordt geen positie verstuurd.",
+        "„Probleem of wens melden”: wensen gaan direct naar dezelfde plek als op byd.serveone.at. Alleen je tekst wordt verstuurd.",
+        "Eenduidige woorden: de Bewaker staat nu „op scherp” of „uit”, en „klimaat”, „accu”, „laadpaal” en „verbonden” zijn overal gelijk.",
+        "De installatie ziet eruit als de interface: dezelfde lettertypen, hoeken en kleuren. De lichte hoofdkleur is iets donkerder en beter leesbaar.",
+        "Voertuignamen komen uit de gedeelde lijst en de telefoon-app kent nu ook de uitvoering."
+      ]
     }
   ]
 }

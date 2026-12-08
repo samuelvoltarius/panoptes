@@ -1,0 +1,9 @@
+{
+  "auto": "a-0123456789abcdef",
+  "ziel": "Wien",
+  "ankunft": "2026-12-08T17:30:00+01:00",
+  "naechster_stopp": {
+    "name": "<Ladesäule>",
+    "ankunft": "2026-12-08T16:05:00+01:00"
+  }
+}

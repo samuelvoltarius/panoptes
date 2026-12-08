@@ -120,8 +120,7 @@ public final class FahrzeugWahl {
                 b.put("fahrzeug", fahrzeug);
                 return b.toString();
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FahrzeugWahl").warn("FahrzeugWahl.einsetzen: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return body;
     }
 
@@ -162,8 +161,7 @@ public final class FahrzeugWahl {
             o.put("quelle", g != null ? "gewaehlt" : (w != null ? "erkannt" : "fehlt"));
             o.put("kandidaten", kandidaten(root, p, akku));
             o.put("alle", p == null ? JSONObject.NULL : namen(p));
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FahrzeugWahl").warn("FahrzeugWahl.status: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 
@@ -195,8 +193,7 @@ public final class FahrzeugWahl {
                     return neu;
                 }
             }
-        } catch (Exception ignored) {
-        } finally {
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FahrzeugWahl").warn("FahrzeugWahl.profile: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); } finally {
             if (h != null) h.disconnect();
         }
         return c;

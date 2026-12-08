@@ -50,7 +50,7 @@ public class SurveillanceCommandHandler implements TelegramCommandHandler {
     static Boolean parseOnOff(String s) {
         if (s == null) return null;
         switch (s) {
-            case "an": case "ein": case "on": case "start": case "wach": case "1":
+            case "an": case "ein": case "on": case "start": case "wach": case "scharf": case "1":
                 return Boolean.TRUE;
             case "aus": case "off": case "stop": case "schlafen": case "0":
                 return Boolean.FALSE;

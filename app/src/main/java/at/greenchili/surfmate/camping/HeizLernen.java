@@ -74,7 +74,7 @@ public final class HeizLernen {
                 p.put(BAENDER[i], passt[i]);
             }
             o.put("verschiebungK", v).put("passt", p).put("letzteAenderungMs", letzteAenderungMs);
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HeizLernen").warn("HeizLernen.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
 

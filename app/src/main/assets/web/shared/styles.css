@@ -7,7 +7,7 @@
  * supplemental tokens that don't have a native counterpart (chart palette,
  * translucent panel-overlays, layout dimensions) and the actual CSS rules.
  */
-@import url("design-tokens.css?v=pn2");
+@import url("design-tokens.css?v=pn3");
 @import url("app-shell.css?v=pn13");
 @import url("app-tabs.css?v=7");
 @import url("app-collapse.css?v=pn3");

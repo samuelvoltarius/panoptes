@@ -20,7 +20,10 @@ public final class AutoAngaben {
 
     public static final String UNBEKANNT = "unbekannt";
 
-    /** Feste Liste (ids aus models/manifest.json). „seagull“ heißt in Europa Dolphin Surf. */
+    /**
+     * Rückfall, nur wenn die gemeinsame Fahrzeugliste fehlt (ids aus models/manifest.json). 0.1.43.39 (V-3): Der Name kommt
+     * aus {@code gemeinsam/fahrzeuge.json} (Alias für den Teil „community“, sonst Anzeigename ohne „BYD “), siehe {@link #name}.
+     */
     static final Map<String, String> NAMEN;
     static {
         Map<String, String> m = new HashMap<>();
@@ -50,8 +53,16 @@ public final class AutoAngaben {
     public static String modell(JSONObject root) {
         String id = FahrzeugWahl.erkanntesModell(root);
         if (id == null) id = altWahl(root);
-        String name = id == null ? null : NAMEN.get(id);
+        String name = name(id);
         return name == null ? UNBEKANNT : name;
+    }
+
+    /** Name für die Community zu einer Modell-Kennung: gemeinsame Liste zuerst, sonst {@link #NAMEN}; unbekannt = null. */
+    static String name(String id) {
+        if (id == null) return null;
+        at.greenchili.surfmate.planer.FahrzeugKatalog k = at.greenchili.surfmate.planer.FahrzeugKatalog.standard();
+        String n = k == null ? null : k.nameFuer(id, "community");   // standard() fängt Lesefehler selbst ab
+        return n != null && !n.isEmpty() ? n : NAMEN.get(id);
     }
 
     private static String altWahl(JSONObject root) {
