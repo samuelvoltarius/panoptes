@@ -1,0 +1,11 @@
+Quelle: Repo panoptes-gemeinsam, Commit 58ce447 (Gemeinsame Grundlagen, Stand 08.12.2026).
+Nur kopiert, nie hier ändern: Änderungen zuerst im Quell-Repo, dann neu kopieren und diese Liste nachziehen.
+Zeilenenden LF wie im Commit (.gitattributes: -text). Prüfung: GemeinsamQuelleTest.
+
+sha256 b4d10d1c7075f2ae2f5e3dec01a34bdbe46df8872ef2975a2cd073e3acf4757e  fahrzeuge.json
+sha256 43af880e89283ba275ef0af39a61cf066a37504d26ed8f1783b4f07570993391  glossar.json
+sha256 c081317a9487cacc674de0fae012ba21c3f0388de5906a5b55e73923a27ac758  farben.json
+sha256 f232df2ad16610502d29c577484ad736a4ed5a60969e16f4c4bc6083907be3f3  vertraege/auto-planer/auto-zustand-abgestellt.anfrage.json
+sha256 925845a3a77b159cc1cdfacc62f9adb199420c3001fb6311056270f29c0893d5  vertraege/auto-planer/auto-zustand.anfrage.json
+sha256 e540fe8f1b53688d6fc6b30e9db0c3d1236b2433ab28cc3c534e3b726b373bd7  vertraege/auto-planer/mein-faktor.anfrage.json
+sha256 acddf2a8bba210384f3802130f6e3f572af310d92cb336349075b2cedb06a4e5  vertraege/auto-planer/meine-route.antwort.json

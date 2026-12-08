@@ -1,0 +1,1870 @@
+{
+  "$schema": "./fahrzeuge.schema.json",
+  "schema_version": "1.0.0",
+  "stand": "2026-12-08",
+  "standard_modell": "seagull",
+  "einheiten": {
+    "akku": "kWh",
+    "ladeleistung": "kW"
+  },
+  "regeln": [
+    "Kennungen (`id`) ändern sich nie. Neue Modelle/Varianten bekommen neue Kennungen; alte bleiben als Alias.",
+    "Modell-Kennungen entsprechen dem bisherigen Panoptes-Katalog (manifest.json); Planer `modell_id`, Handy und Launcher nutzen sie schon.",
+    "Varianten-Kennung = `<modell>/<ausstattung>`.",
+    "akku_brutto_kwh = Herstellerangabe (Nennkapazität) mit Quelle. akku_netto_kwh nur mit eigener Quelle, sonst null.",
+    "Wer einen nutzbaren Wert braucht und netto null ist, nimmt brutto und kennzeichnet ihn als „Katalog“ (Glossar: Herkunft).",
+    "Aliase sind alle Namen, unter denen Teile das Modell bisher geführt haben; Vergleich ohne Groß-/Kleinschreibung, Leer- und Sonderzeichen."
+  ],
+  "modelle": [
+    {
+      "id": "seagull",
+      "name": "BYD Dolphin Surf",
+      "antrieb": "bev",
+      "form": "kompakt",
+      "aliase": [
+        {
+          "name": "BYD Seagull",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "Seagull",
+          "teile": [
+            "auto",
+            "cockpit",
+            "launcher"
+          ]
+        },
+        {
+          "name": "Dolphin Surf",
+          "teile": [
+            "community",
+            "auto",
+            "cockpit"
+          ]
+        },
+        {
+          "name": "dolphin-surf",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "dolphin surf",
+          "teile": [
+            "auto",
+            "cockpit",
+            "planer"
+          ]
+        },
+        {
+          "name": "dolphinsurf",
+          "teile": [
+            "launcher",
+            "auto"
+          ]
+        },
+        {
+          "name": "Dolphin Mini",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "BYD Dolphin Surf",
+          "teile": [
+            "handy",
+            "cockpit",
+            "auto"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seagull/active",
+          "name": "Active",
+          "akku_brutto_kwh": 30.08,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 65.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD, DOLPHIN SURF / SEAGULL Active 30.08 kWh (Spec-PDF, siehe batteryChemistryEvidence) (Datenblatt: DOLPHIN SURF / SEAGULL Active 30.08 kWh)",
+              "url": "https://www.byd.com/content/dam/byd-site/za/product/dolphin-surf/Dolphin%20Surf%20Spec.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:618"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=2 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Dolphin Surf Active 30 kWh",
+          "aliase": [
+            {
+              "name": "BYD Dolphin Surf Active 30 kWh",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Dolphin Surf / Seagull (Active)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ],
+          "hinweis": "Planer rechnet mit 30,0 (BYD Austria Folder, gerundet), Cockpit mit 30,1; Datenblatt nennt 30,08."
+        },
+        {
+          "id": "seagull/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 43.2,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 85.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Folder Dolphin Surf MY26, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:14"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=3 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Dolphin Surf Boost 43,2 kWh",
+          "aliase": [
+            {
+              "name": "BYD Dolphin Surf Boost 43,2 kWh",
+              "teile": [
+                "planer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seagull/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 43.2,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 85.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "Herstellerangabe Dolphin Surf Comfort/Boost, von Alfred bestätigt",
+              "url": null,
+              "geprueft_am": "2026-10-22",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:625"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=1 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Dolphin Surf Comfort",
+          "aliase": [
+            {
+              "name": "BYD Dolphin Surf Comfort",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Dolphin Surf / Seagull (Comfort/Design)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ],
+          "hinweis": "Cockpit nennt „Comfort/Design“ – eine Ausstattung „Design“ gibt es beim Dolphin Surf laut Folder nicht."
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:589"
+      ],
+      "hinweis": "Katalog-Schlüssel bleibt „seagull“ (in Auto, Handy, Launcher und Planer `modell_id` schon so). Angezeigt wird in Europa „BYD Dolphin Surf“."
+    },
+    {
+      "id": "dolphin",
+      "name": "BYD Dolphin",
+      "antrieb": "bev",
+      "form": "kompakt",
+      "aliase": [
+        {
+          "name": "Dolphin",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Dolphin",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "dolphin/active",
+          "name": "Active",
+          "akku_brutto_kwh": 44.9,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European Active and Boost 44.9 kWh",
+              "url": "https://www.byd.com/content/dam/byd-site/pl/pdfs/dolphin/Dolphin-0524-BPS-PL-V1-web.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:324"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "BYD Dolphin (Active/Boost)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dolphin/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 44.9,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European Active and Boost 44.9 kWh",
+              "url": "https://www.byd.com/content/dam/byd-site/pl/pdfs/dolphin/Dolphin-0524-BPS-PL-V1-web.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:324"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "BYD Dolphin (Active/Boost)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dolphin/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 60.4,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 110.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Dolphin MY2025, S. 4-5 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:16"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=4 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Dolphin 60,4 kWh (Comfort/Design)",
+          "aliase": [
+            {
+              "name": "BYD Dolphin 60,4 kWh (Comfort/Design)",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Dolphin (Comfort/Design)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dolphin/design",
+          "name": "Design",
+          "akku_brutto_kwh": 60.4,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 110.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Dolphin MY2025, S. 4-5 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:16"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=4 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Dolphin 60,4 kWh (Comfort/Design)",
+          "aliase": [
+            {
+              "name": "BYD Dolphin 60,4 kWh (Comfort/Design)",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Dolphin (Comfort/Design)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:312"
+      ],
+      "hinweis": "Auto-Katalog kennt nur 44,9 kWh (Active/Boost), der Planer nur 60,4 kWh (Comfort/Design) – beides Herstellerangaben, verschiedene Akkus."
+    },
+    {
+      "id": "atto2",
+      "name": "BYD Atto 2",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 2",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Atto 2",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "atto 2",
+          "teile": [
+            "planer"
+          ]
+        },
+        {
+          "name": "Yuan Up",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "yuanup",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "atto2/basis",
+          "name": "Basis (45,1 kWh)",
+          "akku_brutto_kwh": 45.1,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European 45.1 kWh Blade Battery",
+              "url": "https://www.byd.com/es-es/vehiculos-electricos/atto-2.html",
+              "geprueft_am": "2026-09-04",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:466"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Datenblatt nennt die Ausstattung nicht; nur „European 45.1 kWh“."
+        },
+        {
+          "id": "atto2/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 64.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 155.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Atto 2, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:17"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=5 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Atto 2 64,8 kWh (Comfort)",
+          "aliase": [
+            {
+              "name": "BYD Atto 2 64,8 kWh (Comfort)",
+              "teile": [
+                "planer"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:454"
+      ]
+    },
+    {
+      "id": "atto2-dmi",
+      "name": "BYD Atto 2 DM-i",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 2 DM-i",
+          "teile": [
+            "community"
+          ]
+        }
+      ],
+      "varianten": [],
+      "belege": [],
+      "hinweis": "Nur in der Community-Auswahl; keine Werte in irgendeiner Liste."
+    },
+    {
+      "id": "atto3",
+      "name": "BYD Atto 3",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 3",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "atto 3",
+          "teile": [
+            "planer"
+          ]
+        },
+        {
+          "name": "Yuan Plus",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "yuanplus",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "atto3/basis",
+          "name": "Basis",
+          "akku_brutto_kwh": 60.48,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European 60.48 kWh",
+              "url": "https://www.byd.com/content/dam/byd-site/eu/product/atto3/BYD%20ATTO%203%20Leaflet.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:375"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "BYD Atto 3",
+              "teile": [
+                "cockpit",
+                "auto",
+                "handy"
+              ]
+            }
+          ],
+          "hinweis": "Cockpit rechnet mit 60,4."
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:364"
+      ]
+    },
+    {
+      "id": "atto3-evo",
+      "name": "BYD Atto 3 Evo",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 3 EVO",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Atto 3 Evo",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "atto 3 evo",
+          "teile": [
+            "planer"
+          ]
+        },
+        {
+          "name": "atto3evo",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "atto3-evo/design-rwd",
+          "name": "Design RWD",
+          "akku_brutto_kwh": 74.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 220.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Atto 3 EVO, S. 6-7 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:18"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=7 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Atto 3 EVO 74,8 kWh Design RWD",
+          "aliase": [
+            {
+              "name": "BYD Atto 3 EVO 74,8 kWh Design RWD",
+              "teile": [
+                "planer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atto3-evo/excellence-awd",
+          "name": "Excellence AWD",
+          "akku_brutto_kwh": 74.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 220.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Atto 3 EVO, S. 6-7 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:19"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=8 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Atto 3 EVO 74,8 kWh Excellence AWD",
+          "aliase": [
+            {
+              "name": "BYD Atto 3 EVO 74,8 kWh Excellence AWD",
+              "teile": [
+                "planer"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:392"
+      ]
+    },
+    {
+      "id": "seal",
+      "name": "BYD Seal",
+      "antrieb": "bev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "Seal",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Seal",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "seal",
+          "teile": [
+            "planer"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seal/design-rwd",
+          "name": "Design RWD",
+          "akku_brutto_kwh": 82.5,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 150.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Seal MY26, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:20"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=10 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Seal 82,5 kWh Design RWD",
+          "aliase": [
+            {
+              "name": "BYD Seal 82,5 kWh Design RWD",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Seal (Design/RWD)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ],
+          "hinweis": "Cockpit nennt für „Design/RWD“ 61,4 kWh – ohne Quelle; BYD Austria (MY26) nennt 82,5."
+        },
+        {
+          "id": "seal/excellence-awd",
+          "name": "Excellence AWD",
+          "akku_brutto_kwh": 82.5,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 150.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Seal MY26, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:21"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=11 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Seal 82,5 kWh Excellence AWD",
+          "aliase": [
+            {
+              "name": "BYD Seal 82,5 kWh Excellence AWD",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Seal (Excellence/AWD)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:42"
+      ]
+    },
+    {
+      "id": "seal-u",
+      "name": "BYD Seal U",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Seal U",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Seal U",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "seal u",
+          "teile": [
+            "planer"
+          ]
+        },
+        {
+          "name": "sealu",
+          "teile": [
+            "launcher",
+            "auto"
+          ]
+        },
+        {
+          "name": "Song Plus",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "songplus",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seal-u/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 71.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 115.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Seal U MY27, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:22"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=12 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Seal U 71,8 kWh Comfort",
+          "aliase": [
+            {
+              "name": "BYD Seal U 71,8 kWh Comfort",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Seal U EV (Comfort)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seal-u/design",
+          "name": "Design",
+          "akku_brutto_kwh": 87.0,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 140.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Seal U MY27, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:23"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=13 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Seal U 87 kWh Design",
+          "aliase": [
+            {
+              "name": "BYD Seal U 87 kWh Design",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Seal U EV (Design)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:217"
+      ]
+    },
+    {
+      "id": "seal-u-dmi",
+      "name": "BYD Seal U DM-i",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Seal U DM-i",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "Seal U DMi",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "Seal U DMI",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "BYD Seal U DM-i",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "Song Plus DM-i",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "BYD Song Plus DM-i",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "Seal U DM-i",
+          "teile": [
+            "community",
+            "auto"
+          ]
+        },
+        {
+          "name": "sealudmi",
+          "teile": [
+            "launcher",
+            "auto"
+          ]
+        },
+        {
+          "name": "songplusdmi",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "bydsealudmi",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "bydsongplusdmi",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seal-u-dmi/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European Boost and Design 18.3 kWh",
+              "url": "https://www.byd.com/material/byd-site/si/pdfs/2026-04/Seal_U_Dmi-0226-BPS-SLO.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:265"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "seal-u-dmi/design",
+          "name": "Design",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European Boost and Design 18.3 kWh",
+              "url": "https://www.byd.com/material/byd-site/si/pdfs/2026-04/Seal_U_Dmi-0226-BPS-SLO.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:265"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:245"
+      ]
+    },
+    {
+      "id": "sealion7",
+      "name": "BYD Sealion 7",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Sealion 7",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Sealion 7",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "sealion 7",
+          "teile": [
+            "planer"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "sealion7/comfort-rwd",
+          "name": "Comfort RWD",
+          "akku_brutto_kwh": 82.5,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 150.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Preisliste Sealion 7, S. 5-6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:24"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=14 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Sealion 7 82,5 kWh Comfort RWD",
+          "aliase": [
+            {
+              "name": "BYD Sealion 7 82,5 kWh Comfort RWD",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Sealion 7 (Comfort)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sealion7/excellence-awd",
+          "name": "Excellence AWD",
+          "akku_brutto_kwh": 91.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 230.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: UK Excellence AWD 91.3 kWh",
+              "url": "https://www.byd.com/uk/electric-cars/sealion-7",
+              "geprueft_am": "2026-09-01",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:116"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=15 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Sealion 7 91,5 kWh Excellence AWD",
+          "aliase": [
+            {
+              "name": "BYD Sealion 7 91,5 kWh Excellence AWD",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Sealion 7 (Design AWD)",
+              "teile": [
+                "cockpit"
+              ]
+            }
+          ],
+          "hinweis": "Zwei Herstellerangaben: BYD UK 91,3 kWh (Auto-Katalog, Cockpit) gegen BYD Austria 91,5 kWh (Planer). Gewählt: 91,3 (technisches Datenblatt der Modellseite, zwei Listen). Offen, siehe fahrzeuge_abweichungen.md."
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:104"
+      ]
+    },
+    {
+      "id": "han",
+      "name": "BYD Han",
+      "antrieb": "bev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "Han",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "han",
+          "teile": [
+            "planer"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "han/awd",
+          "name": "AWD",
+          "akku_brutto_kwh": 85.4,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: European AWD 85.4 kWh (85.44 kWh nominal metadata)",
+              "url": "https://www.byd.com/content/dam/byd-site/de/product/han/BYD%20HAN%20.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:493"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "BYD Han",
+              "teile": [
+                "cockpit",
+                "auto",
+                "handy"
+              ]
+            }
+          ],
+          "hinweis": "Datenblatt nennt 85,4; im Katalog steht 85,44 (Metadaten)."
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:483"
+      ]
+    },
+    {
+      "id": "tang",
+      "name": "BYD Tang",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Tang",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "tang",
+          "teile": [
+            "planer"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "tang/flagship-awd",
+          "name": "Flagship AWD",
+          "akku_brutto_kwh": 108.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 170.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD Austria, Folder Tang, S. 6 (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:kalibrierdaten_frei.py:26"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD Austria Preisliste/Folder laut Planer-Profil (abgerufen 20.10.2026)",
+              "url": null,
+              "geprueft_am": "2026-10-20",
+              "beleg": "planer:GET /ev/api/fahrzeuge id=16 (live gelesen 08.12.2026; Profile liegen in der Planer-DB, nicht im Repo)"
+            }
+          },
+          "planer_profil": "BYD Tang 108,8 kWh Flagship AWD",
+          "aliase": [
+            {
+              "name": "BYD Tang 108,8 kWh Flagship AWD",
+              "teile": [
+                "planer"
+              ]
+            },
+            {
+              "name": "BYD Tang",
+              "teile": [
+                "cockpit",
+                "auto",
+                "handy"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:511"
+      ]
+    },
+    {
+      "id": "m6",
+      "name": "BYD M6",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "BYD M6",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "m6",
+          "teile": [
+            "planer",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "m6/basis",
+          "name": "Basis",
+          "akku_brutto_kwh": 71.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: Singapore 71.8 kWh",
+              "url": "https://www.byd.com/material/byd-site/sg/2025-m6/BYD-M6-SPEC-SHEET.pdf",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:572"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle ist das Datenblatt Singapur; kein EU-Modell."
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:559"
+      ]
+    },
+    {
+      "id": "shark",
+      "name": "BYD Shark",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "BYD Shark",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "shark/basis",
+          "name": "Basis",
+          "akku_brutto_kwh": 32.2,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: SHARK DMO Super Hybrid Off-road Platform 32.2 kWh Blade Battery",
+              "url": "https://media.byd.com/section/byd-shark/?lang=eng",
+              "geprueft_am": "2026-11-01",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:169"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:157"
+      ],
+      "hinweis": "Pick-up (Plug-in-Hybrid); im Auto-Katalog `verfuegbar:false`."
+    },
+    {
+      "id": "seal6-gt",
+      "name": "BYD Seal 6 GT",
+      "antrieb": "bev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "BYD Seal 6 GT",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "seal6gt",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "Seal 06 GT",
+          "teile": [
+            "auto"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seal6-gt/basis",
+          "name": "Basis",
+          "akku_brutto_kwh": 59.52,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: SEAL 06 GT 505 km configuration 59.52 kWh Blade Battery",
+              "url": "https://prod.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
+              "geprueft_am": "2026-11-01",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:671"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:660"
+      ],
+      "hinweis": "Quelle ist die chinesische Modellseite (Seal 06 GT); im Auto-Katalog `verfuegbar:false`."
+    },
+    {
+      "id": "seal6-dmi",
+      "name": "BYD Seal 6 DM-i",
+      "antrieb": "phev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "Seal 6 DM-i",
+          "teile": [
+            "community"
+          ]
+        }
+      ],
+      "varianten": [],
+      "belege": [],
+      "hinweis": "Nur in der Community-Auswahl (Limousine); keine Werte in irgendeiner Liste."
+    },
+    {
+      "id": "seal6-dmi-touring",
+      "name": "BYD Seal 6 DM-i Touring",
+      "antrieb": "phev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "Seal 6 DM-i Touring",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "BYD Seal 6 DM-i Touring",
+          "teile": [
+            "auto"
+          ]
+        },
+        {
+          "name": "seal6dmitouring",
+          "teile": [
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "seal6-dmi-touring/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 10.08,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD SEAL 6 DM-i Touring specification",
+              "url": "https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+              "geprueft_am": "2026-11-01",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:720"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "seal6-dmi-touring/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 19.0,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD SEAL 6 DM-i Touring specification",
+              "url": "https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+              "geprueft_am": "2026-11-01",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:727"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Comfort Lite",
+              "teile": [
+                "auto"
+              ]
+            }
+          ]
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:690"
+      ],
+      "hinweis": "Kombi (Touring). Launcher zeigt ihn als Limousine."
+    },
+    {
+      "id": "destroyer",
+      "name": "BYD Destroyer 05",
+      "antrieb": "phev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "BYD Destroyer 05",
+          "teile": [
+            "auto",
+            "handy"
+          ]
+        },
+        {
+          "name": "destroyer05",
+          "teile": [
+            "launcher"
+          ]
+        },
+        {
+          "name": "Seal 5 DM-i",
+          "teile": [
+            "auto"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "destroyer/basis",
+          "name": "Basis",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD: SEAL 5 DM-i / Destroyer 05 export configuration 18.3 kWh",
+              "url": "https://media.byd.com/byd-launches-seal-5-dm-i-offering-long-range-super-dm-hybrid-tech-and-low-running-costs/?lang=eng",
+              "geprueft_am": "2026-08-02",
+              "beleg": "auto:app/src/main/assets/web/shared/models/manifest.json:747"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "auto:app/src/main/assets/web/shared/models/manifest.json:736"
+      ]
+    },
+    {
+      "id": "unbekannt",
+      "name": "Anderes / unbekanntes E-Auto",
+      "antrieb": "bev",
+      "form": "kompakt",
+      "aliase": [
+        {
+          "name": "Sonstiges",
+          "teile": [
+            "community"
+          ]
+        },
+        {
+          "name": "Anderes / unbekannt",
+          "teile": [
+            "cockpit"
+          ]
+        },
+        {
+          "name": "Unbekanntes E-Auto (Mittelklasse, Schätzung)",
+          "teile": [
+            "planer"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "unbekannt/annahme",
+          "name": "Annahme Mittelklasse",
+          "akku_brutto_kwh": 60.0,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11.0,
+          "ladeleistung_dc_kw": 100.0,
+          "quelle": {
+            "akku_brutto": {
+              "art": "annahme",
+              "text": "Neutrale Annahme des Planers, wenn kein Modell gewählt ist",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": "planer:planer.py (NEUTRAL_NAME, Seed)"
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert; keine belegbare Quelle in den Listen",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "annahme",
+              "text": "Neutrale Annahme des Planers",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": "planer:planer.py (NEUTRAL_NAME, Seed)"
+            }
+          },
+          "planer_profil": "Unbekanntes E-Auto (Mittelklasse, Schätzung)",
+          "aliase": [],
+          "hinweis": "Keine Herstellerangabe. Nur Rückfall, bis jemand sein Modell wählt."
+        }
+      ],
+      "belege": [],
+      "hinweis": "Platzhalter für „Sonstiges“; das Cockpit nimmt ebenfalls 60,0 kWh an."
+    }
+  ]
+}

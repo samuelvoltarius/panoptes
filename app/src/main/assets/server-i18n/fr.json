@@ -2849,7 +2849,7 @@
     },
     "positionEinwilligung": {
       "title": "Envoyer la position pour le départ ?",
-      "text": "Quoi : la position actuelle de la voiture, uniquement la dernière, sans historique. Où : byd.serveone.at (planificateur de recharge), uniquement dans votre compte. Durée : 15 minutes au maximum, en mémoire seulement, ni enregistrée ni journalisée. Pourquoi : point de départ lors de la planification. La désactivation la supprime immédiatement sur le serveur."
+      "text": "Quoi : la position actuelle de la voiture, uniquement la dernière, sans historique. Où : byd.serveone.at (planificateur d’itinéraire), uniquement dans votre compte. Durée : 15 minutes au maximum, en mémoire seulement, ni enregistrée ni journalisée. Pourquoi : point de départ lors de la planification. La désactivation la supprime immédiatement sur le serveur."
     },
     "navi": {
       "anfrage_gross": "Requête vide ou trop grande",
@@ -2867,7 +2867,7 @@
     },
     "vorliebenEinwilligung": {
       "title": "Envoyer les préférences de recharge au planificateur ?",
-      "text": "Quoi : tes cartes de recharge (seulement lesquelles, aucune recharge), réseaux préférés et évités, détour, « seulement ouvertes », puissance minimale, prises, niveau de charge à l'arrivée, « recharger jusqu'à », mode de planification. Aucune position. Où : byd.serveone.at (planificateur de recharge), uniquement dans ton compte. Combien de temps : jusqu'à 24 heures en mémoire vive, jamais sur disque, sans journalisation. Pourquoi : /ev/ dans le navigateur planifie avec les préférences de ta voiture. Désactiver les supprime aussitôt sur le serveur."
+      "text": "Quoi : tes cartes de recharge (seulement lesquelles, aucune recharge), réseaux préférés et évités, détour, « seulement ouvertes », puissance minimale, prises, niveau de charge à l'arrivée, « recharger jusqu'à », mode de planification. Aucune position. Où : byd.serveone.at (planificateur d’itinéraire), uniquement dans ton compte. Combien de temps : jusqu'à 24 heures en mémoire vive, jamais sur disque, sans journalisation. Pourquoi : /ev/ dans le navigateur planifie avec les préférences de ta voiture. Désactiver les supprime aussitôt sur le serveur."
     },
     "faktorEinwilligung": {
       "title": "Envoyer le facteur de consommation au planificateur ?",

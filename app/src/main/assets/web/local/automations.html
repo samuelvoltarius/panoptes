@@ -6,7 +6,7 @@
     <title data-i18n="app.automations_title">Wenn-dann-Regeln – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn49"></script>
+    <script src="../shared/app-shell.js?v=pn50"></script>
     <!--
       Bottom-tab manifest for Automations — five task-based tabs:
         Automations — automation list (or empty-state with a CTA that switches to Add)
@@ -38,7 +38,7 @@
     </script>
     <script src="../shared/app-tabs.js?v=2"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn19">
-    <link rel="stylesheet" href="../shared/automations.css?v=av55">
+    <link rel="stylesheet" href="../shared/automations.css?v=av56">
     <link rel="stylesheet" href="../shared/community-automations.css?v=5">
 </head>
 <body>
@@ -56,22 +56,7 @@
                 <div style="width:40px;"></div>
             </div>
 
-            <header class="page-header">
-                <h1 class="page-title" data-i18n="automation.page_title">Regeln</h1>
-                <!-- The form lives on the Add tab (see window.OT_TABS above);
-                     the empty-state below has a CTA that switches to it. -->
-                <!-- Clock badge — matches the other local pages. Hidden inside the
-                     head-unit WebView (which has its own system clock) and shown
-                     only in the browser / standalone PWA; gated in the init script
-                     below via window.AndroidBridge. Starts hidden so it never
-                     flashes on the head unit before the script runs. -->
-                <div class="header-actions" id="headerActions" style="display:none;">
-                    <div class="header-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <span id="currentTime">--:--</span>
-                    </div>
-                </div>
-            </header>
+            <!-- Rundgang U-6 08.12.2026: Titel steht in der Kopfzeile oben (app-shell.js), keine zweite Überschrift, keine Uhr -->
 
             <div class="page-body">
                 <!-- Section header for the list (Automations tab). Mirrors the
@@ -432,7 +417,8 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/assistenz-hinweis.js?v=1"></script>
-    <script src="../shared/automations.js?v=av78"></script>
+    <script src="../shared/regel-satz.js?v=1"></script>
+    <script src="../shared/automations.js?v=av79"></script>
     <script src="../shared/audio-library.js?v=3"></script>
     <script src="../shared/community-automations.js?v=9"></script>
     <script src="../shared/cluster-projection.js?v=1"></script>
@@ -441,15 +427,6 @@
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
             document.getElementById('sidebarOverlay').classList.toggle('show');
-        }
-        // Show the clock badge only outside the head-unit WebView. The native
-        // shell injects window.AndroidBridge, so its absence means we're in a
-        // browser or standalone PWA — where the page-level clock is useful.
-        // BYD.core.init() runs startClock(), which populates #currentTime when
-        // the element is present regardless of visibility.
-        if (typeof window.AndroidBridge === 'undefined') {
-            var headerActions = document.getElementById('headerActions');
-            if (headerActions) headerActions.style.display = '';
         }
         BYD.i18n.init().then(function () {
             BYD.core.init();

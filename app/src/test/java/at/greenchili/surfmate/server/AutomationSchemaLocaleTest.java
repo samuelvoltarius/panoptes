@@ -92,7 +92,8 @@ public class AutomationSchemaLocaleTest {
         assertTrue(script.contains("this.renderGroupList();"));
         assertTrue(script.contains("AudioLibrary.refresh();"));
         assertTrue(script.contains("CommunityAutomations.loadPage("));
-        assertTrue(page.contains("automations.js?v=av78"));
+        // Rundgang 08.12.2026: Zähler für den Regel-Satz (regel-satz.js)
+        assertTrue(page.contains("automations.js?v=av79"));
     }
 
     private static JSONArray requestSchema(String lang) throws Exception {

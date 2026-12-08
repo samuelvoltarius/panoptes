@@ -361,7 +361,11 @@
     <string name="panoptes_startet_hinweis">De pagina laadt vanzelf zodra Panoptes klaar is.</string>
     <string name="panoptes_fremd_app">Er lijkt een andere BYD-gereedschapsapp te draaien (%1$s). Twee van zulke apps hinderen elkaar, vooral bij de camera. Sluit of deactiveer die app, dan start Panoptes.</string>
     <string name="panoptes_startet_zu_lange">Panoptes reageert nog niet.</string>
-    <string name="webview_start_camera_daemon">Start de cameradienst in het scherm Diensten om deze pagina te openen.</string>
+    <string name="webview_start_camera_daemon">Tik op „Dienst starten”. Daarna opent de pagina vanzelf.</string>
+    <string name="webview_dienst_starten">Dienst starten</string>
+    <string name="webview_dienst_bewusst_aus">Je hebt de cameradienst zelf uitgezet. Hij start pas als je tikt.</string>
+    <string name="webview_dienst_update">Panoptes wordt nu bijgewerkt. Even geduld.</string>
+    <string name="webview_dienst_startet">Dienst start …</string>
     <string name="reset_title">Gegevens verwijderen</string>
     <string name="reset_subtitle">Verzamelde gegevens per onderdeel wissen</string>
     <string name="reset_warning">Dit kan niet ongedaan worden gemaakt. Opnames, ritboek en accuhistorie worden voorgoed verwijderd.</string>

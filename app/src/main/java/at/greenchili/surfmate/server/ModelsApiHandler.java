@@ -357,6 +357,8 @@ public class ModelsApiHandler {
      */
     /** Kopfzeile mit der Namensnennung des gelieferten Bildes (URL-kodiert, UTF-8); leer = keine nötig. */
     static final String NENNUNG_KOPF = "X-Panoptes-Namensnennung";
+    /** Rundgang U-7 (08.12.2026): „1“ = geliefert wurde nur das Ersatzbild (kein Bild für dieses Modell). */
+    static final String PLATZHALTER_KOPF = "X-Panoptes-Platzhalter";
     /** Lackfarbe ohne gespeicherte Wahl: dieselbe neutrale Farbe wie im Launcher (FahrzeugStart.lack, hell). */
     static final int LACK_OHNE_WAHL = 0xC9D1D6;
 
@@ -448,6 +450,13 @@ public class ModelsApiHandler {
         } catch (Exception e) {
             logger.warn(TAG + ": art read failed for id=" + id + ": " + e.getMessage());
             HttpResponse.sendError(out, 404, "Art not found");
+            return;
+        }
+        // Rundgang U-7 (08.12.2026): Das Ersatzbild (Umriss mit „?“) ist markiert; die Steuerung zeigt dann statt des
+        // großen Umrisses eine kleine Karte „Noch kein Fahrzeugbild“ mit Modellwahl.
+        if (drawableId == at.greenchili.surfmate.R.drawable.vehicle_fallback) {
+            HttpResponse.sendImageBytes(out, buffer.toByteArray(), "image/webp", "public, max-age=86400",
+                    PLATZHALTER_KOPF + ": 1\r\nAccess-Control-Expose-Headers: " + PLATZHALTER_KOPF + "\r\n");
             return;
         }
         HttpResponse.sendImageBytes(out, buffer.toByteArray(), "image/webp");

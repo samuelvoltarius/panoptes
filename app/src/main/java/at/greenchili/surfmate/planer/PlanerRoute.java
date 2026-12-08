@@ -210,7 +210,12 @@ public final class PlanerRoute {
         try {
             return java.time.Instant.parse(iso).toEpochMilli();
         } catch (Throwable t) {
-            return JSONObject.NULL;
+            // Vertrag meine-route (Rundgang 08.12.): der Planer schreibt +00:00 statt Z; Instant.parse kann das erst ab Java 12
+            try {
+                return java.time.OffsetDateTime.parse(iso).toInstant().toEpochMilli();
+            } catch (Throwable t2) {
+                return JSONObject.NULL;
+            }
         }
     }
 

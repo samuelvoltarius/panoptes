@@ -49,6 +49,14 @@ public final class FahrzeugWahl {
 
     /** Erkanntes Modell (nur echte Wahl, kein Rückfall) oder null. */
     public static String erkanntesModell(JSONObject root) {
+        return erkanntesModell(root, FahrzeugKatalog.standard());
+    }
+
+    /**
+     * Wie oben; Rundgang 08.12. (V-3): ein alter gespeicherter Name („Dolphin Surf“, „sealu“) wird über die Aliase der
+     * gemeinsamen Fahrzeugliste auf die Modell-Kennung abgebildet. Ohne Liste bzw. ohne Treffer wie bisher.
+     */
+    static String erkanntesModell(JSONObject root, FahrzeugKatalog katalog) {
         JSONObject v = root == null ? null : root.optJSONObject("vehicle");
         if (v == null) return null;
         String quelle = v.optString("modelSource", "");
@@ -56,19 +64,32 @@ public final class FahrzeugWahl {
         String canonical = at.greenchili.surfmate.config.VehicleModelSelection.canonicalModelId(
                 v.optString("modelId", ""));
         String m = canonical == null ? "" : canonical.toLowerCase(Locale.ROOT);
-        return m.isEmpty() ? null : m;
+        if (m.isEmpty()) return null;
+        String id = katalog == null ? null : katalog.modellId(m);
+        return id != null ? id : m;
     }
 
     /** Planer-Profilnamen, die zum erkannten Modell passen (bei bekannter Akkugröße ±1,5 kWh), sonst leer. */
     public static JSONArray kandidaten(JSONObject root, JSONArray profile, double akkuKwh) {
+        return kandidaten(root, profile, akkuKwh, FahrzeugKatalog.standard());
+    }
+
+    /**
+     * Wie oben. Rundgang 08.12. (V-3): Ein Profil passt über {@code modell_id} (wie bisher) oder weil sein Name als
+     * {@code varianten[].planer_profil} beim erkannten Modell in der gemeinsamen Fahrzeugliste steht – kein Namensraten.
+     */
+    static JSONArray kandidaten(JSONObject root, JSONArray profile, double akkuKwh, FahrzeugKatalog katalog) {
         JSONArray out = new JSONArray();
-        String modell = erkanntesModell(root);
+        String modell = erkanntesModell(root, katalog);
         if (modell == null || profile == null) return out;
+        java.util.Set<String> ausListe = new java.util.HashSet<>();
+        if (katalog != null) ausListe.addAll(katalog.planerProfile(modell));
         JSONArray passend = new JSONArray();
         for (int i = 0; i < profile.length(); i++) {
             JSONObject p = profile.optJSONObject(i);
             if (p == null || p.optBoolean("eigen", false)) continue;
-            if (modell.equals(p.optString("modell_id", "").toLowerCase(Locale.ROOT))) passend.put(p);
+            if (modell.equals(p.optString("modell_id", "").toLowerCase(Locale.ROOT))
+                    || ausListe.contains(p.optString("name", ""))) passend.put(p);
         }
         boolean akku = akkuKwh > 0 && !Double.isNaN(akkuKwh);
         for (int i = 0; i < passend.length(); i++) {
@@ -134,7 +155,8 @@ public final class FahrzeugWahl {
             double akku = akkuKwh();
             String g = gewaehlt(root);
             o.put("gewaehlt", g == null ? JSONObject.NULL : g);
-            o.put("modell", erkanntesModell(root) == null ? JSONObject.NULL : erkanntesModell(root));
+            String erkannt = erkanntesModell(root);
+            o.put("modell", erkannt == null ? JSONObject.NULL : erkannt);
             String w = g != null ? g : wirksam(root, p, akku);
             o.put("wirksam", w == null ? JSONObject.NULL : w);
             o.put("quelle", g != null ? "gewaehlt" : (w != null ? "erkannt" : "fehlt"));

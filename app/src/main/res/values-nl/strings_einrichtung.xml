@@ -145,7 +145,7 @@
     <string name="einr_gewohnheiten_ja">Ja, onthouden</string>
     <string name="einr_gewohnheiten_nein">Nee</string>
     <string name="einr_fortgeschritten">Voor gevorderden. Niet nodig als je alleen de telefoon-app gebruikt.</string>
-    <string name="einr_extra_handy_titel">Telefoon verbinden</string>
+    <string name="einr_extra_handy_titel">Telefoon koppelen</string>
     <string name="einr_handy_zustimmung">Ik wil mijn telefoon via internet verbinden. Daarvoor loopt versleuteld verkeer via onze server in Duitsland. De server ziet geen voertuiggegevens.</string>
     <string name="einr_handy_datenschutz">Privacy: byd.serveone.at/en/datenschutz</string>
     <string name="einr_handy_fehler">Dat is niet gelukt. Misschien geen bereik. Probeer het later nog eens.</string>

@@ -1302,12 +1302,13 @@
             ? '<span id="pnGreet">' + esc(greeting()) + '</span><span id="pnName"></span>'
             : '<span' + (found.page ? ' data-i18n="' + found.page.i18n + '"' : '') + '>'
                 + esc(found.page ? found.page.label : (document.title || '').split(' - ')[0]) + '</span>';
-        // Seite eines Teils: der Teil steht vorn („Laden · Wallbox“), seine erste Seite heißt nur wie der Teil („Wächter“)
+        // Seite eines Teils: der Teil steht vorn („Laden · Wallbox“). Rundgang U-13 (08.12.2026): auch die erste Seite
+        // nennt ihren Menünamen („Laden · Unterwegs“), sonst heißt der Menüeintrag anders als die Seite.
         if (!isHome && found.page && found.page.teil) {
             var t = TEILE[found.page.teil];
-            var erste = teilSeiten(found.section, found.page.teil, base)[0] === found.page;
+            var gleich = found.page.label === t.label;
             title = '<span data-i18n="' + t.i18n + '">' + esc(t.label) + '</span>'
-                + (erste ? '' : '<span class="pn-top-teil"> · </span>' + title);
+                + (gleich ? '' : '<span class="pn-top-teil"> · </span>' + title);
         }
         return '<header class="pn-top">'
             + '<div class="pn-top-text"><h1>' + title + '</h1>'
@@ -1718,6 +1719,37 @@
         } catch (e) {}
     }
 
+    // Rundgang U-13 (08.12.2026): Fenstertitel wie Menü und Kopfzeile, überall „Name – Panoptes“.
+    function fensterTitel(found, base) {
+        if (!found || !found.page) return;
+        var name = base === 'index.html' ? tr('shell.sec_start', 'Start') : tr(found.page.i18n, found.page.label);
+        if (base !== 'index.html' && found.page.teil && TEILE[found.page.teil]) {
+            var t = TEILE[found.page.teil];
+            var teil = tr(t.i18n, t.label);
+            if (found.page.label !== t.label) name = teil + ' · ' + name;
+            else name = teil;
+        }
+        var el = document.querySelector('title');
+        if (el) el.removeAttribute('data-i18n');
+        try { document.title = name + ' – Panoptes'; } catch (e) {}
+    }
+
+    // Rundgang U-6 (08.12.2026): Der Seitentitel steht in der Kopfzeile (.pn-top). Eine zweite Überschrift der Seite
+    // (.page-header > .page-title) fällt weg; bleibt im Seitenkopf sonst nichts, verschwindet der ganze Kopf.
+    function doppelteUeberschriftWeg(main) {
+        var koepfe = main.querySelectorAll('.page-header');
+        for (var i = 0; i < koepfe.length; i++) {
+            var k = koepfe[i], h = k.querySelector('.page-title');
+            if (!h) continue;
+            h.style.display = 'none';
+            var rest = false;
+            for (var c = k.firstElementChild; c; c = c.nextElementSibling) {
+                if (c !== h && !(c.contains && c.contains(h) && c.children.length === 1)) rest = true;
+            }
+            if (!rest) k.style.display = 'none';
+        }
+    }
+
     function mount() {
         var holder = findMount();
         if (!holder) return;
@@ -1747,7 +1779,9 @@
             wrap.className = 'pn-head';
             wrap.innerHTML = (NO_TOPBAR[base] ? '' : buildTopbar(found, base)) + buildSubnav(found, base);
             if (wrap.innerHTML) main.insertBefore(wrap, main.firstChild);
+            if (!NO_TOPBAR[base]) doppelteUeberschriftWeg(main);
         }
+        fensterTitel(found, base);
 
         try { if (window.BYD && window.BYD.theme && window.BYD.theme.applyIcons) window.BYD.theme.applyIcons(); } catch (e) {}
 
@@ -1781,6 +1815,7 @@
             BYD.i18n.onChange(function () {
                 var g = document.getElementById('pnGreet');
                 if (g) g.textContent = greeting();
+                fensterTitel(found, base);
                 renderProfile();
                 syncGuardPill();
             });

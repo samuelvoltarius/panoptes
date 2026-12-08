@@ -60,7 +60,7 @@ public class EinrichtungHandyOhneTailscaleTest {
     public void texteSagenEhrlichWasOhneTailscaleNichtGeht() throws Exception {
         String de = at.greenchili.surfmate.server.WebHandyGuardTest.quelle("res/values-de/strings_einrichtung.xml");
         assertTrue(de.contains("name=\"einr_extra_handy_titel\""));
-        assertTrue("PC nicht versprochen (Brücke nur über die App)", zeile(de, "einr_extra_handy_titel").endsWith(">Handy verbinden"));
+        assertTrue("PC nicht versprochen (Brücke nur über die App)", zeile(de, "einr_extra_handy_titel").endsWith(">Handy koppeln"));   // Glossar 08.12.2026: „koppeln“
         String handy = zeile(de, "einr_handy_zustimmung");
         // REGEL DAU (28.10.): keine Fachwörter außerhalb von „Für Fortgeschrittene“
         for (String k : new String[]{"einr_extra_handy_titel", "einr_handy_kurz", "einr_extra_telegram_text", "einr_handy_qr_knopf"}) {

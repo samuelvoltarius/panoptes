@@ -3465,9 +3465,9 @@ object UnifiedConfigManager {
     // Tyre pressure DISPLAY unit — presentation only. Stored values and every
     // comparison path stay kPa (see the threshold docs above); this pref just
     // decides how UI layers and notification text render a reading.
-    // "psi" is the shipped default because that is what the vehicle-control
-    // callouts and the dashboard glance historically displayed.
-    const val TYRE_PRESSURE_UNIT_DEFAULT = "psi"
+    // Rundgang 08.12. (gemeinsam/glossar.json "reifendruck", U-5/U-11): Standard ist bar wie am Türrahmen und auf der
+    // Fahrzeugseite; vorher "psi". Eine ausdrücklich gewählte Einheit bleibt.
+    const val TYRE_PRESSURE_UNIT_DEFAULT = "bar"
 
     /**
      * The user's tyre-pressure display unit: "kpa", "psi" or "bar".

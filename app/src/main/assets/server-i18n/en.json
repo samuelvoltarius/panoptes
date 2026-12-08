@@ -2228,7 +2228,7 @@
       },
       "positionSenden": {
         "title": "Send position for route start",
-        "help": "Sends the car’s last location as the starting point to the charge planner – only together with “Send status”."
+        "help": "Sends the car’s last location as the starting point to the route planner – only together with “Send status”."
       },
       "unterwegs": {
         "title": "On-the-road help",
@@ -2523,7 +2523,7 @@
         "launcher": "Launcher style"
       },
       "befehleAnsicht": {
-        "title": "Commands view",
+        "title": "Controls view",
         "help": "On the Controls page: Automatic follows the screen width. Car shows the car, Tiles shows large tiles.",
         "automatisch": "Automatic",
         "auto": "Show car",
@@ -2843,7 +2843,7 @@
     },
     "positionEinwilligung": {
       "title": "Send position for the route start?",
-      "text": "What: the car’s current location, only the latest, no history. Where: byd.serveone.at (charge planner), only into your account. How long: at most 15 minutes, in memory only, not stored, not logged. Why: starting point when planning a route. Switching off deletes it on the server immediately."
+      "text": "What: the car’s current location, only the latest, no history. Where: byd.serveone.at (route planner), only into your account. How long: at most 15 minutes, in memory only, not stored, not logged. Why: starting point when planning a route. Switching off deletes it on the server immediately."
     },
     "navi": {
       "anfrage_gross": "Request is empty or too large",

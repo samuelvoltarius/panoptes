@@ -64,7 +64,7 @@
         'schritt.extra_overdrive': 'Von Overdrive übernehmen',
         'schritt.extra_gewohnheiten': 'Gewohnheiten merken',
         'schritt.strompreis': 'Strompreis zu Hause',
-        'schritt.extra_handy': 'Handy verbinden',
+        'schritt.extra_handy': 'Handy koppeln',
         'schritt.extra_fernzugang': 'Fernzugang',
         'schritt.extra_notzugang': 'Notzugang',
         'schritt.extra_display': 'Hintergrundbild und Display-Sperre',

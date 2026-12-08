@@ -1,5 +1,6 @@
 package at.greenchili.panoptes.launcher
 
+import org.json.JSONObject
 import java.util.Locale
 
 /**
@@ -43,13 +44,71 @@ object FahrzeugModelle {
     val KATALOG = listOf("seal", "sealion7", "shark", "seal-u", "seal-u-dmi", "dolphin", "atto3", "atto3-evo", "atto2", "han",
         "tang", "m6", "seagull", "seal6-gt", "seal6-dmi-touring", "destroyer")
 
-    /** Zeigt die Ansicht für dieses Modell das echte Renderbild? */
-    fun hatBild(id: String?): Boolean = norm(id) in MIT_BILD
+    /**
+     * Rundgang 08.12. (V-3): die gemeinsame Fahrzeugliste (`assets/gemeinsam/fahrzeuge.json`, gleiche sha256 wie in der
+     * App): Modell-Kennung je Name/Alias (klein, nur Buchstaben/Ziffern) und Grundform je Kennung. Mehrdeutige Namen
+     * fallen weg (nie raten).
+     */
+    class Gemeinsam(val alias: Map<String, String>, val form: Map<String, FahrzeugStart.Form>) {
+        fun kennung(name: String?): String? = norm(name).takeIf { it.isNotEmpty() }?.let { alias[it] }
+    }
 
-    /** Grundform: bekanntes Modell aus der Tabelle, sonst nach Stichworten, sonst Kompakt (neutral, kein fremdes Modell). */
+    /** `fahrzeuge.json` lesen (rein, im Test belegt); Kaputtes → null (dann gelten Tabelle und Stichworte wie bisher). */
+    fun gemeinsamLesen(json: String): Gemeinsam? = try {
+        val modelle = JSONObject(json).getJSONArray("modelle")
+        val alias = HashMap<String, String?>(); val form = HashMap<String, FahrzeugStart.Form>()
+        fun merke(name: String, id: String, kennung: Boolean = false) {
+            val n = norm(name); if (n.isEmpty()) return
+            if (!alias.containsKey(n) || kennung) alias[n] = id
+            else if (alias[n] != null && alias[n] != id && norm(alias[n]) != n) alias[n] = null
+        }
+        for (i in 0 until modelle.length()) { val id = modelle.getJSONObject(i).getString("id"); merke(id, id, true) }
+        for (i in 0 until modelle.length()) {
+            val m = modelle.getJSONObject(i); val id = m.getString("id")
+            when (m.optString("form")) {
+                "kompakt" -> form[id] = FahrzeugStart.Form.KOMPAKT
+                "suv" -> form[id] = FahrzeugStart.Form.SUV
+                "limousine" -> form[id] = FahrzeugStart.Form.LIMOUSINE
+            }
+            merke(m.optString("name"), id)
+            val al = m.optJSONArray("aliase")
+            for (k in 0 until (al?.length() ?: 0)) merke(al!!.optJSONObject(k)?.optString("name") ?: al.optString(k), id)
+        }
+        @Suppress("UNCHECKED_CAST")
+        Gemeinsam(alias.filterValues { it != null } as Map<String, String>, form)
+    } catch (_: Throwable) { null }
+
+    @Volatile private var gemeinsam: Gemeinsam? = null
+    @Volatile private var gemeinsamGelesen = false
+
+    /** Mitgelieferte Liste aus dem APK (Java-Ressource `assets/gemeinsam/fahrzeuge.json`); im Unit-Test ohne APK null. */
+    fun gemeinsam(): Gemeinsam? {
+        if (gemeinsamGelesen) return gemeinsam
+        gemeinsam = try {
+            FahrzeugModelle::class.java.classLoader?.getResourceAsStream("assets/gemeinsam/fahrzeuge.json")
+                ?.bufferedReader(Charsets.UTF_8)?.use { gemeinsamLesen(it.readText()) }
+        } catch (_: Throwable) { null }
+        gemeinsamGelesen = true
+        return gemeinsam
+    }
+
+    /** Test: feste Liste (null = keine Datei). */
+    internal fun setzeGemeinsam(g: Gemeinsam?) { gemeinsam = g; gemeinsamGelesen = true }
+
+    /** Modell-Kennung zu Kennung oder altem Namen („Dolphin Surf“ → seagull), ohne Liste bzw. ohne Treffer null. */
+    fun kennung(name: String?): String? = gemeinsam()?.kennung(name)
+
+    /** Zeigt die Ansicht für dieses Modell das echte Renderbild? (alte Namen über die gemeinsamen Aliase) */
+    fun hatBild(id: String?): Boolean = norm(id) in MIT_BILD || norm(kennung(id)) in MIT_BILD
+
+    /**
+     * Grundform: bekanntes Modell aus der Tabelle, sonst laut gemeinsamer Fahrzeugliste (`form` über `aliase`), sonst nach
+     * Stichworten, sonst Kompakt (neutral, kein fremdes Modell).
+     */
     fun form(id: String?): FahrzeugStart.Form {
         val n = norm(id)
         FORM[n]?.let { return it }
+        gemeinsam()?.let { g -> g.kennung(id)?.let { k -> (FORM[norm(k)] ?: g.form[k])?.let { return it } } }
         return when {
             listOf("sealu", "sealion", "atto", "tang", "song", "yuan", "suv", "shark").any { n.contains(it) } -> FahrzeugStart.Form.SUV
             listOf("seal", "han", "qin", "destroyer").any { n.contains(it) } -> FahrzeugStart.Form.LIMOUSINE

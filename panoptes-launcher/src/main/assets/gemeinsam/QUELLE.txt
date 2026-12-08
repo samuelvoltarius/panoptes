@@ -1,0 +1,7 @@
+Quelle: Repo panoptes-gemeinsam, Commit 58ce447 (Gemeinsame Grundlagen, Stand 08.12.2026).
+Nur kopiert, nie hier ändern: Änderungen zuerst im Quell-Repo, dann neu kopieren und diese Liste nachziehen.
+Zeilenenden LF wie im Commit (.gitattributes: -text). Prüfung: GemeinsamQuelleTest.
+
+sha256 b4d10d1c7075f2ae2f5e3dec01a34bdbe46df8872ef2975a2cd073e3acf4757e  fahrzeuge.json
+sha256 43af880e89283ba275ef0af39a61cf066a37504d26ed8f1783b4f07570993391  glossar.json
+sha256 c081317a9487cacc674de0fae012ba21c3f0388de5906a5b55e73923a27ac758  farben.json

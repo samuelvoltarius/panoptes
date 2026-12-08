@@ -1,10 +1,27 @@
 {
   "alias": {
+    "bydatto2": "atto2",
+    "bydatto3": "atto3",
+    "byddolphin": "dolphin",
+    "byddolphinsurf": "seagull",
+    "bydm6": "m6",
+    "bydseagull": "seagull",
+    "bydseal": "seal",
+    "bydseal6gt": "seal6-gt",
+    "bydsealion7": "sealion7",
+    "bydsealu": "seal-u",
     "bydsealudmi": "seal-u-dmi",
+    "bydshark": "shark",
     "bydsongplusdmi": "seal-u-dmi",
+    "bydtang": "tang",
+    "dolphinmini": "seagull",
     "dolphinsurf": "seagull",
+    "seal06gt": "seal6-gt",
     "sealudmi": "seal-u-dmi",
-    "songplusdmi": "seal-u-dmi"
+    "songplus": "seal-u",
+    "songplusdmi": "seal-u-dmi",
+    "yuanplus": "atto3",
+    "yuanup": "atto2"
   },
   "bitteUrl": "https://byd.serveone.at/panoptes/#installieren",
   "fotos": {

@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0.0",
+  "stand": "2026-12-08",
+  "sprache": "de",
+  "locale": "de-AT",
+  "grundsatz": "Kurze deutsche Alltagswörter, ein Begriff pro Funktion, in allen Teilen gleich (Auto, Launcher, Handy, Cockpit, Routenplaner, Website, Home Assistant, Meldungen). Ergänzt das Panoptes-Glossar (surfmate docs/GLOSSAR.md, freigegeben 21.10.2026). Wo beide sich widersprechen, steht es unter offen.",
+  "teile": [
+    "auto",
+    "launcher",
+    "handy",
+    "cockpit",
+    "planer",
+    "community",
+    "ha",
+    "bruecke"
+  ],
+  "begriffe": [
+    {
+      "id": "planer.name",
+      "de": "Routenplaner",
+      "en": "Route planner",
+      "fuer": "Der eigene Planer unter /ev/ (Name in Menüs, Knöpfen, Seitentiteln, Texten).",
+      "nicht_verwenden": [
+        "Ladeplaner",
+        "EV-Planer",
+        "Ladeplanung (als Name)"
+      ],
+      "begruendung": "Entscheidung nach Häufigkeit in den deutschen Texten (selbst gezählt, 08.12.2026): Routenplaner – Auto 81, Cockpit 141, Website 54, Planer 6 (= 282); Ladeplaner – Auto 3, Cockpit 4, Website 4, Planer 17 (= 28). Nur der Planer selbst sagt öfter „Ladeplaner“. Das Panoptes-Glossar legt „Routenplaner“ schon fest (GLOSSAR.md:74, :80).",
+      "belege": [
+        "auto:docs/GLOSSAR.md:74",
+        "auto:docs/GLOSSAR.md:80",
+        "planer:web/erweitert.js:1644 (Ladeplaner, ändern)"
+      ],
+      "hinweis": "Die fremde Anbindung heißt weiter „Routenplaner-Anbindung (ABRP)“ (GLOSSAR.md:37). Der Auto-Reiter „Routenplaner (fremd)“ bekommt diesen Namen."
+    },
+    {
+      "id": "schloss.zustand",
+      "de": "zugesperrt / aufgesperrt",
+      "en": "locked / unlocked",
+      "fuer": "Zustand des Autos (Schloss), in Kopfzeilen, Kacheln, Meldungen, Home Assistant.",
+      "nicht_verwenden": [
+        "abgeschlossen",
+        "verriegelt",
+        "entriegelt",
+        "gesperrt",
+        "entsperrt",
+        "Zu",
+        "Offen (für das Schloss)"
+      ],
+      "begruendung": "Vorgabe. Passt zu den Knöpfen, die schon überall „Zusperren“/„Aufsperren“ heißen, und zu Handy und Cockpit, die „zugesperrt“ zeigen (Rundgang U-13: vier Wörter für das Schloss auf einer Auto-Seite). Österreichischer Alltagsgebrauch.",
+      "belege": [
+        "Rundgang U-13",
+        "auto:assets/server-i18n/de.json (abgeschlossen 7, verriegelt 5, zugesperrt 4 Treffer in den deutschen Auto-Texten)"
+      ]
+    },
+    {
+      "id": "schloss.aktion",
+      "de": "Zusperren / Aufsperren",
+      "en": "Lock / Unlock",
+      "fuer": "Knöpfe und Aktionen.",
+      "nicht_verwenden": [
+        "Abschließen",
+        "Verriegeln",
+        "Entriegeln",
+        "Entsperren"
+      ],
+      "begruendung": "Mehrheit in Auto, Handy, Cockpit und Website; Gegenstück zu „zugesperrt / aufgesperrt“.",
+      "belege": []
+    },
+    {
+      "id": "waechter.zustand",
+      "de": "scharf / aus",
+      "en": "armed / off",
+      "fuer": "Zustand des Wächters (Kameraüberwachung beim Parken).",
+      "nicht_verwenden": [
+        "aktiv",
+        "an (für den Wächter)",
+        "bewacht",
+        "wach",
+        "schläft"
+      ],
+      "begruendung": "Vorgabe. Handy und Cockpit sagen schon „scharf“ (Rundgang U-9, U-13); „aktiv“ ist mehrdeutig (Dienst läuft ≠ Wächter passt auf).",
+      "belege": [
+        "Rundgang U-9",
+        "Rundgang U-13"
+      ],
+      "offen": "Widerspricht GLOSSAR.md:21 („Wächter wach / schläft“). Falls „schläft“ einen eigenen Zustand meint (Wächter scharf, aber Kameras im Energiesparen), braucht es dafür einen dritten Begriff."
+    },
+    {
+      "id": "akku.prozent",
+      "de": "Akku",
+      "en": "Battery",
+      "fuer": "Füllstand des Fahrakkus in Prozent: „Akku 80 %“, „Akku bei Ankunft 18 %“.",
+      "nicht_verwenden": [
+        "Ladestand",
+        "Akkustand",
+        "SoC",
+        "State of Charge",
+        "Batterie (für den Fahrakku)"
+      ],
+      "begruendung": "Entschieden für „Akku“: 1) Das Panoptes-Glossar hat es seit 0.1.9 festgelegt (GLOSSAR.md:61). 2) In den deutschen Auto-Texten steht „Akku“ rund 100-mal, „Ladestand“ kein einziges Mal; im Handy ebenso überwiegend „Akku“. 3) Kürzer – wichtig auf dem Autobildschirm und für Ältere. 4) „Ladestand“ klingt nach „lädt gerade“. Umstellen müssen vor allem Routenplaner (21 Treffer) und Cockpit.",
+      "belege": [
+        "auto:docs/GLOSSAR.md:61",
+        "auto:docs/GLOSSAR.md:79"
+      ],
+      "hinweis": "Starterbatterie bleibt „Starterbatterie (12 V)“. Größe: „Akkugröße 43,2 kWh“, Zustand: „Akku-Gesundheit“."
+    },
+    {
+      "id": "kopplung",
+      "de": "koppeln / gekoppelt / Kopplung",
+      "en": "pair / paired / pairing",
+      "fuer": "Das einmalige Bekanntmachen eines Geräts mit dem Auto (QR-Code, Prüfzahl). Menüpunkt: „Handy koppeln“.",
+      "nicht_verwenden": [
+        "verbinden (für das einmalige Koppeln)",
+        "anmelden (für Geräte)"
+      ],
+      "begruendung": "Zwei Dinge, zwei Wörter: „gekoppelt“ (dauerhaft bekannt) und „verbunden“ (gerade erreichbar). So kann eine Zeile sagen „Gekoppelt, gerade nicht verbunden“. „Koppeln“ kennen Ältere vom Bluetooth am Handy.",
+      "belege": [
+        "Rundgang V-8 („Koppeln“ gegen „Verbinden“)",
+        "Rundgang U-4"
+      ],
+      "offen": "Rundgang U-4 schlägt als Menüname „Handy verbinden“ vor. Hier entschieden: „Handy koppeln“ – bitte bestätigen."
+    },
+    {
+      "id": "verbindung.zustand",
+      "de": "verbunden / nicht verbunden",
+      "en": "connected / not connected",
+      "fuer": "Ob ein gekoppeltes Gerät das Auto gerade erreicht (direkt, über die Brücke, über Home Assistant).",
+      "nicht_verwenden": [
+        "online",
+        "offline"
+      ],
+      "begruendung": "Gegenstück zu „gekoppelt“.",
+      "belege": []
+    },
+    {
+      "id": "klima",
+      "de": "Klima / Klima an / Klima aus / Entfrosten",
+      "en": "Climate / Climate on / Climate off / Defrost",
+      "fuer": "Klimafunktion des Autos. Knopf „Klima an“ öffnet ein Blatt, dessen Hauptknopf ebenfalls „Klima an“ heißt. „Entfrosten“ ist die eigene Aktion für Vorheizen + Scheiben frei.",
+      "nicht_verwenden": [
+        "Klimaanlage",
+        "Vorklimatisieren",
+        "Vorheizen (als Knopf)",
+        "Jetzt vorheizen"
+      ],
+      "begruendung": "Rundgang U-9/U-12: „Klima starten“ öffnet ein Blatt mit „Jetzt vorheizen“, dazu „Vorheizen“ und „Vorheizen + Entfrosten“ ohne Erklärung nebeneinander. „Vorheizen“ darf in Erklärsätzen stehen („Klima an – heizt oder kühlt vor“).",
+      "belege": [
+        "Rundgang U-9",
+        "Rundgang U-12"
+      ]
+    },
+    {
+      "id": "wallbox",
+      "de": "Wallbox",
+      "en": "Wallbox",
+      "fuer": "Ladegerät zu Hause.",
+      "nicht_verwenden": [
+        "Ladestation",
+        "Heimladestation"
+      ],
+      "begruendung": "Mehrheit in allen Teilen mit Wallbox-Funktion (Auto, Handy, Cockpit, Website).",
+      "belege": []
+    },
+    {
+      "id": "ladesaeule",
+      "de": "Ladesäule",
+      "en": "Charging station",
+      "fuer": "Öffentliche Ladestelle. „Säule“ nur als Kurzform in engen Tabellenköpfen.",
+      "nicht_verwenden": [
+        "Ladestation",
+        "Ladepunkt (als Ort; Ladepunkt = einzelner Anschluss)",
+        "Charger"
+      ],
+      "begruendung": "„Ladesäule“ ist eindeutig und in Auto, Handy, Cockpit, Routenplaner und Website vorhanden.",
+      "belege": []
+    },
+    {
+      "id": "fahrtenbuch",
+      "de": "Fahrtenbuch",
+      "en": "Logbook",
+      "fuer": "Liste der Fahrten (Menü, Reiter und Seitenüberschrift gleich).",
+      "nicht_verwenden": [
+        "Trips",
+        "Fahrten & Laden (als Seitenname)"
+      ],
+      "begruendung": "GLOSSAR.md:32; Rundgang U-5 (Reiter „Fahrten“ → Seite „Fahrten & Laden“).",
+      "belege": [
+        "auto:docs/GLOSSAR.md:32",
+        "Rundgang U-5"
+      ]
+    },
+    {
+      "id": "steuerung",
+      "de": "Steuerung",
+      "en": "Controls",
+      "fuer": "Bereich zum Bedienen des Autos (Menü, Reiter und Seitenüberschrift gleich).",
+      "nicht_verwenden": [
+        "Befehle"
+      ],
+      "begruendung": "GLOSSAR.md:41; Rundgang U-5/U-13 (Menü „Steuerung“, Seite „Befehle“ – im Handy umgekehrt).",
+      "belege": [
+        "auto:docs/GLOSSAR.md:41",
+        "Rundgang U-5",
+        "Rundgang U-13"
+      ]
+    },
+    {
+      "id": "reichweite",
+      "de": "Reichweite (geschätzt) / Reichweite laut Auto",
+      "en": "Range (estimated) / Range (from car)",
+      "fuer": "Wie GLOSSAR.md:69–70. Herkunft steht klein dahinter.",
+      "nicht_verwenden": [
+        "Restreichweite",
+        "Range"
+      ],
+      "begruendung": "Bestehende Festlegung.",
+      "belege": [
+        "auto:docs/GLOSSAR.md:69",
+        "auto:docs/GLOSSAR.md:70"
+      ],
+      "offen": "Welche der beiden ist die große Hauptzahl in allen Teilen (Rundgang U-13: Auto zeigt groß 236 km, Cockpit 262 km)?"
+    },
+    {
+      "id": "reifendruck",
+      "de": "Reifendruck",
+      "en": "Tyre pressure",
+      "fuer": "Anzeige immer in bar mit einer Nachkommastelle („2,5 bar“), auch bei Sollwert-Eingaben.",
+      "nicht_verwenden": [
+        "kPa (in der Anzeige)",
+        "PSI (als Standard)"
+      ],
+      "begruendung": "Rundgang U-5/U-11: Auto PSI, Launcher bar, Handy und Cockpit kPa; am Türrahmen steht bar. Rohwerte in Schnittstellen bleiben kPa.",
+      "belege": [
+        "Rundgang U-5",
+        "Rundgang U-11"
+      ]
+    },
+    {
+      "id": "melden",
+      "de": "Problem oder Wunsch melden",
+      "en": "Report a problem or idea",
+      "fuer": "Ein Knopf in jeder App, der an dieselbe Stelle meldet.",
+      "nicht_verwenden": [
+        "Wunsch-Box",
+        "Feedback",
+        "Fehlerbericht senden (als Knopf)"
+      ],
+      "begruendung": "Rundgang V-8 (zwei Fehlerdienste, „Wunsch-Box“ nur auf der Website).",
+      "belege": [
+        "Rundgang V-8"
+      ]
+    }
+  ],
+  "produktnamen": [
+    {
+      "teil": "auto",
+      "name": "Panoptes",
+      "hinweis": "App im Auto."
+    },
+    {
+      "teil": "launcher",
+      "name": "Panoptes-Startbildschirm",
+      "hinweis": "Vorschlag statt „Launcher“ in sichtbaren Texten; offen."
+    },
+    {
+      "teil": "handy",
+      "name": "Panoptes-App",
+      "hinweis": "App am Handy; oben im Reiter nicht „Mein Auto“ auf jeder Seite (U-5)."
+    },
+    {
+      "teil": "cockpit",
+      "name": "EV-Cockpit",
+      "hinweis": "Nicht „Panoptes Cockpit“ (U-11: Kopfzeile und Fenstertitel uneinheitlich)."
+    },
+    {
+      "teil": "planer",
+      "name": "Routenplaner",
+      "hinweis": "Siehe planer.name."
+    },
+    {
+      "teil": "bruecke",
+      "name": "Brücke",
+      "hinweis": "Nur in Erklärtexten; Nutzer wählen „unterwegs nutzen“, nicht „Brücke“."
+    },
+    {
+      "teil": "ha",
+      "name": "Panoptes für Home Assistant",
+      "hinweis": "Name der Integration; Entitätsnamen deutsch über die Übersetzungsdatei (U-15)."
+    },
+    {
+      "teil": "community",
+      "name": "BYD-Community",
+      "hinweis": "Website byd.serveone.at."
+    }
+  ],
+  "format": {
+    "locale": "de-AT",
+    "zeitzone": "Europe/Vienna",
+    "regeln": [
+      "Zahlen, Geld, Prozent, Datum und Uhrzeit immer über den Formatierer der Plattform mit Locale de-AT (JS: Intl.NumberFormat/DateTimeFormat('de-AT'); Kotlin/Java: Locale.forLanguageTag(\"de-AT\"); Python: eigene Funktion gegen diese Prüfdaten). Nie toFixed() oder Locale.ROOT/Locale.US für Anzeigen.",
+      "Dezimalzeichen Komma. Tausendertrennung wie CLDR de-AT: geschütztes Leerzeichen bei Zahlen („1 234,5“), Punkt bei Geldbeträgen („€ 1.234,50“).",
+      "Einheit nach geschütztem Leerzeichen (U+00A0): „43,2 kWh“, „11 kW“, „236 km“, „21 °C“, „2,5 bar“, „15,5 kWh/100 km“, „80 %“.",
+      "Geld: „€ 61,43“ (Formatierer de-AT, immer zwei Nachkommastellen). Ungefähre Werte mit „ca.“ statt „~“.",
+      "Datum „08.12.2026“, Uhrzeit 24 h „16:12“, beides „08.12.2026, 16:12“, lang „8. Dezember 2026“. Dauer „1 h 25 min“.",
+      "Rohwerte (Schnittstellen, JSON) bleiben Zahlen mit Punkt und SI-Einheiten (kWh, kW, km, °C, kPa, ISO-8601 UTC). Formatiert wird nur in der Anzeige.",
+      "Nachkommastellen: Akku 0 (80 %), Energie 1 (43,2 kWh), Leistung 0 (150 kW), Reichweite 0 (236 km), Verbrauch 1, Temperatur 0 (Außen) bzw. 1 (Akku), Reifendruck 1, Geld 2."
+    ],
+    "pruefdaten": [
+      {
+        "art": "zahl",
+        "wert": 1234.5,
+        "nachkommastellen": 1,
+        "erwartet": "1 234,5"
+      },
+      {
+        "art": "zahl",
+        "wert": 0.5,
+        "nachkommastellen": 1,
+        "erwartet": "0,5"
+      },
+      {
+        "art": "zahl",
+        "wert": 12345,
+        "nachkommastellen": 0,
+        "erwartet": "12 345"
+      },
+      {
+        "art": "geld",
+        "wert": 61.43,
+        "waehrung": "EUR",
+        "erwartet": "€ 61,43"
+      },
+      {
+        "art": "geld",
+        "wert": 1234.5,
+        "waehrung": "EUR",
+        "erwartet": "€ 1.234,50"
+      },
+      {
+        "art": "prozent",
+        "wert": 80,
+        "nachkommastellen": 0,
+        "erwartet": "80 %"
+      },
+      {
+        "art": "einheit",
+        "wert": 43.2,
+        "nachkommastellen": 1,
+        "einheit": "kWh",
+        "erwartet": "43,2 kWh"
+      },
+      {
+        "art": "reifendruck",
+        "wert_kpa": 247,
+        "erwartet": "2,5 bar"
+      },
+      {
+        "art": "datum",
+        "wert": "2026-12-08T15:12:00Z",
+        "erwartet": "08.12.2026"
+      },
+      {
+        "art": "zeit",
+        "wert": "2026-12-08T15:12:00Z",
+        "erwartet": "16:12"
+      },
+      {
+        "art": "datum_zeit",
+        "wert": "2026-12-08T15:12:00Z",
+        "erwartet": "08.12.2026, 16:12"
+      },
+      {
+        "art": "datum_lang",
+        "wert": "2026-12-08T15:12:00Z",
+        "erwartet": "8. Dezember 2026"
+      },
+      {
+        "art": "dauer",
+        "wert_min": 85,
+        "erwartet": "1 h 25 min"
+      }
+    ],
+    "pruefdaten_hinweis": "Erzeugt mit Node 24 / ICU 77 (Intl, de-AT, Europe/Vienna). Leerzeichen in „erwartet“ sind U+00A0. Jeder Teil testet seinen Formatierer gegen diese Liste – wie bei der Faktor-Prüfdatei."
+  }
+}

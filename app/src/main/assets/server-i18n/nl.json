@@ -2234,7 +2234,7 @@
       },
       "positionSenden": {
         "title": "Positie voor routestart sturen",
-        "help": "Stuurt de laatste locatie van de auto als startpunt naar de laadplanner – alleen samen met „Status sturen”."
+        "help": "Stuurt de laatste locatie van de auto als startpunt naar de routeplanner – alleen samen met „Status sturen”."
       },
       "unterwegs": {
         "title": "Hulp onderweg",
@@ -2529,7 +2529,7 @@
         "launcher": "Launcher-stijl"
       },
       "befehleAnsicht": {
-        "title": "Opdrachtenweergave",
+        "title": "Bedieningsweergave",
         "help": "Op de pagina Bediening: Automatisch volgt de schermbreedte. Auto toont de auto, Tegels toont grote tegels.",
         "automatisch": "Automatisch",
         "auto": "Auto tonen",
@@ -2849,7 +2849,7 @@
     },
     "positionEinwilligung": {
       "title": "Positie voor de routestart sturen?",
-      "text": "Wat: de huidige locatie van de auto, alleen de laatste, geen geschiedenis. Waarheen: byd.serveone.at (laadplanner), alleen in je account. Hoe lang: hooguit 15 minuten, alleen in het geheugen, niet opgeslagen, niet gelogd. Waarvoor: startpunt bij het plannen. Uitschakelen wist hem meteen op de server."
+      "text": "Wat: de huidige locatie van de auto, alleen de laatste, geen geschiedenis. Waarheen: byd.serveone.at (routeplanner), alleen in je account. Hoe lang: hooguit 15 minuten, alleen in het geheugen, niet opgeslagen, niet gelogd. Waarvoor: startpunt bij het plannen. Uitschakelen wist hem meteen op de server."
     },
     "navi": {
       "anfrage_gross": "Verzoek is leeg of te groot",
@@ -2867,7 +2867,7 @@
     },
     "vorliebenEinwilligung": {
       "title": "Laadvoorkeuren naar de routeplanner sturen?",
-      "text": "Wat: je laadpassen (alleen welke, geen laadsessies), voorkeurs- en vermeden netwerken, omweg, ‘alleen open’, minimaal vermogen, stekkers, laadniveau bij aankomst, ‘laden tot’, planningswijze. Geen positie. Waarheen: byd.serveone.at (laadplanner), alleen in je account. Hoe lang: tot 24 uur in het werkgeheugen, nooit op schijf, niet gelogd. Waarvoor: /ev/ in de browser plant met de voorkeuren uit je auto. Uitzetten wist ze meteen op de server."
+      "text": "Wat: je laadpassen (alleen welke, geen laadsessies), voorkeurs- en vermeden netwerken, omweg, ‘alleen open’, minimaal vermogen, stekkers, laadniveau bij aankomst, ‘laden tot’, planningswijze. Geen positie. Waarheen: byd.serveone.at (routeplanner), alleen in je account. Hoe lang: tot 24 uur in het werkgeheugen, nooit op schijf, niet gelogd. Waarvoor: /ev/ in de browser plant met de voorkeuren uit je auto. Uitzetten wist ze meteen op de server."
     },
     "faktorEinwilligung": {
       "title": "Verbruiksfactor naar de routeplanner sturen?",

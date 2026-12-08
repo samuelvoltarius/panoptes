@@ -209,6 +209,12 @@ def freigestellt(b, a):
     return erg
 
 
+def gemeinsame_modelle():
+    p = os.path.join(WURZEL, "panoptes-launcher", "src", "main", "assets", "gemeinsam", "fahrzeuge.json")
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)["modelle"]
+
+
 def katalog(manifest):
     modelle, fotos, alias = {}, {}, {}
     for m in auswahl(manifest):
@@ -221,6 +227,15 @@ def katalog(manifest):
                           "quelle": f.get("sourceUrl"), "namensnennung": foto_nennung(f)}
         for a in m.get("aliases", []):
             alias[norm(a)] = m["id"]
+    # Rundgang 08.12. (V-3): dazu die Namen aus der gemeinsamen Fahrzeugliste (fahrzeuge.json: name, aliase), nur für
+    # Modelle mit Bild; eine Manifest-Zuordnung wird nie überschrieben, die Modell-Kennung selbst braucht keinen Alias.
+    for m in gemeinsame_modelle():
+        if m["id"] not in modelle and m["id"] not in fotos:
+            continue
+        for a in [m.get("name")] + [x.get("name") for x in m.get("aliase", [])]:
+            n = norm(a)
+            if n and n != norm(m["id"]) and n not in alias:
+                alias[n] = m["id"]
     return {"quelle": "app/src/main/assets/web/shared/models/manifest.json", "manifestVersion": manifest.get("version"),
             "regel": "top == true und verfuegbar != false; sonst photo", "modelle": modelle, "fotos": fotos,
             "alias": alias, "bitteUrl": manifest.get("modellBitteUrl")}

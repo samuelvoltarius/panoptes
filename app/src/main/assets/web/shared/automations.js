@@ -712,14 +712,36 @@ BYD.automations = {
             ? '<div class="wd-zeile"><b class="wd-wort">' + escapeHtml(wort) + '</b><span class="wd-text">' + html + '</span></div>'
             : '';
         const wdText = zeile(BYD.i18n.t('automation.wd_wenn'), teil(wenn)) + zeile(BYD.i18n.t('automation.wd_dann'), teil(dann));
-        const lesbar = kopf + wdText;
+        // Rundgang U-13 (08.12.2026): die Regel als ganzer Satz (shared/regel-satz.js); ohne Satz wie bisher Wenn/Dann.
+        const satz = this.regelSatz(automation);
+        const lesbar = kopf + (satz ? '<div class="wd-satz">' + satz + '</div>' : wdText);
         // U-13: die technische Schreibweise (a=b) nur im Aufklapper
         this._rohModus = true;
         let roh = '';
         try { roh = zeile(BYD.i18n.t('automation.wd_wenn'), teil(wenn)) + zeile(BYD.i18n.t('automation.wd_dann'), teil(dann)); }
         finally { this._rohModus = false; }
-        if (!roh || roh === wdText) return lesbar;
+        if (!roh || (roh === wdText && !satz)) return lesbar;
         return lesbar + '<details class="wd-roh"><summary>' + escapeHtml(BYD.i18n.t('automation.wd_erweitert')) + '</summary>' + roh + '</details>';
+    },
+
+    // Rundgang U-13 (08.12.2026): Satz aus regel-satz.js. Vorlagen aus web/i18n (automation.satz_*), sonst Deutsch;
+    // Werte als Klartext aus dem Schema; Arten ohne Vorlage in der bisherigen lesbaren Form.
+    regelSatz(automation) {
+        if (!window.PanoptesRegelSatz) return '';
+        var self = this;
+        return PanoptesRegelSatz.satz(automation, this.schemaSections(), {
+            t: function (key, de, vars) {
+                var v = BYD.i18n.t(key, vars);
+                if (v != null && v !== key) return v;
+                return String(de).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+            },
+            wert: function (spec, roh) {
+                var opt = spec && spec.options ? spec.options.find(function (o) { return o.id === roh; }) : null;
+                if (opt && opt.label != null) return self.optionLabel(opt);
+                return roh == null ? '' : String(roh);
+            },
+            ersatz: function (eintrag, optionen) { return self.describeActionEntry(eintrag, optionen); }
+        });
     },
 
     buildAutomationText(automation, nur) {

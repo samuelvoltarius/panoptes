@@ -7,10 +7,10 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Verbrauchsfaktor – verbindliche Rechenweise aus dem gemeinsamen Modul panoptes-karte 1.1.0
+ * Verbrauchsfaktor – verbindliche Rechenweise aus dem gemeinsamen Modul panoptes-karte 1.1.1
  * (verhaeltnis, faktorAus, faktorMeldung; Koordination 21.10.2026). Rechnet nur im Auto; zum
  * Planer geht ausschließlich der fertige Faktor, nie einzelne Fahrten.
- * Prüfdaten: /tiles/lib/panoptes-karte-1.1.0.pruefdaten.json (Testressource mit sha256).
+ * Prüfdaten: /tiles/lib/panoptes-karte-1.1.1.pruefdaten.json (Testressource mit sha256; gleiche Datei in Planer und Cockpit).
  */
 public final class Faktor {
 

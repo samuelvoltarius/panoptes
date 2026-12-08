@@ -48,8 +48,8 @@
   "v": "pn13"
  },
  "app-shell.js": {
-  "sha256": "9916315590a78423b822a49a66f72c83e60fbabc4778e51eea86c30c8df8e04b",
-  "v": "pn49"
+  "sha256": "abdc94e5feced0d616f2cb8fb0d5300709528e76425a1cc32e7b1c505d80dd04",
+  "v": "pn50"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
@@ -80,12 +80,12 @@
   "v": "1"
  },
  "automations.css": {
-  "sha256": "ed7bedfd3a214fa1222ff75309bf8a98416ff6a3f2ce61ea914782542582c2c0",
-  "v": "av55"
+  "sha256": "1e6f3a6b4f2b8df5d31c47416a8b11114fb5f1d7c2561dafe13451e6e139f68e",
+  "v": "av56"
  },
  "automations.js": {
-  "sha256": "4e1e1f09555d821bea48eb023455e35e84b44f03939e869c3115b75dc829f8ca",
-  "v": "av78"
+  "sha256": "ba074c99f5409286b99dbe9c19ad417202366cb4d33a1a8dc74ebc9929cab11c",
+  "v": "av79"
  },
  "backup-flow.js": {
   "sha256": "21c989a37d2833e450fe89fec5079600428a5b999b09ba461eb8bbe56b8005c5",
@@ -168,8 +168,8 @@
   "v": "3"
  },
  "einrichtung-web.js": {
-  "sha256": "e5deddec511854b8fdf3164b11ae7e7511b0e5e538def33f5b29b3adc3c1dab6",
-  "v": "14"
+  "sha256": "dfbe21910f40956b351b51d8799949a43e18f3d8947dd562b58081ddebbe3545",
+  "v": "15"
  },
  "einstellungen.js": {
   "sha256": "00e44093af8c28f38c2c56ff622a652902e0d15d3412c486994d03b02c57f5ce",
@@ -339,6 +339,10 @@
   "sha256": "ee612eec10dd78bfd094ae758cf15ae9a651d597fe83b27d8a8071c380e66a86",
   "v": "budget20"
  },
+ "regel-satz.js": {
+  "sha256": "c2f2132f148edfdd772898e55ef4b9b0ba59ae165e7504215d1712c57f885b83",
+  "v": "1"
+ },
  "reinigung.js": {
   "sha256": "27439a86a9ac32b34297134ff4c21997d1bc2e394c89d7ef6ad10fc548ff1d4b",
   "v": "1"
@@ -488,12 +492,12 @@
   "v": "3"
  },
  "vehicle-control.css": {
-  "sha256": "ddd1c16ce704813ad40716cff9181b2855e548e7d09175b4bfc08eef0717d049",
-  "v": "51"
+  "sha256": "875b022bca587091a7081e467ddf5494e28819ca2c19942118d721e30080583d",
+  "v": "52"
  },
  "vehicle-control.js": {
-  "sha256": "f4ebc44001f50d5d4698019c764954f283e8bfd086777953947beb744d245dab",
-  "v": "vclite43"
+  "sha256": "94a11fd3412e24eb7e28b2f8874308e7197baf6535675a022e8f3754fce33c0b",
+  "v": "vclite45"
  },
  "waechter-radar.js": {
   "sha256": "01d6dbeef2cfd59a2195f5ec4cb4fb279c40b7058717498141564d58b7bb6ab3",

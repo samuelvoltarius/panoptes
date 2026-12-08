@@ -309,11 +309,15 @@ var VC = {
                 return;
             }
             var nennung = '';
+            var platzhalter = false;
+            // „&pv=2“: Antworten von vor U-7 (ohne Kopfzeile X-Panoptes-Platzhalter) nicht aus dem WebView-Cache nehmen
             fetch('/api/models/art?id=' + encodeURIComponent(id || '') +
-                    (farbe ? '&farbe=' + encodeURIComponent(farbe) : ''))
+                    (farbe ? '&farbe=' + encodeURIComponent(farbe) : '') + '&pv=2')
                 .then(function(resp) {
                     if (!resp.ok) throw new Error('art ' + resp.status);
                     try { nennung = decodeURIComponent(resp.headers.get('X-Panoptes-Namensnennung') || ''); } catch (e) { nennung = ''; }
+                    // Rundgang U-7 (08.12.2026): nur das Ersatzbild (Umriss mit „?“) → kleine Karte statt Bild
+                    try { platzhalter = resp.headers.get('X-Panoptes-Platzhalter') === '1'; } catch (e) { platzhalter = false; }
                     return resp.blob();
                 })
                 .then(function(blob) {
@@ -322,6 +326,7 @@ var VC = {
                     img.src = img._artUrl;
                     img.setAttribute('data-art-id', key);
                     hero.classList.add('has-art');
+                    VC.zeigeOhneBild(platzhalter);
                     if (nennungEl) {
                         nennungEl.textContent = nennung;
                         nennungEl.style.display = nennung ? '' : 'none';
@@ -343,10 +348,90 @@ var VC = {
             // nach Umschaltern (Auto zeigen/Kacheln, Reifen-Panel) neu prüfen, wenn das Layout steht
             document.addEventListener('click', function() { setTimeout(function() { VC.placeLiteNennung(); }, 350); }, true);
         }
-        apply('', '');
+        // Rundgang U-7 (08.12.2026): nicht mehr sofort das Ersatzbild holen (zeigte kurz den großen Umriss mit „?“);
+        // ohne gespeicherte Wahl liefert artIdFromSelected('') und die Karte „Noch kein Fahrzeugbild“ erscheint.
+        VC._liteArtApply = apply;
+        this.initOhneBild();
         this._fetchSelected(function(selected) {
             apply(VC.artIdFromSelected(selected), selected && selected.color ? selected.color : '');
         });
+    },
+
+    /**
+     * Rundgang U-7 (08.12.2026): Karte „Noch kein Fahrzeugbild“ zeigen oder verbergen. Ohne Bild bleibt die Bedienung
+     * frei sichtbar; die Karte bietet die Modellwahl direkt an (im einfachen Modus ist die 3D-Modellwahl versteckt).
+     */
+    zeigeOhneBild: function(ohne) {
+        var hero = document.getElementById('vcLiteHero');
+        var leer = document.getElementById('vcLiteLeer');
+        if (!hero || !leer) return;
+        if (ohne) {
+            hero.classList.add('ohne-bild');
+            hero.setAttribute('aria-hidden', 'false');
+            leer.style.display = '';
+            var nennung = document.getElementById('vcLiteHeroNennung');
+            if (nennung) nennung.style.display = 'none';
+        } else {
+            hero.classList.remove('ohne-bild');
+            hero.setAttribute('aria-hidden', 'true');
+            leer.style.display = 'none';
+            var liste = document.getElementById('vcLiteModellListe');
+            if (liste) liste.style.display = 'none';
+        }
+    },
+
+    initOhneBild: function() {
+        var self = this;
+        var knopf = document.getElementById('vcLiteModellKnopf');
+        var liste = document.getElementById('vcLiteModellListe');
+        if (!knopf || !liste || knopf._vcBound) return;
+        knopf._vcBound = true;
+        knopf.addEventListener('click', function() {
+            var auf = liste.style.display === 'none';
+            liste.style.display = auf ? '' : 'none';
+            knopf.setAttribute('aria-expanded', auf ? 'true' : 'false');
+            if (!auf) return;
+            if (self.manifest && self.manifest.models) { self._fuelleModellListe(); return; }
+            self.ModelStore.loadManifest(function(m) {
+                if (m && m.models) self.manifest = m;
+                self._fuelleModellListe();
+            });
+        });
+    },
+
+    _fuelleModellListe: function() {
+        var self = this;
+        var liste = document.getElementById('vcLiteModellListe');
+        if (!liste) return;
+        liste.innerHTML = '';
+        var models = (this.manifest && this.manifest.models) || [];
+        var n = 0;
+        for (var i = 0; i < models.length; i++) {
+            var m = models[i];
+            if (!m || !m.id || m.verfuegbar === false) continue;
+            n++;
+            (function(id, name) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'option');
+                b.textContent = name;
+                b.addEventListener('click', function() {
+                    self._saveSelected({ modelId: id });
+                    liste.style.display = 'none';
+                    var hero = document.getElementById('vcLiteHero');
+                    var img = document.getElementById('vcLiteHeroImg');
+                    if (hero) hero.classList.remove('has-art');
+                    if (img) img.removeAttribute('data-art-id');
+                    if (VC._liteArtApply) VC._liteArtApply(id, '');
+                });
+                liste.appendChild(b);
+            })(m.id, BYD.i18n.modelName(m.id, m.name));
+        }
+        if (!n) {
+            var p = document.createElement('p');
+            p.textContent = this.translatedText('vehicle.modell_liste_fehlt', 'Die Modellliste ist gerade nicht erreichbar. Versuch es später nochmal.');
+            liste.appendChild(p);
+        }
     },
 
     /**

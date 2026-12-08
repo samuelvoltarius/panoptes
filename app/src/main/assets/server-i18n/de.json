@@ -107,7 +107,7 @@
     "logs_unknown_daemon": "Diesen Dienst gibt es nicht. Probier: {0}",
     "update_progress_unreadable": "Die Fortschrittsdatei lässt sich nicht lesen",
     "vehicle_data_unavailable": "Gerade keine Fahrzeugdaten",
-    "vehicle_trunk_unlock_failed": "Der Kofferraum blieb zu: Entriegeln hat nicht geklappt. Vielleicht ist das Auto noch verschlossen.",
+    "vehicle_trunk_unlock_failed": "Der Kofferraum blieb zu: Aufsperren hat nicht geklappt. Vielleicht ist das Auto noch zugesperrt.",
     "vehicle_window_target_requires_area": "Für einen Zielwert in Prozent wähle ein bestimmtes Fenster (1-6)",
     "vehicle_unknown_action_with_action": "Diese Aktion kenne ich nicht: {0}",
     "vehicle_drl_set_failed": "Das Tagfahrlicht ließ sich nicht umstellen",
@@ -1226,10 +1226,10 @@
     "aktion_ratenlimit": "Zu oft hintereinander. Bitte in ein paar Minuten noch einmal."
   },
   "automation": {
-    "lock": "Auto verriegeln",
-    "lock_description": "Verriegelt alle Türen.",
-    "unlock": "Auto entriegeln",
-    "unlock_description": "Entriegelt alle Türen.",
+    "lock": "Auto zusperren",
+    "lock_description": "Sperrt alle Türen zu.",
+    "unlock": "Auto aufsperren",
+    "unlock_description": "Sperrt alle Türen auf.",
     "flash": "Lichter blinken lassen",
     "flash_description": "Lässt die Lichter des Autos blinken.",
     "find_car": "Wo ist mein Auto?",
@@ -1343,12 +1343,12 @@
     "drive_mode_condition_description": "Der aktuelle Fahrmodus (Normal / ECO / Sport / Schnee). Manche Modelle melden nur ECO und Sport.",
     "powertrain_mode": "Antriebsart",
     "powertrain_mode_condition_description": "Ob das Auto elektrisch (EV) oder als Hybrid (HEV) fährt. Das melden nur Hybride mit Verbrenner.",
-    "lock_state": "Türverriegelung",
-    "lock_condition_description": "Ob das Auto verriegelt oder entriegelt ist. Wird im Auto abgelesen, notfalls über die Cloud. Am zuverlässigsten beim Parken.",
-    "locked": "Verriegelt",
-    "unlocked": "Entriegelt",
-    "unlock_source": "Entriegelt mit",
-    "unlock_source_description": "Womit das Auto zuletzt entriegelt wurde.",
+    "lock_state": "Schloss",
+    "lock_condition_description": "Ob das Auto zugesperrt oder aufgesperrt ist. Wird im Auto abgelesen, notfalls über die Cloud. Am zuverlässigsten beim Parken.",
+    "locked": "Zugesperrt",
+    "unlocked": "Aufgesperrt",
+    "unlock_source": "Aufgesperrt mit",
+    "unlock_source_description": "Womit das Auto zuletzt aufgesperrt wurde.",
     "unlock_source_fob": "Taste am Schlüssel",
     "easy_entry": "Einstiegshilfe",
     "easy_entry_description": "Ob der Fahrersitz für den Einstieg stillsteht, sich bewegt oder fertig bewegt hat.",
@@ -2228,7 +2228,7 @@
       },
       "positionSenden": {
         "title": "Position für den Routenstart senden",
-        "help": "Schickt den letzten Standort des Autos als Startpunkt an den Ladeplaner – nur zusammen mit „Zustand senden“."
+        "help": "Schickt den letzten Standort des Autos als Startpunkt an den Routenplaner – nur zusammen mit „Zustand senden“."
       },
       "unterwegs": {
         "title": "Unterwegs-Hilfe",
@@ -2523,7 +2523,7 @@
         "launcher": "Launcher-Stil"
       },
       "befehleAnsicht": {
-        "title": "Befehle-Ansicht",
+        "title": "Ansicht Steuerung",
         "help": "Auf der Seite Steuerung: Automatisch richtet sich nach der Bildschirmbreite. Auto zeigt das Auto, Kacheln zeigt große Kacheln.",
         "automatisch": "Automatisch",
         "auto": "Auto zeigen",
@@ -2843,7 +2843,7 @@
     },
     "positionEinwilligung": {
       "title": "Position für den Routenstart senden?",
-      "text": "Was: der aktuelle Standort des Autos, nur der letzte, kein Verlauf. Wohin: byd.serveone.at (Ladeplaner), nur in dein Konto. Wie lange: höchstens 15 Minuten, nur im Arbeitsspeicher, nicht gespeichert, nicht protokolliert. Wofür: Startpunkt beim Routenplanen. Ausschalten löscht ihn sofort am Server."
+      "text": "Was: der aktuelle Standort des Autos, nur der letzte, kein Verlauf. Wohin: byd.serveone.at (Routenplaner), nur in dein Konto. Wie lange: höchstens 15 Minuten, nur im Arbeitsspeicher, nicht gespeichert, nicht protokolliert. Wofür: Startpunkt beim Routenplanen. Ausschalten löscht ihn sofort am Server."
     },
     "navi": {
       "anfrage_gross": "Anfrage leer oder zu groß",
@@ -2861,7 +2861,7 @@
     },
     "vorliebenEinwilligung": {
       "title": "Lade-Vorlieben an den Routenplaner senden?",
-      "text": "Was: deine Ladekarten (nur welche, keine Ladevorgänge), bevorzugte und gemiedene Ladenetze, Umweg, „nur geöffnet“, Mindestleistung, Stecker, Akku bei Ankunft, „Laden bis“, Planungsart. Keine Position. Wohin: byd.serveone.at (Ladeplaner), nur in dein Konto. Wie lange: bis zu 24 Stunden im Arbeitsspeicher, nie auf Platte, nicht protokolliert. Wofür: /ev/ im Browser plant mit den Vorlieben aus deinem Auto. Ausschalten löscht sie sofort am Server."
+      "text": "Was: deine Ladekarten (nur welche, keine Ladevorgänge), bevorzugte und gemiedene Ladenetze, Umweg, „nur geöffnet“, Mindestleistung, Stecker, Akku bei Ankunft, „Laden bis“, Planungsart. Keine Position. Wohin: byd.serveone.at (Routenplaner), nur in dein Konto. Wie lange: bis zu 24 Stunden im Arbeitsspeicher, nie auf Platte, nicht protokolliert. Wofür: /ev/ im Browser plant mit den Vorlieben aus deinem Auto. Ausschalten löscht sie sofort am Server."
     },
     "faktorEinwilligung": {
       "title": "Verbrauchsfaktor an den Routenplaner senden?",

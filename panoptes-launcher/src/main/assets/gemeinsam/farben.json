@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "stand": "2026-12-08",
+  "name": "Panoptes-Look (Ozean, Aqua, Limette)",
+  "entscheidung": "Alle Teile nehmen die Farben aus der Auto-Weboberfläche (design-tokens.css, freigegeben 20.10.2026). Diese Palette nutzen heute schon Auto-Web, Launcher (DUNKEL/HELL), Routenplaner und die Hauptseite des EV-Cockpits – vier von sieben Oberflächen. Umstellen müssen Handy (Türkis #35D0E6), Website und Brücke (Blau #38BDF8, Grün #22C55E) sowie die native Android-Oberfläche im Auto (Teal #007A62).",
+  "quelle": "auto:app/src/main/assets/web/shared/design-tokens.css:19-58 (dunkel), :125-164 (hell)",
+  "rollen": {
+    "hauptaktion": "Wichtigster Knopf einer Seite, Energie, Erfolg. Nie für Warnungen.",
+    "info": "Links, Hinweise, Auswahl, zweite Aktion.",
+    "warnung": "Etwas braucht bald Aufmerksamkeit (Reifen prüfen, Akku knapp).",
+    "fehler": "Etwas ist schiefgegangen oder gefährlich (offen bei zugesperrt, Verbindung weg).",
+    "erfolg": "Bestätigung (zugesperrt, Kopplung erfolgreich)."
+  },
+  "themen": {
+    "dunkel": {
+      "hintergrund": "#071A2B",
+      "flaeche": "#0A2238",
+      "flaeche_hoch": "#133248",
+      "linie": "#1F4256",
+      "text": "#EAF6F8",
+      "text_leise": "#A9C7CE",
+      "text_gedaempft": "#6E8E97",
+      "hauptaktion": "#B5F23D",
+      "auf_hauptaktion": "#1D2A00",
+      "info": "#5FD6E6",
+      "auf_info": "#002A33",
+      "warnung": "#FFC266",
+      "fehler": "#FF8A6B",
+      "erfolg": "#B5F23D",
+      "akzent_tief": "#0B5C66"
+    },
+    "hell": {
+      "hintergrund": "#EEF6F8",
+      "flaeche": "#F6FBFC",
+      "flaeche_hoch": "#E0EDF1",
+      "linie": "#BCD3DA",
+      "text": "#0A2238",
+      "text_leise": "#3A5862",
+      "text_gedaempft": "#5F7C86",
+      "hauptaktion": "#4E7F00",
+      "auf_hauptaktion": "#FFFFFF",
+      "info": "#00758A",
+      "auf_info": "#FFFFFF",
+      "warnung": "#9A5B00",
+      "fehler": "#B3361B",
+      "erfolg": "#3F7A00",
+      "akzent_tief": "#C9F5FB"
+    }
+  },
+  "kontrast_pruefung": {
+    "regel": "WCAG 2.1: Text auf Hintergrund und Fläche mindestens 4,5:1; Warn-, Fehler- und Erfolgsfarbe als Text auf Fläche mindestens 4,5:1; text_gedaempft nur für Nebensachen, mindestens 3:1.",
+    "paare": [
+      ["text", "hintergrund", 4.5], ["text", "flaeche", 4.5], ["text_leise", "flaeche", 4.5],
+      ["auf_hauptaktion", "hauptaktion", 4.5], ["auf_info", "info", 4.5],
+      ["warnung", "flaeche", 4.5], ["fehler", "flaeche", 4.5], ["erfolg", "flaeche", 4.5],
+      ["text_gedaempft", "flaeche", 3.0]
+    ]
+  },
+  "schrift": {
+    "ueberschriften_zahlen": "Sora",
+    "text": "Manrope",
+    "lizenz": "SIL Open Font License 1.1 (liegt in der Auto-App unter assets/web/shared/fonts/)",
+    "mindestgroessen_px": {"werte": 16, "beschriftung": 14, "tippflaeche": 48},
+    "mindestgroessen_quelle": "Rundgang U-6, U-13"
+  },
+  "abweichungen_heute": [
+    {"teil": "handy", "wert": "primary #35D0E6 (dunkel und hell), Hintergrund #060B14 / #DCE7F2", "beleg": "handy:shared/src/commonMain/kotlin/at/greenchili/panoptes/handy/ui/PanoptesFarben.kt:9-47, webapp/stil.css:13-40"},
+    {"teil": "community", "wert": "--accent #38BDF8, --accent-2 #22C55E, Hintergrund #0A0E14", "beleg": "community:public/assets/byd-design.css:25-36 (dunkel), :61-72 (hell)"},
+    {"teil": "bruecke", "wert": "--blue #38BDF8, --grn #28D17C", "beleg": "bruecke:server/seite/community.html:11-16"},
+    {"teil": "auto", "wert": "Native Android-Oberfläche (Einrichtung): primary #007A62 / #5DDBB6", "beleg": "auto:app/src/main/res/values/colors_m3.xml:11-62, values-night/colors_m3.xml:11-64"},
+    {"teil": "cockpit", "wert": "Zweite Palette aus der Website im selben Programm (--blue #38BDF8, --lime #22C55E)", "beleg": "cockpit:v1.25.1:evcockpit.py:3228-3229"},
+    {"teil": "launcher", "wert": "Signalfarben aus dem Handy (#35D0E6, #FFB454, #5EE3A1) neben der Panoptes-Palette", "beleg": "auto:panoptes-launcher/.../Gestaltung.kt:175-179"},
+    {"teil": "ha", "wert": "keine eigenen Farben (Home Assistant bestimmt)", "beleg": null}
+  ]
+}

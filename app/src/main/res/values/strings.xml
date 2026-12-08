@@ -514,7 +514,11 @@
     <string name="panoptes_startet_hinweis">This page loads by itself as soon as Panoptes is ready.</string>
     <string name="panoptes_fremd_app">Another BYD tool app seems to be running (%1$s). Two such apps get in each other’s way, above all at the camera. Close or disable it, then Panoptes starts.</string>
     <string name="panoptes_startet_zu_lange">Panoptes is not responding yet.</string>
-    <string name="webview_start_camera_daemon">Start the camera service on the Services screen to open this page.</string>
+    <string name="webview_start_camera_daemon">Tap “Start service”. The page then opens by itself.</string>
+    <string name="webview_dienst_starten">Start service</string>
+    <string name="webview_dienst_bewusst_aus">You switched the camera service off yourself. It only starts when you tap.</string>
+    <string name="webview_dienst_update">Panoptes is updating right now. Please wait a moment.</string>
+    <string name="webview_dienst_startet">Service is starting …</string>
 
     <!-- dialog_roi_drawing -->
 

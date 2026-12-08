@@ -6,7 +6,7 @@
     <title data-i18n="app.performance_title">Gerätezustand – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn49"></script>
+    <script src="../shared/app-shell.js?v=pn50"></script>
     <!--
       Bottom-tab manifest — performance dashboard splits into 4 tabs
       so the long single-scroll page stops being a wall of charts:
@@ -806,15 +806,11 @@
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="performance.page_title">Gerätezustand</h1>
+                <!-- Rundgang U-6 08.12.2026: Titel steht in der Kopfzeile oben (app-shell.js), keine zweite Überschrift, keine Uhr -->
                 <div class="header-actions">
                     <div class="monitoring-status compact-status-pill">
                         <span class="monitoring-dot compact-status-pill__dot" id="monitoringDot"></span>
                         <span id="monitoringText" data-i18n="performance.monitoring">Messung</span>
-                    </div>
-                    <div class="header-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <span id="currentTime">--:--</span>
                     </div>
                 </div>
             </header>

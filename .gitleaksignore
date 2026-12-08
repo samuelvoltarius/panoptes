@@ -1,4 +1,1 @@
 # Geprüfte Fehlalarme: Konfig-Schlüsselnamen, Testwerte, öffentlicher ABRP-App-Schlüssel des Ursprungsprojekts.
-# 0.1.43.37: Test-Attrappen in LogTokenMusterTest (Muster-Token und JWT mit Text "signature-wird-geschwaerzt"), prüfen das Schwärzen im Log.
-app/src/test/java/at/greenchili/surfmate/logging/LogTokenMusterTest.java:generic-api-key:89
-app/src/test/java/at/greenchili/surfmate/logging/LogTokenMusterTest.java:jwt:90

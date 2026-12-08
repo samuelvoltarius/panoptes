@@ -461,6 +461,10 @@ class WebViewFragment : Fragment() {
     }
     private var errorOverlay: View? = null
     private var btnRetry: MaterialButton? = null
+    // Rundgang U-13 (08.12.2026): „Dienst starten“ direkt in der Meldung „Kameradienst ist aus“
+    private var btnDienstStarten: MaterialButton? = null
+    private var dienstHinweis: android.widget.TextView? = null
+    private var dienstStartetGerade = false
     // 0.1.15.1: Ansicht „Panoptes startet …“ (Webserver antwortet noch nicht), siehe StartWarten
     private var startOverlay: View? = null
     private var startTitel: android.widget.TextView? = null
@@ -574,6 +578,9 @@ class WebViewFragment : Fragment() {
         errorOverlay = view.findViewById(R.id.errorOverlay)
         btnRetry = view.findViewById(R.id.btnRetry)
         btnRetry?.setOnClickListener { retryLoad() }
+        btnDienstStarten = view.findViewById(R.id.btnDienstStarten)
+        dienstHinweis = view.findViewById(R.id.dienstHinweis)
+        btnDienstStarten?.setOnClickListener { dienstStarten() }
         startOverlay = view.findViewById(R.id.startOverlay)
         startTitel = view.findViewById(R.id.startTitel)
         startHinweis = view.findViewById(R.id.startHinweis)
@@ -2422,6 +2429,64 @@ class WebViewFragment : Fragment() {
         loadingOverlay?.visibility = View.GONE
         errorOverlay?.visibility = View.VISIBLE
         webView?.visibility = View.INVISIBLE
+        dienstKnopfZeigen()
+    }
+
+    /** Rundgang U-13 (08.12.2026): Zustand des Knopfs „Dienst starten“ (Regeln in [at.greenchili.surfmate.ui.daemon.DienstStartKnopf]). */
+    private fun dienstKnopfAnzeige(): at.greenchili.surfmate.ui.daemon.DienstStartKnopf.Anzeige {
+        val typ = at.greenchili.surfmate.ui.model.DaemonType.CAMERA_DAEMON
+        // Stopp-Marke wie DaemonStartupManager.nutzerGestoppt: erste Zeile, unlesbar = leer
+        val marke = try {
+            val f = java.io.File(typ.sentinelPath)
+            if (!f.exists()) null else try { f.bufferedReader().use { it.readLine() } ?: "" } catch (_: Throwable) { "" }
+        } catch (_: Throwable) {
+            null
+        }
+        return at.greenchili.surfmate.ui.daemon.DienstStartKnopf.anzeige(
+            hardResetFrei = at.greenchili.surfmate.updater.HardResetTor.frei(android.os.SystemClock.elapsedRealtime()),
+            stoppMarke = marke,
+            imSpeicherGestoppt = typ in at.greenchili.surfmate.ui.daemon.DaemonStartupManager.userStoppedDaemons,
+            startetGerade = dienstStartetGerade
+        )
+    }
+
+    private fun dienstKnopfZeigen() {
+        val knopf = btnDienstStarten ?: return
+        val a = dienstKnopfAnzeige()
+        knopf.isEnabled = at.greenchili.surfmate.ui.daemon.DienstStartKnopf.tippbar(a)
+        knopf.setText(if (a == at.greenchili.surfmate.ui.daemon.DienstStartKnopf.Anzeige.STARTET)
+            R.string.webview_dienst_startet else R.string.webview_dienst_starten)
+        val hinweis = when (a) {
+            at.greenchili.surfmate.ui.daemon.DienstStartKnopf.Anzeige.BEWUSST_AUS -> R.string.webview_dienst_bewusst_aus
+            at.greenchili.surfmate.ui.daemon.DienstStartKnopf.Anzeige.UPDATE_LAEUFT -> R.string.webview_dienst_update
+            else -> 0
+        }
+        dienstHinweis?.let { tv ->
+            if (hinweis == 0) tv.visibility = View.GONE else { tv.setText(hinweis); tv.visibility = View.VISIBLE }
+        }
+    }
+
+    /**
+     * Rundgang U-13 (08.12.2026): Kein eigener Startweg – derselbe Nutzer-Start wie die Seite „Dienste“
+     * (räumt die Stopp-Marke, dann CameraDaemonController.start). Danach wartet die Startansicht auf :8180 und lädt neu.
+     */
+    private fun dienstStarten() {
+        val a = dienstKnopfAnzeige()
+        if (!at.greenchili.surfmate.ui.daemon.DienstStartKnopf.tippbar(a)) { dienstKnopfZeigen(); return }
+        val act = activity ?: return
+        val vm = try {
+            androidx.lifecycle.ViewModelProvider(act)[at.greenchili.surfmate.ui.viewmodel.DaemonsViewModel::class.java]
+        } catch (_: Throwable) {
+            null
+        } ?: return
+        dienstStartetGerade = true
+        dienstKnopfZeigen()
+        at.greenchili.surfmate.logging.LauncherEreignisse.merken("DIENST_START_WEB", "quelle=meldung_kameradienst_aus")
+        vm.startDaemon(at.greenchili.surfmate.ui.model.DaemonType.CAMERA_DAEMON, userInitiated = true)
+        startHandler.postDelayed({
+            dienstStartetGerade = false
+            if (view != null) zeigeStart()
+        }, 1_500L)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

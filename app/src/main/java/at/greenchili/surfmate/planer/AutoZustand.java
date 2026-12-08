@@ -105,6 +105,59 @@ public final class AutoZustand {
         default void merkeVorliebenGesendet(boolean v) { }
         /** Planer-Profilname (Stammdaten „fahrzeug“, Vertrag 9; Teil der Einwilligung „Zustand senden“) oder null. */
         default String fahrzeug() { return null; }
+        /** Rundgang 08.12. (V-3): Modell-/Varianten-Kennung und Akkugröße mit Herkunft, oder null. */
+        default Fahrzeug fahrzeugDaten() { return null; }
+    }
+
+    /**
+     * Rundgang 08.12. (V-3): Stammdaten nach der gemeinsamen Fahrzeugliste – nur Kennungen ({@code modell_id},
+     * {@code variante} = Varianten-Kennung), nie Anzeigenamen; {@code akku_kwh} mit {@code akku_quelle} „auto“ (aus der
+     * SoH-Schätzung) bzw. „katalog“ (Herstellerangabe der Variante). Der Planer nimmt die Felder an (Vertrag auto-zustand).
+     */
+    public static final class Fahrzeug {
+        public final String modellId, variante, akkuQuelle;
+        public final double akkuKwh;
+
+        Fahrzeug(String modellId, String variante, double akkuKwh, String akkuQuelle) {
+            this.modellId = modellId; this.variante = variante; this.akkuKwh = akkuKwh; this.akkuQuelle = akkuQuelle;
+        }
+
+        /**
+         * Aus gespeichertem Modell (Kennung oder alter Name), Planer-Profilname und geschätzter Akkugröße (≤ 0 / NaN =
+         * keine Schätzung). Eine Variante zählt nur, wenn sie zum Modell passt; null, wenn nichts bekannt ist.
+         */
+        public static Fahrzeug aus(String modellRoh, String profil, double sohKwh, FahrzeugKatalog k) {
+            String modell = modellRoh == null || modellRoh.trim().isEmpty() ? null : modellRoh.trim();
+            String variante = null;
+            if (k != null) {
+                String id = modell == null ? null : k.modellId(modell);
+                if (id != null) modell = id;
+                variante = k.varianteId(profil);
+                String vm = k.modellVonVariante(variante);
+                if (modell == null) modell = vm;
+                else if (vm != null && !vm.equals(modell)) variante = null;   // fremdes Profil: nie mischen
+            }
+            double kwh = Double.NaN;
+            String quelle = null;
+            if (sohKwh > 0 && !Double.isNaN(sohKwh) && !Double.isInfinite(sohKwh)) {
+                kwh = Math.round(sohKwh * 10) / 10.0;
+                quelle = "auto";
+            } else if (k != null && variante != null && k.akkuBruttoKwh(variante) > 0) {
+                kwh = k.akkuBruttoKwh(variante);
+                quelle = "katalog";
+            }
+            if (modell == null && variante == null && quelle == null) return null;
+            return new Fahrzeug(modell, variante, kwh, quelle);
+        }
+
+        void einsetzen(JSONObject b) throws Exception {
+            if (modellId != null) b.put("modell_id", modellId);
+            if (variante != null) b.put("variante", variante);
+            if (akkuQuelle != null && !Double.isNaN(akkuKwh)) {
+                b.put("akku_kwh", Math.round(akkuKwh * 100) / 100.0);
+                b.put("akku_quelle", akkuQuelle);
+            }
+        }
     }
 
     private final Netz netz;
@@ -143,6 +196,11 @@ public final class AutoZustand {
 
     /** Wie oben; Position nur mit Einwilligung, gültigen Koordinaten und frischem Fix (genau lat/lon). */
     static JSONObject body(String autoId, Messung m, boolean mitPosition, long now) throws Exception {
+        return body(autoId, m, mitPosition, now, null);
+    }
+
+    /** Wie oben, dazu die Fahrzeug-Stammdaten (V-3), wenn bekannt. */
+    static JSONObject body(String autoId, Messung m, boolean mitPosition, long now, Fahrzeug fz) throws Exception {
         JSONObject b = new JSONObject();
         b.put("auto", autoId);
         if (!Double.isNaN(m.soc)) b.put("soc", Math.round(m.soc * 10) / 10.0);
@@ -157,6 +215,7 @@ public final class AutoZustand {
                     .put("lat", Math.round(m.lat * 1e4) / 1e4)
                     .put("lon", Math.round(m.lon * 1e4) / 1e4));
         }
+        if (fz != null) fz.einsetzen(b);
         return b;
     }
 
@@ -263,7 +322,7 @@ public final class AutoZustand {
         }
         JSONObject b;
         try {
-            b = body(autoId, m, env.positionEinwilligung(), now);
+            b = body(autoId, m, env.positionEinwilligung(), now, fahrzeugDaten());
             // 0.1.43.28: Im Stand (ACC belegt aus) sagt jede Meldung „geparkt“. Sonst macht der Planer aus der
             // Park-Position eine Fahrt-Position, die nach 15 min verfällt – z. B. nach einem App-Neustart, wenn die
             // Abstell-Meldung (nur im Speicher) schon vorbei ist. Ohne neue Position behält er die gemeldete.
@@ -274,6 +333,14 @@ public final class AutoZustand {
         senden(b, m, vorlieben, now);
     }
 
+    private Fahrzeug fahrzeugDaten() {
+        try {
+            return env.fahrzeugDaten();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** Abstell-Meldung: einmal, bei Fehler höchstens einmal nachsenden (nach dem Backoff). */
     private void abstellenSenden(String autoId, String[] token, JSONObject vorlieben, long now) {
         if (zuletzt != null && now - letzterVersandMs < SERVER_BREMSE_MS && letzterVersandMs <= now) return;
@@ -281,7 +348,7 @@ public final class AutoZustand {
         JSONObject b;
         try {
             // Positions-Frische gilt zum Zeitpunkt des Abstellens (auch beim Nachsenden).
-            b = body(autoId, am, env.positionEinwilligung(), abstellZeitMs);
+            b = body(autoId, am, env.positionEinwilligung(), abstellZeitMs, fahrzeugDaten());
             b.put("abgestellt", true);
             b.put("zustand", "geparkt");
         } catch (Exception e) {
@@ -446,6 +513,24 @@ public final class AutoZustand {
         }
         public String fahrzeug() {
             return FahrzeugWahl.wirksamJetzt();
+        }
+        public Fahrzeug fahrzeugDaten() {
+            try {
+                JSONObject root = at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig();
+                String modell = at.greenchili.surfmate.config.VehicleModelSelection.gewaehlt(
+                        root == null ? null : root.optJSONObject("vehicle"));
+                double soh = Double.NaN;
+                try {
+                    at.greenchili.surfmate.monitor.SocHistoryDatabase db =
+                            at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance();
+                    at.greenchili.surfmate.abrp.SohEstimator e = db == null ? null : db.getSohEstimator();
+                    if (e != null && e.getDisplaySoh() > 0) soh = e.getEstimatedCapacityKwh();
+                } catch (Throwable ignored) {
+                }
+                return Fahrzeug.aus(modell, fahrzeug(), soh, FahrzeugKatalog.standard());
+            } catch (Throwable t) {
+                return null;
+            }
         }
         public JSONObject vorlieben() {
             JSONObject p = planner();

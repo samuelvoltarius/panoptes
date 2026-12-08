@@ -131,7 +131,7 @@ class LauncherGestaltungTest {
             assertTrue("Warnung ${p.background}", Schleier.kontrast(Signal.warnung(p), p.surface) >= Kontrast.TAG)
             assertTrue("OK ${p.background}", Schleier.kontrast(Signal.ok(p), p.surface) >= Kontrast.TAG)
         }
-        assertEquals("L3-Orange nur für Warnungen", 0xFFFFB454.toInt(), Signal.warnung(PanoptesStil.DUNKEL))
+        assertEquals("Warnfarbe nur für Warnungen (farben.json: warnung)", 0xFFFFC266.toInt(), Signal.warnung(PanoptesStil.DUNKEL))
         assertEquals(PanoptesStil.NACHT.warning, Signal.farbe(Signal.Ton.WARNUNG, PanoptesStil.NACHT))
         assertEquals("Akzent bleibt die Design-/eigene Akzentfarbe", PanoptesStil.DUNKEL.aqua, Signal.farbe(Signal.Ton.INFO, PanoptesStil.DUNKEL))
     }

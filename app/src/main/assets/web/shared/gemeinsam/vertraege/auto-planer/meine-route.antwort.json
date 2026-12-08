@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "plan": {
+    "titel": "Start → Ziel",
+    "start": {
+      "lat": 47.0,
+      "lon": 13.0,
+      "name": "Start"
+    },
+    "ziel": {
+      "lat": 48.0,
+      "lon": 16.0,
+      "name": "Ziel"
+    },
+    "km": 302.7,
+    "minuten": 161,
+    "soc_start": 80.0,
+    "soc_ankunft": 18.0,
+    "fahrzeug": "BYD Dolphin Surf Comfort",
+    "abfahrt": "",
+    "stopps": [
+      {
+        "lat": 47.5,
+        "lon": 14.5,
+        "name": "Ladepark",
+        "km": 160.2,
+        "kw": 150,
+        "cpo": "<cpo>",
+        "soc_an": 24.0,
+        "soc_ab": 70.0,
+        "dauer_min": 25,
+        "kwh": 18.4,
+        "preis": 9.8
+      }
+    ],
+    "geometrie": [
+      [
+        47.0,
+        13.0
+      ],
+      [
+        48.0,
+        16.0
+      ]
+    ],
+    "erstellt": "2026-12-08T09:00:00+00:00",
+    "schon_abgeholt": false,
+    "auto": "a-0123456789abcdef",
+    "status": null
+  }
+}

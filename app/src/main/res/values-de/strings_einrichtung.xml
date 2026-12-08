@@ -145,7 +145,7 @@
     <string name="einr_gewohnheiten_ja">Ja, merken</string>
     <string name="einr_gewohnheiten_nein">Nein</string>
     <string name="einr_fortgeschritten">Für Fortgeschrittene. Brauchst du nicht, wenn du nur die Handy-App nutzt.</string>
-    <string name="einr_extra_handy_titel">Handy verbinden</string>
+    <string name="einr_extra_handy_titel">Handy koppeln</string>
     <string name="einr_handy_zustimmung">Ich möchte mein Handy übers Internet verbinden. Dafür läuft verschlüsselter Verkehr über unseren Server in Deutschland. Der Server sieht keine Fahrzeugdaten.</string>
     <string name="einr_handy_datenschutz">Datenschutz: byd.serveone.at/datenschutz</string>
     <string name="einr_handy_fehler">Das hat nicht geklappt. Vielleicht kein Empfang. Bitte später noch einmal.</string>

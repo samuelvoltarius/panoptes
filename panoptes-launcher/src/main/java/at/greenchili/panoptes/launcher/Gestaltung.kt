@@ -172,11 +172,13 @@ object Glas {
  * ihre eigenen Töne. Alles auf Mindestkontrast gesichert ([Kontrast]).
  */
 object Signal {
-    const val AKZENT_L3 = 0xFF35D0E6.toInt()
-    private const val WARN_DUNKEL = 0xFFFFB454.toInt()
-    private const val WARN_HELL = 0xFFC76A00.toInt()
-    private const val OK_DUNKEL = 0xFF5EE3A1.toInt()
-    private const val OK_HELL = 0xFF0F9D63.toInt()
+    // Rundgang 08.12.: Werte aus der gemeinsamen Palette (assets/gemeinsam/farben.json: info, warnung, erfolg), statt der
+    // Handy-Töne #35D0E6/#FFB454/#5EE3A1; LauncherGemeinsamTest hält den Gleichstand.
+    const val AKZENT_L3 = 0xFF5FD6E6.toInt()
+    private const val WARN_DUNKEL = 0xFFFFC266.toInt()
+    private const val WARN_HELL = 0xFF9A5B00.toInt()
+    private const val OK_DUNKEL = 0xFFB5F23D.toInt()
+    private const val OK_HELL = 0xFF3F7A00.toInt()
 
     private fun panoptes(p: Palette) = p.background == PanoptesStil.DUNKEL.background || p.background == PanoptesStil.HELL.background
 

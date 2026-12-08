@@ -145,7 +145,7 @@
     <string name="einr_gewohnheiten_ja">Oui, retenir</string>
     <string name="einr_gewohnheiten_nein">Non</string>
     <string name="einr_fortgeschritten">Pour utilisateurs avancés. Inutile si tu utilises seulement l\'app mobile.</string>
-    <string name="einr_extra_handy_titel">Connecter le téléphone</string>
+    <string name="einr_extra_handy_titel">Appairer le téléphone</string>
     <string name="einr_handy_zustimmung">Je veux connecter mon téléphone par Internet. Pour cela, un trafic chiffré passe par notre serveur en Allemagne. Le serveur ne voit aucune donnée du véhicule.</string>
     <string name="einr_handy_datenschutz">Confidentialité : byd.serveone.at/en/datenschutz</string>
     <string name="einr_handy_fehler">Cela n\'a pas marché. Peut-être pas de réseau. Réessaie plus tard.</string>

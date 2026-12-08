@@ -1727,3 +1727,37 @@ html.vc-mode-lite .vc-lite-hero {
 @media (max-height: 560px) {
     .vc-lite-hero { padding: 96px 16px 150px; }
 }
+
+/* Rundgang U-7 (08.12.2026): Ohne Fahrzeugbild (Server meldet X-Panoptes-Platzhalter) statt des großen Umrisses mit „?“
+   eine kleine, ruhige Karte mit einem Satz und „Modell wählen“. Die Bedienung darunter bleibt frei. */
+.vc-lite-hero.ohne-bild img { display: none !important; }
+.vc-lite-leer {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 16px 20px;
+    border-radius: var(--radius-lg, 16px);
+    border: 1px solid var(--vc-border);
+    background: var(--vc-pill-bg);
+    color: var(--vc-text-primary);
+    text-align: center;
+}
+.vc-lite-leer-text { margin: 0 0 12px; font-size: 16px; line-height: 1.4; color: var(--vc-text-soft); }
+.vc-lite-leer-knopf,
+.vc-lite-leer-liste button {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid var(--vc-border);
+    background: var(--vc-tile-bg);
+    color: var(--vc-text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.vc-lite-leer-liste { margin-top: 10px; }
+.vc-lite-leer-liste button { display: block; width: 100%; margin-top: 6px; text-align: left; }
+.vc-lite-leer-liste p { margin: 8px 0 0; font-size: 14px; color: var(--vc-text-soft); }

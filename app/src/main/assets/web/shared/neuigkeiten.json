@@ -2143,6 +2143,40 @@
         "Routeplanner: als je het toestaat (instelling „Eigen verbruiksfactor sturen”, standaard uit), leert de planner na elke rit je echte verbruik.",
         "Launcher: na drie crashes op rij start een eenvoudige noodweergave. Na een import, een sjabloon of een reset kun je 10 seconden lang op „Ongedaan maken” tikken. Bevestigingen zien eruit als de launcher en het dock toont geen dubbele knoppen meer."
       ]
+    },
+    {
+      "version": "0.1.43.38",
+      "versionCode": 122,
+      "de": [
+        "Ruhigere Seiten: Überschrift und Uhr stehen nur noch einmal oben. Menüpunkt und Seitentitel heißen gleich. Ohne Fahrzeugbild zeigt die Seite Steuerung einen kleinen Hinweis mit „Modell wählen“ statt eines großen Umrisses.",
+        "Regeln lesen sich jetzt als Satz, zum Beispiel „Werktags um 7:15 Uhr: Klimaanlage an, 22 °C, 15 Minuten.“ Die technische Schreibweise steht unter „Erweitert“.",
+        "Ist der Kameradienst aus, startet ihn ein Knopf direkt auf dieser Meldung. Hast du ihn selbst gestoppt, sagt Panoptes das und startet erst auf deinen Tipp.",
+        "Einheitliche Wörter in Auto, Launcher und Handy: Der Eintrag heißt jetzt „Handy koppeln“ (früher „Handy verbinden“), es heißt „zugesperrt“ und „Routenplaner“. Fahrzeugliste und Farben kommen aus einer gemeinsamen Quelle, die Einrichtung hat dieselben Farben wie die Oberfläche."
+      ],
+      "en": [
+        "Calmer pages: the heading and clock appear only once at the top. Menu entries and page titles match. Without a vehicle picture the Controls page shows a small note with “Choose model” instead of a large outline.",
+        "Rules now read as a sentence, for example “Weekdays at 7:15: air conditioning on, 22 °C, 15 minutes.” The technical form is under “Advanced”.",
+        "If the camera service is off, a button right on that message starts it. If you stopped it yourself, Panoptes says so and only starts it when you tap.",
+        "Same words in car, launcher and phone: the entry is now called “Pair phone” (formerly “Connect phone”), and the lock reads “locked”. Vehicle list and colours come from one shared source; the setup uses the same colours as the interface."
+      ],
+      "fr": [
+        "Pages plus calmes : le titre et l’heure n’apparaissent plus qu’une fois en haut. Les entrées du menu et les titres de page sont identiques. Sans image du véhicule, la page Commandes affiche une petite note avec « Choisir le modèle » au lieu d’une grande silhouette.",
+        "Les règles se lisent maintenant comme une phrase, par exemple « En semaine à 7 h 15 : climatisation allumée, 22 °C, 15 minutes. » La forme technique est sous « Avancé ».",
+        "Si le service caméra est arrêté, un bouton directement sur ce message le démarre. Si vous l’avez arrêté vous-même, Panoptes le dit et ne le démarre qu’à votre demande.",
+        "Mêmes mots dans la voiture, le launcher et le téléphone : l’entrée s’appelle désormais « Appairer le téléphone ». La liste des véhicules et les couleurs viennent d’une source commune ; la configuration utilise les mêmes couleurs que l’interface."
+      ],
+      "it": [
+        "Pagine più tranquille: titolo e ora compaiono una sola volta in alto. Voci di menu e titoli di pagina coincidono. Senza immagine del veicolo la pagina Comandi mostra una piccola nota con «Scegli modello» invece di una grande sagoma.",
+        "Le regole ora si leggono come una frase, per esempio «Nei giorni feriali alle 7:15: climatizzatore acceso, 22 °C, 15 minuti.» La forma tecnica è in «Avanzate».",
+        "Se il servizio fotocamera è spento, un pulsante direttamente su quel messaggio lo avvia. Se lo hai fermato tu, Panoptes lo dice e lo avvia solo al tuo tocco.",
+        "Stesse parole in auto, launcher e telefono: la voce ora si chiama «Abbina il telefono». Elenco veicoli e colori arrivano da una fonte comune; la configurazione usa gli stessi colori dell’interfaccia."
+      ],
+      "nl": [
+        "Rustigere pagina’s: titel en klok staan nog maar één keer bovenaan. Menu-items en paginatitels zijn gelijk. Zonder voertuigafbeelding toont de pagina Bediening een kleine melding met „Model kiezen” in plaats van een grote omtrek.",
+        "Regels lezen nu als een zin, bijvoorbeeld „Op werkdagen om 7:15: airco aan, 22 °C, 15 minuten.” De technische vorm staat onder „Geavanceerd”.",
+        "Staat de cameradienst uit, dan start een knop direct op die melding hem. Heb je hem zelf gestopt, dan zegt Panoptes dat en start hij pas als je tikt.",
+        "Dezelfde woorden in auto, launcher en telefoon: het item heet nu „Telefoon koppelen”. Voertuiglijst en kleuren komen uit één gedeelde bron; de installatie gebruikt dezelfde kleuren als de interface."
+      ]
     }
   ]
 }

@@ -18,15 +18,15 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Faktor muss gegen die gemeinsamen Prüfdaten von panoptes-karte 1.1.0 bestehen (Koordination 21.10.2026).
- * Quelle: https://byd.serveone.at/tiles/lib/panoptes-karte-1.1.0.pruefdaten.json, als Ressource mit sha256.
+ * Faktor muss gegen die gemeinsamen Prüfdaten von panoptes-karte 1.1.1 bestehen (Koordination 21.10.2026; Rundgang 08.12.: Fassung wie Planer und Cockpit, Rechenweise wie 1.1.0).
+ * Quelle: https://byd.serveone.at/tiles/lib/panoptes-karte-1.1.1.pruefdaten.json, als Ressource mit sha256.
  */
 public class FaktorPruefdatenTest {
 
-    static final String SHA256 = "b515406370d56d1db71028fef0ff69b39bb2b317ff8854b7be8f764c5a0adcca";
+    static final String SHA256 = "84421768f1378f934bfc41775d99e843b9995e8cc0a210b7a20045866b179e82";
 
     private static byte[] bytes() throws Exception {
-        try (InputStream in = FaktorPruefdatenTest.class.getResourceAsStream("/karte/panoptes-karte-1.1.0.pruefdaten.json")) {
+        try (InputStream in = FaktorPruefdatenTest.class.getResourceAsStream("/karte/panoptes-karte-1.1.1.pruefdaten.json")) {
             if (in == null) throw new AssertionError("Prüfdaten fehlen");
             ByteArrayOutputStream b = new ByteArrayOutputStream();
             byte[] buf = new byte[4096];
@@ -50,7 +50,7 @@ public class FaktorPruefdatenTest {
         StringBuilder sb = new StringBuilder();
         for (byte x : h) sb.append(String.format("%02x", x));
         assertEquals("Prüfdaten verändert oder Zeilenenden umgewandelt", SHA256, sb.toString());
-        assertEquals("1.1.0", daten().getString("version"));
+        assertEquals("1.1.1", daten().getString("version"));
     }
 
     @Test
