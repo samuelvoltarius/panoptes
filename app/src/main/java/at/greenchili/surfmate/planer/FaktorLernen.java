@@ -71,6 +71,11 @@ public final class FaktorLernen {
     private int netzFehler;
     private long naechsterVersuchMs;
     private String status = "aus";
+    /** 0.1.43.41 Versandstatus: letzter Versand je Fahrt (Zeit, Weg, HTTP-Code, Feldnamen), nie Werte. */
+    private long letzterVersuchMs, letzterVersandMs;
+    private int letzterCode = -1;
+    private String letzterWeg;
+    private JSONArray letzteTeile;
 
     public FaktorLernen(AutoZustand.Netz netz, Umgebung env) {
         this.netz = netz;
@@ -209,8 +214,9 @@ public final class FaktorLernen {
                 boolean wieBisher = !neu || fahrtId.isEmpty();
                 if (!wieBisher) {
                     // 0.1.43.40: ein Versand je Fahrt – fahrt-kennzahlen statt modell-verbrauch
-                    PlanerVerbindung.Antwort a = netz.post(FahrtKennzahlen.OP, token,
-                            FahrtKennzahlen.anfrage(autoId, f, fahrtId));
+                    JSONObject anf = FahrtKennzahlen.anfrage(autoId, f, fahrtId);
+                    PlanerVerbindung.Antwort a = netz.post(FahrtKennzahlen.OP, token, anf);
+                    merke(FahrtKennzahlen.OP, anf, a, now);
                     if (!antwortOk(a, now)) break;
                     if (a.code == 409) {
                         z.remove("offen");
@@ -241,7 +247,9 @@ public final class FaktorLernen {
                     wieBisher = a.code == 404;
                 }
                 if (wieBisher) {
-                    PlanerVerbindung.Antwort a = netz.post("modell-verbrauch", token, modellAnfrage(fz, autoId, f));
+                    JSONObject anf = modellAnfrage(fz, autoId, f);
+                    PlanerVerbindung.Antwort a = netz.post("modell-verbrauch", token, anf);
+                    merke("modell-verbrauch", anf, a, now);
                     if (!antwortOk(a, now)) break;
                     if (a.code == 200) {
                         String m = a.body.optString("modell", "physik-1");
@@ -292,6 +300,20 @@ public final class FaktorLernen {
             }
         } catch (Exception e) {
             status = "fehler";
+        }
+    }
+
+    /** 0.1.43.41: Versuch je Fahrt merken; bei 200 einmal knapp loggen (Weg, Feldnamen – keine Werte). */
+    private void merke(String weg, JSONObject anfrage, PlanerVerbindung.Antwort a, long now) {
+        letzterVersuchMs = now;
+        letzterCode = a == null ? 0 : a.code;
+        letzterWeg = weg;
+        letzteTeile = AutoZustand.teile(anfrage);
+        if (a != null && a.code == 200) {
+            letzterVersandMs = now;
+            AutoZustand.log("Planer: Fahrt gesendet über " + weg + " (HTTP 200"
+                    + (a.body != null && a.body.optBoolean("doppelt", false) ? ", schon bekannt" : "")
+                    + ", Felder " + AutoZustand.teileText(letzteTeile) + ")");
         }
     }
 
@@ -358,6 +380,12 @@ public final class FaktorLernen {
             o.put("offen", offen == null ? 0 : offen.length());
             JSONObject g = z.optJSONObject("gelernt");   // 0.1.43.40: was der Planer zuletzt gelernt meldete
             if (g != null) o.put("gelernt", g);
+            // 0.1.43.41 Versandstatus je Fahrt
+            if (letzterVersandMs > 0) o.put("letzterVersand", letzterVersandMs);
+            if (letzterVersuchMs > 0) o.put("letzterVersuch", letzterVersuchMs);
+            if (letzterCode >= 0) o.put("code", letzterCode);
+            if (letzterWeg != null) o.put("weg", letzterWeg);
+            if (letzteTeile != null) o.put("teile", letzteTeile);
         } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }

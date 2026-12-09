@@ -74,6 +74,37 @@ public final class WallboxApiHandler {
         return d;
     }
 
+    /** Rohtext einer Datentabelle aus den entpackten Web-Assets (web/shared/…), null = fehlt. */
+    private static String webText(String name) {
+        try {
+            File f = new File(DaemonStorage.rebase("/data/user_de/0/com.android.shell/surfmate/web/shared/" + name));
+            return new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static File teilenDatei() {
+        return new File(DaemonStorage.path(at.greenchili.surfmate.wallbox.WallboxEinrichtung.DATEI));
+    }
+
+    /**
+     * 0.1.43.41 V-9c: Einrichtung für Cockpit und Home Assistant. Mit Login/am Auto ohne Schlüssel (nur Anzeige),
+     * über eine Kopplung der Art cockpit/homeassistant (ExternGuard lässt nur die durch) den Tuya-localKey nur, wenn
+     * der Schalter „teilen“ am Auto an ist.
+     */
+    private static JSONObject einrichtung() throws Exception {
+        boolean extern = AuthMiddleware.isExternRequest();
+        String art = extern ? at.greenchili.surfmate.auth.Kopplungen.get().art(AuthMiddleware.requestKopplungsId()) : null;
+        if (extern && !at.greenchili.surfmate.wallbox.WallboxEinrichtung.artDarf(art)) return null;
+        boolean teilen = at.greenchili.surfmate.wallbox.WallboxEinrichtung.teilenAn(teilenDatei());
+        String tuya = webText("wallbox-tuya-modelle.json");
+        JSONObject o = at.greenchili.surfmate.wallbox.WallboxEinrichtung.ausfuhr(dienst().konfig(), extern && teilen, GEHEIM,
+                tuya == null ? null : new JSONObject(tuya), at.greenchili.surfmate.wallbox.WallboxEinrichtung.sha256(tuya));
+        if (!extern) o.put("teilen", at.greenchili.surfmate.wallbox.WallboxEinrichtung.teilenStand(teilenDatei()));
+        return o;
+    }
+
     /** Tuya-Modelltabelle (Datentabelle, nicht im Code): aus den entpackten Web-Assets. */
     private static JSONObject tuyaModelle() {
         return webDaten("wallbox-tuya-modelle.json");
@@ -186,6 +217,35 @@ public final class WallboxApiHandler {
             case "POST /api/wallbox/tuya/schluessel": r = dienst().tuyaSchluesselHolen(json(body)); break;
             case "POST /api/wallbox/eingabe": r = dienst().eingabeStart(json(body)); break;
             case "GET /api/wallbox/eingabe": r = dienst().eingabeStatus(query(path, "k")); break;
+            // 0.1.43.41 V-9c: einmal im Auto einrichten – Cockpit und HA übernehmen; eine Modellliste
+            case "GET /api/wallbox/modelle":
+                HttpResponse.sendJson(out, 200, at.greenchili.surfmate.wallbox.WallboxEinrichtung.modelle(
+                        webText("wallbox-tuya-modelle.json"), webText("wallbox-modbus-modelle.json")).toString());
+                return true;
+            case "GET /api/wallbox/einrichtung": {
+                JSONObject e = einrichtung();
+                if (e == null) HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"nur_cockpit_oder_ha\"}");
+                else HttpResponse.sendJson(out, 200, e.toString());
+                return true;
+            }
+            case "POST /api/wallbox/teilen": {
+                // nur am Auto oder mit Login (Heimnetz): nie über eine Kopplung oder die Handy-Web-Sitzung
+                if (AuthMiddleware.isExternRequest() || AuthMiddleware.isHandyWebRequest()) {
+                    HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"nur_am_auto_oder_login\"}");
+                    return true;
+                }
+                JSONObject b = json(body);
+                Object an = b == null ? null : b.opt("an");
+                if (!(an instanceof Boolean)) {
+                    HttpResponse.sendJson(out, 400, "{\"ok\":false,\"grund\":\"an_fehlt\"}");
+                    return true;
+                }
+                boolean ok = at.greenchili.surfmate.wallbox.WallboxEinrichtung.teilenSetzen(teilenDatei(), (Boolean) an,
+                        System.currentTimeMillis());
+                HttpResponse.sendJson(out, ok ? 200 : 500, at.greenchili.surfmate.wallbox.WallboxEinrichtung
+                        .teilenStand(teilenDatei()).put("ok", ok).toString());
+                return true;
+            }
             default: return false;
         }
         HttpResponse.sendJson(out, r.status, r.json.toString());

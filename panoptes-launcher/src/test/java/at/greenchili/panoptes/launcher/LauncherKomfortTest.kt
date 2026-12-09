@@ -14,7 +14,7 @@ import java.io.File
  */
 class LauncherKomfortTest {
 
-    private fun main() = File("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n")
+    private fun main() = MainQuelle.text()
 
     @Test
     fun festeNamenUndKeinTabu() {
@@ -35,7 +35,7 @@ class LauncherKomfortTest {
     @Test
     fun jedeGesendeteKomfortAktionIstErlaubt() {
         val m = main()
-        val feld = m.substring(m.indexOf("private fun komfortFeld()"), m.indexOf("private fun stufeKlartext("))
+        val feld = m.substring(m.indexOf("internal fun MainActivity.komfortFeld()"), m.indexOf("internal fun MainActivity.stufeKlartext("))
         val namen = Regex("""klimaSenden\(\s*"([a-z_]+)"""").findAll(feld).map { it.groupValues[1] }.toSet() +
             Regex(""""([a-z_]+_(?:an|aus))"""").findAll(feld).map { it.groupValues[1] }.toSet() +
             Regex("""kachel\([^\n]*"([a-z_]+)"\)""").findAll(feld).map { it.groupValues[1] }.toSet()
@@ -51,7 +51,7 @@ class LauncherKomfortTest {
     @Test
     fun kachelNurBeiLesbaremZustand() {
         val m = main()
-        val feld = m.substring(m.indexOf("private fun komfortFeld()"), m.indexOf("private fun stufeKlartext("))
+        val feld = m.substring(m.indexOf("internal fun MainActivity.komfortFeld()"), m.indexOf("internal fun MainActivity.stufeKlartext("))
         listOf("sitzFahrer", "sitzBeifahrer", "lueftungFahrer", "lueftungBeifahrer", "lenkrad", "umluft").forEach {
             assertTrue(it, feld.contains("k?.$it?.let"))
         }
@@ -60,10 +60,10 @@ class LauncherKomfortTest {
         assertTrue(feld.contains("ui.dp(GROSS_KNOPF), ui.dp(GROSS_KNOPF)"))
         assertTrue(Regex("""const val GROSS_KNOPF = (\d+)""").find(m)!!.groupValues[1].toInt() >= 64)
         // Rückmeldung je Tipp über denselben Weg wie das Klima
-        val senden = m.substring(m.indexOf("private fun klimaSenden("), m.indexOf("private fun klimaGrund("))
+        val senden = m.substring(m.indexOf("internal fun klimaSenden("), m.indexOf("private fun klimaGrund("))
         assertTrue(senden.contains("klimaRueckmeldung(aktion, antwort.klima)"))
         assertTrue(senden.contains("klimaGrund(antwort.grund)"))
-        assertTrue(m.contains("private fun komfortFeld()") && m.contains("komfortFeld() }"))
+        assertTrue(m.contains("internal fun MainActivity.komfortFeld()") && m.contains("komfortFeld() }"))
     }
 
     @Test
@@ -112,7 +112,7 @@ class LauncherKomfortTest {
         assertNull(LauncherContract.parseKlima("""{"ok":true,"klima":{"tempArt":"quatsch","stufe":1}}""").klima!!.tempArt)
         assertNull(LauncherContract.parseKlima("""{"ok":true,"klima":{"stufe":1}}""").klima!!.tempArt)   // älterer Kern
         val m = main()
-        val senden = m.substring(m.indexOf("private fun klimaSenden("), m.indexOf("private fun klimaGrund("))
+        val senden = m.substring(m.indexOf("internal fun klimaSenden("), m.indexOf("private fun klimaGrund("))
         // Sperre sitzt vor dem Senden, mit Hinweis statt stillem Befehl
         assertTrue(senden.indexOf("tempArt == \"unbekannt\"") in 0 until senden.indexOf("client.klima(aktion)"))
         assertTrue(senden.contains("R.string.klima_temp_unbekannt"))

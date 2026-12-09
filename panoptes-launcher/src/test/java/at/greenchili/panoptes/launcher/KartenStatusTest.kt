@@ -44,7 +44,7 @@ class KartenStatusTest {
         assertTrue(KartenStatus.nochmalVersuchen(true, false, "D", 4_000, 10_000))
         assertFalse("höchstens einmal", KartenStatus.nochmalVersuchen(true, true, "D", 4_000, 10_000))
         assertFalse("nur nach Abbruch bei R", KartenStatus.nochmalVersuchen(false, false, "D", 4_000, 10_000))
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue("jeder Abbruch wird geloggt", m.contains("\"SPLIT_ABBRUCH paket=\$p grund=\$grund gang="))
         assertTrue(m.contains("if (grund == \"system_r\") karteVollbildMitLeiste(p, nachR = true)"))
         assertTrue("Start beendet den Split gewollt (kein Rückfall)", m.contains("{ splitVerlassen() }") && m.contains("        splitGewolltBeendet = true\n        io.execute {"))
@@ -60,9 +60,9 @@ class KartenStatusTest {
     /** 0.1.39 L1-Nachbesserung (E2E backup-6, E2E_0139.md): drei Fehler + Leiste unter der Android-Statusleiste. */
     @Test
     fun nachbesserungE2E() {
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         // (a) Statusspalte tickt: kein reg{} (zeichneSeite räumt KachelAktualisierer gleich wieder weg)
-        val sp = m.substring(m.indexOf("private fun statusSpalte()"), m.indexOf("private fun naviWahl()"))
+        val sp = m.substring(m.indexOf("internal fun MainActivity.statusSpalte()"), m.indexOf("internal fun MainActivity.naviWahl()"))
         assertFalse("Spalte nicht über reg{}", sp.contains("reg {"))
         assertTrue(sp.contains("aktualisierer += {") && sp.contains("KartenStatus.zeile(if (\"akku\" in t) s?.socPct else null"))
         assertTrue(m.contains("aktualisierer.removeAll { it is KachelAktualisierer }"))
@@ -72,11 +72,11 @@ class KartenStatusTest {
         assertTrue(m.contains("outState.putString(ZUSTAND_KARTE_SPLIT, karteImSplit)"))
         assertTrue(m.contains("karteImSplit = savedInstanceState?.getString(ZUSTAND_KARTE_SPLIT)"))
         assertTrue(m.contains("if (!isInMultiWindowMode) splitEndeGesehen()   // Split endete, während die Activity neu startete"))
-        val ende = m.substring(m.indexOf("private fun splitEndeGesehen()"), m.indexOf("private fun splitAbbruchLoggen("))
+        val ende = m.substring(m.indexOf("private fun splitEndeGesehen()"), m.indexOf("internal fun splitAbbruchLoggen("))
         assertTrue(ende.contains("splitAbbruchLoggen(p, grund)") && ende.contains("if (grund == \"system_r\") karteVollbildMitLeiste(p, nachR = true)"))
         // (c) „Start“ verlässt den Split über den Kern, sonst wenigstens nach vorn
         assertTrue(sp.contains("getString(R.string.leiste_start)) { splitVerlassen() }"))
-        val sv = m.substring(m.indexOf("private fun splitVerlassen()"), m.indexOf("private fun statusSpalte()"))
+        val sv = m.substring(m.indexOf("internal fun MainActivity.splitVerlassen()"), m.indexOf("internal fun MainActivity.statusSpalte()"))
         assertTrue(sv.contains("splitGewolltBeendet = true") && sv.contains("client.splitBeenden()") && sv.contains("if (!ok) {"))
         val c = lies("src/main/java/at/greenchili/panoptes/launcher/PanoptesClient.kt")
         assertTrue(c.contains("LauncherContract.launchBody(\"\", \"split_ende\")"))
@@ -93,9 +93,10 @@ class KartenStatusTest {
 
     @Test
     fun splitZuerstSonstSichererRueckfall() {
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("reiter_karte, false) { karteMitStatus() }"))
-        val k = m.substring(m.indexOf("private fun karteMitStatus()"), m.indexOf("private fun leisteErlaubenFragen("))
+        val k = m.substring(m.indexOf("internal fun MainActivity.karteMitStatus()"), m.indexOf("internal fun MainActivity.leisteErlaubenFragen(")) +
+            m.substringAfter("internal fun karteVollbildMitLeiste(").substringBefore("\n    }\n")
         assertTrue("Split über den Kern", k.contains("client.nebenOeffnen(p)"))
         assertTrue("alles außer OK → loggen + Rückfall", k.contains("if (r == NebenErgebnis.OK) karteImSplit = p")
                 && k.contains("else { splitAbbruchLoggen(p, KartenStatus.abbruchGrund(r, summary?.gear)); karteVollbildMitLeiste(p) }"))

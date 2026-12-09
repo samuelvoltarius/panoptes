@@ -25,6 +25,7 @@
     "launcher_recht_fehlt": "Launcher-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "route_recht_fehlt": "Route-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "geraete_recht_fehlt": "Geräte-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
+    "planer_nur_am_auto": "Nur am Auto oder im Heimnetz bestätigen. Von unterwegs wird nichts gespeichert.",
     "support_recht_fehlt": "Support-Recht fehlt – in Panoptes unter Gekoppelte Geräte einschalten.",
     "web_link_expired": "Der Link ist abgelaufen. Bitte in der App noch einmal öffnen.",
     "invalid_request_with_detail": "Die Anfrage passt nicht: {0}",
@@ -413,6 +414,10 @@
       "system_waechter": {
         "label": "Wächter einschalten (Hinweis)",
         "note": "Die einmalige Frage nach einem Update, ob der Wächter an sein soll. Telegram geht direkt."
+      },
+      "navi_reicht_nicht": {
+        "label": "Reicht nicht – neue Route?",
+        "note": "Während einer geführten Route einmal je Route, wenn der Akku bis zum nächsten Stopp oder Ziel nicht reicht. Nur Name und Ankunft in Prozent, nie ein Ort. Ins Navi geht nichts automatisch."
       }
     },
     "cloud_uebergabe_titel": "„{0}“ will die BYD-Cloud übergeben",
@@ -421,6 +426,12 @@
     "weiteres_geraet_titel": "Cockpit „{0}“ möchte ein Handy verbinden",
     "weiteres_geraet_text": "Prüfzahl {0}",
     "ereignis_title": "Ereignis um {0} gesichert",
+    "reicht_nicht_titel": "Reicht nicht – neue Route?",
+    "reicht_nicht_ziel": "dein Ziel",
+    "reicht_nicht_text": "Bis {0} reicht der Akku laut Schätzung nicht (Ankunft etwa {1} %).",
+    "reicht_nicht_text_ohne": "Bis {0} reicht der Akku laut Schätzung nicht.",
+    "reicht_nicht_vorschlag": "Eine neue Route mit Ladestopp liegt bereit: im Auto unter Navi übernehmen.",
+    "reicht_nicht_neu": "Im Auto unter Navi neu planen.",
     "ereignis_body": "Vollbremsung oder Stoß. Das Video ist 30 Tage gesichert, nur im Auto. In der Clip-Liste kannst du es behalten oder löschen.",
     "battery12v_vor_title": "Starterbatterie wird schwächer: {0} V",
     "battery12v_vor_body": "Wenn sie weiter fällt, startet das Auto vielleicht nicht. Fahr bald eine Runde oder lade es.",

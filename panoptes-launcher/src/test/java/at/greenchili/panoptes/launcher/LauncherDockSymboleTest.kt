@@ -14,12 +14,12 @@ class LauncherDockSymboleTest {
 
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun quelle(n: String) = File(basis(), "src/main/java/at/greenchili/panoptes/launcher/$n").readText().replace("\r\n", "\n")
-    private val main by lazy { quelle("MainActivity.kt") }
-    private fun dock() = main.substringAfter("private fun dock(").substringBefore("private fun klimaBedienung(")
+    private val main by lazy { MainQuelle.text() }
+    private fun dock() = main.substringAfter("internal fun dock(").substringBefore("private fun klimaBedienung(")
 
     @Test
     fun jedesDockSymbolHatBeschriftung() {
-        val i = main.substringAfter("private fun dockIcon(").substringBefore("private fun appKnopf(")
+        val i = main.substringAfter("private fun dockIcon(").substringBefore("internal fun appKnopf(")
         assertTrue("Beschriftung unter dem Symbol", i.contains("addView(dockBeschriftung(kurz), LinearLayout.LayoutParams(-1, -2))"))
         assertTrue("Vorlesetext bleibt der lange Name", i.contains("contentDescription = label"))
         // 0.1.43.3 (G1): eine Zeile; lange Namen werden kleiner (nie unter 10 sp) statt mit „…“ abgeschnitten
@@ -36,7 +36,7 @@ class LauncherDockSymboleTest {
 
     @Test
     fun festeLeisteSitzUndLuft() {
-        val k = main.substringAfter("private fun klimaBedienung(").substringBefore("private fun klimaSenden(")
+        val k = main.substringAfter("private fun klimaBedienung(").substringBefore("internal fun klimaSenden(")
         // nur vorhandener Kern-Weg, dieselben Aktionen wie die Komfort-Kacheln
         assertTrue(k.contains("komfortKnopf(R.drawable.ic_pn_sitz, R.string.komfort_sitz_fahrer, \"sitz_fahrer\", sitzWort)"))
         assertTrue(k.contains("komfortKnopf(R.drawable.ic_pn_umluft, R.string.komfort_umluft, \"umluft\", luftWort)"))

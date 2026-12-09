@@ -111,15 +111,15 @@ class LauncherCarplayTest {
     /** Quelltext-Vertrag: Vollbild-Start, nie Split; Merker; Rückfall-Activity; Texte in 5 Sprachen. */
     @Test
     fun vertrag() {
-        val m = quelle("MainActivity.kt")
-        assertTrue(m.contains("private fun starteProjektion(p: String) = starteVollbild(p)"))
+        val m = MainQuelle.text()
+        assertTrue(m.contains("internal fun MainActivity.starteProjektion(p: String) = starteVollbild(p)"))
         assertTrue(m.contains("Kachel.PROJEKTION -> projektionKachel(gross)"))
         assertTrue(m.contains("?: rueckfallIntent(p)"))
         assertTrue(m.contains("KEY_PROJEKTION_ERGAENZT = \"projektion_ergaenzt\""))
         assertTrue(m.contains("projektionAbgleichen(liste.isNotEmpty())"))
         assertTrue("nur anbieten, wenn Werks-App da",
             m.contains("it != Kachel.PROJEKTION || projektionSichtbar().isNotEmpty()"))
-        val kachelCode = m.substringAfter("private fun projektionKachel(").substringBefore("private fun uhrKachel(")
+        val kachelCode = m.substringAfter("internal fun MainActivity.projektionKachel(").substringBefore("internal fun MainActivity.uhrKachel(")
         assertFalse("kein Split für CarPlay/AA", kachelCode.contains("nebenOeffnen") || kachelCode.contains("nebenStarten"))
         assertFalse(m.contains("force_resizable_activities 1"))
         for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {

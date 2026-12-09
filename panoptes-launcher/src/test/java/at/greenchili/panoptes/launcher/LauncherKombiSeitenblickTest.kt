@@ -36,7 +36,7 @@ class LauncherKombiSeitenblickTest {
 
     @Test
     fun abWerkAus() {
-        val src = quelle("MainActivity.kt")
+        val src = MainQuelle.text()
         assertTrue(src.contains("getBoolean(Kombi.KEY_KNOPF, false)"))
         assertFalse(src.contains("getBoolean(Kombi.KEY_KNOPF, true)"))
         // Seitenblick hat keinen Launcher-Merker: der Kern-Schalter blindspot.enabled ist ab Werk aus
@@ -89,7 +89,7 @@ class LauncherKombiSeitenblickTest {
         val client = quelle("PanoptesClient.kt")
         assertTrue(client.contains("\"/api/launcher/v1/tacho/kombi"))
         assertTrue(client.contains("\"/api/launcher/v1/seitenblick\""))
-        val alles = quelle("KombiSeitenblick.kt") + quelle("MainActivity.kt") + client
+        val alles = quelle("KombiSeitenblick.kt") + MainQuelle.text() + client
         for (verboten in listOf("/api/bs/", "/api/vehicle/", "cluster-cast", "/api/navmap/cluster", "setTurnLight",
                 "hazard", "/api/tacho/navi/probe", "/api/tacho/navi/hinweis", "/api/tacho/navi/fahrt", "/api/tacho/navi/warnleuchten"))
             assertFalse(verboten, alles.contains(verboten))
@@ -98,9 +98,9 @@ class LauncherKombiSeitenblickTest {
     /** E2E 0.1.41 G8: Scheitert der Seitenblick, eigener Text statt „Die App konnte nicht gestartet werden“. */
     @Test
     fun seitenblickFehlerHatEigenenText() {
-        val src = quelle("MainActivity.kt")
-        val a = src.indexOf("private fun seitenblickFragen()")
-        val e = src.indexOf("\n    }\n", src.indexOf("private fun seitenblickSchalten(", a))
+        val src = MainQuelle.text()
+        val a = src.indexOf("internal fun MainActivity.seitenblickFragen()")
+        val e = src.indexOf("\n    }\n", src.indexOf("internal fun MainActivity.seitenblickSchalten(", a))
         val block = src.substring(a, e)
         assertFalse("kein launch_failed im Seitenblick", block.contains("R.string.launch_failed"))
         assertTrue(block.contains("R.string.seitenblick_fehler") && block.contains("R.string.seitenblick_nicht_erreichbar"))

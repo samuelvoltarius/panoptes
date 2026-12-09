@@ -27,7 +27,7 @@ class LauncherEinfachTest {
 
     @Test
     fun beschriftungPasstZumZiel() {
-        assertTrue("Reiter öffnet nur das Klima-Feld", quelle("MainActivity.kt").contains("R.string.reiter_steuerung, false) { klimaFeld() }"))
+        assertTrue("Reiter öffnet nur das Klima-Feld", MainQuelle.roh().contains("R.string.reiter_steuerung, false) { klimaFeld() }"))
         assertTrue(wert("values-de", "reiter_steuerung") == "Klima")
         assertTrue(wert("values-de", "vorlage_zuruecksetzen") == "Andere Vorlage wählen")
         assertTrue(wert("values-de", "hilfe_einstellung").contains("Letzte App"))
@@ -48,7 +48,7 @@ class LauncherEinfachTest {
 
     @Test
     fun einstellungsknoepfeNieStill() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         assertTrue(m.contains("if (!PanoptesBedienhilfe.einstellungOeffnen(this)) zeigeHinweis(getString(R.string.einstellung_fehlt))"))
         assertFalse("Einstellungsseiten melden nicht „App konnte nicht gestartet werden“",
             Regex("ACTION_(MANAGE_OVERLAY_PERMISSION|NOTIFICATION_LISTENER_SETTINGS)[^\\n]*\\n?[^\\n]*launch_failed").containsMatchIn(m))
@@ -61,7 +61,7 @@ class LauncherEinfachTest {
     // ---- E5 ----
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun lies(rel: String) = File(basis(), rel).readText().replace("\r\n", "\n")
-    private val m by lazy { lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
     private val sprachen = listOf("values", "values-de", "values-fr", "values-it", "values-nl")
 
@@ -71,11 +71,11 @@ class LauncherEinfachTest {
         assertEquals("Große Bedienung = Einfach", Vorlagen.EINFACH, ErstStart.vorlage(grosseBedienung = true))
         assertNull("eigenes Layout wird nie still ersetzt", ErstStart.vorlage(true, layoutGespeichert = true))
         assertFalse(m.contains("vorlageErstFrage"))
-        val e = block("private fun erstStart(", "private fun launcherLief()")
+        val e = block("internal fun MainActivity.erstStart(", "internal fun MainActivity.launcherLief()")
         assertTrue("nur einmal markiert", e.contains("putBoolean(KEY_VORLAGE_GEFRAGT, true)"))
         assertTrue(e.contains("ErstStart.vorlage(GrosseBedienung.an(this))"))
         // Große Bedienung einschalten: Werks-Layout → Einfach, nur im Stand
-        val e2 = block("private fun einstellungen(erweitert: Boolean = false)", "private fun groesseName(")
+        val e2 = block("internal fun MainActivity.einstellungen(erweitert: Boolean = false)", "internal fun MainActivity.groesseName(")
         assertTrue(e2.contains("ErstStart.vorlage(an, getSharedPreferences(PREFS, MODE_PRIVATE).contains(KEY_LAYOUT))"))
         assertTrue(e2.contains("if (v != null && darfBedienen(still = true)) { vorlageSetzen(v); return@zeile }"))
     }
@@ -87,7 +87,7 @@ class LauncherEinfachTest {
         assertFalse("schon Startbildschirm", ErstStart.anbieten(false, true, true))
         assertFalse("nicht während der Fahrt", ErstStart.anbieten(false, false, false))
         assertTrue(ErstStart.erledigt(true, false)); assertTrue(ErstStart.erledigt(false, true)); assertFalse(ErstStart.erledigt(false, false))
-        val a = block("private fun startAngebot()", "private fun istStartbildschirm()")
+        val a = block("internal fun MainActivity.startAngebot()", "internal fun MainActivity.istStartbildschirm()")
         assertTrue("als gezeigt erst gemerkt, wenn es gezeigt wird",
             a.indexOf("putBoolean(KEY_HOME_ANGEBOTEN, true)") in a.indexOf("darfBedienen(still = true)") until a.indexOf("frage(getString(R.string.einr_angebot_titel)"))
         // U-8 (Rundgang 08.12.): Launcher-Fenster statt Android-Standardfenster; „Später“ = nichts tun
@@ -95,7 +95,7 @@ class LauncherEinfachTest {
         assertFalse("kein Android-Standardfenster", a.contains("AlertDialog"))
         assertTrue("„Einrichten“ = geführte Einrichtung", a.contains("EinrichtungActivity.starten(this)"))
         assertTrue("nicht über ein offenes Fenster", a.contains("overlay != null"))
-        assertTrue("erneut beim Kern-Stand", block("private fun neueDaten(", "klimaFeldZeichnen?.invoke()").contains("if (angebotPruefen) startAngebot()"))
+        assertTrue("erneut beim Kern-Stand", block("internal fun MainActivity.neueDaten(", "klimaFeldZeichnen?.invoke()").contains("if (angebotPruefen) startAngebot()"))
         assertTrue(m.contains("const val KEY_HOME_ANGEBOTEN = \"startbildschirm_angeboten\""))
         // nie selbst zum Startbildschirm machen: nur die geführte Einrichtung öffnen
         assertFalse(a.contains("set-home-activity") || a.contains("startbildschirm(true"))
@@ -104,7 +104,7 @@ class LauncherEinfachTest {
     @Test
     fun einstellungenObenFuenfZeilen() {
         assertEquals(5, Einstellungen.OBEN.size)
-        val e = block("private fun einstellungen(erweitert: Boolean = false)", "private fun groesseName(")
+        val e = block("internal fun MainActivity.einstellungen(erweitert: Boolean = false)", "internal fun MainActivity.groesseName(")
         val oben = e.substring(e.indexOf("if (!erweitert) {"), e.indexOf("} else {"))
         val mehr = e.substring(e.indexOf("} else {"))
         val zeilen = Regex("\\bzeile\\(").findAll(oben).count()
@@ -133,7 +133,7 @@ class LauncherEinfachTest {
         // nichts fällt weg: jede Kachel ist in genau einer der beiden Listen
         val alle = Kachel.values().toList()
         assertEquals(alle.toSet(), (KachelKatalog.grund(alle) + KachelKatalog.weitere(alle)).toSet())
-        val k = block("private fun kachelHinzufuegen()", "private fun seiteEntfernenFragen()")
+        val k = block("internal fun MainActivity.kachelHinzufuegen()", "internal fun MainActivity.seiteEntfernenFragen()")
         assertTrue(k.contains("KachelKatalog.grund(fehlend).map { eintrag(it) } + listOf(getString(R.string.kachel_weitere) to weitere)"))
         assertTrue("Android-Widgets unter Weitere", k.substring(k.indexOf("val weitere")).contains("geraeteWidgetWaehlen()"))
         assertTrue(k.contains("if (KachelKatalog.direktWeitere(fehlend)) { weitere(); return }"))

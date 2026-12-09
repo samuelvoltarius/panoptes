@@ -50,7 +50,7 @@ class LauncherRuheTest {
     }
 
     @Test fun mainActivityHaeltBeiDisplayAusAn() {
-        val main = String(Files.readAllBytes(Paths.get("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")), Charsets.UTF_8)
+        val main = MainQuelle.roh()
         assertTrue(main.contains("registerDisplayListener(displayHoerer, main)"))
         assertTrue(main.contains("unregisterDisplayListener(displayHoerer)"))
         assertTrue(main.contains("override fun onWindowFocusChanged(hasFocus: Boolean)"))

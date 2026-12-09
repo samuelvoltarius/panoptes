@@ -20,7 +20,7 @@ class LauncherEigenstaendigTest {
 
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun quelle(n: String) = File(basis(), "src/main/java/at/greenchili/panoptes/launcher/$n").readText().replace("\r\n", "\n")
-    private val main by lazy { quelle("MainActivity.kt") }
+    private val main by lazy { MainQuelle.text() }
 
     @Before fun vorher() = KernVerbindung.zuruecksetzen()
     @After fun nachher() = KernVerbindung.zuruecksetzen()
@@ -192,10 +192,10 @@ class LauncherEigenstaendigTest {
         // Standortrecht nur auf Tipp mit Erklärung, nie beim Start
         assertTrue(main.contains("if (!StandOhneKern.recht(this)) b.setNeutralButton(R.string.stand_gps_knopf) { _, _ -> standortErklaeren() }"))
         assertEquals(1, main.split("requestPermissions(").size - 1)
-        assertTrue(main.substringAfter("private fun standortErklaeren()").substringBefore("override fun onRequestPermissionsResult").contains("requestPermissions("))
+        assertTrue(main.substringAfter("internal fun MainActivity.standortErklaeren()").substringBefore("override fun onRequestPermissionsResult").contains("requestPermissions("))
         assertFalse(main.substringAfter("override fun onCreate(").substringBefore("override fun onStart()").contains("requestPermissions"))
         // GPS nur ohne Panoptes und nur vorn
-        assertTrue(main.contains("private fun gpsAnwenden() { if (!stopped && KernVerbindung.ohnePanoptes()) gps.start() else gps.stop() }"))
+        assertTrue(main.contains("internal fun MainActivity.gpsAnwenden() { if (!stopped && KernVerbindung.ohnePanoptes()) gps.start() else gps.stop() }"))
         assertTrue(main.contains("gps.stop()   // 0.1.43.4 (Paket S): GPS nur, solange der Launcher vorn ist"))
         assertTrue(main.contains("if (!bearbeiten || standOk()) return"))
         val m = File(basis(), "src/main/AndroidManifest.xml").readText()
@@ -224,7 +224,7 @@ class LauncherEigenstaendigTest {
         assertFalse(HomeAbgleich.lokalUebernehmen(aus, aliasAn = true, lokal = false))
         assertFalse(HomeAbgleich.lokalUebernehmen(null, aliasAn = true, lokal = true))
         assertFalse(HomeAbgleich.lokalUebernehmen(HomeWunsch(true, true, false), aliasAn = true, lokal = true))
-        val ab = main.substringAfter("private fun homeAbgleichen(").substringBefore("HomeAbgleich.aliasSoll(")
+        val ab = main.substringAfter("internal fun MainActivity.homeAbgleichen(").substringBefore("HomeAbgleich.aliasSoll(")
         assertTrue("Übernahme vor dem Alias-Abgleich", ab.contains("HomeAbgleich.lokalUebernehmen("))
     }
 
@@ -273,14 +273,14 @@ class LauncherEigenstaendigTest {
 
     @Test
     fun einbau() {
-        val r = main.substringAfter("private fun refresh()").substringBefore("private var homeFrageOffen")
+        val r = main.substringAfter("internal fun MainActivity.refresh()").substringBefore("internal fun MainActivity.homeAbgleichen(")
         assertTrue("gedrosselt", r.contains("KernVerbindung.sollPruefen(jetzt0) { KernVerbindung.installiert(this) }"))
         assertTrue(r.indexOf("KernVerbindung.sollPruefen") < r.indexOf("client.summary()"))
         assertTrue(r.contains("KernVerbindung.melde(true"))
         assertTrue(r.contains("KernVerbindung.melde(false"))
-        val w = main.substringAfter("private fun widget(e: Element): View {").substringBefore("val v = when (k)")
+        val w = main.substringAfter("internal fun MainActivity.widget(e: Element): View {").substringBefore("val v = when (k)")
         assertTrue(w.contains("if (KernVerbindung.platzhalter(k)) return mitPanoptesKachel(e, k, gross)"))
-        val p = main.substringAfter("private fun mitPanoptesKachel(").substringBefore("private fun spalte(")
+        val p = main.substringAfter("internal fun mitPanoptesKachel(").substringBefore("internal fun MainActivity.spalte(")
         assertTrue(p.contains("KernVerbindung.panoptesOeffnen(this@MainActivity)"))
         assertTrue("bleibt bearbeitbar", p.contains("langerDruck(e)"))
         assertTrue("Musik-Titel über den Kern nur, wenn er da ist", main.contains("KernMusik { f -> if (KernVerbindung.verfuegbar()) client.musik(f) else null }"))

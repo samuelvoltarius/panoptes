@@ -34,8 +34,8 @@ class LauncherR1Test {
 
     @Test
     fun vertragStartVerlaesstSplit() {
-        val m = quelle("MainActivity.kt")
-        val st = m.substringAfter("private fun selbstSteuern()").substringBefore("private fun nachtJetzt()")
+        val m = MainQuelle.text()
+        val st = m.substringAfter("internal fun selbstSteuern()").substringBefore("private fun nachtJetzt()")
         val start = st.substringAfter("Selbststeuerung.Ziel.START ->").substringBefore("Selbststeuerung.Ziel.LADEN ->")
         assertTrue(start.contains("seite = 0; zeichneSeite()"))
         assertTrue(start.contains("if (Selbststeuerung.splitVerlassen(ziel, karteImSplit)) splitVerlassen()"))
@@ -43,7 +43,7 @@ class LauncherR1Test {
         for (verboten in listOf("killBackgroundProcesses", "forceStop", "finishAndRemoveTask", "karteImSplit = null"))
             assertFalse(verboten, start.contains(verboten))
         // splitVerlassen() ist der gleiche Weg wie Knopf „Start“: Kern verschiebt nur den Launcher-Task
-        val sv = m.substringAfter("private fun splitVerlassen()").substringBefore("private fun statusSpalte()")
+        val sv = m.substringAfter("internal fun MainActivity.splitVerlassen()").substringBefore("internal fun MainActivity.statusSpalte()")
         assertTrue(sv.contains("client.splitBeenden()"))
         assertTrue(sv.contains("splitGewolltBeendet = true"))
     }

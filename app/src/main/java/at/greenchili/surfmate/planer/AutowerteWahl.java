@@ -59,6 +59,27 @@ public final class AutowerteWahl {
         return o;
     }
 
+    /** 0.1.43.41: Fehlerkennung, wenn die Wahl von außen kam (Kopplungs-Token). Die Oberfläche zeigt den Satz. */
+    public static final String GRUND_NUR_AM_AUTO = "nur_am_auto_oder_heimnetz";
+
+    /** 0.1.43.41: Pfade, deren Bestätigung nur am Auto oder im Heimnetz (Login) gilt. */
+    public static boolean nurAmAutoPfad(String pathOnly) {
+        return "/api/planer/autowerte".equals(pathOnly) || "/api/planer/verbinden".equals(pathOnly);
+    }
+
+    /**
+     * 0.1.43.41 (Rundgang: von außen „bestätigt“ und nichts gespeichert): 403 mit Grund und Satz, damit kein Client
+     * still scheitert. Die Sperre selbst bleibt gewollt (Einwilligung nur am Auto oder mit Login).
+     */
+    public static JSONObject nurAmAutoAntwort() {
+        JSONObject o = new JSONObject();
+        try {
+            o.put("ok", false).put("grund", GRUND_NUR_AM_AUTO).put("text", at.greenchili.surfmate.server.Messages.text(
+                    "errors.planer_nur_am_auto", "Nur am Auto oder im Heimnetz bestätigen. Von unterwegs wird nichts gespeichert."));
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.nurAmAutoAntwort: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        return o;
+    }
+
     /** Wahl speichern; false = nicht gespeichert. */
     public static boolean waehlen(boolean an) {
         try {
@@ -67,6 +88,18 @@ public final class AutowerteWahl {
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    /**
+     * 0.1.43.41: Versandstatus für {@code GET /api/planer/verbindung}: {@code zustand} (auto-zustand: status,
+     * letzterVersand, letzterVersuch, code, teile) und {@code fahrt} (je Fahrt: fahrt-kennzahlen bzw. modell-verbrauch,
+     * dazu der Lern-Stand). Nur Zeiten, Codes und Feldnamen – keine Koordinaten, keine Werte.
+     */
+    public static JSONObject versand() {
+        JSONObject o = new JSONObject();
+        try { o.put("zustand", AutoZustand.laufzeit().zustand()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        try { o.put("fahrt", FaktorLernen.laufzeit().stand()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        return o;
     }
 
     /** Stand aus der Config, dazu der Stand des Versands (ohne Fahrten). */

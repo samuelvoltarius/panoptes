@@ -84,7 +84,7 @@ class LauncherL1Test {
     @Test
     fun eingehaengtAbWerkAusUndNurSichtbarAbgefragt() {
         assertTrue(Kachel.values().contains(Kachel.UMGEBUNG))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("Kachel.UMGEBUNG -> UmgebungKachel(this, ui, client)"))
         assertTrue(m.contains("Kachel.UMGEBUNG -> R.string.widget_umgebung"))
         val u = quelle("Umgebung.kt")

@@ -41,10 +41,10 @@ class LauncherGroesseTest {
 
     @Test
     fun eineStelleUndEinstellungenMitErweitert() {
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("super.attachBaseContext(LauncherGroesse.anwenden(newBase))"))
         assertFalse("Auto-Bild nicht mehr fest 360×144 dp", m.contains("FrameLayout.LayoutParams(ui.dp(360), ui.dp(144), Gravity.CENTER)"))
-        val e = m.substring(m.indexOf("private fun einstellungen(erweitert: Boolean = false)"), m.indexOf("private fun groesseName("))
+        val e = m.substring(m.indexOf("internal fun MainActivity.einstellungen(erweitert: Boolean = false)"), m.indexOf("internal fun MainActivity.groesseName("))
         val alltag = e.substring(0, e.indexOf("} else {"))
         assertTrue(alltag.contains("groesseWaehlen()") && alltag.contains("R.string.erweitert"))
         val selten = e.substring(e.indexOf("} else {"))

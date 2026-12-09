@@ -127,8 +127,8 @@ class LauncherBuehneTest {
 
     @Test
     fun knoepfeNutzenNurVorhandeneSichereWege() {
-        val m = lies(kt + "MainActivity.kt")
-        val block = m.substring(m.indexOf("private fun buehnenKnopf("), m.indexOf("private fun buehnenEinstellungen("))
+        val m = MainQuelle.text()
+        val block = m.substring(m.indexOf("internal fun MainActivity.buehnenKnopf("), m.indexOf("internal fun MainActivity.buehnenEinstellungen("))
         assertFalse("kein direkter Kern-Befehl aus den Knöpfen", block.contains("client."))
         assertTrue(block.contains("fahrzeugStart.alleTipp()"))                       // Rückfrage + Stand-Sperre
         assertTrue(block.contains("fahrzeugStart.fensterTipp(FahrzeugStart.DACH)"))
@@ -141,7 +141,7 @@ class LauncherBuehneTest {
         val k = lies(kt + "BuehnenKachel.kt")
         assertFalse("keine JS-Brücke", k.contains("addJavascriptInterface"))
         assertFalse(k.contains("client."))
-        assertTrue("Pause im Hintergrund", lies(kt + "MainActivity.kt").contains("buehnenHalter.pausieren(true)"))
+        assertTrue("Pause im Hintergrund", MainQuelle.text().contains("buehnenHalter.pausieren(true)"))
         assertTrue(m.contains("buehnenHalter.weg()"))
     }
 

@@ -109,7 +109,7 @@ public class CloudKlimaTest {
         String off = q.substring(b, q.indexOf("KLIMA_ECHO_MS = ", b));
         assertTrue(off.indexOf("c.warteAufKlimaEcho(false, KLIMA_ECHO_MS)") > off.indexOf("c.setAcPower(false)"));
         assertTrue("bei Auto an nie Cloud", on.contains("public boolean localOnlyWhenAwake() { return true; }"));
-        String col = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
+        String col = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue("Rückgabecode immer geloggt", col.contains("logger.info(\"AC \" + methodName + \"(0) Rückgabe=\" + result);"));
     }
 

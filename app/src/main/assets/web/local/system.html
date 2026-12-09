@@ -509,8 +509,14 @@
                                 <button class="btn btn-primary" id="planerAwJa" type="button" data-i18n="system.planer_aw_ja">Einverstanden</button>
                                 <button class="btn" id="planerAwNein" type="button" data-i18n="system.planer_aw_nein">Nein, nur Akku in Prozent wie bisher</button>
                             </div>
+                            <!-- 0.1.43.41: von außen (Kopplung übers Internet) gilt die Wahl nicht – das muss hier stehen -->
+                            <div class="sys-note" id="planerAwNurAuto" style="margin-top:6px;" data-i18n="system.planer_aw_nur_auto">Nur am Auto oder im Heimnetz bestätigen.</div>
                         </div>
                         <div class="sys-note" id="planerAwStand" style="display:none;margin-top:8px;"></div>
+                        <!-- 0.1.43.41: Fehler beim Bestätigen bleibt sichtbar stehen (nicht nur als kurzer Hinweis) -->
+                        <div class="sys-note" id="planerFehler" role="alert" style="display:none;margin-top:8px;font-weight:600;color:var(--error, #ff6b6b);"></div>
+                        <!-- 0.1.43.41 Versandstatus: was zuletzt ans Planer-Konto ging (Zeit, Antwort, Feldnamen) -->
+                        <div class="sys-note" id="planerVersand" style="display:none;margin-top:8px;font-size:12px;opacity:.8;"></div>
                         <div class="sys-actions">
                             <button class="btn btn-primary" id="planerBtn" type="button"></button>
                         </div>
@@ -1018,14 +1024,62 @@
                 }
                 stand.textContent = txt;
                 stand.style.display = txt ? '' : 'none';
+                this.versand(d, st);
+            },
+            // 0.1.43.41 Versandstatus: letzter Versuch, Antwort, was mitging (nur Feldnamen) – klein unter der Karte
+            zeit: function (ms) {
+                try {
+                    return new Date(ms).toLocaleString(document.documentElement.lang || undefined,
+                        { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                } catch (e) { return new Date(ms).toLocaleString(); }
+            },
+            versand: function (d, st) {
+                var self = this, box = document.getElementById('planerVersand'), v = d.versand || {};
+                while (box.firstChild) box.removeChild(box.firstChild);
+                if (st !== 'verbunden') { box.style.display = 'none'; return; }
+                var zeilen = [];
+                var teil = function (x, key, fb) {
+                    if (!x || !x.letzterVersuch) return;
+                    var code = x.code === 0 ? self.t('system.planer_versand_kein_netz', 'kein Netz') : String(x.code);
+                    var s = self.t(key, fb, { zeit: self.zeit(x.letzterVersuch), code: code });
+                    if (x.letzterVersand && x.letzterVersand !== x.letzterVersuch) {
+                        s += ' ' + self.t('system.planer_versand_ok', 'Zuletzt angekommen: {zeit}.', { zeit: self.zeit(x.letzterVersand) });
+                    }
+                    if (x.teile && x.teile.length) s += ' ' + self.t('system.planer_versand_teile', 'Mit dabei: {teile}.', { teile: x.teile.join(', ') });
+                    zeilen.push(s);
+                };
+                teil(v.zustand, 'system.planer_versand_zustand', 'Zustand: zuletzt {zeit}, Antwort {code}.');
+                teil(v.fahrt, 'system.planer_versand_fahrt', 'Fahrt: zuletzt {zeit}, Antwort {code}.');
+                if (!zeilen.length) zeilen.push(self.t('system.planer_versand_nichts', 'Noch nichts an den Planer gesendet.'));
+                zeilen.forEach(function (z) { var e = document.createElement('div'); e.textContent = z; box.appendChild(e); });
+                box.style.display = '';
+            },
+            // 0.1.43.41: Bestätigen von außen lehnt das Auto ab (403 nur_am_auto_oder_heimnetz) – sichtbar sagen
+            fehlerText: function (d) {
+                if (d && (d.grund === 'nur_am_auto_oder_heimnetz' || d._http === 403)) {
+                    return this.t('system.planer_aw_nur_auto_fehler', 'Nicht gespeichert: Nur am Auto oder im Heimnetz bestätigen.');
+                }
+                return this.t('system.req_fail', 'Das hat nicht geklappt.');
+            },
+            fehler: function (txt) {
+                var e = document.getElementById('planerFehler');
+                e.textContent = txt || '';
+                e.style.display = txt ? '' : 'none';
+            },
+            antwort: function (r) {
+                return r.json().then(function (d) { d = d || {}; d._http = r.status; return d; }, function () { return { _http: r.status }; });
             },
             awWaehlen: function (an) {
                 var self = this, ja = document.getElementById('planerAwJa'), nein = document.getElementById('planerAwNein');
                 ja.disabled = nein.disabled = true;
                 fetch('/api/planer/autowerte', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ an: !!an }) })
-                    .then(function (r) { return r.json(); })
-                    .then(function (d) { self.toast(d && d.ok ? self.t('system.planer_aw_gespeichert', 'Gespeichert.') : self.t('system.req_fail', 'Das hat nicht geklappt.'), d && d.ok ? 'success' : 'error'); },
-                          function () { self.toast(self.t('system.req_fail', 'Das hat nicht geklappt.'), 'error'); })
+                    .then(function (r) { return self.antwort(r); })
+                    .then(function (d) {
+                        if (d.ok) { self.fehler(''); self.toast(self.t('system.planer_aw_gespeichert', 'Gespeichert.'), 'success'); return; }
+                        var m = self.fehlerText(d);
+                        self.fehler(m);
+                        self.toast(m, 'error');
+                    }, function () { var m = self.t('system.req_fail', 'Das hat nicht geklappt.'); self.fehler(m); self.toast(m, 'error'); })
                     .then(function () { ja.disabled = nein.disabled = false; self.laden(); });
             },
             knopf: function () {
@@ -1046,9 +1100,11 @@
                 }
                 btn.disabled = true;
                 var awAn = !!document.getElementById('planerAwCheck').checked;
-                fetch('/api/planer/verbinden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ autowerte: awAn }) }).then(function (r) { return r.json().then(function (d) { return d || {}; }, function () { return {}; }); })
+                fetch('/api/planer/verbinden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ autowerte: awAn }) }).then(function (r) { return self.antwort(r); })
                     .then(function (d) {
-                        if (!d.ok) self.toast(d.grund === 'ratenlimit' ? self.t('system.planer_rate', 'Zu viele Versuche. Bitte in ein paar Minuten noch einmal.')
+                        if (d.ok) { self.fehler(''); return; }
+                        if (d._http === 403) { var m = self.fehlerText(d); self.fehler(m); self.toast(m, 'error'); return; }
+                        self.toast(d.grund === 'ratenlimit' ? self.t('system.planer_rate', 'Zu viele Versuche. Bitte in ein paar Minuten noch einmal.')
                             : self.t('system.planer_unreachable', 'Der Routenplaner ist gerade nicht erreichbar.'), 'error');
                     }, function () { self.toast(self.t('system.planer_unreachable', 'Der Routenplaner ist gerade nicht erreichbar.'), 'error'); })
                     .then(function () { btn.disabled = false; self.laden(); });

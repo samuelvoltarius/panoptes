@@ -1,5 +1,6 @@
 package at.greenchili.surfmate.planer;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -190,6 +191,10 @@ public final class AutoZustand {
     /** Erster Versand plus höchstens ein Nachsenden. */
     static final int ABSTELL_VERSUCHE_MAX = 2;
     private String vorliebenGesendet;   // Inhalt der zuletzt gesendeten Vorlieben (Vergleich „geändert“)
+    /** 0.1.43.41 Versandstatus: letzter Versuch (Zeit, HTTP-Code, 0 = kein Netz) und welche Felder mitgingen. */
+    private long letzterVersuchMs;
+    private int letzterCode = -1;
+    private JSONArray letzteTeile;
 
     public AutoZustand(Netz netz, Umgebung env) {
         this.netz = netz;
@@ -411,7 +416,11 @@ public final class AutoZustand {
         if (ok || abstellVersuche >= ABSTELL_VERSUCHE_MAX || "schluessel_ungueltig".equals(status)
                 || status.startsWith("abgelehnt_")) {
             abstellMessung = null;
-            if (ok) status = "abgestellt_gesendet";
+            if (ok) {
+                status = "abgestellt_gesendet";
+                // 0.1.43.41: je Fahrt einmal knapp ins Log – nur Feldnamen, nie Werte oder Orte
+                log("Planer: Abstell-Meldung gesendet (HTTP 200, Felder " + teileText(letzteTeile) + ")");
+            }
         }
     }
 
@@ -423,10 +432,13 @@ public final class AutoZustand {
             if (vorlieben != null) b.put("vorlieben", vorlieben);
             String fz = env.fahrzeug();
             if (fz != null && !fz.isEmpty()) b.put("fahrzeug", fz);   // Planer 3: Modell je auto-Kennung
+            letzteTeile = teile(b);
             a = netz.post("auto-zustand", env.geraeteToken(), b);
         } catch (Exception e) {
             a = null;
         }
+        letzterVersuchMs = now;
+        letzterCode = a == null ? 0 : a.code;
         if (a == null || a.code == 0 || a.code >= 500) {
             netzFehler++;
             naechsterVersuchMs = now + Math.min(BACKOFF_MAX_MS, BACKOFF_START_MS << Math.min(netzFehler - 1, 5));
@@ -469,12 +481,45 @@ public final class AutoZustand {
         return false;
     }
 
-    /** Für Status-API/Diagnose. */
+    /**
+     * 0.1.43.41: Namen der Felder, die mitgingen – ohne Kennung, Zeit und Werte. „position“ steht nur als Name da,
+     * die Koordinaten nie (GET /api/planer/verbindung → versand).
+     */
+    static JSONArray teile(JSONObject b) {
+        java.util.List<String> l = new java.util.ArrayList<>();
+        if (b != null) {
+            for (java.util.Iterator<String> it = b.keys(); it.hasNext(); ) {
+                String k = it.next();
+                if (!"auto".equals(k) && !"zeit".equals(k) && !"fahrt_id".equals(k)) l.add(k);
+            }
+        }
+        java.util.Collections.sort(l);
+        return new JSONArray(l);
+    }
+
+    static String teileText(JSONArray t) {
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; t != null && i < t.length(); i++) s.append(i == 0 ? "" : ",").append(t.optString(i));
+        return s.toString();
+    }
+
+    static void log(String text) {
+        try {
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("Planer").info(text);
+        } catch (Throwable ignored) {
+            // Log ist Diagnose, nie Pflicht (Tests ohne Android)
+        }
+    }
+
+    /** Für Status-API/Diagnose: Zustand, letzter Versand, letzter Versuch mit HTTP-Code und Feldnamen. */
     public synchronized JSONObject zustand() {
         JSONObject o = new JSONObject();
         try {
             o.put("status", status);
             if (letzterVersandMs > 0) o.put("letzterVersand", letzterVersandMs);
+            if (letzterVersuchMs > 0) o.put("letzterVersuch", letzterVersuchMs);
+            if (letzterCode >= 0) o.put("code", letzterCode);
+            if (letzteTeile != null) o.put("teile", letzteTeile);
             if (netzFehler > 0) o.put("netzFehler", netzFehler);
         } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.zustand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;

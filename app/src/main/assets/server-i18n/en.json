@@ -25,6 +25,7 @@
     "launcher_recht_fehlt": "Launcher permission missing – switch it on in Panoptes under Paired devices.",
     "route_recht_fehlt": "Route permission missing – switch it on in Panoptes under Paired devices.",
     "geraete_recht_fehlt": "Device permission missing – switch it on in Panoptes under Paired devices.",
+    "planer_nur_am_auto": "Only confirm at the car or on your home network. Nothing is saved from outside.",
     "support_recht_fehlt": "Support permission missing – switch it on in Panoptes under Paired devices.",
     "web_link_expired": "This link has expired. Please open it again in the app.",
     "invalid_request_with_detail": "The request isn't valid: {0}",
@@ -413,6 +414,10 @@
       "system_waechter": {
         "label": "Turn Guardian on (notice)",
         "note": "The one-time question after an update whether the Guardian should be on. Telegram goes direct."
+      },
+      "navi_reicht_nicht": {
+        "label": "Charge will not reach – new route?",
+        "note": "During a guided route, once per route when the battery will not reach the next stop or destination. Only the name and arrival in percent, never a location. Nothing goes into the navigation automatically."
       }
     },
     "cloud_uebergabe_titel": "“{0}” wants to hand over the BYD cloud",
@@ -421,6 +426,12 @@
     "weiteres_geraet_titel": "Cockpit “{0}” wants to connect a phone",
     "weiteres_geraet_text": "Check number {0}",
     "ereignis_title": "Event at {0} saved",
+    "reicht_nicht_titel": "Charge will not reach – new route?",
+    "reicht_nicht_ziel": "your destination",
+    "reicht_nicht_text": "By estimate the battery will not reach {0} (arrival about {1} %).",
+    "reicht_nicht_text_ohne": "By estimate the battery will not reach {0}.",
+    "reicht_nicht_vorschlag": "A new route with a charging stop is ready: accept it in the car under Navi.",
+    "reicht_nicht_neu": "Plan again in the car under Navi.",
     "ereignis_body": "Hard braking or a bump. The video is saved for 30 days, in the car only. In the clip list you can keep or delete it.",
     "battery12v_vor_title": "12 V battery getting weaker: {0} V",
     "battery12v_vor_body": "If it drops further, the car may not start. Go for a drive or plug it in soon.",

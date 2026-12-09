@@ -116,10 +116,9 @@ public class VehicleActuatorBridgeEnergyModeTest {
 
     @Test
     public void standaloneHelperIsThePrimaryPowerTerrainPath() throws Exception {
-        String collector = at.greenchili.surfmate.testutil.Quelltext.lies(Paths.get(
-                        "src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         int methodStart = collector.indexOf("public boolean setEnergyMode(int mode)");
-        int methodEnd = collector.indexOf("private static final class EnergyRequest", methodStart);
+        int methodEnd = collector.indexOf("\n    static final class EnergyRequest", methodStart);
         String method = collector.substring(methodStart, methodEnd);
 
         int standalone = method.indexOf(
@@ -135,8 +134,7 @@ public class VehicleActuatorBridgeEnergyModeTest {
 
     @Test
     public void genericEnergyListenerFallbackFeedsRawModeDiagnostics() throws Exception {
-        String collector = at.greenchili.surfmate.testutil.Quelltext.lies(Paths.get(
-                        "src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         int typed = collector.indexOf("BydDeviceHelper.registerEnergyListener(");
         int fallback = collector.indexOf("BydDeviceHelper.registerListener(", typed);
         int fallbackEnd = collector.indexOf(
@@ -147,8 +145,8 @@ public class VehicleActuatorBridgeEnergyModeTest {
         assertTrue(fallbackRegistration.contains("energyListenerDevice, method, args"));
         assertFalse(fallbackRegistration.contains("this::onDisplayCallback"));
 
-        int handlerStart = collector.indexOf("private void onEnergyCallback(");
-        int handlerEnd = collector.indexOf("private void onGenericCallback(", handlerStart);
+        int handlerStart = collector.indexOf("\n    void onEnergyCallback(");
+        int handlerEnd = collector.indexOf("\n    void onGenericCallback(", handlerStart);
         String handler = collector.substring(handlerStart, handlerEnd);
         assertTrue(handler.contains("\"onDataChanged\".equals(method)"));
         assertTrue(handler.contains("\"onDataEventChanged\".equals(method)"));

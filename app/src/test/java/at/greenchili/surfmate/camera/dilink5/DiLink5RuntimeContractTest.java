@@ -1885,8 +1885,7 @@ public class DiLink5RuntimeContractTest {
     @Test
     public void telemetryBridgeUsesTheSelectedModeAsItsOnlyGate()
             throws IOException {
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String helper = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/byd/BydDeviceHelper.java");
         String bridge = readRepositoryFile(
@@ -2072,8 +2071,7 @@ public class DiLink5RuntimeContractTest {
                 "stubs-bydauto/android/hardware/bydauto/tyre/AbsBYDAutoTyreListener.java");
         String charging = readRepositoryFile(
                 "stubs-bydauto/android/hardware/bydauto/charging/AbsBYDAutoChargingListener.java");
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
 
         assertTrue(speed.contains("onSpeedValueChanged(double speed)"));
         assertTrue(instrument.contains(
@@ -2319,8 +2317,7 @@ public class DiLink5RuntimeContractTest {
     @Test
     public void dilink5VehicleStateStaysOnTheAppOwnedBridge()
             throws IOException {
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String bridge = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/byd/dilink5/Dilink5TelemetryBridge.java");
 

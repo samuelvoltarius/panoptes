@@ -34,8 +34,7 @@ public class AutomationSafetySettingsAssetTest {
                 "app/src/main/java/at/greenchili/surfmate/server/PositionsApiHandler.java");
         String positionsScript = readRepositoryFile(
                 "app/src/main/assets/web/shared/seat-positions.js");
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String actuator = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/services/VehicleActuatorService.java");
         String cloudClient = readRepositoryFile(

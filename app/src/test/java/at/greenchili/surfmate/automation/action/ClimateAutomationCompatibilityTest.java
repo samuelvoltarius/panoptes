@@ -89,7 +89,7 @@ public class ClimateAutomationCompatibilityTest {
         constructor.setAccessible(true);
         BydDataCollector collector = constructor.newInstance();
         FakeAcDevice device = new FakeAcDevice();
-        Field acDevice = BydDataCollector.class.getDeclaredField("acDevice");
+        Field acDevice = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "acDevice");
         acDevice.setAccessible(true);
         acDevice.set(collector, device);
 

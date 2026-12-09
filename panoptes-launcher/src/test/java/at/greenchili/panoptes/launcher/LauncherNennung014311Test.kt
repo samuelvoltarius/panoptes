@@ -13,8 +13,8 @@ import java.io.File
  */
 class LauncherNennung014311Test {
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
-    private val m by lazy { File(basis(), "src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n") }
-    private val feld by lazy { m.substring(m.indexOf("private fun fahrzeugFeld()"), m.indexOf("private fun fahrzeug3d(")) }
+    private val m by lazy { MainQuelle.text() }
+    private val feld by lazy { m.substring(m.indexOf("internal fun fahrzeugFeld()"), m.indexOf("internal fun MainActivity.fahrzeug3d(")) }
 
     @Test
     fun nennungLiegtNichtMehrUeberDemBild() {

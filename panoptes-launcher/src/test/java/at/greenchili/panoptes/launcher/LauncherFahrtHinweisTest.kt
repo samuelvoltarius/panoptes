@@ -34,7 +34,7 @@ class LauncherFahrtHinweisTest {
 
     @Test
     fun launcherSetztDenHinweisNieUndRestBleibt() {
-        val main = File("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n")
+        val main = MainQuelle.text()
         val client = File("src/main/java/at/greenchili/panoptes/launcher/PanoptesClient.kt").readText()
         for (q in listOf(main, client)) {
             assertFalse("kein Weg zum Setzen", q.contains("/api/tacho/navi/fahrt"))

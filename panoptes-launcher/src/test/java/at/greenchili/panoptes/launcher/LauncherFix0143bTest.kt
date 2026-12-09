@@ -13,7 +13,7 @@ import java.io.File
 class LauncherFix0143bTest {
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun quelle(n: String) = File(basis(), "src/main/java/at/greenchili/panoptes/launcher/$n").readText().replace("\r\n", "\n")
-    private val main get() = quelle("MainActivity.kt")
+    private val main get() = MainQuelle.text()
 
     @Test
     fun g1MusikKarteFlach() {
@@ -24,7 +24,7 @@ class LauncherFix0143bTest {
         // Höhe: Rand + Titel + Knopf passen in eine Rasterzeile auch bei 240 dpi (≈ 100 dp)
         val hoehe = 2 * (MusikKartePlatz.RAND_FLACH - 2) + 18 + 6 + MusikKartePlatz.KNOPF_FLACH
         assertTrue("$hoehe dp", hoehe <= 100)
-        val k = main.substringAfter("private fun medienKarte(").substringBefore("private fun ordnerKachel(")
+        val k = main.substringAfter("internal fun MainActivity.medienKarte(").substringBefore("internal fun MainActivity.ordnerKachel(")
         assertTrue(k.contains("val c = spalte(if (flach) MusikKartePlatz.RAND_FLACH else 20)"))
         assertTrue("Knopf vor die Quellen-Zeile", k.contains("c.addView(zugriff, c.childCount - 1, ui.lp(-1, -2, oben = 6))"))
         assertTrue(k.contains("zugriff.minimumHeight = ui.bd(MusikKartePlatz.KNOPF_FLACH)"))
@@ -73,7 +73,7 @@ class LauncherFix0143bTest {
         }
         assertTrue(DockPlatz.klimaBreite(GrosseBedienung.FAKTOR, true) < DockPlatz.klimaBreite(GrosseBedienung.FAKTOR, false))
         assertTrue("wächst mit Großer Bedienung", DockPlatz.klimaBreite(GrosseBedienung.FAKTOR, false) > DockPlatz.klimaBreite(1f, false))
-        val d = main.substringAfter("private fun dock(").substringBefore("private fun klimaBedienung(")
+        val d = main.substringAfter("internal fun dock(").substringBefore("private fun klimaBedienung(")
         assertTrue("feste Breite statt Inhaltsbreite", d.contains("z.addView(klimaBedienung(kompakt, mitKomfort), ui.lp(ui.dp(DockPlatz.klimaBreite(ui.bedien, kompakt)), ui.bd(DockPlatz.KLIMA_HOEHE), rechts = 10))"))
         assertFalse(d.contains("z.addView(klimaBedienung(), ui.lp(-2"))
         assertTrue("Mindestbreite der Temperatur passt zur Rechnung", main.contains("minWidth = ui.dp(64); gravity = Gravity.CENTER; maxLines = 1"))

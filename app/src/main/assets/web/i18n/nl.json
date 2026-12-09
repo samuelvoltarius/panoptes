@@ -5773,6 +5773,14 @@
     "planer_aw_gelernt": "Verbruik geleerd uit {n} ritten (×{f}).",
     "planer_aw_am_konto_aus": "Leren staat uit in je planner-account. Panoptes stuurt geen ritten meer.",
     "planer_aw_gespeichert": "Opgeslagen.",
+    "planer_aw_nur_auto": "Alleen in de auto of op je thuisnetwerk bevestigen.",
+    "planer_aw_nur_auto_fehler": "Niet opgeslagen: alleen in de auto of op je thuisnetwerk bevestigen.",
+    "planer_versand_zustand": "Status: laatst {zeit}, antwoord {code}.",
+    "planer_versand_fahrt": "Rit: laatst {zeit}, antwoord {code}.",
+    "planer_versand_ok": "Laatst aangekomen: {zeit}.",
+    "planer_versand_teile": "Meegestuurd: {teile}.",
+    "planer_versand_nichts": "Nog niets naar de planner gestuurd.",
+    "planer_versand_kein_netz": "geen netwerk",
     "upd_title": "App-updates",
     "upd_installed": "Geïnstalleerd",
     "upd_available": "Beschikbaar",
@@ -6998,6 +7006,12 @@
     "kette_lead": "Is je laadpaal via meerdere routes ingesteld (bijv. via wifi en via Home Assistant of de cloud van de fabrikant), dan gebruikt Panoptes de eerste die bereikbaar is. Elk commando gaat via precies één route.",
     "kette_save": "Volgorde opslaan en gebruiken",
     "kette_off": "Alleen de eerste route gebruiken",
+    "teilen_title": "Cockpit en Home Assistant",
+    "teilen_lead": "Stel de wallbox alleen hier in de auto in. Gekoppelde cockpits en Home Assistant nemen deze instelling en dezelfde modellenlijst over.",
+    "teilen_satz": "De wallbox-sleutel (Tuya „local key“) doorgeven aan gekoppelde cockpits en Home Assistant. Zonder sleutel kunnen ze de box niet zelf aanspreken. Andere inloggegevens gaan nooit mee.",
+    "teilen_an": "Aan: cockpit en Home Assistant kunnen de instelling inclusief sleutel overnemen.",
+    "teilen_aus": "Uit: cockpit en Home Assistant zien de instelling zonder sleutel.",
+    "teilen_nur_auto": "Alleen in de auto of op je thuisnetwerk met login te wijzigen. Niets opgeslagen.",
     "f_token": "API-token (of via telefoon)",
     "tuya_key_ok_lan": "Sleutel opgehaald – Panoptes bedient nu via je thuisnetwerk.",
     "tuya_key_ok": "Sleutel opgehaald. Voor lokaal bedienen vul je ook het IP-adres in je thuisnetwerk in.",
@@ -7326,6 +7340,10 @@
       "waechter_pause": {
         "label": "Bewaker gepauzeerd",
         "note": "De bewaker staat uit om stroom te sparen, of heeft hulp nodig."
+      },
+      "reicht_nicht": {
+        "label": "Reikt niet",
+        "note": "Tijdens een begeleide route, als de accu niet tot de volgende stop reikt."
       },
       "laden": {
         "label": "Laden",

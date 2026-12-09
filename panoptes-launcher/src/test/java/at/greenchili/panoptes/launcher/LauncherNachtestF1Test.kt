@@ -13,7 +13,7 @@ class LauncherNachtestF1Test {
     private fun datei(rel: String): File { val f = File(rel); return if (f.exists()) f else File("panoptes-launcher/$rel") }
     private fun lies(rel: String): String = datei(rel).readText().replace("\r\n", "\n")
     private val quelle = "src/main/java/at/greenchili/panoptes/launcher/"
-    private val m by lazy { lies(quelle + "MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
 
     // ---------- F1 ----------
@@ -39,11 +39,11 @@ class LauncherNachtestF1Test {
     fun f1AlleExecutorUndRueckrufeDerActivityAbgesichert() {
         // kein ungeschützter Executor und kein roher Main-Handler mehr in der Activity
         assertFalse(m.contains("Executors.newSingleThreadExecutor()"))
-        assertTrue(m.contains("private val io = SichererIo()"))
+        assertTrue(m.contains("internal val io = SichererIo()"))
         assertTrue(m.contains("private val klimaIo = SichererIo()"))
-        assertTrue(m.contains("private val layoutIo = SichererIo()"))
+        assertTrue(m.contains("internal val layoutIo = SichererIo()"))
         // Rückrufe (ladeApps → baueAlles usw.) nur in einer lebenden Activity
-        assertTrue(m.contains("private val main: Handler = LebensHandler { !isFinishing && !isDestroyed }"))
+        assertTrue(m.contains("internal val main: Handler = LebensHandler { !isFinishing && !isDestroyed }"))
         assertFalse(m.contains("Handler(Looper.getMainLooper())"))
         val l = lies(quelle + "Lebenszeit.kt")
         assertTrue(l.contains("override fun dispatchMessage(msg: Message)") && l.contains("if (lebt()) super.dispatchMessage(msg)"))
@@ -59,7 +59,7 @@ class LauncherNachtestF1Test {
 
     @Test
     fun n1MusikHinweisWirdNichtAbgeschnitten() {
-        val k = block("private fun medienKarte(", "private fun ordnerKachel(")
+        val k = block("internal fun MainActivity.medienKarte(", "internal fun MainActivity.ordnerKachel(")
         assertTrue(k.contains("quelle.addView(qName, ui.lp(0, -2, 1f))"))
         assertTrue(k.contains("qName.maxLines = if (daten) 2 else if (MusikKartePlatz.flach(e.h)) 2 else 4"))
         for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
@@ -73,7 +73,7 @@ class LauncherNachtestF1Test {
     fun n2UhrIstNachDemNeuaufbauSofortDa() {
         val s = block("private fun statusLeiste()", "private fun statusIcon(")
         assertTrue("sofort gefüllt", s.contains("statusAktualisierer += fuellen\n        fuellen()"))
-        val b = block("private fun baueAlles()", "private fun zeigeHinweis(")
+        val b = block("internal fun baueAlles()", "internal fun zeigeHinweis(")
         assertTrue("nächster Takt aktualisiert sicher", b.indexOf("taktStand = \"\"") > b.indexOf("statusAktualisierer.clear()"))
     }
 }

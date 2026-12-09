@@ -109,11 +109,11 @@ class LauncherL48Test {
 
     @Test
     fun vertrag() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("selbstSteuern(); standUhrPruefen()"))
         assertTrue(m.contains("override fun onUserInteraction()"))
         assertTrue(m.contains("letzteBedienung = System.currentTimeMillis()"))
-        val st = m.substringAfter("private fun selbstSteuern()").substringBefore("private fun nachtJetzt()")
+        val st = m.substringAfter("internal fun selbstSteuern()").substringBefore("private fun nachtJetzt()")
         // nur Anzeige und Seitenwechsel: kein Kern-Aufruf, kein Fahrzeugweg
         for (verboten in listOf("client.", "befehl", "command", "klima", "kernSpeichern"))
             assertFalse(verboten, st.lowercase().contains(verboten.lowercase()))

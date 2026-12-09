@@ -65,7 +65,11 @@ public class FernKlimaAnzeigenTest {
         assertTrue(tg.contains("data(\"GET_FERNKLIMA\", ctx)"));
         assertTrue(tg.contains("status.fernklima_laeuft"));
         assertTrue(datei("java/at/greenchili/surfmate/server/SurveillanceIpcServer.java").contains("case \"GET_FERNKLIMA\""));
-        String m = launcher("java/at/greenchili/panoptes/launcher/MainActivity.kt");
+        // Q-5 (0.1.43.41): die MainActivity des Launchers steht in mehreren Dateien
+        String m = launcher("java/at/greenchili/panoptes/launcher/MainActivity.kt")
+                + launcher("java/at/greenchili/panoptes/launcher/MainActivityKacheln.kt")
+                + launcher("java/at/greenchili/panoptes/launcher/MainActivityEinstellungen.kt")
+                + launcher("java/at/greenchili/panoptes/launcher/MainActivityFelder.kt");
         assertTrue(m.contains("null -> fernText(k)"));
         assertTrue("nur wenn das Auto selbst nichts meldet", m.contains("when (k?.an) { true ->"));
     }

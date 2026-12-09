@@ -18,14 +18,14 @@ class LauncherGestaltenTest {
         return f.readText().replace("\r\n", "\n")
     }
 
-    private val m by lazy { lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
 
     // ---------- 1 Auswahl-Fehler ----------
 
     @Test
     fun auswahlZeigtDieListeAuchMitHinweis() {
-        val a = block("private fun auswahl(", "private fun auswahlKopf(")
+        val a = block("internal fun MainActivity.auswahl(", "internal fun MainActivity.auswahlKopf(")
         assertFalse("setMessage verdrängt setItems", a.contains("setMessage"))
         assertTrue(a.contains("b.setItems(Auswahl.eintraege(punkte))"))
         assertTrue("Hinweis im Kopf über der Liste", a.contains("b.setCustomTitle(auswahlKopf(titel, fuss))"))
@@ -35,9 +35,9 @@ class LauncherGestaltenTest {
         assertArrayEquals(LauncherGroesse.WAHL.toTypedArray(), Auswahl.eintraege(groesse))
         assertEquals(listOf("panoptes", "cockpit"), Raster.hintergrundWahl(false, false, false))
         assertEquals(listOf("panoptes", "cockpit", "bild", "video", "eigen"), Raster.hintergrundWahl(true, true, true))
-        val hg = block("private fun hintergrundWaehlen()", "private fun hgName(")
+        val hg = block("internal fun MainActivity.hintergrundWaehlen()", "internal fun MainActivity.hgName(")
         assertTrue(hg.contains("Raster.hintergrundWahl(") && hg.contains("fuss = getString(R.string.hg_hinweis)"))
-        assertTrue(block("private fun groesseWaehlen()", "private fun hintergrundWaehlen()").contains("fuss = getString(R.string.groesse_hinweis)"))
+        assertTrue(block("internal fun MainActivity.groesseWaehlen()", "internal fun MainActivity.hintergrundWaehlen()").contains("fuss = getString(R.string.groesse_hinweis)"))
     }
 
     // ---------- 2 Designs + Akzent ----------
@@ -106,7 +106,7 @@ class LauncherGestaltenTest {
         assertFalse("Uhr ab Werk aus (nichts still geändert)", "uhr" in Raster.SPALTE_STANDARD)
         val l = Raster.spalte(Raster.standard(null), listOf("uhr", "akku", "unsinn"))
         assertEquals(listOf("akku", "uhr"), l.spalte)
-        val sp = block("private fun statusSpalte()", "private fun naviWahl()")
+        val sp = block("internal fun MainActivity.statusSpalte()", "internal fun MainActivity.naviWahl()")
         for (t in Raster.SPALTE_TEILE) assertTrue(t, sp.contains("\"$t\" in t"))
         assertTrue("Start immer da", sp.contains("getString(R.string.leiste_start)) { splitVerlassen() }"))
         assertTrue(m.contains(".setMultiChoiceItems(namen, an)"))
@@ -121,7 +121,7 @@ class LauncherGestaltenTest {
         assertEquals(true, s.locked)
         assertNull(LauncherContract.parseSummary("""{"state":{"locked":null}}""").locked)
         assertNull(LauncherContract.parseSummary("""{}""").locked)
-        val frage = block("private fun schlossFrage()", "private fun ladenKachel(")
+        val frage = block("internal fun MainActivity.schlossFrage()", "internal fun MainActivity.ladenKachel(")
         assertTrue("Fahrsperre", frage.contains("if (!darfBedienen()) return"))
         assertTrue("Rückfrage, dann Panoptes", frage.contains("setPositiveButton(R.string.in_panoptes) { _, _ -> oeffnePanoptes(\"vehicle\") }"))
         assertFalse("kein Fahrzeugbefehl aus dem Launcher", m.contains("/api/launcher/v1/vehicle"))
@@ -152,7 +152,7 @@ class LauncherGestaltenTest {
 
     @Test
     fun allesUnterErweitertUndInFuenfSprachen() {
-        val e = block("private fun einstellungen(erweitert: Boolean = false)", "private fun groesseName(")
+        val e = block("internal fun MainActivity.einstellungen(erweitert: Boolean = false)", "internal fun MainActivity.groesseName(")
         val oben = e.substring(0, e.indexOf("} else {"))
         val unten = e.substring(e.indexOf("} else {"))
         for (f in listOf("designWaehlen()", "akzentWaehlen()", "bildWaehlen()", "abstandWaehlen()", "spalteWaehlen()")) {

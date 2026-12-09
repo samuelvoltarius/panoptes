@@ -126,6 +126,7 @@ public final class Uebergabe {
         }
         e.ergebnis("wireguard", at.greenchili.surfmate.wireguard.WireGuardStore.delete());
         loesche(e, "wallbox.json");
+        loesche(e, at.greenchili.surfmate.wallbox.WallboxEinrichtung.DATEI);   // 0.1.43.41 V-9c Schalter „teilen“
         loesche(e, "ha_geraete.json");
         // Was Panoptes nicht selbst löschen kann:
         e.offen.add("byd_konto_im_auto");           // BYD-App/Konto im Infotainment: BYD-Einstellungen

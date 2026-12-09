@@ -5773,6 +5773,14 @@
     "planer_aw_gelernt": "Verbrauch gelernt aus {n} Fahrten (×{f}).",
     "planer_aw_am_konto_aus": "Lernen ist in deinem Planer-Konto ausgeschaltet. Panoptes sendet keine Fahrten mehr.",
     "planer_aw_gespeichert": "Gespeichert.",
+    "planer_aw_nur_auto": "Nur am Auto oder im Heimnetz bestätigen.",
+    "planer_aw_nur_auto_fehler": "Nicht gespeichert: Nur am Auto oder im Heimnetz bestätigen.",
+    "planer_versand_zustand": "Zustand: zuletzt {zeit}, Antwort {code}.",
+    "planer_versand_fahrt": "Fahrt: zuletzt {zeit}, Antwort {code}.",
+    "planer_versand_ok": "Zuletzt angekommen: {zeit}.",
+    "planer_versand_teile": "Mit dabei: {teile}.",
+    "planer_versand_nichts": "Noch nichts an den Planer gesendet.",
+    "planer_versand_kein_netz": "kein Netz",
     "upd_title": "App-Updates",
     "upd_installed": "Installiert",
     "upd_available": "Verfügbar",
@@ -6998,6 +7006,12 @@
     "kette_lead": "Ist deine Wallbox über mehrere Wege eingerichtet (z. B. im WLAN und über Home Assistant oder die Hersteller-Cloud), nimmt Panoptes den ersten erreichbaren. Jeder Befehl geht über genau einen Weg.",
     "kette_save": "Reihenfolge speichern und nutzen",
     "kette_off": "Nur den ersten Weg nutzen",
+    "teilen_title": "Cockpit und Home Assistant",
+    "teilen_lead": "Richte die Wallbox nur hier im Auto ein. Gekoppelte Cockpits und Home Assistant übernehmen diese Einrichtung und dieselbe Modellliste.",
+    "teilen_satz": "Den Wallbox-Schlüssel (Tuya „local key“) an gekoppelte Cockpits und Home Assistant weitergeben. Ohne ihn können sie die Box nicht selbst ansprechen. Andere Zugangsdaten gehen nie mit.",
+    "teilen_an": "An: Cockpit und Home Assistant können die Einrichtung samt Schlüssel übernehmen.",
+    "teilen_aus": "Aus: Cockpit und Home Assistant sehen die Einrichtung ohne Schlüssel.",
+    "teilen_nur_auto": "Nur am Auto oder im Heimnetz mit Login umschaltbar. Nichts gespeichert.",
     "f_token": "API-Token (oder per Handy)",
     "tuya_key_ok_lan": "Schlüssel geholt – Panoptes steuert jetzt im Heimnetz.",
     "tuya_key_ok": "Schlüssel geholt. Für lokal noch die IP im Heimnetz eintragen.",
@@ -7326,6 +7340,10 @@
       "waechter_pause": {
         "label": "Wächter pausiert",
         "note": "Der Wächter ist aus, um Strom zu sparen, oder braucht Hilfe."
+      },
+      "reicht_nicht": {
+        "label": "Reicht nicht",
+        "note": "Während einer geführten Route, wenn der Akku nicht bis zum nächsten Stopp reicht."
       },
       "laden": {
         "label": "Laden",

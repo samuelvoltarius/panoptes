@@ -104,7 +104,7 @@ public class LokalBeiWachemAutoTest {
 
     @Test
     public void sitzheizungPrueftDieWirkung() throws Exception {
-        String c = lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String c = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         int a = c.indexOf("public boolean setSeatHeating(int position, int level) {");
         String body = c.substring(a, c.indexOf("public boolean setSeatVentilation(", a));
         int setzen = body.indexOf("\"setSeatHeatingState\"");

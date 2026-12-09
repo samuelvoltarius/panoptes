@@ -2250,6 +2250,40 @@
         "Na elke rit zonder laden gaan alleen km, kWh, duur, temperatuur en hoogtemeters naar de planner – geen plaats, geen tijdstip. Uitzetten wist het geleerde meteen.",
         "Bij het plannen toont de kaart waarmee gerekend is, bijvoorbeeld „Start 63 % van de auto” en „Verbruik ×1,09 uit 4 ritten”."
       ]
+    },
+    {
+      "version": "0.1.43.41",
+      "versionCode": 125,
+      "de": [
+        "Bestätigst du „Mit den Werten deines Autos planen“ von unterwegs, sagt Panoptes jetzt klar: Nur am Auto oder im Heimnetz bestätigen. Vorher wurde nichts gespeichert, ohne dass es zu sehen war.",
+        "Unter Routenplaner-Konto siehst du klein, was zuletzt an den Planer ging: wann, mit welcher Antwort und welche Felder – nie ein Ort.",
+        "Reicht der Akku auf einer geführten Route nicht mehr, kommt einmal je Route die Meldung „Reicht nicht – neue Route?“ aufs Handy. Ins Navi geht nichts von selbst.",
+        "Die Wallbox richtest du nur noch im Auto ein. Cockpit und Home Assistant können diese Einrichtung und dieselbe Modellliste übernehmen; den Wallbox-Schlüssel geben sie nur, wenn du es im Auto erlaubst."
+      ],
+      "en": [
+        "If you confirm “Plan with your car's values” while away, Panoptes now says clearly: only confirm at the car or on your home network. Before, nothing was saved without you seeing it.",
+        "Under Route planner account you see in small print what last went to the planner: when, with which response and which fields – never a location.",
+        "If the battery will no longer reach on a guided route, your phone gets the message “Charge will not reach – new route?” once per route. Nothing goes into the navigation by itself.",
+        "You now set up the wallbox only in the car. Cockpit and Home Assistant can take over this setup and the same model list; the wallbox key is only passed on if you allow it in the car."
+      ],
+      "fr": [
+        "Si tu confirmes « Planifier avec les valeurs de ta voiture » depuis l’extérieur, Panoptes l’indique clairement : à confirmer uniquement dans la voiture ou sur le réseau domestique. Avant, rien n’était enregistré sans que cela se voie.",
+        "Sous Compte du planificateur, tu vois en petit ce qui a été envoyé en dernier au planificateur : quand, avec quelle réponse et quels champs – jamais de position.",
+        "Si la batterie ne suffit plus sur un itinéraire guidé, ton téléphone reçoit une fois par itinéraire le message « Autonomie insuffisante – nouvel itinéraire ? ». Rien n’est envoyé seul à la navigation.",
+        "La wallbox se configure désormais uniquement dans la voiture. Le cockpit et Home Assistant peuvent reprendre cette configuration et la même liste de modèles ; la clé de la wallbox n’est transmise que si tu l’autorises dans la voiture."
+      ],
+      "it": [
+        "Se confermi “Pianifica con i valori della tua auto” da fuori, Panoptes ora lo dice chiaramente: conferma solo in auto o nella rete di casa. Prima non veniva salvato nulla senza che si vedesse.",
+        "In Account del pianificatore vedi in piccolo cosa è stato inviato per ultimo: quando, con quale risposta e quali campi – mai una posizione.",
+        "Se la batteria non basta più su un percorso guidato, il telefono riceve una volta per percorso il messaggio “Non basta – nuovo percorso?”. Nulla va da solo al navigatore.",
+        "La wallbox ora si configura solo in auto. Cockpit e Home Assistant possono riprendere questa configurazione e lo stesso elenco di modelli; la chiave della wallbox passa solo se lo permetti in auto."
+      ],
+      "nl": [
+        "Bevestig je „Plannen met de waarden van je auto” van buitenaf, dan zegt Panoptes nu duidelijk: alleen in de auto of op je thuisnetwerk bevestigen. Eerder werd er niets opgeslagen zonder dat je het zag.",
+        "Onder Routeplanner-account zie je klein wat het laatst naar de planner ging: wanneer, met welk antwoord en welke velden – nooit een locatie.",
+        "Reikt de accu op een begeleide route niet meer, dan krijgt je telefoon één keer per route het bericht „Reikt niet – nieuwe route?”. Er gaat niets vanzelf naar de navigatie.",
+        "De wallbox stel je nu alleen in de auto in. Cockpit en Home Assistant kunnen die instelling en dezelfde modellenlijst overnemen; de wallbox-sleutel gaat alleen mee als je het in de auto toestaat."
+      ]
     }
   ]
 }

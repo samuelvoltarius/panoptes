@@ -20,7 +20,7 @@ class LauncherRundgang1208Test {
     private fun quelle(rel: String): String =
         listOf(File(rel), File("panoptes-launcher/$rel")).first { it.isFile }.readText().replace("\r\n", "\n")
 
-    private val main by lazy { quelle("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt") }
+    private val main by lazy { MainQuelle.text() }
 
     /** Stream, der unendlich viele Bytes liefert und zählt, wie viele gelesen wurden. */
     private class Endlos : InputStream() {
@@ -97,12 +97,12 @@ class LauncherRundgang1208Test {
         assertTrue("Fehler fangen auch Error (Speicher/Stapel)", main.contains("} catch (_: Throwable) {   // D-1"))
         val c = main.substringAfter("override fun onCreate(").substringBefore("override fun onNewIntent(")
         assertTrue("Start: nicht zeichenbar = Standard-Layout", c.contains("try { baueAlles() } catch (t: Throwable) { layoutNotfall(t) }"))
-        val lade = main.substringAfter("private fun ladeLayout()").substringBefore("private fun aendern(")
+        val lade = main.substringAfter("internal fun MainActivity.ladeLayout()").substringBefore("internal fun MainActivity.aendern(")
         assertFalse(lade.contains("Raster.fromJson("))
         assertTrue(lade.contains("LayoutDatei.gespeichert(") && lade.contains("?: Raster.standard(null)"))
-        val notfall = main.substringAfter("private fun layoutNotfall(").substringBefore("private fun sicherZeichnen(")
+        val notfall = main.substringAfter("internal fun MainActivity.layoutNotfall(").substringBefore("internal fun MainActivity.sicherZeichnen(")
         assertTrue(notfall.contains("aendern(Raster.standard(null))") && notfall.contains("KEY_LAYOUT_KAPUTT"))
-        assertTrue("Kern-Stand zeichnet mit Rückfall", main.substringAfter("private fun uebernimmKern(").substringBefore("private fun kernSpeichern(").contains("sicherZeichnen()"))
+        assertTrue("Kern-Stand zeichnet mit Rückfall", main.substringAfter("internal fun MainActivity.uebernimmKern(").substringBefore("internal fun MainActivity.kernSpeichern(").contains("sicherZeichnen()"))
     }
 
     // ---------------- D-2: Sicherheitsnetz ----------------
@@ -162,15 +162,15 @@ class LauncherRundgang1208Test {
     }
 
     @Test fun d3ImportVorlageUndZuruecksetzenSichernVorher() {
-        val t = main.substringAfter("private fun layoutTauschen(").substringBefore("private fun layoutNotfall(")
+        val t = main.substringAfter("internal fun MainActivity.layoutTauschen(").substringBefore("internal fun MainActivity.layoutNotfall(")
         assertTrue("erst sichern, dann ersetzen", t.indexOf("rueckwegMerken(Rueckweg.neu(") in 0 until t.indexOf("aendern(neu)"))
         assertTrue("nicht zeichenbar = altes bleibt", t.contains("aendern(alt); baueAlles()"))
         assertTrue(main.substringAfter("REQ_IMPORT -> {").substringBefore("}\n            }").contains("layoutTauschen(neu, getString(R.string.import_ok))"))
-        assertTrue(main.substringAfter("private fun zuruecksetzenFragen()").substringBefore("private class Frageknopf").contains("layoutTauschen(Raster.standard("))
-        assertTrue(main.substringAfter("private fun vorlageSetzen(").substringBefore("// ====").contains("layoutTauschen(Vorlagen.anwenden(layout, neu)"))
+        assertTrue(main.substringAfter("internal fun MainActivity.zuruecksetzenFragen()").substringBefore("internal class Frageknopf").contains("layoutTauschen(Raster.standard("))
+        assertTrue(main.substringAfter("internal fun MainActivity.vorlageSetzen(").substringBefore("// ====").contains("layoutTauschen(Vorlagen.anwenden(layout, neu)"))
         assertTrue("erster Start ohne Rückgängig", main.contains("vorlageSetzen(v, rueckweg = false)"))
-        assertTrue("Balken übersteht den Neuaufbau", main.substringAfter("private fun baueAlles()").substringBefore("private fun zeigeHinweis(").contains("rueckBalkenZeigen()"))
-        val r = main.substringAfter("private fun rueckgaengigAusfuehren()").substringBefore("// ====")
+        assertTrue("Balken übersteht den Neuaufbau", main.substringAfter("internal fun baueAlles()").substringBefore("internal fun zeigeHinweis(").contains("rueckBalkenZeigen()"))
+        val r = main.substringAfter("internal fun MainActivity.rueckgaengigAusfuehren()").substringBefore("// ====")
         assertTrue("alte Größe wieder (Vorlage mit Größe)", r.contains("LauncherGroesse.speichern(this, s.groesse); recreate()"))
         assertTrue("nur im Stand", r.contains("!darfBedienen()"))
     }
@@ -226,9 +226,9 @@ class LauncherRundgang1208Test {
     // ---------------- U-8 ----------------
 
     @Test fun u8ErsteFrageImLauncherStil() {
-        val a = main.substringAfter("private fun startAngebot()").substringBefore("private fun istStartbildschirm()")
+        val a = main.substringAfter("internal fun MainActivity.startAngebot()").substringBefore("internal fun MainActivity.istStartbildschirm()")
         assertFalse(a.contains("AlertDialog"))
-        val f = main.substringAfter("private fun frage(").substringBefore("// ====")
+        val f = main.substringAfter("internal fun MainActivity.frage(").substringBefore("// ====")
         assertTrue("große Knöpfe", f.contains("ui.bd(Mass.TIPPFLAECHE)") && f.contains("ui.act(null, k.text, primary = k.hervor)"))
         assertTrue("eigene Ebene über offenen Fenstern", f.contains("root.addView(ebene, FrameLayout.LayoutParams(-1, -1))") && !f.contains("schliesseOverlay()"))
         assertTrue("Zurück schließt zuerst die Frage", main.substringAfter("override fun onBackPressed()").substringBefore("// ====").contains("frageEbene != null -> frageZu()"))
@@ -239,9 +239,9 @@ class LauncherRundgang1208Test {
         assertFalse(DockPlatz.appsEinstellungenImDock(reiterZeileSichtbar = true))
         assertTrue("ohne die zwei ist das Dock schmaler", DockPlatz.fest(1f, ohneAppsEinstellungen = true) < DockPlatz.fest(1f))
         assertEquals(DockPlatz.fest(1f) - 2 * 76 - 10, DockPlatz.fest(1f, true))
-        val d = main.substringAfter("private fun dock(").substringBefore("private fun klimaBedienung(")
+        val d = main.substringAfter("internal fun dock(").substringBefore("private fun klimaBedienung(")
         assertTrue(d.contains("DockPlatz.appsEinstellungenImDock(reiterZeileSichtbar())") && d.contains("if (mitAppsEinstellungen) {"))
-        val r = main.substringAfter("private fun reiterZeile(").substringBefore("// ---------- Dock")
+        val r = main.substringAfter("internal fun reiterZeile(").substringBefore("// ---------- Dock")
         assertFalse("„Hinzufügen“ nur im Dock", r.contains("getString(R.string.hinzufuegen)"))
         assertTrue("Plus mit Ansage", r.contains("contentDescription = getString(R.string.waehle_schnell)"))
         assertTrue("Dock-Beschriftung größer als 12 sp", DockPlatz.SCHRIFT >= 14f)
@@ -257,7 +257,7 @@ class LauncherRundgang1208Test {
         assertFalse(DatenHinweis.reifenZeigen(null))
         assertFalse(DatenHinweis.reifenZeigen(LauncherReifen(null, null, null, null, 2.0, 3.0)))
         assertTrue(DatenHinweis.reifenZeigen(LauncherReifen(null, 2.4, null, null, null, null)))
-        val f = main.substringAfter("private fun fahrzeugFeld()").substringBefore("private fun buehneUeber(")
+        val f = main.substringAfter("internal fun fahrzeugFeld()").substringBefore("internal fun MainActivity.buehneUeber(")
         assertTrue(f.contains("DatenHinweis.grund(s, online, KernVerbindung.ohnePanoptes())") && f.contains("DatenHinweis.reifenZeigen(r)"))
     }
 }

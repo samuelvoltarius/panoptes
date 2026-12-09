@@ -54,6 +54,8 @@ public final class RangeWatchDienst {
     private final PlanAbweichung abweichung = new PlanAbweichung();
     private volatile PlanAbweichung.Befund letzterBefund;
     private final BandRegel band;
+    /** 0.1.43.41 V-9b: „Reicht nicht – neue Route?“ einmal je Route aufs Handy. */
+    private final ReichtNichtMeldung reichtNicht = new ReichtNichtMeldung();
     private ScheduledExecutorService exec;
 
     private RangeWatchDienst() {
@@ -199,6 +201,7 @@ public final class RangeWatchDienst {
         if (!faehrt) {
             letzteAntwort = inaktiv("steht");
             band.zuruecksetzen();
+            reichtNicht.zuruecksetzen();
             return;
         }
         JSONObject planner = plannerConfig();
@@ -260,6 +263,7 @@ public final class RangeWatchDienst {
             stoppMelden(token, planner.optString("autoId", ""), l);
             belegungHolen(now, l);
             bandZeigen(now, planner, l, Neuplanung.fuersBand(vs));
+            handyMelden(now, l, vs);
         } else {
             letzteAntwort = a;
         }
@@ -333,6 +337,27 @@ public final class RangeWatchDienst {
         if (an == null) return;
         at.greenchili.surfmate.byd.MessageOverlayController.showBand(an.titel, an.zeile2, an.stufe, an.dauerMs);
         if (an.ansagen) at.greenchili.surfmate.byd.AudioPlaybackController.speak(an.titel, "voice");
+    }
+
+    /**
+     * 0.1.43.41 V-9b: bei stabilem „Reicht nicht“ einmal je Route eine Meldung aufs Handy (vorhandener Weg
+     * NotificationBus → Handy-Push, Kategorie navi.reicht_nicht; INFO, daher nicht doppelt über Telegram).
+     * Nur Name des nächsten Stopps/Ziels und Prozent, nie eine Position; ins Navi geht nichts automatisch.
+     */
+    private void handyMelden(long now, RangeWatch.Lage l, Neuplanung.Vorschlag vs) {
+        if (!reichtNicht.pruefe(now, planKennung, l.stufe)) return;
+        try {
+            boolean mitVorschlag = vs != null && "stopp".equals(vs.art);
+            String[] tz = ReichtNichtMeldung.text(at.greenchili.surfmate.server.Messages::text,
+                    l.naechsterName, l.prognoseProzent, mitVorschlag);
+            at.greenchili.surfmate.notifications.NotificationBus.get().publish(
+                    new at.greenchili.surfmate.notifications.NotificationEvent(ReichtNichtMeldung.KATEGORIE,
+                            at.greenchili.surfmate.notifications.NotificationEvent.Severity.INFO, tz[0], tz[1],
+                            "reicht-nicht", "/local/navi.html", null));
+            logger.info("Reicht nicht: Meldung ans Handy" + (mitVorschlag ? " (mit Vorschlag)" : ""));
+        } catch (Throwable t) {
+            logger.warn("Reicht-nicht-Meldung: " + t.getClass().getSimpleName());
+        }
     }
 
     private void planHolen(String[] token, String autoId, double reserve) {

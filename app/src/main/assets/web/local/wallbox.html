@@ -238,6 +238,18 @@
                 <div id="lps"></div>
             </article>
 
+            <!-- 0.1.43.41 V-9c: einmal im Auto einrichten, Cockpit und Home Assistant übernehmen es -->
+            <article class="tc" id="teilenKarte">
+                <h2 data-i18n="wallbox.teilen_title">Cockpit und Home Assistant</h2>
+                <p data-i18n="wallbox.teilen_lead">Richte die Wallbox nur hier im Auto ein. Gekoppelte Cockpits und Home Assistant übernehmen diese Einrichtung und dieselbe Modellliste.</p>
+                <label class="reihe" style="gap:10px;align-items:flex-start;cursor:pointer;">
+                    <input type="checkbox" id="teilenCheck" style="width:20px;height:20px;margin-top:3px;flex:0 0 auto;">
+                    <span data-i18n="wallbox.teilen_satz">Den Wallbox-Schlüssel (Tuya „local key“) an gekoppelte Cockpits und Home Assistant weitergeben. Ohne ihn können sie die Box nicht selbst ansprechen. Andere Zugangsdaten gehen nie mit.</span>
+                </label>
+                <p class="warn" id="teilenFehler" hidden></p>
+                <p id="teilenStand" style="opacity:.8;font-size:13px;"></p>
+            </article>
+
             <article class="tc">
                 <h2 data-i18n="wallbox.log">Protokoll</h2>
                 <ul class="log" id="log"></ul>
@@ -1017,7 +1029,32 @@
                 konfig = d; adapterId = adapterAusKonfig(); waehleAdapter(adapterId); ladeStatus();
             });
         };
-        Promise.all([tuyaModelleLaden(), adapterLaden()]).then(function () { zeichneAdapter(); return ladeKonfig(); }).then(haRueckruf).then(ladeStatus);
+        // 0.1.43.41 V-9c: Schalter „teilen“ (nur am Auto oder mit Login; Kopplungen und Handy-Web bekommen 403)
+        function teilenZeigen(d) {
+            var an = !!(d && d.an);
+            $('teilenCheck').checked = an;
+            $('teilenStand').textContent = an ? t('wallbox.teilen_an', 'An: Cockpit und Home Assistant können die Einrichtung samt Schlüssel übernehmen.')
+                : t('wallbox.teilen_aus', 'Aus: Cockpit und Home Assistant sehen die Einrichtung ohne Schlüssel.');
+        }
+        function teilenLaden() {
+            return api('GET', '/api/wallbox/einrichtung').then(function (d) {
+                if (d._status === 200 && d.teilen) { $('teilenKarte').hidden = false; teilenZeigen(d.teilen); }
+                else $('teilenKarte').hidden = true;
+            }, function () { $('teilenKarte').hidden = true; });
+        }
+        $('teilenCheck').onchange = function () {
+            var an = $('teilenCheck').checked;
+            $('teilenFehler').hidden = true;
+            api('POST', '/api/wallbox/teilen', { an: an }).then(function (d) {
+                if (d.ok) { teilenZeigen(d); toast(t('wallbox.saved', 'Gespeichert'), true); return; }
+                var m = d._status === 403 ? t('wallbox.teilen_nur_auto', 'Nur am Auto oder im Heimnetz mit Login umschaltbar. Nichts gespeichert.')
+                    : t('wallbox.err', 'Fehler: {code}', { code: d.grund || d._status });
+                $('teilenFehler').textContent = m; $('teilenFehler').hidden = false;
+                toast(m, false);
+                teilenLaden();
+            });
+        };
+        Promise.all([tuyaModelleLaden(), adapterLaden()]).then(function () { zeichneAdapter(); return ladeKonfig(); }).then(haRueckruf).then(ladeStatus).then(teilenLaden);
         setInterval(function () { if (!document.hidden && $('dlg').style.display !== 'flex') ladeStatus(); }, 15000);
     });
 })();

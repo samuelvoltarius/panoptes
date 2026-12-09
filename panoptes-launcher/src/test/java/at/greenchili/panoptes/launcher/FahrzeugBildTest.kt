@@ -135,7 +135,7 @@ class FahrzeugBildTest {
             val x = lies("src/main/res/$d/strings.xml")
             for (i in 15..20) assertTrue("$d motiv_$i", x.contains("name=\"motiv_$i\""))
         }
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("SzenenBilder.anmelden(this)"))
         assertTrue(m.contains("R.string.motiv_20)"))
     }
@@ -264,8 +264,8 @@ class FahrzeugBildTest {
         val w = File(basis(), "../tools/launcher_fahrzeugbilder.py").readText()
         assertTrue(w.contains("FREISTELLER_SHA") && w.contains("def freigestellt(") && w.contains("alpha_quality"))
         // Standard: eigenes Bild zuerst (Rendering in Lackfarbe bzw. Foto), mit Namensnennung, sonst /api/models/art
-        val main = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
-        val s = main.substring(main.indexOf("private fun standbildLaden("), main.indexOf("private var standbild:"))
+        val main = MainQuelle.text()
+        val s = main.substring(main.indexOf("internal fun MainActivity.standbildLaden("), main.indexOf("internal fun MainActivity.accText("))
         assertTrue(s.indexOf("FahrzeugBild.holen(this, modell, FahrzeugStart.lack(farbe, ui.p), fertig)") in 1 until s.indexOf("client.fahrzeugBild(modell)"))
         assertTrue(s.contains("FahrzeugBild.fotoHolen(this, modell, fertig)") && s.contains("Namensnennung.lokal(this, it)"))
         assertTrue(main.contains("if (eigenes || !layout.zeige3d || modell == null || !online || RendererWache.aus(renderTot)) {"))   // + D-2 (Rundgang 08.12.)

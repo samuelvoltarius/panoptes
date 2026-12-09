@@ -28,8 +28,8 @@ class LauncherFernStufeTest {
 
     @Test
     fun launcherTextNimmtDenAbstandZurMitteNichtDieRoheStufe() {
-        val m = File("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n")
-        val f = m.substring(m.indexOf("private fun fernText("), m.indexOf("/** Rückmeldung nach einem Klima-Tipp"))
+        val m = MainQuelle.text()
+        val f = m.substring(m.indexOf("internal fun MainActivity.fernText("), m.indexOf("/** Rückmeldung nach einem Klima-Tipp"))
         assertTrue(f.contains("Fahrsicherheit.klimaStufe(k.fernStufe)"))
         assertTrue(f.contains("getString(R.string.fern_art_heizen, ks.second)"))
         assertTrue(f.contains("getString(R.string.fern_art_kuehlen, ks.second)"))

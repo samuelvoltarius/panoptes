@@ -57,7 +57,7 @@ public class FensterHeckklappeEchoTest {
 
     private static int invoke(int offen, int zu) {
         try {
-            java.lang.reflect.Method m = BydDataCollector.class.getDeclaredMethod("sammelZustand", int.class, int.class);
+            java.lang.reflect.Method m = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class, "sammelZustand", int.class, int.class);
             m.setAccessible(true);
             return (Integer) m.invoke(null, offen, zu);
         } catch (Exception e) {
@@ -77,7 +77,7 @@ public class FensterHeckklappeEchoTest {
         assertTrue(r.contains("mitEcho(name(), ok, () -> c.readWindowOpenState(fenster), sollZustand,"));
         // Schloss-Prüfung vor dem Öffnen bleibt
         assertTrue(r.contains("if (c.readDoorLockState() != BydDataCollector.DOOR_STATE_UNLOCK) return false;"));
-        String k = lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String k = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue(k.contains("readDoorOpenState(BodyworkConstants.AREA_TRUNK,"));
     }
 }

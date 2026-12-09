@@ -75,8 +75,8 @@ class LauncherKameraTest {
 
     @Test
     fun spielenUndListeNurImStandUndMitGeprueftenWerten() {
-        val m = quelle("MainActivity.kt")
-        val i = m.indexOf("private fun aufnahmenFenster")
+        val m = MainQuelle.roh()
+        val i = m.indexOf("internal fun MainActivity.aufnahmenFenster")
         assertTrue(i > 0)
         val block = m.substring(i, i + 1300)
         assertTrue(block.contains("Kamera.erlaubt"))
@@ -92,7 +92,7 @@ class LauncherKameraTest {
         assertTrue(block.contains("Kamera.idGueltig(id)"))
         assertTrue(block.contains("\"holen\"") && block.contains("\"aufnahme\""))
         assertFalse(block.contains("/api/recordings")); assertFalse(block.contains("DELETE"))
-        assertTrue(quelle("MainActivity.kt").contains("AufnahmeQrFenster(this, ui, id)"))
+        assertTrue(MainQuelle.roh().contains("AufnahmeQrFenster(this, ui, id)"))
     }
 
     @Test

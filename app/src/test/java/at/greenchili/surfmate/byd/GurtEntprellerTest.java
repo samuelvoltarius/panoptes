@@ -153,14 +153,14 @@ public class GurtEntprellerTest {
 
     @Test
     public void verdrahtetVorTrackerUndAutomation() throws Exception {
-        String q = new String(java.nio.file.Files.readAllBytes(quelle()), "UTF-8");
+        String q = at.greenchili.surfmate.testutil.BydCollectorQuelle.lies(quelle());
         int cb = q.indexOf("if (\"onSafetyBeltStatusChanged\".equals(method))");
         int ende = q.indexOf("return;", cb);
         String block = q.substring(cb, ende);
         assertTrue(block.contains("gurtEntpreller.roh(passengerState"));
         assertFalse("der rohe Callback geht nicht mehr direkt an den Tracker", block.contains("recordCallback"));
         assertFalse("und nicht direkt an Automationen", block.contains("publishPassengerSeatbeltEdge"));
-        int aus = q.indexOf("private void gurtAusgabe(");
+        int aus = q.indexOf("\n    void gurtAusgabe(");
         String a = q.substring(aus, q.indexOf("\n    }", aus));
         assertTrue(a.contains("passengerSeatbeltTracker.recordCallback(state)") && a.contains("publishPassengerSeatbeltEdge(state)"));
     }

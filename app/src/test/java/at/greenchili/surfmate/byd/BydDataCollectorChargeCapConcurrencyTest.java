@@ -140,7 +140,7 @@ public class BydDataCollectorChargeCapConcurrencyTest {
         constructor.setAccessible(true);
         BydDataCollector collector = constructor.newInstance();
 
-        Field chargingDevice = BydDataCollector.class.getDeclaredField("chargingDevice");
+        Field chargingDevice = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "chargingDevice");
         chargingDevice.setAccessible(true);
         chargingDevice.set(collector, device);
         return collector;

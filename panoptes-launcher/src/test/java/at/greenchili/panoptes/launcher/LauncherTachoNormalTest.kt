@@ -29,7 +29,7 @@ class LauncherTachoNormalTest {
     fun knopfRuftNurDenKernWegAuf() {
         val client = File("src/main/java/at/greenchili/panoptes/launcher/PanoptesClient.kt").readText().replace("\r\n", "\n")
         assertTrue(client.contains("\"/api/launcher/v1/tacho/normal\""))
-        val main = File("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n")
+        val main = MainQuelle.text()
         assertTrue(main.contains("setOnClickListener { tachoNormal() }"))
         assertTrue(main.contains("summary?.tachoAktiv == true"))
         for (sprache in listOf("", "-de", "-fr", "-it", "-nl")) {

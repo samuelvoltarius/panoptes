@@ -83,7 +83,7 @@ class LauncherSpracheTest {
         assertFalse("Launcher fragt nie nach dem Mikrofon", man.contains("RECORD_AUDIO"))
         val e = man.substring(man.indexOf(".SprachHilfeActivity")).substringBefore("/>")
         assertTrue(e.contains("android:exported=\"false\""))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("if (!bearbeiten && !isInMultiWindowMode) sprachKnopf.einhaengen(root, ui, sprachPlatz)"))   // L3: Pille in der Statusleiste
         assertTrue(m.contains("sprachKnopf.aktualisieren()"))
         val kn = quelle("SprachKnopf.kt")
@@ -95,7 +95,7 @@ class LauncherSpracheTest {
     @Test
     fun ehrlichePlakettenUndTexteInFuenfSprachen() {
         val befehle = listOf("klima_an", "klima_aus", "waermer", "kaelter", "navi_heim", "musik_weiter", "musik_zurueck", "musik_pause", "wo_bin_ich", "reichweite")
-        val hilfe = quelle("SprachHilfe.kt") + quelle("SprachKnopf.kt") + quelle("MainActivity.kt")
+        val hilfe = quelle("SprachHilfe.kt") + quelle("SprachKnopf.kt") + MainQuelle.text()
         val genutzt = Regex("R\\.string\\.(sh_[a-z_]+)").findAll(hilfe).map { it.groupValues[1] }.toSet()
         assertTrue(genutzt.size > 20)
         for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {

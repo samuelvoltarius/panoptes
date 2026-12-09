@@ -14,8 +14,7 @@ public class DiLink5LightValidityContractTest {
     @Test
     public void producerReadersCallbacksAndConsumersUseLightValidity()
             throws Exception {
-        String collector = read(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue(collector.contains(
                 "if (diLink5) b.lightKnownMask(BydVehicleData.LIGHT_KNOWN_NONE);"));
         assertTrue(collector.contains(

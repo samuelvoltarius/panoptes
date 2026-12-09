@@ -775,7 +775,10 @@ public class HttpServer {
             if (AuthMiddleware.isExternRequest() && ExternGuard.blocks(method, pathOnly,
                     at.greenchili.surfmate.auth.Kopplungen.get().art(AuthMiddleware.requestKopplungsId()))) {
                 BefehlsLog.grund("nicht_fuer_kopplung");
-                HttpResponse.sendError(out, 403, "Nicht für gekoppelte Geräte");
+                // 0.1.43.41: Planer-Einwilligung von außen mit Grund und Satz, damit das Handy es anzeigt
+                if (at.greenchili.surfmate.planer.AutowerteWahl.nurAmAutoPfad(pathOnly)) HttpResponse.sendJson(out, 403,
+                        at.greenchili.surfmate.planer.AutowerteWahl.nurAmAutoAntwort().toString());
+                else HttpResponse.sendError(out, 403, "Nicht für gekoppelte Geräte");
                 client.close();
                 return;
             }

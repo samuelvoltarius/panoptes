@@ -15,7 +15,7 @@ class LauncherE2eNachbesserungTest {
     }
 
     private val quelle = "src/main/java/at/greenchili/panoptes/launcher/"
-    private val m by lazy { lies(quelle + "MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private val leiste by lazy { lies(quelle + "StatusLeiste.kt") }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
 
@@ -44,14 +44,14 @@ class LauncherE2eNachbesserungTest {
 
     @Test
     fun schleierLiegtUeberDemEigenenBildUndIstWaehlbar() {
-        val a = block("private fun baueAlles()", "private fun zeigeHinweis(")
+        val a = block("internal fun baueAlles()", "internal fun zeigeHinweis(")
         assertTrue("Schleier direkt über dem Bild", a.indexOf("root.addView(schleier") > a.indexOf("root.addView(bild"))
         assertTrue(a.indexOf("root.addView(schleier") < a.indexOf("root.addView(video"))
-        val h = block("private fun hintergrundAnwenden()", "private fun dekodieren(")
+        val h = block("internal fun MainActivity.hintergrundAnwenden()", "internal fun MainActivity.dekodieren(")
         assertTrue(h.contains("Schleier.bildHelligkeit(it)"))
         assertTrue(h.contains("Schleier.deckung(hell, ui.p.seiteBis, Schleier.wahl(this), ui.p.onSurfaceVariant)"))
         assertTrue("ohne eigenes Bild kein Schleier", h.contains("schleier.visibility = View.GONE"))
-        val e = block("private fun einstellungen(", "private fun groesseName(")
+        val e = block("internal fun MainActivity.einstellungen(", "internal fun MainActivity.groesseName(")
         assertTrue("Wahl nur bei eigenem Bild, unter Erweitert", e.contains("if (layout.hintergrund == \"eigen\")") && e.contains("schleierWaehlen()"))
         // nie exportiert: kein Feld im Layout-Export
         assertFalse(lies(quelle + "StartLayout.kt").contains("schleier"))
@@ -61,7 +61,7 @@ class LauncherE2eNachbesserungTest {
 
     @Test
     fun designBeiCockpitGesperrtMitHinweis() {
-        val e = block("private fun einstellungen(", "private fun groesseName(")
+        val e = block("internal fun MainActivity.einstellungen(", "internal fun MainActivity.groesseName(")
         assertTrue(e.contains("val cockpit = layout.hintergrund == \"cockpit\""))
         assertEquals("Design, Akzent und (0.1.41) Tag/Nacht zeigen den Hinweis", 3, Regex("if \\(cockpit\\) zeigeHinweis\\(getString\\(R.string.design_cockpit_hinweis\\)\\)").findAll(e).count())
         assertTrue("Palette bleibt bei Cockpit dunkel", m.contains("if (cockpit) PanoptesStil.DUNKEL else"))
@@ -94,11 +94,11 @@ class LauncherE2eNachbesserungTest {
 
     @Test
     fun volleSeiteLegtKachelAufNeuerSeiteAn() {
-        val k = block("private fun kachelHinzufuegen()", "private fun seiteEntfernenFragen()")
+        val k = block("internal fun MainActivity.kachelHinzufuegen()", "internal fun MainActivity.seiteEntfernenFragen()")
         assertTrue(k.contains("Raster.seiteHinzufuegen(layout)"))
         assertTrue(k.contains("seite = aufNeuer.seiten.size - 1"))
         assertTrue(k.contains("R.string.kachel_neue_seite") && k.contains("R.string.kein_platz"))
-        assertFalse("Kamera-Kachel: Beschriftung oben", block("private fun kameraKachel(", "private fun uhrKachel(").contains("CENTER_VERTICAL }\n"))
+        assertFalse("Kamera-Kachel: Beschriftung oben", block("internal fun MainActivity.kameraKachel(", "internal fun MainActivity.uhrKachel(").contains("CENTER_VERTICAL }\n"))
     }
 
     // ---------- 5 Sprachen ----------

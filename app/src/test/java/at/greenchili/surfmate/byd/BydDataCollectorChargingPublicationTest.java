@@ -878,7 +878,7 @@ public class BydDataCollectorChargingPublicationTest {
             throws Exception {
         String source = readCollectorSource();
         int method = source.indexOf(
-                "private BydVehicleData publishCollectedSnapshot");
+                "\n    BydVehicleData publishCollectedSnapshot");
         int mutation = source.indexOf(
                 "ChargingDetector.beginPublicationMutation()", method);
         int mutationBody = source.indexOf('{', mutation);
@@ -2085,7 +2085,7 @@ public class BydDataCollectorChargingPublicationTest {
 
     private static Object invokeCollectChargingOrdered(
             BydDataCollector collector, BydVehicleData.Builder builder) throws Exception {
-        Method method = BydDataCollector.class.getDeclaredMethod(
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class,
                 "collectChargingOrdered", BydVehicleData.Builder.class);
         method.setAccessible(true);
         try {
@@ -2100,7 +2100,7 @@ public class BydDataCollectorChargingPublicationTest {
             BydDataCollector collector, BydVehicleData.Builder builder, Object observed)
             throws Exception {
         Method target = null;
-        for (Method method : BydDataCollector.class.getDeclaredMethods()) {
+        for (Method method : at.greenchili.surfmate.testutil.KettenReflexion.methoden(BydDataCollector.class)) {
             if ("collectEngineOrdered".equals(method.getName())) {
                 target = method;
                 break;
@@ -2119,7 +2119,7 @@ public class BydDataCollectorChargingPublicationTest {
             BydDataCollector collector, BydVehicleData collected,
             Object observed, long generation) throws Exception {
         Method target = null;
-        for (Method method : BydDataCollector.class.getDeclaredMethods()) {
+        for (Method method : at.greenchili.surfmate.testutil.KettenReflexion.methoden(BydDataCollector.class)) {
             if ("publishCollectedSnapshot".equals(method.getName())) {
                 target = method;
                 break;
@@ -2137,7 +2137,7 @@ public class BydDataCollectorChargingPublicationTest {
     private static void invokeChargingCallback(
             BydDataCollector collector, Object device, String methodName, Object value)
             throws Exception {
-        Method method = BydDataCollector.class.getDeclaredMethod(
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class,
                 "onChargingCallback", Object.class, long.class, String.class, Object[].class);
         method.setAccessible(true);
         try {
@@ -2159,7 +2159,7 @@ public class BydDataCollectorChargingPublicationTest {
     private static void invokeInstrumentCallback(
             BydDataCollector collector, Object device, String methodName, Object value)
             throws Exception {
-        Method method = BydDataCollector.class.getDeclaredMethod(
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class,
                 "onInstrumentCallback", Object.class, long.class, String.class, Object[].class);
         method.setAccessible(true);
         try {
@@ -2172,7 +2172,7 @@ public class BydDataCollectorChargingPublicationTest {
     private static void invokeEngineCallback(
             BydDataCollector collector, Object device, String methodName, Object[] args)
             throws Exception {
-        Method method = BydDataCollector.class.getDeclaredMethod(
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class,
                 "onEngineCallback", Object.class, long.class, String.class, Object[].class);
         method.setAccessible(true);
         try {
@@ -2183,7 +2183,7 @@ public class BydDataCollectorChargingPublicationTest {
     }
 
     private static void invokeNoArg(Object target, String methodName) throws Exception {
-        Method method = target.getClass().getDeclaredMethod(methodName);
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(target.getClass(), methodName);
         method.setAccessible(true);
         try {
             method.invoke(target);
@@ -2194,7 +2194,7 @@ public class BydDataCollectorChargingPublicationTest {
 
     private static boolean invokeCollectAllFromScheduler(
             BydDataCollector collector, long generation) throws Exception {
-        Method method = BydDataCollector.class.getDeclaredMethod(
+        Method method = at.greenchili.surfmate.testutil.KettenReflexion.methode(BydDataCollector.class,
                 "collectAllFromScheduler", long.class);
         method.setAccessible(true);
         try {
@@ -2681,7 +2681,7 @@ public class BydDataCollectorChargingPublicationTest {
                 ? fromModule
                 : Paths.get(
                         "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
-        return new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+        return at.greenchili.surfmate.testutil.BydCollectorQuelle.lies(path);
     }
 
     private static int matchingBrace(String source, int openBrace) {
@@ -2707,7 +2707,7 @@ public class BydDataCollectorChargingPublicationTest {
     }
 
     private static Field declaredField(Object target, String name) throws Exception {
-        Field field = target.getClass().getDeclaredField(name);
+        Field field = at.greenchili.surfmate.testutil.KettenReflexion.feld(target.getClass(), name);
         field.setAccessible(true);
         return field;
     }

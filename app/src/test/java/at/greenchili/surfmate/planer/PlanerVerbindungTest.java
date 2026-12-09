@@ -178,7 +178,10 @@ public class PlanerVerbindungTest {
         for (String p : new String[] {"/api/planer/verbinden", "/api/planer/verbindung", "/api/planer/trennen"}) {
             int i = eh.indexOf("pathOnly.equals(\"" + p + "\")");
             assertTrue(p, i > 0);
-            assertTrue(p, eh.substring(i, i + 200).contains("if (AuthMiddleware.isExternRequest()) return verboten(out);"));
+            // 0.1.43.41: verbinden lehnt von außen mit Grund und Satz ab (nurAmAuto), weiter 403
+            String block = eh.substring(i, i + 200);
+            assertTrue(p, block.contains("if (AuthMiddleware.isExternRequest()) return verboten(out);")
+                    || block.contains("if (AuthMiddleware.isExternRequest()) return nurAmAuto(out);"));
         }
         String ps = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/planer/PlanerSchluessel.java"));
         assertTrue("verschlüsselt gespeichert", ps.contains("CredentialCipher.encrypt(schluessel)"));

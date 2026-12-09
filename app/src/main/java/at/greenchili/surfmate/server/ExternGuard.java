@@ -47,6 +47,7 @@ public final class ExternGuard {
             "/api/trips/byd-woche",   // 0.1.43.25 Wochenkurve laut BYD-Cloud (nur Verbrauchswerte, keine Orte)
             "/api/vehicle/fahrzeugbild",   // 0.1.43.25 offizielles BYD-Fahrzeugbild aus dem Speicher (nur lesen)
             "/api/wallbox/status",    // 0.1.20 Handy-App/Cockpit: Wallbox-Zustand, NUR lesen (Steuern bleibt gesperrt)
+            "/api/wallbox/modelle",   // 0.1.43.41 V-9c: Tuya-/Modbus-Modelllisten (öffentliche Datentabellen, sha256)
             "/api/planer/identitaet",
             "/api/einstellungen",
             "/api/einstellungen/schema",
@@ -278,6 +279,16 @@ public final class ExternGuard {
                 || HA_GERAETE_ECHO_PFAD.equals(p) && "POST".equals(method);
     }
 
+    /**
+     * 0.1.43.41 V-9c: {@code GET /api/wallbox/einrichtung} nur für Kopplungen der Art {@code cockpit} oder
+     * {@code homeassistant} (Einrichtung einmal im Auto, diese beiden übernehmen sie). Den Tuya-localKey gibt der
+     * Handler nur nach dem Schalter am Auto mit; Umschalten ({@code POST /api/wallbox/teilen}) bleibt für Kopplungen zu.
+     */
+    static boolean wallboxEinrichtungErlaubt(String method, String pathOnly, String kopplungsArt) {
+        return at.greenchili.surfmate.wallbox.WallboxEinrichtung.artDarf(kopplungsArt)
+                && "GET".equals(method) && "/api/wallbox/einrichtung".equals(normal(pathOnly));
+    }
+
     /** true, wenn die Anfrage eines gekoppelten Geräts abgelehnt werden muss. */
     public static boolean blocks(String method, String pathOnly) {
         return !erlaubt(method, pathOnly);
@@ -301,6 +312,7 @@ public final class ExternGuard {
         if (launcherErlaubt(method, pathOnly, kopplungsArt)) return false;
         if (updateErlaubt(method, pathOnly, kopplungsArt)) return false;
         if (haGeraeteErlaubt(method, pathOnly, kopplungsArt)) return false;
+        if (wallboxEinrichtungErlaubt(method, pathOnly, kopplungsArt)) return false;
         return !handyErlaubt(method, pathOnly, kopplungsArt);
     }
 

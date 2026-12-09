@@ -83,7 +83,7 @@ class LauncherP4Test {
         val i = c.indexOf("fun haus(")
         assertTrue(c.substring(i, c.indexOf("val hintergrundVideoUrl", i)).let { it.contains("\"GET\"") && !it.contains("\"POST\"") })
         // MainActivity: Tipp auf die Kachel wählt nur Geräte
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         assertTrue(m.contains("Kachel.HAUS -> v.setOnClickListener { hausWaehlen() }"))
         assertTrue(m.contains("Kachel.HAUS -> haus.ansicht(gross, e.h)"))
     }
@@ -158,7 +158,7 @@ class LauncherP4Test {
     @Test
     fun sitzWirdNurGelesenNieGesetzt() {
         val k = quelle("Fahrerprofile.kt") + quelle("HausKachel.kt")
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         val c = quelle("PanoptesClient.kt")
         val i = c.indexOf("fun sitz()")
         assertTrue(c.substring(i, c.indexOf("val hintergrundVideoUrl", i)).let { it.contains("\"GET\"") && !it.contains("\"POST\"") })
@@ -167,7 +167,7 @@ class LauncherP4Test {
             assertFalse(v, k.contains(v)); assertFalse(v, m.contains(v))
         }
         // der Wechsel läuft nur im Stand: darfBedienen vor dem Tipp-Wechsel
-        assertTrue(m.contains("private fun profilTipp() {\r\n        if (!darfBedienen()) return") || m.contains("private fun profilTipp() {\n        if (!darfBedienen()) return"))
+        assertTrue(m.contains("internal fun MainActivity.profilTipp() {\r\n        if (!darfBedienen()) return") || m.contains("internal fun MainActivity.profilTipp() {\n        if (!darfBedienen()) return"))
     }
 
     // ---------- Texte, Kern-Prüfung ----------

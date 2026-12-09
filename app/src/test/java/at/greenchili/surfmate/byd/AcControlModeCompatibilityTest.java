@@ -20,8 +20,7 @@ public class AcControlModeCompatibilityTest {
 
     @Test
     public void autoModeNeverSendsAnUnresolvedLegacyId() throws Exception {
-        String source = read(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String source = at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
 
         int powerStart = source.indexOf("public boolean setAcPower(boolean on)");
         int powerEnd = source.indexOf("public boolean setAcTemperature(", powerStart);

@@ -43,7 +43,7 @@ class LauncherE2e01434Test {
         assertEquals(R.string.acc_aus, Zuendung.text("off"))
         assertEquals(R.string.ansicht_laedt, Zuendung.text("charging"))
         assertEquals(null, Zuendung.text("x")); assertEquals(null, Zuendung.text(null))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("getString(R.string.state_format, accText(s?.acc), s?.gear ?: u)"))
         assertFalse("nie der Rohwert", m.contains("state_format, s?.acc"))
         for (o in sprachen) for (n in listOf("acc_an", "acc_aus")) assertTrue("$o $n", strings(o).contains("name=\"$n\""))
@@ -85,7 +85,7 @@ class LauncherE2e01434Test {
             assertEquals("BYD DOLPHIN SURF", Gross.eigenname("BYD Dolphin Surf"))
             assertEquals("SEALION 7", Gross.eigenname("Sealion 7"))
         } finally { Locale.setDefault(alt) }
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("s?.vehicleName?.let { titel.text = Gross.eigenname(it) }"))
         assertFalse(m.contains("vehicleName?.let { titel.text = it.uppercase("))
     }

@@ -31,7 +31,7 @@ class LauncherLeisteWidgetsTest {
         val l = quelle("Schnellleiste.kt") + quelle("GeraeteWidgets.kt")
         for (verboten in listOf("appops", "grantbind", "AccessibilityService", "KEYCODE_BACK", "input keyevent", "Runtime.getRuntime"))
             assertFalse(verboten, l.contains(verboten))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         assertTrue(m.contains("Settings.ACTION_MANAGE_OVERLAY_PERMISSION"))
         assertFalse(m.contains("appops"))
         assertTrue(quelle("GeraeteWidgets.kt").contains("AppWidgetManager.ACTION_APPWIDGET_BIND"))
@@ -74,7 +74,7 @@ class LauncherLeisteWidgetsTest {
         assertEquals(240 to 120, GeraeteWidgets.kachelDp(360, 180, 1.5f))
         val g = quelle("GeraeteWidgets.kt")
         assertTrue(g.contains("updateAppWidgetSize")); assertTrue(g.contains("addOnLayoutChangeListener"))
-        assertTrue(quelle("MainActivity.kt").contains("box.addView(inhalt, FrameLayout.LayoutParams(-1, -1))"))
+        assertTrue(MainQuelle.roh().contains("box.addView(inhalt, FrameLayout.LayoutParams(-1, -1))"))
     }
 
     @Test

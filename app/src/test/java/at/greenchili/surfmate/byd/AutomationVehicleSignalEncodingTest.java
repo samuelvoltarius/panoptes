@@ -89,11 +89,11 @@ public class AutomationVehicleSignalEncodingTest {
     public void speedFactorNeverUsesDistanceDisplayPreference() throws Exception {
         BydDataCollector collector = BydDataCollector.getInstance();
         java.lang.reflect.Field detected =
-                BydDataCollector.class.getDeclaredField("hwUnitDetected");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "hwUnitDetected");
         java.lang.reflect.Field hardware =
-                BydDataCollector.class.getDeclaredField("speedHwFactor");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "speedHwFactor");
         java.lang.reflect.Field display =
-                BydDataCollector.class.getDeclaredField("distanceToKmFactor");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "distanceToKmFactor");
         detected.setAccessible(true);
         hardware.setAccessible(true);
         display.setAccessible(true);
@@ -141,15 +141,15 @@ public class AutomationVehicleSignalEncodingTest {
             throws Exception {
         BydDataCollector collector = BydDataCollector.getInstance();
         java.lang.reflect.Field detected =
-                BydDataCollector.class.getDeclaredField("distanceHwUnitDetected");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "distanceHwUnitDetected");
         java.lang.reflect.Field hardware =
-                BydDataCollector.class.getDeclaredField("distanceHwFactor");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "distanceHwFactor");
         java.lang.reflect.Field effective =
-                BydDataCollector.class.getDeclaredField("distanceToKmFactor");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "distanceToKmFactor");
         java.lang.reflect.Field display =
-                BydDataCollector.class.getDeclaredField("milesDisplayMode");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "milesDisplayMode");
         java.lang.reflect.Field unitDetected =
-                BydDataCollector.class.getDeclaredField("unitDetected");
+                at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "unitDetected");
         detected.setAccessible(true);
         hardware.setAccessible(true);
         effective.setAccessible(true);

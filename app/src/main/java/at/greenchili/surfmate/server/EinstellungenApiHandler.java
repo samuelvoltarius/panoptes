@@ -466,7 +466,7 @@ public final class EinstellungenApiHandler {
         }
         // Mit Routenplaner-Konto verbinden (Geräte-Fluss, Planer-Vertrag §6): nur Login/lokal.
         if (pathOnly.equals("/api/planer/verbinden") && method.equals("POST")) {
-            if (AuthMiddleware.isExternRequest()) return verboten(out);
+            if (AuthMiddleware.isExternRequest()) return nurAmAuto(out);
             String geraet = "";
             JSONObject anfrage = null;
             try {
@@ -492,12 +492,14 @@ public final class EinstellungenApiHandler {
             st.put("fahrtenbuchPostfach", at.greenchili.surfmate.fahrtenbuch.FahrtenbuchPostfach.status());
             // 0.1.43.40 Autowerte: Einwilligung (Satz/Hinweis-Karte) und Stand des Versands, nie Fahrten
             st.put("autowerte", at.greenchili.surfmate.planer.AutowerteWahl.stand("verbunden".equals(st.optString("status"))));
+            // 0.1.43.41 Versandstatus: was zuletzt ans Konto ging (Zeit, HTTP-Code, Feldnamen), nie Werte oder Orte
+            st.put("versand", at.greenchili.surfmate.planer.AutowerteWahl.versand());
             HttpResponse.sendJson(out, st.toString());
             return true;
         }
         // 0.1.43.40 Autowerte: Hinweis-Karte für schon gekoppelte Autos – {"an": true|false}; nur Login/lokal.
         if (pathOnly.equals("/api/planer/autowerte") && method.equals("POST")) {
-            if (AuthMiddleware.isExternRequest()) return verboten(out);
+            if (AuthMiddleware.isExternRequest()) return nurAmAuto(out);
             Object an = null;
             try {
                 an = new JSONObject(body == null || body.isEmpty() ? "{}" : body).opt("an");
@@ -551,6 +553,12 @@ public final class EinstellungenApiHandler {
             return true;
         }
         return false;
+    }
+
+    /** 0.1.43.41: Planer-Einwilligung von außen – weiter 403, aber mit Grund und Satz (nie still scheitern). */
+    private static boolean nurAmAuto(OutputStream out) throws Exception {
+        HttpResponse.sendJson(out, 403, at.greenchili.surfmate.planer.AutowerteWahl.nurAmAutoAntwort().toString());
+        return true;
     }
 
     private static boolean verboten(OutputStream out) throws Exception {

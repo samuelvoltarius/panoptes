@@ -12,7 +12,7 @@ import java.io.File
  */
 class LauncherZahlenBreiteTest {
 
-    private fun main() = File("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt").readText().replace("\r\n", "\n")
+    private fun main() = MainQuelle.text()
 
     @Test
     fun akkuUndTempoBekommenWrapContent() {

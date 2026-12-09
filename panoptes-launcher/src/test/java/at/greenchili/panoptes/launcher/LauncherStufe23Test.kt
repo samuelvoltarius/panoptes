@@ -77,7 +77,7 @@ class LauncherStufe23Test {
     }
 
     @Test fun quelltextHaeltDieRegeln() {
-        val src = quelle("MainActivity.kt")
+        val src = MainQuelle.roh()
         assertTrue(src.contains("Fahrsicherheit.videoErlaubt(a?.hintergrundVideo == true, summary?.gear)) videoStart() else videoStopp()"))
         assertTrue("Video ohne Ton", src.contains("mp.setVolume(0f, 0f)"))
         assertTrue(src.contains("Fahrsicherheit.appStartErlaubt(a.video, summary?.gear, summary?.fahrtHinweis == true)"))
@@ -85,7 +85,7 @@ class LauncherStufe23Test {
         assertFalse("keine Fahrzeugbefehle im Launcher", src.contains("/api/vehicle/"))
         // Der BYD-Rückweg ist fest das erste Dock-Icon und nie Teil der veränderbaren Dock-Liste.
         assertTrue(src.contains("// Fest als erstes Icon, nicht entfernbar: Rückweg zum BYD-Startbildschirm."))
-        val dock = src.substring(src.indexOf("private fun dock(): View"))
+        val dock = src.substring(src.indexOf("internal fun dock(): View"))
         assertTrue(dock.indexOf("zumBydStart()") < dock.indexOf("layout.dock.filter"))
     }
 

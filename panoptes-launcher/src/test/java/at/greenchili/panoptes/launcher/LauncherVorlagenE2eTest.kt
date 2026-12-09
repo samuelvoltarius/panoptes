@@ -11,7 +11,7 @@ class LauncherVorlagenE2eTest {
 
     private fun datei(rel: String): File { val f = File(rel); return if (f.exists()) f else File("panoptes-launcher/$rel") }
     private fun lies(rel: String): String = datei(rel).readText().replace("\r\n", "\n")
-    private val m by lazy { lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
 
     // ---------- M2 ----------
@@ -27,7 +27,7 @@ class LauncherVorlagenE2eTest {
         assertTrue(Vorlagen.fragen(layoutGespeichert = false, schonGefragt = false, lief = false))
         val c = block("override fun onCreate(", "override fun onSaveInstanceState(")
         assertTrue("onCreate nutzt die Update-Erkennung", c.contains("KEY_VORLAGE_GEFRAGT, false), launcherLief())"))
-        val l = block("private fun launcherLief()", "private var vorlageNachExport")
+        val l = block("internal fun MainActivity.launcherLief()", "internal fun MainActivity.vorlageWaehlen()")
         assertTrue(l.contains("firstInstallTime") && l.contains("lastUpdateTime") && l.contains("KEY_KENNT_KERN"))
     }
 
@@ -54,7 +54,7 @@ class LauncherVorlagenE2eTest {
         assertEquals(21f, Schleier.kontrast(0xFFFFFFFF.toInt(), 0xFF000000.toInt()), 0.01f)
         assertEquals(1f, Schleier.kontrast(0xFF777777.toInt(), 0xFF777777.toInt()), 0.001f)
         // Aufruf mit der Textfarbe der jeweils gültigen Palette (auch bei Tag/Nacht automatisch)
-        val h = block("private fun hintergrundAnwenden()", "private fun dekodieren(")
+        val h = block("internal fun MainActivity.hintergrundAnwenden()", "internal fun MainActivity.dekodieren(")
         assertTrue(h.contains("Schleier.wahl(this), ui.p.onSurfaceVariant)"))
     }
 
@@ -64,13 +64,13 @@ class LauncherVorlagenE2eTest {
     fun g1ErstFrageEntfaellt() {
         // E5 (13.11.): die Layout-Frage beim ersten Start gibt es nicht mehr (LauncherEinfachTest)
         assertFalse(m.contains("private fun vorlageErstFrage()"))
-        val e = block("private fun erstStart(", "private fun launcherLief()")
+        val e = block("internal fun MainActivity.erstStart(", "internal fun MainActivity.launcherLief()")
         assertFalse("kein Auswahldialog", e.contains("setAdapter("))
     }
 
     @Test
     fun g2NachErstSichernGehtEsMitDerVorlageWeiter() {
-        val w = block("private fun vorlageWaehlen()", "private fun vorlageSetzen(")
+        val w = block("internal fun MainActivity.vorlageWaehlen()", "internal fun MainActivity.vorlageSetzen(")
         assertTrue(w.contains("vorlageNachExport = v; exportieren()"))
         val r = block("override fun onActivityResult(", "REQ_IMPORT ->")
         assertTrue("gemerkte Vorlage wird vor jedem Abbruch-Rücksprung abgeholt",
@@ -83,7 +83,7 @@ class LauncherVorlagenE2eTest {
         assertEquals(LauncherGroesse.GROESSER, Vorlagen.groesse(Vorlagen.EINFACH))
         assertEquals(LauncherGroesse.AUTO, Vorlagen.groesse(Vorlagen.STANDARD))
         assertEquals(LauncherGroesse.AUTO, Vorlagen.groesse(Vorlagen.COCKPIT))
-        assertTrue(block("private fun vorlageSetzen(", "private fun tagNachtUmschalten(").contains("LauncherGroesse.speichern(this, g); recreate()"))
+        assertTrue(block("internal fun MainActivity.vorlageSetzen(", "internal fun MainActivity.tagNachtUmschalten(").contains("LauncherGroesse.speichern(this, g); recreate()"))
         // der Hinweis unter Erweitert sagt es (nichts still umstellen), in 5 Sprachen
         for ((d, wort) in listOf("values" to "Automatic", "values-de" to "Automatisch", "values-fr" to "Automatique",
                 "values-it" to "Automatica", "values-nl" to "Automatisch")) {

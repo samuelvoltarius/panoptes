@@ -78,7 +78,7 @@ class LauncherE2e01438Test {
 
     @Test
     fun dockUndSprechenBleibenBehoben() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         // G1: lange Namen werden kleiner statt abgeschnitten; App-Symbol im selben Kasten (gleiche Grundlinie)
         assertTrue(m.contains("setAutoSizeTextTypeUniformWithConfiguration(10, Math.round(DockPlatz.SCHRIFT * ui.bedien), 1,"))
         assertTrue(m.contains("if (dock) addView(FrameLayout(this@MainActivity).apply { addView(symbol, FrameLayout.LayoutParams(ui.dp(gross), ui.dp(gross), Gravity.CENTER)) },"))

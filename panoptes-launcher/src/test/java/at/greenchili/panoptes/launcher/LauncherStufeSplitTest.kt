@@ -27,8 +27,8 @@ class LauncherStufeSplitTest {
         assertEquals(10, k.tempStufe)
         assertNull(k.sollC)
         assertNull(LauncherContract.parseSummary("""{"klima":{"stufenModell":true,"tempStufe":40}}""").klima!!.tempStufe)
-        val main = quelle("MainActivity.kt")
-        val soll = main.substring(main.indexOf("private fun sollText("), main.indexOf("private fun klimaRueckmeldung("))
+        val main = MainQuelle.roh()
+        val soll = main.substring(main.indexOf("internal fun MainActivity.sollText("), main.indexOf("internal fun MainActivity.klimaRueckmeldung("))
         assertTrue("Stufen-Modell zuerst", soll.indexOf("k.stufenModell") < soll.indexOf("k.sollC"))
         assertFalse("Dock zeigt nicht die Innentemperatur als Sollwert", main.contains("?: (k?.innenC?.let"))
     }
@@ -43,8 +43,8 @@ class LauncherStufeSplitTest {
         assertEquals(NebenErgebnis.FEHLER, LauncherContract.parseNeben("""{"success":false,"error":"nicht_aufloesbar"}"""))
         assertEquals(mapOf("com.waze" to "ja", "com.byd.youtube" to "nein"),
             LauncherContract.parseTeilbar("""{"pakete":{"com.waze":"ja","com.byd.youtube":"nein","x.y":"vielleicht"}}"""))
-        val main = quelle("MainActivity.kt")
-        val neben = main.substring(main.indexOf("private fun nebenStarten("), main.indexOf("private fun nebenPunkt("))
+        val main = MainQuelle.roh()
+        val neben = main.substring(main.indexOf("internal fun MainActivity.nebenStarten("), main.indexOf("internal fun MainActivity.nebenPunkt("))
         // Vollbild nur über den Knopf „Im Vollbild öffnen“
         assertEquals(1, Regex("starteVollbild\\(").findAll(neben).count())
         assertTrue(neben.contains("setPositiveButton(R.string.im_vollbild_oeffnen)"))

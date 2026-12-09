@@ -27,7 +27,7 @@ class LauncherMusikE2eTest {
         assertTrue(b.contains("it.unregisterCallback(rueckruf)"))
         for (f in listOf("onPlaybackStateChanged", "onMetadataChanged", "onSessionDestroyed")) assertTrue(f, b.contains("override fun $f"))
         assertTrue("Telecom nicht beobachten", b.contains("it.packageName !in MedienWahl.AUSGESCHLOSSEN"))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("MedienBeobachter(this, main) { medienNeu() }"))
         val neu = m.substringAfter("private fun medienNeu()").substringBefore("override fun onStop()")
         assertTrue(neu.contains("medien = m") && neu.contains("aktualisierer.forEach { it() }") && neu.contains("statusAktualisierer.forEach { it() }"))
@@ -38,7 +38,7 @@ class LauncherMusikE2eTest {
 
     @Test
     fun g4ZugriffBeiRueckkehrNeuPruefen() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         val r = m.substringAfter("override fun onResume()").substringBefore("private fun medienNeu()")
         assertTrue(r.contains("medienBeobachter.start()") && r.contains("medienNeu()"))
         val b = quelle("MedienBeobachter.kt")
@@ -49,8 +49,8 @@ class LauncherMusikE2eTest {
 
     @Test
     fun m3KnopfImmerSichtbar() {
-        val m = quelle("MainActivity.kt")
-        val k = m.substringAfter("private fun medienKarte(").substringBefore("private fun ordnerKachel(")
+        val m = MainQuelle.text()
+        val k = m.substringAfter("internal fun MainActivity.medienKarte(").substringBefore("internal fun MainActivity.ordnerKachel(")
         val knopf = k.indexOf("R.string.medien_zugriff_erlauben")
         assertTrue(knopf > 0)
         assertTrue("Knopf vor Cover und Tasten", knopf < k.indexOf("val cover") && knopf < k.indexOf("val tasten"))

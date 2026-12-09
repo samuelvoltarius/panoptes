@@ -79,8 +79,8 @@ public class KabinenTemperaturTest {
 
     @Test
     public void collectorSchreibtAcTempInsideNurAlsSollwert() throws Exception {
-        String q = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
-        int start = q.indexOf("private boolean collectCabinTemperature(");
+        String q = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
+        int start = q.indexOf("\n    boolean collectCabinTemperature(");
         int ende = q.indexOf("\n    }\n", start);
         String m = q.substring(start, ende);
         int pruefung = m.indexOf("KabinenTemperatur.acTempInsideIstMessung(");

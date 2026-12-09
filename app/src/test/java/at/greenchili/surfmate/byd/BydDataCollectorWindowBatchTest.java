@@ -127,7 +127,7 @@ public class BydDataCollectorWindowBatchTest {
 
     private static void setBodyworkDevice(
             BydDataCollector collector, Object device) throws Exception {
-        Field field = BydDataCollector.class.getDeclaredField(
+        Field field = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class,
                 "bodyworkDevice");
         field.setAccessible(true);
         field.set(collector, device);
@@ -135,7 +135,7 @@ public class BydDataCollectorWindowBatchTest {
 
     private static void shutdownWindowExecutors(
             BydDataCollector collector) throws Exception {
-        Field allField = BydDataCollector.class.getDeclaredField(
+        Field allField = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class,
                 "allSideWindowExecutor");
         allField.setAccessible(true);
         Object all = allField.get(collector);
@@ -143,7 +143,7 @@ public class BydDataCollectorWindowBatchTest {
             ((ThreadPoolExecutor) all).shutdownNow();
         }
 
-        Field perAreaField = BydDataCollector.class.getDeclaredField(
+        Field perAreaField = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class,
                 "windowExecutors");
         perAreaField.setAccessible(true);
         ThreadPoolExecutor[] perArea =

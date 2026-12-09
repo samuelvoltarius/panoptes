@@ -49,7 +49,7 @@ class LauncherBedienungTest {
         assertTrue("Schrift wächst", b.contains("textSize = sp * bedien"))
         assertTrue("kontrastreiche Beschriftung (0.1.43.3: über leiseFarbe, sonst auf Mindestkontrast gesichert)", b.contains("val leiseFarbe get() = if (kontrast) p.onSurface else Kontrast.leise(p)"))
         assertTrue("große Zahlen in Kacheln bleiben", Regex("fun zahl\\(text: String, sp: Float\\) = TextView\\(ctx\\)\\.apply \\{\\s+this\\.text = text; textSize = sp;").containsMatchIn(b))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         assertTrue(m.contains("Ui(this, pal, cockpit, GrosseBedienung.faktor(this))"))
         assertTrue("Dock wächst", m.contains("spalte.addView(dock(), ui.lp(-1, ui.bd(DockPlatz.HOEHE)"))
         assertTrue("Kachelraster unabhängig", m.contains("FreiLayout(this, ui.dp(Raster.abstandDp(layout.abstand)))"))
@@ -88,7 +88,7 @@ class LauncherBedienungTest {
             assertTrue(b, e.contains("R.drawable.$b"))
             assertTrue(b, datei("src/main/res/drawable/$b.xml").contains("<vector"))
         }
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.roh()
         assertTrue("Haus-Taste meldet sich beim Selbsttest", m.contains("override fun onNewIntent") && m.contains("Selbsttest.hausAngekommen("))
     }
 

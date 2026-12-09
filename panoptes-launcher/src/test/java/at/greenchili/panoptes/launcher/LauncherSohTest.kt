@@ -38,7 +38,7 @@ class LauncherSohTest {
     }
 
     @Test fun kachelInfoUndStartseiteNutzenDieselbenTexte() {
-        val main = String(Files.readAllBytes(Paths.get("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")), Charsets.UTF_8)
+        val main = MainQuelle.roh()
         assertTrue("Kachel", main.contains("gesund.text = gesundheitWerte(s) ?: \"\""))
         assertTrue("Startseite neben der Akku-Zahl", main.contains("gesundStart.text = gesundheitWerte(s) ?: \"\""))
         assertTrue("Akku-Info mit Erklärung", main.contains("*gesundheitZeilen(s).toTypedArray())"))

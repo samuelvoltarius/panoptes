@@ -43,7 +43,7 @@ public class SteigungLiveTest {
     public void sammlerLiestAuchBeiAnforderung() throws Exception {
         java.io.File f = new java.io.File("src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
         if (!f.exists()) f = new java.io.File("app/" + f.getPath());
-        String s = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        String s = at.greenchili.surfmate.testutil.BydCollectorQuelle.lies(f.toPath());
         assertTrue(s.contains("|| SteigungLive.gewuenscht(System.currentTimeMillis())"));
         assertTrue(s.contains("SteigungLive.gemessen(degrees, System.currentTimeMillis())"));
     }

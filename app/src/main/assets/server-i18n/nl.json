@@ -31,6 +31,7 @@
     "launcher_recht_fehlt": "Launcher-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "route_recht_fehlt": "Route-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "geraete_recht_fehlt": "Apparaten-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
+    "planer_nur_am_auto": "Alleen in de auto of op je thuisnetwerk bevestigen. Van buitenaf wordt niets opgeslagen.",
     "support_recht_fehlt": "Support-recht ontbreekt – zet het aan in Panoptes onder Gekoppelde apparaten.",
     "web_link_expired": "Deze link is verlopen. Open hem opnieuw in de app.",
     "invalid_request_with_detail": "Het verzoek is niet geldig: {0}",
@@ -419,6 +420,10 @@
       "system_waechter": {
         "label": "Bewaker aanzetten (melding)",
         "note": "De eenmalige vraag na een update of de Bewaker aan moet. Telegram gaat rechtstreeks."
+      },
+      "navi_reicht_nicht": {
+        "label": "Reikt niet – nieuwe route?",
+        "note": "Tijdens een begeleide route, één keer per route als de accu niet tot de volgende stop of het doel reikt. Alleen de naam en aankomst in procent, nooit een locatie. Er gaat niets automatisch naar de navigatie."
       }
     },
     "cloud_uebergabe_titel": "‘{0}’ wil de BYD-cloud overdragen",
@@ -427,6 +432,12 @@
     "weiteres_geraet_titel": "Cockpit „{0}” wil een telefoon verbinden",
     "weiteres_geraet_text": "Controlegetal {0}",
     "ereignis_title": "Gebeurtenis om {0} opgeslagen",
+    "reicht_nicht_titel": "Reikt niet – nieuwe route?",
+    "reicht_nicht_ziel": "je bestemming",
+    "reicht_nicht_text": "Volgens de schatting reikt de accu niet tot {0} (aankomst ongeveer {1} %).",
+    "reicht_nicht_text_ohne": "Volgens de schatting reikt de accu niet tot {0}.",
+    "reicht_nicht_vorschlag": "Een nieuwe route met laadstop staat klaar: neem hem in de auto over onder Navi.",
+    "reicht_nicht_neu": "Plan opnieuw in de auto onder Navi.",
     "ereignis_body": "Hard remmen of een stoot. De video is 30 dagen opgeslagen, alleen in de auto. In de cliplijst kun je hem bewaren of verwijderen.",
     "battery12v_vor_title": "12 V-accu wordt zwakker: {0} V",
     "battery12v_vor_body": "Als hij verder zakt, start de auto misschien niet. Ga snel een stuk rijden of sluit hem aan.",

@@ -53,8 +53,7 @@ public class DiLink5VehicleBoundaryContractTest {
         assertTrue(telemetry.contains(
                 "elapsedMs(System.nanoTime(), snapshot.observedAtNanos)"));
 
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue(collector.contains(
                 "if (!isDiLink5Vehicle()) collectSpeed(b);"));
         assertTrue(collector.contains(
@@ -531,12 +530,11 @@ public class DiLink5VehicleBoundaryContractTest {
     @Test
     public void partialSeatClimateSnapshotKeepsAnsweredChannelsFresh()
             throws Exception {
-        String source = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String source = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         int collect = source.indexOf(
-                "private void collectSettings(BydVehicleData.Builder b)");
+                "\n    void collectSettings(BydVehicleData.Builder b)");
         int next = source.indexOf(
-                "private void collectSocTarget", collect);
+                "\n    void collectSocTarget", collect);
         String settings = source.substring(collect, next);
         assertTrue(settings.contains("int seatClimateReadCount = 0;"));
         assertTrue(settings.contains("seatClimateReadCount++;"));
@@ -549,8 +547,7 @@ public class DiLink5VehicleBoundaryContractTest {
     @Test
     public void diLink5PrimitiveValidityResetsBeforeEachPoll()
             throws Exception {
-        String source = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String source = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue(source.contains("b.ambientColourKnown(false);"));
         assertTrue(source.contains(
                 "b.ambientEnabled(BydVehicleData.UNAVAILABLE);"));
@@ -576,12 +573,11 @@ public class DiLink5VehicleBoundaryContractTest {
     @Test
     public void selectedDiLink5CallbacksRefreshSeatClimateAndUseExactCpdApi()
             throws Exception {
-        String source = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String source = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         int callback = source.indexOf(
-                "private void onSettingsCallback(String method, Object[] args)");
+                "\n    void onSettingsCallback(String method, Object[] args)");
         int next = source.indexOf(
-                "private static String diagnosticValue", callback);
+                "\n    static String diagnosticValue", callback);
         String settingsCallback = source.substring(callback, next);
         assertTrue(settingsCallback.contains(
                 "\"onCpdImsSwitchStateChanged\".equals(method)"));
@@ -602,8 +598,7 @@ public class DiLink5VehicleBoundaryContractTest {
             throws Exception {
         String bridge = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/byd/VehicleActuatorBridge.java");
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String router = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/byd/routing/"
                         + "VehicleCommandRouter.java");

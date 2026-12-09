@@ -59,7 +59,7 @@ class LauncherZusatzKachelnTest {
     @Test
     fun eingehaengtUndGespeichert() {
         assertEquals(listOf("reifen", "fahrt", "tempo"), listOf(Kachel.REIFEN, Kachel.FAHRT, Kachel.TEMPO).map { it.name.lowercase() })
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("Kachel.REIFEN -> zusatz.reifen(gross, e.h)"))
         assertTrue(m.contains("Kachel.FAHRT -> zusatz.fahrt(gross)"))
         assertTrue(m.contains("Kachel.TEMPO -> zusatz.tempo(gross, e.h)"))
@@ -84,7 +84,7 @@ class LauncherZusatzKachelnTest {
         assertTrue("2×1: vier Räder in einer Reihe", z.contains("columnCount = if (h <= 1) 4 else 2"))
         val t = z.substring(z.indexOf("fun tempo(gross"))
         assertTrue("2×1: km/h neben der Zahl", t.contains("if (h <= 1)") && t.contains("addView(zahl); addView(einheit"))
-        val m = lies("src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue("Dichtewechsel → sauber neu", m.contains("newConfig.densityDpi != dichteDpi) { recreate(); return }"))
         assertTrue(m.contains("dichteDpi = resources.configuration.densityDpi"))
     }

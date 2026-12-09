@@ -88,7 +88,7 @@ class LauncherTempoMessenTest {
 
     @Test
     fun eingehaengtUndTexte() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("summary = if (ok) s else frische.alt(jetzt)"))
         assertTrue(m.contains("messUhr.daten(ok, jetzt).forEach { Messpunkte.log(it) }"))
         assertTrue(m.contains("Messpunkte.beiSichtbar(window.decorView)"))

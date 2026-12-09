@@ -69,16 +69,16 @@ class LauncherGestaltungTest {
 
     @Test
     fun angewendetRadienBewegungLeereWerte() {
-        val m = quelle("MainActivity.kt")
-        val ohneDock = m.substring(0, m.indexOf("    private fun dock(): View {")) +
-            m.substring(m.indexOf("    private fun klimaSenden("), m.indexOf("    private fun dockIcon(")) + m.substring(m.indexOf("    private fun appKnopf("))
+        val m = MainQuelle.text()
+        val ohneDock = m.substring(0, m.indexOf("    internal fun dock(): View {")) +
+            m.substring(m.indexOf("    internal fun klimaSenden("), m.indexOf("    private fun dockIcon(")) + m.substring(m.indexOf("    internal fun appKnopf("))
         for (r in listOf("10f", "16f", "18f", "20f", "24f", "999f")) assertFalse("Radius $r", ohneDock.contains("cornerRadius = ui.dpf($r)"))
         for (d in listOf("Schnellleiste.kt", "FahrzeugKacheln.kt", "Einrichtung.kt"))
             for (r in listOf("10f", "16f", "18f", "20f", "24f")) assertFalse("$d $r", quelle(d).contains("cornerRadius = ui.dpf($r)"))
         assertFalse("Seitenwechsel ohne feste Dauer", m.contains("setDuration(240)"))
         assertTrue(m.contains("val gleiten = Bewegung.dauer(this, Bewegung.MITTEL)") && m.contains("if (richtung != 0 && gleiten > 0)"))
         assertTrue("Fenster blendet ein", m.contains("val ein = Bewegung.dauer(this, Bewegung.KURZ)"))
-        val mehr = m.substring(m.indexOf("private fun einstellungen(erweitert: Boolean = false)"), m.indexOf("private fun groesseName("))
+        val mehr = m.substring(m.indexOf("internal fun MainActivity.einstellungen(erweitert: Boolean = false)"), m.indexOf("internal fun MainActivity.groesseName("))
         assertTrue("Schalter unter Mehr", mehr.substring(mehr.indexOf("} else {")).contains("R.string.weniger_bewegung, Bewegung.weniger(this)"))
         assertTrue(quelle("Bausteine.kt").contains("LeerWert.ruhig(this, p.onSurface, leiseFarbe)"))
         assertTrue(LeerWert.leer("—") && LeerWert.leer(" ") && LeerWert.leer(null)); assertFalse(LeerWert.leer("42 %"))
@@ -144,10 +144,10 @@ class LauncherGestaltungTest {
         assertEquals("Motiv ohne Szene bleibt", 3, SzenenWechsel.nummer(3, "D"))
         assertEquals(null, SzenenWechsel.nummer(null, "D"))
         assertTrue(Szenen.ist(SzenenWechsel.FAHRT))
-        val m = quelle("MainActivity.kt")
-        val w = m.substring(m.indexOf("private fun szeneWechseln()"), m.indexOf("private fun dekodieren("))
+        val m = MainQuelle.text()
+        val w = m.substring(m.indexOf("internal fun szeneWechseln()"), m.indexOf("internal var standBestaetigtBis"))
         assertTrue("Übergang über Bewegung, abschaltbar", w.contains("val dauer = Bewegung.dauer(this, Bewegung.MITTEL).toInt()") && w.contains("if (dauer <= 0 || alt == null) { root.background = neu; return }"))
-        assertTrue(m.substringAfter("private fun hintergrundAnwenden() {").trimStart().startsWith("szeneWechseln()"))
+        assertTrue(m.substringAfter("internal fun MainActivity.hintergrundAnwenden() {").trimStart().startsWith("szeneWechseln()"))
     }
 
     @Test
@@ -178,14 +178,14 @@ class LauncherGestaltungTest {
         assertEquals("Panoptes", AppName.anzeige(Raster.PANOPTES, Raster.PANOPTES, "App"))
         assertEquals("App", AppName.anzeige("com.example.x", " ", "App"))
         assertEquals("App", AppName.anzeige("com.example.x", "com.example.x", "App"))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         for (v in listOf("a?.name ?: paket", "?.name ?: p\n")) assertFalse(v, m.contains(v))
         assertFalse(quelle("AppQuelle.kt").contains("?.takeIf { it.isNotBlank() } ?: paket"))
     }
 
     @Test
     fun l3BefundeG1H2() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         // G1: App-Symbol im Dock im gleichen Kasten wie die anderen Symbole → gleiche Grundlinie der Namen
         assertTrue(m.contains("if (dock) addView(FrameLayout(this@MainActivity).apply { addView(symbol, FrameLayout.LayoutParams(ui.dp(gross), ui.dp(gross), Gravity.CENTER)) },"))
         assertTrue(m.contains("LinearLayout.LayoutParams(ui.bd(DockPlatz.SYMBOL), ui.bd(DockPlatz.SYMBOL)))"))

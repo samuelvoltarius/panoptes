@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 class LauncherMusikKernTest {
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun quelle(n: String) = File(basis(), "src/main/java/at/greenchili/panoptes/launcher/$n").readText().replace("\r\n", "\n")
-    private val main get() = quelle("MainActivity.kt")
+    private val main get() = MainQuelle.text()
 
     @Test
     fun antwortDesKerns() {
@@ -84,13 +84,13 @@ class LauncherMusikKernTest {
 
     @Test
     fun keinKnopfInDieFehlermeldung() {
-        val seite = main.substringAfter("private fun zugriffSeite() {").substringBefore("\n    }\n")
+        val seite = main.substringAfter("internal fun MainActivity.zugriffSeite() {").substringBefore("\n    }\n")
         assertTrue("Sperre vor dem Intent", seite.indexOf("if (!MusikAnzeige.androidSeite(byd))") in 0 until seite.indexOf("ACTION_NOTIFICATION_LISTENER_SETTINGS"))
         // die Android-Seite wird nur in zugriffSeite geöffnet
         assertEquals(1, Regex("ACTION_NOTIFICATION_LISTENER_SETTINGS").findAll(main).count())
-        val erkl = main.substringAfter("private fun zugriffErklaeren() {").substringBefore("private fun zugriffSeite()")
+        val erkl = main.substringAfter("internal fun MainActivity.zugriffErklaeren() {").substringBefore("internal fun MainActivity.zugriffSeite()")
         assertTrue(erkl.contains("R.string.medien_zugriff_byd"))
-        val karte = main.substringAfter("private fun medienKarte(").substringBefore("private fun ordnerKachel(")
+        val karte = main.substringAfter("internal fun MainActivity.medienKarte(").substringBefore("internal fun MainActivity.ordnerKachel(")
         assertTrue(karte.contains("val modus = MusikAnzeige.modus(erlaubt, kernMusik.liefert(System.currentTimeMillis()), byd)"))
         assertTrue("Knopf nur im Modus ZUGRIFF", karte.contains("zugriff.visibility = if (knopf) View.VISIBLE else View.GONE"))
         assertTrue(karte.contains("MusikAnzeige.Modus.OHNE_TITEL -> R.string.medien_kern_fehlt"))

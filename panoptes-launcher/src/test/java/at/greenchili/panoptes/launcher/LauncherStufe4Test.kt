@@ -84,7 +84,7 @@ class LauncherStufe4Test {
         assertTrue(client.contains("/api/launcher/v1/klima"))
         assertFalse(client.contains("/api/launcher/v1/vehicle"))
         assertFalse(client.contains("/api/vehicle"))
-        val main = quelle("MainActivity.kt")
+        val main = MainQuelle.roh()
         for (verboten in listOf("set-home-activity", "setPreferredActivity", "clearPackagePreferredActivities", "/api/vehicle")) {
             assertFalse(verboten, main.contains(verboten))
         }
@@ -106,7 +106,7 @@ class LauncherStufe4Test {
         val l = Raster.standard(null)
         assertEquals(listOf(Raster.PANOPTES, "com.byd.androidauto", "com.byd.carplay.ui"), l.dock)
         // nur sichtbar, wenn startbar (andere Autos ohne diese Pakete: unsichtbar)
-        assertTrue(quelle("MainActivity.kt").contains("layout.dock.filter { it !in Raster.PROJEKTION || startbar(it) }"))
+        assertTrue(MainQuelle.roh().contains("layout.dock.filter { it !in Raster.PROJEKTION || startbar(it) }"))
     }
 
     @Test
@@ -126,7 +126,7 @@ class LauncherStufe4Test {
         val body = org.json.JSONObject(LauncherContract.launchBody("com.waze", "neben"))
         assertEquals("com.waze", body.getString("package"))
         assertEquals("neben", body.getString("mode"))
-        val main = quelle("MainActivity.kt")
+        val main = MainQuelle.roh()
         // 0.1.38.5: kein stilles Vollbild mehr – ehrliche Frage, Vollbild nur auf „Im Vollbild öffnen“
         assertTrue(main.contains("else -> nichtTeilbarFragen(p, r)"))
         // 0.1.38.8: hat der Kern selbst ins Vollbild ausweichen müssen, sagt der Launcher das kurz

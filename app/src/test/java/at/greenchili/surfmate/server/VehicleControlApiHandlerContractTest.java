@@ -78,8 +78,7 @@ public class VehicleControlApiHandlerContractTest {
         assertFalse(source.contains("req.optBoolean(\"enable\", true)"));
         assertFalse(source.contains("new JSONObject(body).optBoolean(\"enabled\", false)"));
 
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         assertTrue(collector.contains(
                 "java.util.Arrays.fill(seatHeat, BydVehicleData.UNAVAILABLE)"));
         assertTrue(collector.contains(
@@ -157,8 +156,7 @@ public class VehicleControlApiHandlerContractTest {
         assertTrue(source.contains("status.supported != null"));
         // 0.1.9: voller Katalogpfad (vorher sah der Nutzer den rohen Schlüssel, er steht nur unter errors.)
         assertTrue(source.contains("Messages.get(\"errors.vehicle_data_unavailable\")"));
-        String collector = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String bridge = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/byd/VehicleActuatorBridge.java");
         String actuator = readRepositoryFile(

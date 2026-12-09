@@ -85,7 +85,7 @@ class LauncherMusikTest {
         assertTrue(med.contains("MedienWahl.waehle(sitzungen(ctx)"))
         assertFalse("nicht mehr „die erste“", med.contains("?: liste.firstOrNull()"))
         assertTrue(med.contains("transportControls?.play()"))
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("MedienQuelle.aktuell(this, letztes)") && m.contains("val m = medienLesen()"))
         assertTrue(m.contains("MusikStart.beimStart(this, main"))
         assertTrue(m.contains("val tc = c.transportControls"))

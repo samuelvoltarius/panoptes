@@ -194,7 +194,7 @@ public class WirelessChargingPadEncodingTest {
                 BydDataCollector.class.getDeclaredConstructor();
         constructor.setAccessible(true);
         BydDataCollector collector = constructor.newInstance();
-        Field field = BydDataCollector.class.getDeclaredField("chargingDevice");
+        Field field = at.greenchili.surfmate.testutil.KettenReflexion.feld(BydDataCollector.class, "chargingDevice");
         field.setAccessible(true);
         field.set(collector, chargingDevice);
         return collector;

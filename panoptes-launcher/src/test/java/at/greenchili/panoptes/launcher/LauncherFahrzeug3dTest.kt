@@ -30,7 +30,7 @@ class LauncherFahrzeug3dTest {
 
     @Test
     fun standbildBisGezeichnetUndNurSichtbar() {
-        val main = quelle("panoptes-launcher/src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val main = MainQuelle.roh()
         assertTrue(main.contains("R.drawable.ic_pn_auto_seite"))
         assertTrue(main.contains("autoGezeichnet = title == \"bereit\""))
         assertTrue("Ersatz erst weg, wenn gezeichnet", main.contains("ersatz.visibility = if (autoGezeichnet) View.GONE else View.VISIBLE"))
@@ -44,7 +44,7 @@ class LauncherFahrzeug3dTest {
 
     @Test
     fun frontAnsichtNurImLauncher() {
-        val main = quelle("panoptes-launcher/src/main/java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val main = MainQuelle.roh()
         assertTrue(main.contains("\"&ansicht=front\""))
         val seite = quelle("app/src/main/assets/web/local/launcher-fahrzeug.html")
         assertTrue(seite.contains("front: q.ansicht === 'front'"))

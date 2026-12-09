@@ -186,7 +186,7 @@ class LauncherD1Test {
 
     @Test
     fun vertrag() {
-        val m = quelle("MainActivity.kt")
+        val m = MainQuelle.text()
         assertTrue(m.contains("Kachel.FAHRSTATUS -> fahrzeugStart.status(gross)"))
         assertTrue(m.contains("Kachel.AUTOANSICHT -> fahrzeugStart.ansicht()"))
         assertTrue(m.contains("val a = client.fenster(f, ziel); main.post { fertig(a) }"))

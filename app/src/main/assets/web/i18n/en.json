@@ -5773,6 +5773,14 @@
     "planer_aw_gelernt": "Consumption learned from {n} trips (×{f}).",
     "planer_aw_am_konto_aus": "Learning is switched off in your planner account. Panoptes no longer sends trips.",
     "planer_aw_gespeichert": "Saved.",
+    "planer_aw_nur_auto": "Only confirm at the car or on your home network.",
+    "planer_aw_nur_auto_fehler": "Not saved: only confirm at the car or on your home network.",
+    "planer_versand_zustand": "Status: last {zeit}, response {code}.",
+    "planer_versand_fahrt": "Trip: last {zeit}, response {code}.",
+    "planer_versand_ok": "Last delivered: {zeit}.",
+    "planer_versand_teile": "Included: {teile}.",
+    "planer_versand_nichts": "Nothing sent to the planner yet.",
+    "planer_versand_kein_netz": "no network",
     "upd_title": "App updates",
     "upd_installed": "Installed",
     "upd_available": "Available",
@@ -6998,6 +7006,12 @@
     "kette_lead": "If your wallbox is set up via several paths (e.g. on Wi-Fi and via Home Assistant or the manufacturer’s cloud), Panoptes uses the first one it can reach. Each command goes through exactly one path.",
     "kette_save": "Save order and use it",
     "kette_off": "Use only the first path",
+    "teilen_title": "Cockpit and Home Assistant",
+    "teilen_lead": "Set up the wallbox only here in the car. Paired cockpits and Home Assistant take over this setup and the same model list.",
+    "teilen_satz": "Pass the wallbox key (Tuya “local key”) to paired cockpits and Home Assistant. Without it they cannot talk to the box themselves. Other credentials are never passed on.",
+    "teilen_an": "On: cockpit and Home Assistant can take over the setup including the key.",
+    "teilen_aus": "Off: cockpit and Home Assistant see the setup without the key.",
+    "teilen_nur_auto": "Can only be switched at the car or on your home network with login. Nothing saved.",
     "f_token": "API token (or via phone)",
     "tuya_key_ok_lan": "Key fetched – Panoptes now controls over your home network.",
     "tuya_key_ok": "Key fetched. For local control, also enter the IP on your home network.",
@@ -7326,6 +7340,10 @@
       "waechter_pause": {
         "label": "Guard paused",
         "note": "The Guardian is off to save power, or needs help."
+      },
+      "reicht_nicht": {
+        "label": "Charge will not reach",
+        "note": "During a guided route, when the battery will not reach the next stop."
       },
       "laden": {
         "label": "Charging",

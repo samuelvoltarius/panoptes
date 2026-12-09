@@ -31,6 +31,7 @@
     "launcher_recht_fehlt": "Autorisation lanceur manquante – à activer dans Panoptes sous Appareils associés.",
     "route_recht_fehlt": "Autorisation itinéraire manquante – à activer dans Panoptes sous Appareils associés.",
     "geraete_recht_fehlt": "Autorisation appareils manquante – à activer dans Panoptes sous Appareils associés.",
+    "planer_nur_am_auto": "Confirmez uniquement dans la voiture ou sur votre réseau domestique. Rien n’est enregistré depuis l’extérieur.",
     "support_recht_fehlt": "Autorisation support manquante – à activer dans Panoptes sous Appareils associés.",
     "web_link_expired": "Ce lien a expiré. Veuillez l'ouvrir à nouveau dans l'application.",
     "invalid_request_with_detail": "La requête n’est pas valide : {0}",
@@ -419,6 +420,10 @@
       "system_waechter": {
         "label": "Activer le Gardien (avis)",
         "note": "La question unique après une mise à jour : le Gardien doit-il être activé. Telegram part directement."
+      },
+      "navi_reicht_nicht": {
+        "label": "Autonomie insuffisante – nouvel itinéraire ?",
+        "note": "Pendant un itinéraire guidé, une fois par itinéraire si la batterie ne suffit pas jusqu’au prochain arrêt ou à la destination. Seulement le nom et l’arrivée en pourcentage, jamais de position. Rien n’est envoyé automatiquement à la navigation."
       }
     },
     "cloud_uebergabe_titel": "« {0} » veut transmettre le cloud BYD",
@@ -427,6 +432,12 @@
     "weiteres_geraet_titel": "Cockpit « {0} » veut connecter un téléphone",
     "weiteres_geraet_text": "Numéro de contrôle {0}",
     "ereignis_title": "Événement de {0} enregistré",
+    "reicht_nicht_titel": "Autonomie insuffisante – nouvel itinéraire ?",
+    "reicht_nicht_ziel": "ta destination",
+    "reicht_nicht_text": "Selon l’estimation, la batterie ne suffit pas jusqu’à {0} (arrivée vers {1} %).",
+    "reicht_nicht_text_ohne": "Selon l’estimation, la batterie ne suffit pas jusqu’à {0}.",
+    "reicht_nicht_vorschlag": "Un nouvel itinéraire avec arrêt de recharge est prêt : à reprendre dans la voiture sous Navi.",
+    "reicht_nicht_neu": "Replanifier dans la voiture sous Navi.",
     "ereignis_body": "Freinage brusque ou choc. La vidéo est conservée 30 jours, uniquement dans la voiture. Dans la liste des clips, tu peux la garder ou la supprimer.",
     "battery12v_vor_title": "La batterie 12 V faiblit : {0} V",
     "battery12v_vor_body": "Si elle baisse encore, la voiture risque de ne pas démarrer. Faites bientôt un tour ou branchez-la.",

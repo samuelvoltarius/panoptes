@@ -56,7 +56,7 @@ class LauncherDateiQrTest {
 
     @Test
     fun verdrahtungUndTexte() {
-        val akt = quelle("java/at/greenchili/panoptes/launcher/MainActivity.kt")
+        val akt = MainQuelle.text()
         assertTrue("eine Zeile unter „Erweitert“, nicht in der oberen Liste",
             akt.indexOf("DateiQrFenster(this, ui).zeigen()") > akt.indexOf("""} else {
             zeile(R.drawable.ic_pn_close, getString(R.string.zurueck))"""))

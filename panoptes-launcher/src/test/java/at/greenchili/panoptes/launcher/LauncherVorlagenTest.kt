@@ -15,7 +15,7 @@ class LauncherVorlagenTest {
     private fun lies(rel: String): String = datei(rel).readText().replace("\r\n", "\n")
 
     private val quelle = "src/main/java/at/greenchili/panoptes/launcher/"
-    private val m by lazy { lies(quelle + "MainActivity.kt") }
+    private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
     private fun vorlage(n: String) = Vorlagen.lesen(n, lies("src/main/" + "assets/" + Vorlagen.datei(n)))
 
@@ -81,10 +81,10 @@ class LauncherVorlagenTest {
         val c = block("override fun onCreate(", "override fun onSaveInstanceState(")
         assertTrue("vor ladeLayout geprüft", c.indexOf("Vorlagen.fragen(") < c.indexOf("layout = ladeLayout()"))
         assertTrue("E5: statt Frage der stille erste Start", c.contains("main.post { erstStart(ersterStart) }"))
-        val w = block("private fun vorlageWaehlen()", "private fun vorlageSetzen(")
+        val w = block("internal fun MainActivity.vorlageWaehlen()", "internal fun MainActivity.vorlageSetzen(")
         assertTrue("Rückfrage vor dem Ersetzen", w.contains("R.string.vorlage_ersetzen_frage") && w.contains("vorlageSetzen(v)"))
         assertTrue("Weg: erst als Datei sichern", w.contains("exportieren()"))
-        val e = block("private fun einstellungen(", "private fun groesseName(")
+        val e = block("internal fun MainActivity.einstellungen(", "internal fun MainActivity.groesseName(")
         val erw = e.substring(e.indexOf("} else {"))
         assertTrue("unter Mehr", erw.contains("vorlageWaehlen()") && erw.contains("tagNachtUmschalten()"))
         assertTrue("nur im Stand", erw.contains("if (darfBedienen()) vorlageWaehlen()"))
@@ -113,7 +113,7 @@ class LauncherVorlagenTest {
         val t = lies(quelle + "TagNacht.kt")
         assertTrue("Standard aus", t.contains("getBoolean(KEY, false)"))
         assertFalse("kein eigener Lichtsensor", t.contains("SensorManager"))
-        assertTrue("Palette nutzt Tag/Nacht", block("private fun stilPalette(", "private fun systemHell()").contains("designJetzt()"))
+        assertTrue("Palette nutzt Tag/Nacht", block("internal fun stilPalette(", "private fun systemHell()").contains("designJetzt()"))
         assertTrue("Kern-Wert aus env.isNight", block("private fun designJetzt()", "private fun systemHell()").contains("summary?.istNacht"))
         assertFalse("nie exportiert", lies(quelle + "StartLayout.kt").lowercase().contains("tagnacht"))
         val s = LauncherContract.parseSummary("""{"env":{"isNight":true}}""")
@@ -136,10 +136,10 @@ class LauncherVorlagenTest {
 
     @Test
     fun g1StandbildBleibtNachNeuaufbau() {
-        val s = block("private fun standbildLaden(", "private var standbild:")
+        val s = block("internal fun MainActivity.standbildLaden(", "internal fun MainActivity.accText(")
         assertTrue("gemerktes Bild zuerst", s.indexOf("standbild?.takeIf") < s.indexOf("if (!online || modell == standbildFuer) return"))
         assertTrue(s.contains("standbild = modell to bmp"))
-        assertTrue("WebView nach Umhängen neu laden", block("private fun fahrzeug3d(", "private var autoGezeichnet").contains("mitte.addView(w, FrameLayout.LayoutParams(-1, -1)); webAutoUrl = null"))
+        assertTrue("WebView nach Umhängen neu laden", block("internal fun MainActivity.fahrzeug3d(", "internal fun MainActivity.standbildLaden(").contains("mitte.addView(w, FrameLayout.LayoutParams(-1, -1)); webAutoUrl = null"))
     }
 
     @Test

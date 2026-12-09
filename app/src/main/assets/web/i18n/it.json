@@ -5773,6 +5773,14 @@
     "planer_aw_gelernt": "Consumo appreso da {n} viaggi (×{f}).",
     "planer_aw_am_konto_aus": "L’apprendimento è disattivato nel tuo account del pianificatore. Panoptes non invia più viaggi.",
     "planer_aw_gespeichert": "Salvato.",
+    "planer_aw_nur_auto": "Conferma solo in auto o nella rete di casa.",
+    "planer_aw_nur_auto_fehler": "Non salvato: conferma solo in auto o nella rete di casa.",
+    "planer_versand_zustand": "Stato: ultimo invio {zeit}, risposta {code}.",
+    "planer_versand_fahrt": "Viaggio: ultimo invio {zeit}, risposta {code}.",
+    "planer_versand_ok": "Ultimo arrivato: {zeit}.",
+    "planer_versand_teile": "Inclusi: {teile}.",
+    "planer_versand_nichts": "Ancora nulla inviato al pianificatore.",
+    "planer_versand_kein_netz": "nessuna rete",
     "upd_title": "Aggiornamenti dell'app",
     "upd_installed": "Installata",
     "upd_available": "Disponibile",
@@ -6998,6 +7006,12 @@
     "kette_lead": "Se la tua wallbox è configurata con più percorsi (ad es. nel Wi-Fi e tramite Home Assistant o il cloud del produttore), Panoptes usa il primo raggiungibile. Ogni comando passa da un solo percorso.",
     "kette_save": "Salva l’ordine e usalo",
     "kette_off": "Usa solo il primo percorso",
+    "teilen_title": "Cockpit e Home Assistant",
+    "teilen_lead": "Configura la wallbox solo qui in auto. I cockpit collegati e Home Assistant riprendono questa configurazione e lo stesso elenco di modelli.",
+    "teilen_satz": "Passa la chiave della wallbox (Tuya “local key”) ai cockpit collegati e a Home Assistant. Senza di essa non possono comunicare da soli con la wallbox. Altre credenziali non vengono mai passate.",
+    "teilen_an": "Attivo: cockpit e Home Assistant possono riprendere la configurazione con la chiave.",
+    "teilen_aus": "Disattivo: cockpit e Home Assistant vedono la configurazione senza la chiave.",
+    "teilen_nur_auto": "Modificabile solo in auto o nella rete di casa con accesso. Nulla salvato.",
     "f_token": "Token API (o tramite telefono)",
     "tuya_key_ok_lan": "Chiave ottenuta – Panoptes ora comanda nella rete di casa.",
     "tuya_key_ok": "Chiave ottenuta. Per il controllo locale inserisci anche l’IP nella rete di casa.",
@@ -7326,6 +7340,10 @@
       "waechter_pause": {
         "label": "Guardiano in pausa",
         "note": "Il Guardiano è spento per risparmiare energia, o ha bisogno di aiuto."
+      },
+      "reicht_nicht": {
+        "label": "Non basta",
+        "note": "Durante un percorso guidato, se la batteria non basta fino alla prossima sosta."
       },
       "laden": {
         "label": "Ricarica",

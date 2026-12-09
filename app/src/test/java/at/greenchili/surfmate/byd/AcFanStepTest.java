@@ -107,7 +107,7 @@ public class AcFanStepTest {
 
     @Test
     public void instanceStepUsesTheLocalHalSetterOnly() throws Exception {
-        String source = read("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String source = at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
         int start = source.indexOf("public int stepAcFanLevel(int delta)");
         int end = source.indexOf("public boolean setAcWindMode(", start);
         assertTrue(start >= 0 && end > start);

@@ -15,7 +15,7 @@ public class ChargingPowerDownstreamContractTest {
 
     @Test
     public void dedicatedPowerIsThePrimaryResolvedMeasuredSource() throws Exception {
-        String collector = read("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java");
+        String collector = at.greenchili.surfmate.testutil.Quelltext.normal(at.greenchili.surfmate.testutil.BydCollectorQuelle.lies("app/src/main/java/at/greenchili/surfmate/byd/BydDataCollector.java"));
         String monitor = read("app/src/main/java/at/greenchili/surfmate/monitor/VehicleDataMonitor.java");
 
         assertBefore(collector,
