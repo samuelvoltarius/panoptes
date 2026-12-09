@@ -10,6 +10,8 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -94,25 +96,51 @@ public class TachoSichtTest {
         assertEquals(TachoSicht.UNBEKANNT, TachoSicht.antwort("k1"));
     }
 
+    /**
+     * 0.1.43.42 (wackelte): Früher wurde die Uhr VOR dem direkten Aufruf über die Frist gestellt. Dann konnte der
+     * eigene Frist-Faden der Klasse zuerst zugreifen: er nimmt die Frage weg und speichert „unbekannt“ erst danach,
+     * der Aufruf im Test kehrte sofort zurück und prüfte, bevor gespeichert war. Jetzt bleibt die Uhr bis zum Aufruf
+     * vor der Frist stehen; der Faden kann so nicht auslösen und endet, sobald die Frage weg ist. Deterministisch.
+     */
     @Test
     public void fristAbgelaufenIstUnbekanntUndZurueck() throws Exception {
         TachoSicht.oeffnungGesendet("k1");
         long bis = jetzt.get() + TachoSicht.FRIST_MS;
-        jetzt.addAndGet(TachoSicht.FRIST_MS + 1);
-        TachoSicht.fristAbgelaufen("k1", bis);
+        TachoSicht.fristAbgelaufen("k1", bis);   // läuft ganz im Testfaden
         assertEquals(TachoSicht.UNBEKANNT, TachoSicht.antwort("k1"));
         assertEquals(1, zurueck.get());
         // späte Antwort ändert nichts mehr
+        jetzt.addAndGet(TachoSicht.FRIST_MS + 1);
         assertFalse(TachoSicht.beantworte("ja").getBoolean("ok"));
         assertEquals(TachoSicht.UNBEKANNT, TachoSicht.antwort("k1"));
+        assertEquals(1, zurueck.get());
+    }
+
+    /** Der echte Frist-Faden: nach Ablauf „unbekannt“ und zurück. Gewartet wird auf den Rückweg, nicht auf Zeit. */
+    @Test
+    public void fristFadenSpeichertUnbekanntUndHoltZurueck() throws Exception {
+        CountDownLatch zurueckGeholt = new CountDownLatch(1);
+        TachoSicht.rueckweg = () -> { zurueck.incrementAndGet(); zurueckGeholt.countDown(); };
+        TachoSicht.oeffnungGesendet("k1");
+        jetzt.addAndGet(TachoSicht.FRIST_MS);
+        assertTrue("Frist-Faden hat nicht ausgelöst", zurueckGeholt.await(10, TimeUnit.SECONDS));
+        // fristAbgelaufen speichert vor dem Rückweg: der Stand ist jetzt klar
+        assertEquals(TachoSicht.UNBEKANNT, TachoSicht.antwort("k1"));
+        assertEquals(1, zurueck.get());
+        assertFalse(TachoSicht.stand("k1").getBoolean("offen"));
     }
 
     @Test
     public void spaeteAntwortNachFristZaehltNicht() throws Exception {
+        // 0.1.43.42: auch hier konnte der Frist-Faden zwischen Antwort und Prüfung „unbekannt“ speichern. Darum
+        // auf den Rückweg des Fadens warten und dann prüfen: nie „ja“, sondern „unbekannt“.
+        CountDownLatch zurueckGeholt = new CountDownLatch(1);
+        TachoSicht.rueckweg = () -> { zurueck.incrementAndGet(); zurueckGeholt.countDown(); };
         TachoSicht.oeffnungGesendet("k1");
         jetzt.addAndGet(TachoSicht.FRIST_MS);
         assertEquals("keine_frage_offen", TachoSicht.beantworte("ja").getString("grund"));
-        assertEquals("", TachoSicht.antwort("k1"));
+        assertTrue("Frist-Faden hat nicht ausgelöst", zurueckGeholt.await(10, TimeUnit.SECONDS));
+        assertEquals(TachoSicht.UNBEKANNT, TachoSicht.antwort("k1"));
     }
 
     @Test

@@ -9,6 +9,13 @@ package at.greenchili.surfmate.appupdate;
  * sonst ginge es auf Autos ohne lesbares ACC nie. Mobilfunk wie beim Panoptes-Update ({@link UpdateRegel#wartetWlan},
  * 0.1.38.10): {@code update.mobilfunk} an = auch über Mobilnetz, aus = nur im WLAN oder mit Einwilligung für genau
  * diesen Download. Installiert wird nur auf Tipp, nie von selbst.
+ *
+ * <p>0.1.43.42 (Befund Auto 09.12., Entscheidung Koordination): {@link Lage#gangP} kommt aus dem FRISCHEN Gang
+ * ({@code GearMonitor.gangFrisch}, siehe {@link #gangP(int)}), nicht aus dem rohen Snapshot. Nach Zündung aus bleibt
+ * dort oft ein alter Gang (R/D vom Einparken) stehen; ein veralteter Gang ist praktisch unbekannt und sperrt allein
+ * nicht. Tempo &gt; 0,5 km/h, eine belegte Fahrsperre und ein frischer Gang ungleich P sperren unverändert. Gilt für
+ * alle Launcher-Wege (Mitnahme, Nachholen, Tipp, {@code /api/appupdate/launcher}); das Panoptes-Tor
+ * ({@link UpdateRegel}) bleibt unberührt.
  */
 public final class LauncherRegel {
 
@@ -32,6 +39,19 @@ public final class LauncherRegel {
     }
 
     private LauncherRegel() {}
+
+    /** GearMonitor-Kennungen (P = 1 … S = 6), hier gespiegelt, damit die Regel ohne Android testbar bleibt. */
+    static final int GANG_P = 1, GANG_S = 6;
+
+    /**
+     * 0.1.43.42: frischer Gang ({@code GearMonitor.gangFrisch}) → TRUE (P), FALSE (R/N/D/M/S), null (veraltet,
+     * nicht verfügbar oder unbekannter Wert).
+     */
+    public static Boolean gangP(int frischerGang) {
+        if (frischerGang == GANG_P) return Boolean.TRUE;
+        if (frischerGang > GANG_P && frischerGang <= GANG_S) return Boolean.FALSE;
+        return null;
+    }
 
     /** Fahrt-Grund oder null. */
     public static String fahrt(String fahrsperre, Boolean gangP, double kmh) {

@@ -157,9 +157,12 @@ public class LauncherMitnehmenTest {
         assertEquals(2, listeAufrufe);
         assertTrue("Download angelaufen", downloadLief(d));
         assertNull(grund(d));
-        assertEquals(1, updateLog.size());
+        // 0.1.43.42: danach steht auch der Abbruch der Attrappe (Prüfsumme) mit Grund und das Nachholen im update.log
+        assertEquals(updateLog.toString(), 3, updateLog.size());
         assertTrue(updateLog.get(0), updateLog.get(0).contains("kommt mit dem Panoptes-Update mit"));
         assertTrue(updateLog.get(0), updateLog.get(0).contains("vC 16"));
+        assertTrue(updateLog.get(1), updateLog.get(1).contains("Launcher-Update abgebrochen (pruefsumme)"));
+        assertTrue(updateLog.get(2), updateLog.get(2).contains("nachgeholt"));
     }
 
     @Test

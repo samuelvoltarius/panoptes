@@ -43,7 +43,8 @@ public class LauncherKarteOeffnenTest {
     public void phaseIstNurDerInstallationsstand() throws Exception {
         String dienst = lies("app/src/main/java/at/greenchili/surfmate/appupdate/AppUpdateDienst.java");
         assertTrue(dienst.contains("o.put(\"phase\", launcherPhase == null ? JSONObject.NULL : launcherPhase);"));
-        int fin = dienst.indexOf("launcherAusfuehren(f, mobil);");
+        // 0.1.43.42: launcherAusfuehren gibt den Abbruchgrund zurück (Aufruf ohne „;“ direkt dahinter)
+        int fin = dienst.indexOf("launcherAusfuehren(f, mobil)");
         assertTrue(fin > 0 && dienst.indexOf("launcherPhase = null;", fin) > fin);
         String api = lies("app/src/main/java/at/greenchili/surfmate/server/AppUpdateApiHandler.java");
         assertTrue("Öffnen geht über den Kern-Weg", api.contains("LauncherPaket.oeffnen(g)"));
