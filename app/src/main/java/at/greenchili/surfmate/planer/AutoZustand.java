@@ -36,6 +36,11 @@ import java.util.TimeZone;
  *       abgestellte bis zur nächsten Fahrt.</li>
  *   <li>0.1.43.28: „frisch“ heißt echter GPS-Fix ≤ 2 min ({@link #fixZeitMs}), nicht Empfangszeit; im Stand trägt jede
  *       Meldung {@code abgestellt:true}, damit keine Park-Position zur verfallenden Fahrt-Position wird.</li>
+ *   <li>0.1.43.40 Autowerte (AUTOWERTE_VERTRAG §1a/§5): mit {@code planner.faktorSenden} und bestätigtem Satz
+ *       ({@link AutowerteWahl#aktiv}) zusätzlich {@code soh}, {@code aussen_c} und {@code akku_c} – Werte wie für ABRP
+ *       ({@code AbrpTelemetryService.planerWerte}); die beiden Temperaturen nur zusammen. Eine Temperatur-Änderung
+ *       ≥ 1 °C zählt als Änderung. Jede Meldung sagt {@code zustand} „geparkt“ oder „faehrt“, sobald ACC belegt ist,
+ *       und {@code fahrzeug} geht immer mit, wenn ein Profil gewählt ist. Keine Position dadurch, keine VIN.</li>
  * </ul>
  * Rein bis auf {@link #laufzeit()}; Netz, Messung, Einwilligung und Uhr kommen von außen.
  */
@@ -62,6 +67,8 @@ public final class AutoZustand {
         public double lat = Double.NaN, lon = Double.NaN;
         public long gpsZeitMs;
         public Boolean accAn;
+        /** 0.1.43.40 Autowerte: SoH in %, Außen- und Akkutemperatur in °C; NaN = unbekannt. */
+        public double soh = Double.NaN, aussenC = Double.NaN, akkuC = Double.NaN;
         public Messung(double soc, double reichweiteKm, boolean laedt, double ladeKw, long zeitMs) {
             this.soc = soc; this.reichweiteKm = reichweiteKm; this.laedt = laedt; this.ladeKw = ladeKw; this.zeitMs = zeitMs;
         }
@@ -71,6 +78,10 @@ public final class AutoZustand {
         }
         public Messung mitAcc(Boolean an) {
             this.accAn = an;
+            return this;
+        }
+        public Messung mitAutowerten(double soh, double aussenC, double akkuC) {
+            this.soh = soh; this.aussenC = aussenC; this.akkuC = akkuC;
             return this;
         }
     }
@@ -107,6 +118,11 @@ public final class AutoZustand {
         default String fahrzeug() { return null; }
         /** Rundgang 08.12. (V-3): Modell-/Varianten-Kennung und Akkugröße mit Herkunft, oder null. */
         default Fahrzeug fahrzeugDaten() { return null; }
+        /**
+         * 0.1.43.40: Einwilligung „Planer rechnet mit den Werten meines Autos“ ({@link AutowerteWahl#aktiv}: Schalter
+         * {@code planner.faktorSenden} und bestätigter Satz). Nur dann gehen {@code soh}, {@code aussen_c} und {@code akku_c} mit.
+         */
+        default boolean autowerteEinwilligung() { return false; }
     }
 
     /**
@@ -182,7 +198,13 @@ public final class AutoZustand {
 
     /** Lohnt ein Versand? (reine Entscheidung) */
     static boolean geaendert(Messung neu, Messung alt) {
+        return geaendert(neu, alt, false);
+    }
+
+    /** Wie oben; mit Autowerten zählt auch eine Temperatur-Änderung ≥ 1 °C (Vertrag §1a). */
+    static boolean geaendert(Messung neu, Messung alt, boolean mitTemperatur) {
         if (alt == null) return true;
+        if (mitTemperatur && (tempGeaendert(neu.aussenC, alt.aussenC) || tempGeaendert(neu.akkuC, alt.akkuC))) return true;
         if (neu.laedt != alt.laedt) return true;
         if (!Double.isNaN(neu.soc) && (Double.isNaN(alt.soc) || Math.abs(neu.soc - alt.soc) >= 1.0)) return true;
         return neu.laedt && !Double.isNaN(neu.ladeKw)
@@ -217,6 +239,25 @@ public final class AutoZustand {
         }
         if (fz != null) fz.einsetzen(b);
         return b;
+    }
+
+    static boolean tempGeaendert(double neu, double alt) {
+        if (Double.isNaN(neu)) return false;
+        return Double.isNaN(alt) || Math.abs(neu - alt) >= 1.0;
+    }
+
+    /**
+     * 0.1.43.40 Autowerte (Vertrag §1a): {@code soh} (50–100) und die beiden Temperaturen – nur zusammen, sonst keine
+     * (außen −45…60, Akku −40…80). Gerundet auf eine Nachkommastelle. Rein.
+     */
+    static void autowerteEinsetzen(JSONObject b, Messung m) throws Exception {
+        if (!Double.isNaN(m.soh) && m.soh >= 50 && m.soh <= 100) b.put("soh", Math.round(m.soh * 10) / 10.0);
+        boolean aussen = !Double.isNaN(m.aussenC) && m.aussenC >= -45 && m.aussenC <= 60;
+        boolean akku = !Double.isNaN(m.akkuC) && m.akkuC >= -40 && m.akkuC <= 80;
+        if (aussen && akku) {
+            b.put("aussen_c", Math.round(m.aussenC * 10) / 10.0);
+            b.put("akku_c", Math.round(m.akkuC * 10) / 10.0);
+        }
     }
 
     /**
@@ -317,7 +358,7 @@ public final class AutoZustand {
         } else {
             if (zuletzt != null && now - letzterVersandMs < MIN_ABSTAND_MS) return;
             // Beim Fahren spätestens alle 5 min, auch ohne Änderung (Herzschlag nur während der Fahrt).
-            if (!faehrt && !geaendert(m, zuletzt)) return;
+            if (!faehrt && !geaendert(m, zuletzt, autowerte())) return;
         }
         JSONObject b;
         try {
@@ -326,10 +367,20 @@ public final class AutoZustand {
             // Park-Position eine Fahrt-Position, die nach 15 min verfällt – z. B. nach einem App-Neustart, wenn die
             // Abstell-Meldung (nur im Speicher) schon vorbei ist. Ohne neue Position behält er die gemeldete.
             if (geparkt) b.put("abgestellt", true).put("zustand", "geparkt");
+            else if (faehrt && autowerte()) b.put("zustand", "faehrt");
+            if (autowerte()) autowerteEinsetzen(b, m);
         } catch (Exception e) {
             return;
         }
         senden(b, m, vorlieben, now);
+    }
+
+    private boolean autowerte() {
+        try {
+            return env.autowerteEinwilligung();
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private Fahrzeug fahrzeugDaten() {
@@ -350,6 +401,7 @@ public final class AutoZustand {
             b = body(autoId, am, env.positionEinwilligung(), abstellZeitMs, fahrzeugDaten());
             b.put("abgestellt", true);
             b.put("zustand", "geparkt");
+            if (autowerte()) autowerteEinsetzen(b, am);
         } catch (Exception e) {
             abstellMessung = null;
             return;
@@ -509,6 +561,9 @@ public final class AutoZustand {
         public String fahrzeug() {
             return FahrzeugWahl.wirksamJetzt();
         }
+        public boolean autowerteEinwilligung() {
+            return AutowerteWahl.aktiv(planner());
+        }
         public Fahrzeug fahrzeugDaten() {
             try {
                 JSONObject root = at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig();
@@ -572,6 +627,16 @@ public final class AutoZustand {
                     if (at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative()) {
                         m.mitAcc(at.greenchili.surfmate.monitor.AccMonitor.isAccOn());
                     }
+                } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.messung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+                try {
+                    // 0.1.43.40 Autowerte: dieselben Werte wie für ABRP (soh, ext_temp, batt_temp)
+                    double soh = Double.NaN;
+                    at.greenchili.surfmate.monitor.SocHistoryDatabase db =
+                            at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance();
+                    at.greenchili.surfmate.abrp.SohEstimator e = db == null ? null : db.getSohEstimator();
+                    if (e != null) soh = e.getDisplaySoh();
+                    double[] w = at.greenchili.surfmate.abrp.AbrpTelemetryService.planerWerte(v, soh);
+                    m.mitAutowerten(w[0], w[1], w[2]);
                 } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutoZustand").warn("AutoZustand.messung: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
                 return m;
             } catch (Throwable t) {

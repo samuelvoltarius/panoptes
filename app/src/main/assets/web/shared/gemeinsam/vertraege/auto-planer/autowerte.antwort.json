@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "lernen": true,
+  "hinweis": null,
+  "autowerte": {
+    "auto": "a-0123456789abcdef",
+    "fahrzeug": "BYD Dolphin Surf Comfort",
+    "lernen": true,
+    "soc": {
+      "verwendbar": true,
+      "stand": "geparkt",
+      "wert": 62.9,
+      "gemeldet": 63.0,
+      "alter_s": 10805,
+      "abzug_pp": 0.1,
+      "laedt": false,
+      "geparkt": true,
+      "text": "63 % vom Auto (vor 3 h, abgestellt)"
+    },
+    "akku": {
+      "soh": 95.0,
+      "nutzbar_kwh": 41.0,
+      "quelle": "auto"
+    },
+    "temperatur": {
+      "verwendet": false,
+      "aussen_c": 2.0,
+      "akku_c": 6.0,
+      "alter_s": 10805,
+      "grund": "zu alt"
+    },
+    "verbrauch": {
+      "faktor": 1.093,
+      "fahrten": 4,
+      "km": 220,
+      "auto": "a-0123456789abcdef",
+      "modell": "physik-1",
+      "aktiv": true,
+      "baender": {
+        "kalt/land": {
+          "faktor": 1.093,
+          "fahrten": 4,
+          "km": 220
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "autowerte": {
+    "auto": "a-0123456789abcdef",
+    "soc_start": {
+      "wert": 62.9,
+      "quelle": "auto",
+      "stand": "geparkt",
+      "alter_s": 10805,
+      "gemeldet": 63.0,
+      "text": "63 % vom Auto (vor 3 h, abgestellt)"
+    },
+    "akku_soh": 95.0,
+    "temperatur": {
+      "verwendet": true,
+      "aussen_c": -2.0,
+      "akku_c": 4.0,
+      "alter_s": 240
+    },
+    "verbrauch": {
+      "faktor": 1.093,
+      "fahrten": 4,
+      "quelle": "Fahrten deines Autos",
+      "je_bedingung": true
+    }
+  }
+}

@@ -48,6 +48,8 @@ public class PlanerFehlerTest {
         String p = Files.exists(Paths.get("src/main/java")) ? "src/main/java/" : "app/src/main/java/";
         String navi = new String(Files.readAllBytes(Paths.get(p + "at/greenchili/surfmate/server/NaviApiHandler.java")), "UTF-8");
         assertTrue(navi.contains("PlanerFehler.fuerNutzer(code, text, PlanerFehler.LAUFZEIT)"));
-        assertTrue(navi.contains("FahrzeugWahl.einsetzen(planBody(body))"));
+        assertTrue(navi.contains("FahrzeugWahl.einsetzen(planBody("));
+        // 0.1.43.40: der Plan-Rumpf läuft vorher durch AutowertePlan (soc_start "auto" nur mit Einwilligung)
+        assertTrue(navi.contains("AutowertePlan.einsetzen(body,"));
     }
 }

@@ -1,0 +1,10 @@
+{
+  "auto": "a-0123456789abcdef",
+  "km": 82.4,
+  "dauer_min": 55,
+  "kwh": 11.9,
+  "temp_c": 4.0,
+  "auf_m": 120,
+  "ab_m": 90,
+  "fahrt_id": "<zufällig, 8-64 Zeichen, ohne Zeit>"
+}

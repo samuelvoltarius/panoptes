@@ -494,6 +494,10 @@ public final class Katalog {
         Feld faktor = new Feld("planner.faktorSenden", Feld.Typ.BOOL);
         faktor.gruppe = "datenschutz"; faktor.reihenfolge = 23; faktor.standard = false;
         faktor.nurLesendExtern = true; faktor.bestaetigung = "planer.faktorEinwilligung";
+        // 0.1.43.40 Autowerte (AUTOWERTE_VERTRAG §3): derselbe Schalter, Text nennt jetzt auch Akku, Akku-Gesundheit,
+        // Temperatur und fahrt-kennzahlen. Wer mit dem neuen Text einschaltet, hat den Satz gesehen
+        // (planer/AutowerteWahl.aktiv); ein schon vorher eingeschaltetes Auto fragt einmal per Hinweis-Karte.
+        faktor.bestaetigungZeitKey = "planner.faktorBestaetigtAm";
         l.add(faktor);
         // 0.1.17 „Anonym mitzählen“ (27.10.2026): Standard AUS, Frage im Einrichten („Daten teilen“).
         // Einmal am Tag nur Zufallskennung + Version (analytics/Mitzaehlen). Kennung neu/löschen über kennungAktion.

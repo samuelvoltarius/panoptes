@@ -1,4 +1,4 @@
-Quelle: Repo panoptes-gemeinsam, Commit c59e53c (auf f7bd61d: Glossar Wächter scharf/aus entschieden, „vom Besitzer bestätigt“, Beispiele doorOpen/windowOpen, HA f1, LF fest; Stand 08.12.2026).
+Quelle: Repo panoptes-gemeinsam, Commit 59dd58a (auf c59e53c: Vertrag Autowerte, Beispiele auto-zustand-autowerte, fahrt-kennzahlen, autowerte, autowerte-lernen, plan-autowerte; Stand 09.12.2026).
 Nur kopiert, nie hier ändern: Änderungen zuerst im Quell-Repo, dann neu kopieren und diese Liste nachziehen.
 Zeilenenden LF wie im Commit (.gitattributes: -text). Prüfung: GemeinsamQuelleTest.
 
@@ -13,3 +13,10 @@ sha256 7d9d622520dbe3476d2f19097e2aa47954ade70ca82341fb543c920a5981574a  vertrae
 sha256 e47c0084213deede99167390a8ce7bac50c9795935c369dc0c24aa95fb871c34  vertraege/auto-planer/eta.antwort.json
 sha256 e540fe8f1b53688d6fc6b30e9db0c3d1236b2433ab28cc3c534e3b726b373bd7  vertraege/auto-planer/mein-faktor.anfrage.json
 sha256 acddf2a8bba210384f3802130f6e3f572af310d92cb336349075b2cedb06a4e5  vertraege/auto-planer/meine-route.antwort.json
+sha256 32027d2f9d00480608083497134126c4fdfd7ed5c982981e21dcea7fd88daa15  vertraege/auto-planer/auto-zustand-autowerte.anfrage.json
+sha256 d735371d8451c5e017bdb1d712468bb2eb350c8850330684195846eef5987c3f  vertraege/auto-planer/autowerte-lernen.anfrage.json
+sha256 821295404edf23dece8684281ab59f0164c1dc1e203a44ba00514ffdc5f39ff3  vertraege/auto-planer/autowerte.antwort.json
+sha256 c77505d361bd1236ec194c919625b5a9d433cdcb2e221811f1ee31829d73af30  vertraege/auto-planer/fahrt-kennzahlen.anfrage.json
+sha256 7b51b7e9bbdfc597f16efced61164c5a2587d80aa167d90086bfb45d976bc8f1  vertraege/auto-planer/fahrt-kennzahlen.antwort.json
+sha256 4c0305a6c6a8db595d6cf232a686c79ec47351503021f85fbcffd0ad5ef3ebfc  vertraege/auto-planer/plan-autowerte.anfrage.json
+sha256 17b48a9eadbedbf497571aaec7491e275448bc3fb7f8e77d98163cd760622afb  vertraege/auto-planer/plan-autowerte.antwort.json

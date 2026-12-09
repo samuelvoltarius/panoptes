@@ -23,6 +23,15 @@ import java.util.List;
  *       {@code community}: der Community-Median bleibt bei der Wahl im Konto (Standard aus).</li>
  * </ol>
  * Fahrten gehen nie an den Planer, nur der fertige Faktor. Rein bis auf {@link #laufzeit()}.
+ *
+ * <p><b>0.1.43.40 Autowerte</b> (AUTOWERTE_VERTRAG §1b/§5): derselbe Schalter, kein zweiter Versand. Hat der Fahrer den
+ * neuen Satz bestätigt ({@link Umgebung#autowerte()}: Koppel-Seite, Hinweis-Karte oder Einschalten mit dem neuen Text),
+ * geht je Fahrt statt {@code modell-verbrauch} genau ein {@code POST fahrt-kennzahlen} ({@link FahrtKennzahlen}:
+ * km, kWh, Dauer, Temperatur, Höhenmeter, zufällige {@code fahrt_id}; nur ≥ 10 km und ≥ 8 min, ohne Laden). Das
+ * Verhältnis kommt aus der Antwort und füllt dieselbe Liste wie bisher; {@code mein-faktor} bleibt. Netzfehler: später
+ * mit derselben {@code fahrt_id}; 400 verwerfen; 404 (Planer ohne den Weg) einmal wie bisher über
+ * {@code modell-verbrauch}; 409 = Lernen am Konto aus → Schalter im Auto aus. Schalter aus, nachdem der Planer
+ * „an“ bestätigt hatte → einmal {@code autowerte/lernen {"an": false}} (Planer löscht das Gelernte sofort).
  */
 public final class FaktorLernen {
 
@@ -49,6 +58,12 @@ public final class FaktorLernen {
         String autoId();
         JSONObject lade();
         void speichere(JSONObject zustand);
+        /** 0.1.43.40: neuer Satz bestätigt – dann fahrt-kennzahlen statt modell-verbrauch (siehe Klassentext). */
+        default boolean autowerte() { return false; }
+        /** 0.1.43.40: 409 vom Planer (Lernen am Konto aus) – Schalter im Auto ausschalten. */
+        default void einwilligungAus() { }
+        /** Zufällige Kennung je Fahrt (nie aus Zeit oder Ort). */
+        default String zufallsId() { return FahrtKennzahlen.zufall(); }
     }
 
     private final AutoZustand.Netz netz;
@@ -110,16 +125,24 @@ public final class FaktorLernen {
 
     /** Fahrt-Ende aus dem Fahrtenbuch. Ohne Einwilligung bleibt nichts liegen. */
     public synchronized void fahrtBeendet(Fahrt f) {
-        if (!env.einwilligung() || !taugt(f)) return;
+        if (!env.einwilligung()) return;
+        boolean neu = autowerte();
+        if (neu ? !FahrtKennzahlen.taugt(f) : !taugt(f)) return;
         try {
+            JSONObject fj = fahrtJson(f);
+            if (neu) {
+                String id = env.zufallsId();
+                if (!FahrtKennzahlen.idGueltig(id)) return;
+                fj.put("fahrt_id", id);
+            }
             JSONObject z = zustand();
             JSONArray offen = z.optJSONArray("offen");
             if (offen == null) offen = new JSONArray();
-            JSONArray neu = new JSONArray();
+            JSONArray liste = new JSONArray();
             int ab = Math.max(0, offen.length() - (MAX_OFFEN - 1));
-            for (int i = ab; i < offen.length(); i++) neu.put(offen.get(i));
-            neu.put(fahrtJson(f));
-            z.put("offen", neu);
+            for (int i = ab; i < offen.length(); i++) liste.put(offen.get(i));
+            liste.put(fj);
+            z.put("offen", liste);
             env.speichere(z);
             naechsterVersuchMs = 0;
         } catch (Exception ignored) {
@@ -138,15 +161,24 @@ public final class FaktorLernen {
         if (!env.einwilligung()) {
             status = "aus";
             JSONObject z = zustand();
+            boolean aendern = false;
             if (z.has("offen")) {   // Einwilligung zurückgenommen: liegengebliebene Fahrten verwerfen
                 z.remove("offen");
-                env.speichere(z);
+                aendern = true;
             }
+            // 0.1.43.40: hatte der Planer „lernen an“ bestätigt, das Gelernte dort einmal löschen lassen
+            String[] t = env.geraeteToken();
+            if ("an".equals(z.optString("server", "")) && t != null && now >= naechsterVersuchMs) {
+                Integer c = lernen(t, false, now);
+                if (c != null && (c == 200 || c == 409)) { setze(z, "server", "aus"); aendern = true; }
+            }
+            if (aendern) env.speichere(z);
             return;
         }
         if (now < naechsterVersuchMs) return;
         String[] token = env.geraeteToken();
         if (token == null) { status = "kein_schluessel"; return; }
+        boolean neu = autowerte();
         String fz = env.fahrzeug();
         if (fz == null || fz.isEmpty()) { status = "kein_fahrzeug"; return; }
         String autoId = env.autoId();
@@ -163,21 +195,65 @@ public final class FaktorLernen {
         boolean geaendert = p.optBoolean("ungemeldet", false);
 
         JSONArray offen = z.optJSONArray("offen");
+        if (neu && !"an".equals(z.optString("server", ""))) {
+            // 0.1.43.40: Lernen am Planer einschalten (einmal; z. B. nach Wieder-Einschalten im Auto)
+            Integer c = lernen(token, true, now);
+            if (c == null) return;
+            if (c == 200) { setze(z, "server", "an"); env.speichere(z); }
+        }
         try {
             while (offen != null && offen.length() > 0) {
-                Fahrt f = fahrtAus(offen.getJSONObject(0));
-                PlanerVerbindung.Antwort a = netz.post("modell-verbrauch", token, modellAnfrage(fz, autoId, f));
-                if (!antwortOk(a, now)) break;
-                if (a.code == 200) {
-                    String m = a.body.optString("modell", "physik-1");
-                    if (!m.equals(modell)) { liste.clear(); modell = m; }
-                    Double kwh = f.kwhStart > 0 && f.kwhEnde > 0 && f.kwhStart > f.kwhEnde
-                            ? f.kwhStart - f.kwhEnde : null;
-                    Double r = Faktor.verhaeltnis(a.body.optDouble("modell_kwh", Double.NaN), kwh,
-                            a.body.has("akku_kwh") ? a.body.optDouble("akku_kwh") : null, f.socStart, f.socEnde);
-                    if (r != null) {
-                        liste = Faktor.verhaeltnisAnhaengen(liste, r);
-                        geaendert = true;
+                JSONObject fo = offen.getJSONObject(0);
+                Fahrt f = fahrtAus(fo);
+                String fahrtId = fo.optString("fahrt_id", "");
+                boolean wieBisher = !neu || fahrtId.isEmpty();
+                if (!wieBisher) {
+                    // 0.1.43.40: ein Versand je Fahrt – fahrt-kennzahlen statt modell-verbrauch
+                    PlanerVerbindung.Antwort a = netz.post(FahrtKennzahlen.OP, token,
+                            FahrtKennzahlen.anfrage(autoId, f, fahrtId));
+                    if (!antwortOk(a, now)) break;
+                    if (a.code == 409) {
+                        z.remove("offen");
+                        setze(z, "server", "aus");
+                        env.speichere(z);
+                        env.einwilligungAus();
+                        status = "am_konto_aus";
+                        return;
+                    }
+                    if (a.code == 200 && !a.body.optBoolean("doppelt", false)) {
+                        String m = a.body.optString("modell", "physik-1");
+                        if (!m.equals(modell)) { liste.clear(); modell = m; }
+                        double r = a.body.optDouble("verhaeltnis", Double.NaN);
+                        if (!Double.isNaN(r) && r >= 0.5 && r <= 2.0) {
+                            liste = Faktor.verhaeltnisAnhaengen(liste, r);
+                            geaendert = true;
+                        }
+                        JSONObject g = a.body.optJSONObject("gelernt");
+                        if (g != null) {
+                            JSONObject kurz = new JSONObject();
+                            if (g.has("faktor")) kurz.put("faktor", g.optDouble("faktor"));
+                            kurz.put("fahrten", g.optInt("fahrten", 0));
+                            kurz.put("aktiv", g.optBoolean("aktiv", false));
+                            z.put("gelernt", kurz);
+                        }
+                    }
+                    // 404: Planer kennt den Weg nicht – diese Fahrt wie bisher; sonst (200/400) erledigt
+                    wieBisher = a.code == 404;
+                }
+                if (wieBisher) {
+                    PlanerVerbindung.Antwort a = netz.post("modell-verbrauch", token, modellAnfrage(fz, autoId, f));
+                    if (!antwortOk(a, now)) break;
+                    if (a.code == 200) {
+                        String m = a.body.optString("modell", "physik-1");
+                        if (!m.equals(modell)) { liste.clear(); modell = m; }
+                        Double kwh = f.kwhStart > 0 && f.kwhEnde > 0 && f.kwhStart > f.kwhEnde
+                                ? f.kwhStart - f.kwhEnde : null;
+                        Double r = Faktor.verhaeltnis(a.body.optDouble("modell_kwh", Double.NaN), kwh,
+                                a.body.has("akku_kwh") ? a.body.optDouble("akku_kwh") : null, f.socStart, f.socEnde);
+                        if (r != null) {
+                            liste = Faktor.verhaeltnisAnhaengen(liste, r);
+                            geaendert = true;
+                        }
                     }
                 }
                 // 200 oder 400 (unplausibel/unbekanntes Profil): diese Fahrt ist erledigt
@@ -219,6 +295,29 @@ public final class FaktorLernen {
         }
     }
 
+    private boolean autowerte() {
+        try {
+            return env.autowerte();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static void setze(JSONObject z, String k, String v) {
+        try { z.put(k, v); } catch (Exception ignored) { /* org.json: nur bei null-Schlüssel */ }
+    }
+
+    /** {@code autowerte/lernen {"an": …}}; null = später nochmal (Netz, 5xx, 429, 401). */
+    private Integer lernen(String[] token, boolean an, long now) {
+        try {
+            PlanerVerbindung.Antwort a = netz.post(FahrtKennzahlen.OP_LERNEN, token, new JSONObject().put("an", an));
+            if (!antwortOk(a, now)) return null;
+            return a.code;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** false = später nochmal (Netz, 5xx, 429, 401); true = Antwort auswerten. */
     private boolean antwortOk(PlanerVerbindung.Antwort a, long now) {
         if (a == null || a.code == 0 || a.code >= 500) {
@@ -254,6 +353,11 @@ public final class FaktorLernen {
                 o.put("fahrten", v == null ? 0 : v.length());
                 if (p.has("gemeldet")) o.put("faktor", p.optDouble("gemeldet"));
             }
+            JSONObject z = zustand();
+            JSONArray offen = z.optJSONArray("offen");
+            o.put("offen", offen == null ? 0 : offen.length());
+            JSONObject g = z.optJSONObject("gelernt");   // 0.1.43.40: was der Planer zuletzt gelernt meldete
+            if (g != null) o.put("gelernt", g);
         } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.stand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
     }
@@ -313,6 +417,14 @@ public final class FaktorLernen {
         @Override public boolean einwilligung() {
             JSONObject p = planner();
             return p != null && p.optBoolean("faktorSenden", false);
+        }
+        @Override public boolean autowerte() { return AutowerteWahl.aktiv(planner()); }
+        @Override public void einwilligungAus() {
+            try {
+                java.util.Map<String, Object> m = new java.util.HashMap<>();
+                m.put("faktorSenden", false);
+                at.greenchili.surfmate.config.UnifiedConfigManager.updateValues("planner", m);
+            } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("FaktorLernen").warn("FaktorLernen.einwilligungAus: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         }
         @Override public String[] geraeteToken() {
             String[] k = PlanerSchluessel.kopf();

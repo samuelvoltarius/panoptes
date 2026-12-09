@@ -775,7 +775,9 @@
             var soc = this.soc();
             var body = {
                 start: [+car.lat.toFixed(5), +car.lng.toFixed(5)], ziel: [+dest.lat.toFixed(5), +dest.lng.toFixed(5)],
-                soc_start: soc !== null ? Math.round(soc) : 80, soc_ziel_min: +$('nArrive').value, fahrzeug: null
+                // 0.1.43.40 Autowerte: "auto" = der Planer nimmt Ladestand, SoH, Temperatur und Verbrauch des Autos.
+                // Ohne Einwilligung bzw. Schlüssel setzt das Auto die Zahl wie bisher ein (_soc_jetzt geht nie hinaus).
+                soc_start: 'auto', _soc_jetzt: soc !== null ? Math.round(soc) : null, soc_ziel_min: +$('nArrive').value, fahrzeug: null
             };
             // 0.1.19: „Neu planen“ aus der Plan-Abweichung behält die noch vor uns liegenden Zwischenziele (Planer §17);
             // 0.1.38.10: sie stehen in der Zwischenstopp-Liste (choose), die Liste geht als via mit
@@ -794,6 +796,30 @@
                 out.innerHTML = self.destHtml() + '<div class="n-msg err">' + esc(e.message) + '</div>' + self.sendHtml(false);
                 self.wireSend();
             });
+        },
+
+        // 0.1.43.40 Autowerte (Planer §22): womit der Planer gerechnet hat – Start-Ladestand vom Auto, Akku-Gesundheit,
+        // Temperatur, gelernter Verbrauch. Nur was der Planer wirklich verwendet hat; ohne Block nichts.
+        autowerteHtml: function (aw) {
+            if (!aw || typeof aw !== 'object') return '';
+            var teile = [], s = aw.soc_start;
+            if (s && s.quelle === 'auto' && typeof s.wert === 'number') {
+                var txt = t('navi.aw_soc', 'Start {soc} % vom Auto', { soc: fmt(s.wert) });
+                var a = Number(s.alter_s);
+                if (a >= 60) {
+                    txt += ' (' + (a < 5400 ? t('navi.aw_vor_min', 'vor {n} min', { n: Math.round(a / 60) })
+                                            : t('navi.aw_vor_h', 'vor {n} h', { n: Math.round(a / 3600) }))
+                        + (s.stand === 'geparkt' ? ', ' + t('navi.aw_geparkt', 'abgestellt') : '') + ')';
+                }
+                teile.push(txt);
+            }
+            if (typeof aw.akku_soh === 'number') teile.push(t('navi.aw_soh', 'Akku-Gesundheit {soh} %', { soh: fmt(aw.akku_soh) }));
+            var te = aw.temperatur;
+            if (te && te.verwendet && typeof te.aussen_c === 'number') teile.push(t('navi.aw_temp', '{t} °C draußen', { t: fmt(te.aussen_c) }));
+            var v = aw.verbrauch;
+            if (v && typeof v.faktor === 'number' && v.fahrten > 0) teile.push(t('navi.aw_faktor', 'Verbrauch ×{f} aus {n} Fahrten', { f: fmt(v.faktor, 2), n: v.fahrten }));
+            if (!teile.length) return '';
+            return '<div class="n-occ-q"><b>' + esc(t('navi.aw_titel', 'Mit Werten deines Autos')) + ':</b> ' + esc(teile.join(' · ')) + '</div>';
         },
 
         destHtml: function () {
@@ -929,6 +955,7 @@
                     h += '<div class="n-occ-q">' + esc(t('navi.live_quelle', 'Belegung: {q}', { q: lq.join(', ') })) + '</div>';
                 }
             }
+            h += this.autowerteHtml(d.autowerte);
             (d.warnungen || []).filter(function (w) { return w.indexOf('deckt nicht alle') < 0; }).slice(0, 2).forEach(function (w) {
                 h += '<div class="n-warn">' + esc(w) + '</div>';
             });

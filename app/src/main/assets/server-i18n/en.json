@@ -2243,8 +2243,8 @@
         "help": "So /ev/ in the browser knows your charging cards and networks from the car – only together with “Send status”."
       },
       "faktorSenden": {
-        "title": "Learn consumption and send it to the route planner",
-        "help": "After each trip, compares your real consumption with the route planner's model. Only one value goes to the planner: your consumption factor. Trips stay in the car. Needs the connection to the route planner."
+        "title": "Plan with my car's values",
+        "help": "The route planner calculates with battery %, battery health, temperature and the consumption from your trips. After each trip without charging only km, kWh, duration, temperature and climb/descent go to byd.serveone.at – no location, no time of day. The planner only stores totals. Switching off deletes what was learned straight away. Needs the connection to the route planner."
       }
     },
     "community": {
@@ -2864,8 +2864,8 @@
       "text": "What: your charging cards (only which ones, no charging sessions), preferred and avoided networks, detour, “only open”, minimum power, plugs, arrival charge level, “charge up to”, planning mode. No position. Where: byd.serveone.at (charging planner), only into your account. How long: up to 24 hours in memory, never on disk, not logged. What for: /ev/ in the browser plans with the preferences from your car. Switching off deletes them on the server right away."
     },
     "faktorEinwilligung": {
-      "title": "Send consumption factor to the route planner?",
-      "text": "What: after each trip, once the distance in km, duration, outside temperature and climb/descent – no location, no time of day, no VIN. The route planner calculates the model value from it and stores none of it. After that only your finished factor (a number like 1.07) and the number of trips. Where: byd.serveone.at (route planner), only into your account. Why: the planner calculates your routes with your real consumption. Trips stay in the car. Your factor is only included in the average of all users if you allow that separately in your account."
+      "title": "Plan with your car's values?",
+      "text": "What: battery % (\"parked\" when you park), battery health, outside and battery temperature, and after each trip without charging km, kWh, duration, temperature and climb/descent with a random ID. No location, no time of day, no date, no VIN. Where: byd.serveone.at (route planner), only into your account. How: the planner turns each trip into totals straight away and discards it. Why: your routes use your real battery % and consumption. Switching off deletes what was learned straight away. As before, also your finished consumption factor (a number like 1.07). It only goes into the average of all users if you allow that separately in your account."
     },
     "ladekurveEinwilligung": {
       "title": "Share charging curve anonymously?",

@@ -827,4 +827,24 @@ public class AbrpTelemetryService {
             return android.content.pm.PackageManager.PERMISSION_GRANTED;
         }
     }
+
+    /**
+     * 0.1.43.40 Autowerte (AUTOWERTE_VERTRAG §1a/§5): dieselben Werte, die ABRP als {@code soh}, {@code ext_temp} und
+     * {@code batt_temp} bekommt, für den eigenen Routenplaner ({@code planer/AutoZustand}). Gleiche Quellen und Grenzen
+     * wie im ABRP-Paket: SoH aus {@link SohEstimator#getDisplaySoh()} (kanonisch, OEM zuerst), Außentemperatur aus dem
+     * Collector ({@code outsideTempC}), Akkutemperatur aus den Zellwerten ({@code getBestBatteryTemp}). Ohne Wetter-
+     * Rückfall: an den Planer geht nur, was das Auto selbst gemessen hat. Ergebnis {soh, aussen_c, akku_c}, NaN =
+     * unbekannt bzw. außerhalb des Vertragsbereichs (soh 50–100, außen −45…60, Akku −40…80). Rein.
+     */
+    public static double[] planerWerte(at.greenchili.surfmate.byd.BydVehicleData vd, double displaySoh) {
+        double soh = displaySoh >= 50 && displaySoh <= 100 ? displaySoh : Double.NaN;
+        double aussen = Double.NaN, akku = Double.NaN;
+        if (vd != null) {
+            double a = vd.outsideTempC;
+            if (!Double.isNaN(a) && a >= -45 && a <= 60) aussen = a;
+            double b = vd.getBestBatteryTemp();
+            if (!Double.isNaN(b) && b >= -40 && b <= 80) akku = b;
+        }
+        return new double[] {soh, aussen, akku};
+    }
 }

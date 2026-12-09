@@ -2216,6 +2216,40 @@
         "De installatie ziet eruit als de interface: dezelfde lettertypen, hoeken en kleuren. De lichte hoofdkleur is iets donkerder en beter leesbaar.",
         "Voertuignamen komen uit de gedeelde lijst en de telefoon-app kent nu ook de uitvoering."
       ]
+    },
+    {
+      "version": "0.1.43.40",
+      "versionCode": 124,
+      "de": [
+        "Der Routenplaner rechnet wie ABRP mit den Werten deines Autos: Akku in Prozent, Akku-Gesundheit, Temperatur und dein Verbrauch aus echten Fahrten.",
+        "Beim Koppeln entscheidest du das mit einem Satz und einem Schalter. War dein Auto schon gekoppelt, fragt Panoptes einmal mit einer Karte unter Alle Einstellungen → Routenplaner-Konto.",
+        "Nach jeder Fahrt ohne Laden gehen nur km, kWh, Dauer, Temperatur und Höhenmeter an den Planer – kein Ort, keine Uhrzeit. Abschalten löscht das Gelernte sofort.",
+        "Beim Planen zeigt die Karte, womit gerechnet wurde: zum Beispiel „Start 63 % vom Auto“ und „Verbrauch ×1,09 aus 4 Fahrten“."
+      ],
+      "en": [
+        "The route planner now calculates like ABRP with your car's values: battery %, battery health, temperature and your consumption from real trips.",
+        "You decide this with one sentence and a switch when connecting. If your car was already connected, Panoptes asks once with a card under All settings → Route planner account.",
+        "After each trip without charging only km, kWh, duration, temperature and climb/descent go to the planner – no location, no time of day. Switching off deletes what was learned straight away.",
+        "When planning, the map shows what was used, for example “Start 63 % from the car” and “Consumption ×1.09 from 4 trips”."
+      ],
+      "fr": [
+        "Le planificateur calcule désormais comme ABRP avec les valeurs de ta voiture : batterie en %, santé de la batterie, température et ta consommation sur de vrais trajets.",
+        "Tu le décides au moment de la connexion avec une phrase et un interrupteur. Si ta voiture était déjà connectée, Panoptes demande une fois avec une carte sous Tous les réglages → Compte du planificateur d'itinéraire.",
+        "Après chaque trajet sans recharge, seuls km, kWh, durée, température et dénivelé partent vers le planificateur – sans lieu, sans heure. Désactiver efface aussitôt ce qui a été appris.",
+        "Lors de la planification, la carte montre ce qui a servi au calcul, par exemple « Départ 63 % selon la voiture » et « Consommation ×1,09 sur 4 trajets »."
+      ],
+      "it": [
+        "Il pianificatore ora calcola come ABRP con i valori della tua auto: batteria in %, salute della batteria, temperatura e il tuo consumo da viaggi reali.",
+        "Lo decidi al collegamento con una frase e un interruttore. Se l’auto era già collegata, Panoptes chiede una volta con una scheda in Tutte le impostazioni → Account del pianificatore di percorsi.",
+        "Dopo ogni viaggio senza ricarica vanno al pianificatore solo km, kWh, durata, temperatura e dislivello – nessun luogo, nessun orario. Disattivare cancella subito ciò che ha imparato.",
+        "Durante la pianificazione la mappa mostra con cosa ha calcolato, ad esempio «Partenza 63 % dall’auto» e «Consumo ×1,09 da 4 viaggi»."
+      ],
+      "nl": [
+        "De routeplanner rekent nu net als ABRP met de waarden van je auto: accu in %, accugezondheid, temperatuur en je verbruik uit echte ritten.",
+        "Je beslist dit bij het koppelen met één zin en een schakelaar. Was je auto al gekoppeld, dan vraagt Panoptes het één keer met een kaart onder Alle instellingen → Routeplanner-account.",
+        "Na elke rit zonder laden gaan alleen km, kWh, duur, temperatuur en hoogtemeters naar de planner – geen plaats, geen tijdstip. Uitzetten wist het geleerde meteen.",
+        "Bij het plannen toont de kaart waarmee gerekend is, bijvoorbeeld „Start 63 % van de auto” en „Verbruik ×1,09 uit 4 ritten”."
+      ]
     }
   ]
 }

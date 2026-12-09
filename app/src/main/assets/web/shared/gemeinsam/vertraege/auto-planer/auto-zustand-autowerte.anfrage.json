@@ -1,0 +1,12 @@
+{
+  "auto": "a-0123456789abcdef",
+  "soc": 64.5,
+  "reichweite_km": 182,
+  "laedt": false,
+  "zeit": "2026-12-09T10:15:00Z",
+  "fahrzeug": "BYD Dolphin Surf Comfort",
+  "soh": 96.4,
+  "aussen_c": 3.5,
+  "akku_c": 8.0,
+  "zustand": "geparkt"
+}

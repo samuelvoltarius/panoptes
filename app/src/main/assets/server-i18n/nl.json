@@ -2249,8 +2249,8 @@
         "help": "Zodat /ev/ in de browser je laadpassen en laadnetwerken uit de auto kent – alleen samen met ‘Status sturen’."
       },
       "faktorSenden": {
-        "title": "Verbruik leren en naar de routeplanner sturen",
-        "help": "Vergelijkt na elke rit je echte verbruik met het model van de routeplanner. Er gaat maar één waarde naar de planner: je verbruiksfactor. De ritten blijven in de auto. Heeft de verbinding met de routeplanner nodig."
+        "title": "Plannen met de waarden van mijn auto",
+        "help": "De routeplanner rekent met laadniveau, accugezondheid, temperatuur en het verbruik uit je ritten. Na elke rit zonder laden gaan alleen km, kWh, duur, temperatuur en hoogtemeters naar byd.serveone.at – geen plaats, geen tijdstip. De planner bewaart alleen totalen. Uitzetten wist het geleerde meteen. Heeft de verbinding met de routeplanner nodig."
       }
     },
     "community": {
@@ -2870,8 +2870,8 @@
       "text": "Wat: je laadpassen (alleen welke, geen laadsessies), voorkeurs- en vermeden netwerken, omweg, ‘alleen open’, minimaal vermogen, stekkers, laadniveau bij aankomst, ‘laden tot’, planningswijze. Geen positie. Waarheen: byd.serveone.at (routeplanner), alleen in je account. Hoe lang: tot 24 uur in het werkgeheugen, nooit op schijf, niet gelogd. Waarvoor: /ev/ in de browser plant met de voorkeuren uit je auto. Uitzetten wist ze meteen op de server."
     },
     "faktorEinwilligung": {
-      "title": "Verbruiksfactor naar de routeplanner sturen?",
-      "text": "Wat: na elke rit één keer afstand in km, duur, buitentemperatuur en hoogtemeters – zonder plaats, zonder tijdstip, zonder VIN. De routeplanner berekent daaruit de modelwaarde en slaat niets op. Daarna alleen je uiteindelijke factor (een getal zoals 1,07) en het aantal ritten. Waarheen: byd.serveone.at (routeplanner), alleen in je account. Waarvoor: de planner berekent je routes met je echte verbruik. De ritten blijven in de auto. Je factor telt alleen mee in het gemiddelde van alle gebruikers als je dat apart in je account toestaat."
+      "title": "Plannen met de waarden van je auto?",
+      "text": "Wat: laadniveau („geparkeerd” bij het parkeren), accugezondheid, buiten- en accutemperatuur en na elke rit zonder laden km, kWh, duur, temperatuur en hoogtemeters met een willekeurige code. Geen plaats, geen tijdstip, geen datum, geen VIN. Waarheen: byd.serveone.at (routeplanner), alleen naar je account. Hoe: de planner zet elke rit meteen om in totalen en gooit hem weg. Waarvoor: je routes rekenen met je echte laadniveau en verbruik. Uitzetten wist het geleerde meteen. Zoals voorheen ook je uiteindelijke verbruiksfactor (een getal zoals 1,07). Die telt alleen mee in het gemiddelde van alle gebruikers als je dat apart in je account toestaat."
     },
     "ladekurveEinwilligung": {
       "title": "Laadcurve anoniem delen?",

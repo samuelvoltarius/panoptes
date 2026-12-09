@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "auto": "a-0123456789abcdef",
+  "fahrzeug": "BYD Dolphin Surf Comfort",
+  "verhaeltnis": 1.12,
+  "band": "kalt/land",
+  "modell": "physik-1",
+  "gelernt": {
+    "faktor": 1.093,
+    "fahrten": 4,
+    "km": 220,
+    "auto": "a-0123456789abcdef",
+    "modell": "physik-1",
+    "aktiv": true,
+    "baender": {
+      "kalt/land": {
+        "faktor": 1.093,
+        "fahrten": 4,
+        "km": 220
+      }
+    }
+  }
+}

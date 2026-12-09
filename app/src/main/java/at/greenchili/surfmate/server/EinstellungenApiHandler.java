@@ -468,9 +468,15 @@ public final class EinstellungenApiHandler {
         if (pathOnly.equals("/api/planer/verbinden") && method.equals("POST")) {
             if (AuthMiddleware.isExternRequest()) return verboten(out);
             String geraet = "";
+            JSONObject anfrage = null;
             try {
-                geraet = new JSONObject(body == null || body.isEmpty() ? "{}" : body).optString("geraet", "");
+                anfrage = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
+                geraet = anfrage.optString("geraet", "");
             } catch (Exception ignored) {
+            }
+            // 0.1.43.40 Autowerte (Vertrag §3.1): Satz mit Schalter auf der Koppel-Seite, vor dem Bestätigen gewählt
+            if (anfrage != null && anfrage.opt("autowerte") instanceof Boolean) {
+                at.greenchili.surfmate.planer.AutowerteWahl.waehlen(anfrage.getBoolean("autowerte"));
             }
             JSONObject res = at.greenchili.surfmate.planer.PlanerVerbindung.get()
                     .starten(geraet.isEmpty() ? "Panoptes" : geraet, System.currentTimeMillis());
@@ -484,7 +490,25 @@ public final class EinstellungenApiHandler {
             JSONObject st = at.greenchili.surfmate.planer.PlanerVerbindung.get().status(System.currentTimeMillis());
             // Diagnose (0.1.9): läuft das Fahrtenbuch-Postfach? letzte Abfrage, HTTP-Status, an/aus, Grund
             st.put("fahrtenbuchPostfach", at.greenchili.surfmate.fahrtenbuch.FahrtenbuchPostfach.status());
+            // 0.1.43.40 Autowerte: Einwilligung (Satz/Hinweis-Karte) und Stand des Versands, nie Fahrten
+            st.put("autowerte", at.greenchili.surfmate.planer.AutowerteWahl.stand("verbunden".equals(st.optString("status"))));
             HttpResponse.sendJson(out, st.toString());
+            return true;
+        }
+        // 0.1.43.40 Autowerte: Hinweis-Karte für schon gekoppelte Autos – {"an": true|false}; nur Login/lokal.
+        if (pathOnly.equals("/api/planer/autowerte") && method.equals("POST")) {
+            if (AuthMiddleware.isExternRequest()) return verboten(out);
+            Object an = null;
+            try {
+                an = new JSONObject(body == null || body.isEmpty() ? "{}" : body).opt("an");
+            } catch (Exception ignored) {
+            }
+            if (!(an instanceof Boolean)) {
+                HttpResponse.sendJson(out, 400, new JSONObject().put("ok", false).put("grund", "an_fehlt").toString());
+                return true;
+            }
+            boolean ok = at.greenchili.surfmate.planer.AutowerteWahl.waehlen((Boolean) an);
+            HttpResponse.sendJson(out, ok ? 200 : 500, new JSONObject().put("ok", ok).put("an", an).toString());
             return true;
         }
         if (pathOnly.equals("/api/planer/trennen") && method.equals("POST")) {

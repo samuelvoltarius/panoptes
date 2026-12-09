@@ -2249,8 +2249,8 @@
         "help": "Così /ev/ nel browser conosce le carte e le reti di ricarica dell'auto – solo insieme a «Invia stato»."
       },
       "faktorSenden": {
-        "title": "Imparare il consumo e inviarlo al pianificatore di percorso",
-        "help": "Dopo ogni viaggio confronta il tuo consumo reale con il modello del pianificatore. Al pianificatore va un solo valore: il tuo fattore di consumo. I viaggi restano nell’auto. Serve la connessione al pianificatore."
+        "title": "Pianificare con i valori della mia auto",
+        "help": "Il pianificatore calcola con livello di carica, salute della batteria, temperatura e il consumo dei tuoi viaggi. Dopo ogni viaggio senza ricarica vanno a byd.serveone.at solo km, kWh, durata, temperatura e dislivello – nessun luogo, nessun orario. Il pianificatore salva solo somme. Disattivare cancella subito ciò che ha imparato. Richiede il collegamento al pianificatore."
       }
     },
     "community": {
@@ -2870,8 +2870,8 @@
       "text": "Cosa: le tue carte di ricarica (solo quali, nessuna ricarica), reti preferite ed evitate, deviazione, «solo aperte», potenza minima, prese, livello di carica all'arrivo, «ricaricare fino a», modo di pianificazione. Nessuna posizione. Dove: byd.serveone.at (pianificatore di percorso), solo nel tuo account. Per quanto: fino a 24 ore in memoria, mai su disco, senza registrazione. A cosa serve: /ev/ nel browser pianifica con le preferenze della tua auto. Disattivare le cancella subito sul server."
     },
     "faktorEinwilligung": {
-      "title": "Inviare il fattore di consumo al pianificatore?",
-      "text": "Cosa: dopo ogni viaggio, una volta distanza in km, durata, temperatura esterna e dislivello – senza luogo, senza ora, senza VIN. Il pianificatore ne calcola il valore del modello e non salva nulla. Poi solo il tuo fattore finale (un numero come 1,07) e il numero di viaggi. Dove: byd.serveone.at (pianificatore), solo nel tuo account. Perché: il pianificatore calcola i tuoi percorsi con il tuo consumo reale. I viaggi restano nell’auto. Il tuo fattore entra nella media di tutti gli utenti solo se lo consenti a parte nel tuo account."
+      "title": "Pianificare con i valori della tua auto?",
+      "text": "Cosa: livello di carica («parcheggiata» quando ti fermi), salute della batteria, temperatura esterna e della batteria e, dopo ogni viaggio senza ricarica, km, kWh, durata, temperatura e dislivello con un codice casuale. Nessun luogo, nessun orario, nessuna data, nessun VIN. Dove: byd.serveone.at (pianificatore), solo nel tuo account. Come: il pianificatore trasforma subito ogni viaggio in somme e lo scarta. Perché: i tuoi percorsi usano il tuo vero livello di carica e consumo. Disattivare cancella subito ciò che ha imparato. Come prima, anche il tuo fattore di consumo finale (un numero come 1,07). Entra nella media di tutti gli utenti solo se lo consenti a parte nel tuo account."
     },
     "ladekurveEinwilligung": {
       "title": "Condividere la curva di ricarica in forma anonima?",

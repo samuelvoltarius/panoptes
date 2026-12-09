@@ -210,7 +210,12 @@ public class NaviApiHandler {
             // filter.bevorzugt schicken (sonst überstimmt es die Konto-Vorlieben), und den Schlüssel mitgeben,
             // damit der Planer die Vorlieben selbst aus dem Konto nimmt. Lehnt er den Schlüssel ab (401, z. B.
             // Geräte-Typ ohne plan-Recht), einmal ohne Schlüssel planen – wie bisher, nur ohne Vorlieben.
-            String sendBody = "plan".equals(op) ? at.greenchili.surfmate.planer.FahrzeugWahl.einsetzen(planBody(body))
+            // 0.1.43.40 Autowerte: soc_start "auto" nur mit Einwilligung und Schlüssel, sonst die Zahl wie bisher
+            final boolean plan = "plan".equals(op);
+            final boolean mitAutowerten = plan && kopf != null && autowerteEinwilligung.getAsBoolean();
+            String sendBody = plan ? at.greenchili.surfmate.planer.FahrzeugWahl.einsetzen(planBody(
+                            at.greenchili.surfmate.planer.AutowertePlan.einsetzen(body,
+                                    mitAutowerten, mitAutowerten ? autoIdQuelle.get() : null)))
                     : fuehrung ? fuehrungBody(body)
                     : umkreis ? umkreisBody(body) : body;   // Kern 5: fahrzeug immer; umkreis nur gerundet
             c = verbinde(op, sendBody, kopf);
@@ -221,6 +226,10 @@ public class NaviApiHandler {
             if (code == 401 && kopf != null) {
                 if (!fuehrung) {   // Führung ohne Schlüssel gibt es nicht: kein zweiter Versuch
                     c.disconnect();
+                    if (plan) {   // ohne Schlüssel kennt der Planer das Auto nicht: Ladestand als Zahl
+                        sendBody = at.greenchili.surfmate.planer.FahrzeugWahl.einsetzen(planBody(
+                                at.greenchili.surfmate.planer.AutowertePlan.einsetzen(body, false, null)));
+                    }
                     c = verbinde(op, sendBody, null);
                     code = c.getResponseCode();
                 }
@@ -307,6 +316,29 @@ public class NaviApiHandler {
 
     /** Schlüssel-Kopf für plan/fuehrung (eine Quelle: PlanerSchluessel); im Test austauschbar. */
     static java.util.function.Supplier<String[]> kopfQuelle = at.greenchili.surfmate.planer.PlanerSchluessel::kopf;
+    /** 0.1.43.40 Autowerte: Einwilligung ({@code AutowerteWahl.aktiv}); im Test austauschbar. */
+    static java.util.function.BooleanSupplier autowerteEinwilligung = NaviApiHandler::autowerteAusConfig;
+    /** Eigene Auto-Kennung (Vertrag 9); im Test austauschbar. */
+    static java.util.function.Supplier<String> autoIdQuelle = NaviApiHandler::autoIdAusConfig;
+
+    static boolean autowerteAusConfig() {
+        try {
+            JSONObject root = UnifiedConfigManager.loadConfig();
+            JSONObject p = root == null ? null : root.optJSONObject("planner");
+            return at.greenchili.surfmate.planer.AutowerteWahl.aktiv(p);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    static String autoIdAusConfig() {
+        try {
+            return EinstellungenApiHandler.autoId();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** Basisadresse; im Test austauschbar (lokaler Prüfserver). */
     static java.util.function.Supplier<String> basisQuelle = NaviApiHandler::baseUrlAusConfig;
 

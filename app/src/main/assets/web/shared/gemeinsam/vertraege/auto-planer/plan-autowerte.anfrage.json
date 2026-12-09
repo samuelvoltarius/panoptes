@@ -1,0 +1,8 @@
+{
+  "start": [47.0, 13.0],
+  "ziel": [48.0, 16.0],
+  "auto": "a-0123456789abcdef",
+  "soc_start": "auto",
+  "soc_ziel_min": 15,
+  "ausgabe": "kompakt"
+}

@@ -495,6 +495,22 @@
                             <div class="sys-note" style="word-break:break-all;"><a id="planerLink" href="#" target="_blank" rel="noopener"></a></div>
                             <div class="sys-note" id="planerValid"></div>
                         </div>
+                        <!-- 0.1.43.40 Autowerte (AUTOWERTE_VERTRAG §3.1): Satz mit Schalter, vorausgewählt, VOR dem Verbinden -->
+                        <label id="planerAw" class="sys-note" style="display:none;margin-top:12px;gap:10px;align-items:flex-start;cursor:pointer;">
+                            <input type="checkbox" id="planerAwCheck" checked style="margin-top:3px;flex:0 0 auto;width:20px;height:20px;">
+                            <span data-i18n="system.planer_aw_satz">Planer rechnet mit den Werten meines Autos: Akku in Prozent, Akku-Gesundheit, Temperatur und Verbrauch aus meinen Fahrten (nur km, kWh, Dauer, Temperatur, Höhenmeter – kein Ort, keine Uhrzeit).</span>
+                        </label>
+                        <!-- Hinweis-Karte für Autos, die schon vor 0.1.43.40 gekoppelt waren (§3.3): einmal entscheiden -->
+                        <div id="planerAwHinweis" style="display:none;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--outline-variant, rgba(255,255,255,.18));">
+                            <div style="font-weight:700;margin-bottom:6px;" data-i18n="system.planer_aw_titel">Mit den Werten deines Autos planen?</div>
+                            <div class="sys-note" data-i18n="system.planer_aw_hinweis">Neu: Der Routenplaner kann mit den Werten deines Autos rechnen, so wie ABRP. Entscheide einmal. Abschalten geht jederzeit unter Einstellungen → Datenschutz und auf /ev/.</div>
+                            <div class="sys-note" style="margin-top:6px;" data-i18n="system.planer_aw_satz">Planer rechnet mit den Werten meines Autos: Akku in Prozent, Akku-Gesundheit, Temperatur und Verbrauch aus meinen Fahrten (nur km, kWh, Dauer, Temperatur, Höhenmeter – kein Ort, keine Uhrzeit).</div>
+                            <div class="sys-actions">
+                                <button class="btn btn-primary" id="planerAwJa" type="button" data-i18n="system.planer_aw_ja">Einverstanden</button>
+                                <button class="btn" id="planerAwNein" type="button" data-i18n="system.planer_aw_nein">Nein, nur Akku in Prozent wie bisher</button>
+                            </div>
+                        </div>
+                        <div class="sys-note" id="planerAwStand" style="display:none;margin-top:8px;"></div>
                         <div class="sys-actions">
                             <button class="btn btn-primary" id="planerBtn" type="button"></button>
                         </div>
@@ -981,7 +997,36 @@
                     btn.className = 'btn btn-primary';
                 }
                 if (st !== 'wartet') { this.bis = 0; var pv = document.getElementById('planerValid'); if (pv) pv.textContent = ''; }
+                this.autowerte(d, st);
                 this.abfrageWeiter();
+            },
+            // 0.1.43.40 Autowerte: vor dem Verbinden der Satz mit Schalter; verbunden und nie entschieden → Hinweis-Karte
+            autowerte: function (d, st) {
+                var self = this, aw = d.autowerte || {};
+                document.getElementById('planerAw').style.display = (st !== 'verbunden' && st !== 'wartet') ? 'flex' : 'none';
+                document.getElementById('planerAwHinweis').style.display = (st === 'verbunden' && aw.hinweis) ? '' : 'none';
+                var stand = document.getElementById('planerAwStand'), v = aw.versand || {}, txt = '';
+                if (st === 'verbunden' && aw.an) {
+                    txt = self.t('system.planer_aw_an', 'Der Planer rechnet mit den Werten deines Autos.');
+                    var g = v.gelernt;
+                    if (g && g.fahrten > 0 && typeof g.faktor === 'number') {
+                        txt += ' ' + self.t('system.planer_aw_gelernt', 'Verbrauch gelernt aus {n} Fahrten (×{f}).',
+                            { n: g.fahrten, f: g.faktor.toLocaleString(document.documentElement.lang || undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
+                    }
+                } else if (st === 'verbunden' && v.status === 'am_konto_aus') {
+                    txt = self.t('system.planer_aw_am_konto_aus', 'Lernen ist in deinem Planer-Konto ausgeschaltet. Panoptes sendet keine Fahrten mehr.');
+                }
+                stand.textContent = txt;
+                stand.style.display = txt ? '' : 'none';
+            },
+            awWaehlen: function (an) {
+                var self = this, ja = document.getElementById('planerAwJa'), nein = document.getElementById('planerAwNein');
+                ja.disabled = nein.disabled = true;
+                fetch('/api/planer/autowerte', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ an: !!an }) })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { self.toast(d && d.ok ? self.t('system.planer_aw_gespeichert', 'Gespeichert.') : self.t('system.req_fail', 'Das hat nicht geklappt.'), d && d.ok ? 'success' : 'error'); },
+                          function () { self.toast(self.t('system.req_fail', 'Das hat nicht geklappt.'), 'error'); })
+                    .then(function () { ja.disabled = nein.disabled = false; self.laden(); });
             },
             knopf: function () {
                 var self = this, btn = document.getElementById('planerBtn');
@@ -1000,7 +1045,8 @@
                     return;
                 }
                 btn.disabled = true;
-                fetch('/api/planer/verbinden', { method: 'POST' }).then(function (r) { return r.json().then(function (d) { return d || {}; }, function () { return {}; }); })
+                var awAn = !!document.getElementById('planerAwCheck').checked;
+                fetch('/api/planer/verbinden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ autowerte: awAn }) }).then(function (r) { return r.json().then(function (d) { return d || {}; }, function () { return {}; }); })
                     .then(function (d) {
                         if (!d.ok) self.toast(d.grund === 'ratenlimit' ? self.t('system.planer_rate', 'Zu viele Versuche. Bitte in ein paar Minuten noch einmal.')
                             : self.t('system.planer_unreachable', 'Der Routenplaner ist gerade nicht erreichbar.'), 'error');
@@ -1010,6 +1056,8 @@
             init: function () {
                 var self = this;
                 document.getElementById('planerBtn').onclick = function () { self.knopf(); };
+                document.getElementById('planerAwJa').onclick = function () { self.awWaehlen(true); };
+                document.getElementById('planerAwNein').onclick = function () { self.awWaehlen(false); };
                 this.laden().then(function (d) {
                     if (d && location.hash === '#planerKarte') document.getElementById('planerKarte').scrollIntoView();
                 });

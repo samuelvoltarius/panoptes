@@ -2249,8 +2249,8 @@
         "help": "Pour que /ev/ dans le navigateur connaisse tes cartes et réseaux de recharge de la voiture – seulement avec « Envoyer l'état »."
       },
       "faktorSenden": {
-        "title": "Apprendre la consommation et l’envoyer au planificateur d’itinéraire",
-        "help": "Après chaque trajet, compare ta consommation réelle avec le modèle du planificateur. Une seule valeur part vers le planificateur : ton facteur de consommation. Les trajets restent dans la voiture. Nécessite la connexion au planificateur."
+        "title": "Planifier avec les valeurs de ma voiture",
+        "help": "Le planificateur calcule avec le niveau de charge, la santé de la batterie, la température et la consommation de tes trajets. Après chaque trajet sans recharge, seuls km, kWh, durée, température et dénivelé partent vers byd.serveone.at – sans lieu, sans heure. Le planificateur ne garde que des sommes. Désactiver efface aussitôt ce qui a été appris. Nécessite la connexion au planificateur."
       }
     },
     "community": {
@@ -2870,8 +2870,8 @@
       "text": "Quoi : tes cartes de recharge (seulement lesquelles, aucune recharge), réseaux préférés et évités, détour, « seulement ouvertes », puissance minimale, prises, niveau de charge à l'arrivée, « recharger jusqu'à », mode de planification. Aucune position. Où : byd.serveone.at (planificateur d’itinéraire), uniquement dans ton compte. Combien de temps : jusqu'à 24 heures en mémoire vive, jamais sur disque, sans journalisation. Pourquoi : /ev/ dans le navigateur planifie avec les préférences de ta voiture. Désactiver les supprime aussitôt sur le serveur."
     },
     "faktorEinwilligung": {
-      "title": "Envoyer le facteur de consommation au planificateur ?",
-      "text": "Quoi : après chaque trajet, une fois la distance en km, la durée, la température extérieure et le dénivelé – sans lieu, sans heure, sans VIN. Le planificateur en calcule la valeur du modèle et n’en enregistre rien. Ensuite seulement ton facteur final (un nombre comme 1,07) et le nombre de trajets. Où : byd.serveone.at (planificateur), uniquement dans ton compte. Pourquoi : le planificateur calcule tes itinéraires avec ta consommation réelle. Les trajets restent dans la voiture. Ton facteur n’entre dans la moyenne de tous les utilisateurs que si tu l’autorises séparément dans ton compte."
+      "title": "Planifier avec les valeurs de ta voiture ?",
+      "text": "Quoi : niveau de charge (« garée » à l’arrêt), santé de la batterie, températures extérieure et batterie, et après chaque trajet sans recharge km, kWh, durée, température et dénivelé avec un identifiant aléatoire. Sans lieu, sans heure, sans date, sans VIN. Où : byd.serveone.at (planificateur), uniquement dans ton compte. Comment : le planificateur transforme chaque trajet aussitôt en sommes et le supprime. Pourquoi : tes itinéraires utilisent ton vrai niveau de charge et ta vraie consommation. Désactiver efface aussitôt ce qui a été appris. Comme avant, aussi ton facteur de consommation final (un nombre comme 1,07). Il n’entre dans la moyenne de tous les utilisateurs que si tu l’autorises à part dans ton compte."
     },
     "ladekurveEinwilligung": {
       "title": "Partager la courbe de recharge anonymement ?",
