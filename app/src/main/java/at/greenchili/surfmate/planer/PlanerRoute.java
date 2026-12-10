@@ -30,6 +30,9 @@ public final class PlanerRoute {
         void merke(String schluessel, String id);
         boolean unterwegsAn();
         void routeNeuLaden();
+
+        /** 0.1.43.44 Plan/Ist: angenommene Route (plan_id + Stopps) 48 h merken. Standard: nichts (Tests). */
+        default void planMerken(JSONObject plan, long now) {}
     }
 
     private static volatile PlanerRoute instance;
@@ -136,6 +139,7 @@ public final class PlanerRoute {
             return obj("ok", false, "grund", "anderer_stand");
         }
         env.merke("routeAngenommen", id);
+        env.planMerken(plan, now);   // 0.1.43.44: für „geplant gegen tatsächlich“ am Ladeende (PlanIst)
         melden(token, auto, "angenommen");
         cacheGueltig = false;
         env.routeNeuLaden();
@@ -330,6 +334,15 @@ public final class PlanerRoute {
         @Override
         public void routeNeuLaden() {
             at.greenchili.surfmate.reichweite.RangeWatchDienst.routeNeuLaden();
+        }
+
+        @Override
+        public void planMerken(JSONObject plan, long now) {
+            try {
+                at.greenchili.surfmate.charging.PlanIst.get().merke(plan, now);
+            } catch (Throwable t) {
+                at.greenchili.surfmate.logging.DaemonLogger.getInstance("PlanerRoute").warn("PlanerRoute.planMerken: " + t.getClass().getSimpleName());
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-Quelle: Repo panoptes-gemeinsam, Commit 59dd58a (auf c59e53c: Vertrag Autowerte, Beispiele auto-zustand-autowerte, fahrt-kennzahlen, autowerte, autowerte-lernen, plan-autowerte; Stand 09.12.2026).
+Quelle: Repo panoptes-gemeinsam, Commit d3dcfa8 (auf 59dd58a: Vertrag meine-route additiv – stopps[].saeule_id, plan.plan_id, stopps[].preis = EUR brutto je Stopp; Stand 10.12.2026).
 Nur kopiert, nie hier ändern: Änderungen zuerst im Quell-Repo, dann neu kopieren und diese Liste nachziehen.
 Zeilenenden LF wie im Commit (.gitattributes: -text). Prüfung: GemeinsamQuelleTest.
 
@@ -12,7 +12,7 @@ sha256 db67ea10967472a4f651374e400796d8c035a822d6f9af5f99541f3a013d7f2d  vertrae
 sha256 7d9d622520dbe3476d2f19097e2aa47954ade70ca82341fb543c920a5981574a  vertraege/auto-planer/eta.anfrage.json
 sha256 e47c0084213deede99167390a8ce7bac50c9795935c369dc0c24aa95fb871c34  vertraege/auto-planer/eta.antwort.json
 sha256 e540fe8f1b53688d6fc6b30e9db0c3d1236b2433ab28cc3c534e3b726b373bd7  vertraege/auto-planer/mein-faktor.anfrage.json
-sha256 acddf2a8bba210384f3802130f6e3f572af310d92cb336349075b2cedb06a4e5  vertraege/auto-planer/meine-route.antwort.json
+sha256 728111efd99731e7be768b16ed0f3cc0473d0da098ca09f6430b09a5c1fe35c5  vertraege/auto-planer/meine-route.antwort.json
 sha256 32027d2f9d00480608083497134126c4fdfd7ed5c982981e21dcea7fd88daa15  vertraege/auto-planer/auto-zustand-autowerte.anfrage.json
 sha256 d735371d8451c5e017bdb1d712468bb2eb350c8850330684195846eef5987c3f  vertraege/auto-planer/autowerte-lernen.anfrage.json
 sha256 821295404edf23dece8684281ab59f0164c1dc1e203a44ba00514ffdc5f39ff3  vertraege/auto-planer/autowerte.antwort.json

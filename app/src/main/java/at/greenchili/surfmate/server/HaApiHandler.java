@@ -134,7 +134,10 @@ public final class HaApiHandler {
             long bis = at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.ruheBis();
             boolean aktiv = bis > System.currentTimeMillis();
             z.put("ruhezeit", new JSONObject().put("aktiv", aktiv).put("bis", aktiv ? bis : JSONObject.NULL));
-            z.put("position", positionGewuenscht && positionErlaubt() ? position() : JSONObject.NULL);
+            Object pos = positionGewuenscht && positionErlaubt() ? position() : JSONObject.NULL;
+            z.put("position", pos);
+            // 0.1.43.44: warum position null ist (HA-Integration 0.5.0 zeigt dann unknown); additiv, nichts umbenannt
+            z.put("positionGrund", positionGrund(positionGewuenscht, pos, HaApiHandler::positionErlaubt));
             // 0.1.16 Camping: nur Werte des Modus (keine Innentemperatur); Heizen in Stufe 2a nur Probelauf
             JSONObject cs = at.greenchili.surfmate.camping.Camping.status();
             JSONObject c = new JSONObject();
@@ -434,6 +437,24 @@ public final class HaApiHandler {
         }
         Object p = position.get();
         if (p instanceof JSONObject) r.put("jetzt", p);
+    }
+
+    /** 0.1.43.44: Gründe für {@code position: null} in {@code /api/ha/v1/zustand} (Feld {@code positionGrund}). */
+    static final String GRUND_NICHT_ANGEFRAGT = "nicht_angefragt";
+    static final String GRUND_TEILEN_AUS = "teilen_aus";
+    static final String GRUND_KEINE_POSITION = "keine_position";
+
+    /**
+     * Rein: Grund, warum keine Position mitkommt; {@code null}, wenn eine da ist. Reihenfolge wie im Code oben:
+     * nicht angefragt ({@code ?position=1} fehlt) → {@code ha.positionTeilen} aus → kein GPS-Fix bzw. keine Telemetrie.
+     * Kein „veraltet“: {@link #position()} liest die MQTT-Telemetrie, die kein Fix-Alter trägt; ein alter Fix eines
+     * geparkten Autos ist zudem weiter richtig. Ein Grund „veraltet“ käme erst mit einem Fix-Alter im Telemetrie-Pfad.
+     */
+    static Object positionGrund(boolean gewuenscht, Object position, java.util.function.BooleanSupplier erlaubt) {
+        if (position instanceof JSONObject) return JSONObject.NULL;
+        if (!gewuenscht) return GRUND_NICHT_ANGEFRAGT;
+        if (!erlaubt.getAsBoolean()) return GRUND_TEILEN_AUS;
+        return GRUND_KEINE_POSITION;
     }
 
     private static Object position() {

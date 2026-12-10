@@ -6653,6 +6653,13 @@
     "oeffnen_ok": "Opent zodra je Panoptes op het scherm in de auto opent."
   },
   "laden": {
+    "planist": {
+      "titel": "Gepland tegenover werkelijk",
+      "geplant": "Gepland",
+      "ist": "Werkelijk",
+      "per_id": "Laadstop {nr} van de planner-route · zelfde laadpaal",
+      "per_naehe": "Laadstop {nr} van de planner-route · {m} m verderop"
+    },
     "saeule": {
       "titel": "Laadstation",
       "aendern": "wijzigen",
@@ -7006,9 +7013,9 @@
     "kette_save": "Volgorde opslaan en gebruiken",
     "kette_off": "Alleen de eerste route gebruiken",
     "teilen_title": "Cockpit en Home Assistant",
-    "teilen_lead": "Stel de wallbox alleen hier in de auto in. Panoptes kan deze instelling doorgeven aan gekoppelde cockpits en Home Assistant. Beide halen hem op met hun volgende updates.",
+    "teilen_lead": "Stel de wallbox alleen hier in de auto in. De EV Cockpit vanaf 1.29.0 en de Home Assistant-integratie vanaf 0.5.0 kunnen deze instelling overnemen als je hieronder het doorgeven toestaat (standaard uit).",
     "teilen_satz": "De wallbox-sleutel (Tuya „local key“) doorgeven aan gekoppelde cockpits en Home Assistant. Zonder sleutel kunnen ze de box niet zelf aanspreken. Andere inloggegevens gaan nooit mee.",
-    "teilen_an": "Aan: Panoptes geeft de sleutel mee met de instelling. Cockpit en Home Assistant halen hem op met hun volgende updates.",
+    "teilen_an": "Aan: Panoptes geeft de sleutel mee met de instelling. De EV Cockpit vanaf 1.29.0 en de Home Assistant-integratie vanaf 0.5.0 nemen hem over.",
     "teilen_aus": "Uit: Panoptes geeft de instelling door zonder sleutel.",
     "teilen_nur_auto": "Alleen in de auto of op je thuisnetwerk met login te wijzigen. Niets opgeslagen.",
     "f_token": "API-token (of via telefoon)",

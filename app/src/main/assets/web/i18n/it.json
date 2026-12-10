@@ -6653,6 +6653,13 @@
     "oeffnen_ok": "Si apre appena apri Panoptes sullo schermo dell’auto."
   },
   "laden": {
+    "planist": {
+      "titel": "Previsto o effettivo",
+      "geplant": "Previsto",
+      "ist": "Effettivo",
+      "per_id": "Sosta di ricarica {nr} del percorso del pianificatore · stessa colonnina",
+      "per_naehe": "Sosta di ricarica {nr} del percorso del pianificatore · a {m} m"
+    },
     "saeule": {
       "titel": "Stazione di ricarica",
       "aendern": "modifica",
@@ -7006,9 +7013,9 @@
     "kette_save": "Salva l’ordine e usalo",
     "kette_off": "Usa solo il primo percorso",
     "teilen_title": "Cockpit e Home Assistant",
-    "teilen_lead": "Configura la wallbox solo qui in auto. Panoptes può passare questa configurazione ai cockpit collegati e a Home Assistant. Entrambi la riceveranno con i loro prossimi aggiornamenti.",
+    "teilen_lead": "Configura la wallbox solo qui in auto. L’EV Cockpit dalla 1.29.0 e l’integrazione Home Assistant dalla 0.5.0 possono riprendere questa configurazione se qui sotto permetti di passarla (disattivato di fabbrica).",
     "teilen_satz": "Passa la chiave della wallbox (Tuya “local key”) ai cockpit collegati e a Home Assistant. Senza di essa non possono comunicare da soli con la wallbox. Altre credenziali non vengono mai passate.",
-    "teilen_an": "Attivo: Panoptes passa la chiave insieme alla configurazione. Cockpit e Home Assistant la riceveranno con i loro prossimi aggiornamenti.",
+    "teilen_an": "Attivo: Panoptes passa la chiave insieme alla configurazione. L’EV Cockpit dalla 1.29.0 e l’integrazione Home Assistant dalla 0.5.0 la riprendono.",
     "teilen_aus": "Disattivo: Panoptes passa la configurazione senza la chiave.",
     "teilen_nur_auto": "Modificabile solo in auto o nella rete di casa con accesso. Nulla salvato.",
     "f_token": "Token API (o tramite telefono)",

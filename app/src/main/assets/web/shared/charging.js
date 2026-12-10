@@ -1903,6 +1903,8 @@ var CHARGING = {
                 selfSt._stationNeu(neu, sessionId);
             });
         }
+        // 0.1.43.44: „Geplant gegen tatsächlich“ – nur wenn die Ladung einem Stopp der Planer-Route zugeordnet ist
+        if (window.PanoptesPlanIst) PanoptesPlanIst.detail(document.getElementById('detailPlanIst'), s);
         this._fillDetailSampleSummary(this.samplesCache || []);
     },
 

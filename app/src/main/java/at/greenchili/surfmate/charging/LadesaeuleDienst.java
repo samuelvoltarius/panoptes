@@ -223,8 +223,13 @@ public final class LadesaeuleDienst {
             try {
                 SocHistoryDatabase.StationZeile z = db.getStationZeileByStart(sessionStart);
                 if (z == null) return;
-                Ergebnis e = bearbeite(z, config(), orteEcht(), ruheEcht(), planer);
-                speichere(db, z.id, e);
+                try {
+                    Ergebnis e = bearbeite(z, config(), orteEcht(), ruheEcht(), planer);
+                    speichere(db, z.id, e);
+                } finally {
+                    // 0.1.43.44: erst nach der Säule (station_id) den Stopp der angenommenen Planer-Route zuordnen
+                    PlanIst.nachLadeendeEcht(db, z.id);
+                }
             } catch (Throwable t1) {
                 logger.debug("Ladesaeule nach Ladeende: " + t1.getClass().getSimpleName());
             }

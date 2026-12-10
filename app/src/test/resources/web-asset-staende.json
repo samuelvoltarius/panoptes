@@ -124,8 +124,8 @@
   "v": "3"
  },
  "charging.js": {
-  "sha256": "5d5e19a9946995e1638902b3a143a6ea2184ab5f756c025c9cdf2399c9a92bc7",
-  "v": "53"
+  "sha256": "f832e3266c025e5038949966d6d1e40343b05cc54385c46eb0d61d924a0823b5",
+  "v": "54"
  },
  "clip-keep.js": {
   "sha256": "59c1f7e5a3ea6853ee577f292462feb76e83b85bbb34b7452ccdc13c3f37a72b",
@@ -334,6 +334,10 @@
  "pip.js": {
   "sha256": "67678203b950ee124e67f530d0855cbfcdc9b18fa7716bdf7a41e048337578bf",
   "v": "4"
+ },
+ "plan-ist.js": {
+  "sha256": "95ad1ca102f75a06a5e25a539fb79518e6240c709836839d088d625e52c63d3e",
+  "v": "1"
  },
  "pwa-init.js": {
   "sha256": "b1ac3441542cfc7c4f4a299cad0f3076744ea07d7b59a0fb6e1f6bc8e31f5d6e",

@@ -30,7 +30,8 @@
         "soc_ab": 70.0,
         "dauer_min": 25,
         "kwh": 18.4,
-        "preis": 9.8
+        "preis": 9.8,
+        "saeule_id": "<saeule-id>"
       }
     ],
     "geometrie": [
@@ -44,6 +45,7 @@
       ]
     ],
     "erstellt": "2026-12-08T09:00:00+00:00",
+    "plan_id": "p_<32 hex>",
     "schon_abgeholt": false,
     "auto": "a-0123456789abcdef",
     "status": null

@@ -6653,6 +6653,13 @@
     "oeffnen_ok": "Öffnet sich, sobald du Panoptes am Bildschirm im Auto öffnest."
   },
   "laden": {
+    "planist": {
+      "titel": "Geplant gegen tatsächlich",
+      "geplant": "Geplant",
+      "ist": "Tatsächlich",
+      "per_id": "Ladestopp {nr} der Planer-Route · gleiche Säule",
+      "per_naehe": "Ladestopp {nr} der Planer-Route · {m} m entfernt"
+    },
     "saeule": {
       "titel": "Ladesäule",
       "aendern": "ändern",
@@ -7006,9 +7013,9 @@
     "kette_save": "Reihenfolge speichern und nutzen",
     "kette_off": "Nur den ersten Weg nutzen",
     "teilen_title": "Cockpit und Home Assistant",
-    "teilen_lead": "Richte die Wallbox nur hier im Auto ein. Panoptes kann diese Einrichtung an gekoppelte Cockpits und Home Assistant weitergeben. Die beiden holen sie mit ihren nächsten Updates ab.",
+    "teilen_lead": "Richte die Wallbox nur hier im Auto ein. Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 können diese Einrichtung übernehmen, wenn du unten das Weitergeben erlaubst (ab Werk aus).",
     "teilen_satz": "Den Wallbox-Schlüssel (Tuya „local key“) an gekoppelte Cockpits und Home Assistant weitergeben. Ohne ihn können sie die Box nicht selbst ansprechen. Andere Zugangsdaten gehen nie mit.",
-    "teilen_an": "An: Panoptes gibt den Schlüssel mit der Einrichtung weiter. Cockpit und Home Assistant holen ihn mit ihren nächsten Updates ab.",
+    "teilen_an": "An: Panoptes gibt den Schlüssel mit der Einrichtung weiter. Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 übernehmen sie.",
     "teilen_aus": "Aus: Panoptes gibt die Einrichtung ohne Schlüssel weiter.",
     "teilen_nur_auto": "Nur am Auto oder im Heimnetz mit Login umschaltbar. Nichts gespeichert.",
     "f_token": "API-Token (oder per Handy)",

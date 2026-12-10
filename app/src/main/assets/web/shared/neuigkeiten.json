@@ -2332,6 +2332,35 @@
         "Wordt de Panoptes Launcher tijdens een update geïnstalleerd, dan staat dat nu met de tijd op een eigen regel in het updatelogboek.",
         "De status van de koppeling met de routeplanner is nu ook vlak na het starten volledig."
       ]
+    },
+    {
+      "version": "0.1.43.44",
+      "versionCode": 128,
+      "de": [
+        "Hast du am Auto eine Route vom Routenplaner angenommen, zeigt die Ladeseite bei der passenden Ladung jetzt „Geplant“ und „Tatsächlich“: kWh, Dauer, Preis und Akku.",
+        "Home Assistant erfährt jetzt, warum keine Position mitkommt, zum Beispiel weil das Teilen der Position aus ist.",
+        "Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 übernehmen deine Wallbox-Einrichtung aus dem Auto, wenn du dort das Weitergeben erlaubst. Ab Werk ist das aus."
+      ],
+      "en": [
+        "If you accepted a route from the route planner in the car, the charging page now shows “Planned” and “Actual” for the matching charge: kWh, duration, price and battery.",
+        "Home Assistant now learns why no position is included, for example because position sharing is off.",
+        "The EV Cockpit from 1.29.0 and the Home Assistant integration from 0.5.0 take over your wallbox setup from the car if you allow passing it on there. It is off by default."
+      ],
+      "fr": [
+        "Si tu as accepté dans la voiture un itinéraire du planificateur, la page de recharge affiche désormais « Prévu » et « Réel » pour la recharge correspondante : kWh, durée, prix et batterie.",
+        "Home Assistant sait désormais pourquoi aucune position n’est transmise, par exemple parce que le partage de la position est désactivé.",
+        "L’EV Cockpit à partir de 1.29.0 et l’intégration Home Assistant à partir de 0.5.0 reprennent la configuration de ta wallbox depuis la voiture si tu y autorises la transmission. Elle est désactivée par défaut."
+      ],
+      "it": [
+        "Se in auto hai accettato un percorso del pianificatore, la pagina di ricarica ora mostra «Previsto» ed «Effettivo» per la ricarica corrispondente: kWh, durata, prezzo e batteria.",
+        "Home Assistant ora sa perché non arriva nessuna posizione, ad esempio perché la condivisione della posizione è disattivata.",
+        "L’EV Cockpit dalla 1.29.0 e l’integrazione Home Assistant dalla 0.5.0 riprendono la configurazione della wallbox dall’auto, se lì permetti di passarla. Di fabbrica è disattivato."
+      ],
+      "nl": [
+        "Heb je in de auto een route van de routeplanner aangenomen, dan toont de laadpagina bij de passende laadbeurt nu „Gepland” en „Werkelijk”: kWh, duur, prijs en accu.",
+        "Home Assistant weet nu waarom er geen positie meekomt, bijvoorbeeld omdat het delen van de positie uit staat.",
+        "De EV Cockpit vanaf 1.29.0 en de Home Assistant-integratie vanaf 0.5.0 nemen je wallbox-instelling over uit de auto als je daar het doorgeven toestaat. Standaard staat dat uit."
+      ]
     }
   ]
 }

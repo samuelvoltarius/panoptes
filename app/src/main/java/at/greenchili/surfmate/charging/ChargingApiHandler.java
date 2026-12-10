@@ -453,6 +453,7 @@ public class ChargingApiHandler {
         try {
             JSONObject session = db().getChargingSessionByIdStrict(id);
             if (session == null) return errorResponse("Session not found", 404);
+            PlanIst.anreichern(session);   // 0.1.43.44: planIst nur, wenn einem Planer-Stopp zugeordnet
             JSONObject response = new JSONObject();
             response.put("success", true);
             response.put("session", session);

@@ -6653,6 +6653,13 @@
     "oeffnen_ok": "Opens as soon as you open Panoptes on the car screen."
   },
   "laden": {
+    "planist": {
+      "titel": "Planned vs. actual",
+      "geplant": "Planned",
+      "ist": "Actual",
+      "per_id": "Charging stop {nr} of the planner route · same charger",
+      "per_naehe": "Charging stop {nr} of the planner route · {m} m away"
+    },
     "saeule": {
       "titel": "Charging station",
       "aendern": "change",
@@ -7006,9 +7013,9 @@
     "kette_save": "Save order and use it",
     "kette_off": "Use only the first path",
     "teilen_title": "Cockpit and Home Assistant",
-    "teilen_lead": "Set up the wallbox only here in the car. Panoptes can pass this setup on to paired cockpits and Home Assistant. Both will pick it up with their next updates.",
+    "teilen_lead": "Set up the wallbox only here in the car. The EV Cockpit from 1.29.0 and the Home Assistant integration from 0.5.0 can take over this setup if you allow passing it on below (off by default).",
     "teilen_satz": "Pass the wallbox key (Tuya “local key”) to paired cockpits and Home Assistant. Without it they cannot talk to the box themselves. Other credentials are never passed on.",
-    "teilen_an": "On: Panoptes passes the key on with the setup. Cockpit and Home Assistant will pick it up with their next updates.",
+    "teilen_an": "On: Panoptes passes the key on with the setup. The EV Cockpit from 1.29.0 and the Home Assistant integration from 0.5.0 take it over.",
     "teilen_aus": "Off: Panoptes passes the setup on without the key.",
     "teilen_nur_auto": "Can only be switched at the car or on your home network with login. Nothing saved.",
     "f_token": "API token (or via phone)",

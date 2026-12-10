@@ -127,6 +127,36 @@ public class VertraegePlanerTest {
         assertTrue("status null im Beispiel → offen", o.isNull("status"));
     }
 
+    /**
+     * 0.1.43.44 (panoptes-gemeinsam d3dcfa8, PLANER_VERTRAG §5): {@code stopps[].saeule_id} und {@code plan.plan_id}
+     * sind immer da (Text oder null), {@code preis} ist EUR brutto je Stopp. Das Auto merkt sie sich beim Annehmen.
+     */
+    @Test
+    public void meineRouteMitSaeuleIdUndPlanId() throws Exception {
+        JSONObject plan = vertrag("meine-route.antwort.json").getJSONObject("plan");
+        assertTrue(plan.has("plan_id"));
+        JSONObject stopp = plan.getJSONArray("stopps").getJSONObject(0);
+        assertTrue(stopp.has("saeule_id"));
+        assertTrue(stopp.get("preis") instanceof Number);
+        JSONObject r = at.greenchili.surfmate.charging.PlanIstZugang.route(plan, 1_000L);
+        JSONObject s = r.getJSONArray("stopps").getJSONObject(0);
+        assertEquals(stopp.getString("saeule_id"), s.getString("saeule_id"));   // Platzhalter „<saeule-id>“ ist gültige Form
+        assertEquals(9.8, s.getDouble("preis"), 1e-9);
+        assertEquals(18.4, s.getDouble("kwh"), 1e-9);
+        assertEquals(25.0, s.getDouble("dauer_min"), 1e-9);
+        assertEquals(24.0, s.getDouble("soc_an"), 1e-9);
+        assertEquals(70.0, s.getDouble("soc_ab"), 1e-9);
+        // Platzhalter „p_<32 hex>“ ist keine gültige plan_id → null; echte Form wird übernommen
+        assertTrue(r.isNull("plan_id"));
+        plan.put("plan_id", "p_0123456789abcdef0123456789abcdef");
+        assertEquals("p_0123456789abcdef0123456789abcdef",
+                at.greenchili.surfmate.charging.PlanIstZugang.route(plan, 1_000L).getString("plan_id"));
+        // Anzeige im Auto bleibt wie bisher (neue Felder stören nicht)
+        JSONObject o = PlanerRoute.antwort(plan, "", "");
+        assertTrue(o.getBoolean("vorhanden"));
+        assertEquals(1, o.getJSONArray("stopps").length());
+    }
+
     /** {@code mein-faktor}: Faktor.faktorMeldung hat genau die Felder des Beispiels. */
     @Test
     public void faktorMeldungWieBeispiel() throws Exception {

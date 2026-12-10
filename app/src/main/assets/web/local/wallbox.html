@@ -238,10 +238,10 @@
                 <div id="lps"></div>
             </article>
 
-            <!-- 0.1.43.41 V-9c: einmal im Auto einrichten; Panoptes gibt es weiter, Cockpit und HA holen es mit ihren nächsten Updates ab (0.1.43.42) -->
+            <!-- 0.1.43.41 V-9c: einmal im Auto einrichten; Panoptes gibt es weiter (0.1.43.42); 0.1.43.44: EV-Cockpit ab 1.29.0 und HA-Integration ab 0.5.0 übernehmen es, wenn „Weitergeben“ erlaubt ist (ab Werk aus) -->
             <article class="tc" id="teilenKarte">
                 <h2 data-i18n="wallbox.teilen_title">Cockpit und Home Assistant</h2>
-                <p data-i18n="wallbox.teilen_lead">Richte die Wallbox nur hier im Auto ein. Panoptes kann diese Einrichtung an gekoppelte Cockpits und Home Assistant weitergeben. Die beiden holen sie mit ihren nächsten Updates ab.</p>
+                <p data-i18n="wallbox.teilen_lead">Richte die Wallbox nur hier im Auto ein. Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 können diese Einrichtung übernehmen, wenn du unten das Weitergeben erlaubst (ab Werk aus).</p>
                 <label class="reihe" style="gap:10px;align-items:flex-start;cursor:pointer;">
                     <input type="checkbox" id="teilenCheck" style="width:20px;height:20px;margin-top:3px;flex:0 0 auto;">
                     <span data-i18n="wallbox.teilen_satz">Den Wallbox-Schlüssel (Tuya „local key“) an gekoppelte Cockpits und Home Assistant weitergeben. Ohne ihn können sie die Box nicht selbst ansprechen. Andere Zugangsdaten gehen nie mit.</span>
@@ -1033,7 +1033,7 @@
         function teilenZeigen(d) {
             var an = !!(d && d.an);
             $('teilenCheck').checked = an;
-            $('teilenStand').textContent = an ? t('wallbox.teilen_an', 'An: Panoptes gibt den Schlüssel mit der Einrichtung weiter. Cockpit und Home Assistant holen ihn mit ihren nächsten Updates ab.')
+            $('teilenStand').textContent = an ? t('wallbox.teilen_an', 'An: Panoptes gibt den Schlüssel mit der Einrichtung weiter. Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 übernehmen sie.')
                 : t('wallbox.teilen_aus', 'Aus: Panoptes gibt die Einrichtung ohne Schlüssel weiter.');
         }
         function teilenLaden() {

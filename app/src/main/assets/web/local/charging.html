@@ -1326,6 +1326,8 @@
                     </section>
 
                     <section class="ch-detail-panel app-surface-card" id="detailStation" style="display:none;"></section>
+                    <!-- 0.1.43.44: geplant gegen tatsächlich (PlanIst, /api/charging/{id} planIst), sonst unsichtbar -->
+                    <section class="ch-detail-panel app-surface-card" id="detailPlanIst" style="display:none;"></section>
                     <section class="ch-detail-panel ch-detail-metrics app-surface-card">
                         <div class="ch-detail-metric-column">
                             <div class="ch-detail-metric-head"><span data-i18n="charge.detail_metric">Messwert</span><span data-i18n="charge.detail_value">Wert</span></div>
@@ -1392,7 +1394,8 @@
 
     <script src="../shared/core.js?v=pn7"></script>
     <script src="../shared/ladesaeule.js?v=1"></script>
-    <script src="../shared/charging.js?v=53"></script>
+    <script src="../shared/charging.js?v=54"></script>
+    <script src="../shared/plan-ist.js?v=1"></script>
 <script src="../shared/ladeverlust-hinweis.js?v=2"></script>
     <script src="../shared/einstellungen.js?v=pn10"></script>
     <script src="../shared/laden-vorlieben.js?v=3"></script>
