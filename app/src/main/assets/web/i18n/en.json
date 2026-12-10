@@ -6818,7 +6818,6 @@
     "region_cn": "China",
     "region_in": "India",
     "title": "Wallbox",
-    "lead": "Test page: show your wallbox via evcc or Home Assistant and – only after you allow it – control it. Control is locked while driving.",
     "setup": "Setup",
     "source": "Source",
     "source_none": "No wallbox",

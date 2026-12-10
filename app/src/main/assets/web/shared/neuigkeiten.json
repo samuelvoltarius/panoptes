@@ -2308,6 +2308,30 @@
         "De Panoptes Launcher komt nu betrouwbaarder mee met de update. Lukt het een keer niet, dan installeert Panoptes hem na de herstart – alleen als de auto stilstaat en met dezelfde controles als altijd.",
         "Kwam de launcher niet mee, dan staat de reden nu in het updatelogboek."
       ]
+    },
+    {
+      "version": "0.1.43.43",
+      "versionCode": 127,
+      "de": [
+        "Wird der Panoptes Launcher beim Update installiert, steht das jetzt mit Uhrzeit als eigene Zeile im Update-Protokoll.",
+        "Der Stand der Routenplaner-Verbindung ist jetzt auch kurz nach dem Start vollständig."
+      ],
+      "en": [
+        "When the Panoptes Launcher is installed during an update, the update log now shows this on its own line with the time.",
+        "The status of the route planner connection is now complete, even right after start-up."
+      ],
+      "fr": [
+        "Quand le Panoptes Launcher est installé lors d’une mise à jour, le journal de mise à jour l’indique désormais sur une ligne à part, avec l’heure.",
+        "L’état de la connexion au planificateur d’itinéraire est désormais complet, même juste après le démarrage."
+      ],
+      "it": [
+        "Quando il Panoptes Launcher viene installato durante un aggiornamento, il registro degli aggiornamenti ora lo indica su una riga a parte, con l’ora.",
+        "Lo stato del collegamento al pianificatore di percorso ora è completo anche subito dopo l’avvio."
+      ],
+      "nl": [
+        "Wordt de Panoptes Launcher tijdens een update geïnstalleerd, dan staat dat nu met de tijd op een eigen regel in het updatelogboek.",
+        "De status van de koppeling met de routeplanner is nu ook vlak na het starten volledig."
+      ]
     }
   ]
 }

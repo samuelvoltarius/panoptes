@@ -6818,7 +6818,6 @@
     "region_cn": "China",
     "region_in": "Indien",
     "title": "Wallbox",
-    "lead": "Testseite: Wallbox über evcc oder Home Assistant anzeigen und – nur nach deiner Freigabe – steuern. Während der Fahrt ist Steuern gesperrt.",
     "setup": "Einrichtung",
     "source": "Quelle",
     "source_none": "Keine Wallbox",

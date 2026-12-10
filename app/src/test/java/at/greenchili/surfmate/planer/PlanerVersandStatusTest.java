@@ -156,4 +156,69 @@ public class PlanerVersandStatusTest {
         assertTrue(block.contains("st.put(\"versand\", at.greenchili.surfmate.planer.AutowerteWahl.versand())"));
         assertTrue("weiter nie extern", block.contains("isExternRequest()"));
     }
+
+    // ------------------------------------------------------------ 0.1.43.43 Form der Antwort
+
+    /** Oben genau {@code zustand} und {@code fahrt}, jeder Teil immer mit nicht leerem {@code status}. */
+    private static void formFest(JSONObject v) {
+        assertEquals("oben nur zustand und fahrt (kein versand.status)", 2, v.length());
+        assertFalse(v.has("status"));
+        for (String k : new String[] {"zustand", "fahrt"}) {
+            JSONObject t = v.optJSONObject(k);
+            assertTrue(k + " ist ein Objekt", t != null);
+            assertTrue(k + ".status nicht leer", t.optString("status", "").length() > 0);
+        }
+    }
+
+    @Test
+    public void versandFehlenDieTeile_stehtNochNichtGestartet() throws Exception {
+        JSONObject v = AutowerteWahl.versand(null, null);
+        formFest(v);
+        assertEquals(AutowerteWahl.NOCH_NICHT_GESTARTET, v.getJSONObject("zustand").getString("status"));
+        assertEquals(AutowerteWahl.NOCH_NICHT_GESTARTET, v.getJSONObject("fahrt").getString("status"));
+        assertEquals("nur der Status", 1, v.getJSONObject("zustand").length());
+        assertEquals("nur der Status", 1, v.getJSONObject("fahrt").length());
+    }
+
+    @Test
+    public void versandLeereTeileOderOhneStatus_stehtNochNichtGestartet() throws Exception {
+        JSONObject v = AutowerteWahl.versand(new JSONObject(), new JSONObject().put("offen", 0).put("status", ""));
+        formFest(v);
+        assertEquals(AutowerteWahl.NOCH_NICHT_GESTARTET, v.getJSONObject("zustand").getString("status"));
+        assertEquals(AutowerteWahl.NOCH_NICHT_GESTARTET, v.getJSONObject("fahrt").getString("status"));
+        assertEquals("übrige Felder bleiben", 0, v.getJSONObject("fahrt").getInt("offen"));
+    }
+
+    @Test
+    public void versandMitDaten_bleibtUnveraendert() throws Exception {
+        JSONObject z = new JSONObject().put("status", "geparkt").put("letzterVersand", 1000L).put("code", 200);
+        JSONObject f = new JSONObject().put("status", "aktuell").put("fahrten", 0).put("offen", 0);
+        JSONObject v = AutowerteWahl.versand(z, f);
+        formFest(v);
+        assertEquals("geparkt", v.getJSONObject("zustand").getString("status"));
+        assertEquals(200, v.getJSONObject("zustand").getInt("code"));
+        assertEquals("aktuell", v.getJSONObject("fahrt").getString("status"));
+        assertEquals(0, v.getJSONObject("fahrt").getInt("fahrten"));
+    }
+
+    @Test
+    public void versandEchteTeileVorDemErstenTakt_habenStatus() throws Exception {
+        // frisch gebaut, noch kein Takt: Startwert „aus“ in beiden Teilen, nie leer
+        AutoZustand z = new AutoZustand(new AutoZustandTest.Netz(), new AutoZustandTest.Env());
+        FaktorLernen fl = new FaktorLernen(new AutoZustandTest.Netz(), new FEnv());
+        JSONObject v = AutowerteWahl.versand(z.zustand(), fl.stand());
+        formFest(v);
+        assertEquals("aus", v.getJSONObject("zustand").getString("status"));
+        assertEquals("aus", v.getJSONObject("fahrt").getString("status"));
+    }
+
+    @Test
+    public void versandAusnahmenLandenInDerFestenForm() throws Exception {
+        String w = lies("app/src/main/java/at/greenchili/surfmate/planer/AutowerteWahl.java");
+        int i = w.indexOf("public static JSONObject versand()");
+        assertTrue(i > 0);
+        String block = w.substring(i, w.indexOf("return versand(zustand, fahrt);", i));
+        assertTrue("beide Teile einzeln abgefangen", block.contains("catch (Throwable"));
+        assertTrue(block.contains("AutoZustand.laufzeit().zustand()") && block.contains("FaktorLernen.laufzeit().stand()"));
+    }
 }

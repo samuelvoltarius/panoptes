@@ -6818,7 +6818,6 @@
     "region_cn": "China",
     "region_in": "India",
     "title": "Wallbox",
-    "lead": "Testpagina: je wallbox via evcc of Home Assistant tonen en – alleen na jouw toestemming – bedienen. Tijdens het rijden is bedienen geblokkeerd.",
     "setup": "Instellen",
     "source": "Bron",
     "source_none": "Geen wallbox",

@@ -96,10 +96,36 @@ public final class AutowerteWahl {
      * dazu der Lern-Stand). Nur Zeiten, Codes und Feldnamen – keine Koordinaten, keine Werte.
      */
     public static JSONObject versand() {
+        JSONObject zustand = null;
+        JSONObject fahrt = null;
+        try { zustand = AutoZustand.laufzeit().zustand(); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        try { fahrt = FaktorLernen.laufzeit().stand(); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        return versand(zustand, fahrt);
+    }
+
+    /** 0.1.43.43: Status, wenn ein Teil des Versands (noch) nichts liefert – Ausnahme beim Start, leer, ohne Status. */
+    public static final String NOCH_NICHT_GESTARTET = "noch_nicht_gestartet";
+
+    /**
+     * 0.1.43.43 (Befund Auto 09.12.: oben {@code versand} „null“ gelesen): Die Form ist fest und immer vollständig –
+     * {@code {"zustand":{"status":…}, "fahrt":{"status":…}}}. Es gibt oben kein {@code versand.status}; der Status
+     * steht in {@code versand.zustand.status} und {@code versand.fahrt.status}. Fehlt ein Teil oder sein Status,
+     * steht dort {@link #NOCH_NICHT_GESTARTET} statt eines leeren Felds.
+     */
+    static JSONObject versand(JSONObject zustand, JSONObject fahrt) {
         JSONObject o = new JSONObject();
-        try { o.put("zustand", AutoZustand.laufzeit().zustand()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
-        try { o.put("fahrt", FaktorLernen.laufzeit().stand()); } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
+        try {
+            o.put("zustand", mitStatus(zustand));
+            o.put("fahrt", mitStatus(fahrt));
+        } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("AutowerteWahl").warn("AutowerteWahl.versand: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return o;
+    }
+
+    private static JSONObject mitStatus(JSONObject teil) throws Exception {
+        JSONObject t = teil == null ? new JSONObject() : teil;
+        Object s = t.opt("status");
+        if (!(s instanceof String) || ((String) s).isEmpty()) t.put("status", NOCH_NICHT_GESTARTET);
+        return t;
     }
 
     /** Stand aus der Config, dazu der Stand des Versands (ohne Fahrten). */

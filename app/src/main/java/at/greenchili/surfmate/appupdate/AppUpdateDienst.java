@@ -1809,7 +1809,7 @@ public final class AppUpdateDienst {
                 return launcherScheitern(f, "pruefsumme", "sha256 " + sha + " ≠ " + f.sha256, teil);
             }
             // dieselbe Signatur wie das installierte Panoptes (gleicher Schlüssel, gleiche Lineage)
-            String cert = ApkZertifikat.sha256(teil);
+            String cert = launcherZertifikatLeser.apply(teil);
             String eigen = env.installiertesZertifikat();
             if (!Freigabe.zulaessig(cert) || eigen == null || !eigen.equals(cert)) {
                 return launcherScheitern(f, "signatur", "Zertifikat " + cert, teil);
@@ -1828,8 +1828,9 @@ public final class AppUpdateDienst {
             if (grund != null) {
                 return launcherScheitern(f, "installation", grund, null);
             }
-            logger.info("Launcher " + f.versionName + " (vC " + f.versionCode + ") installiert");
-            env.updateLog("Launcher " + f.versionName + " (vC " + f.versionCode + ") installiert");
+            String ok = launcherInstalliertZeile(f);
+            logger.info(ok);
+            env.updateLog(ok);   // genau hier und nur hier: eine Zeile je Installation (alle Wege laufen hier durch)
             launcherEreignis(f.versionCode, "ok");
             String home = null;
             try {
@@ -1847,6 +1848,40 @@ public final class AppUpdateDienst {
             return launcherScheitern(f, "nicht_erreichbar", e.getMessage(), null);
         }
         return null;
+    }
+
+    /**
+     * update.log ({@code /sdcard/surfmate-migration/update.log}): eine Zeile mit Zeitstempel <b>anhängen</b>, nie
+     * kürzen oder ersetzen – das Update-Skript hängt in dieselbe Datei an ({@code tee -a}). false = nicht geschrieben.
+     */
+    static boolean updateLogAnhaengen(File dir, String zeile, long jetzt) {
+        try {
+            if (!dir.isDirectory() && !dir.mkdirs()) return false;
+            String z = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT)
+                    .format(new java.util.Date(jetzt)) + " " + zeile + "\n";
+            try (FileOutputStream o = new FileOutputStream(new File(dir, "update.log"), true)) {
+                o.write(z.getBytes(StandardCharsets.UTF_8));
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * 0.1.43.43: Zertifikat der geladenen Launcher-APK. Am Gerät immer {@link ApkZertifikat#sha256}; nur Tests setzen
+     * hier eine Attrappe ein (die Prüfung dahinter – Panoptes-Zertifikat und gleich wie das installierte – bleibt).
+     */
+    java.util.function.Function<File, String> launcherZertifikatLeser = ApkZertifikat::sha256;
+
+    /**
+     * 0.1.43.43 (Befund Auto 09.12., .41 → .42: „kommt mit“ stand da, „installiert“ nicht): Die Erfolgszeile in
+     * update.log. Sie schreibt immer der Updater der Version, die gerade läuft – beim Sprung .41 → .42 also noch
+     * der von .41, der sie nicht kannte. Ab .42 steht sie für jede Installation genau einmal da (Mitnahme,
+     * Nachholen, Knopf; alle über {@link #launcherAusfuehren}).
+     */
+    static String launcherInstalliertZeile(Freigabe.Launcher f) {
+        return "Launcher " + f.versionName + " (vC " + f.versionCode + ") installiert";
     }
 
     /**
@@ -2522,15 +2557,8 @@ public final class AppUpdateDienst {
 
         @Override
         public void updateLog(String zeile) {
-            try {
-                File dir = new File("/sdcard/surfmate-migration");
-                if (!dir.isDirectory() && !dir.mkdirs()) return;
-                String z = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT)
-                        .format(new java.util.Date()) + " " + zeile + "\n";
-                try (FileOutputStream o = new FileOutputStream(new File(dir, "update.log"), true)) {
-                    o.write(z.getBytes(StandardCharsets.UTF_8));
-                }
-            } catch (Throwable ignored) {
+            if (!updateLogAnhaengen(new File("/sdcard/surfmate-migration"), zeile, System.currentTimeMillis())) {
+                logger.warn("update.log nicht geschrieben: " + zeile);
             }
         }
         @Override public String launcherInstallieren(File apk) { return LauncherPaket.installieren(LauncherPaket.SHELL, apk); }

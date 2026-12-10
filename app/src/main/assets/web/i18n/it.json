@@ -6818,7 +6818,6 @@
     "region_cn": "Cina",
     "region_in": "India",
     "title": "Wallbox",
-    "lead": "Pagina di prova: mostra la tua wallbox tramite evcc o Home Assistant e – solo dopo il tuo consenso – comandala. Durante la guida il comando è bloccato.",
     "setup": "Configurazione",
     "source": "Origine",
     "source_none": "Nessuna wallbox",

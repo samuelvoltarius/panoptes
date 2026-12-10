@@ -16,8 +16,8 @@ android {
         applicationId = "at.greenchili.panoptes.launcher"
         minSdk = 28
         targetSdk = 35
-        versionCode = 37
-        versionName = "0.1.43.42"
+        versionCode = 38
+        versionName = "0.1.43.43"
     }
 
     buildTypes {

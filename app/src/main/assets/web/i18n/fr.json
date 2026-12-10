@@ -6818,7 +6818,6 @@
     "region_cn": "Chine",
     "region_in": "Inde",
     "title": "Wallbox",
-    "lead": "Page de test : afficher votre wallbox via evcc ou Home Assistant et – uniquement après votre autorisation – la commander. La commande est bloquée pendant la conduite.",
     "setup": "Configuration",
     "source": "Source",
     "source_none": "Pas de wallbox",
