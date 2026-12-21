@@ -12,7 +12,9 @@ import java.util.TimeZone;
 
 /**
  * H7 Monatsbericht (NEUBAU2_API_VORSCHLAG.md §3), alles im Auto gerechnet. Rein, testbar.
- * Was Panoptes nicht sicher weiß, ist {@code null} (kein Raten): Standverlust, Wächter-Zahlen, SoH, 12-V-Minimum.
+ * Was Panoptes nicht sicher weiß, ist {@code null} (kein Raten). 0.1.43.45: Standverlust (je Tag, aus
+ * {@code acc_events} wie {@code /api/trips/standverlust}), tiefste 12-V-Spannung im Stand (Verlauf, 14 Tage) und die
+ * noch gespeicherten Wächter-Aufnahmen sind belegt; Wächter-Ereignisse und SoH bleiben {@code null}.
  * Kosten nur, wenn die Ladevorgänge einen Tarif tragen. „zuhause“ = Ladeort in einer gespeicherten Zone
  * (sichere Orte), sonst „unterwegs“ (auch ohne bekannten Ort).
  */
@@ -128,8 +130,80 @@ public final class Monatsbericht {
         return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)));
     }
 
+    /**
+     * Standverlust-Block aus {@link at.greenchili.surfmate.monitor.Standverlust#berechne} für den Monat.
+     * {@code prozent}/{@code kwh} sind je Tag ({@code proTag: true}), wie auf der Statistik-Seite. Ohne gezählte
+     * Parkzeit bleiben beide {@code null}. {@code waechterAn}/{@code waechterAus} nur, wenn die Gruppe belegt ist.
+     */
+    public static JSONObject standverlust(JSONObject berechnet) {
+        JSONObject o = new JSONObject();
+        try {
+            JSONObject gr = berechnet == null ? null : berechnet.optJSONObject("gruppen");
+            JSONObject g = gr == null ? null : gr.optJSONObject("gesamt");
+            o.put("prozent", wertOderNull(g, "prozentProTag"));
+            o.put("kwh", wertOderNull(g, "kwhProTag"));
+            if (g == null || g.optInt("parkzeiten", 0) <= 0) return o;
+            o.put("proTag", true);
+            o.put("parkzeiten", g.optInt("parkzeiten", 0));
+            o.put("stunden", g.opt("stunden"));
+            o.put("waechterAn", teilGruppe(gr.optJSONObject(at.greenchili.surfmate.monitor.Standverlust.AN)));
+            o.put("waechterAus", teilGruppe(gr.optJSONObject(at.greenchili.surfmate.monitor.Standverlust.AUS)));
+        } catch (Exception ignored) { }
+        return o;
+    }
+
+    private static Object teilGruppe(JSONObject g) throws Exception {
+        if (g == null || g.optInt("parkzeiten", 0) <= 0 || wertOderNull(g, "prozentProTag") == JSONObject.NULL) {
+            return JSONObject.NULL;
+        }
+        return new JSONObject().put("prozent", g.opt("prozentProTag")).put("kwh", wertOderNull(g, "kwhProTag"))
+                .put("parkzeiten", g.optInt("parkzeiten", 0)).put("stunden", g.opt("stunden"));
+    }
+
+    private static Object wertOderNull(JSONObject g, String k) {
+        if (g == null || !g.has(k) || g.isNull(k)) return JSONObject.NULL;
+        double v = g.optDouble(k, Double.NaN);
+        return Double.isNaN(v) ? JSONObject.NULL : (Object) v;
+    }
+
+    /**
+     * Tiefste 12-V-Spannung im Stand im Zeitraum {@code [von, bis)} aus dem Verlauf ({@code StandVerlauf12v},
+     * Zeilen „ms;v12;soc“). {@code {v12Min, seit}} ({@code seit} = erster Messpunkt im Zeitraum, der Verlauf reicht
+     * nur 14 Tage zurück) oder null, wenn im Zeitraum kein Wert liegt.
+     */
+    public static double[] v12Min(List<String> zeilen, long von, long bis) {
+        double min = Double.NaN;
+        long seit = 0L;
+        if (zeilen == null) return null;
+        for (String z : zeilen) {
+            if (z == null) continue;
+            String[] t = z.split(";", -1);
+            if (t.length < 2 || t[1].trim().isEmpty()) continue;
+            try {
+                long ms = Long.parseLong(t[0].trim());
+                double v = Double.parseDouble(t[1].trim());
+                if (ms < von || ms >= bis || !(v > 5 && v < 20)) continue;
+                if (seit == 0L || ms < seit) seit = ms;
+                if (Double.isNaN(min) || v < min) min = v;
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return Double.isNaN(min) ? null : new double[]{r2(min), seit};
+    }
+
     public static JSONObject bericht(String monat, JSONArray monate, boolean bisHeute, JSONObject fahren,
                                      JSONObject laden, JSONObject vorFahren) {
+        return bericht(monat, monate, bisHeute, fahren, laden, vorFahren, null, null, null);
+    }
+
+    /**
+     * @param standverlust Block aus {@link #standverlust} oder null (dann {@code prozent}/{@code kwh} null)
+     * @param v12          Ergebnis von {@link #v12Min} oder null
+     * @param aufnahmen    Zahl der noch gespeicherten Wächter-Aufnahmen im Monat oder null (unbekannt)
+     */
+    public static JSONObject bericht(String monat, JSONArray monate, boolean bisHeute, JSONObject fahren,
+                                     JSONObject laden, JSONObject vorFahren, JSONObject standverlust,
+                                     double[] v12, Integer aufnahmen) {
         JSONObject o = new JSONObject();
         try {
             o.put("monat", monat);
@@ -137,9 +211,17 @@ public final class Monatsbericht {
             o.put("bisHeute", bisHeute);
             o.put("fahren", fahren);
             o.put("laden", laden);
-            o.put("standverlust", new JSONObject().put("prozent", JSONObject.NULL).put("kwh", JSONObject.NULL));
-            o.put("waechter", new JSONObject().put("ereignisse", JSONObject.NULL).put("aufnahmen", JSONObject.NULL));
-            o.put("akku", new JSONObject().put("sohProzent", JSONObject.NULL).put("v12Min", JSONObject.NULL));
+            o.put("standverlust", standverlust != null ? standverlust
+                    : new JSONObject().put("prozent", JSONObject.NULL).put("kwh", JSONObject.NULL));
+            // Ereignisse zählt Panoptes nicht dauerhaft mit (nur die Aufnahmen liegen im Index) → null
+            JSONObject w = new JSONObject().put("ereignisse", JSONObject.NULL)
+                    .put("aufnahmen", aufnahmen == null || aufnahmen < 0 ? JSONObject.NULL : (Object) aufnahmen);
+            if (aufnahmen != null && aufnahmen >= 0) w.put("aufnahmenNurGespeicherte", true);
+            o.put("waechter", w);
+            JSONObject a = new JSONObject().put("sohProzent", JSONObject.NULL)
+                    .put("v12Min", v12 == null ? JSONObject.NULL : (Object) v12[0]);
+            if (v12 != null) a.put("v12MinSeit", (long) v12[1]);
+            o.put("akku", a);
             if (vorFahren != null && vorFahren.optInt("fahrten", 0) > 0) {
                 o.put("vormonat", new JSONObject().put("km", vorFahren.opt("km"))
                         .put("kwhPro100km", vorFahren.opt("kwhPro100km")));

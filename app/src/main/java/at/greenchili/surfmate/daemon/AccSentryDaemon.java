@@ -4148,6 +4148,15 @@ public class AccSentryDaemon {
                     + "(USB drops). HAL events still wake on demand.");
             return true;
         }
+        // 0.1.43.45 Wachhalten nur bei Bedarf: ohne Wächter (oder nach Wächter-Stopp), Telegram „erreichbar“,
+        // Camping/Tiermodus, Aufnahme, Update oder Fernzugriff kein erzwungenes Wecken – wie onOnly.
+        String standWachGrund = at.greenchili.surfmate.power.StandWachBedarf.grund(
+                at.greenchili.surfmate.power.StandWachBedarf.jetzt());
+        if (standWachGrund == null) {
+            log("Stand ohne Bedarf (Wächter aus/gestoppt, nichts anderes aktiv): skipping forced system wake "
+                    + "so AP can sleep. HAL events and low-voltage recovery still wake on demand.");
+            return true;
+        }
 
         boolean wakeCommitted = runBoundedHardwareBoolean(
                 "Sentry setup system wake",
@@ -5408,6 +5417,31 @@ public class AccSentryDaemon {
 
     // ==================== SYSTEM PERSISTENCE SERVICE ====================
 
+    /** 0.1.43.45: zuletzt gemeldeter Stand von „Wachhalten nur bei Bedarf“ (nur Wechsel ins Log). */
+    private static volatile String standWachZuletzt = "";
+
+    /**
+     * 0.1.43.45: AccSentry:Core ohne Bedarf freigeben – nur, solange dieser Stand-Takt noch gilt. Unter derselben
+     * Klassensperre wie {@link #acquireWakeLock()}: {@code exitSentryMode()} erhöht die Generation vor seinem
+     * Re-Acquire (G4b), also kann diese Freigabe nie nach dem Re-Acquire bei ACC an landen.
+     */
+    private static synchronized void releaseWakeLockImStand(long generation) {
+        if (!isKeepAliveCommitCurrent(generation)) return;
+        releaseWakeLock();
+    }
+
+    private static void standWachMelden(String grund, boolean isp, boolean mcu) {
+        String jetzt = (grund == null ? "kein Bedarf" : grund) + "/isp=" + isp + "/mcu=" + mcu;
+        if (jetzt.equals(standWachZuletzt)) return;
+        standWachZuletzt = jetzt;
+        // Einmal je Wechsel (nicht je Takt); Deploy liest „Stand: Wach-Grund=…“ im Auto.
+        log(grund == null
+                ? "Stand: Wach-Grund=kein Bedarf (Wächter aus/gestoppt, kein Telegram/Smarthome, nichts aktiv) – "
+                        + "AccSentry:Core frei, keine künstliche Aktivität, kein periodisches Wecken"
+                : "Stand: Wach-Grund=" + grund + " – wach halten, ISP-Stimme " + (isp ? "an" : "aus")
+                        + ", MCU-Wecken " + (mcu ? "an" : "aus"));
+    }
+
     /**
      * Starts the System Persistence Service (10-second maintenance loop).
      * Implements the "Refresh & Enforce" pattern:
@@ -5517,11 +5551,27 @@ public class AccSentryDaemon {
                     : "not armed (mobile data OFF/unknown at sentry entry)"));
             long tick = 0;
 
+            boolean ispWeckenVorher = true;
+            boolean mcuWeckenVorher = true;
             while (running && isKeepAliveCommitCurrent(transitionGeneration)) {
                 boolean panelReapplyRequestedThisTick = false;
                 try {
+                    // 0.1.43.45 Wachhalten nur bei Bedarf (StandWachBedarf): einmal je Takt entscheiden. Ohne Bedarf
+                    // fallen AccSentry:Core, künstliche Aktivität und das periodische Wecken weg (wie onOnly); der Takt
+                    // läuft weiter und holt alles zurück, sobald wieder Bedarf besteht (z. B. Wächter-Stopp aufgehoben).
+                    final at.greenchili.surfmate.power.StandWachBedarf.Lage swLage =
+                            at.greenchili.surfmate.power.StandWachBedarf.jetzt();
+                    final String swGrund = at.greenchili.surfmate.power.StandWachBedarf.grund(swLage);
+                    final boolean swWach = swGrund != null;
+                    final boolean swIsp = at.greenchili.surfmate.power.StandWachBedarf.ispWecken(swLage);
+                    final boolean swMcu = swWach && at.greenchili.surfmate.power.StandWachBedarf.mcuWecken(swLage);
+                    standWachMelden(swGrund, swIsp, swMcu);
+                    if (swWach) {
+                        acquireWakeLock();   // idempotent; holt die Sperre nach einer Pause ohne Bedarf zurück
+                    } else {
+                        releaseWakeLockImStand(transitionGeneration);
+                    }
                     if (isDilink5CameraMode()) {
-                        acquireWakeLock();
                         if (tick % DILINK5_ADB_CHECK_EVERY_TICKS == 0) {
                             recoverDilink5AdbIfNeeded(transitionGeneration);
                         }
@@ -5554,6 +5604,7 @@ public class AccSentryDaemon {
                     // and AVC keep-alive below stay unconditional — they're the camera
                     // rail, not the AP wake, and surveillance needs them either way.
                     if (isKeepAliveCommitCurrent(transitionGeneration)
+                            && swWach
                             && isKeepUsbPowerOnAccOff()) {
                         if (!isKeepAliveCommitCurrent(transitionGeneration)) break;
                         runBoundedHardwareBoolean(
@@ -5684,7 +5735,13 @@ public class AccSentryDaemon {
                     // (tick==0) as a belt-and-suspenders re-cast after the
                     // enterSentryMode vote. ALWAYS on — this is the CAMERA/ISP
                     // rail, not the USB rail; the USB toggle never gates it.
-                    if (tick % ISP_VOTE_REASSERT_EVERY_TICKS == 0
+                    // 0.1.43.45 (Hebel 5): nur bei laufender Kamera-Pipeline; startet sie wieder (z. B. Wächter-Stopp
+                    // aufgehoben), sofort neu abstimmen statt bis zu 5 min zu warten.
+                    final boolean ispFaellig = tick % ISP_VOTE_REASSERT_EVERY_TICKS == 0
+                            || (swIsp && !ispWeckenVorher);
+                    ispWeckenVorher = swIsp;
+                    if (ispFaellig
+                            && swIsp
                             && isKeepAliveCommitCurrent(transitionGeneration)
                             && isVehicleRailControlSupported()) {
                         peripheralPowerReconciler.requestReapply(
@@ -5707,7 +5764,8 @@ public class AccSentryDaemon {
                     // the backoff window has elapsed, and keep-USB is ON.
                     boolean sdRecoveryTick = false;
                     boolean sdRecoveryConfigured =
-                            isKeepUsbPowerOnAccOff()
+                            swMcu
+                                    && isKeepUsbPowerOnAccOff()
                                     && isSdConfiguredAsStorageTarget();
                     SdRailState sdRailState = SdRailState.UNKNOWN;
                     if (sdRecoveryConfigured) {
@@ -5786,7 +5844,13 @@ public class AccSentryDaemon {
                         sdRecoveryBackoffTicks = Math.min(
                             sdRecoveryBackoffTicks * 2, MCU_REWAKE_EVERY_TICKS);
                     }
-                    if ((sdRecoveryTick || (tick > 0 && tick % MCU_REWAKE_EVERY_TICKS == 0))
+                    // 0.1.43.45 (Hebel 5): MCU-/Rail-Wecken nur bei laufender Kamera-Pipeline (oder wenn Telegram,
+                    // Fernzugriff oder Update das Netz an derselben Schiene brauchen); kommt der Bedarf zurück, gleich.
+                    final boolean mcuFaellig = (tick > 0 && tick % MCU_REWAKE_EVERY_TICKS == 0)
+                            || (tick > 0 && swMcu && !mcuWeckenVorher);
+                    mcuWeckenVorher = swMcu;
+                    if ((sdRecoveryTick || mcuFaellig)
+                            && swMcu
                             && isKeepUsbPowerOnAccOff()
                             && isKeepAliveCommitCurrent(transitionGeneration)) {
                         try {

@@ -13062,13 +13062,24 @@ public class SocHistoryDatabase {
      * {@link Standverlust}. Ohne Orte.
      */
     public synchronized JSONObject getStandverlust(long vonMs) {
+        return getStandverlust(vonMs, Long.MAX_VALUE);
+    }
+
+    /**
+     * 0.1.43.45 Monatsbericht: Verlust im Stand für Parkzeiten, die in {@code [vonMs, bisMs)} begonnen haben
+     * ({@link Standverlust#berechne(java.util.List, java.util.List, long, long)}). Gelesen wird bis 31 Tage nach
+     * {@code bisMs}, damit die letzte Parkzeit des Monats ihr „Zündung an“ findet.
+     */
+    public synchronized JSONObject getStandverlust(long vonMs, long bisMs) {
+        long leseBis = bisMs >= Long.MAX_VALUE - 31L * 86_400_000L ? Long.MAX_VALUE : bisMs + 31L * 86_400_000L;
         java.util.List<Standverlust.Ereignis> ereignisse = new java.util.ArrayList<>();
         java.util.List<long[]> ladungen = new java.util.ArrayList<>();
         if (isAvailable()) {
             try (PreparedStatement ps = connection.prepareStatement("SELECT timestamp, event_type, soc_percent,"
                     + " remaining_kwh, waechter_scharf FROM " + TABLE_ACC_EVENTS
-                    + " WHERE timestamp >= ? ORDER BY timestamp ASC, id ASC")) {
+                    + " WHERE timestamp >= ? AND timestamp <= ? ORDER BY timestamp ASC, id ASC")) {
                 ps.setLong(1, vonMs);
+                ps.setLong(2, leseBis);
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         long ts = rs.getLong(1);
@@ -13100,7 +13111,8 @@ public class SocHistoryDatabase {
                 logger.debug("getStandverlust charging: " + e.getMessage());
             }
         }
-        JSONObject out = Standverlust.berechne(ereignisse, ladungen);
+        JSONObject out = bisMs == Long.MAX_VALUE ? Standverlust.berechne(ereignisse, ladungen)
+                : Standverlust.berechne(ereignisse, ladungen, vonMs, bisMs);
         try { out.put("datenbank", isAvailable()); } catch (Exception ignored) {}
         return out;
     }

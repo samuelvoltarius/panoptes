@@ -44,9 +44,34 @@ public final class BerichtApiHandler {
                     .getChargingSessionsV2Range(z[0], z[1] - 1, 1000, 0);
         } catch (Throwable ignored) { }
         JSONObject laden = Monatsbericht.laden(sitzungen, zonen());
+        // 0.1.43.45: Standverlust (acc_events), tiefste 12 V im Stand (Verlauf), gespeicherte Wächter-Aufnahmen
+        JSONObject stand = null;
+        try {
+            stand = Monatsbericht.standverlust(at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance()
+                    .getStandverlust(z[0], z[1]));
+        } catch (Throwable ignored) { }
+        double[] v12 = null;
+        try {
+            v12 = Monatsbericht.v12Min(at.greenchili.surfmate.surveillance.StandVerlauf12v.verlauf(), z[0], z[1]);
+        } catch (Throwable ignored) { }
         HttpResponse.sendJson(out, Monatsbericht.bericht(monat, monate(jetzt, tz), monat.equals(jetzt),
-                fahren, laden, vor).toString());
+                fahren, laden, vor, stand, v12, waechterAufnahmen(z[0], z[1])).toString());
         return true;
+    }
+
+    /** Wächter-Aufnahmen (Typ sentry) im Monat, die noch gespeichert sind; null, wenn der Index nicht bereit ist. */
+    private static Integer waechterAufnahmen(long von, long bis) {
+        try {
+            RecordingsIndex idx = RecordingsIndex.getInstance();
+            if (idx == null || !idx.isAvailable()) return null;
+            RecordingsIndex.Filter f = new RecordingsIndex.Filter();
+            f.type = "sentry";
+            f.fromMs = von;
+            f.toMs = bis - 1;
+            return idx.queryCount(f);
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private static List<FahrtenbuchSeite.Fahrt> fahrten(long von, long bis) {

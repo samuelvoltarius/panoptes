@@ -123,7 +123,18 @@ public final class Standverlust {
      *         je Gruppe {@code {parkzeiten, stunden, prozentProTag, kwhProTag}} (Werte null, wenn nichts belegt).
      */
     public static JSONObject berechne(List<Ereignis> ereignisse, List<long[]> ladungen) {
-        List<Park> parks = parkzeiten(ereignisse, ladungen);
+        return berechne(ereignisse, ladungen, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    /**
+     * 0.1.43.45 Monatsbericht: wie {@link #berechne(List, List)}, aber nur Parkzeiten, die in {@code [vonMs, bisMs)}
+     * begonnen haben (Abstellen im Zeitraum). Eine Parkzeit über das Monatsende zählt ganz zum Monat des Abstellens.
+     */
+    public static JSONObject berechne(List<Ereignis> ereignisse, List<long[]> ladungen, long vonMs, long bisMs) {
+        List<Park> parks = new ArrayList<>();
+        for (Park p : parkzeiten(ereignisse, ladungen)) {
+            if (p.von >= vonMs && p.von < bisMs) parks.add(p);
+        }
         JSONObject out = new JSONObject();
         try {
             JSONObject gruppen = new JSONObject();

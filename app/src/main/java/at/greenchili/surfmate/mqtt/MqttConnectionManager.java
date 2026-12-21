@@ -1826,6 +1826,11 @@ public class MqttConnectionManager {
     public boolean isInitialized() { return initialized; }
     public int getActiveCount() { return publishers.size(); }
 
+    /** 0.1.43.45 (StandWachBedarf „smarthome“): mindestens eine Verbindung eingeschaltet – gleiche Bedingung wie {@link #startAll()}. */
+    public boolean hatEingeschaltete() {
+        return !store.getEnabled().isEmpty();
+    }
+
     /**
      * Publish a message to every active connection — the fan-out the automation
      * "Publish MQTT" action calls. Each publisher scopes a relative topic under its own

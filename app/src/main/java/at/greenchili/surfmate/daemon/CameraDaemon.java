@@ -1179,6 +1179,8 @@ public class CameraDaemon {
         // Wächter-Stopp (guardStop, 21.10.2026): stoppt die Überwachung bei leerem Akku,
         // schwacher 12-V-Batterie, langem Parken, Ruhezeiten/-zonen und gibt sie wieder frei.
         startGuardStopMonitor();
+        // 0.1.43.45: Zustand für „Wachhalten nur bei Bedarf“ (AccSentry-Daemon und App lesen ihn)
+        startStandWachZustand();
         // 0.1.13: Weg 2 (Tailscale-App, Always-on) im Stand nur über ihren offiziellen Broadcast wiederbeleben
         at.greenchili.surfmate.power.Weg2Waechter.starten();
         // 0.1.14 Notzugang: nach Neustart bzw. Update nur „notzugang.sh start“, wenn eingeschaltet (idempotent;
@@ -9518,6 +9520,54 @@ public class CameraDaemon {
         } catch (Throwable t) {
             log("Tiermodus start failed: " + t.getMessage());
         }
+    }
+
+    /**
+     * 0.1.43.45 Wachhalten nur bei Bedarf: alle 15 s den Laufzeit-Zustand (Kamera, Aufnahme, Wächter-Stopp, Camping,
+     * Tiermodus, Fernzugriff, ACC) in {@link at.greenchili.surfmate.power.StandWachBedarf#DATEI} schreiben. Nur
+     * lesen und schreiben, keine Entscheidung hier. Schläft das Gerät, ruht der Takt; die Leser behandeln einen alten
+     * Stand als „unbekannt“ (= wach wie bisher).
+     */
+    private static void startStandWachZustand() {
+        Thread t = new Thread(() -> {
+            while (true) {
+                try {
+                    at.greenchili.surfmate.surveillance.GpuSurveillancePipeline p = gpuPipeline;
+                    boolean accAus = false;
+                    try {
+                        accAus = at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative()
+                                && !at.greenchili.surfmate.monitor.AccMonitor.isAccOn();
+                    } catch (Throwable ignored) { }
+                    boolean fernansicht = false;
+                    try {
+                        fernansicht = at.greenchili.surfmate.server.FernansichtApiHandler.fernbedienungLaeuft();
+                    } catch (Throwable ignored) { }
+                    boolean mqtt = false;
+                    try {
+                        at.greenchili.surfmate.mqtt.MqttConnectionManager m = mqttConnectionManager;
+                        mqtt = m != null && m.hatEingeschaltete();
+                    } catch (Throwable ignored) { }
+                    at.greenchili.surfmate.power.StandWachBedarf.schreibe(
+                            at.greenchili.surfmate.power.StandWachBedarf.zustand(System.currentTimeMillis(),
+                                    android.os.SystemClock.uptimeMillis(),
+                                    p != null && p.isRunning(),
+                                    p != null && p.isRecording(),
+                                    at.greenchili.surfmate.surveillance.GuardStopMonitor.aktuellerGrund(),
+                                    at.greenchili.surfmate.camping.Camping.aktiv(),
+                                    at.greenchili.surfmate.camping.Tiermodus.aktiv(),
+                                    fernansicht, accAus, mqtt));
+                } catch (Throwable t2) {
+                    log("StandWachZustand: " + t2.getMessage());
+                }
+                try {
+                    Thread.sleep(at.greenchili.surfmate.power.StandWachBedarf.SCHREIB_TAKT_MS);
+                } catch (InterruptedException ie) {
+                    return;
+                }
+            }
+        }, "StandWachZustand");
+        t.setDaemon(true);
+        t.start();
     }
 
     /** Anbindung des Wächter-Stopps an diesen Daemon. */

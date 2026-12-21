@@ -2258,31 +2258,31 @@
         "Bestätigst du „Mit den Werten deines Autos planen“ von unterwegs, sagt Panoptes jetzt klar: Nur am Auto oder im Heimnetz bestätigen. Vorher wurde nichts gespeichert, ohne dass es zu sehen war.",
         "Unter Routenplaner-Konto siehst du klein, was zuletzt an den Planer ging: wann, mit welcher Antwort und welche Felder – nie ein Ort.",
         "Reicht der Akku auf einer geführten Route nicht mehr, kommt einmal je Route die Meldung „Reicht nicht – neue Route?“ aufs Handy. Ins Navi geht nichts von selbst.",
-        "Die Wallbox richtest du nur noch im Auto ein. Panoptes kann den Wallbox-Schlüssel an Cockpit und Home Assistant weitergeben, aber nur, wenn du es im Auto erlaubst. Die beiden holen ihn mit ihren nächsten Updates ab."
+        "Die Wallbox richtest du nur noch im Auto ein. Panoptes kann den Wallbox-Schlüssel an Cockpit und Home Assistant weitergeben, aber nur, wenn du es im Auto erlaubst. Das EV-Cockpit ab 1.29.0 und die Home-Assistant-Integration ab 0.5.0 übernehmen ihn."
       ],
       "en": [
         "If you confirm “Plan with your car's values” while away, Panoptes now says clearly: only confirm at the car or on your home network. Before, nothing was saved without you seeing it.",
         "Under Route planner account you see in small print what last went to the planner: when, with which response and which fields – never a location.",
         "If the battery will no longer reach on a guided route, your phone gets the message “Charge will not reach – new route?” once per route. Nothing goes into the navigation by itself.",
-        "You now set up the wallbox only in the car. Panoptes can pass the wallbox key on to Cockpit and Home Assistant, but only if you allow it in the car. Both will pick it up with their next updates."
+        "You now set up the wallbox only in the car. Panoptes can pass the wallbox key on to Cockpit and Home Assistant, but only if you allow it in the car. The EV Cockpit from 1.29.0 and the Home Assistant integration from 0.5.0 take it over."
       ],
       "fr": [
         "Si tu confirmes « Planifier avec les valeurs de ta voiture » depuis l’extérieur, Panoptes l’indique clairement : à confirmer uniquement dans la voiture ou sur le réseau domestique. Avant, rien n’était enregistré sans que cela se voie.",
         "Sous Compte du planificateur, tu vois en petit ce qui a été envoyé en dernier au planificateur : quand, avec quelle réponse et quels champs – jamais de position.",
         "Si la batterie ne suffit plus sur un itinéraire guidé, ton téléphone reçoit une fois par itinéraire le message « Autonomie insuffisante – nouvel itinéraire ? ». Rien n’est envoyé seul à la navigation.",
-        "La wallbox se configure désormais uniquement dans la voiture. Panoptes peut transmettre la clé de la wallbox au cockpit et à Home Assistant, mais seulement si tu l’autorises dans la voiture. Les deux la récupéreront avec leurs prochaines mises à jour."
+        "La wallbox se configure désormais uniquement dans la voiture. Panoptes peut transmettre la clé de la wallbox au cockpit et à Home Assistant, mais seulement si tu l’autorises dans la voiture. L’EV Cockpit à partir de 1.29.0 et l’intégration Home Assistant à partir de 0.5.0 la reprennent."
       ],
       "it": [
         "Se confermi “Pianifica con i valori della tua auto” da fuori, Panoptes ora lo dice chiaramente: conferma solo in auto o nella rete di casa. Prima non veniva salvato nulla senza che si vedesse.",
         "In Account del pianificatore vedi in piccolo cosa è stato inviato per ultimo: quando, con quale risposta e quali campi – mai una posizione.",
         "Se la batteria non basta più su un percorso guidato, il telefono riceve una volta per percorso il messaggio “Non basta – nuovo percorso?”. Nulla va da solo al navigatore.",
-        "La wallbox ora si configura solo in auto. Panoptes può passare la chiave della wallbox a Cockpit e Home Assistant, ma solo se lo permetti in auto. Entrambi la riceveranno con i loro prossimi aggiornamenti."
+        "La wallbox ora si configura solo in auto. Panoptes può passare la chiave della wallbox a Cockpit e Home Assistant, ma solo se lo permetti in auto. L’EV Cockpit dalla 1.29.0 e l’integrazione Home Assistant dalla 0.5.0 la riprendono."
       ],
       "nl": [
         "Bevestig je „Plannen met de waarden van je auto” van buitenaf, dan zegt Panoptes nu duidelijk: alleen in de auto of op je thuisnetwerk bevestigen. Eerder werd er niets opgeslagen zonder dat je het zag.",
         "Onder Routeplanner-account zie je klein wat het laatst naar de planner ging: wanneer, met welk antwoord en welke velden – nooit een locatie.",
         "Reikt de accu op een begeleide route niet meer, dan krijgt je telefoon één keer per route het bericht „Reikt niet – nieuwe route?”. Er gaat niets vanzelf naar de navigatie.",
-        "De wallbox stel je nu alleen in de auto in. Panoptes kan de wallbox-sleutel doorgeven aan Cockpit en Home Assistant, maar alleen als je het in de auto toestaat. Beide halen hem op met hun volgende updates."
+        "De wallbox stel je nu alleen in de auto in. Panoptes kan de wallbox-sleutel doorgeven aan Cockpit en Home Assistant, maar alleen als je het in de auto toestaat. De EV Cockpit vanaf 1.29.0 en de Home Assistant-integratie vanaf 0.5.0 nemen hem over."
       ]
     },
     {
@@ -2360,6 +2360,35 @@
         "Heb je in de auto een route van de routeplanner aangenomen, dan toont de laadpagina bij de passende laadbeurt nu „Gepland” en „Werkelijk”: kWh, duur, prijs en accu.",
         "Home Assistant weet nu waarom er geen positie meekomt, bijvoorbeeld omdat het delen van de positie uit staat.",
         "De EV Cockpit vanaf 1.29.0 en de Home Assistant-integratie vanaf 0.5.0 nemen je wallbox-instelling over uit de auto als je daar het doorgeven toestaat. Standaard staat dat uit."
+      ]
+    },
+    {
+      "version": "0.1.43.45",
+      "versionCode": 129,
+      "de": [
+        "Im Stand braucht Panoptes weniger Strom, wenn der Wächter aus ist oder sich selbst gestoppt hat, zum Beispiel wegen schwacher Starterbatterie. Dann darf das Auto schlafen. Ist der Wächter scharf oder Telegram auch abgestellt erreichbar, bleibt das Auto wach wie bisher.",
+        "Der Monatsbericht zeigt jetzt den Verlust im Stand je Tag, mit und ohne Wächter, und die tiefste Spannung der Starterbatterie im Stand.",
+        "MQTT schickt im Stand höchstens einmal pro Minute, wenn du dafür keinen eigenen Wert eingestellt hast."
+      ],
+      "en": [
+        "When parked, Panoptes now uses less power if the guard is off or has stopped itself, for example because of a weak starter battery. The car may then sleep. If the guard is armed or Telegram stays reachable while parked, the car stays awake as before.",
+        "The monthly report now shows the loss while parked per day, with and without the guard, and the lowest starter battery voltage while parked.",
+        "When parked, MQTT sends at most once a minute unless you set your own value for it."
+      ],
+      "fr": [
+        "À l’arrêt, Panoptes consomme moins si la surveillance est désactivée ou s’est arrêtée d’elle-même, par exemple à cause d’une batterie de démarrage faible. La voiture peut alors se mettre en veille. Si la surveillance est armée ou si Telegram reste joignable à l’arrêt, la voiture reste éveillée comme avant.",
+        "Le rapport mensuel affiche désormais la perte à l’arrêt par jour, avec et sans surveillance, ainsi que la tension la plus basse de la batterie de démarrage à l’arrêt.",
+        "À l’arrêt, MQTT envoie au plus une fois par minute, sauf si tu as réglé ta propre valeur."
+      ],
+      "it": [
+        "Da fermo Panoptes consuma meno se la sorveglianza è spenta o si è fermata da sola, ad esempio per una batteria di avviamento debole. L’auto può allora andare a riposo. Se la sorveglianza è inserita o Telegram resta raggiungibile anche da fermo, l’auto resta sveglia come prima.",
+        "Il resoconto mensile ora mostra la perdita da fermo al giorno, con e senza sorveglianza, e la tensione più bassa della batteria di avviamento da fermo.",
+        "Da fermo MQTT invia al massimo una volta al minuto, se non hai impostato un tuo valore."
+      ],
+      "nl": [
+        "Bij stilstand verbruikt Panoptes minder stroom als de bewaking uit staat of zichzelf heeft gestopt, bijvoorbeeld door een zwakke startaccu. De auto mag dan slapen. Is de bewaking actief of blijft Telegram ook geparkeerd bereikbaar, dan blijft de auto wakker zoals voorheen.",
+        "Het maandrapport toont nu het verlies bij stilstand per dag, met en zonder bewaking, en de laagste spanning van de startaccu bij stilstand.",
+        "Bij stilstand stuurt MQTT hoogstens één keer per minuut, tenzij je daar zelf een waarde voor hebt ingesteld."
       ]
     }
   ]

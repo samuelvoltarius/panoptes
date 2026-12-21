@@ -855,6 +855,19 @@ public class HttpServer {
                     BefehlsLog.aktion());
             ZugriffsLog.zaehle(AuthMiddleware.isHandyWebRequest() ? "web:" + AuthMiddleware.requestWebKopplungsId()
                     : AuthMiddleware.requestKopplungsId(), pathOnly, System.currentTimeMillis());
+            // 0.1.43.45 Wachhalten nur bei Bedarf: eine Person aus der Ferne (Web-Sitzung, Fern-Vollzugriff, Tunnel)
+            // hält das Gerät im Stand 10 min wach. Kopplungen (HA, Cockpit, Handy-App) und der Autobildschirm nicht.
+            {
+                boolean swKopplung = AuthMiddleware.isExternRequest(), swWeb = AuthMiddleware.isHandyWebRequest(),
+                        swFernVoll = AuthMiddleware.isFernVollRequest();
+                boolean swLoopback = client.getInetAddress() != null && client.getInetAddress().isLoopbackAddress();
+                // /proc-Suche (tailscaled) nur, wenn sie das Ergebnis noch ändern kann
+                boolean swRelay = swLoopback && !swKopplung && !swWeb && !swFernVoll
+                        && AuthMiddleware.isTailscaledRelay();
+                if (StandWachFern.zaehlt(swKopplung, swWeb, swFernVoll, swRelay, swLoopback)) {
+                    at.greenchili.surfmate.power.StandWachBedarf.fernzugriff(System.currentTimeMillis());
+                }
+            }
             // 0.1.22 Gewohnheiten: Herkunft dieser Anfrage (Display, Handy, Cockpit, HA) für die Dauer des Handlers
             at.greenchili.surfmate.gewohnheiten.Herkunft.setze(at.greenchili.surfmate.gewohnheiten.Herkunft.ausAnfrage(
                     AuthMiddleware.isExternRequest(),

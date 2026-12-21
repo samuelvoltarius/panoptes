@@ -177,13 +177,26 @@
                     if (sum !== null && fehlt) lh += '<div class="mb-hinweis">' + this.esc(fehlt) + '</div>';
                 }
                 h += this.kachel(this.t('report.charged', 'Geladen'), lh);
-                h += this.kachel(this.t('report.standby', 'Standverlust'), this.gross(s && this.da(s.prozent) ? this.zahl(s.prozent, 1) : null, '%')
-                    + this.reihe(this.t('report.standby_kwh', 'Energie im Stand'), s && this.da(s.kwh) ? this.zahl(s.kwh, 1) + ' kWh' : null));
+                // 0.1.43.45: Standverlust je Tag (proTag), getrennt nach Wächter an/aus, wenn belegt
+                var jeTag = s && s.proTag ? ' ' + this.t('report.per_day', 'pro Tag') : '';
+                var sh = this.gross(s && this.da(s.prozent) ? this.zahl(s.prozent, 1) : null, '%' + jeTag)
+                    + this.reihe(this.t('report.standby_kwh', 'Energie im Stand'), s && this.da(s.kwh) ? this.zahl(s.kwh, 2) + ' kWh' + jeTag : null);
+                var teilStand = function (x) {
+                    return x && self.da(x.prozent) ? self.zahl(x.prozent, 1) + ' %' + (self.da(x.kwh) ? ' · ' + self.zahl(x.kwh, 2) + ' kWh' : '') : null;
+                };
+                if (s && s.waechterAn) sh += this.reihe(this.t('report.standby_guard_on', 'Mit Wächter'), teilStand(s.waechterAn));
+                if (s && s.waechterAus) sh += this.reihe(this.t('report.standby_guard_off', 'Ohne Wächter'), teilStand(s.waechterAus));
+                h += this.kachel(this.t('report.standby', 'Standverlust'), sh);
                 // Web-Feinschliff 07.12.2026 (Befund B4): Der Bericht zählt die Wächter-Ereignisse (noch) nicht – das heißt nicht, dass der
                 // Wächter aus ist. Statt „nicht verfügbar“ das sagen und zu den Ereignissen führen.
                 if (w && this.da(w.ereignisse)) {
                     h += this.kachel(this.t('report.guard', 'Wächter'), this.gross(this.zahl(w.ereignisse, 0), this.t('report.events', 'Ereignisse'))
                         + this.reihe(this.t('report.recordings', 'Aufnahmen'), this.zahl(w.aufnahmen, 0)));
+                } else if (w && this.da(w.aufnahmen)) {
+                    // 0.1.43.45: nur die Aufnahmen, die noch gespeichert sind (ältere löscht die Speicherverwaltung)
+                    h += this.kachel(this.t('report.guard', 'Wächter'), this.gross(this.zahl(w.aufnahmen, 0), this.t('report.recordings', 'Aufnahmen'))
+                        + '<p class="mb-empty" style="padding:4px 0 0">' + this.esc(this.t('report.recordings_stored', 'Gezählt sind die Aufnahmen, die noch gespeichert sind.'))
+                        + ' <a href="events.html">' + this.esc(this.t('report.guard_events_link', 'Ereignisse ansehen')) + '</a></p>');
                 } else {
                     h += this.kachel(this.t('report.guard', 'Wächter'), '<p class="mb-empty" style="padding:4px 0 0">'
                         + this.esc(this.t('report.guard_not_counted', 'Der Monatsbericht zählt die Wächter-Ereignisse noch nicht mit. Ob der Wächter läuft, zeigt die Leiste oben.'))

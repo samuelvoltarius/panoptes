@@ -141,14 +141,18 @@ public final class BatteryVoltageMonitorV2 {
      * (&le;10% SoC) remain the battery-safety floor regardless of this toggle.
      */
     private static boolean isKeepUsbPowerOnAccOff() {
+        boolean an;
         try {
             org.json.JSONObject s = at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig()
                     .optJSONObject("surveillance");
-            if (s == null) return true;
-            return s.optBoolean("keepUsbPowerOnAccOff", true);
+            an = s == null || s.optBoolean("keepUsbPowerOnAccOff", true);
         } catch (Throwable t) {
             return true;
         }
+        // 0.1.43.45 Wachhalten nur bei Bedarf: ohne Bedarf (Wächter aus bzw. gestoppt, Telegram nicht erreichbar,
+        // nichts aktiv) darf die MCU schlafen wie bei ausgeschaltetem Schalter. Das Unterspannungs-Wecken (forceWake)
+        // hängt nicht daran und bleibt unverändert.
+        return an && at.greenchili.surfmate.power.StandWachBedarf.wachHaltenJetzt();
     }
 
     /**

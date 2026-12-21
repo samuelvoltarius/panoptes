@@ -128,7 +128,22 @@ public class MqttConnectionConfig {
         } else if (!accOn && parkedIntervalSeconds > 0) {
             ceiling = parkedIntervalSeconds;
         }
-        return Math.max(minIntervalSeconds, ceiling);
+        return Math.max(effectiveMinIntervalSeconds(accOn, charging), ceiling);
+    }
+
+    /** 0.1.43.45 (Hebel 7): Rate-Untergrenze im Stand, wenn {@link #parkedIntervalSeconds} nicht gesetzt ist. */
+    public static final int STAND_STANDARD_MIN_SECONDS = 60;
+
+    /**
+     * Rate-Untergrenze (Sekunden) für den Zustand. Im Stand (ACC aus, kein Laden) und ohne vom Nutzer gesetztes
+     * {@link #parkedIntervalSeconds} gilt mindestens {@link #STAND_STANDARD_MIN_SECONDS}: Werte, die sich im Stand
+     * ständig ein wenig ändern (12 V, Temperatur), gehen dann höchstens einmal je Minute raus statt alle 5 s.
+     * Ein gesetztes {@code parkedIntervalSeconds} hat Vorrang (bisheriges Verhalten). Fahrt und Laden unverändert.
+     */
+    public int effectiveMinIntervalSeconds(boolean accOn, boolean charging) {
+        int min = Math.max(1, minIntervalSeconds);
+        if (!accOn && !charging && parkedIntervalSeconds <= 0) return Math.max(min, STAND_STANDARD_MIN_SECONDS);
+        return min;
     }
 
     /** True when this connection should accept inbound control commands and discover control entities. */

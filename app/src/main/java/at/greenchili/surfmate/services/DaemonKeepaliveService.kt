@@ -73,6 +73,10 @@ class DaemonKeepaliveService : Service() {
     private var screenOffReceiver: ScreenOffReceiver? = null
     private var powerStateReceiver: BroadcastReceiver? = null
     private var startupOnOnlySnapshot: Boolean? = null
+    /** 0.1.43.45 Wachhalten nur bei Bedarf: Takt im Stand (eigener Faden, liest Config und Zustandsdatei). */
+    private var standWachTakt: java.util.concurrent.ScheduledExecutorService? = null
+    /** Zuletzt geloggter Wach-Grund (nur Wechsel ins Log). */
+    @Volatile private var standWachGrund: String = "-"
 
     override fun onCreate() {
         super.onCreate()
@@ -111,6 +115,7 @@ class DaemonKeepaliveService : Service() {
         // parked window and defeat onOnly. Reconcile against the CURRENT screen state
         // once at startup: in onOnly, if the screen is already off, release now.
         reconcileWakeLockToScreenState(onOnlySnapshot)
+        startStandWachTakt()
 
         // Seed out-of-process revival watchdog. If this service was started
         // by the watchdog itself, this just re-arms the next alarm.
@@ -330,6 +335,8 @@ class DaemonKeepaliveService : Service() {
 
         unregisterScreenOffReceiver()
         unregisterPowerStateReceiver()
+        try { standWachTakt?.shutdownNow() } catch (t: Throwable) { }
+        standWachTakt = null
         at.greenchili.surfmate.byd.BydDataCollector.stopDiLink5Producer()
         releaseWakeLock()
 
@@ -477,6 +484,7 @@ class DaemonKeepaliveService : Service() {
         }
     }
     
+    @Synchronized
     private fun acquireWakeLock() {
         if (wakeLock != null) return
         
@@ -495,6 +503,7 @@ class DaemonKeepaliveService : Service() {
         }
     }
     
+    @Synchronized
     private fun releaseWakeLock() {
         wakeLock?.let {
             if (it.isHeld) {
@@ -546,6 +555,59 @@ class DaemonKeepaliveService : Service() {
         true
     }
 
+    /** 0.1.43.45 Wachhalten nur bei Bedarf (StandWachBedarf). Fehler → ja (bisheriges Verhalten). */
+    private fun standWachBedarf(): Boolean = try {
+        at.greenchili.surfmate.power.StandWachBedarf.wachHaltenJetzt()
+    } catch (t: Throwable) {
+        true
+    }
+
+    /**
+     * 0.1.43.45: Im Stand (ACC aus laut Kamera-Daemon, onAndOff) jede Minute prüfen, ob der App-Wachhalter noch
+     * gebraucht wird. Ohne Bedarf (Wächter aus oder durch den Wächter-Stopp gestoppt, Telegram nicht erreichbar,
+     * nichts aktiv) frei geben, mit Bedarf (z. B. Wächter-Stopp aufgehoben) wieder halten. Fahrt und unbekannter
+     * Zustand: nichts ändern (die ACC_ON/SCREEN_ON-Wege halten die Sperre wie bisher).
+     */
+    private fun startStandWachTakt() {
+        if (standWachTakt != null) return
+        try {
+            val ex = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r ->
+                Thread(r, "StandWachApp").apply { isDaemon = true }
+            }
+            ex.scheduleWithFixedDelay({
+                try {
+                    standWachPruefen()
+                } catch (t: Throwable) {
+                    Log.w(TAG, "StandWach: ${t.message}")
+                }
+            }, 60L, 60L, java.util.concurrent.TimeUnit.SECONDS)
+            standWachTakt = ex
+        } catch (t: Throwable) {
+            Log.w(TAG, "StandWach-Takt nicht gestartet: ${t.message}")
+        }
+    }
+
+    private fun standWachPruefen() {
+        if (at.greenchili.surfmate.config.UnifiedConfigManager.isVehicleOnOnlyModeSnapshot()) return
+        val lage = at.greenchili.surfmate.power.StandWachBedarf.jetzt() ?: return
+        if (!lage.zustandBekannt || !lage.accAus) return
+        val grund = at.greenchili.surfmate.power.StandWachBedarf.grund(lage) ?: "kein Bedarf"
+        if (grund != standWachGrund) {
+            Log.i(TAG, "Stand: Wach-Grund " + standWachGrund + " -> " + grund)
+            standWachGrund = grund
+        }
+        val halten = energieWachhalterImStand() && at.greenchili.surfmate.power.StandWachBedarf.wachHalten(lage)
+        val gehalten = wakeLock != null
+        if (!halten && gehalten) {
+            Log.i(TAG, "Stand ohne Bedarf — App-Wachhalter freigegeben")
+            releaseWakeLock()
+        } else if (halten && !gehalten) {
+            Log.i(TAG, "Stand mit Bedarf (" + at.greenchili.surfmate.power.StandWachBedarf.grund(lage)
+                + ") — App-Wachhalter wieder gehalten")
+            acquireWakeLock()
+        }
+    }
+
     private fun registerPowerStateReceiver() {
         if (powerStateReceiver != null) return
         val r = object : BroadcastReceiver() {
@@ -564,6 +626,9 @@ class DaemonKeepaliveService : Service() {
                         } else if (!energieWachhalterImStand()) {
                             Log.i(TAG, "Energie-Profil + ACC_OFF — App-Wachhalter freigegeben (Daemons halten eigene)")
                             releaseWakeLock()
+                        } else if (!standWachBedarf()) {
+                            Log.i(TAG, "Stand ohne Bedarf + ACC_OFF — App-Wachhalter freigegeben (wie onOnly)")
+                            releaseWakeLock()
                         }
                     }
                     Intent.ACTION_SCREEN_OFF -> {
@@ -576,6 +641,9 @@ class DaemonKeepaliveService : Service() {
                             releaseWakeLock()
                         } else if (!energieWachhalterImStand()) {
                             Log.i(TAG, "Energie-Profil + SCREEN_OFF — App-Wachhalter freigegeben")
+                            releaseWakeLock()
+                        } else if (!standWachBedarf()) {
+                            Log.i(TAG, "Stand ohne Bedarf + SCREEN_OFF — App-Wachhalter freigegeben")
                             releaseWakeLock()
                         }
                     }

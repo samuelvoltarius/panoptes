@@ -508,7 +508,8 @@ public class MqttPublisherService implements MqttCallback {
         try { carOn = at.greenchili.surfmate.monitor.AccMonitor.isAccOn(); } catch (Throwable ignored) {}
         try { charging = at.greenchili.surfmate.monitor.ChargingDetector.getInstance().isCharging(); } catch (Throwable ignored) {}
 
-        long minMs = Math.max(1, config.minIntervalSeconds) * 1000L;
+        // 0.1.43.45: im Stand ohne gesetztes parkedIntervalSeconds mindestens 60 s (MqttConnectionConfig)
+        long minMs = config.effectiveMinIntervalSeconds(carOn, charging) * 1000L;
         // Heartbeat ceiling is state-aware: while charging (or, failing that, while parked) the
         // config's per-state override replaces maxIntervalSeconds. effectiveMaxIntervalSeconds
         // floors the result at minIntervalSeconds, so maxMs >= minMs always holds.
