@@ -4,8 +4,6 @@ import android.os.IBinder
 import android.os.Parcel
 import at.greenchili.surfmate.camera.dilink5.DiLink5Platform
 import at.greenchili.surfmate.shell.HiddenApiBypass
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.util.regex.Pattern
 
 /**
@@ -331,10 +329,8 @@ object AutoServiceBridge {
         val cmd = StringBuilder("service call ").append(SERVICE_NAME).append(' ').append(tx)
         for (a in args) cmd.append(' ').append(a)
         return try {
-            val p = Runtime.getRuntime().exec(arrayOf("sh", "-c", cmd.toString()))
-            val text = BufferedReader(InputStreamReader(p.inputStream)).use { it.readText() }
-            p.waitFor()
-            text.trim()
+            val e = at.greenchili.surfmate.util.ShellFrist.sh(cmd.toString())
+            if (e.fertig) e.text.trim() else null
         } catch (_: Exception) {
             null
         }

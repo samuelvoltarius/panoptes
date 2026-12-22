@@ -33,7 +33,7 @@ public class CameraPipAssetTest {
         assertEquals(java.util.Arrays.asList("surveillance.html"), pages);
         for (String forbidden : new String[] {
                 "index.html", "login.html", "testfunktionen.html",
-                "remote-dev-view.html", "vehicle-control-3d-test.html"}) {
+                "remote-dev-view.html"}) {
             assertFalse(forbidden, read(local.resolve(forbidden)).contains("pip.js"));
         }
     }

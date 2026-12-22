@@ -10,9 +10,9 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <title data-i18n="about.page_title">Über Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <link rel="manifest" href="/manifest.json">
     <style>
         .about-page-body { max-width: 720px; margin: 0 auto; }
@@ -290,9 +290,7 @@
             color: var(--text-muted);
         }
 
-        /* Tiered support cards mirror the native About fragment: free → social
-           → monetary. Tokens come from styles.css so dark/light themes apply
-           automatically; the kofi card uses a brand-tinted background. */
+        /* Tokens come from styles.css so dark/light themes apply automatically. */
         .support-tier-list {
             display: flex; flex-direction: column;
             gap: 12px;
@@ -339,26 +337,6 @@
             color: var(--text-muted);
             flex-shrink: 0;
         }
-        /* Tier 3 (Ko-fi) uses an accent background to read as the most
-           committed CTA without screaming. Mirrors colorPrimaryContainer in
-           the native fragment. */
-        /* Brand-tinted highlight for the most-committed CTA. Uses
-           color-mix() over --brand-primary so light/dark themes both produce
-           a faint tint that respects the active palette without us having to
-           hand-pick rgba() values per theme. */
-        .tier-card.kofi {
-            background: rgba(95, 214, 230, 0.10);   /* Chrome 74: color-mix fehlt */
-            border-color: rgba(95, 214, 230, 0.28);
-            background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
-            border-color: color-mix(in srgb, var(--brand-primary) 28%, transparent);
-        }
-        .tier-card.kofi:hover {
-            background: rgba(95, 214, 230, 0.16);   /* Chrome 74: color-mix fehlt */
-            background: color-mix(in srgb, var(--brand-primary) 16%, transparent);
-        }
-        .tier-card.kofi .tier-icon,
-        .tier-card.kofi .tier-chev { color: var(--brand-primary); }
-        .tier-card.kofi .tier-value { color: var(--text-primary); opacity: 0.85; }
     </style>
 </head>
 <body>
@@ -464,7 +442,7 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/backup-flow.js?v=4"></script>
     <script src="../shared/hinweise.js?v=pn11"></script>
     <script src="../shared/neuigkeiten.js?v=4"></script>

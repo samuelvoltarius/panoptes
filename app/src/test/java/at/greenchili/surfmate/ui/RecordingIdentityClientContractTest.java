@@ -15,21 +15,6 @@ import java.nio.file.Paths;
 public class RecordingIdentityClientContractTest {
 
     @Test
-    public void nativeDeletePrefersRecordingIdentity() throws IOException {
-        String model = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/model/RecordingFile.kt");
-        String client = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/util/RecordingsApiClient.kt");
-        String scanner = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/util/RecordingScanner.kt");
-
-        assertTrue(model.contains("val recordingId: String? = null"));
-        assertTrue(client.contains("/api/recordings/id/${enc(id)}"));
-        assertTrue(client.contains("recordingId = rec.optString(\"id\")"));
-        assertTrue(scanner.contains("RecordingsApiClient.deleteRecording(recording)"));
-    }
-
-    @Test
     public void webMirrorsUseStableKeysAndServerActionUrls() throws IOException {
         byte[] shared = readRepositoryBytes("app/src/main/assets/web/shared/events.js");
         byte[] local = readRepositoryBytes("app/src/main/assets/web/local/shared/events.js");

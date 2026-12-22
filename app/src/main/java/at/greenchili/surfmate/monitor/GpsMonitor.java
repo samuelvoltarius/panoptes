@@ -206,7 +206,7 @@ public class GpsMonitor {
         long now = System.currentTimeMillis();
         if (fix.hasLocation() && now - lastLoggedAt >= LOG_INTERVAL_MS) {
             lastLoggedAt = now;
-            CameraDaemon.log(TAG + ": GPS: " + lat + ", " + lng + " (speed=" + speed + "m/s)");
+            CameraDaemon.log(TAG + ": GPS: Standort da (speed=" + speed + "m/s)");   // ohne Koordinaten
         }
     }
 

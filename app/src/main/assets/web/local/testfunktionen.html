@@ -10,9 +10,9 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <meta name="robots" content="noindex">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         .tf { padding: 0 28px 60px; max-width: 720px; box-sizing: border-box; }
         .tc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
@@ -95,7 +95,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn7"></script>
+<script src="../shared/core.js?v=pn8"></script>
 <script>
 (function () {
     'use strict';
@@ -193,7 +193,7 @@
         if (tnDaten && tnDaten.hinweisVerstanden) { weiter(); return; }
         tnNachHinweis = weiter; $('tnHinweis').hidden = false;
     }
-    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function esc(s) { return BYD.core._esc(s); }
     function grundText(g) {
         var m = {
             nur_im_stand: t('testf.tacho_stand', 'Geht nur im Stand (Gang P).'),

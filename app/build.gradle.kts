@@ -348,8 +348,8 @@ android {
         // value (e.g. `-PsurfmateVersionName=27.4 -PsurfmateVersionCode=12`)
         // without a source edit per release; the defaults track the current
         // rolling head so a plain local build is still accurate.
-        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 132
-        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.48"
+        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 133
+        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.49"
         // The public release identity is separate from Android's versionName:
         // versionName intentionally stays semver-only for compatibility, while
         // users must still be able to distinguish stable and test artifacts.
@@ -394,6 +394,10 @@ android {
         buildConfig = true
         aidl = true
     }
+
+    // 0.1.43.49: nur die angebotenen Sprachen (res/xml/locales_config.xml) in resources.arsc, sonst liegen alle
+    // rund 80 Sprachen von AndroidX/Material mit in der APK.
+    androidResources { localeFilters += listOf("en", "de", "fr", "it", "nl") }
 
     lint {
         // This stops the build from failing due to the old targetSdk 28
@@ -667,9 +671,7 @@ dependencies {
     // OkHttp for Telegram HTTP client with proxy support (0.1.43.23, upstream #1515: 4.12.1, Zertifikats-Sperrliste)
     implementation("com.squareup.okhttp3:okhttp:4.12.1")
     
-    // Encrypted SharedPreferences for secure token/owner storage
-    implementation("androidx.security:security-crypto:1.1.0-alpha06")
-    // 0.1.20 Panoptes-Brücke (Noise): X25519 + ChaCha20-Poly1305 aus Tink, bisher nur transitiv über security-crypto
+    // 0.1.20 Panoptes-Brücke (Noise): X25519 + ChaCha20-Poly1305 aus Tink
     implementation("com.google.crypto.tink:tink-android:1.8.0")
     
     // H2 Database - Pure Java embedded SQL (no native dependencies, no .so files)

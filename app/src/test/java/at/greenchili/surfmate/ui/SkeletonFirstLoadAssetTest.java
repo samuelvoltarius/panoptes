@@ -45,29 +45,6 @@ public class SkeletonFirstLoadAssetTest {
     };
 
     @Test
-    public void sharedNativePrimitiveExists() throws IOException {
-        assertTrue(readRepositoryFile("app/src/main/res/drawable/skeleton_block.xml")
-                .contains("@dimen/dashboard_modern_radius"));
-        for (String path : new String[]{
-                "app/src/main/res/layout/skeleton_line.xml",
-                "app/src/main/res/layout/skeleton_tile.xml"}) {
-            assertTrue(path, readRepositoryFile(path).contains("@drawable/skeleton_block"));
-        }
-
-        String skeleton = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/widget/Skeleton.kt");
-        assertTrue(skeleton.contains("fun bind(blockId: Int"));
-        assertTrue(skeleton.contains("fun markLoaded(blockId: Int)"));
-        assertTrue(skeleton.contains("fun follow(blockId: Int)"));
-        assertTrue(skeleton.contains("fun cancel()"));
-        // markLoaded is one-way: a resolved slot must not be re-covered by a later poll.
-        assertTrue(skeleton.contains("if (loaded.contains(blockId)) return"));
-        // The value keeps its box while covered, so no card changes height on resolve.
-        assertTrue(skeleton.contains("view.visibility = View.INVISIBLE"));
-        assertFalse(skeleton.contains("view.visibility = View.GONE"));
-    }
-
-    @Test
     public void sharedWebPrimitiveExists() throws IOException {
         String styles = readRepositoryFile("app/src/main/assets/web/shared/styles.css")
                 .replace("\r", "");
@@ -85,7 +62,7 @@ public class SkeletonFirstLoadAssetTest {
                 + "    border-color: transparent !important;\n"
                 + "    animation: skPulse 1.24s ease-in-out infinite;"));
         for (String cls : new String[]{
-                ".sk {", ".sk-line {", ".sk-pill {", ".sk-tile {", ".sk-cover {"}) {
+                ".sk {", ".sk-line {", ".sk-cover {"}) {
             assertTrue(cls, styles.contains(cls));
         }
 

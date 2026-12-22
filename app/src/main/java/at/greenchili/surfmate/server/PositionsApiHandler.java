@@ -319,17 +319,8 @@ public final class PositionsApiHandler {
      */
     private static String[] readProfileSlot(Context ctx, int slot) {
         try {
-            Process p = new ProcessBuilder(
-                    "content", "query", "--uri", "content://com.byd.accountProvider/driver_pos_msg")
-                    .redirectErrorStream(true).start();
-            StringBuilder sb = new StringBuilder();
-            try (java.io.BufferedReader r = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(p.getInputStream(), "UTF-8"))) {
-                String line;
-                while ((line = r.readLine()) != null) sb.append(line).append('\n');
-            }
-            p.waitFor();
-            String out = sb.toString();
+            String out = at.greenchili.surfmate.util.ShellFrist.lauf(
+                    "content", "query", "--uri", "content://com.byd.accountProvider/driver_pos_msg").text;
             return new String[]{ field(out, "nickName"), field(out, "driverPos_" + slot) };
         } catch (Throwable t) {
             log("readProfileSlot (content shell) failed: " + t);

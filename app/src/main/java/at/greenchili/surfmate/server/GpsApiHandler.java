@@ -82,9 +82,6 @@ public class GpsApiHandler {
         response.put("location", location);
         response.put("googleMapsUrl", gps.getGoogleMapsUrl());
         
-        CameraDaemon.log("GPS: Sending location - lat=" + gps.getLatitude() + 
-                        ", lng=" + gps.getLongitude() + ", hasLocation=" + gps.hasLocation());
-        
         HttpResponse.sendJson(out, response.toString());
     }
     

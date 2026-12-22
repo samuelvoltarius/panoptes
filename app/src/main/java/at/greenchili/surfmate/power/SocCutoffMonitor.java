@@ -281,8 +281,7 @@ public final class SocCutoffMonitor {
 
     private static void execShell(String cmd) {
         try {
-            Process p = Runtime.getRuntime().exec(new String[] { "sh", "-c", cmd });
-            p.waitFor();
+            if (!at.greenchili.surfmate.util.ShellFrist.sh(cmd).fertig) logger.warn("execShell: keine Antwort in der Frist, abgebrochen");
         } catch (Throwable t) {
             logger.debug("execShell '" + cmd + "': " + t.getMessage());
         }

@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">Şarj olmuyor</string>
     <string name="akku_ziel">Hedef %1$s%%</string>
     <string name="alle_apps">Tüm uygulamalar</string>
-    <string name="alle_kacheln_da">Tüm kutucuklar zaten sayfalarında.</string>
     <string name="an">açık</string>
     <string name="app_fehlt">Bu uygulama yüklü değil.</string>
     <string name="app_hinzu">Uygulama ekle</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Bu Android ayar sayfası bu cihazda yok. O olmadan bu özellik kapalı kalır.</string>
     <string name="luft_format">Hava PM2.5 iç %1$s · dış %2$s</string>
     <string name="medien_nichts">Hiçbir şey çalmıyor</string>
-    <string name="medien_ohne_zugriff">Medya</string>
     <string name="medien_zugriff">Başlığı ve kapağı göster</string>
     <string name="medien_zugriff_text">Başlık, kapak ve bildirim noktası için Android’in Panoptes Launcher’a “bildirim erişimi” izni vermesi gerekir. Launcher yalnızca çalan medya oturumunu ve bildirim sayısını okur; hiçbir şey saklamaz veya göndermez. İstediğin zaman yeniden kapatabilirsin.</string>
     <string name="musik_pause">Oynat/Duraklat</string>
@@ -211,6 +209,12 @@
     <string name="groesse_groesser">Daha büyük</string>
     <string name="groesse_hinweis">“Otomatik”, launcher’ı ekranına uyarlar. Yine de her şey fazla büyük veya küçük görünüyorsa Daha küçük veya Daha büyük’ü seç.</string>
     <string name="erweitert">Daha fazla</string>
+    <string name="grp_aussehen">Görünüm</string>
+    <string name="grp_startseite">Ana sayfa</string>
+    <string name="grp_musik">Müzik ve ses</string>
+    <string name="grp_auto">Araba</string>
+    <string name="grp_zusatz">Ek işlevler</string>
+    <string name="grp_sichern">Yedek ve bilgi</string>
     <string name="zurueck">Geri</string>
     <string name="leiste_musik">Oynat/Duraklat</string>
     <string name="leiste_zurueck">Geri</string>
@@ -270,7 +274,6 @@
     <string name="laden_nicht">Şarj olmuyor</string>
     <string name="laden_ziel">Hedef %1$d %%</string>
     <string name="laden_rest">%1$d dk kaldı</string>
-    <string name="kamera_tipp">Canlı görüntü için dokun</string>
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>
     <string name="projektion_android_auto">Android Auto</string>

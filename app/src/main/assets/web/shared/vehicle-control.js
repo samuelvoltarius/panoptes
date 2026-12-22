@@ -1372,6 +1372,30 @@ var VC = {
         this._tyreLastW = 0; this._tyreLastH = 0;
     },
 
+    // 0.1.43.49: Nach einer Minute ohne Berührung bleibt das Auto stehen und das Bild wird nur noch zweimal je Sekunde
+    // gezeichnet (geänderte Türen, Farben usw. erscheinen weiter). Eine Berührung oder laufende Bewegung (GSAP) weckt sofort.
+    RUHE_NACH_MS: 60000,
+    RUHE_ABSTAND_MS: 500,
+
+    _bildAuslassen: function(jetzt) {
+        if (this._3dViewActive || jetzt - this._letzteRegung < this.RUHE_NACH_MS) { this._letztesRuhebild = 0; return false; }
+        if (this.controls) this.controls.autoRotate = false;
+        if (typeof gsap !== 'undefined' && gsap.globalTimeline
+                && gsap.globalTimeline.getChildren(true, true, true).length > 0) return false;
+        if (this._letztesRuhebild && jetzt - this._letztesRuhebild < this.RUHE_ABSTAND_MS) return true;
+        this._letztesRuhebild = jetzt;
+        return false;
+    },
+
+    _ruheHorcher: function() {
+        if (this._ruheHorchtSchon) return;
+        this._ruheHorchtSchon = true;
+        var self = this;
+        ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(function(art) {
+            document.addEventListener(art, function() { self._letzteRegung = Date.now(); }, { capture: true, passive: true });
+        });
+    },
+
     animate: function(frameTime) {
         var self = this;
         // Entry with no frame time is a fresh start; re-entry after the scene
@@ -1380,12 +1404,15 @@ var VC = {
         if (typeof frameTime !== 'number') {
             if (this._renderLoopActive) return;
             this._renderLoopActive = true;
+            this._letzteRegung = Date.now();
+            this._ruheHorcher();
         } else if (!this._renderLoopActive) {
             return;
         }
         requestAnimationFrame(function(nextFrameTime) {
             self.animate(typeof nextFrameTime === 'number' ? nextFrameTime : 0);
         });
+        if (this._bildAuslassen(Date.now())) return;
         // 30fps is smooth for this fixed automotive display. Together with
         // the 1x backing buffer it removes most continuous AVN GPU load;
         // standalone phone/browser clients retain their native refresh rate.

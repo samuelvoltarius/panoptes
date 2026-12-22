@@ -4157,10 +4157,7 @@ const TRIPS = {
 
         // Escape the currency symbol — every other interpolated value is a
         // numeric .toFixed string that can't contain HTML metacharacters.
-        var esc = (function () {
-            var d = document.createElement('div');
-            return function (s) { d.textContent = s == null ? '' : String(s); return d.innerHTML; };
-        })();
+        var esc = BYD.core._esc;
         var curEsc = esc(currency);
 
         var rows = [];

@@ -20,12 +20,12 @@
   "v": "apikey2"
  },
  "alles-verbinden.js": {
-  "sha256": "e862c1d09a91ef31d355672a03c2e9c89209f0cbedf6f8d407ac5f0764b12999",
-  "v": "1"
+  "sha256": "287e7a5380f88cecea59a0fcc4c557e7679d6724da2b1659dc79ce633e17874b",
+  "v": "2"
  },
  "ankunft-teilen.js": {
-  "sha256": "8781ce701d8f6ba1c01169bcf67786b4adb1cedf5e8179ac079a79510176018a",
-  "v": "1"
+  "sha256": "863f3d57c7223aab85646ccb3a0c9fd09ae366fb2374dcab43dad8b47da237c4",
+  "v": "2"
  },
  "anzeige.css": {
   "sha256": "ff1102f56d96ebb05febfc441641498bd12221d57b08892e10ef0715294fd9a1",
@@ -52,16 +52,16 @@
   "v": "pn13"
  },
  "app-shell.js": {
-  "sha256": "b8c0fb90765449e7a6edaba28b6a415e4a18e577113954f9378c3d9d55bef978",
-  "v": "pn52"
+  "sha256": "1c9d56278ec58c35cdc9f40925c2b59b48965497045653b25ff014a5379de952",
+  "v": "pn53"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
   "v": "7"
  },
  "app-tabs.js": {
-  "sha256": "40173ded47dcc2773d721ff283aec33fddc5311c46aa3b831c90728dd583b7f0",
-  "v": "2"
+  "sha256": "f7bb7722db90abefb6ceee53fb95248c737c691e52d134b59269c0d280a14d6c",
+  "v": "3"
  },
  "app-updates.js": {
   "sha256": "1691d297fe40ef7d9ee034b74c42e0bbca509a32aee765e0daecfc1c781a4048",
@@ -84,12 +84,12 @@
   "v": "1"
  },
  "automations.css": {
-  "sha256": "1e6f3a6b4f2b8df5d31c47416a8b11114fb5f1d7c2561dafe13451e6e139f68e",
-  "v": "av56"
+  "sha256": "100f5873bdfa64ce6e4d73d5937e2fa13ab991b56d0bfb459b9eb1d91bda756a",
+  "v": "av57"
  },
  "automations.js": {
-  "sha256": "ba074c99f5409286b99dbe9c19ad417202366cb4d33a1a8dc74ebc9929cab11c",
-  "v": "av79"
+  "sha256": "98a4155e5cc43d82795a4fb54c8bfbb612a8f50e696e97d3a57e14f205af85e6",
+  "v": "av80"
  },
  "backup-flow.js": {
   "sha256": "21c989a37d2833e450fe89fec5079600428a5b999b09ba461eb8bbe56b8005c5",
@@ -160,8 +160,8 @@
   "v": "1"
  },
  "core.js": {
-  "sha256": "bb51614425c1c8fcb2a9cc667a1ce0f617efbfeed149c5655f553b2e2fb1e58a",
-  "v": "pn7"
+  "sha256": "a152e6e1283eb9e51b3039c861162eac0c31488bd0ba0cdbbc4f3cee94b9b557",
+  "v": "pn8"
  },
  "design-tokens.css": {
   "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
@@ -276,8 +276,8 @@
   "v": "10"
  },
  "mqtt.js": {
-  "sha256": "6ac40be11e07c0200ea896a167d9912a657fefbe2e26579f451ada971a1b73ac",
-  "v": "8"
+  "sha256": "b873bae6f9bc731d12cd2151a500116c17fc511824874d534f5dd090b990e454",
+  "v": "9"
  },
  "nachbepreisung.js": {
   "sha256": "17c03b91b9472d00aed7c66881644042652bf97d15593b34799dc4b8c32f8fb7",
@@ -376,8 +376,8 @@
   "v": "10"
  },
  "seat-positions.js": {
-  "sha256": "bbee3cdf813599896dca50151d08a021619db330086a3e2575c41f646dbddff7",
-  "v": "9"
+  "sha256": "5450d4720800cdda6ec95f807243b940d2395ee676a74b6aa5636faeee7785cf",
+  "v": "10"
  },
  "settings-hydration.js": {
   "sha256": "c7bf545102b6cb09d0d5207fd62bbc5c6d4c60854da8d881c495ab3dfe41efba",
@@ -400,8 +400,8 @@
   "v": "1"
  },
  "stil-launcher.css": {
-  "sha256": "e9c29480b489feadb1d31dfcda88488017713d56aaa470124d3f47d47d7ea44e",
-  "v": "2"
+  "sha256": "5bd02e67d7df3a0285be62001d84bdf225f7b3268f314a1289ee313464f4f288",
+  "v": "3"
  },
  "storage-budget.js": {
   "sha256": "0759e424f82460f8dc9d3729f8ca9c800a66ef321cb36568933d9c58b749148f",
@@ -412,12 +412,12 @@
   "v": "index6"
  },
  "styles.css": {
-  "sha256": "6bc68b33b56357023c8ab6cbc12797f4d67c84dceb88bec2139175f0245b5dcf",
-  "v": "pn19"
+  "sha256": "d0a7dbb56a55e0c4a33c97db81830cf0181657e8e7cb469eb05e055e3e8e4bd0",
+  "v": "pn20"
  },
  "surveillance.js": {
-  "sha256": "91da7743161006639b03894692b03ea84a63d4405c93c36faf7cbfd63433f4f8",
-  "v": "survtoggle17"
+  "sha256": "9be137025856319dacb4611490556e493921e06a50d485408e7b4f2c4739ab23",
+  "v": "survtoggle18"
  },
  "system-overview.js": {
   "sha256": "6131dfa4e5a5edd6dee0aa94a809197cc4525304779afa6910021495d9fb0cb2",
@@ -484,28 +484,28 @@
   "v": "1"
  },
  "theme.js": {
-  "sha256": "5c694fc3e7c8a564972793347667f9132bb1de4aeba38067a71b46cb93fdf2d7",
-  "v": "15"
+  "sha256": "21f62e54d9b287f5627c08368c8e494a30d14e39f38c330378fad753670f75ac",
+  "v": "16"
  },
  "three.min.js": {
   "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95",
   "v": "12"
  },
  "trips.js": {
-  "sha256": "550fe267fe5ae990b80c7acd8db14a98f1a46abacede1a9f5d918e71f0d853b0",
-  "v": "panoptes12"
+  "sha256": "a345503bbe2cc0a0e868899c1b56da1a4abbcb8c04d63ec90cddb7d05e2e80fc",
+  "v": "panoptes13"
  },
  "ts-https.js": {
-  "sha256": "00db26cc94ecaf2446b75857422a93ee2988d658b81ccc7e79caf80b5606eecb",
-  "v": "3"
+  "sha256": "f2de951e18771994bb10e4468b7161f31fc98b6781d4c4c92ad8128ae1f180cc",
+  "v": "4"
  },
  "vehicle-control.css": {
   "sha256": "875b022bca587091a7081e467ddf5494e28819ca2c19942118d721e30080583d",
   "v": "52"
  },
  "vehicle-control.js": {
-  "sha256": "94a11fd3412e24eb7e28b2f8874308e7197baf6535675a022e8f3754fce33c0b",
-  "v": "vclite45"
+  "sha256": "116ff943d600f6dcf92b047110ba639bf4b0a2562c9ff3b826f18a8573ab4cea",
+  "v": "vclite46"
  },
  "waechter-radar.js": {
   "sha256": "500f8caac712f33a91d4f3828801aaae04d7e2154edac966832492467806c2fa",

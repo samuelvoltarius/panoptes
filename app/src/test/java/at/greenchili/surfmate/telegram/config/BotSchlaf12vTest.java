@@ -75,8 +75,13 @@ public class BotSchlaf12vTest {
         assertTrue("im Poll-Takt", d.contains("botSchlaf12v(System.currentTimeMillis());"));
         assertTrue(lies("src/main/java/at/greenchili/surfmate/daemon/AccSentryDaemon.java")
                 .contains("boolean machineStop = at.greenchili.surfmate.telegram.config.BotSchlaf12v.maschinenStopp(reason);"));
-        assertTrue(lies("src/main/java/at/greenchili/surfmate/ui/daemon/DaemonStopGate.kt")
-                .contains("Regex(\"ACC-on|stopAllDaemons\")"));   // 0.1.38.14: in der App Stopp bis Zündung an
+        // 0.1.38.14: in der App Stopp bis Zündung an (Shell-Prüfung vor jedem automatischen Start)
+        String start = lies("src/main/java/at/greenchili/surfmate/ui/daemon/DaemonStartupManager.kt");
+        int pruefung = start.indexOf("private fun ifNotUserStopped(");
+        assertTrue(pruefung > 0);
+        assertTrue(start.indexOf("\"'disabled by 12-V-Schlaf'*) echo STOPPED;; \"", pruefung) > pruefung);
+        // Wiederbeleben alle 30 s: Stopp-Marke ODER Park-Marke sperrt
+        assertTrue(start.contains("test -f ${type.sentinelPath} -o -f $parkedMarker && echo STOPPED || echo OK"));
     }
 
     @Test

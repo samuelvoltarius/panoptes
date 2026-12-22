@@ -80,13 +80,13 @@ class StartKarteGewolltTest {
     @Test
     fun fernansichtReiter() {
         val shell = lies("src/main/assets/web/shared/app-shell.js")
-        assertTrue(shell.contains("{ href: 'remote-dev-view.html', label: 'Bildschirm im Auto', i18n: 'shell.page_bildschirm', fern: true, stufe: 'c' }"))   // stufe: E4 (Modus Einfach)
+        assertTrue(shell.contains("{ href: 'remote-dev-view.html', label: 'Nur Panoptes ansehen', i18n: 'shell.page_bildschirm', fern: true, stufe: 'c' }"))   // stufe: E4 (Modus Einfach)
         assertTrue(shell.contains("return !!(p.hidden || (p.fern && dstDisplay()));"))
         assertFalse(shell.contains("Bildschirm vom Handy"))
         assertTrue(lies("src/main/assets/web/shared/system-overview.js").contains("shell.seiteAus ? shell.seiteAus(p) : p.hidden"))
         // Alltagssprache (REGEL DAU, MenueEineQuelleTest: kein „Fernansicht“ im Menü): was man sieht
-        val erwartet = mapOf("de" to "Bildschirm im Auto", "en" to "Car screen", "fr" to "Écran de la voiture",
-            "it" to "Schermo dell'auto", "nl" to "Scherm in de auto")
+        val erwartet = mapOf("de" to "Nur Panoptes ansehen", "en" to "View Panoptes only", "fr" to "Voir seulement Panoptes",
+            "it" to "Vedi solo Panoptes", "nl" to "Alleen Panoptes bekijken")
         for ((l, v) in erwartet) {
             val j = org.json.JSONObject(lies("src/main/assets/web/i18n/$l.json"))
             assertEquals(l, v, j.getJSONObject("shell").getString("page_bildschirm"))

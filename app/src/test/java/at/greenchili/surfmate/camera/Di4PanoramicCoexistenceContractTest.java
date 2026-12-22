@@ -22,9 +22,6 @@ public class Di4PanoramicCoexistenceContractTest {
         String coordinator = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/camera/"
                         + "BydCameraCoordinator.java");
-        String user = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/camera/"
-                        + "BydCameraUser.java");
 
         assertOrdered(gpu,
                 "if (!USE_DILINK4_AVM_PATH && !USE_DILINK5_QCARCAM_PATH) {",
@@ -42,8 +39,6 @@ public class Di4PanoramicCoexistenceContractTest {
         assertFalse(gpu.contains("diLink4NativeSourceOnlyYield"));
         assertFalse(gpu.contains("DILINK4_NATIVE_HANDOFF_TIMEOUT_MS"));
         assertFalse(coordinator.contains("registerUser("));
-        assertFalse(user.contains("proactiveYield"));
-        assertFalse(user.contains("requestProactiveYield"));
     }
 
     @Test

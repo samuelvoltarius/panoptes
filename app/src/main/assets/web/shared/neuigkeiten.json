@@ -2477,6 +2477,45 @@
         "Voor de zekerheid schakelt Panoptes beide toch eens per 5 minuten in, zodat de geparkeerde auto bereikbaar blijft.",
         "Heb je wifi of mobiele data zelf uitgezet met een regel of toets, dan blijft dat zo."
       ]
+    },
+    {
+      "version": "0.1.43.49",
+      "versionCode": 133,
+      "de": [
+        "Meldungen aufgeräumt: „Verlauf“ zeigt nur noch den Verlauf. Die Ruhezeit stellst du an einer einzigen Stelle ein, unter „Was gemeldet wird“.",
+        "Klarere Namen im Menü: „Wallbox einrichten“, „Nur Panoptes ansehen“ und „Auto-Bildschirm am Handy“. Im Launcher hat „Mehr“ jetzt Zwischenüberschriften.",
+        "Das drehende 3D-Auto bleibt nach einer Minute ohne Berührung stehen.",
+        "Behoben: Einige interne Abfragen konnten endlos warten, sie brechen jetzt nach 15 Sekunden ab. Koordinaten stehen nicht mehr in den Protokollzeilen.",
+        "Viel alter, ungenutzter Code, Bilder und Texte sind weg. An deinen Einstellungen ändert sich nichts."
+      ],
+      "en": [
+        "Messages tidied up: “History” now shows only the history. You set the quiet hours in one single place, under “What gets reported”.",
+        "Clearer menu names: “Set up wallbox”, “View Panoptes only” and “Car screen on your phone”. In the launcher, “More” now has subheadings.",
+        "The rotating 3D car stops after a minute without a touch.",
+        "Fixed: some internal queries could wait forever; they now stop after 15 seconds. Coordinates no longer appear in the log lines.",
+        "A lot of old, unused code, images and texts are gone. Your settings stay as they are."
+      ],
+      "fr": [
+        "Messages rangés : « Historique » n’affiche plus que l’historique. Les heures calmes se règlent à un seul endroit, sous « Ce qui est signalé ».",
+        "Des noms plus clairs dans le menu : « Configurer la borne », « Voir seulement Panoptes » et « Écran de la voiture sur le téléphone ». Dans le launcher, « Plus » a maintenant des sous-titres.",
+        "La voiture 3D qui tourne s’arrête après une minute sans contact.",
+        "Corrigé : certaines requêtes internes pouvaient attendre sans fin, elles s’arrêtent maintenant après 15 secondes. Les coordonnées n’apparaissent plus dans les lignes du journal.",
+        "Beaucoup de code, d’images et de textes anciens et inutilisés ont été supprimés. Vos réglages ne changent pas."
+      ],
+      "it": [
+        "Messaggi in ordine: «Cronologia» mostra solo la cronologia. Le ore di silenzio si impostano in un unico posto, sotto «Cosa viene segnalato».",
+        "Nomi più chiari nel menu: «Configura la wallbox», «Vedi solo Panoptes» e «Schermo dell’auto sul telefono». Nel launcher «Altro» ha ora dei sottotitoli.",
+        "L’auto 3D che ruota si ferma dopo un minuto senza tocchi.",
+        "Corretto: alcune richieste interne potevano attendere all’infinito, ora si fermano dopo 15 secondi. Le coordinate non compaiono più nelle righe del registro.",
+        "Molto codice, immagini e testi vecchi e inutilizzati sono stati rimossi. Le tue impostazioni restano uguali."
+      ],
+      "nl": [
+        "Meldingen opgeruimd: ‘Geschiedenis’ toont alleen nog de geschiedenis. De stille uren stel je op één plek in, onder ‘Wat wordt gemeld’.",
+        "Duidelijkere namen in het menu: ‘Wallbox instellen’, ‘Alleen Panoptes bekijken’ en ‘Autoscherm op je telefoon’. In de launcher heeft ‘Meer’ nu tussenkopjes.",
+        "De draaiende 3D-auto stopt na een minuut zonder aanraking.",
+        "Opgelost: sommige interne opvragingen konden eindeloos wachten, ze stoppen nu na 15 seconden. Coördinaten staan niet meer in de logregels.",
+        "Veel oude, ongebruikte code, afbeeldingen en teksten zijn weg. Je instellingen blijven gelijk."
+      ]
     }
   ]
 }

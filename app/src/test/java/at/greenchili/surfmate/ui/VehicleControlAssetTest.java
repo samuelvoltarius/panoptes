@@ -632,6 +632,16 @@ public class VehicleControlAssetTest {
         assertTrue(script.contains("this.renderer.setPixelRatio(window.AndroidBridge"));
         assertTrue(script.contains("type: typeof WebAssembly === 'object' ? 'wasm' : 'js'"));
         assertTrue(script.contains("now - this._lastRenderFrame < 32"));
+        // 0.1.43.49 (F8): nach einer Minute ohne Berührung steht das Auto, das Bild kommt nur noch zweimal je Sekunde;
+        // eine laufende Bewegung und die Rundumsicht zeichnen weiter voll
+        int ruhe = script.indexOf("_bildAuslassen: function(jetzt)");
+        String regel = script.substring(ruhe, script.indexOf("_ruheHorcher: function()", ruhe));
+        assertTrue(script.contains("RUHE_NACH_MS: 60000") && script.contains("RUHE_ABSTAND_MS: 500"));
+        assertTrue(regel.contains("if (this._3dViewActive || jetzt - this._letzteRegung < this.RUHE_NACH_MS)"));
+        assertTrue(regel.contains("this.controls.autoRotate = false"));
+        assertTrue(regel.contains("gsap.globalTimeline.getChildren(true, true, true).length > 0) return false"));
+        assertTrue(script.indexOf("if (this._bildAuslassen(Date.now())) return;")
+                < script.indexOf("this.renderer.render(this.scene, this.camera)"));
     }
 
     @Test
@@ -648,7 +658,7 @@ public class VehicleControlAssetTest {
                 + count(html, "data-state=\"4\" disabled")
                 + count(html, "data-state=\"5\" disabled"));
         // Rundgang 08.12.2026: Karte „Noch kein Fahrzeugbild“ (U-7)
-        assertTrue(html.contains("vehicle-control.js?v=vclite45"));
+        assertTrue(html.contains("vehicle-control.js?v=vclite46"));
         assertTrue(script.contains("fetch('/api/vehicle/ac-charge-current-limit')"));
         assertTrue(script.contains("self.apiPost('/api/vehicle/ac-charge-current-limit'"));
         assertTrue(script.contains("startAcChargeCurrentSync: function()"));

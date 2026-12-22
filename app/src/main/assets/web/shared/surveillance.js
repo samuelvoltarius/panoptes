@@ -4688,41 +4688,6 @@ BYD.surveillance = {
         }
     },
 
-    downloadAndSetTheme: function(url, filename, btn) {
-        var origText = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<span data-i18n="surveillance.downloading">Downloading...</span>';
-
-        var self = this;
-        fetch(url)
-            .then(function(res) {
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.blob();
-            })
-            .then(function(blob) {
-                var file = new File([blob], filename, { type: blob.type || 'image/gif' });
-                self.uploadScreenDeterrentImage(file);
-                btn.innerHTML = '<span data-i18n="surveillance.applied">Applied!</span>';
-                setTimeout(function() {
-                    btn.innerHTML = origText;
-                    btn.disabled = false;
-                }, 2000);
-            })
-            .catch(function(err) {
-                console.error('[deterrent] theme download failed:', err);
-                btn.innerHTML = '<span data-i18n="surveillance.failed">Failed</span>';
-                setTimeout(function() {
-                    btn.innerHTML = origText;
-                    btn.disabled = false;
-                }, 2000);
-                if (BYD.utils && BYD.utils.toast) {
-                    var localized = BYD.i18n && BYD.i18n.t
-                        ? BYD.i18n.t('surveillance.theme_download_failed') : null;
-                    BYD.utils.toast(localized || 'Design konnte nicht geladen werden', 'error');
-                }
-            });
-    },
-
     testScreenDeterrent: function() {
         fetch('/api/surveillance/screen-deterrent/test', { method: 'POST' })
             .then(function(res) {

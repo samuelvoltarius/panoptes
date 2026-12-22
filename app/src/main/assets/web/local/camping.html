@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         /* Camping (0.1.16, CAMPING_PLAN.md). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator */
         .cp-kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -120,7 +120,7 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
     <script src="../shared/einstellungen.js?v=pn10"></script>
     <script>
@@ -137,7 +137,7 @@
             t: function (k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; },
             lang: function () { try { return BYD.i18n.getLang(); } catch (e) { return 'de'; } },
             toast: function (m, ok) { if (window.BYD && BYD.utils && BYD.utils.toast) BYD.utils.toast(m, ok ? 'success' : 'error'); },
-            esc: function (x) { var d = document.createElement('div'); d.textContent = x == null ? '' : String(x); return d.innerHTML; },
+            esc: function (x) { return BYD.core._esc(x); },
             da: function (x) { return x !== null && x !== undefined && !(typeof x === 'number' && isNaN(x)); },
             zahl: function (x, n) {
                 if (!this.da(x)) return null;

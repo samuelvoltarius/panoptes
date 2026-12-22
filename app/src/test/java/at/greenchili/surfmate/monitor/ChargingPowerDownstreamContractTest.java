@@ -132,15 +132,6 @@ public class ChargingPowerDownstreamContractTest {
                 "o.put(\"energyEstimated\", liveEnergy.estimated)"));
         assertTrue(database.contains(
                 "out.put(\"energyEstimated\""));
-
-        String insight = read(
-                "app/src/main/java/at/greenchili/surfmate/ui/dashboard/DashboardInsight.kt");
-        assertTrue(insight.contains(
-                "json.optBoolean(\"energyIncomplete\", false)"));
-        assertTrue(insight.contains(
-                "json.has(\"energyEstimated\")"));
-        assertTrue(insight.contains(
-                "(if (energyApproximate) \"~\" else \"\")"));
     }
 
     @Test

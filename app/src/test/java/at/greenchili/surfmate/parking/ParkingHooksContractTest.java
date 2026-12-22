@@ -155,7 +155,6 @@ public class ParkingHooksContractTest {
             assertTrue(web.getJSONObject("nav").has("parking"));
             assertTrue(web.getJSONObject("parking").has("settings_enabled"));
             assertTrue(web.getJSONObject("telegram").has("parking_messages"));
-            assertTrue(web.getJSONObject("dashboard").has("cmd_parking"));
         }
     }
 

@@ -131,6 +131,17 @@ public class UpdateHinweisTest {
         assertEquals(1, gezeigt.size());
     }
 
+    /** 0.1.43.49 (01 Nr. 11): Sekundentakt nur, solange die Karte steht; ohne Update 30 s. */
+    @Test
+    public void taktSchlaeftOhneUpdate() {
+        assertEquals(30_000L, d.hinweisPauseMs());
+        gefunden();
+        assertEquals(5_000L, d.hinweisPauseMs());
+        stehen(UpdateHinweis.RUHE_MS + 6000);
+        assertEquals(1, gezeigt.size());
+        assertEquals(1_000L, d.hinweisPauseMs());
+    }
+
     @Test
     public void nieBeiFahrtOderUnklarerLage() {
         assertFalse(UpdateHinweis.ruhig(false, "not_park", 0, false));      // R, D, N

@@ -6,11 +6,6 @@
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Shape Appearances — referenced by Widget.SurfMate.M3.* in themes_surfmate.xml. -->
-    <style name="ShapeAppearance.SurfMate.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
-        <item name="cornerSize">8dp</item>
-    </style>
-
     <style name="ShapeAppearance.SurfMate.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
         <item name="cornerSize">16dp</item>
     </style>

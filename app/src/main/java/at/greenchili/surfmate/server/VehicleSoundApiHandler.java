@@ -14,7 +14,7 @@ import java.io.OutputStream;
  * <p>Authentication, the external-device allowlist and the handy-web guard run in
  * {@link HttpServer} before this handler is reached. Only the three exact routes below
  * are accepted here. Diagnostic AVAS, microphone, spoofing and introspection endpoints
- * deliberately remain outside production routing in {@link AudioTestApiHandler}.</p>
+ * deliberately do not exist here.</p>
  *
  * <p>Starting a tone/simulator or changing its preset requires a positive, current
  * Park signal. Stopping a tone and switching the simulator off remain available as

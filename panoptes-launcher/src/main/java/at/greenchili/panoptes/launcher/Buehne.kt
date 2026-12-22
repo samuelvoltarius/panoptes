@@ -29,7 +29,6 @@ object Buehne {
     val SZENEN = listOf("motiv-15", "motiv-19", "motiv-16", "motiv-17", "motiv-18", "motiv-20")
     /** Ab Werk: dunkles Studio mit Lichtring. */
     const val STANDARD_SZENE = "motiv-15"
-    fun istSzene(w: String?) = w in SZENEN
 
     // ---------- Schnellknöpfe ----------
 

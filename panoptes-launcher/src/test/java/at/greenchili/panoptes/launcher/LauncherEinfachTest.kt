@@ -101,6 +101,19 @@ class LauncherEinfachTest {
         assertFalse(a.contains("set-home-activity") || a.contains("startbildschirm(true"))
     }
 
+    /** 0.1.43.49 (M6): „Mehr“ hat Zwischenüberschriften; keine Zeile ging beim Ordnen verloren (35 wie vorher, mit „Zurück“). */
+    @Test
+    fun mehrIstNachBereichenGeordnet() {
+        val e = block("internal fun MainActivity.einstellungen(erweitert: Boolean = false)", "internal fun MainActivity.groesseName(")
+        val mehr = e.substring(e.indexOf("} else {"))
+        val gruppen = listOf("grp_aussehen", "grp_startseite", "grp_musik", "grp_auto", "grp_zusatz", "grp_sichern")
+        val pos = gruppen.map { mehr.indexOf("gruppe(R.string.$it)") }
+        assertTrue("Reihenfolge $pos", pos.all { it >= 0 } && pos == pos.sorted())
+        assertEquals(35, Regex("\\bzeile\\(").findAll(mehr).count())
+        assertEquals("vor der ersten Überschrift nur „Zurück“", 1, Regex("\\bzeile\\(").findAll(mehr.substring(0, pos.first())).count())
+        for (d in sprachen) for (g in gruppen) assertTrue("$d $g", lies("src/main/res/$d/strings.xml").contains("name=\"$g\">"))
+    }
+
     @Test
     fun einstellungenObenFuenfZeilen() {
         assertEquals(5, Einstellungen.OBEN.size)

@@ -55,6 +55,7 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL or Gravity.START
             (getChildAt(1) as? TextView)?.apply { setPadding(ui.dp(14), 0, 0, 0); textSize = 16f * ui.bedien; gravity = Gravity.START or Gravity.CENTER_VERTICAL }
         }, ui.lp(-1, ui.bd(64), oben = 8))
+        fun gruppe(text: Int) = liste.addView(ui.titel(getString(text)), ui.lp(-1, oben = 20))
         fun schalter(text: Int, an: Boolean) = getString(text) + ": " + getString(if (an) R.string.an else R.string.aus)
         // 0.1.38.14 (P4, Zielgruppe 50+): oben nur, was man im Alltag braucht; Seltenes unter „Mehr“ (nichts fällt weg)
         // E5 (13.11.): oben genau die 5 Zeilen aus Einstellungen.OBEN, in dieser Reihenfolge, dann „Mehr“
@@ -73,15 +74,11 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
             zeile(R.drawable.ic_pn_settings, getString(R.string.erweitert)) { einstellungen(erweitert = true) }
         } else {
             zeile(R.drawable.ic_pn_close, getString(R.string.zurueck)) { einstellungen() }
-            // E5: aus der oberen Liste hierher: Startseiten bearbeiten, Layout-Vorlage, Klima im Dock, 3D-Fahrzeug
-            zeile(R.drawable.ic_pn_edit, getString(R.string.bearbeiten)) { if (darfBedienen()) { bearbeiten = true; baueAlles() } }
-            zeile(R.drawable.ic_pn_apps, getString(R.string.datei_qr_titel)) { if (darfBedienen()) DateiQrFenster(this, ui).zeigen() }   // 0.1.43.4 F7: Datei per QR
-            zeile(R.drawable.ic_pn_apps, getString(R.string.vorlage)) { if (darfBedienen()) vorlageWaehlen() }
-            zeile(R.drawable.ic_pn_thermo, schalter(R.string.zeige_klima, layout.zeigeKlima)) { if (darfBedienen()) { aendern(layout.copy(zeigeKlima = !layout.zeigeKlima)); baueAlles(); einstellungen(erweitert = true) } }
-            zeile(R.drawable.ic_pn_car, schalter(R.string.zeige_3d, layout.zeige3d)) { if (darfBedienen()) { aendern(layout.copy(zeige3d = !layout.zeige3d)); baueAlles(); einstellungen(erweitert = true) } }
-            // 0.1.40 (L2) „Selbst gestalten“: alles hier unter „Erweitert“, oben bleibt es einfach
+            // 0.1.43.49 (M6): dieselben Zeilen, nach Bereichen mit Zwischenüberschrift geordnet
             // 0.1.40 (E2E M2): Beim Hintergrund „Cockpit“ gilt immer das dunkle Cockpit-Design → gesperrt mit Hinweis statt wirkungslos
             val cockpit = layout.hintergrund == "cockpit"
+            gruppe(R.string.grp_aussehen)
+            // 0.1.40 (L2) „Selbst gestalten“: alles hier unter „Erweitert“, oben bleibt es einfach
             zeile(R.drawable.ic_pn_star, getString(R.string.design) + ": " + (if (cockpit) getString(R.string.design_cockpit) else designName(layout.design))) {
                 if (cockpit) zeigeHinweis(getString(R.string.design_cockpit_hinweis)) else if (darfBedienen()) designWaehlen() }
             zeile(R.drawable.ic_pn_star, getString(R.string.akzent) + ": " + (if (cockpit) getString(R.string.design_cockpit) else akzentName(layout.akzent))) {
@@ -90,39 +87,50 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
             zeile(R.drawable.ic_pn_star, if (cockpit) getString(R.string.tagnacht) + ": " + getString(R.string.design_cockpit) else schalter(R.string.tagnacht, TagNacht.an(this))) {
                 if (cockpit) zeigeHinweis(getString(R.string.design_cockpit_hinweis)) else if (darfBedienen()) tagNachtUmschalten() }
             zeile(R.drawable.ic_pn_map, getString(R.string.bild_waehlen)) { if (darfBedienen()) bildWaehlen() }
-            // 0.1.43.3 (Rang 7): Assistent-Knopf (erscheint nur, wenn Sprachbefehle in Panoptes an sind) und Hilfe
-            zeile(R.drawable.ic_pn_mikro, schalter(R.string.sh_knopf_zeigen, Sprache.knopfSchalter(this))) {
-                Sprache.knopfSetzen(this, !Sprache.knopfSchalter(this)); baueAlles(); sprachKnopf.aktualisieren(); einstellungen(erweitert = true) }
-            zeile(R.drawable.ic_pn_mikro, getString(R.string.sh_titel)) { SprachHilfeActivity.starten(this) }
             if (layout.hintergrund == "eigen")
                 zeile(R.drawable.ic_pn_map, getString(R.string.abdunkelung) + ": " + schleierName(Schleier.wahl(this))) { if (darfBedienen()) schleierWaehlen() }
             zeile(R.drawable.ic_pn_apps, getString(R.string.abstand) + ": " + abstandName(layout.abstand)) { if (darfBedienen()) abstandWaehlen() }
+            // 0.1.43.3 (A8): „Weniger Bewegung“ (ab Werk aus) schaltet alle Übergänge ab
+            zeile(R.drawable.ic_pn_star, schalter(R.string.weniger_bewegung, Bewegung.weniger(this))) {
+                Bewegung.setzen(this, !Bewegung.weniger(this)); einstellungen(erweitert = true); zeigeHinweis(getString(R.string.weniger_bewegung_hinweis)) }
+            zeile(R.drawable.ic_pn_clock, getString(R.string.stand_uhr) + ": " + standUhrName(StandUhr.minuten(this))) { standUhrWaehlen() }
+            gruppe(R.string.grp_startseite)
+            // E5: aus der oberen Liste hierher: Startseiten bearbeiten, Layout-Vorlage, Klima im Dock, 3D-Fahrzeug
+            zeile(R.drawable.ic_pn_edit, getString(R.string.bearbeiten)) { if (darfBedienen()) { bearbeiten = true; baueAlles() } }
+            zeile(R.drawable.ic_pn_apps, getString(R.string.vorlage)) { if (darfBedienen()) vorlageWaehlen() }
+            zeile(R.drawable.ic_pn_thermo, schalter(R.string.zeige_klima, layout.zeigeKlima)) { if (darfBedienen()) { aendern(layout.copy(zeigeKlima = !layout.zeigeKlima)); baueAlles(); einstellungen(erweitert = true) } }
+            zeile(R.drawable.ic_pn_status, schalter(R.string.zeige_status, layout.zeigeStatus)) { if (darfBedienen()) { aendern(layout.copy(zeigeStatus = !layout.zeigeStatus)); baueAlles(); einstellungen(erweitert = true) } }
+            zeile(R.drawable.ic_pn_apps, schalter(R.string.zeige_reiter, layout.zeigeReiter)) { if (darfBedienen()) { aendern(layout.copy(zeigeReiter = !layout.zeigeReiter)); baueAlles(); einstellungen(erweitert = true) } }
+            zeile(R.drawable.ic_pn_apps, schalter(R.string.neben_alle, layout.nebeneinander)) { if (darfBedienen()) { aendern(layout.copy(nebeneinander = !layout.nebeneinander)); baueAlles(); einstellungen(erweitert = true) } }
             zeile(R.drawable.ic_pn_nav, getString(R.string.spalte_titel)) { if (darfBedienen()) spalteWaehlen() }
             // 0.1.44 (P1): dritter Bereich im Split, Startseite je Zustand automatisch
             zeile(R.drawable.ic_pn_apps, getString(R.string.p1_split_titel) + ": " + (layout.splitDritte?.let { kachelName(it) } ?: getString(R.string.aus))) { if (darfBedienen()) splitDritteWaehlen() }
             zeile(R.drawable.ic_pn_car, schalter(R.string.p1_zustand_auto, zustandAuto())) { zustandAutoUmschalten() }
-            zeile(R.drawable.ic_pn_status, schalter(R.string.zeige_status, layout.zeigeStatus)) { if (darfBedienen()) { aendern(layout.copy(zeigeStatus = !layout.zeigeStatus)); baueAlles(); einstellungen(erweitert = true) } }
-            zeile(R.drawable.ic_pn_apps, schalter(R.string.zeige_reiter, layout.zeigeReiter)) { if (darfBedienen()) { aendern(layout.copy(zeigeReiter = !layout.zeigeReiter)); baueAlles(); einstellungen(erweitert = true) } }
-            zeile(R.drawable.ic_pn_apps, schalter(R.string.neben_alle, layout.nebeneinander)) { if (darfBedienen()) { aendern(layout.copy(nebeneinander = !layout.nebeneinander)); baueAlles(); einstellungen(erweitert = true) } }
+            // 0.1.44 (P4): Fahrerprofile (ab Werk eines), Sitzposition nur gelesen
+            zeile(R.drawable.ic_pn_auto_seite, getString(R.string.profil_titel) + ": " + profilKachel.name(Fahrerprofile.stand(this).aktiv)) { profilDialog() }
+            gruppe(R.string.grp_musik)
+            zeile(R.drawable.ic_pn_music, schalter(R.string.medien_zugriff, MedienQuelle.zugriffErlaubt(this))) { zugriffErklaeren() }
+            zeile(R.drawable.ic_pn_play, schalter(R.string.musik_weiterspielen, MusikStart.an(this))) { MusikStart.umschalten(this); einstellungen(erweitert = true) }
+            // 0.1.43.3 (Rang 7): Assistent-Knopf (erscheint nur, wenn Sprachbefehle in Panoptes an sind) und Hilfe
+            zeile(R.drawable.ic_pn_mikro, schalter(R.string.sh_knopf_zeigen, Sprache.knopfSchalter(this))) {
+                Sprache.knopfSetzen(this, !Sprache.knopfSchalter(this)); baueAlles(); sprachKnopf.aktualisieren(); einstellungen(erweitert = true) }
+            zeile(R.drawable.ic_pn_mikro, getString(R.string.sh_titel)) { SprachHilfeActivity.starten(this) }
+            gruppe(R.string.grp_auto)
+            zeile(R.drawable.ic_pn_car, schalter(R.string.zeige_3d, layout.zeige3d)) { if (darfBedienen()) { aendern(layout.copy(zeige3d = !layout.zeige3d)); baueAlles(); einstellungen(erweitert = true) } }
+            // 0.1.44 (D1): Grundform der eigenen Fahrzeug-Ansicht (Automatisch = aus dem Modell)
+            zeile(R.drawable.ic_pn_car, getString(R.string.fahrzeug_form) + ": " + formName(FahrzeugStart.formWahl(this))) { formWaehlen() }
             // 0.1.41 (LC): Kombi-Knopf und Seitenblick (KombiSeitenblick.kt), beide ab Werk aus
             zeile(R.drawable.ic_pn_nav, schalter(R.string.kombi_einstellung, kombiKnopfAn())) { if (darfBedienen()) kombiEinstellung() }
             zeile(R.drawable.ic_pn_camera, getString(R.string.seitenblick_titel)) { if (darfBedienen()) seitenblickFragen() }
-            zeile(R.drawable.ic_pn_music, schalter(R.string.medien_zugriff, MedienQuelle.zugriffErlaubt(this))) { zugriffErklaeren() }
-            zeile(R.drawable.ic_pn_play, schalter(R.string.musik_weiterspielen, MusikStart.an(this))) { MusikStart.umschalten(this); einstellungen(erweitert = true) }
-            // 0.1.43.3 (A8): „Weniger Bewegung“ (ab Werk aus) schaltet alle Übergänge ab
-            zeile(R.drawable.ic_pn_star, schalter(R.string.weniger_bewegung, Bewegung.weniger(this))) {
-                Bewegung.setzen(this, !Bewegung.weniger(this)); einstellungen(erweitert = true); zeigeHinweis(getString(R.string.weniger_bewegung_hinweis)) }
-            // 0.1.44 (P4): Fahrerprofile (ab Werk eines), Sitzposition nur gelesen
-            zeile(R.drawable.ic_pn_auto_seite, getString(R.string.profil_titel) + ": " + profilKachel.name(Fahrerprofile.stand(this).aktiv)) { profilDialog() }
+            gruppe(R.string.grp_zusatz)
             // 0.1.42 (L48): Selbststeuerung und Stand-Uhr, ab Werk aus
             zeile(R.drawable.ic_pn_auto_seite, getString(R.string.selbst_titel) + ": " + getString(if (Selbststeuerung.wahl(this).irgendeine) R.string.an else R.string.aus)) { selbstWaehlen() }
-            zeile(R.drawable.ic_pn_clock, getString(R.string.stand_uhr) + ": " + standUhrName(StandUhr.minuten(this))) { standUhrWaehlen() }
-            // 0.1.44 (D1): Grundform der eigenen Fahrzeug-Ansicht (Automatisch = aus dem Modell)
-            zeile(R.drawable.ic_pn_car, getString(R.string.fahrzeug_form) + ": " + formName(FahrzeugStart.formWahl(this))) { formWaehlen() }
             // 0.1.41 (LO): Leiste über allen Apps (Haus, Lautstärke), Standard aus
             zeile(R.drawable.ic_pn_home, getString(R.string.schnell_titel) + ": " + schnellName(Schnellleiste.wahl(this))) { if (darfBedienen()) schnellleisteWaehlen() }
             // 0.1.44 (P1): Bedienungshilfe für Zurück / Letzte App – nur die Android-Seite öffnen, einschalten tut der Nutzer
             zeile(R.drawable.ic_pn_zurueck, schalter(R.string.hilfe_einstellung, PanoptesBedienhilfe.aktiv != null)) { bedienhilfeErklaeren() }
+            zeile(R.drawable.ic_pn_apps, getString(R.string.datei_qr_titel)) { if (darfBedienen()) DateiQrFenster(this, ui).zeigen() }   // 0.1.43.4 F7: Datei per QR
+            gruppe(R.string.grp_sichern)
             zeile(R.drawable.ic_pn_route, getString(R.string.exportieren)) { exportieren() }
             zeile(R.drawable.ic_pn_plus, getString(R.string.importieren)) { if (darfBedienen()) importieren() }
             zeile(R.drawable.ic_pn_close, getString(R.string.zuruecksetzen)) { if (darfBedienen()) zuruecksetzenFragen() }

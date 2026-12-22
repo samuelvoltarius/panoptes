@@ -626,7 +626,7 @@
 .zone-field { display: flex; flex-direction: column; margin-right: 8px; margin-bottom: 6px; }
 .zone-field > span { font-size: 14px; opacity: 0.75; margin-bottom: 2px; }
 .zone-field > .input { min-width: 120px; }
-.zone-error { flex-basis: 100%; color: #ff6b6b; font-size: 14px; min-height: 14px; }
+.zone-error { flex-basis: 100%; color: var(--error); font-size: 14px; min-height: 14px; }
 .zone-picker .field-help { margin-top: 4px; }
 
 /* Per-attribute selectors of a chosen signal (side / area / seat / units …), used by both

@@ -122,7 +122,7 @@
                 karte.appendChild(el('p', null, t('ts_fehlt')));
             } else if (d.an === true && d.adresse) {
                 karte.appendChild(el('p', null, t('ts_an_text')));
-                var url = String(d.adresse).replace(/\/+$/, '') + '/notifications.html';
+                var url = String(d.adresse).replace(/\/+$/, '') + '/notifications.html#push';
                 karte.appendChild(el('p', 'adr', url));
                 var a = el('a', 'pn-ts-btn haupt', t('ts_oeffnen'));
                 a.href = url; a.target = '_blank'; a.rel = 'noopener';

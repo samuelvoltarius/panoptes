@@ -10,7 +10,7 @@
     var zuletzt = null, laeuft = false;
 
     function t(key, fallback, vars) { return window.PanoptesShell ? PanoptesShell.tr(key, fallback, vars) : fallback; }
-    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function esc(s) { return BYD.core._esc(s); }
     function uhr(iso) {
         try {
             var d = new Date(iso);

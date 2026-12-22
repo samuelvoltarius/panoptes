@@ -44,25 +44,6 @@ public class NoDataConventionAssetTest {
         }
     }
 
-    @Test
-    public void nativeValueSlotsUseTheEmDash() throws IOException {
-        String strings = readRepositoryFile("app/src/main/res/values/strings.xml");
-        for (String name : new String[]{
-                "dashboard_metric_value_pending",
-                "recording_preview_not_available"}) {
-            assertTrue(name, strings.contains(
-                    "<string name=\"" + name + "\">\u2014</string>"));
-        }
-        // The recordings header is a progress placeholder while the first
-        // count is still being loaded, not a settled missing value.
-        assertTrue(strings.contains(
-                "<string name=\"recordings_summary_pending\">…</string>"));
-
-        // 0.1.39 A1: fragment_dashboard (alte Oberfläche) ist gelöscht
-
-        // 0.1.39 A1: RecordingsFragment (alte Aufnahmen-Liste) ist gelöscht – die Web-Liste events.html gilt
-    }
-
     /**
      * M3 draws a stop dot at the end of a determinate track. The theme kills it once so no layout
      * has to remember, and no layout may opt back in.

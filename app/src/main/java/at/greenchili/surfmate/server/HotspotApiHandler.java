@@ -82,21 +82,10 @@ public class HotspotApiHandler {
             // Hidden API access varies by firmware; use the native binary below.
         }
 
-        java.lang.Process p = null;
         try {
-            p = new ProcessBuilder("/system/bin/getprop", name)
-                    .redirectErrorStream(true)
-                    .start();
-            java.io.BufferedReader r = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(p.getInputStream()));
-            String line = r.readLine();
-            r.close();
-            p.waitFor();
-            return line == null ? "" : line.trim();
+            return at.greenchili.surfmate.util.ShellFrist.lauf("/system/bin/getprop", name).text.trim();
         } catch (Throwable t) {
             return "";
-        } finally {
-            if (p != null) p.destroy();
         }
     }
 

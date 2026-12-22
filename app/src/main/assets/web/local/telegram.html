@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         .tg-page .main-content { padding: 0; }
         .tw { padding: 0 28px 60px; max-width: 1100px; box-sizing: border-box; }
@@ -188,23 +188,11 @@
                 <p class="note" data-i18n="tgp.kat_hinweis">Jede Kategorie einzeln ein oder aus. Ausgeschaltete Meldungen stehen trotzdem im Verlauf, nur die Nachricht entfällt.</p>
             </article>
 
-            <!-- ============ Ruhezeiten ============ -->
+            <!-- ============ Ruhezeit: eingestellt wird sie nur unter „Was gemeldet wird“ (0.1.43.49) ============ -->
             <article class="gc" id="quietCard">
                 <h2 data-i18n="tgp.quiet_title">Ruhezeit</h2>
                 <p class="lead" data-i18n="tgp.quiet_lead">Nachts nur das Wichtige: In der Ruhezeit kommen nur Alarme – jemand ganz nah am Auto, Abschreckung, Ladefehler, schwache Starterbatterie und wenn der Wächter von selbst ausgeht.</p>
-                <div class="row first">
-                    <div class="txt"><b data-i18n="tgp.quiet_on">Ruhezeit einschalten</b></div>
-                    <label class="sw"><input type="checkbox" id="qOn"><i></i></label>
-                </div>
-                <div class="row">
-                    <div class="txt"><b data-i18n="tgp.quiet_from_to">Von – bis</b>
-                        <small data-i18n="tgp.quiet_hint">Uhrzeit des Autos. Geht auch über Mitternacht.</small></div>
-                    <div class="times"><input type="time" id="qFrom" value="22:00"><span class="note">–</span>&nbsp;<input type="time" id="qTo" value="07:00"></div>
-                </div>
-                <div class="actions">
-                    <button class="gbtn lime" type="button" id="qSave" data-i18n="tgp.save">Speichern</button>
-                    <span class="note" id="qMsg"></span>
-                </div>
+                <a class="gbtn" href="meldungen.html#ruhe" data-i18n="tgp.quiet_link">Ruhezeit einstellen</a>
             </article>
 
             <!-- ============ Fernbefehle ============ -->
@@ -252,7 +240,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn7"></script>
+<script src="../shared/core.js?v=pn8"></script>
 <script>
 // ES5 (Chrome 58 / Android 7.1 am Autoschirm).
 (function () {
@@ -477,12 +465,6 @@
         });
         var rem = s.remote || {};
         REMOTE.forEach(function (x) { var el = $('r_' + x[0]); if (el) el.checked = !!rem[x[0]]; });
-        // Ruhezeit
-        var q = s.quietHours || {};
-        $('qOn').checked = !!q.enabled;
-        $('qFrom').value = q.from || '22:00';
-        $('qTo').value = q.to || '07:00';
-        $('qFrom').disabled = $('qTo').disabled = !q.enabled;
         // Sprache, Betrieb
         var lang = s.language || 'de';
         $('langName').textContent = LANGS[lang] || LANGS[lang.split('-')[0]] || lang;
@@ -491,7 +473,7 @@
         $('reachBox').hidden = !(step === 3 && !s.autoStartAccOff && !s.daemonAlwaysOn);
         // Ohne Kopplung gibt es noch nichts einzustellen.
         var dim = step !== 3;
-        ['alertsCard', 'quietCard', 'remoteCard'].forEach(function (id) { $(id).style.opacity = dim ? '.6' : ''; });
+        ['alertsCard', 'remoteCard'].forEach(function (id) { $(id).style.opacity = dim ? '.6' : ''; });
     }
 
     function load() {
@@ -616,17 +598,6 @@
           .then(function () { $('testBtn').disabled = false; });
     }
 
-    // ---------------- Ruhezeit
-    function saveQuiet() {
-        $('qSave').disabled = true;
-        post('/api/telegram/preferences', { quietHours: { enabled: $('qOn').checked, from: $('qFrom').value, to: $('qTo').value } })
-            .then(function (d) {
-                msg('qMsg', d && d.success ? t('tgp.saved', 'Gespeichert') : t('tgp.save_fail', 'Konnte nicht speichern'), d && d.success ? 'ok' : 'err');
-                load();
-            }).catch(function () { msg('qMsg', t('tgp.save_fail', 'Konnte nicht speichern'), 'err'); })
-            .then(function () { $('qSave').disabled = false; });
-    }
-
     // Texte mit Links/Code: core.js übersetzt nur reinen Text. Die Werte kommen
     // aus unserem eigenen Katalog (web/i18n), nie aus Nutzereingaben.
     function hydrateHtml() {
@@ -651,8 +622,6 @@
         };
         $('pairStart').onclick = startPairing;
         $('testBtn').onclick = sendTest;
-        $('qOn').onchange = function () { $('qFrom').disabled = $('qTo').disabled = !this.checked; };
-        $('qSave').onclick = saveQuiet;
         $('autoStart').onchange = function () { savePref({ autoStartAccOff: this.checked }, this); };
         // 0.1.38.8 Ein-Tipp-Schalter im Schritt „Fertig“ (derselbe Schalter wie unten)
         $('reachOn').onclick = function () {

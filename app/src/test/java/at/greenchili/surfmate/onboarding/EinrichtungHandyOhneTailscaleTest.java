@@ -63,7 +63,7 @@ public class EinrichtungHandyOhneTailscaleTest {
         assertTrue("PC nicht versprochen (Brücke nur über die App)", zeile(de, "einr_extra_handy_titel").endsWith(">Handy koppeln"));   // Glossar 08.12.2026: „koppeln“
         String handy = zeile(de, "einr_handy_zustimmung");
         // REGEL DAU (28.10.): keine Fachwörter außerhalb von „Für Fortgeschrittene“
-        for (String k : new String[]{"einr_extra_handy_titel", "einr_handy_kurz", "einr_extra_telegram_text", "einr_handy_qr_knopf"}) {
+        for (String k : new String[]{"einr_extra_handy_titel", "einr_extra_telegram_text"}) {
             String z = zeile(de, k);
             for (String fach : new String[]{"Tailscale", "Brücke", "Noise", "Tailnet", "VPN", "IP-Adresse"}) {
                 assertFalse(k + " ohne „" + fach + "“", z.contains(fach));
@@ -74,7 +74,7 @@ public class EinrichtungHandyOhneTailscaleTest {
         assertTrue(zeile(de, "einr_extra_fernzugang_text").contains("Fernwartung (adb)"));
         for (String l : new String[]{"", "-fr", "-it", "-nl"}) {
             String x = at.greenchili.surfmate.server.WebHandyGuardTest.quelle("res/values" + l + "/strings_einrichtung.xml");
-            for (String k : new String[]{"einr_fortgeschritten", "einr_extra_handy_titel", "einr_handy_kurz", "einr_handy_qr_knopf"}) {
+            for (String k : new String[]{"einr_fortgeschritten", "einr_extra_handy_titel"}) {
                 assertTrue(l + " " + k, x.contains("name=\"" + k + "\""));
             }
         }

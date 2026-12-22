@@ -128,6 +128,27 @@ public class FarbenGemeinsamTest {
         assertEquals("#FFFFFF", hell.get("md_sys_color_on_primary_light"));
     }
 
+    /**
+     * 0.1.43.49: Die alten Töne (Teal der Einrichtung, Handy-Türkis und -Signalfarben) kommen nirgends zurück. Ausgenommen
+     * sind die Tacho-Vorlagen: dort sind es wählbare Entwurfsfarben, die in gespeicherten Tachos stehen.
+     */
+    @Test
+    public void alteToeneKommenNichtZurueck() throws Exception {
+        Pattern alt = Pattern.compile("(?i)007A62|5DDBB6|35D0E6|FFB454|5EE3A1|FF6B6B|53, ?208, ?230");
+        for (String ordner : new String[] {"app/src/main/assets/web/local", "app/src/main/assets/web/shared",
+                "app/src/main/res/values", "app/src/main/res/values-night"}) {
+            File[] dateien = new File(wurzel(), ordner).listFiles();
+            assertNotNull(ordner, dateien);
+            for (File f : dateien) {
+                String n = f.getName();
+                if (!f.isFile() || n.startsWith("tacho-") || !n.matches(".*\\.(html|css|js|xml)")) continue;
+                String text = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).replaceAll("(?s)/\\*.*?\\*/", "");
+                Matcher m = alt.matcher(text);
+                assertTrue(ordner + "/" + n + ": " + (text.length() > 0 && m.find() ? m.group() : ""), !alt.matcher(text).find());
+            }
+        }
+    }
+
     private static double kanal(int c) {
         double s = c / 255.0;
         return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-i18n="nav.system">Alle Einstellungen</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/theme.js?v=16"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         .sys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .sys-stat { background: var(--bg-elevated); border-radius: 8px; padding: 10px 12px; min-width: 0; }
@@ -514,7 +514,7 @@
                         </div>
                         <div class="sys-note" id="planerAwStand" style="display:none;margin-top:8px;"></div>
                         <!-- 0.1.43.41: Fehler beim Bestätigen bleibt sichtbar stehen (nicht nur als kurzer Hinweis) -->
-                        <div class="sys-note" id="planerFehler" role="alert" style="display:none;margin-top:8px;font-weight:600;color:var(--error, #ff6b6b);"></div>
+                        <div class="sys-note" id="planerFehler" role="alert" style="display:none;margin-top:8px;font-weight:600;color:var(--error, #FF8A6B);"></div>
                         <!-- 0.1.43.41 Versandstatus: was zuletzt ans Planer-Konto ging (Zeit, Antwort, Feldnamen) -->
                         <div class="sys-note" id="planerVersand" style="display:none;margin-top:8px;font-size:12px;opacity:.8;"></div>
                         <div class="sys-actions">
@@ -763,12 +763,12 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/system.js?v=7"></script>
     <script src="../shared/system-overview.js?v=15"></script>
     <script src="../shared/zugangscode.js?v=1"></script>
     <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
-    <script src="../shared/alles-verbinden.js?v=1"></script>
+    <script src="../shared/alles-verbinden.js?v=2"></script>
     <script src="../shared/einstellungen.js?v=pn10"></script>
     <script src="../shared/home-layout.js?v=2"></script>
     <script src="../shared/app-updates.js?v=10"></script>
@@ -1185,7 +1185,7 @@
         var Kopplung = {
             timer: null,
             t: function (k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; },
-            esc: function (x) { var d = document.createElement('div'); d.textContent = x == null ? '' : String(x); return d.innerHTML; },
+            esc: function (x) { return BYD.core._esc(x); },
             datum: function (ms) {
                 if (!ms) return '–';
                 try { return new Date(ms).toLocaleString(BYD.i18n.getLang(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }

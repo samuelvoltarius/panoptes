@@ -91,8 +91,6 @@ class LauncherEigenstaendigTest {
             }
         }.apply { isDaemon = true; start() }
         try {
-            var frei = 0
-            KernVerbindung.beimFreischalten { frei++ }
             // erst ohne Kern: Platzhalter
             repeat(KernVerbindung.SCHNELL_VERSUCHE) { KernVerbindung.melde(false, it * 3_000L) }
             assertTrue(KernVerbindung.ohnePanoptes())
@@ -104,7 +102,6 @@ class LauncherEigenstaendigTest {
             KernVerbindung.melde(ok, t)
             assertTrue(KernVerbindung.verfuegbar())
             assertFalse(KernVerbindung.ohnePanoptes())
-            assertEquals("Freischalten von selbst", 1, frei)
             assertFalse(KernVerbindung.platzhalter(Kachel.FAHRZEUG))
             // mit Kern: jede Abfrage darf fragen
             assertTrue(KernVerbindung.sollPruefen(t + 3_000) { error("kein PackageManager nötig") })

@@ -19,7 +19,7 @@
     };
 
     function t(k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; }
-    function esc(x) { var d = document.createElement('div'); d.textContent = x == null ? '' : String(x); return d.innerHTML; }
+    function esc(x) { return BYD.core._esc(x); }
     function el(id) { return document.getElementById(id); }
     function json(r) { return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; }); }
 

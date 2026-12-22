@@ -102,10 +102,7 @@ const SeatPositions = {
     },
 
     esc(v) {
-        if (window.BYD && BYD.core && BYD.core._esc) return BYD.core._esc(String(v));
-        const d = document.createElement('div');
-        d.textContent = String(v);
-        return d.innerHTML;
+        return BYD.core._esc(String(v));
     },
 
     syncPolling() {

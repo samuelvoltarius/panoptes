@@ -75,7 +75,7 @@
     --bg-glass: rgba(247, 250, 247, 0.88);
     --bg-glass-dicht: rgba(247, 250, 247, 0.97);
 
-    --chart-line-1: #007A62;
+    --chart-line-1: #3F7A00;
     --chart-line-2: #00658F;
     --chart-warning: #B45309;
     --chart-soh: #7C3AED;
@@ -148,16 +148,13 @@ textarea:focus,
 
 /* Shared asynchronous-state primitives. Page-specific rules may refine
    layout, but color, typography, and spacing stay consistent. */
-.empty-state,
-.loading-state,
-.error-state {
+.empty-state {
     padding: var(--card-pad);
     text-align: center;
     color: var(--on-surface-variant);
 }
 
-.empty-icon,
-.error-state .state-icon {
+.empty-icon {
     width: 40px;
     height: 40px;
     margin: 0 auto 12px;
@@ -181,14 +178,6 @@ textarea:focus,
     font-size: 14px;
 }
 
-.error-state {
-    color: var(--status-danger);
-    background: var(--status-danger-container);
-    border: 1px solid var(--status-danger);
-    border-radius: var(--radius-md);
-}
-
-.loading-state .spinner,
 .loading > .spinner {
     border-color: var(--outline-variant);
     border-top-color: var(--primary);
@@ -215,12 +204,6 @@ textarea:focus,
     height: 18px;
 }
 
-.sk-pill {
-    width: 72px;
-    height: 12px;
-    border-radius: 999px;
-}
-
 .sk-cover {
     position: absolute;
     top: 0;
@@ -237,11 +220,6 @@ textarea:focus,
 }
 .is-sk > :not(.sk) {
     visibility: hidden;
-}
-
-.sk-tile {
-    width: 100%;
-    height: 80px;
 }
 
 /* === APP LAYOUT === */
@@ -320,30 +298,6 @@ textarea:focus,
     padding-top: calc(12px + env(safe-area-inset-top, 0px));
 }
 
-
-.sidebar-close {
-    display: none;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-elevated);
-    color: var(--text-secondary);
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    flex-shrink: 0;
-}
-
-.sidebar-close svg {
-    width: 20px;
-    height: 20px;
-}
-
-.sidebar-close:hover {
-    background: var(--danger);
-    color: white;
-}
-
 .brand {
     display: flex;
     align-items: center;
@@ -381,13 +335,6 @@ textarea:focus,
     object-fit: contain;
 }
 
-.brand-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0; /* allow children to ellipsis instead of overflowing the sidebar */
-    flex: 1;
-}
-
 .brand-name {
     font-size: 18px;
     font-weight: 700;
@@ -395,26 +342,6 @@ textarea:focus,
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.brand-tagline {
-    font-size: 14px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    line-height: 1.2;
-    /* Allow up to 2 wrapped lines for longer locales (e.g. French "Système Sentinelle")
-       so the tagline never clips below the brand name. */
-    word-break: break-word;
-    overflow-wrap: anywhere;
-}
-
-.brand-version {
-    font-size: 14px;
-    color: var(--brand-primary);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    opacity: 0.8;
 }
 
 /* === SIDEBAR NAV === */
@@ -460,18 +387,6 @@ textarea:focus,
     background: rgba(95, 214, 230, 0.1);
     color: var(--brand-primary);
 }
-
-.nav-link.active .nav-icon { color: var(--brand-primary); }
-
-.nav-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    color: var(--text-muted);
-    transition: color 0.2s;
-}
-
-.nav-link:hover .nav-icon { color: var(--text-secondary); }
 
 /* === SIDEBAR FOOTER === */
 .sidebar-footer {
@@ -796,12 +711,6 @@ select.text-input option {
 }
 
 .card-body { padding: var(--card-pad); }
-
-.card-footer {
-    padding: 16px var(--card-pad);
-    border-top: 1px solid var(--border-subtle);
-    background: var(--bg-elevated);
-}
 
 /* === SETTINGS ROWS === */
 .setting-row {
@@ -1915,22 +1824,6 @@ select.md-input ~ .md-label {
     color: var(--text-muted);
     font-size: 14px;
 }
-.safe-zone-popup {
-    min-width: 96px;
-}
-.safe-zone-popup-name,
-.safe-zone-popup-radius {
-    display: block;
-}
-.safe-zone-popup-name {
-    color: #1f2937;
-    font-size: 14px;
-}
-.safe-zone-popup-radius {
-    margin-top: 2px;
-    color: #6b7280;
-    font-size: 14px;
-}
 
 /* === STATUS BADGES === */
 .status-badge {
@@ -2391,40 +2284,6 @@ select.md-input ~ .md-label {
     flex-shrink: 0;
 }
 
-.tab-btn {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.tab-btn svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-.tab-btn:hover {
-    color: var(--text-secondary);
-    background: var(--bg-hover);
-}
-
-.tab-btn.active {
-    color: var(--brand-primary);
-    background: rgba(95, 214, 230, 0.1);
-    border-color: rgba(95, 214, 230, 0.3);
-}
-
 /* Tab Content */
 .tab-content {
     flex: 1;
@@ -2478,12 +2337,6 @@ select.md-input ~ .md-label {
     z-index: 1000;
 }
 
-/* Map info bar at bottom */
-#panelMap .map-info-bar {
-    flex-shrink: 0;
-    z-index: 1000;
-    position: relative;
-}
 
 /* Ensure Leaflet map fills container */
 #mapContainer {
@@ -2491,38 +2344,6 @@ select.md-input ~ .md-label {
     height: 100%;
 }
 
-/* Constrain Leaflet z-index within map container */
-#mapContainer .leaflet-pane {
-    z-index: 1 !important;
-}
-
-#mapContainer .leaflet-tile-pane {
-    z-index: 1 !important;
-}
-
-#mapContainer .leaflet-overlay-pane {
-    z-index: 2 !important;
-}
-
-#mapContainer .leaflet-shadow-pane {
-    z-index: 3 !important;
-}
-
-#mapContainer .leaflet-marker-pane {
-    z-index: 4 !important;
-}
-
-#mapContainer .leaflet-tooltip-pane {
-    z-index: 5 !important;
-}
-
-#mapContainer .leaflet-popup-pane {
-    z-index: 6 !important;
-}
-
-#mapContainer .leaflet-control-container {
-    z-index: 10 !important;
-}
 
 .btn-map-float {
     width: 48px;
@@ -2564,39 +2385,6 @@ select.md-input ~ .md-label {
     pointer-events: none;
 }
 
-/* Bottom info strip on the Live View map tab (distance + last-GPS-update).
-   Backdrop, text colour, and the brand-tinted accents flip with theme so
-   the strip doesn't read as a black slab on a light cabin display. */
-.map-info-bar {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    padding: 14px 20px;
-    padding-bottom: 14px;
-    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    background: var(--bg-glass, rgba(10, 20, 20, 0.9));
-    border-top: 1px solid var(--lv-pill-border, rgba(255, 255, 255, 0.10));
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-}
-/* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .map-info-bar { background: var(--bg-glass-dicht, rgba(10, 20, 20, 0.96)); } }
-
-.map-info-bar .map-info-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--lv-overlay-text, rgba(255, 255, 255, 0.85));
-}
-
-.map-info-bar .map-info-item svg {
-    width: 16px;
-    height: 16px;
-    color: var(--brand-primary);
-    filter: drop-shadow(0 0 4px rgba(95, 214, 230, 0.40));
-}
 
 /* Cameras Panel — outer background flips with theme. The inner
    .seamless-camera-view paints its own light/dark gradient via
@@ -2607,11 +2395,6 @@ select.md-input ~ .md-label {
 #panelCameras {
     background: var(--bg-base);
     z-index: 1;
-}
-
-#panelCameras .stream-container {
-    flex: 1;
-    position: relative;
 }
 
 /* Floating Mini Preview */
@@ -2700,65 +2483,8 @@ select.md-input ~ .md-label {
     overflow: hidden;
 }
 
-/* Leaflet overrides */
-.map-container .leaflet-container {
-    background: var(--surface-container-lowest);
-    z-index: 1 !important;
-}
 
-.map-container .leaflet-control-zoom {
-    border: 1px solid var(--outline-variant);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
 
-.map-container .leaflet-control-zoom a {
-    background: var(--surface-container);
-    color: var(--on-surface);
-    border: none;
-    border-bottom: 1px solid var(--outline-variant);
-    font-weight: 600;
-    transition: background 0.2s;
-}
-
-.map-container .leaflet-control-zoom a:hover {
-    background: var(--surface-container-high);
-    color: var(--on-surface);
-}
-
-.map-container .leaflet-control-zoom a:last-child {
-    border-bottom: none;
-}
-
-/* Car marker on map */
-.car-map-marker {
-    background: none;
-    border: none;
-}
-
-.car-icon-wrapper {
-    width: 24px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    transition: transform 0.5s ease;
-}
-
-.car-icon-wrapper svg {
-    width: 44px;
-    height: 44px;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
-}
-
-/* Car icon image for map marker */
-.car-icon-img {
-    width: 24px;
-    height: 50px;
-    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
-    z-index: 2;
-}
 
 .car-pulse {
     position: absolute;
@@ -2774,11 +2500,6 @@ select.md-input ~ .md-label {
 .car-pulse.active {
     animation: carPulse 2s infinite;
     opacity: 1;
-}
-
-.car-icon-wrapper.has-location .car-pulse.active {
-    width: 52px;
-    height: 52px;
 }
 
 @keyframes carPulse {
@@ -2831,17 +2552,6 @@ select.md-input ~ .md-label {
     border: none;
 }
 
-.distance-label-content {
-    background: rgba(95, 214, 230, 0.9);
-    color: #000;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
 /* Camera Section (legacy - now in tab panel) */
 .camera-section {
     flex: 1;
@@ -2850,103 +2560,9 @@ select.md-input ~ .md-label {
     overflow: hidden;
 }
 
-/* Stream container — matches the theme-aware --lv-video-bg used by the
-   newer .video-display-area in index.html so the camera view doesn't read
-   as a black slab on light theme. Dark theme still resolves to #000 (the
-   classic letterbox look); light theme falls back to the page surface. */
-.stream-container {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--lv-video-bg, var(--bg-base, #000));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.stream-container video, .stream-container canvas {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
 
 /* === STREAM CONTROLS (Mini Car Selector) === */
-.stream-controls {
-    position: absolute;
-    bottom: calc(24px + var(--safe-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-lg);
-}
-/* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .stream-controls { background: rgba(0, 0, 0, 0.92); } }
 
-.cam-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 10px 16px;
-    min-width: 60px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.cam-btn svg { 
-    width: 32px; 
-    height: 32px;
-    transition: all 0.2s ease;
-}
-
-.cam-btn span {
-    transition: color 0.2s ease;
-}
-
-.cam-btn:hover { 
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-secondary);
-}
-
-.cam-btn:hover svg {
-    transform: scale(1.05);
-}
-
-.cam-btn.active {
-    background: rgba(95, 214, 230, 0.12);
-    color: var(--brand-primary);
-    border-color: rgba(95, 214, 230, 0.3);
-}
-
-.cam-btn.active svg {
-    filter: drop-shadow(0 0 6px rgba(95, 214, 230, 0.5));
-}
-
-/* Loading state */
-.cam-btn.loading {
-    pointer-events: none;
-}
-
-.cam-btn.loading::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-    animation: shimmer 1s infinite;
-}
 
 @keyframes shimmer {
     0% { transform: translateX(-100%); }
@@ -2954,37 +2570,7 @@ select.md-input ~ .md-label {
 }
 
 /* === STREAM PLACEHOLDER & CAR SELECTOR === */
-.stream-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    padding: 30px 20px;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(ellipse at center, rgba(95, 214, 230, 0.03) 0%, transparent 70%);
-}
 
-.stream-hint {
-    font-size: 14px;
-    color: var(--text-muted);
-    text-align: center;
-}
-
-/* Car Selector Visual */
-.car-selector-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.car-diagram {
-    width: 180px;
-    height: 306px;
-    filter: drop-shadow(0 0 40px rgba(95, 214, 230, 0.08));
-}
 
 /* Camera Areas (clickable) */
 .cam-area {
@@ -2999,19 +2585,9 @@ select.md-input ~ .md-label {
     filter: drop-shadow(0 0 12px rgba(95, 214, 230, 0.6));
 }
 
-.cam-area:hover .cam-line {
-    stroke: var(--brand-primary);
-    opacity: 1;
-}
-
 /* Car section highlight on hover */
-.cam-area.hover-front ~ .car-body-front,
 .cam-area:hover[id="camFrontArea"] ~ * .car-front-section {
     fill: rgba(95, 214, 230, 0.1);
-}
-
-.cam-hitbox {
-    cursor: pointer;
 }
 
 /* Camera Indicators */
@@ -3028,20 +2604,6 @@ select.md-input ~ .md-label {
     filter: drop-shadow(0 0 16px rgba(95, 214, 230, 0.9));
 }
 
-.cam-line {
-    stroke: rgba(255, 255, 255, 0.15);
-    transition: all 0.2s ease;
-}
-
-/* Camera Labels */
-.cam-labels {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
 .cam-label {
     position: absolute;
@@ -3115,13 +2677,6 @@ select.md-input ~ .md-label {
     transform: translateY(-50%) scale(1.05);
 }
 
-/* Upfront Quality Selector */
-.quality-selector-upfront {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
 
 .quality-label {
     font-size: 14px;
@@ -3129,43 +2684,6 @@ select.md-input ~ .md-label {
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-}
-
-.quality-select-large {
-    padding: 10px 40px 10px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300D4AA' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    transition: all 0.2s ease;
-}
-/* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .quality-select-large { background-color: rgba(20, 24, 30, 0.88); } }
-
-.quality-select-large:hover {
-    border-color: var(--brand-primary);
-    background-color: rgba(95, 214, 230, 0.05);
-}
-
-.quality-select-large:focus {
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px rgba(95, 214, 230, 0.1);
-}
-
-.quality-select-large option {
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    padding: 8px;
 }
 
 /* Stream Actions */
@@ -3207,18 +2725,6 @@ select.md-input ~ .md-label {
 }
 
 /* === STREAM OVERLAY (when streaming) === */
-.stream-overlay {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    pointer-events: none;
-}
-
-.stream-overlay > * {
-    pointer-events: auto;
-}
 
 .stream-header {
     display: flex;
@@ -3233,33 +2739,6 @@ select.md-input ~ .md-label {
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-}
-
-.stream-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    font-size: 14px;
-    font-weight: 600;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    border-radius: var(--radius-full);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-/* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .stream-badge { background: rgba(0, 0, 0, 0.8); } }
-
-.stream-badge.live {
-    background: rgba(34, 197, 94, 0.2);
-    border-color: rgba(34, 197, 94, 0.4);
-    color: var(--status-success);
-}
-
-.stream-badge.connecting {
-    background: rgba(245, 158, 11, 0.25);
-    border-color: rgba(245, 158, 11, 0.5);
-    color: #fbbf24;
 }
 
 .status-dot {
@@ -3279,42 +2758,6 @@ select.md-input ~ .md-label {
     animation: pulse 0.8s infinite;
 }
 
-/* Stream Actions Bar */
-.stream-actions-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.quality-select {
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-primary);
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    padding-right: 28px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-}
-/* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .quality-select { background-color: rgba(0, 0, 0, 0.8); } }
-
-.quality-select:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-.quality-select option {
-    background: var(--bg-surface);
-    color: var(--text-primary);
-}
 
 .btn-icon {
     width: 40px;
@@ -3350,16 +2793,6 @@ select.md-input ~ .md-label {
     color: var(--danger);
 }
 
-/* Fullscreen mode */
-.stream-container.fullscreen {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 1000;
-}
-
-.stream-container.fullscreen .stream-controls {
-    bottom: 40px;
-}
 
 /* === TOAST ===
  * One surface for every page. Status is a leading dot, not a tinted body, so a
@@ -3442,10 +2875,6 @@ select.md-input ~ .md-label {
     .sidebar.open { transform: translateX(0); z-index: 500; }
     [dir="rtl"] .sidebar.open { transform: translateX(0); }
     
-    .sidebar-close {
-        display: flex;
-    }
-    
     .main-content { margin-left: 0; }
 
     /* The desktop RTL rule sets margin-right to --sidebar-width, and this
@@ -3466,10 +2895,6 @@ select.md-input ~ .md-label {
         padding-right: calc(16px + env(safe-area-inset-right, 0px));
         background: var(--bg-surface);
         border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .mobile-title-source {
-        display: none;
     }
     
     .menu-toggle {
@@ -3541,15 +2966,6 @@ select.md-input ~ .md-label {
         width: 200px;
     }
     
-    /* Car Selector Mobile - no extra padding needed since header is visible */
-    .stream-placeholder {
-        padding-top: 20px;
-    }
-    
-    .car-diagram {
-        width: 140px;
-        height: 238px;
-    }
     
     .cam-label {
         font-size: 14px;
@@ -3561,48 +2977,11 @@ select.md-input ~ .md-label {
     .cam-label.left { left: -48px; }
     .cam-label.right { right: -48px; }
     
-    .quality-selector-upfront {
-        margin-top: 8px;
-    }
-    
-    .quality-select-large {
-        padding: 8px 32px 8px 12px;
-        font-size: 14px;
-    }
-    
     .btn-stream-all {
         padding: 10px 20px;
         font-size: 14px;
     }
     
-    .stream-hint {
-        font-size: 14px;
-    }
-    
-    /* Stream Controls Mobile - above mobile nav */
-    .stream-controls {
-        bottom: calc(80px + var(--safe-bottom));
-        left: 12px;
-        right: 12px;
-        transform: none;
-        justify-content: center;
-        gap: 3px;
-        padding: 6px;
-    }
-    
-    .cam-btn { 
-        padding: 6px 8px;
-        min-width: 44px;
-    }
-    
-    .cam-btn svg {
-        width: 22px;
-        height: 22px;
-    }
-    
-    .cam-btn span {
-        font-size: 14px;
-    }
     
     /* Stream Header Mobile */
     .stream-header {
@@ -3615,21 +2994,6 @@ select.md-input ~ .md-label {
         gap: 6px;
     }
     
-    .stream-badge {
-        padding: 5px 8px;
-        font-size: 14px;
-    }
-    
-    .stream-actions-bar {
-        gap: 6px;
-    }
-    
-    .quality-select {
-        padding: 6px 10px;
-        padding-right: 24px;
-        font-size: 14px;
-    }
-    
     /* Map Section Mobile */
     .map-section {
         flex: 1;
@@ -3640,17 +3004,6 @@ select.md-input ~ .md-label {
     .tab-bar {
         padding: 8px 12px;
         gap: 6px;
-    }
-    
-    .tab-btn {
-        padding: 10px 12px;
-        font-size: 14px;
-        gap: 6px;
-    }
-    
-    .tab-btn svg {
-        width: 16px;
-        height: 16px;
     }
     
     /* Map Overlay Mobile */
@@ -3677,17 +3030,6 @@ select.md-input ~ .md-label {
     .btn-map-float svg {
         width: 20px;
         height: 20px;
-    }
-    
-    .map-info-bar {
-        padding: 10px 16px;
-        padding-bottom: 10px;
-        padding-bottom: calc(10px + var(--safe-bottom, 0px));
-        gap: 20px;
-    }
-    
-    .map-info-bar .map-info-item {
-        font-size: 14px;
     }
     
     /* Mini Preview Mobile */
@@ -3730,22 +3072,6 @@ select.md-input ~ .md-label {
         padding: 8px 16px calc(8px + var(--safe-bottom));
         z-index: 100;
     }
-    
-    .mobile-nav-item {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        padding: 8px;
-        color: var(--text-muted);
-        font-size: 14px;
-        font-weight: 500;
-    }
-    
-    .mobile-nav-item svg { width: 22px; height: 22px; }
-    
-    .mobile-nav-item.active { color: var(--brand-primary); }
 }
 
 @media (min-width: 769px) {
@@ -3823,37 +3149,6 @@ select.md-input ~ .md-label {
     margin-bottom: 8px;
 }
 
-.ev-title {
-    font-size: 14px;
-    color: var(--text-muted);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.ev-percent-text {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.ev-svg-container {
-    width: 100%;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 8px 0;
-    filter: drop-shadow(0 25px 20px rgba(0,0,0,0.5));
-}
-
-.ev-car-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
 /* Battery + charging viz used to be a separate <rect> bar with a
    moving-stripe pattern. That layer is gone; the GLB body's emissive
    channel now carries SOC-tinted glow and the slow charging pulse (see
@@ -3873,57 +3168,11 @@ select.md-input ~ .md-label {
     font-size: 14px;
 }
 
-.ev-range {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-secondary);
-}
-
-.ev-range svg {
-    width: 14px;
-    height: 14px;
-    opacity: 0.7;
-}
-
-.ev-power-status {
-    display: flex;
-    align-items: center;
-}
-
-.ev-power-val {
-    font-weight: 600;
-    color: var(--text-primary);
-    font-family: 'JetBrains Mono', monospace;
-}
-
-.ev-card.charging .ev-power-val {
-    color: var(--brand-primary);
-}
-
-/* Personalized Range Row */
-.ev-personalized-range {
-    margin-top: 8px;
-    padding: 8px 10px;
-    background: rgba(95, 214, 230, 0.08);
-    border: 1px solid rgba(95, 214, 230, 0.15);
-    border-radius: var(--radius-sm);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
 
 .ev-personalized-label {
     font-size: 14px;
     color: var(--brand-primary);
     font-weight: 500;
-}
-
-.ev-personalized-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--brand-primary);
 }
 
 /* SOH Row */
@@ -3945,13 +3194,6 @@ select.md-input ~ .md-label {
     letter-spacing: 0.5px;
 }
 
-.ev-soh-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--status-success);
-}
-
 /* === FUEL CARD (PHEV only) === */
 .fuel-card {
     background: linear-gradient(180deg, rgba(245,158,11,0.08) 0%, rgba(245,158,11,0.02) 100%);
@@ -3966,42 +3208,17 @@ select.md-input ~ .md-label {
     gap: 8px;
     margin-bottom: 10px;
 }
-.fuel-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    flex: 1;
-}
 .fuel-percent {
     font-family: 'JetBrains Mono', monospace;
     font-size: 18px;
     font-weight: 700;
     color: var(--status-warning);
 }
-.fuel-bar-track {
-    height: 6px;
-    background: rgba(245,158,11,0.1);
-    border-radius: 3px;
-    overflow: hidden;
-}
-.fuel-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--status-warning), #FBBF24);
-    border-radius: 3px;
-    transition: width 0.6s ease;
-}
 .fuel-info-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 8px;
-}
-.fuel-range {
-    font-size: 14px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 4px;
 }
 
 /* Status icon in label */
@@ -4654,11 +3871,6 @@ select.md-input ~ .md-label {
 #sohCapacityRow:hover {
     background: var(--bg-hover);
 }
-.soh-row-source {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
 .soh-caption {
     font-size: 14px;
     color: var(--text-secondary);
@@ -4681,7 +3893,6 @@ select.md-input ~ .md-label {
    Right-pointing "open / next" chevrons and "start → end" range arrows
    point the reading direction, so flip them in RTL. Physical-direction
    arrows (steering, turn signals, camera sides) are intentionally untouched. */
-[dir="rtl"] .credit-chev,
 [dir="rtl"] .tier-chev,
 [dir="rtl"] .session-chevron,
 [dir="rtl"] .ch-range-arrow,
@@ -4762,9 +3973,7 @@ h1, h2, h3, .page-title, .card-title, [class$="-value"], [class*="-value "], .st
     background: linear-gradient(180deg, rgba(95, 214, 230, .18), rgba(95, 214, 230, .06));
 }
 .sidebar-nav .nav-link.active::before, .sidebar-nav .nav-link[aria-current="page"]::before { background: var(--tertiary); }
-.sidebar-nav .nav-link.active .nav-icon, .sidebar-nav .nav-link[aria-current="page"] .nav-icon { color: var(--tertiary); }
 .sidebar .nav-group-label { font-family: var(--family-display); font-size: 14px; color: var(--on-surface-variant); }
-.sidebar .nav-group-line { background: var(--sm-line); }
 
 /* Knöpfe: Hauptaktion Limette, sonst Glas */
 .btn, button.btn { border-radius: 12px; font-weight: 600; }
@@ -4786,7 +3995,7 @@ h1, h2, h3, .page-title, .card-title, [class$="-value"], [class*="-value "], .st
 [data-android-app] .pip-title .live-dot, [data-android-embed] .pip-title .live-dot { animation-iteration-count: 3; }
 
 /* U-13: Tippflaechen mindestens 48 px (Auto-Bildschirm, Handschuhe, Fahrt) */
-.tab-btn, .btn-icon, .ai-state-action .btn, .ai-chip, .mb-nav .btn, .filter-tab,
+.btn-icon, .ai-state-action .btn, .ai-chip, .mb-nav .btn, .filter-tab,
 .session-delete-btn, .ch-detail-delete-btn, .quality-info-button, .calendar-nav button,
 .action-btn, .video-close, .quadrant-bar button, .video-ctrl-btn, .select-mode-btn,
 .top-bar-btn, .deterrent-btn, .notif-btn, .nl-fchip, .nl-menu-close, .md-trailing-btn,

@@ -94,10 +94,6 @@
 -keep class org.eclipse.paho.mqttv5.client.logging.** { *; }
 -dontwarn org.eclipse.paho.mqttv5.**
 
-# ==================== RTMP client ====================
--keep class com.pedro.** { *; }
--dontwarn com.pedro.**
-
 # ==================== TensorFlow Lite ====================
 -keep class org.tensorflow.lite.** { *; }
 -keep interface org.tensorflow.lite.** { *; }

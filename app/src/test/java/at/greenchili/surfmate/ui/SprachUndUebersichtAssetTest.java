@@ -25,8 +25,6 @@ public class SprachUndUebersichtAssetTest {
                     text.contains("Ladestand"));
             assertFalse("sichtbares Glossar heißt Regeln", text.contains("Automationen"));
         }
-        assertTrue(app.contains("name=\"settings_hero_overline\">PANOPTES</string>"));
-        assertFalse(app.contains("name=\"settings_hero_overline\">SURFMATE</string>"));
     }
 
     @Test
@@ -95,12 +93,11 @@ public class SprachUndUebersichtAssetTest {
                     "app/src/main/assets/web/i18n/" + lang + ".json"))
                     .getJSONObject("shell");
             assertNotEquals(lang,
-                    labels.getString("page_notifications"),
-                    labels.getString("page_benachrichtigungen"));
+                    labels.getString("page_meldungen_start"),
+                    labels.getString("page_meldungen_verlauf"));
         }
         String karte = lies("docs/CODEKARTE.md");
         assertTrue(karte.contains("`testfunktionen.html` bleibt absichtlich"));
-        assertTrue(karte.contains("`vehicle-control-3d-test.html` ist ein interner"));
     }
 
     @Test

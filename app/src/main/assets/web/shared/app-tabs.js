@@ -379,6 +379,9 @@
             }
         }
         refreshApply(active);
+        // 0.1.43.49 (M1): ein einziger Reiter ohne eigenen Knopf braucht keine Leiste (z. B. Meldungen → Verlauf)
+        var leiste = tabs.length > 1 || !!document.querySelector('.bottom-tab-action > *');
+        if (!leiste) nav.style.display = 'none';
         bindClicks(nav, tabs, main, function () { return active; }, function (next) { active = next; }, refreshApply);
 
         // i18n re-apply for the freshly-injected labels.
@@ -390,7 +393,7 @@
 
         // Add a class on <body> so CSS can give .main-content padding-bottom
         // equal to the tab bar height.
-        document.body.classList.add(oben ? 'ot-tabs-oben' : 'ot-tabs-on');
+        if (leiste) document.body.classList.add(oben ? 'ot-tabs-oben' : 'ot-tabs-on');
     }
 
     if (document.readyState === 'loading') {

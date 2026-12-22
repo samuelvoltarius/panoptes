@@ -13,17 +13,11 @@
 
     <!-- Brand (slightly deeper for AA contrast on light surfaces) -->
     <color name="brand_primary">@color/md_sys_color_primary</color>
-    <color name="brand_secondary">@color/md_sys_color_tertiary</color>
     <color name="brand_cyan">@color/brand_primary</color>
-    <color name="brand_cyan_glow">#33007A62</color>
 
     <!-- Backgrounds — M3 light surface stack -->
     <color name="bg_base">@color/md_sys_color_background</color>
-    <color name="bg_surface">@color/md_sys_color_surface_container</color>
     <color name="bg_elevated">@color/md_sys_color_surface_container_high</color>
-    <color name="bg_hover">@color/md_sys_color_surface_container_highest</color>
-
-    <color name="surface_variant">@color/bg_elevated</color>
 
     <!-- Text — dark on light -->
     <color name="text_primary">@color/md_sys_color_on_surface</color>
@@ -39,12 +33,7 @@
          translucent pearl pill with a faint brand-tinted ring; the night
          variants live in values-night/colors.xml. -->
     <color name="overlay_pill_background">#E6F7FAF7</color>
-    <color name="overlay_pill_stroke">#33007A62</color>
-
-    <!-- Scrim behind labels that sit on a recording thumbnail. Fixed black
-         alpha rather than a surface role because the backdrop is arbitrary
-         camera imagery, not an app surface, in either theme. -->
-    <color name="recording_thumb_scrim">#B3000000</color>
+    <color name="overlay_pill_stroke">#333F7A00</color>
 
     <!-- Status — AA on light surfaces -->
     <color name="status_success">@color/surfmate_status_success</color>
@@ -60,18 +49,10 @@
     <!-- Accent legacy -->
     <color name="accent_orange">@color/status_warning</color>
 
-
     <!-- Logs -->
 
     <!-- Cards -->
     <color name="card_border">#1A000000</color>
-
-
-    <!-- Switches -->
-    <color name="switch_track_on">@color/brand_primary</color>
-    <color name="switch_thumb_on">@color/white</color>
-    <color name="switch_track_off">@color/bg_hover</color>
-    <color name="switch_thumb_off">@color/text_muted</color>
 
     <!-- Buttons -->
 

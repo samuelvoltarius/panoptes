@@ -19,15 +19,12 @@ public class RecordingRootParityTest {
                 "app/src/main/java/at/greenchili/surfmate/server/RecordingsIndex.java");
         String api = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/server/RecordingsApiHandler.java");
-        String scanner = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/util/RecordingScanner.kt");
         String storage = readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/storage/StorageManager.java");
 
         String legacyPrefix = "/storage/emulated/0/Android/data/at.greenchili.surfmate/files";
         assertFalse(index.contains(legacyPrefix));
         assertFalse(api.contains(legacyPrefix));
-        assertFalse(scanner.contains(legacyPrefix));
         assertTrue(storage.contains("RecordingDirectoryRegistry.recordings"));
         assertTrue(storage.contains("RecordingDirectoryRegistry.surveillance"));
         assertTrue(storage.contains("RecordingDirectoryRegistry.proximity"));

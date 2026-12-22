@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">No se está cargando</string>
     <string name="akku_ziel">Objetivo %1$s%%</string>
     <string name="alle_apps">Todas las apps</string>
-    <string name="alle_kacheln_da">Todos los mosaicos ya están en tus páginas.</string>
     <string name="an">activado</string>
     <string name="app_fehlt">Esta app no está instalada.</string>
     <string name="app_hinzu">Añadir app</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Esta página de ajustes de Android no existe en este dispositivo. Sin ella, esta función permanece desactivada.</string>
     <string name="luft_format">Aire PM2.5 dentro %1$s · fuera %2$s</string>
     <string name="medien_nichts">No se está reproduciendo nada</string>
-    <string name="medien_ohne_zugriff">Multimedia</string>
     <string name="medien_zugriff">Mostrar título y carátula</string>
     <string name="medien_zugriff_text">Para el título, la carátula y el punto de notificaciones, Android debe permitir al Panoptes Launcher el «acceso a las notificaciones». El launcher solo lee la sesión multimedia activa y el número de notificaciones; no guarda ni envía nada. Puedes desactivarlo de nuevo en cualquier momento.</string>
     <string name="musik_pause">Reproducir/Pausa</string>
@@ -211,6 +209,12 @@
     <string name="groesse_groesser">Más grande</string>
     <string name="groesse_hinweis">«Automático» ajusta el launcher a tu pantalla. Si aun así todo se ve demasiado grande o pequeño, elige Más pequeño o Más grande.</string>
     <string name="erweitert">Más</string>
+    <string name="grp_aussehen">Aspecto</string>
+    <string name="grp_startseite">Página de inicio</string>
+    <string name="grp_musik">Música y voz</string>
+    <string name="grp_auto">Coche</string>
+    <string name="grp_zusatz">Funciones adicionales</string>
+    <string name="grp_sichern">Copia e información</string>
     <string name="zurueck">Atrás</string>
     <string name="leiste_musik">Reproducir/Pausa</string>
     <string name="leiste_zurueck">Atrás</string>
@@ -262,15 +266,14 @@
     <string name="widget_schloss">Cierre</string>
     <string name="widget_laden">Carga</string>
     <string name="widget_kamera">Cámara en vivo</string>
-    <string name="schloss_zu">Cerrado</string>
-    <string name="schloss_offen">Abierto</string>
+    <string name="schloss_zu">Cerrado con llave</string>
+    <string name="schloss_offen">Sin llave</string>
     <string name="schloss_frage">Cerrar y abrir se hace en Panoptes, donde confirmas la orden. ¿Abrir Panoptes ahora?</string>
     <string name="in_panoptes">Abrir en Panoptes</string>
     <string name="laden_aktiv">Cargando</string>
     <string name="laden_nicht">No se está cargando</string>
     <string name="laden_ziel">Objetivo %1$d %%</string>
     <string name="laden_rest">Quedan %1$d min</string>
-    <string name="kamera_tipp">Toca para la vista en vivo</string>
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>
     <string name="projektion_android_auto">Android Auto</string>
@@ -411,8 +414,8 @@
     <string name="fenster_alle_stand">%1$d de %2$d ventanillas laterales abiertas.</string>
     <string name="fenster_alle_achtung">Asegúrate de que no haya manos ni animales en las ventanillas.</string>
     <string name="fenster_sperre_fahrt">Bloqueado en marcha: detente primero.</string>
-    <string name="ansicht_verriegelt">Cerrado</string>
-    <string name="ansicht_entriegelt">Abierto</string>
+    <string name="ansicht_verriegelt">Cerrado con llave</string>
+    <string name="ansicht_entriegelt">Sin llave</string>
     <string name="ansicht_tuer_offen">Puerta abierta</string>
     <string name="ansicht_laedt">Cargando</string>
     <string name="fahrzeug_form">Forma del vehículo</string>

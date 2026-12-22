@@ -13,17 +13,11 @@
 
     <!-- Brand -->
     <color name="brand_primary">@color/md_sys_color_primary</color>
-    <color name="brand_secondary">@color/md_sys_color_tertiary</color>
     <color name="brand_cyan">@color/brand_primary</color>
-    <color name="brand_cyan_glow">#335DDBB6</color>
 
     <!-- Backgrounds — M3 surface tonal stack -->
     <color name="bg_base">@color/md_sys_color_background</color>
-    <color name="bg_surface">@color/md_sys_color_surface_container</color>
     <color name="bg_elevated">@color/md_sys_color_surface_container_high</color>
-    <color name="bg_hover">@color/md_sys_color_surface_container_highest</color>
-
-    <color name="surface_variant">@color/bg_elevated</color>
 
     <!-- Text -->
     <color name="text_primary">@color/md_sys_color_on_surface</color>
@@ -36,7 +30,7 @@
     <!-- Floating status overlay — dark variant (charcoal glass + faint
          brand-tinted ring). See values/colors.xml for the light pair. -->
     <color name="overlay_pill_background">#CC16161A</color>
-    <color name="overlay_pill_stroke">#335DDBB6</color>
+    <color name="overlay_pill_stroke">#33B5F23D</color>
 
     <!-- Status -->
     <color name="status_success">@color/surfmate_status_success</color>
@@ -52,18 +46,10 @@
     <!-- Accent legacy -->
     <color name="accent_orange">@color/status_warning</color>
 
-
     <!-- Logs -->
 
     <!-- Cards -->
     <color name="card_border">#1AFFFFFF</color>
-
-
-    <!-- Switches -->
-    <color name="switch_track_on">@color/brand_primary</color>
-    <color name="switch_thumb_on">#003828</color>
-    <color name="switch_track_off">@color/bg_hover</color>
-    <color name="switch_thumb_off">@color/text_muted</color>
 
     <!-- Buttons -->
 

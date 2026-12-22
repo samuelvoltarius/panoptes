@@ -34,7 +34,7 @@ public class AutomationPickerGroupingAssetTest {
         assertTrue(keyMapping.contains(
                 "action.textContent = describeAction(b.action) || b.label || '';"));
         // Rundgang 08.12.2026: Zähler für den Regel-Satz (regel-satz.js)
-        assertTrue(automationsPage.contains("automations.js?v=av79"));
+        assertTrue(automationsPage.contains("automations.js?v=av80"));
         assertTrue(keyMappingPage.contains("key-mapping.js?v=40"));
     }
 

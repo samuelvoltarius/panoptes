@@ -16,11 +16,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 
 rootProject.name = "SurfMate"
 include(":app")
-include(":dilink-probe")
 include(":panoptes-launcher")

@@ -57,7 +57,6 @@ public class DesignSystemAssetTest {
 
         assertTrue(dimensions.contains(
                 "<dimen name=\"card_radius_standard\">8dp</dimen>"));
-        assertTrue(dimensions.contains("<dimen name=\"card_radius_hero\">8dp</dimen>"));
         assertTrue(dimensions.contains(
                 "<dimen name=\"card_radius_accent\">8dp</dimen>"));
         assertFalse(typography.contains("android:letterSpacing\">-"));
@@ -158,8 +157,7 @@ public class DesignSystemAssetTest {
 
     @Test
     public void directionalUiVectorsMirrorInRtl() throws IOException {
-        for (String vector : new String[]{"ic_back.xml", "ic_chevron_left.xml",
-                "ic_chevron_right.xml"}) {
+        for (String vector : new String[]{"ic_back.xml", "ic_chevron_right.xml"}) {
             String xml = readRepositoryFile("app/src/main/res/drawable/" + vector);
             assertTrue(vector + " must mirror in RTL", xml.contains(
                     "android:autoMirrored=\"true\""));

@@ -666,7 +666,7 @@ public class TripTelemetryRecorder {
         // Serialize and write gzipped chunk
         try {
             writeGzippedChunk(downsampled);
-        } catch (IOException e) {
+        } catch (Throwable e) {   // 0.1.43.49: jede Ausnahme, sonst endet der Schreibtakt still bis Fahrtende
             logger.error("Failed to write telemetry chunk: " + e.getMessage());
             // Per requirement 2.7: log error and continue, don't crash
         }

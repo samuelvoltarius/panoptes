@@ -2,8 +2,8 @@
  *
  * Wirkt NUR unter html[data-stil="launcher"] (theme.js stempelt das aus der Kern-Einstellung anzeige.stil). Ohne das
  * Attribut ändert diese Datei nichts – das bisherige Panoptes-Design bleibt Standard und unverändert.
- * Werte wie im Launcher (Gestaltung.kt/Bausteine.kt: Glas, Signal, Schriftstufen) und in der Handy-App
- * (tools/design-l3-tokens.css): Akzent Aqua #35D0E6, OK #5EE3A1, Warnung #FFB454, Fehler #FF6B6B, Glas-Karten,
+ * Werte wie im Launcher (Gestaltung.kt/Bausteine.kt: Glas, Signal, Schriftstufen). Akzent, OK, Warnung und Fehler kommen
+ * seit 0.1.43.49 aus der gemeinsamen Palette (gemeinsam/farben.json: info, erfolg, warnung, fehler), Glas-Karten,
  * Sora (Titel/Zahlen) und Manrope (Text) – beide OFL, lokal eingebettet über design-tokens.css (kein CDN).
  *
  * Chromium 74 (Auto): kein backdrop-filter → @supports-not mit festem, dichtem Glas wie im Launcher (dunkel .88, hell .94).
@@ -13,19 +13,19 @@
 /* ---------- Farben und Maße: Nacht ---------- */
 html[data-stil="launcher"]:not(#pn) {
     color-scheme: dark;
-    --primary: #35D0E6;
-    --on-primary: #04202A;
+    --primary: #5FD6E6;
+    --on-primary: #002A33;
     --primary-container: #0E4652;
     --on-primary-container: #C9F5FB;
     --secondary: #9FB0C6;
     --on-secondary: #0E1B2C;
     --secondary-container: #1B2A40;
     --on-secondary-container: #D6E2F0;
-    --tertiary: #35D0E6;
-    --on-tertiary: #04202A;
+    --tertiary: #5FD6E6;
+    --on-tertiary: #002A33;
     --tertiary-container: #0E4652;
     --on-tertiary-container: #C9F5FB;
-    --error: #FF6B6B;
+    --error: #FF8A6B;
     --on-error: #3D0B0B;
     --error-container: #5C1A1A;
     --on-error-container: #FFD9D9;
@@ -46,24 +46,24 @@ html[data-stil="launcher"]:not(#pn) {
     --outline-variant: #1B2A40;
     --inverse-surface: #EEF4FB;
     --inverse-on-surface: #0E1B2C;
-    --inverse-primary: #0A8197;
-    --status-success: #5EE3A1;
-    --status-warning: #FFB454;
-    --status-danger: #FF6B6B;
-    --status-info: #35D0E6;
-    --status-success-container: rgba(94, 227, 161, 0.14);
-    --status-warning-container: rgba(255, 180, 84, 0.14);
-    --status-danger-container: rgba(255, 107, 107, 0.14);
-    --status-info-container: rgba(53, 208, 230, 0.14);
+    --inverse-primary: #00758A;
+    --status-success: #B5F23D;
+    --status-warning: #FFC266;
+    --status-danger: #FF8A6B;
+    --status-info: #5FD6E6;
+    --status-success-container: rgba(181, 242, 61, 0.14);
+    --status-warning-container: rgba(255, 194, 102, 0.14);
+    --status-danger-container: rgba(255, 138, 107, 0.14);
+    --status-info-container: rgba(95, 214, 230, 0.14);
     --radius-lg: 22px;
     --radius-xl: 28px;
     --sm-ocean: #0B1526;
     --sm-teal: #4F63D9;
-    --sm-aqua: #35D0E6;
-    --sm-lime: #5EE3A1;
+    --sm-aqua: #5FD6E6;
+    --sm-lime: #B5F23D;
     --sm-line: rgba(255, 255, 255, 0.10);
     --sm-card: rgba(16, 26, 42, 0.58);
-    --sm-page-bg: radial-gradient(1100px 620px at 88% -12%, rgba(53, 208, 230, 0.16), transparent 62%),
+    --sm-page-bg: radial-gradient(1100px 620px at 88% -12%, rgba(95, 214, 230, 0.16), transparent 62%),
         radial-gradient(900px 600px at -10% 110%, rgba(122, 140, 255, 0.10), transparent 60%), #060B14;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
     --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.38);
@@ -73,26 +73,26 @@ html[data-stil="launcher"]:not(#pn) {
     --pn-glas-schatten: 0 12px 32px rgba(0, 0, 0, 0.38);
     --pn-leiste: rgba(6, 11, 20, 0.62);
     --pn-leiste-dicht: rgba(6, 11, 20, 0.96);
-    --pn-aktiv-a: rgba(53, 208, 230, 0.22);
-    --pn-aktiv-b: rgba(53, 208, 230, 0.10);
+    --pn-aktiv-a: rgba(95, 214, 230, 0.22);
+    --pn-aktiv-b: rgba(95, 214, 230, 0.10);
 }
 
 /* ---------- Farben und Maße: Tag ---------- */
 html[data-stil="launcher"][data-theme="light"]:not(#pn) {
     color-scheme: light;
-    --primary: #0A8197;
+    --primary: #00758A;
     --on-primary: #FFFFFF;
     --primary-container: #C9F5FB;
-    --on-primary-container: #04202A;
+    --on-primary-container: #002A33;
     --secondary: #37506B;
     --on-secondary: #FFFFFF;
     --secondary-container: #D6E2F0;
     --on-secondary-container: #0E1B2C;
-    --tertiary: #0A8197;
+    --tertiary: #00758A;
     --on-tertiary: #FFFFFF;
     --tertiary-container: #C9F5FB;
-    --on-tertiary-container: #04202A;
-    --error: #C0392B;
+    --on-tertiary-container: #002A33;
+    --error: #B3361B;
     --on-error: #FFFFFF;
     --error-container: #FFDAD6;
     --on-error-container: #3D0B0B;
@@ -113,20 +113,20 @@ html[data-stil="launcher"][data-theme="light"]:not(#pn) {
     --outline-variant: #C3D2E2;
     --inverse-surface: #0E1B2C;
     --inverse-on-surface: #EEF4FB;
-    --inverse-primary: #35D0E6;
-    --status-success: #0F9D63;
-    --status-warning: #C76A00;
-    --status-danger: #C0392B;
-    --status-info: #0A8197;
-    --status-success-container: rgba(15, 157, 99, 0.12);
-    --status-warning-container: rgba(199, 106, 0, 0.12);
-    --status-danger-container: rgba(192, 57, 43, 0.12);
-    --status-info-container: rgba(10, 129, 151, 0.12);
-    --sm-aqua: #0A8197;
-    --sm-lime: #0F9D63;
+    --inverse-primary: #5FD6E6;
+    --status-success: #3F7A00;
+    --status-warning: #9A5B00;
+    --status-danger: #B3361B;
+    --status-info: #00758A;
+    --status-success-container: rgba(63, 122, 0, 0.12);
+    --status-warning-container: rgba(154, 91, 0, 0.12);
+    --status-danger-container: rgba(179, 54, 27, 0.12);
+    --status-info-container: rgba(0, 117, 138, 0.12);
+    --sm-aqua: #00758A;
+    --sm-lime: #3F7A00;
     --sm-line: rgba(20, 40, 70, 0.14);
     --sm-card: rgba(255, 255, 255, 0.72);
-    --sm-page-bg: radial-gradient(1100px 620px at 88% -12%, rgba(53, 208, 230, 0.18), transparent 62%), linear-gradient(170deg, #E9F1F8, #DCE7F2 70%);
+    --sm-page-bg: radial-gradient(1100px 620px at 88% -12%, rgba(95, 214, 230, 0.18), transparent 62%), linear-gradient(170deg, #E9F1F8, #DCE7F2 70%);
     --shadow-sm: 0 1px 2px rgba(20, 40, 70, 0.08);
     --shadow-md: 0 6px 16px rgba(20, 40, 70, 0.12);
     --shadow-lg: 0 10px 28px rgba(20, 40, 70, 0.14);
@@ -135,8 +135,8 @@ html[data-stil="launcher"][data-theme="light"]:not(#pn) {
     --pn-glas-schatten: 0 10px 28px rgba(20, 40, 70, 0.12);
     --pn-leiste: rgba(255, 255, 255, 0.74);
     --pn-leiste-dicht: rgba(250, 252, 255, 0.97);
-    --pn-aktiv-a: rgba(10, 129, 151, 0.18);
-    --pn-aktiv-b: rgba(10, 129, 151, 0.07);
+    --pn-aktiv-a: rgba(0, 117, 138, 0.18);
+    --pn-aktiv-b: rgba(0, 117, 138, 0.07);
 }
 
 /* ---------- Grund und Schrift ---------- */
@@ -173,11 +173,11 @@ html[data-stil="launcher"]:not(#pn) .hc h2 {
 }
 html[data-stil="launcher"]:not(#pn) .hc h2 .more { letter-spacing: 0; color: var(--primary); }
 html[data-stil="launcher"]:not(#pn) .c-hero {
-    background-image: radial-gradient(420px 260px at 0% 0%, rgba(53, 208, 230, 0.16), rgba(53, 208, 230, 0) 70%),
+    background-image: radial-gradient(420px 260px at 0% 0%, rgba(95, 214, 230, 0.16), rgba(95, 214, 230, 0) 70%),
         linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 45%);
 }
 html[data-stil="launcher"]:not(#pn) .act.primary, html[data-stil="launcher"]:not(#pn) .act.primary svg {
-    background: #35D0E6; color: #04202A;
+    background: #5FD6E6; color: #002A33;
 }
 html[data-stil="launcher"]:not(#pn) .act.primary svg { background: none; }
 
@@ -187,7 +187,7 @@ html[data-stil="launcher"]:not(#pn) .sidebar {
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
     border-right: 1px solid var(--sm-line);
 }
-html[data-stil="launcher"]:not(#pn) .sidebar::before { background: linear-gradient(90deg, #35D0E6, #7A8CFF); }
+html[data-stil="launcher"]:not(#pn) .sidebar::before { background: linear-gradient(90deg, #5FD6E6, #7A8CFF); }
 html[data-stil="launcher"]:not(#pn) .sidebar-nav .nav-link { border-radius: 999px; }
 html[data-stil="launcher"]:not(#pn) .sidebar-nav .nav-link.active,
 html[data-stil="launcher"]:not(#pn) .sidebar-nav .nav-link[aria-current="page"] {

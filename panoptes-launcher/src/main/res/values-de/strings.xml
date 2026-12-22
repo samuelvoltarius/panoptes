@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">Lädt nicht</string>
     <string name="akku_ziel">Ziel %1$s %%</string>
     <string name="alle_apps">Alle Apps</string>
-    <string name="alle_kacheln_da">Alle Kacheln sind schon auf deinen Seiten.</string>
     <string name="an">an</string>
     <string name="app_fehlt">Diese App ist nicht installiert.</string>
     <string name="app_hinzu">App hinzufügen</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Diese Android-Einstellungsseite gibt es auf diesem Gerät nicht. Ohne sie bleibt diese Funktion aus.</string>
     <string name="luft_format">Luft PM2,5 innen %1$s · außen %2$s</string>
     <string name="medien_nichts">Es läuft nichts</string>
-    <string name="medien_ohne_zugriff">Medien</string>
     <string name="medien_zugriff">Titel und Cover anzeigen</string>
     <string name="medien_zugriff_text">Für Titel, Cover und den Benachrichtigungspunkt muss Android dem Panoptes Launcher den „Benachrichtigungszugriff“ erlauben. Der Launcher liest nur die laufende Mediensitzung und die Zahl der Benachrichtigungen, speichert und sendet nichts. Du kannst es jederzeit wieder ausschalten.</string>
     <string name="musik_pause">Wiedergabe/Pause</string>
@@ -126,7 +124,7 @@
     <string name="klima_an_aus">Klima an/aus</string>
     <string name="klima_nicht_erlaubt">Klima bedienen geht nur mit dem Panoptes Launcher derselben Signatur wie Panoptes.</string>
     <string name="klima_gesperrt">Klima ist gerade gesperrt.</string>
-    <string name="klima_keine_wirkung">Die Klimaanlage hat nicht reagiert.</string>
+    <string name="klima_keine_wirkung">Die Klima hat nicht reagiert.</string>
     <string name="klima_stufe_unbekannt">Gebläsestufe unbekannt. Erst Klima einschalten.</string>
     <string name="update_titel">Update verfügbar</string>
     <string name="update_panoptes">Panoptes %1$s</string>
@@ -213,6 +211,12 @@
     <string name="groesse_groesser">Größer</string>
     <string name="groesse_hinweis">Automatisch passt den Launcher an deinen Bildschirm an. Wirkt trotzdem alles zu groß oder zu klein, wähl Kleiner oder Größer.</string>
     <string name="erweitert">Mehr</string>
+    <string name="grp_aussehen">Aussehen</string>
+    <string name="grp_startseite">Startseite</string>
+    <string name="grp_musik">Musik und Sprache</string>
+    <string name="grp_auto">Auto</string>
+    <string name="grp_zusatz">Zusatzfunktionen</string>
+    <string name="grp_sichern">Sichern und Info</string>
     <string name="zurueck">Zurück</string>
     <string name="leiste_musik">Pause/Weiter</string>
     <string name="leiste_zurueck">Zurück</string>
@@ -265,15 +269,14 @@
     <string name="widget_schloss">Schloss</string>
     <string name="widget_laden">Laden</string>
     <string name="widget_kamera">Live-Kamera</string>
-    <string name="schloss_zu">Verriegelt</string>
-    <string name="schloss_offen">Offen</string>
+    <string name="schloss_zu">Zugesperrt</string>
+    <string name="schloss_offen">Aufgesperrt</string>
     <string name="schloss_frage">Ver- und Entriegeln geht in Panoptes, dort bestätigst du den Befehl. Jetzt Panoptes öffnen?</string>
     <string name="in_panoptes">In Panoptes öffnen</string>
     <string name="laden_aktiv">Lädt</string>
     <string name="laden_nicht">Lädt nicht</string>
     <string name="laden_ziel">Ziel %1$d %%</string>
     <string name="laden_rest">noch %1$d min</string>
-    <string name="kamera_tipp">Antippen für die Live-Ansicht</string>
     <!-- 0.1.41 (CP): Kachel CarPlay / Android Auto (Werks-Apps, Start im Vollbild) -->
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>
@@ -420,8 +423,8 @@
     <string name="fenster_alle_stand">%1$d von %2$d Seitenfenstern offen.</string>
     <string name="fenster_alle_achtung">Achte darauf, dass keine Hände oder Tiere im Fenster sind.</string>
     <string name="fenster_sperre_fahrt">Gesperrt während der Fahrt – erst anhalten.</string>
-    <string name="ansicht_verriegelt">Verriegelt</string>
-    <string name="ansicht_entriegelt">Entriegelt</string>
+    <string name="ansicht_verriegelt">Zugesperrt</string>
+    <string name="ansicht_entriegelt">Aufgesperrt</string>
     <string name="ansicht_tuer_offen">Tür offen</string>
     <string name="ansicht_laedt">Lädt</string>
     <string name="fahrzeug_form">Fahrzeugform</string>
@@ -467,8 +470,8 @@
     <string name="haus_aus">Aus</string>
     <string name="haus_offen">Offen</string>
     <string name="haus_zu">Zu</string>
-    <string name="haus_verriegelt">Verriegelt</string>
-    <string name="haus_entriegelt">Entriegelt</string>
+    <string name="haus_verriegelt">Zugesperrt</string>
+    <string name="haus_entriegelt">Aufgesperrt</string>
     <string name="haus_nicht_lesbar">Haus-Status nicht verfügbar.</string>
     <string name="profil_titel">Fahrerprofile</string>
     <string name="profil_name_1">Profil 1</string>

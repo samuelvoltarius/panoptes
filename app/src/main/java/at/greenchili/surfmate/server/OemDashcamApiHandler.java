@@ -4,8 +4,6 @@ import at.greenchili.surfmate.logging.DaemonLogger;
 
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 
 /**
@@ -1420,15 +1418,9 @@ public class OemDashcamApiHandler {
      */
     private static String execShell(String cmd) {
         try {
-            Process p = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            StringBuilder out = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                out.append(line).append('\n');
-            }
-            p.waitFor();
-            return out.toString().trim();
+            at.greenchili.surfmate.util.ShellFrist.Ergebnis e = at.greenchili.surfmate.util.ShellFrist.sh(cmd);
+            if (!e.fertig) logger.warn("execShell: keine Antwort in der Frist, abgebrochen: '" + cmd + "'");
+            return e.text.trim();
         } catch (Exception e) {
             logger.warn("execShell failed for '" + cmd + "': " + e.getMessage());
             return "";

@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">Laadt niet</string>
     <string name="akku_ziel">Doel %1$s%%</string>
     <string name="alle_apps">Alle apps</string>
-    <string name="alle_kacheln_da">Alle tegels staan al op je pagina’s.</string>
     <string name="an">aan</string>
     <string name="app_fehlt">Deze app is niet geïnstalleerd.</string>
     <string name="app_hinzu">App toevoegen</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Deze Android-instellingenpagina bestaat niet op dit apparaat. Zonder deze pagina blijft deze functie uit.</string>
     <string name="luft_format">Lucht PM2,5 binnen %1$s · buiten %2$s</string>
     <string name="medien_nichts">Er speelt niets</string>
-    <string name="medien_ohne_zugriff">Media</string>
     <string name="medien_zugriff">Titel en hoes tonen</string>
     <string name="medien_zugriff_text">Voor titel, hoes en de meldingsstip moet Android de Panoptes Launcher „toegang tot meldingen” geven. De launcher leest alleen de lopende mediasessie en het aantal meldingen, slaat niets op en verstuurt niets. Altijd weer uit te zetten.</string>
     <string name="musik_pause">Afspelen/Pauze</string>
@@ -213,6 +211,12 @@
     <string name="groesse_groesser">Groter</string>
     <string name="groesse_hinweis">Automatisch past de launcher aan je scherm aan. Lijkt alles nog te groot of te klein, kies dan Kleiner of Groter.</string>
     <string name="erweitert">Meer</string>
+    <string name="grp_aussehen">Uiterlijk</string>
+    <string name="grp_startseite">Startpagina</string>
+    <string name="grp_musik">Muziek en spraak</string>
+    <string name="grp_auto">Auto</string>
+    <string name="grp_zusatz">Extra functies</string>
+    <string name="grp_sichern">Back-up en info</string>
     <string name="zurueck">Terug</string>
     <string name="leiste_musik">Pauze/Afspelen</string>
     <string name="leiste_zurueck">Vorige</string>
@@ -273,7 +277,6 @@
     <string name="laden_nicht">Laadt niet</string>
     <string name="laden_ziel">Doel %1$d %%</string>
     <string name="laden_rest">nog %1$d min</string>
-    <string name="kamera_tipp">Tik voor het live-beeld</string>
     <!-- 0.1.41 (CP): Kachel CarPlay / Android Auto (Werks-Apps, Start im Vollbild) -->
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>

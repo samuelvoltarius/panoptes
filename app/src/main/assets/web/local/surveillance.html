@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/theme.js?v=16"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
     <!--
       Per-page bottom-tab manifest. Five tabs grouped by user task:
         General   — mode toggle + schedule + deterrent (when/how surveillance runs)
@@ -34,8 +34,8 @@
             { id: 'storage',   label: 'Storage',   i18n: 'surveillance.tab_storage',   svg: '<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' }
         ];
     </script>
-    <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/app-tabs.js?v=3"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         /* Per-camera detection toggles — 2-column on tablets, single column on
            narrow phones so the toggle never runs out of room next to the label. */
@@ -869,25 +869,6 @@
                                 <div class="setting-info">
                                     <div class="setting-name" data-i18n="surveillance.screen_deterrent_image">Eigenes Bild, GIF oder Video</div>
                                     <div class="setting-desc" data-i18n="surveillance.screen_deterrent_image_desc">PNG, JPG, WebP oder GIF bis 8 MB, oder ein MP4-Video bis 10 s, 1080p und 10 MB. Ein Video wiederholt sich, solange die Warnung zu sehen ist; es läuft ohne Ton.</div>
-                                    <div class="setting-desc" style="display:none" style="margin-top: 12px; color: var(--text-primary);">
-                                        <div style="font-weight:600; margin-bottom:8px;" data-i18n="surveillance.themes_title">Designs von Giovanni Mirulla</div>
-                                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                                            <!-- Theme 1 -->
-                                            <div style="border:1px solid var(--card-border); border-radius:8px; padding:8px; background:var(--bg-base); width: 140px; text-align: center;">
-                                                <div style="font-size:14px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_1">Wächter 1</div>
-                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:14px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry1.gif', this)">
-                                                    <span data-i18n="surveillance.download_set">Laden und verwenden</span>
-                                                </button>
-                                            </div>
-                                            <!-- Theme 2 -->
-                                            <div style="border:1px solid var(--card-border); border-radius:8px; padding:8px; background:var(--bg-base); width: 140px; text-align: center;">
-                                                <div style="font-size:14px; font-weight:600; margin-bottom:8px;" data-i18n="surveillance.screen_design_2">Wächter 2</div>
-                                                <button type="button" class="btn btn-primary" style="width:100%; font-size:14px; padding:6px 0;" onclick="SurvSettings.downloadAndSetTheme('', 'sentry2.gif', this)">
-                                                    <span data-i18n="surveillance.download_set">Laden und verwenden</span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="setting-control">
                                     <input type="file" id="screenDeterrentFile" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4" style="display:none;" onchange="SurvSettings.uploadScreenDeterrentImage(this.files[0])">
@@ -1452,12 +1433,12 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/pip.js?v=4"></script>
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/waechter-zustand.js?v=3"></script>
-    <script src="../shared/surveillance.js?v=survtoggle17"></script>
+    <script src="../shared/surveillance.js?v=survtoggle18"></script>
     <script src="../shared/safe-locations.js?v=ml5"></script>
     <script src="../shared/roi-schedule.js?v=4"></script>
     <script src="../shared/parking-settings.js?v=4"></script>

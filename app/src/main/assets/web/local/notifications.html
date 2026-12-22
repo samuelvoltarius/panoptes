@@ -10,8 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <title data-i18n="app.notifications_title">Meldungen – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
     <!--
       WebView detection MUST run before app-tabs.js builds the tab bar so
       we can filter OT_TABS to the Telegram-only flow on the head unit.
@@ -29,7 +29,8 @@
         })();
     </script>
     <!--
-      Bottom-tab manifest for Notifications. Three task-based tabs:
+      Bottom-tab manifest for Notifications. Without a hash the page shows only
+      the log („Verlauf“); with #push / #telegram / #devices the settings tabs:
         Push     — per-device push permission + per-category toggles
         Telegram — Two-stage Telegram alerts + tier filter (was on Surveillance)
         Devices  — registered push subscriptions
@@ -54,12 +55,18 @@
         // The Log tab reads persisted history (no tunnel needed) so it is useful
         // in the head-unit WebView too — keep it alongside Telegram there. Push
         // and Devices still make no sense in-car and are filtered out.
-        window.OT_TABS = (typeof window.AndroidBridge !== 'undefined')
-            ? __OT_ALL_TABS.filter(function (t) { return t.id === 'telegram' || t.id === 'log'; })
-            : __OT_ALL_TABS;
+        // 0.1.43.49 (M1): „Verlauf“ zeigt nur den Verlauf. Die Einstellungen dieses Geräts öffnet „Was gemeldet wird“
+        // (notifications.html#push, #telegram, #devices); dann stehen nur sie in den Reitern.
+        var __otEinstellungen = function () { return /^#(push|telegram|devices)$/.test(window.location.hash || ''); };
+        var __otStart = __otEinstellungen();
+        window.OT_TABS = __OT_ALL_TABS.filter(function (t) {
+            if (!__otStart) return t.id === 'log';
+            return t.id !== 'log' && (typeof window.AndroidBridge === 'undefined' || t.id === 'telegram');
+        });
+        window.addEventListener('hashchange', function () { if (__otEinstellungen() !== __otStart) window.location.reload(); });
     </script>
-    <script src="../shared/app-tabs.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/app-tabs.js?v=3"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <link rel="manifest" href="/manifest.json">
     <style>
         .notif-page-body { max-width: 720px; margin: 0 auto; }
@@ -107,7 +114,7 @@
             cursor: help;
         }
         .notif-sev-pill.warn { color: #FFB75A; background: rgba(255,183,90,0.1); }
-        .notif-sev-pill.critical { color: #FF6B6B; background: rgba(255,107,107,0.1); }
+        .notif-sev-pill.critical { color: var(--error); background: rgba(255,107,107,0.1); }
         .notif-sev-pill.auto { color: #00E5FF; background: rgba(0,229,255,0.1); }
         /* Tooltip is a child of the pill (anchored to it), positioned just
            below-right of the pill, kept narrow enough that it never covers
@@ -178,7 +185,7 @@
             font-family: inherit;
         }
         .notif-btn:hover { background: rgba(0,229,255,0.15); }
-        .notif-btn.danger { border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.08); color: #FF6B6B; }
+        .notif-btn.danger { border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.08); color: var(--error); }
         .notif-btn.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
         /* Minimum-importance segmented control. ES5/Chrome-58 safe (flexbox,
            no gap on the segments themselves — border-collapse look via -1px). */
@@ -218,7 +225,7 @@
         }
         .notif-status.ok    { background: rgba(0,229,255,0.08); color: #00E5FF; }
         .notif-status.warn  { background: rgba(255,183,90,0.08); color: #FFB75A; }
-        .notif-status.error { background: rgba(255,107,107,0.08); color: #FF6B6B; }
+        .notif-status.error { background: rgba(255,107,107,0.08); color: var(--error); }
         .notif-status code {
             background: var(--bg-elevated); padding: 2px 6px; border-radius: 4px;
             font-family: 'JetBrains Mono', monospace; font-size: 14px;
@@ -237,7 +244,7 @@
             justify-self: center;
         }
         .notif-permission-row.granted::before { background: #00E5FF; box-shadow: 0 0 8px rgba(0,229,255,0.6); }
-        .notif-permission-row.denied::before  { background: #FF6B6B; }
+        .notif-permission-row.denied::before  { background: var(--error); }
         .notif-permission-row.default::before { background: #FFB75A; }
         .notif-permission-state {
             grid-column: 2; grid-row: 1;
@@ -310,7 +317,7 @@
         }
         /* Server rejected the value, or it fails the local sanity check. */
         .notif-num.invalid {
-            border-color: #FF6B6B;
+            border-color: var(--error);
             box-shadow: 0 0 0 2px rgba(255,107,107,0.18);
         }
         .notif-range-sep { color: var(--text-muted); font-size: 14px; }
@@ -1059,14 +1066,14 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/ts-https.js?v=3"></script>
+    <script src="../shared/ts-https.js?v=4"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <!-- surveillance.js owns the SurvSettings module that backs the Telegram
          tier toggles. We load it here so the v2TelegramSendStartPing /
          v2TelegramTierGroup controls hooked into surveillance.js wiring
          keep firing without a per-page bridge. -->
-    <script src="../shared/surveillance.js?v=survtoggle17"></script>
+    <script src="../shared/surveillance.js?v=survtoggle18"></script>
     <script src="../shared/notif-log.js?v=3"></script>
     <script>
         function toggleSidebar() {

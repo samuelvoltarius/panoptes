@@ -246,7 +246,7 @@ public class TariffProfile {
 
     @Override
     public String toString() {
-        return "TariffProfile{" + label + " @" + latitude + "," + longitude
-                + " r=" + radiusMeters + "m ac=" + acRate + " dc=" + dcRate + "}";
+        return "TariffProfile{"
+                + "r=" + radiusMeters + "m ac=" + acRate + " dc=" + dcRate + "}";
     }
 }

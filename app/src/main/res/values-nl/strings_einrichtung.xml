@@ -72,25 +72,19 @@
     <string name="einr_unbekannter_schritt_schliessen">Configuratie sluiten</string>
     <string name="einr_sprache_titel">Taal</string>
     <string name="einr_sprache_text">Welke taal moet Panoptes gebruiken?</string>
-    <string name="einr_autostart_spaeter">Ik doe het later</string>
     <string name="einr_usb_titel">Goedkeuring voor Panoptes (USB-foutopsporing)</string>
     <string name="einr_usb_warum">Om op de achtergrond te blijven draaien en zichzelf te herstellen, heeft Panoptes eenmalig goedkeuring nodig.</string>
     <string name="einr_usb_popup">Android toont zo meteen een venster: ‘USB-foutopsporing toestaan?’. Vink daar ‘Altijd toestaan vanaf deze computer’ aan en tik op ‘Toestaan’.</string>
     <string name="einr_usb_knopf">Goedkeuring vragen</string>
     <string name="einr_usb_knopf_warte">Goedkeuring wordt gevraagd …</string>
     <string name="einr_usb_knopf_nochmal">Opnieuw vragen</string>
-    <string name="einr_usb_knopf_nur_auto">Alleen op het voertuigdisplay</string>
-    <string name="einr_usb_popup_jetzt">Vink in het Android-venster ‘Altijd toestaan’ aan en tik op ‘Toestaan’.</string>
-    <string name="einr_usb_warte">Wachten op goedkeuring …</string>
     <string name="einr_usb_zeit_abgelaufen">Het Android-venster is niet verschenen. Open de Android-instellingen en controleer onder ‘Ontwikkelaarsopties’:\n1. ‘USB-foutopsporing’ staat aan.\n2. Zet het eenmaal uit en weer aan.\n3. Tik, indien beschikbaar, op ‘USB-foutopsporingsautorisaties intrekken’.\nGa daarna terug naar Panoptes en tik op ‘Opnieuw vragen’.</string>
     <string name="einr_usb_nur_infotainment">Deze Panoptes-kernapp werkt alleen op het BYD-infotainmentsysteem. Een gewone Android-telefoon heeft de lokale ADB-service niet, waardoor hier geen goedkeuringsvenster kan verschijnen. Installeer en open Panoptes op het voertuigdisplay.</string>
-    <string name="einr_usb_ok">Goedkeuring gegeven, Panoptes draait.</string>
     <string name="einr_auto_titel">Dit kan je auto …</string>
     <string name="einr_auto_unbekannt">Panoptes kon nog niet controleren wat je auto kan. Dat doet Panoptes later.</string>
     <string name="einr_auto_ausblenden">Wat je auto niet kan, verbergen we.</string>
     <string name="einr_auto_modell">Welke auto rijd je?</string>
     <string name="einr_auto_menueweg">Panoptes leest het model uit de auto. Lukt dat niet: Instellingen → Alle instellingen → Auto en scherm → Voertuig handmatig toevoegen.</string>
-    <string name="einr_auto_gewaehlt">Model opgeslagen.</string>
     <string name="einr_auto_weiss_nicht_satz">Geen probleem. Panoptes schat de waarden tot je later het model kiest.</string>
     <string name="einr_f_kameras">Camera’s</string>
     <string name="einr_f_kameras_n" formatted="true">Camera’s (%1$d)</string>
@@ -134,9 +128,6 @@
     <string name="einr_st_entfaellt">niet van toepassing</string>
     <string name="einr_st_ungeprueft">nog niet gecontroleerd</string>
     <string name="einr_fertig_knopf">Afronden</string>
-    <string name="einr_fertig_schliessen">Sluiten zonder rondleiding</string>
-    <string name="einr_rundgang_frage">Korte rondleiding door Panoptes?</string>
-    <string name="einr_rundgang_ja">Ja, laat me Panoptes zien</string>
     <string name="einr_extra_notzugang_titel">Noodtoegang voor onderhoud op afstand</string>
     <string name="einr_extra_notzugang_text">Een tweede, aparte weg in de auto voor onderhoud, voor het geval de normale toegang op afstand ooit niet meer werkt. Hij loopt via je eigen Tailscale-netwerk: alleen apparaten in je tailnet bereiken hem, en alleen voor onderhoud, niet de Panoptes-interface. Standaard uit. Je kunt hem altijd uitzetten onder Instellingen → Alle instellingen → Noodtoegang.</string>
     <!-- 0.1.22 Gewohnheiten (GEWOHNHEITEN_KONZEPT §2, Regel 2) -->
@@ -155,14 +146,11 @@
     <string name="einr_freigabe_anzeige">Meldingen over andere apps</string>
     <string name="einr_freigabe_rechte">Camera, locatie, opslag</string>
     <string name="einr_freigabe_knopf">Toestaan</string>
-    <string name="einr_handy_kurz">Scan een code met je telefoon. Dan zie je je auto op je telefoon, ook onderweg.</string>
-    <string name="einr_handy_qr_knopf">QR-code tonen</string>
     <string name="einr_handy_s1">Open de Panoptes-app op je telefoon.</string>
     <string name="einr_handy_s2">Tik op “Auto koppeln” (auto koppelen).</string>
     <string name="einr_handy_s3">Richt de telefoon op deze code.</string>
     <string name="einr_handy_keine_app">Nog geen app? Tik op “Later”. Panoptes werkt ook zonder.</string>
     <string name="einr_handy_verbunden">Telefoon verbonden.</string>
-    <string name="einr_noch_titel">Nog instellen</string>
     <string name="einr_noch_text">Alles is vrijwillig. Kan altijd.</string>
     <string name="einr_noch_knopf">Instellen</string>
     <string name="einr_noch_erledigt">Klaar / niet nodig</string>

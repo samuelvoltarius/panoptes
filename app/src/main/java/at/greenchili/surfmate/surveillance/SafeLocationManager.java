@@ -92,7 +92,7 @@ public class SafeLocationManager {
         invalidateGeoCacheNear(lat, lng, radiusM);
         // Re-evaluate immediately — maybe we just added a zone we're inside
         reevaluateZone();
-        CameraDaemon.log(TAG + ": Added zone '" + name + "' at " + lat + "," + lng + " r=" + radiusM + "m");
+        CameraDaemon.log(TAG + ": Zone angelegt, r=" + radiusM + "m");
         return zone;
     }
 

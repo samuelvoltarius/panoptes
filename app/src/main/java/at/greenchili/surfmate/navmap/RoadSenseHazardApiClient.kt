@@ -13,8 +13,7 @@ import java.util.concurrent.TimeUnit
  * Thin HTTP client over the daemon's `/api/roadsense/hazards` surface, used
  * by [RoadSenseMapActivity].
  *
- * Mirrors [at.greenchili.surfmate.ui.util.RecordingsApiClient] exactly: an
- * OkHttp-backed object, hardcoded loopback BASE_URL, all methods SYNC
+ * An OkHttp-backed object, hardcoded loopback BASE_URL, all methods SYNC
  * (callers run them on a background executor) and NEVER throwing — failures
  * map to null/false so the map can keep its last good data and never crash
  * or block the UI thread.

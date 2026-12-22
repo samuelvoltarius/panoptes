@@ -306,11 +306,4 @@ class RasterLayout(ctx: Context, private val spalten: Int, private val zeilen: I
             k.layout(x, y, x + k.measuredWidth, y + k.measuredHeight)
         }
     }
-
-    /** Zelle unter einem Punkt (für Ziehen im Bearbeiten-Modus), auf das Raster begrenzt. */
-    fun zelleBei(px: Float, py: Float, b: Int, h: Int): Pair<Int, Int> {
-        val x = ((px - paddingLeft) / (zellBreite + luecke)).toInt().coerceIn(0, spalten - b)
-        val y = ((py - paddingTop) / (zellHoehe + luecke)).toInt().coerceIn(0, zeilen - h)
-        return x to y
-    }
 }

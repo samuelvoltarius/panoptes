@@ -180,7 +180,7 @@ class RawImuRecorder(
         else sb.append(",,,,")
         sb.append(",,,,").append(safe)         // inEvent,gx,gy,gz blank then label
         offer(sb.toString())
-        Log.i(TAG, "ground-truth MARK '$safe' @${pose?.lat},${pose?.lng}")
+        Log.i(TAG, "ground-truth MARK '$safe'")
     }
 
     private fun offer(line: String) {

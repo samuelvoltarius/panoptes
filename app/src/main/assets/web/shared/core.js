@@ -1470,8 +1470,12 @@ BYD.core = {
         }
     },
 
-    /** Escape HTML */
-    _esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; },
+    /** Escape HTML, auch Anführungszeichen (0.1.43.49: die eine Stelle; geht damit auch in Attributwerten) */
+    _esc(s) {
+        return String(s === null || s === undefined ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    },
 
     /** WiFi SVG icon */
     _wifiSvg() {

@@ -60,14 +60,6 @@
     <color name="surfmate_status_danger_dark">#FF8A6B</color>
     <color name="surfmate_status_info_dark">#5FD6E6</color>
 
-    <!-- Container tones for the status colors above, for status pills that need
-         a fill rather than just text. Alpha lets the hero card's ribbon carry
-         through the pills. -->
-    <color name="surfmate_status_success_container_dark">#CC2C4700</color>
-    <color name="surfmate_status_warning_container_dark">#CC363F40</color>
-    <color name="surfmate_status_danger_container_dark">#CC5C1A0B</color>
-    <color name="surfmate_status_info_container_dark">#CC0B5C66</color>
-
     <!-- Dark overrides for the public semantic color contract. -->
     <color name="md_sys_color_primary">@color/md_sys_color_primary_dark</color>
     <color name="md_sys_color_on_primary">@color/md_sys_color_on_primary_dark</color>
@@ -108,9 +100,5 @@
     <color name="surfmate_status_warning">@color/surfmate_status_warning_dark</color>
     <color name="surfmate_status_danger">@color/surfmate_status_danger_dark</color>
     <color name="surfmate_status_info">@color/surfmate_status_info_dark</color>
-    <color name="surfmate_status_success_container">@color/surfmate_status_success_container_dark</color>
-    <color name="surfmate_status_warning_container">@color/surfmate_status_warning_container_dark</color>
-    <color name="surfmate_status_danger_container">@color/surfmate_status_danger_container_dark</color>
-    <color name="surfmate_status_info_container">@color/surfmate_status_info_container_dark</color>
 
 </resources>

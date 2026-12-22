@@ -127,7 +127,16 @@ public class WebStilLauncherTest {
             assertTrue("Nacht " + v, nacht.contains(v));
             assertTrue("Tag " + v, tag.contains(v));
         }
-        assertTrue(css.contains("--primary: #35D0E6;") && css.contains("--status-warning: #FFB454;") && css.contains("--status-success: #5EE3A1;"));
+        // 0.1.43.49: Signalfarben wie im Launcher aus der gemeinsamen Palette (vorher Handy-Töne)
+        org.json.JSONObject themen = new org.json.JSONObject(lies(WEB + "shared/gemeinsam/farben.json")).getJSONObject("themen");
+        String[][] paare = { {"--primary", "info"}, {"--on-primary", "auf_info"}, {"--status-info", "info"}, {"--status-warning", "warnung"},
+                {"--status-success", "erfolg"}, {"--status-danger", "fehler"}, {"--error", "fehler"} };
+        String nachtBlock = block(css, "html[data-stil=\"launcher\"]:not(#pn) {");
+        String tagBlock = block(css, "html[data-stil=\"launcher\"][data-theme=\"light\"]:not(#pn) {");
+        for (String[] p : paare) {
+            assertTrue("Nacht " + p[0], nachtBlock.contains(" " + p[0] + ": " + themen.getJSONObject("dunkel").getString(p[1]) + ";"));
+            assertTrue("Tag " + p[0], tagBlock.contains(" " + p[0] + ": " + themen.getJSONObject("hell").getString(p[1]) + ";"));
+        }
     }
 
     // ---------- Abdeckung: jede Seite mit dem Panoptes-Design bekommt auch den Launcher-Stil ----------
@@ -141,14 +150,14 @@ public class WebStilLauncherTest {
             String h = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
             if (!h.contains("styles.css")) continue;
             if (!h.contains("theme.js")) continue;   // eingebettete Launcher-Seiten ohne Panoptes-Thema
-            assertTrue(f.getName() + ": neue theme.js", h.contains("theme.js?v=15"));
+            assertTrue(f.getName() + ": neue theme.js", h.contains("theme.js?v=16"));
             assertFalse(f.getName(), h.contains("theme.js?v=13"));
             n++;
         }
         assertTrue("alle Hauptseiten", n >= 40);
         for (String haupt : new String[] { "index", "navi", "trips", "vehicle-control", "waechter", "recording", "automations", "apps", "display", "system" }) {
             String h = lies(WEB + "local/" + haupt + ".html");
-            assertTrue(haupt, h.contains("theme.js?v=15") && h.contains("styles.css"));
+            assertTrue(haupt, h.contains("theme.js?v=16") && h.contains("styles.css"));
         }
     }
 

@@ -2,9 +2,6 @@ package at.greenchili.surfmate.abrp;
 
 import at.greenchili.surfmate.logging.DaemonLogger;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-
 /**
  * Detects whether the ABRP app is currently running on this head unit, so
  * telemetry can be streamed only while the user is actually route-planning.
@@ -115,24 +112,12 @@ public class AbrpAppPresence {
     }
 
     private String runShell(String cmd) {
-        Process p = null;
         try {
-            p = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
-            StringBuilder sb = new StringBuilder();
-            try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
-                String line;
-                int lines = 0;
-                while ((line = r.readLine()) != null && lines++ < 20) {
-                    sb.append(line).append('\n');
-                }
-            }
-            p.waitFor();
-            return sb.toString();
+            at.greenchili.surfmate.util.ShellFrist.Ergebnis e = at.greenchili.surfmate.util.ShellFrist.sh(cmd);
+            return e.fertig ? e.text : null;
         } catch (Exception e) {
             logger.debug("shell failed: " + e.getMessage());
             return null;
-        } finally {
-            if (p != null) p.destroy();
         }
     }
 }

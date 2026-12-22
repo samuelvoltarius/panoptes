@@ -471,17 +471,23 @@ public final class AppUpdateDienst {
             }
         }, 10 * 60, 60, TimeUnit.SECONDS);
         // eigener Faden: takt() kann beim Laden lange blockieren, die Karte muss beim Gangwechsel sofort weg
-        Executors.newSingleThreadScheduledExecutor(r -> {
+        ScheduledExecutorService hinweis = Executors.newSingleThreadScheduledExecutor(r -> {
             Thread t = new Thread(r, "AppUpdate-Hinweis");
             t.setDaemon(true);
             return t;
-        }).scheduleWithFixedDelay(() -> {
-            try {
-                d.hinweisTakt();
-            } catch (Throwable t) {
-                logger.warn("hinweis: " + t.getMessage());
+        });
+        hinweis.schedule(new Runnable() {
+            @Override public void run() {
+                long pause = HINWEIS_LEERLAUF_MS;
+                try {
+                    d.hinweisTakt();
+                    pause = d.hinweisPauseMs();
+                } catch (Throwable t) {
+                    logger.warn("hinweis: " + t.getMessage());
+                }
+                hinweis.schedule(this, pause, TimeUnit.MILLISECONDS);
             }
-        }, 60, 1, TimeUnit.SECONDS);
+        }, 60, TimeUnit.SECONDS);
         // 0.1.43.17: eigener Faden für die Wächter-Frage; sie blockiert, solange der Dialog offen ist (bis ca. 3 min),
         // der Update-Takt läuft unterdessen weiter
         Executors.newSingleThreadScheduledExecutor(r -> {
@@ -828,6 +834,17 @@ public final class AppUpdateDienst {
     }
 
     private static final long HINWEIS_BLICK_MS = 5_000L;
+    static final long HINWEIS_LEERLAUF_MS = 30_000L;
+
+    /** 0.1.43.49: Jede Sekunde nur, solange die Karte steht; gibt es nichts zu zeigen, reichen 30 s. */
+    long hinweisPauseMs() {
+        synchronized (lock) {
+            if (hinweisGriff != null) return 1_000L;
+            boolean etwasDa = umstellungKarte
+                    || verfuegbar != null && verfuegbar.versionCode > env.installierterVc();
+            return etwasDa ? HINWEIS_BLICK_MS : HINWEIS_LEERLAUF_MS;
+        }
+    }
 
     // ------------------------------------------------------------------ Ablauf
 

@@ -1046,8 +1046,8 @@
             { href: 'navi.html',            label: 'Navigation',         i18n: 'shell.page_navi', stufe: 'a' },
             { href: 'trips.html',           label: 'Fahrten',            i18n: 'nav.trips', stufe: 'b' },
             { href: 'charging.html',        label: 'Unterwegs',          i18n: 'shell.page_laden_unterwegs', teil: 'laden', stufe: 'a' },
-            { href: 'wallbox.html',         label: 'Wallbox',            i18n: 'shell.page_wallbox', teil: 'laden', stufe: 'b' },
             { href: 'ladeplan.html',        label: 'Zu Hause laden',     i18n: 'shell.page_ladeplan', teil: 'laden', stufe: 'b' },
+            { href: 'wallbox.html',         label: 'Wallbox einrichten', i18n: 'shell.page_wallbox', teil: 'laden', stufe: 'b' },
             { href: 'bericht.html',         label: 'Monatsbericht',      i18n: 'shell.page_report', stufe: 'b' },
             { href: 'road-sense.html',      label: 'Straßenzustand',     i18n: 'shell.page_road', stufe: 'b' }
         ] },
@@ -1082,10 +1082,10 @@
             { href: 'dateien.html',         label: 'Dateien',            i18n: 'shell.page_dateien', stufe: 'b' },
             // 0.1.43 (S3): die Seite zeigt den Panoptes-Bildschirm im Auto auf Handy/PC (nicht das Handy im Auto); am
             // Display selbst ohne Sinn (man sieht ihn ja schon) – fern: nur in der Fernbedienung als Reiter
-            { href: 'remote-dev-view.html', label: 'Bildschirm im Auto', i18n: 'shell.page_bildschirm', fern: true, stufe: 'c' },
+            { href: 'remote-dev-view.html', label: 'Nur Panoptes ansehen', i18n: 'shell.page_bildschirm', fern: true, stufe: 'c' },
             // Fernansicht ganzes Display (05.12.): vom Handy/PC jede App sehen und im Stand bedienen; am Display zeigt
             // dieselbe Seite, ob jemand zusieht, mit „Beenden“ und der Dauer-Erlaubnis (ab Werk aus)
-            { href: 'fernansicht.html',     label: 'Bildschirm am Handy', i18n: 'shell.page_fernansicht', stufe: 'b' },
+            { href: 'fernansicht.html',     label: 'Auto-Bildschirm am Handy', i18n: 'shell.page_fernansicht', stufe: 'b' },
             // 0.1.38: alles fürs Display im Auto auf einer Seite (Tacho, Hintergrund, Display-Sperre, Launcher)
             { href: 'display.html',         label: 'Display',            i18n: 'shell.page_display', stufe: 'b' },
             // 0.1.38: Startbildschirm-App (Panoptes Launcher) einrichten, Recht „launcher“
@@ -1117,10 +1117,9 @@
         hilfe:        { label: 'Hilfe & Info', i18n: 'shell.tab_hilfe' }
     };
 
-    // Seiten ohne Menüeintrag: Login kommt vor der Anmeldung, die beiden Testseiten sind absichtlich verborgen,
+    // Seiten ohne Menüeintrag: Login kommt vor der Anmeldung, die Testseite ist absichtlich verborgen,
     // launcher-fahrzeug und tacho-ansicht zeigen nur die nativen Ansichten (Launcher, Tacho-Activity).
-    var VERSTECKT = ['login.html', 'testfunktionen.html', 'vehicle-control-3d-test.html',
-        'launcher-fahrzeug.html', 'tacho-ansicht.html'];
+    var VERSTECKT = ['login.html', 'testfunktionen.html', 'launcher-fahrzeug.html', 'tacho-ansicht.html'];
 
     var ICONS = {
         hilfe: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8"/><path d="M12 17h.01" stroke-linecap="round"/>',

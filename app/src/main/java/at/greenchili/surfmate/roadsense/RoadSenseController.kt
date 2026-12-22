@@ -1814,7 +1814,7 @@ class RoadSenseController @JvmOverloads constructor(
             altitudeM = pose.altitudeM,
         )
         val id = store.upsertDetection(hazard, now)
-        Log.i(TAG, "rough_section sev=$severity @${pose.lat},${pose.lng} id=$id")
+        Log.i(TAG, "rough_section sev=$severity id=$id")
     }
 
     // Rolling candidate-rate window for washboard rejection (R-DET-5).

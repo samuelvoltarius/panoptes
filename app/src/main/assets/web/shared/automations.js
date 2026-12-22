@@ -3307,14 +3307,10 @@ BYD.automations = {
         return this._escVal(rawVal);
     },
 
-    // Escape a dynamic value for safe innerHTML interpolation. Prefers BYD.core._esc;
-    // falls back to a local textContent escape so a missing core can't leave it raw.
+    // Escape a dynamic value for safe innerHTML interpolation. Gemeinsame Stelle: BYD.core._esc.
     _escVal(v) {
         if (v == null) return v;
-        if (window.BYD && BYD.core && BYD.core._esc) return BYD.core._esc(String(v));
-        const d = document.createElement('div');
-        d.textContent = String(v);
-        return d.innerHTML;
+        return BYD.core._esc(v);
     },
 
     // Installed-app dropdown, populated live from GET /api/apps/list. The value

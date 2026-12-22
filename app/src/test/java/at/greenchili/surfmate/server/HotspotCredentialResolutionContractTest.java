@@ -18,7 +18,7 @@ public class HotspotCredentialResolutionContractTest {
                 "app/src/main/java/at/greenchili/surfmate/server/HotspotApiHandler.java");
 
         assertTrue(handler.contains("Class.forName(\"android.os.SystemProperties\")"));
-        assertTrue(handler.contains("new ProcessBuilder(\"/system/bin/getprop\", name)"));
+        assertTrue(handler.contains("ShellFrist.lauf(\"/system/bin/getprop\", name)"));
         assertTrue(handler.contains("getMethod(\"getWifiApConfiguration\")"));
         assertTrue(handler.contains("cleanCredential(config.preSharedKey)"));
         assertTrue(handler.contains("readFrameworkCredentials()"));

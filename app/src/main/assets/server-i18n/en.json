@@ -377,7 +377,7 @@
       },
       "parking_session_started": {
         "label": "Parked – where and what is around",
-        "note": "About 90 s after switching off: place, how fresh the GPS is, whether the Guardian is on, and a still from all four cameras. Needs the parking analysis in the Guardian settings."
+        "note": "About 90 s after switching off: place, how fresh the GPS is, whether the Guardian is armed, and a still from all four cameras. Needs the parking analysis in the Guardian settings."
       },
       "parking_session_ended": {
         "label": "Back at the car – what happened",

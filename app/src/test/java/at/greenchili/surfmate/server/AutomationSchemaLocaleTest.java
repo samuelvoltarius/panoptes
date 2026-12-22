@@ -93,7 +93,7 @@ public class AutomationSchemaLocaleTest {
         assertTrue(script.contains("AudioLibrary.refresh();"));
         assertTrue(script.contains("CommunityAutomations.loadPage("));
         // Rundgang 08.12.2026: Zähler für den Regel-Satz (regel-satz.js)
-        assertTrue(page.contains("automations.js?v=av79"));
+        assertTrue(page.contains("automations.js?v=av80"));
     }
 
     private static JSONArray requestSchema(String lang) throws Exception {

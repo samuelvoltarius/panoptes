@@ -9,10 +9,10 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
+    <script src="../shared/theme.js?v=16"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         .navi-page .main-content { padding: 0; }
         .navi { position: relative; margin: 0 28px 28px; height: calc(100vh - 190px); min-height: 460px;
@@ -199,11 +199,11 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn7"></script>
+<script src="../shared/core.js?v=pn8"></script>
 <script src="../shared/belegung.js?v=2"></script>
 <script src="../shared/navi-etappen.js?v=1"></script>
 <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
-<script src="../shared/ankunft-teilen.js?v=1"></script>
+<script src="../shared/ankunft-teilen.js?v=2"></script>
 <script src="../shared/panoptes-map.js?v=13"></script>
 <script src="../shared/einstellungen.js?v=pn10"></script>
 <script>
@@ -211,7 +211,7 @@
     'use strict';
     function $(id) { return document.getElementById(id); }
     function t(key, fallback, vars) { return window.PanoptesShell ? PanoptesShell.tr(key, fallback, vars) : fallback; }
-    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function esc(s) { return BYD.core._esc(s); }
     function lang() { return (window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de'; }
     function fmt(v, dg) { try { return Number(v).toLocaleString(lang(), { minimumFractionDigits: dg || 0, maximumFractionDigits: dg || 0 }); } catch (e) { return Number(v).toFixed(dg || 0); } }
     function dur(min) { min = Math.round(min || 0); return min >= 60 ? Math.floor(min / 60) + ' h ' + ('0' + (min % 60)).slice(-2) : min + ' min'; }

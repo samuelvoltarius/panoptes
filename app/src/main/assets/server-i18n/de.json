@@ -377,7 +377,7 @@
       },
       "parking_session_started": {
         "label": "Geparkt – wo und was ist rundherum",
-        "note": "Etwa 90 s nach dem Ausschalten: Ort, wie frisch das GPS ist, ob der Wächter an ist, und ein Standbild aller vier Kameras. Braucht die Park-Auswertung in den Wächter-Einstellungen."
+        "note": "Etwa 90 s nach dem Ausschalten: Ort, wie frisch das GPS ist, ob der Wächter scharf ist, und ein Standbild aller vier Kameras. Braucht die Park-Auswertung in den Wächter-Einstellungen."
       },
       "parking_session_ended": {
         "label": "Zurück am Auto – was war los",

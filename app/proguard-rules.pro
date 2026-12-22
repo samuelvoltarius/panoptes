@@ -217,10 +217,6 @@
 -keep class org.eclipse.paho.mqttv5.client.logging.** { *; }
 -dontwarn org.eclipse.paho.mqttv5.**
 
-# ==================== RTMP client ====================
--keep class com.pedro.** { *; }
--dontwarn com.pedro.**
-
 # ==================== TensorFlow Lite ====================
 # CPU-only (XNNPACK). The GPU delegate dependency was removed because on
 # Adreno 610 (unified-memory SoC) concurrent OpenCL inference and the H.265

@@ -15,7 +15,7 @@ fun interface BridgedChimeDispatcher {
  *
  * ## Why not SoundPool / ToneGenerator (the two cues this replaces)
  * Both ran in the daemon and could only reach usage-routed or public streams:
- * [SoundPoolAudioCue] sets `USAGE_ASSISTANCE_SONIFICATION` with no legacy stream type,
+ * the former SoundPool cue set `USAGE_ASSISTANCE_SONIFICATION` with no legacy stream type,
  * and [ToneAudioCue] is hardwired to `STREAM_MUSIC`. Neither can address stream 14 —
  * `AudioAttributes.setLegacyStreamType` alone doesn't reach the OEM-extended streams;
  * only `MediaPlayer.setAudioStreamType` does, and that needs a MediaPlayer that can

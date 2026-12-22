@@ -10640,13 +10640,12 @@ public class CameraDaemon {
 
         for (String perm : permissions) {
             try {
-                Process process = Runtime.getRuntime().exec(
-                    "pm grant at.greenchili.surfmate " + perm);
-                int exitCode = process.waitFor();
-                if (exitCode == 0) {
+                at.greenchili.surfmate.util.ShellFrist.Ergebnis e = at.greenchili.surfmate.util.ShellFrist.lauf(
+                    "pm", "grant", "at.greenchili.surfmate", perm);
+                if (e.exit == 0) {
                     log("Granted: " + perm);
                 } else {
-                    log("Failed to grant: " + perm + " (exit=" + exitCode + ")");
+                    log("Failed to grant: " + perm + (e.fertig ? " (exit=" + e.exit + ")" : " (keine Antwort in der Frist)"));
                 }
             } catch (Exception e) {
                 log("Error granting " + perm + ": " + e.getMessage());

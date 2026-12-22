@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">Pas en charge</string>
     <string name="akku_ziel">Objectif %1$s %%</string>
     <string name="alle_apps">Toutes les applis</string>
-    <string name="alle_kacheln_da">Toutes les tuiles sont déjà sur vos pages.</string>
     <string name="an">activé</string>
     <string name="app_fehlt">Cette appli n’est pas installée.</string>
     <string name="app_hinzu">Ajouter une appli</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Cette page de réglages Android n’existe pas sur cet appareil. Sans elle, cette fonction reste désactivée.</string>
     <string name="luft_format">Air PM2,5 int. %1$s · ext. %2$s</string>
     <string name="medien_nichts">Rien en lecture</string>
-    <string name="medien_ohne_zugriff">Médias</string>
     <string name="medien_zugriff">Afficher titre et pochette</string>
     <string name="medien_zugriff_text">Pour le titre, la pochette et le point de notification, Android doit autoriser l’« accès aux notifications » pour Panoptes Launcher. Le launcher lit seulement la session média et le nombre de notifications ; il n’enregistre et n’envoie rien. Désactivable à tout moment.</string>
     <string name="musik_pause">Lecture/Pause</string>
@@ -213,6 +211,12 @@
     <string name="groesse_groesser">Plus grand</string>
     <string name="groesse_hinweis">Automatique adapte le launcher à votre écran. Si tout paraît encore trop grand ou trop petit, choisissez Plus petit ou Plus grand.</string>
     <string name="erweitert">Plus</string>
+    <string name="grp_aussehen">Apparence</string>
+    <string name="grp_startseite">Page d\'accueil</string>
+    <string name="grp_musik">Musique et voix</string>
+    <string name="grp_auto">Voiture</string>
+    <string name="grp_zusatz">Fonctions supplémentaires</string>
+    <string name="grp_sichern">Sauvegarde et infos</string>
     <string name="zurueck">Retour</string>
     <string name="leiste_musik">Pause/Lecture</string>
     <string name="leiste_zurueck">Précédent</string>
@@ -273,7 +277,6 @@
     <string name="laden_nicht">Pas en charge</string>
     <string name="laden_ziel">Cible %1$d %%</string>
     <string name="laden_rest">encore %1$d min</string>
-    <string name="kamera_tipp">Touchez pour la vue en direct</string>
     <!-- 0.1.41 (CP): Kachel CarPlay / Android Auto (Werks-Apps, Start im Vollbild) -->
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>

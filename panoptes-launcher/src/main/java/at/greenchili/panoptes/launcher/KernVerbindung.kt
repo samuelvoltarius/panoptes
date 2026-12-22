@@ -11,7 +11,6 @@ import android.net.Uri
  * - [verfuegbar]: Kern hat zuletzt geantwortet → Kern-Wege benutzen.
  * - [ohnePanoptes]: Panoptes fehlt oder hat seit dem Start nie geantwortet → statt leerer Kacheln ruhig „Mit Panoptes: …“.
  *   War der Kern schon einmal da und ist nur kurz weg, bleibt es bei den alten Werten mit „zuletzt vor X min“ (Frische).
- * - [beimFreischalten]: wird gerufen, sobald der Kern (wieder) antwortet; dann baut die Oberfläche sich selbst um.
  *
  * Gedrosselt: Fehlt die Panoptes-App, versucht der Launcher gar keine Verbindung (nur alle [FEHLT_MS] ein Blick, ob sie
  * inzwischen installiert ist, billig über den PackageManager). Ist sie da, antwortet aber nicht, werden die Versuche
@@ -79,7 +78,6 @@ object KernVerbindung {
         private set
     @Volatile private var naechsteMs = 0L
     @Volatile private var letzteMs = 0L
-    private val hoerer = java.util.concurrent.CopyOnWriteArrayList<() -> Unit>()
 
     /** Kern hat zuletzt geantwortet. */
     fun verfuegbar(): Boolean = stand == Stand.DA
@@ -119,7 +117,7 @@ object KernVerbindung {
 
     // Stand ohne Panoptes (GPS-Tempo, sonst „Ich stehe“): StandOhneKern.kt
 
-    /** Ergebnis der Abfrage. Wechsel auf „da“ ruft die [beimFreischalten]-Hörer. */
+    /** Ergebnis der Abfrage. */
     @Synchronized
     fun melde(ok: Boolean, jetzt: Long) {
         letzteMs = jetzt
@@ -134,18 +132,13 @@ object KernVerbindung {
     }
 
     private fun setze(neu: Stand, jetzt: Long) {
-        val alt = stand
         stand = neu
         naechsteMs = jetzt + abstandMs(neu, fehlversuche)
-        if (neu == Stand.DA && alt != Stand.DA) hoerer.forEach { runCatching { it() } }
     }
-
-    fun beimFreischalten(f: () -> Unit) { hoerer += f }
-    fun hoererWeg(f: () -> Unit) { hoerer -= f }
 
     /** Nur für Tests. */
     @Synchronized
-    fun zuruecksetzen() { stand = Stand.UNBEKANNT; fehlversuche = 0; warSchonDa = false; naechsteMs = 0L; letzteMs = 0L; hoerer.clear() }
+    fun zuruecksetzen() { stand = Stand.UNBEKANNT; fehlversuche = 0; warSchonDa = false; naechsteMs = 0L; letzteMs = 0L }
 
     // ---------- Android ----------
 

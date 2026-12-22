@@ -487,8 +487,8 @@ public class TariffManager {
         if (!commit.committed) {
             return null;
         }
-        logger.info("Added tariff '" + p.getLabel() + "' ac=" + acRate + " dc=" + dcRate
-                + " @" + lat + "," + lng + " r=" + p.getRadiusMeters());
+        logger.info("Added tariff ac=" + acRate + " dc=" + dcRate
+                + " r=" + p.getRadiusMeters());
         return commit.profile;
     }
 

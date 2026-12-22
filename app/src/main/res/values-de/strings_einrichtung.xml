@@ -72,25 +72,19 @@
     <string name="einr_unbekannter_schritt_schliessen">Einrichtung schließen</string>
     <string name="einr_sprache_titel">Sprache</string>
     <string name="einr_sprache_text">In welcher Sprache soll Panoptes mit dir sprechen?</string>
-    <string name="einr_autostart_spaeter">Ich mache es später</string>
     <string name="einr_usb_titel">Freigabe für Panoptes (USB-Debugging)</string>
     <string name="einr_usb_warum">Damit Panoptes im Hintergrund weiterlaufen und sich selbst reparieren kann, braucht es eine einmalige Freigabe.</string>
     <string name="einr_usb_popup">Gleich erscheint ein Fenster von Android: „USB-Debugging zulassen?“. Setze dort den Haken bei „Immer von diesem Computer zulassen“ und tippe auf „Zulassen“.</string>
     <string name="einr_usb_knopf">Freigabe anfragen</string>
     <string name="einr_usb_knopf_warte">Freigabe wird angefragt …</string>
     <string name="einr_usb_knopf_nochmal">Erneut anfragen</string>
-    <string name="einr_usb_knopf_nur_auto">Nur am Fahrzeugdisplay</string>
-    <string name="einr_usb_popup_jetzt">Bitte im Android-Fenster „Immer zulassen“ ankreuzen und „Zulassen“ tippen.</string>
-    <string name="einr_usb_warte">Warte auf die Freigabe …</string>
     <string name="einr_usb_zeit_abgelaufen">Das Android-Fenster ist nicht erschienen. Öffne die Android-Einstellungen und prüfe unter „Entwickleroptionen“:\n1. „USB-Debugging“ ist eingeschaltet.\n2. Schalte es einmal aus und wieder ein.\n3. Falls angeboten: „USB-Debugging-Autorisierungen widerrufen“.\nKehre danach zu Panoptes zurück und tippe auf „Erneut anfragen“.</string>
     <string name="einr_usb_nur_infotainment">Diese Panoptes-Kern-App läuft nur direkt auf dem BYD-Infotainment. Auf einem normalen Android-Handy fehlt der lokale ADB-Dienst; deshalb kann hier kein Freigabefenster erscheinen. Installiere und öffne Panoptes am Fahrzeugdisplay.</string>
-    <string name="einr_usb_ok">Freigabe erteilt, Panoptes läuft.</string>
     <string name="einr_auto_titel">Dein Auto kann …</string>
     <string name="einr_auto_unbekannt">Panoptes konnte noch nicht prüfen, was dein Auto kann. Das holt es später nach.</string>
     <string name="einr_auto_ausblenden">Was dein Auto nicht kann, blenden wir aus.</string>
     <string name="einr_auto_modell">Welches Auto fährst du?</string>
     <string name="einr_auto_menueweg">Panoptes liest das Modell aus dem Auto. Falls nicht: Einstellungen → Alle Einstellungen → Auto &amp; Anzeige → Fahrzeug manuell hinzufügen.</string>
-    <string name="einr_auto_gewaehlt">Modell gespeichert.</string>
     <string name="einr_auto_weiss_nicht_satz">Kein Problem. Panoptes schätzt die Werte, bis du das Modell später wählst.</string>
     <string name="einr_f_kameras">Kameras</string>
     <string name="einr_f_kameras_n" formatted="true">Kameras (%1$d)</string>
@@ -134,9 +128,6 @@
     <string name="einr_st_entfaellt">entfällt</string>
     <string name="einr_st_ungeprueft">noch nicht geprüft</string>
     <string name="einr_fertig_knopf">Abschließen</string>
-    <string name="einr_fertig_schliessen">Ohne Führung schließen</string>
-    <string name="einr_rundgang_frage">Kurze Führung durch Panoptes?</string>
-    <string name="einr_rundgang_ja">Ja, zeig mir Panoptes</string>
     <string name="einr_extra_notzugang_titel">Notzugang für die Fernwartung</string>
     <string name="einr_extra_notzugang_text">Ein zweiter, getrennter Weg ins Auto für die Wartung, falls der normale Fernzugang einmal nicht mehr geht. Er läuft über dein eigenes Tailscale-Netz: Nur Geräte in deinem Tailnet erreichen ihn, und nur zur Wartung, nicht die Panoptes-Oberfläche. Standard aus. Abschalten kannst du ihn jederzeit unter Einstellungen → Alle Einstellungen → Notzugang.</string>
     <!-- 0.1.22 Gewohnheiten (GEWOHNHEITEN_KONZEPT §2, Regel 2) -->
@@ -155,14 +146,11 @@
     <string name="einr_freigabe_anzeige">Hinweise über anderen Apps</string>
     <string name="einr_freigabe_rechte">Kamera, Standort, Speicher</string>
     <string name="einr_freigabe_knopf">Erlauben</string>
-    <string name="einr_handy_kurz">Scanne einen Code mit dem Handy. Dann siehst du dein Auto am Handy, auch unterwegs.</string>
-    <string name="einr_handy_qr_knopf">QR-Code zeigen</string>
     <string name="einr_handy_s1">Öffne die Panoptes-App am Handy.</string>
     <string name="einr_handy_s2">Tippe auf „Auto koppeln“.</string>
     <string name="einr_handy_s3">Halte das Handy auf diesen Code.</string>
     <string name="einr_handy_keine_app">Noch keine App? Tippe auf „Später“. Panoptes läuft auch ohne.</string>
     <string name="einr_handy_verbunden">Handy verbunden.</string>
-    <string name="einr_noch_titel">Noch einrichten</string>
     <string name="einr_noch_text">Alles freiwillig. Geht jederzeit.</string>
     <string name="einr_noch_knopf">Einrichten</string>
     <string name="einr_noch_erledigt">Erledigt / nicht nötig</string>

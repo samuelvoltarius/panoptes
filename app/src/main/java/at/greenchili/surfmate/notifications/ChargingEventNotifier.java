@@ -267,12 +267,18 @@ public final class ChargingEventNotifier {
     }
 
     private void checkSocFull(long generation) {
-        BydVehicleData snap = BydDataCollector.getInstance().getData();
-        if (snap == null) return;
-        double soc = snap.socPercent;
-        fullSessionState.checkAndPublish(
-                generation, soc, System.currentTimeMillis(),
-                this::publishFull);
+        // 0.1.43.49: Eine Ausnahme würde den Takt (scheduleWithFixedDelay) für diese Ladung still beenden
+        try {
+            BydVehicleData snap = BydDataCollector.getInstance().getData();
+            if (snap == null) return;
+            double soc = snap.socPercent;
+            fullSessionState.checkAndPublish(
+                    generation, soc, System.currentTimeMillis(),
+                    this::publishFull);
+        } catch (Throwable t) {
+            at.greenchili.surfmate.logging.DaemonLogger.getInstance("ChargingEventNotifier")
+                    .warn("SOC-voll-Prüfung: " + t.getMessage());
+        }
     }
 
     private void publishStarted(int stateCode) {

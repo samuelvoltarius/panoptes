@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         /* 0.1.28 P4 (Kern A): alle Meldungen auf einer Seite. REGEL DAU: je Thema zwei große Schalter, wenig Text. */
         .mw { padding: 0 28px 60px; max-width: 820px; box-sizing: border-box; }
@@ -63,7 +63,7 @@
                 <p class="lead" data-i18n="meldungen.lead">Hier stellst du ein, was dir das Auto schickt.</p>
                 <div class="hinweis" id="keinHandy" hidden>
                     <span data-i18n="meldungen.kein_handy">Noch kein Handy bekommt Meldungen.</span>
-                    <a class="gbtn" href="notifications.html" data-i18n="meldungen.handy_verbinden">Handy koppeln</a>
+                    <a class="gbtn" href="notifications.html#push" data-i18n="meldungen.handy_verbinden">Handy koppeln</a>
                 </div>
                 <div class="hinweis" id="keinTelegram" hidden>
                     <span data-i18n="meldungen.kein_telegram">Telegram ist nicht verbunden.</span>
@@ -81,22 +81,23 @@
                 <div class="note" id="themenMsg" role="status" aria-live="polite"></div>
             </article>
 
-            <article class="gc">
-                <h2 data-i18n="meldungen.ruhe_title">Nachtruhe</h2>
-                <p class="lead" data-i18n="meldungen.ruhe_text">In dieser Zeit kommen nur Alarme.</p>
+            <article class="gc" id="ruhe">
+                <h2 data-i18n="meldungen.ruhe_title">Ruhezeit</h2>
+                <p class="lead" data-i18n="meldungen.ruhe_text">Nachts nur das Wichtige: In der Ruhezeit kommen nur Alarme – jemand ganz nah am Auto, Abschreckung, Ladefehler, schwache Starterbatterie und wenn der Wächter von selbst ausgeht.</p>
                 <div class="row" style="border-top:0">
-                    <div class="txt"><b data-i18n="meldungen.ruhe_an">Nachtruhe an</b></div>
+                    <div class="txt"><b data-i18n="meldungen.ruhe_an">Ruhezeit einschalten</b></div>
                     <label class="sw"><input type="checkbox" id="rAn"><i></i></label>
                 </div>
                 <div class="times">
                     <span data-i18n="meldungen.von">von</span><input type="time" id="rVon" value="22:00">
                     <span data-i18n="meldungen.bis">bis</span><input type="time" id="rBis" value="07:00">
                 </div>
+                <div class="note" data-i18n="tgp.quiet_hint">Uhrzeit des Autos. Geht auch über Mitternacht.</div>
                 <div class="note" id="ruheMsg" role="status" aria-live="polite"></div>
             </article>
 
             <p class="mehr">
-                <a href="notifications.html" data-i18n="meldungen.genauer">Genauer einstellen</a>
+                <a href="notifications.html#push" data-i18n="meldungen.genauer">Genauer einstellen</a>
                 <a href="telegram.html">Telegram</a>
             </p>
         </div>
@@ -106,7 +107,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn7"></script>
+<script src="../shared/core.js?v=pn8"></script>
 <script>
 // ES5 (Chrome 58 / Android 7.1 am Autoschirm). Daten: GET/POST /api/notifications/themen.
 (function () {

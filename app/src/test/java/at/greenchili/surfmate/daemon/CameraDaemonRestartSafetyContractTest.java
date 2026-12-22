@@ -93,25 +93,13 @@ public class CameraDaemonRestartSafetyContractTest {
                 "restartCameraDaemonForCameraSettings()"));
         assertFalse(reconfigureBody.contains("killDaemon("));
 
-        String appManager = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/daemon/management/DaemonManager.kt");
-        int appStop = appManager.indexOf("private fun stopCameraDaemon");
-        int appPrepare = appManager.indexOf("prepareCameraRestart()", appStop);
-        int appKill = appManager.indexOf("adbLauncher.killDaemon(", appPrepare);
-        assertTrue(appPrepare > appStop);
-        assertTrue(appKill > appPrepare);
-        assertTrue(appManager.contains(
-                "\"/api/surveillance/prepare-restart\", \"POST\""));
-
+        // Der Telegram-Befehl sichert die laufende Fahrt, bevor er den Kamera-Dienst beendet
         String telegram = readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/telegram/impl/DaemonManager.java");
-        int cameraBranch = telegram.indexOf(
-                "if (\"camera\".equals(name.toLowerCase()))");
-        int telegramPrepare = telegram.indexOf(
-                "if (!prepareCameraRestart())", cameraBranch);
-        int firstKill = telegram.indexOf("kill -9", cameraBranch);
-        assertTrue(telegramPrepare > cameraBranch);
-        assertTrue(firstKill > telegramPrepare);
+                "app/src/main/java/at/greenchili/surfmate/daemon/telegram/DaemonCommandHandler.java");
+        int prepare = telegram.indexOf("prepareCameraDaemonForKill(ctx);");
+        int kill = telegram.indexOf("EigeneProzesse.beenden(\"start_cam_daemon\")", prepare);
+        assertTrue(prepare > telegram.indexOf("private boolean stopDaemon("));
+        assertTrue(kill > prepare);
         assertTrue(telegram.contains(
                 "\"/api/surveillance/prepare-restart\", \"POST\""));
     }

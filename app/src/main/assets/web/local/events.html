@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn52"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn19">
+    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/app-shell.js?v=pn53"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn20">
     <style>
         /* Events Page Specific Styles */
 
@@ -698,7 +698,7 @@
         /* v3 severity badges + actor summary (item 6) */
         .recording-badge.sev-notice   { background: rgba(160,160,160,0.20); color: #c2c2c2; }
         .recording-badge.sev-alert    { background: rgba(255,136,0,0.20);   color: #ff9b3d; }
-        .recording-badge.sev-critical { background: rgba(239,68,68,0.25);   color: #ff6b6b; }
+        .recording-badge.sev-critical { background: rgba(239,68,68,0.25);   color: var(--error); }
 
         .actor-summary {
             font-size: 14px;
@@ -715,7 +715,7 @@
             border-radius: 999px;
             font-size: 14px;
         }
-        .actor-summary .prox-VERY_CLOSE { color: #ff6b6b; border-color: rgba(255,107,107,0.35); }
+        .actor-summary .prox-VERY_CLOSE { color: var(--error); border-color: rgba(255,107,107,0.35); }
         .actor-summary .prox-CLOSE      { color: #ff9b3d; border-color: rgba(255,155,61,0.35); }
         .actor-summary .prox-MID        { color: #c2c2c2; }
         .actor-summary .prox-FAR        { color: #888; }
@@ -733,7 +733,7 @@
         }
 
         .recording-card.sev-alert    { box-shadow: inset 3px 0 0 #ff9b3d; }
-        .recording-card.sev-critical { box-shadow: inset 3px 0 0 #ff6b6b; }
+        .recording-card.sev-critical { box-shadow: inset 3px 0 0 var(--error); }
 
         /* v3 Actor / Severity / Proximity chip rows.
            Lives in its own block below .events-top-bar so the desktop top-row
@@ -796,7 +796,7 @@
         }
         .filter-chip.sev-notice.active   { background: rgba(160,160,160,0.20); }
         .filter-chip.sev-alert.active    { background: rgba(255,136,0,0.20);   color: #ff9b3d; }
-        .filter-chip.sev-critical.active { background: rgba(239,68,68,0.25);   color: #ff6b6b; }
+        .filter-chip.sev-critical.active { background: rgba(239,68,68,0.25);   color: var(--error); }
         /* Storage chips — when active, tint to match the per-clip storage
            badge palette (SD green, USB blue, internal neutral) so the filter
            selection and the badges read as the same vocabulary. */
@@ -2347,7 +2347,7 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn7"></script>
+    <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/events.js?v=zurueck14d1"></script>
     <script src="../shared/clip-keep.js?v=pn9"></script>
     <script>

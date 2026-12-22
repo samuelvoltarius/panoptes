@@ -645,9 +645,7 @@ const MQTT = {
     // ==================== UTILITIES ====================
 
     esc(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
+        return BYD.core._esc(str);
     },
 
     toast(message, type) {

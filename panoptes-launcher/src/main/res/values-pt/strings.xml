@@ -14,7 +14,6 @@
     <string name="akku_laedt_nicht">Não está a carregar</string>
     <string name="akku_ziel">Objetivo %1$s%%</string>
     <string name="alle_apps">Todas as apps</string>
-    <string name="alle_kacheln_da">Todos os mosaicos já estão nas suas páginas.</string>
     <string name="an">ligado</string>
     <string name="app_fehlt">Esta app não está instalada.</string>
     <string name="app_hinzu">Adicionar app</string>
@@ -57,7 +56,6 @@
     <string name="einstellung_fehlt">Esta página de definições do Android não existe neste dispositivo. Sem ela, esta função fica desligada.</string>
     <string name="luft_format">Ar PM2.5 no interior %1$s · no exterior %2$s</string>
     <string name="medien_nichts">Nada está a ser reproduzido</string>
-    <string name="medien_ohne_zugriff">Multimédia</string>
     <string name="medien_zugriff">Mostrar título e capa</string>
     <string name="medien_zugriff_text">Para o título, a capa e o ponto de notificações, o Android tem de permitir ao Panoptes Launcher o «acesso às notificações». O launcher só lê a sessão multimédia ativa e o número de notificações; não guarda nem envia nada. Pode desligá-lo de novo a qualquer momento.</string>
     <string name="musik_pause">Reproduzir/Pausa</string>
@@ -211,6 +209,12 @@
     <string name="groesse_groesser">Maior</string>
     <string name="groesse_hinweis">«Automático» ajusta o launcher ao seu ecrã. Se mesmo assim tudo parecer demasiado grande ou pequeno, escolha Mais pequeno ou Maior.</string>
     <string name="erweitert">Mais</string>
+    <string name="grp_aussehen">Aparência</string>
+    <string name="grp_startseite">Página inicial</string>
+    <string name="grp_musik">Música e voz</string>
+    <string name="grp_auto">Carro</string>
+    <string name="grp_zusatz">Funções adicionais</string>
+    <string name="grp_sichern">Cópia e informações</string>
     <string name="zurueck">Voltar</string>
     <string name="leiste_musik">Reproduzir/Pausa</string>
     <string name="leiste_zurueck">Voltar</string>
@@ -270,7 +274,6 @@
     <string name="laden_nicht">Não está a carregar</string>
     <string name="laden_ziel">Objetivo %1$d %%</string>
     <string name="laden_rest">Faltam %1$d min</string>
-    <string name="kamera_tipp">Toque para a vista em direto</string>
     <string name="widget_projektion">CarPlay / Android Auto</string>
     <string name="projektion_carplay">CarPlay</string>
     <string name="projektion_android_auto">Android Auto</string>

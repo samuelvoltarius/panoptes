@@ -1214,7 +1214,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // Initial camera: a sensible mid-zoom over the default region until
         // the first viewport fetch / recenter narrows it.
         mlMap.moveCamera(
-            CameraUpdateFactory.newLatLngZoom(LatLng(DEFAULT_LAT, DEFAULT_LNG), DEFAULT_ZOOM)
+            CameraUpdateFactory.newLatLngZoom(LatLng(START_LAT, START_LNG), START_ZOOM)
         )
 
         // Theme-aware basemap: dark style in night mode, light otherwise, so the
@@ -6169,9 +6169,11 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         const val REFETCH_DEBOUNCE_MS = 400L
         const val RECENTER_ANIM_MS = 900
 
-        // Initial camera until a recenter / live fix narrows it.
-        const val DEFAULT_LAT = 1.3521
-        const val DEFAULT_LNG = 103.8198
+        // Startansicht ohne GPS: Mitteleuropa im Überblick (0.1.43.49, vorher Singapur). Der erste Standort
+        // (auch der gemerkte letzte aus /api/gps) holt die Karte gleich nach dem Öffnen her.
+        const val START_LAT = 50.0
+        const val START_LNG = 10.0
+        const val START_ZOOM = 4.5
         const val DEFAULT_ZOOM = 13.0
 
         // Zoom used when centering on the live GPS fix (closer than the

@@ -72,25 +72,19 @@
     <string name="einr_unbekannter_schritt_schliessen">Fermer la configuration</string>
     <string name="einr_sprache_titel">Langue</string>
     <string name="einr_sprache_text">Quelle langue Panoptes doit-il utiliser ?</string>
-    <string name="einr_autostart_spaeter">Je le ferai plus tard</string>
     <string name="einr_usb_titel">Autorisation pour Panoptes (débogage USB)</string>
     <string name="einr_usb_warum">Pour que Panoptes puisse continuer à tourner en arrière-plan et se réparer lui-même, il lui faut une autorisation unique.</string>
     <string name="einr_usb_popup">Android va afficher une fenêtre : « Autoriser le débogage USB ? ». Cochez « Toujours autoriser depuis cet ordinateur », puis appuyez sur « Autoriser ».</string>
     <string name="einr_usb_knopf">Demander l’autorisation</string>
     <string name="einr_usb_knopf_warte">Demande en cours …</string>
     <string name="einr_usb_knopf_nochmal">Demander à nouveau</string>
-    <string name="einr_usb_knopf_nur_auto">Écran du véhicule uniquement</string>
-    <string name="einr_usb_popup_jetzt">Dans la fenêtre Android, cochez « Toujours autoriser », puis appuyez sur « Autoriser ».</string>
-    <string name="einr_usb_warte">En attente de l’autorisation …</string>
     <string name="einr_usb_zeit_abgelaufen">La fenêtre Android n’est pas apparue. Ouvrez les paramètres Android et vérifiez sous « Options pour les développeurs » :\n1. « Débogage USB » est activé.\n2. Désactivez-le puis réactivez-le.\n3. Si proposé, appuyez sur « Révoquer les autorisations de débogage USB ».\nRevenez ensuite à Panoptes et appuyez sur « Demander à nouveau ».</string>
     <string name="einr_usb_nur_infotainment">Cette application principale Panoptes fonctionne uniquement sur le système d’infodivertissement BYD. Un téléphone Android normal ne fournit pas le service ADB local ; aucune fenêtre d’autorisation ne peut donc apparaître ici. Installez et ouvrez Panoptes sur l’écran du véhicule.</string>
-    <string name="einr_usb_ok">Autorisation accordée, Panoptes fonctionne.</string>
     <string name="einr_auto_titel">Ce que sait faire votre voiture …</string>
     <string name="einr_auto_unbekannt">Panoptes n’a pas encore pu vérifier ce que sait faire votre voiture. Il le fera plus tard.</string>
     <string name="einr_auto_ausblenden">Ce que votre voiture ne sait pas faire, nous le masquons.</string>
     <string name="einr_auto_modell">Quelle voiture conduisez-vous ?</string>
     <string name="einr_auto_menueweg">Panoptes lit le modèle depuis la voiture. Sinon : Réglages → Tous les réglages → Voiture et affichage → Ajouter un véhicule manuellement.</string>
-    <string name="einr_auto_gewaehlt">Modèle enregistré.</string>
     <string name="einr_auto_weiss_nicht_satz">Pas de souci. Panoptes estime les valeurs jusqu’à ce que vous choisissiez le modèle.</string>
     <string name="einr_f_kameras">Caméras</string>
     <string name="einr_f_kameras_n" formatted="true">Caméras (%1$d)</string>
@@ -134,9 +128,6 @@
     <string name="einr_st_entfaellt">sans objet</string>
     <string name="einr_st_ungeprueft">pas encore vérifié</string>
     <string name="einr_fertig_knopf">Terminer</string>
-    <string name="einr_fertig_schliessen">Fermer sans visite guidée</string>
-    <string name="einr_rundgang_frage">Une courte visite guidée de Panoptes ?</string>
-    <string name="einr_rundgang_ja">Oui, montrez-moi Panoptes</string>
     <string name="einr_extra_notzugang_titel">Accès de secours pour la maintenance</string>
     <string name="einr_extra_notzugang_text">Un second accès séparé à la voiture pour la maintenance, au cas où l’accès distant habituel ne fonctionnerait plus. Il passe par ton propre réseau Tailscale : seuls les appareils de ton tailnet peuvent l’atteindre, et seulement pour la maintenance, pas l’interface Panoptes. Désactivé par défaut. Tu peux le couper à tout moment sous Réglages → Tous les réglages → Accès de secours.</string>
     <!-- 0.1.22 Gewohnheiten (GEWOHNHEITEN_KONZEPT §2, Regel 2) -->
@@ -155,14 +146,11 @@
     <string name="einr_freigabe_anzeige">Messages par-dessus les autres apps</string>
     <string name="einr_freigabe_rechte">Caméra, position, stockage</string>
     <string name="einr_freigabe_knopf">Autoriser</string>
-    <string name="einr_handy_kurz">Scannez un code avec votre téléphone. Vous verrez alors votre voiture sur le téléphone, même en déplacement.</string>
-    <string name="einr_handy_qr_knopf">Afficher le code QR</string>
     <string name="einr_handy_s1">Ouvrez l’app Panoptes sur le téléphone.</string>
     <string name="einr_handy_s2">Touchez « Auto koppeln » (associer la voiture).</string>
     <string name="einr_handy_s3">Dirigez le téléphone vers ce code.</string>
     <string name="einr_handy_keine_app">Pas encore d’app ? Touchez « Plus tard ». Panoptes fonctionne aussi sans elle.</string>
     <string name="einr_handy_verbunden">Téléphone connecté.</string>
-    <string name="einr_noch_titel">Encore à configurer</string>
     <string name="einr_noch_text">Tout est facultatif. Possible à tout moment.</string>
     <string name="einr_noch_knopf">Configurer</string>
     <string name="einr_noch_erledigt">Fait / pas nécessaire</string>
