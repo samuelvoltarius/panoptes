@@ -13,8 +13,8 @@ import java.util.concurrent.TimeUnit;
  * on this firmware without changing the adapter.
  *
  * <p><b>WiFi keep-alive interaction (the reason this is a shared helper, not a raw
- * shell binding).</b> The app runs a WiFi keep-alive watchdog that re-asserts
- * {@code svc wifi enable} every ~10s while parked (AccSentryDaemon), plus one-shot
+ * shell binding).</b> The app runs a WiFi keep-alive watchdog that checks and, when needed, re-runs
+ * {@code svc wifi enable} on a ~10s tick while parked (AccSentryDaemon), plus one-shot
  * enables at daemon boot (SentryDaemon) and a settings-based OEM keep-alive
  * (ServiceLauncher). If a user binds "turn WiFi off", that watchdog would immediately
  * turn it back on. So a WiFi-OFF here first sets a persisted suppression flag

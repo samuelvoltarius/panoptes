@@ -6967,10 +6967,57 @@ public class AccSentryDaemon {
     }
 
     /**
-     * Checks if Wi-Fi is enabled and forces it ON if not.
+     * Checks if Wi-Fi is enabled and forces it ON if not (and blindly every 5 min).
      * Equivalent to: Runtime.getRuntime().exec("svc wifi enable");
      */
     private static volatile boolean wlanUrsprungGesichert;
+
+    // 0.1.43.48: nur bei Bedarf einschalten statt blind in jedem Takt (FunkWachRegel).
+    private static final at.greenchili.surfmate.power.FunkWachRegel WLAN_REGEL =
+            new at.greenchili.surfmate.power.FunkWachRegel();
+    private static final at.greenchili.surfmate.power.FunkWachRegel DATEN_REGEL =
+            new at.greenchili.surfmate.power.FunkWachRegel();
+
+    /** Bounded read in our own process; any failure or timeout counts as "not known to be on". */
+    private static boolean funkAnImProzess(String label, long transitionGeneration,
+            BoundedCall<Boolean> abfrage) {
+        if (appContext == null) return false;
+        BoundedCallResult<Boolean> r = FUNK_LANE.invoke(label, 2_000L,
+                () -> isKeepAliveGenerationCurrent(transitionGeneration), abfrage, null);
+        // Log a failure once, not on every 10 s tick.
+        if (r.failure != null && FUNK_FEHLER.add(label)) {
+            log(label + " failed: " + r.failure);
+        }
+        return r.completed && r.failure == null && Boolean.TRUE.equals(r.value);
+    }
+
+    /** Own lane: a hanging radio query must never block the safety-relevant hardware lane. */
+    private static final BoundedLatestCallLane FUNK_LANE = new BoundedLatestCallLane("AccSentryFunk");
+    private static final java.util.Set<String> FUNK_FEHLER =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    private static boolean wlanAnImProzess() {
+        android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager)
+                new PermissionBypassContext(appContext).getSystemService(Context.WIFI_SERVICE);
+        return wm != null && wm.isWifiEnabled();
+    }
+
+    private static boolean datenAnImProzess() {
+        android.telephony.TelephonyManager tm = (android.telephony.TelephonyManager)
+                new PermissionBypassContext(appContext).getSystemService(Context.TELEPHONY_SERVICE);
+        return tm != null && tm.isDataEnabled();
+    }
+
+    private static final java.util.Map<String, Boolean> FUNK_QUELLE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** One log line per change, so a car log shows whether the cheap read works. */
+    private static void funkQuelleMelden(String funk, boolean imProzess) {
+        Boolean vorher = FUNK_QUELLE.put(funk, imProzess);
+        if (vorher == null || vorher != imProzess) {
+            log(funk + " keepalive state source: " + (imProzess ? "in-process" : "shell"));
+        }
+    }
 
     private static void ensureWifiEnabled(long transitionGeneration) {
         // Respect a user's explicit "WiFi off" automation / key-mapping: when the radio
@@ -6998,14 +7045,41 @@ public class AccSentryDaemon {
                     DEFAULT_SHELL_TIMEOUT_MS,
                     () -> isKeepAliveCommitCurrent(transitionGeneration));
         }
-        // We use a lightweight check to avoid spamming the shell log
-        // running it blindly is safer for persistence.
+        // 0.1.43.48: read the state first; `svc` starts a whole Java VM per call.
+        // In-process read is nearly free. Only when it does not say "on" do we ask the
+        // shell (~0.1 s on the car), so a wrong in-process "off" never enables on its own.
+        // Unreadable counts as off, and the rule still enables blindly every 5 min.
+        boolean an = funkAnImProzess("KeepAlive Wi-Fi state", transitionGeneration,
+                AccSentryDaemon::wlanAnImProzess);
+        funkQuelleMelden("Wi-Fi", an);
+        if (!an) {
+            ShellResult zustand = execShellResult(
+                    "settings get global wifi_on",
+                    DEFAULT_SHELL_TIMEOUT_MS,
+                    () -> isKeepAliveCommitCurrent(transitionGeneration));
+            if (zustand.canceled) return;
+            an = zustand.success
+                    && at.greenchili.surfmate.power.FunkWachRegel.wlanAn(zustand.output);
+        }
+        if (!WLAN_REGEL.noetig(transitionGeneration, an,
+                android.os.SystemClock.elapsedRealtime())) {
+            WLAN_REGEL.ausNeu(an);
+            return;
+        }
+        if (WLAN_REGEL.ausNeu(an)) log("Wi-Fi keepalive: off or unreadable, enabling");
+        // The user may have switched Wi-Fi off while we were reading the state.
+        if (at.greenchili.surfmate.config.UnifiedConfigManager.isWifiKeepAliveSuppressed()) {
+            return;
+        }
         ShellResult result = execShellResult(
                 CMD_WIFI_ENABLE(),
                 DEFAULT_SHELL_TIMEOUT_MS,
                 () -> isKeepAliveCommitCurrent(transitionGeneration));
         if (!result.success && !result.canceled) {
             log("Wi-Fi keepalive command failed: " + result.describeFailure());
+        }
+        if (result.success) {
+            WLAN_REGEL.eingeschaltet(android.os.SystemClock.elapsedRealtime());
         }
     }
 
@@ -7014,12 +7088,11 @@ public class AccSentryDaemon {
      * (reported on Seal 2025 / system 2506) the system flips the mobile-data master
      * switch off at ACC-OFF even though the sentry rail hold keeps the modem powered —
      * so parked recording works but cellular connectivity (Tailscale etc.) drops while
-     * WiFi survives. Re-asserts each tick:
+     * WiFi survives. Checks each tick and re-asserts when needed (FunkWachRegel):
      *   svc data enable                                — repair the master switch
      *   settings put global mobile_data_always_on 1   — keep the bearer up even when
      *                                                    the framework would drop it
-     * Both are idempotent and cheap; they run as one shell invocation to keep the
-     * per-tick process spawn count identical to the WiFi path (one each).
+     * Both are idempotent and run as one shell invocation.
      *
      * <p>Only called when the session was ARMED — the user opted in via the
      * "Keep mobile data awake while parked" setting AND mobile data was ON at sentry
@@ -7036,12 +7109,39 @@ public class AccSentryDaemon {
         if (!isKeepAliveCommitCurrent(transitionGeneration)) {
             return;
         }
+        // In-process read covers the master switch; mobile_data_always_on is then
+        // re-asserted by the blind 5-minute enable. Shell fallback as for Wi-Fi.
+        boolean an = funkAnImProzess("KeepAlive mobile-data state", transitionGeneration,
+                AccSentryDaemon::datenAnImProzess);
+        funkQuelleMelden("Mobile-data", an);
+        if (!an) {
+            ShellResult zustand = execShellResult(
+                    CMD_DATA_GET() + "; settings get global mobile_data_always_on",
+                    DEFAULT_SHELL_TIMEOUT_MS,
+                    () -> isKeepAliveCommitCurrent(transitionGeneration));
+            if (zustand.canceled) return;
+            an = zustand.success
+                    && at.greenchili.surfmate.power.FunkWachRegel.datenAn(zustand.output);
+        }
+        if (!DATEN_REGEL.noetig(transitionGeneration, an,
+                android.os.SystemClock.elapsedRealtime())) {
+            DATEN_REGEL.ausNeu(an);
+            return;
+        }
+        if (DATEN_REGEL.ausNeu(an)) log("Mobile-data keepalive: off or unreadable, enabling");
+        // The user may have switched data off while we were reading the state.
+        if (at.greenchili.surfmate.config.UnifiedConfigManager.isDataKeepAliveSuppressed()) {
+            return;
+        }
         ShellResult result = execShellResult(
                 CMD_DATA_ENABLE() + "; " + CMD_DATA_ALWAYS_ON(),
                 DEFAULT_SHELL_TIMEOUT_MS,
                 () -> isKeepAliveCommitCurrent(transitionGeneration));
         if (!result.success && !result.canceled) {
             log("Mobile-data keepalive command failed: " + result.describeFailure());
+        }
+        if (result.success) {
+            DATEN_REGEL.eingeschaltet(android.os.SystemClock.elapsedRealtime());
         }
     }
 

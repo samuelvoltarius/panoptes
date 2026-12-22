@@ -2448,6 +2448,35 @@
         "Minder werk op de achtergrond: open pagina’s vragen niets meer op zolang ze verborgen zijn. De launcher en zijn balken vragen minder vaak op als het contact uit is.",
         "In het menu staat niet meer drie keer “Overzicht”. De pagina’s heten nu “Overzicht”, “Bewaking” en “Wat wordt gemeld”."
       ]
+    },
+    {
+      "version": "0.1.43.48",
+      "versionCode": 132,
+      "de": [
+        "Weniger Rechenarbeit im Stand: Panoptes prüft jetzt erst, ob WLAN und mobile Daten an sind, und schaltet sie nur bei Bedarf ein.",
+        "Zur Sicherheit schaltet Panoptes beide trotzdem alle 5 Minuten einmal ein, damit das geparkte Auto erreichbar bleibt.",
+        "Hast du WLAN oder mobile Daten selbst per Regel oder Taste ausgeschaltet, bleibt es dabei."
+      ],
+      "en": [
+        "Less work while parked: Panoptes now first checks whether Wi-Fi and mobile data are on, and only switches them on when needed.",
+        "To be safe, Panoptes still switches both on once every 5 minutes so the parked car stays reachable.",
+        "If you switched Wi-Fi or mobile data off yourself with a rule or button, they stay off."
+      ],
+      "fr": [
+        "Moins de calculs à l’arrêt : Panoptes vérifie d’abord si le Wi-Fi et les données mobiles sont activés et ne les active que si nécessaire.",
+        "Par sécurité, Panoptes active tout de même les deux une fois toutes les 5 minutes, pour que la voiture garée reste joignable.",
+        "Si vous avez désactivé vous-même le Wi-Fi ou les données mobiles par une règle ou une touche, ils restent désactivés."
+      ],
+      "it": [
+        "Meno lavoro da fermo: Panoptes ora controlla prima se Wi-Fi e dati mobili sono attivi e li attiva solo se serve.",
+        "Per sicurezza Panoptes li attiva comunque una volta ogni 5 minuti, così l’auto parcheggiata resta raggiungibile.",
+        "Se hai disattivato tu il Wi-Fi o i dati mobili con una regola o un tasto, restano disattivati."
+      ],
+      "nl": [
+        "Minder rekenwerk bij stilstand: Panoptes kijkt nu eerst of wifi en mobiele data aan staan en schakelt ze alleen in als dat nodig is.",
+        "Voor de zekerheid schakelt Panoptes beide toch eens per 5 minuten in, zodat de geparkeerde auto bereikbaar blijft.",
+        "Heb je wifi of mobiele data zelf uitgezet met een regel of toets, dan blijft dat zo."
+      ]
     }
   ]
 }
