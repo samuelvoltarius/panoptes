@@ -35,7 +35,7 @@ window.SafeLocations = {
     async init() {
         this.ready = await this.loadData();
         this.updateUI();
-        this.refreshTimer = setInterval(() => this.refreshStatus(), 5000);
+        this.refreshTimer = setInterval(() => { if (document.hidden || window.pnPausiert) return; this.refreshStatus(); }, 5000);
     },
 
     _enqueueWrite(task) {

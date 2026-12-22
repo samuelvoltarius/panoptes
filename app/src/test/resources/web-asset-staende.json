@@ -16,8 +16,8 @@
   "v": "13"
  },
  "abrp.js": {
-  "sha256": "f9698de72ddfe158a7e9a30863149d3eed7923045584a97e9c0f9a55e981fc2d",
-  "v": "apikey1"
+  "sha256": "17ffb0189e22b49910e2d2d46a25d5283d082a3c86f8ace6f47eff10c7234846",
+  "v": "apikey2"
  },
  "alles-verbinden.js": {
   "sha256": "e862c1d09a91ef31d355672a03c2e9c89209f0cbedf6f8d407ac5f0764b12999",
@@ -52,8 +52,8 @@
   "v": "pn13"
  },
  "app-shell.js": {
-  "sha256": "835234892d09ac028ddc660ac4da321bd743b76c14f030cdb24cff8b97d4112f",
-  "v": "pn51"
+  "sha256": "b8c0fb90765449e7a6edaba28b6a415e4a18e577113954f9378c3d9d55bef978",
+  "v": "pn52"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
@@ -276,8 +276,8 @@
   "v": "10"
  },
  "mqtt.js": {
-  "sha256": "68829b7f888f11c75ea82d746fea36f15e503b18ab3e6f59c36871ab2f247820",
-  "v": "7"
+  "sha256": "6ac40be11e07c0200ea896a167d9912a657fefbe2e26579f451ada971a1b73ac",
+  "v": "8"
  },
  "nachbepreisung.js": {
   "sha256": "17c03b91b9472d00aed7c66881644042652bf97d15593b34799dc4b8c32f8fb7",
@@ -368,8 +368,8 @@
   "v": "4"
  },
  "safe-locations.js": {
-  "sha256": "3a5d6744522aac7f72799de0690a862a2b6f946311e898b0fc5b060197efd02a",
-  "v": "ml4"
+  "sha256": "8e89341485a65db0203243f7e48f2b681e4c3af714157be5e503f1d92019b0fb",
+  "v": "ml5"
  },
  "seat-positions.css": {
   "sha256": "75aacff0c7def3e60597616a8da57ed0646cb0854dc69c191d2c6f55c05d0a5d",
@@ -416,16 +416,16 @@
   "v": "pn19"
  },
  "surveillance.js": {
-  "sha256": "470b67be9ded4d29d1ccd5b820be246610c70d4ca8f6a0e0abac8fd28b654abf",
-  "v": "survtoggle16"
+  "sha256": "91da7743161006639b03894692b03ea84a63d4405c93c36faf7cbfd63433f4f8",
+  "v": "survtoggle17"
  },
  "system-overview.js": {
   "sha256": "6131dfa4e5a5edd6dee0aa94a809197cc4525304779afa6910021495d9fb0cb2",
   "v": "15"
  },
  "system.js": {
-  "sha256": "112defeff2084452d7b391fbcdc01c62b53fbfa1eaa59f0844fa091951799e27",
-  "v": "6"
+  "sha256": "7bd7deae30a45e18d7c6f2b141749360cbabcafcaa29d50daff33cb2d0238260",
+  "v": "7"
  },
  "tacho-ansichten.js": {
   "sha256": "0711185d721b4f1bcd90909ffd34f4e4bfdaea349ddb63f47729d1768cbf1c78",
@@ -508,8 +508,8 @@
   "v": "vclite45"
  },
  "waechter-radar.js": {
-  "sha256": "01d6dbeef2cfd59a2195f5ec4cb4fb279c40b7058717498141564d58b7bb6ab3",
-  "v": "1"
+  "sha256": "500f8caac712f33a91d4f3828801aaae04d7e2154edac966832492467806c2fa",
+  "v": "2"
  },
  "waechter-zustand.js": {
   "sha256": "9be4c68906a1609e063e5ebc29cda70cf369bbbd2913e25838bcd113c711725a",
@@ -520,8 +520,8 @@
   "v": "1"
  },
  "wireguard.js": {
-  "sha256": "c448ed4ad39b8de9cce2605a2e1e8ab5d5d64b2501ab431960174956b190d813",
-  "v": "1"
+  "sha256": "b0341f0f0406bec42a2461238d4c09698bc2e51314a34f1c4d6ce165a776f7e4",
+  "v": "2"
  },
  "wunsch-melden.js": {
   "sha256": "e21cab3a1a7666760f7f45a81d2b6ee8f01e54b40df4957ad248bffdbfd0b631",

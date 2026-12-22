@@ -18,13 +18,13 @@ public class WebSettingsToggleReliabilityContractTest {
         assertPageLock("recording.html", "recording.js?v=budget20");
         assertPageLock("road-sense.html", "road-sense.js?v=zugriff1");
         assertPageLock("trips.html", "trips.js?v=panoptes12");
-        assertPageLock("abrp.html", "abrp.js?v=apikey1");
-        assertPageLock("surveillance.html", "surveillance.js?v=survtoggle16");
-        assertPageLock("byd-cloud.html", "surveillance.js?v=survtoggle16");
+        assertPageLock("abrp.html", "abrp.js?v=apikey2");
+        assertPageLock("surveillance.html", "surveillance.js?v=survtoggle17");
+        assertPageLock("byd-cloud.html", "surveillance.js?v=survtoggle17");
         assertTrue(read("app/src/main/assets/web/local/live-view.html").contains(
-                "surveillance.js?v=survtoggle16"));
+                "surveillance.js?v=survtoggle17"));
         assertTrue(read("app/src/main/assets/web/local/notifications.html").contains(
-                "surveillance.js?v=survtoggle16"));
+                "surveillance.js?v=survtoggle17"));
 
         String hydration = read("app/src/main/assets/web/shared/settings-hydration.js");
         assertTrue(hydration.contains("event.stopImmediatePropagation();"));
@@ -157,7 +157,7 @@ public class WebSettingsToggleReliabilityContractTest {
 
         assertTrue(html.contains(
                 "id=\"safeLocEnabled\" disabled onchange=\"SafeLocations.toggleFeature()\""));
-        assertTrue(html.contains("safe-locations.js?v=ml4"));
+        assertTrue(html.contains("safe-locations.js?v=ml5"));
         assertOrdered(script);
         assertTrue(script.contains("this.ready = await this.loadData();"));
         assertTrue(script.contains("if (!this.ready) {"));

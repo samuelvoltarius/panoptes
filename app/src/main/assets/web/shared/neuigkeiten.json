@@ -2419,6 +2419,35 @@
         "Bereikte tussenstops worden afgevinkt en een rondrit eindigt niet meer al bij de start. De navigatie meldt nu als er geen gps-signaal is of als het herberekenen mislukt.",
         "Dierenmodus en kamperen melden nu als in- of uitschakelen niet is gelukt, bijvoorbeeld zonder verbinding."
       ]
+    },
+    {
+      "version": "0.1.43.47",
+      "versionCode": 131,
+      "de": [
+        "Von unterwegs lädt Panoptes im Browser schneller: Seiten, Skripte und Texte werden jetzt gepackt übertragen.",
+        "Weniger Arbeit im Hintergrund: Offene Seiten fragen nichts mehr ab, wenn sie verdeckt sind. Der Launcher und seine Leisten fragen bei ausgeschalteter Zündung seltener nach.",
+        "Im Menü steht nicht mehr dreimal „Übersicht“. Die Seiten heißen jetzt „Übersicht“, „Wächter“ und „Was gemeldet wird“."
+      ],
+      "en": [
+        "Panoptes loads faster in the browser when you are away from the car: pages, scripts and texts are now sent compressed.",
+        "Less work in the background: open pages stop polling while they are hidden. The launcher and its bars check less often while the ignition is off.",
+        "The menu no longer lists “Overview” three times. The pages are now called “Overview”, “Guard” and “What gets reported”."
+      ],
+      "fr": [
+        "À distance, Panoptes se charge plus vite dans le navigateur : pages, scripts et textes sont désormais transmis compressés.",
+        "Moins de travail en arrière-plan : les pages ouvertes n’interrogent plus rien quand elles sont masquées. Le launcher et ses barres interrogent moins souvent contact coupé.",
+        "Le menu n’affiche plus trois fois « Aperçu ». Les pages s’appellent désormais « Aperçu général », « Surveillance » et « Ce qui est signalé »."
+      ],
+      "it": [
+        "Da remoto Panoptes si carica più velocemente nel browser: pagine, script e testi vengono ora trasmessi compressi.",
+        "Meno lavoro in background: le pagine aperte non interrogano più nulla quando sono nascoste. Il launcher e le sue barre controllano meno spesso a quadro spento.",
+        "Nel menu non compare più tre volte «Panoramica». Le pagine ora si chiamano «Panoramica», «Sorveglianza» e «Cosa viene segnalato»."
+      ],
+      "nl": [
+        "Onderweg laadt Panoptes sneller in de browser: pagina’s, scripts en teksten worden nu gecomprimeerd verstuurd.",
+        "Minder werk op de achtergrond: open pagina’s vragen niets meer op zolang ze verborgen zijn. De launcher en zijn balken vragen minder vaak op als het contact uit is.",
+        "In het menu staat niet meer drie keer “Overzicht”. De pagina’s heten nu “Overzicht”, “Bewaking” en “Wat wordt gemeld”."
+      ]
     }
   ]
 }

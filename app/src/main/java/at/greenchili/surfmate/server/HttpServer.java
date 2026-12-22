@@ -448,6 +448,7 @@ public class HttpServer {
             // X-Forwarded-Host. Captured here so isPwaOrigin can match it.
             String forwardedHostHeader = null;
             String userAgentHeader = null;
+            String acceptEncodingHeader = null;
 
             while (!(line = head.readHeaderLine()).isEmpty()) {
                 framing.accept(line);
@@ -469,6 +470,8 @@ public class HttpServer {
                 } else if (lower.startsWith("user-agent:")) {
                     // 0.1.43.36: nur für die grobe Herkunft einer Vollzugriff-Anfrage (GeraeteArt), nie gespeichert
                     userAgentHeader = line.substring(11).trim();
+                } else if (lower.startsWith("accept-encoding:")) {
+                    acceptEncodingHeader = line.substring(16).trim();
                 } else if (lower.startsWith("accept-language:")) {
                     // First-touch locale hint. Only used if the user has never
                     // explicitly chosen via the picker (LocaleManager file empty).
@@ -513,6 +516,10 @@ public class HttpServer {
                 }
             }
             
+            // 0.1.43.47: je Anfrage neu gesetzt (ein Arbeiter-Thread bedient nacheinander viele Anfragen)
+            gzipFuerAnfrage.set(GzipAntwort.erlaubt(acceptEncodingHeader,
+                    hasTunnelHeaders || !client.getInetAddress().isLoopbackAddress(), ueberBruecke));
+
             // Read POST body if present
             // SOTA: Loop read for large payloads (e.g., base64 image uploads)
             // BufferedReader.read() may return fewer chars than requested in a single call
@@ -2369,6 +2376,9 @@ public class HttpServer {
         }
     }
 
+    /** Darf die laufende Anfrage gepackte Dateien bekommen? (GzipAntwort) */
+    private final ThreadLocal<Boolean> gzipFuerAnfrage = ThreadLocal.withInitial(() -> false);
+
     /**
      * Serves static files from WEB_ROOT with streaming for large files.
      */
@@ -2442,8 +2452,9 @@ public class HttpServer {
 
             // Validator over (mtime, size). Both change when the APK reinstalls an asset,
             // and neither requires reading the file to compute.
-            String etag = "\"" + Long.toHexString(file.lastModified())
-                    + "-" + Long.toHexString(file.length()) + "\"";
+            boolean gepackt = gzipFuerAnfrage.get() && GzipAntwort.lohnt(relativePath, file.length());
+            String etag = GzipAntwort.etag("\"" + Long.toHexString(file.lastModified())
+                    + "-" + Long.toHexString(file.length()) + "\"", gepackt);
             if (ifNoneMatch != null && etag.equals(ifNoneMatch.trim())) {
                 out.write(("HTTP/1.1 304 Not Modified\r\n"
                         + "ETag: " + etag + "\r\n"
@@ -2453,10 +2464,13 @@ public class HttpServer {
                 return true;
             }
 
+            byte[] gz = gepackt ? GzipAntwort.packe(fis) : null;
             StringBuilder headers = new StringBuilder();
             headers.append("HTTP/1.1 200 OK\r\n")
                    .append("Content-Type: ").append(contentType).append("\r\n")
-                   .append("Content-Length: ").append(file.length()).append("\r\n")
+                   .append("Content-Length: ").append(gz != null ? gz.length : file.length()).append("\r\n")
+                   .append(gz != null ? "Content-Encoding: gzip\r\n" : "")
+                   .append("Vary: Accept-Encoding\r\n")
                    .append("ETag: ").append(etag).append("\r\n")
                    .append("Cache-Control: ").append(cacheControl).append("\r\n");
             if (relativePath.endsWith(".html")) {
@@ -2466,7 +2480,8 @@ public class HttpServer {
             headers.append("Connection: close\r\n\r\n");
             out.write(headers.toString().getBytes());
             
-            // Stream in 16KB chunks
+            if (gz != null) out.write(gz);
+            // Stream in 16KB chunks (gepackt: fis ist schon gelesen)
             byte[] buffer = new byte[16384];
             int count;
             while ((count = fis.read(buffer)) != -1) {
@@ -2529,7 +2544,8 @@ public class HttpServer {
             }
             byte[] data = bytes.toByteArray();
             String cacheControl = "public, max-age=3600, must-revalidate";
-            String etag = assetContentEtag(data);
+            boolean gepackt = gzipFuerAnfrage.get() && GzipAntwort.lohnt(relativePath, data.length);
+            String etag = GzipAntwort.etag(assetContentEtag(data), gepackt);
             if (ifNoneMatch != null && etag.equals(ifNoneMatch.trim())) {
                 out.write(("HTTP/1.1 304 Not Modified\r\n"
                         + "ETag: " + etag + "\r\n"
@@ -2538,8 +2554,11 @@ public class HttpServer {
                 out.flush();
                 return true;
             }
+            if (gepackt) data = GzipAntwort.packe(new java.io.ByteArrayInputStream(data));
             String headers = "HTTP/1.1 200 OK\r\n"
                     + "Content-Type: application/json; charset=utf-8\r\n"
+                    + (gepackt ? "Content-Encoding: gzip\r\n" : "")
+                    + "Vary: Accept-Encoding\r\n"
                     + "Content-Length: " + data.length + "\r\n"
                     + "ETag: " + etag + "\r\n"
                     + "Cache-Control: " + cacheControl + "\r\n"

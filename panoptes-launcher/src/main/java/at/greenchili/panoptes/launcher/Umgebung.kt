@@ -114,6 +114,8 @@ object Umgebung {
 class UmgebungKachel(ctx: Context, private val ui: Ui, private val client: PanoptesClient) : FrameLayout(ctx) {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var laeuft = false
+    /** 0.1.43.47: jede Runde hat ihre Nummer; kommt die Kachel schnell wieder, endet der alte Thread trotzdem. */
+    @Volatile private var runde = 0
     private var stand: Umgebung.Stand? = null
     private val skizze = object : View(ctx) {
         override fun onDraw(c: Canvas) {
@@ -162,10 +164,13 @@ class UmgebungKachel(ctx: Context, private val ui: Ui, private val client: Panop
     private fun starten() {
         if (laeuft) return
         laeuft = true
+        val meine = ++runde
         Thread {
-            while (laeuft) {
+            while (laeuft && meine == runde) {
+                // Zündung aus: niemand sieht die Kachel, und jede Abfrage hielte die Erkennung im Kern wach
+                if (Ruhe.bildAus) { try { Thread.sleep(1_000) } catch (e: InterruptedException) { break }; continue }
                 val s = runCatching { client.umgebung() }.getOrNull()
-                main.post { if (laeuft) zeige(s) }
+                main.post { if (laeuft && meine == runde) zeige(s) }
                 try { Thread.sleep(if (s?.an == true) Umgebung.TAKT_AN_MS else Umgebung.TAKT_AUS_MS) } catch (e: InterruptedException) { break }
             }
         }.apply { isDaemon = true; name = "UmgebungAbfrage" }.start()

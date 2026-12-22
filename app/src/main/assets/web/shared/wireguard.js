@@ -12,7 +12,7 @@ var WG = {
     init: function () {
         var self = this;
         this.refresh();
-        this.refreshInterval = setInterval(function () { self.refresh(); }, 5000);
+        this.refreshInterval = setInterval(function () { if (document.hidden || window.pnPausiert) return; self.refresh(); }, 5000);
         var input = document.getElementById('wgConfig');
         if (input) input.addEventListener('input', function () { self.showError(''); });
     },

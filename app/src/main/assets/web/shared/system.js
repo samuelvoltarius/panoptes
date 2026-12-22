@@ -8,7 +8,7 @@ const SystemPage = {
 
     init() {
         this.refresh();
-        this.pollTimer = setInterval(() => this.refresh(), 10000);
+        this.pollTimer = setInterval(() => { if (document.hidden || window.pnPausiert) return; this.refresh(); }, 10000);
     },
 
     async refresh() {

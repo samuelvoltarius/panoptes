@@ -90,7 +90,7 @@ public final class HomeWaechter {
                     HomeWaechterRegel.Aktion a = REGEL.pruefe(w, behalten(), s.standard, pid, jetzt);
                     if (a != HomeWaechterRegel.Aktion.NICHTS) rueckfall(a, s);
                 }
-                Thread.sleep(w ? TAKT_MS : 10_000L);
+                Thread.sleep(HomeWaechterRegel.pauseMs(w, behalten(), at.greenchili.surfmate.monitor.AccMonitor.isAccOn()));
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
                 return;

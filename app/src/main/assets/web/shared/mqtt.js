@@ -68,6 +68,7 @@ const MQTT = {
 
     startAutoRefresh() {
         this.refreshInterval = setInterval(() => {
+            if (document.hidden || window.pnPausiert) return;
             this.loadStatus();
             this.loadTelemetry();
         }, 5000);

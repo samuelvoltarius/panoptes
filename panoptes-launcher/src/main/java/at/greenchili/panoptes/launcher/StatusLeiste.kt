@@ -38,15 +38,17 @@ class StatusLeiste(private val ctx: Context, private val ui: Ui, private val akt
     private var text: TextView? = null
     private val beschriftungen = mutableListOf<TextView>()
     @Volatile private var aktiv = false
+    @Volatile private var acc: String? = null
 
     private val takt = object : Runnable {
         override fun run() {
             if (!aktiv) return
             io.execute {
                 val s = runCatching { client.summary() }.getOrNull()
+                acc = s?.acc
                 main.post { if (aktiv) zeigen(s) }
             }
-            main.postDelayed(this, 2_000)
+            main.postDelayed(this, Ruhe.leisteMs(acc))
         }
     }
 
@@ -67,7 +69,7 @@ class StatusLeiste(private val ctx: Context, private val ui: Ui, private val akt
         if (s?.gear == "R") ruheSeit = null else if (ruheSeit == null) ruheSeit = jetzt
         if (KartenStatus.nochmalVersuchen(abbruchBeiR, versucht, s?.gear, ruheSeit, jetzt)) { versucht = true; aktionen.splitNochmal() }
         val darf = KartenStatus.leisteZeigen(aktiv, Settings.canDrawOverlays(ctx), s?.gear)
-        if (!darf) { entfernen(); return }
+        if (!darf || Ruhe.zuendungAus(s?.acc)) { entfernen(); return }
         if (ansicht == null) bauen()
         text?.text = KartenStatus.leistenZeile(spalte, s?.socPct, s?.rangeKm, s?.gear,
             android.text.format.DateFormat.getTimeFormat(ctx).format(java.util.Date()))

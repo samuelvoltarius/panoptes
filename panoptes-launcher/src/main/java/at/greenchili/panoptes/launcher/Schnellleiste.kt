@@ -83,11 +83,13 @@ class Schnellleiste(private val ctx: Context, private val ui: Ui) {
             io.execute {
                 val s = runCatching { client.summary() }.getOrNull()
                 Tasten.kernDa = s != null   // 0.1.44 (P1): Weg „Daemon“ für Zurück/Letzte App
+                acc = s?.acc
                 main.post { if (laeuft) anwenden(s?.gear) }
             }
-            main.postDelayed(this, 2_000)
+            main.postDelayed(this, Ruhe.leisteMs(acc))
         }
     }
+    @Volatile private var acc: String? = null
 
     /** Launcher kommt nach vorn (onStart) bzw. geht weg (onStop). */
     fun launcherVorn(vorn: Boolean) {
@@ -104,7 +106,7 @@ class Schnellleiste(private val ctx: Context, private val ui: Ui) {
 
     private fun anwenden(gear: String?) {
         val w = wahl(ctx)
-        if (!zeigen(w, Settings.canDrawOverlays(ctx), launcherVorn, gear)) { entfernen(); return }
+        if (Ruhe.zuendungAus(acc) || !zeigen(w, Settings.canDrawOverlays(ctx), launcherVorn, gear)) { entfernen(); return }
         // 0.1.44 (P1): neu bauen, wenn Position, „Große Bedienung“ oder der Weg für Zurück/Letzte App wechselt
         val schluessel = "$w:${GrosseBedienung.faktor(ctx)}:${Tasten.wegJetzt() != Tasten.Weg.KEINER}"
         if (ansicht != null && gebautFuer == schluessel) return

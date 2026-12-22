@@ -193,7 +193,7 @@
         ziel.appendChild(el('ul', { 'class': 'sub p4-momente', style: 'margin:4px 0 0;padding-left:18px' }));
         laden();
         momenteLaden();
-        setInterval(laden, 30000);
+        setInterval(function () { if (document.hidden || window.pnPausiert) return; laden(); }, 30000);
     }
 
     window.PanoptesWaechterRadar = { lage: lage, kegelPfad: kegelPfad };

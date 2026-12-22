@@ -18,6 +18,18 @@ object Ruhe {
     const val ABFRAGE_MS = 5_000L
     const val ABFRAGE_RUHE_MS = 10_000L
 
+    /** 0.1.43.47: Stand der Hauptseite für Kacheln mit eigener Abfrage (true = Zündung oder Display aus). */
+    @Volatile var bildAus = false
+
+    /** Zündung ausdrücklich aus: Leisten über anderen Apps sieht niemand. */
+    fun zuendungAus(acc: String?) = acc == "off"
+
+    /**
+     * Takt der Leisten über anderen Apps. Bei Zündung aus verschwindet die Leiste ganz, darum darf sie dann langsam
+     * fragen: Beim Einlegen von R kann keine alte Leiste mehr über der Rückfahrkamera liegen.
+     */
+    fun leisteMs(acc: String?) = if (zuendungAus(acc)) ABFRAGE_RUHE_MS else 2_000L
+
     /** Android-Displayzustand → an? Unbekannt zählt als an (lieber aktuell als eingefroren). */
     fun displayAn(state: Int?): Boolean = when (state) {
         Display.STATE_OFF, Display.STATE_DOZE, Display.STATE_DOZE_SUSPEND, Display.STATE_ON_SUSPEND -> false

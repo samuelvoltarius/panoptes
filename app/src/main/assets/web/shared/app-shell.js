@@ -1063,7 +1063,7 @@
             { href: 'live-view.html',       label: 'Kameras live',               i18n: 'shell.page_live', stufe: 'a' },
             { href: 'events.html',          label: 'Aufnahmen',          i18n: 'nav.recordings', stufe: 'a' },
             // Eine Wächter-Seite wie bei der Vorlage: Übersicht, dahinter Einstellungen und Aufnahmequalität
-            { href: 'waechter.html',        label: 'Übersicht',          i18n: 'shell.page_guard_home', teil: 'waechter', stufe: 'a' },
+            { href: 'waechter.html',        label: 'Wächter',          i18n: 'shell.page_guard_home', teil: 'waechter', stufe: 'a' },
             { href: 'surveillance.html',    label: 'Wächter-Einstellungen', i18n: 'shell.page_guard_settings', teil: 'waechter', stufe: 'b' },
             { href: 'recording.html',       label: 'Aufnahmequalität',   i18n: 'shell.page_recording_quality', teil: 'waechter', stufe: 'b' },
             { href: 'parking.html',         label: 'Parken',             i18n: 'nav.parking', stufe: 'b' },
@@ -1073,7 +1073,7 @@
             { href: 'automations.html',     label: 'Wenn-dann-Regeln',   i18n: 'shell.page_wenn_dann', stufe: 'b' },
             { href: 'orte.html',            label: 'Orte',               i18n: 'shell.page_orte', stufe: 'b' },
             // 0.1.28: alle Benachrichtigungen auf einer Seite (Handy + Telegram je Thema), Verlauf und Telegram dahinter
-            { href: 'meldungen.html',       label: 'Übersicht',          i18n: 'shell.page_meldungen_start', teil: 'meldungen', stufe: 'b' },
+            { href: 'meldungen.html',       label: 'Was gemeldet wird',          i18n: 'shell.page_meldungen_start', teil: 'meldungen', stufe: 'b' },
             { href: 'notifications.html',   label: 'Verlauf',            i18n: 'shell.page_meldungen_verlauf', teil: 'meldungen', stufe: 'b' },
             { href: 'telegram.html',        label: 'Telegram',           i18n: 'nav.telegram', teil: 'meldungen', stufe: 'b' }
         ] },

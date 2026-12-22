@@ -13,8 +13,6 @@ import at.greenchili.surfmate.daemon.CameraDaemon;
 
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 
@@ -49,13 +47,61 @@ public class NetworkMonitor {
     /**
      * Refresh network state. Tries Android APIs first, falls back to shell.
      */
-    public static void refresh() {
+    public static synchronized void refresh() {
         // Try Android APIs first
         if (appContext != null && tryAndroidApis()) {
             return;
         }
         // Fallback: shell commands
+        letzteShellMs = android.os.SystemClock.elapsedRealtime();
         tryShellFallback();
+    }
+
+    /** 0.1.43.47: Für /status: höchstens ein Durchgang gleichzeitig, Shell-Rückfall höchstens einmal je Minute. */
+    static final long SHELL_ABSTAND_MS = 60_000L;
+    private static final java.util.concurrent.atomic.AtomicBoolean liestGerade = new java.util.concurrent.atomic.AtomicBoolean();
+    private static volatile long letzteShellMs;
+    private static volatile long letzterVersuchMs;
+    private static volatile long ssidShellMs;
+    private static volatile String ssidShell;
+
+    static boolean shellFaellig(long jetztMs, long letzteMs) {
+        return letzteMs == 0 || jetztMs - letzteMs >= SHELL_ABSTAND_MS;
+    }
+
+    private static void imHintergrundAuffrischen() {
+        long jetzt = android.os.SystemClock.elapsedRealtime();
+        if (jetzt - letzterVersuchMs < 10_000L || !liestGerade.compareAndSet(false, true)) return;
+        letzterVersuchMs = jetzt;
+        try {
+            Thread t = new Thread(() -> {
+                try {
+                    synchronized (NetworkMonitor.class) {
+                        if (appContext != null && tryAndroidApis()) return;
+                        long nun = android.os.SystemClock.elapsedRealtime();
+                        if (!shellFaellig(nun, letzteShellMs)) return;
+                        letzteShellMs = nun;
+                        tryShellFallback();
+                    }
+                } finally {
+                    liestGerade.set(false);
+                }
+            }, "NetzStand");
+            t.setDaemon(true);
+            t.start();
+        } catch (Throwable e) {
+            liestGerade.set(false);
+        }
+    }
+
+    /** WLAN-Name per Shell (Android verbirgt ihn vor uid 2000), höchstens einmal je Minute. */
+    private static String ssidPerShell() {
+        long jetzt = android.os.SystemClock.elapsedRealtime();
+        if (shellFaellig(jetzt, ssidShellMs)) {
+            ssidShellMs = jetzt;
+            ssidShell = shellGetWifiSsid();
+        }
+        return ssidShell;
     }
 
     // ==================== ANDROID API APPROACH ====================
@@ -158,7 +204,7 @@ public class NetworkMonitor {
             }
             if (ssid == null || ssid.contains("unknown") || ssid.equals("<none>")) {
                 // SSID hidden by Android — try shell fallback for SSID only
-                String shellSsid = shellGetWifiSsid();
+                String shellSsid = ssidPerShell();
                 wifiSsid = (shellSsid != null && !shellSsid.isEmpty()) ? shellSsid : "WiFi";
             } else {
                 wifiSsid = ssid;
@@ -268,11 +314,11 @@ public class NetworkMonitor {
 
     /**
      * Get network info as JSON for the /status endpoint.
-     * Auto-refreshes if data is older than 10 seconds.
+     * Älter als 10 s: im Hintergrund auffrischen, die Anfrage bekommt sofort den letzten Stand.
      */
     public static JSONObject getNetworkInfo() {
         if (System.currentTimeMillis() - lastUpdate > 10000) {
-            refresh();
+            imHintergrundAuffrischen();
         }
         JSONObject net = new JSONObject();
         try {
@@ -300,19 +346,34 @@ public class NetworkMonitor {
     // ==================== SHELL UTIL ====================
 
     private static String execShell(String cmd) {
+        Process process = null;
         try {
-            Process process = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (sb.length() > 0) sb.append("\n");
-                sb.append(line);
-            }
-            process.waitFor();
-            return sb.toString().trim();
+            process = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
+            return ausgabe(process, SHELL_LIMIT_MS);
         } catch (Exception e) {
             return "";
+        } finally {
+            if (process != null) process.destroy();
+        }
+    }
+
+    private static final long SHELL_LIMIT_MS = 3_000L;
+
+    /** Liest die Ausgabe höchstens limitMs lang; danach "" (hängendes dumpsys hält nichts mehr fest). */
+    static String ausgabe(Process process, long limitMs) throws Exception {
+        java.io.InputStream in = process.getInputStream();
+        java.io.ByteArrayOutputStream aus = new java.io.ByteArrayOutputStream();
+        byte[] b = new byte[4096];
+        long ende = System.nanoTime() + limitMs * 1_000_000L;
+        while (true) {
+            boolean fertig = process.waitFor(20, java.util.concurrent.TimeUnit.MILLISECONDS);
+            while (in.available() > 0) {
+                int n = in.read(b);
+                if (n < 0) break;
+                aus.write(b, 0, n);
+            }
+            if (fertig) return aus.toString("UTF-8").trim();
+            if (System.nanoTime() > ende) return "";
         }
     }
 }

@@ -82,4 +82,17 @@ public class HomeWaechterRegelTest {
         assertEquals(NICHTS, r.pruefe(true, false, true, "13", 3_000));
         assertEquals(NICHTS, r.pruefe(true, false, true, "13", 3_000 + HomeWaechterRegel.TOTMANN_MS - 1));
     }
+
+    /** 0.1.43.47: geparkt seltener, aber eine Absturz-Schleife wird im Fenster weiter erkannt. */
+    @Test
+    public void geparktSeltenerAberAbsturzSchleifeBleibtErkannt() {
+        org.junit.Assert.assertEquals(5_000L, HomeWaechterRegel.pauseMs(true, true, true));
+        org.junit.Assert.assertEquals("Totmann läuft noch", 5_000L, HomeWaechterRegel.pauseMs(true, false, false));
+        org.junit.Assert.assertEquals(10_000L, HomeWaechterRegel.pauseMs(false, true, false));
+        long p = HomeWaechterRegel.pauseMs(true, true, false);
+        HomeWaechterRegel r = new HomeWaechterRegel();
+        r.pruefe(true, true, true, "1", 0);
+        r.pruefe(true, true, true, "2", p);
+        org.junit.Assert.assertEquals(HomeWaechterRegel.Aktion.ZURUECK_ABSTURZ, r.pruefe(true, true, true, "3", 2 * p));
+    }
 }

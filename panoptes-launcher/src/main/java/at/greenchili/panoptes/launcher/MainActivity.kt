@@ -311,6 +311,7 @@ class MainActivity : AppCompatActivity() {
         main.removeCallbacks(poll)
         main.removeCallbacks(takt)
         warBildAn = bildAn
+        Ruhe.bildAus = !bildAn
         if (Ruhe.abfrageLaeuft(stopped, displayAn)) main.post(poll)
         if (!stopped && bildAn) {
             webAuto?.onResume()

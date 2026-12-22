@@ -340,7 +340,7 @@ const ABRP = {
     },
 
     startAutoRefresh() {
-        this.refreshInterval = setInterval(() => this.loadStatus(), 5000);
+        this.refreshInterval = setInterval(() => { if (document.hidden || window.pnPausiert) return; this.loadStatus(); }, 5000);
     },
 
     updateTelemetryTable(t) {

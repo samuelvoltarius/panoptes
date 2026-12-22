@@ -23,6 +23,15 @@ public final class HomeWaechterRegel {
 
     public enum Aktion { NICHTS, ZURUECK_SCHALTER_AUS, ZURUECK_TOTMANN, ZURUECK_ABSTURZ }
 
+    /**
+     * 0.1.43.47: Pause zwischen zwei Blicken. Geparkt (Zündung aus, „Behalten“ getippt) reichen 20 s: Zwei Neustarts im
+     * {@link #FENSTER_MS}-Fenster werden so weiter erkannt. Vor „Behalten“ bleibt es beim schnellen Takt (Totmann).
+     */
+    static long pauseMs(boolean wunsch, boolean behalten, boolean zuendungAn) {
+        if (!wunsch) return 10_000L;
+        return behalten && !zuendungAn ? 20_000L : 5_000L;
+    }
+
     private final long[] neustartZeiten = new long[16];
     private int anzahl;
     private String letztePid = "";

@@ -1293,6 +1293,7 @@ BYD.surveillance = {
         
         // Config refresh (every 10s) to catch external changes (Telegram, IPC)
         setInterval(() => {
+            if (document.hidden || window.pnPausiert) return;
             // Unconditional: reloadConfig self-gates on hasUnsavedChanges and, when
             // dirty, refreshes only the overcommit banner (which writes no control).
             // Gating here as well would leave a dirty page's banner stale forever.
@@ -4092,6 +4093,7 @@ BYD.surveillance = {
 
         // Periodically check if heatmap config changed (e.g., toggled from surveillance page)
         setInterval(async () => {
+            if (document.hidden || window.pnPausiert) return;
             try {
                 const resp = await fetch('/api/surveillance/config');
                 const data = await resp.json();

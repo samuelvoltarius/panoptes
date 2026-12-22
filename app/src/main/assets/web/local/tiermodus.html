@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=15"></script>
-    <script src="../shared/app-shell.js?v=pn51"></script>
+    <script src="../shared/app-shell.js?v=pn52"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn19">
     <style>
         /* Tiermodus (03.11.2026). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator.
@@ -253,7 +253,7 @@
                 });
                 document.addEventListener('panoptes:klima-anzeige', function () { if (self.s) self.zeichne(self.s); });
                 this.laden().then(function (s) { if (s && s.aktiv) self.gross(true); });
-                setInterval(function () { self.laden(); }, 10000);
+                setInterval(function () { if (document.hidden || window.pnPausiert) return; self.laden(); }, 10000);
             }
         };
         BYD.i18n.init().then(function () {
