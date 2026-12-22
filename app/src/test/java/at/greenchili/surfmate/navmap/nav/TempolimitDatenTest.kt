@@ -175,8 +175,8 @@ class TempolimitDatenTest {
         assertTrue(engine.contains("fun tempolimitKmh(): Int? {"))
         assertTrue("an der zuletzt zugeordneten Teilstrecke", engine.contains("Tempolimits.fuer(r.tempolimits, matchedSegIndex)"))
         val akt = quelle("java/at/greenchili/surfmate/navmap/RoadSenseMapActivity.kt")
-        assertTrue("nur auf der Route, nie abseits oder angekommen",
-            akt.contains("if (state.offRoute || state.arrived) null else guidance.tempolimitKmh()"))
+        assertTrue("nur auf der Route, nie abseits, angekommen oder mit alter Position",
+            akt.contains("if (gpsAlt || state.offRoute || state.arrived) null else guidance.tempolimitKmh()"))
         assertEquals("beenden bei Ende und beim Schließen", 2, Regex("TempolimitMelder\\.beenden\\(\\)").findAll(akt).count())
         val api = quelle("java/at/greenchili/surfmate/server/NaviApiHandler.java")
         assertTrue(api.contains("path.equals(\"/api/navi/tempolimit\")"))

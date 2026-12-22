@@ -67,18 +67,18 @@ class TachoNaviFremdTest {
         assertEquals("maps", d(maps, "In 0.5 mi turn left")!!.quelle)
         assertNull(d("example.nav", "In 500 m rechts auf Grazer Straße"))
         val f = ExternalNavigationNotificationParser.parse(maps, listOf("In 500m, turn right"))!!
-        assertEquals(11, f.maneuverType)
+        assertEquals(10, f.maneuverType)
     }
 
     @Test fun typFuerDenTachoRenderer() {
-        // Parser-Schema (OEM) -> Valhalla-Schema des Renderers
-        assertEquals(10, TachoFremdNavi.tachoTyp(11))   // rechts
+        // Parser und Renderer benutzen dieselbe Valhalla-Zaehlung
+        assertEquals(10, TachoFremdNavi.tachoTyp(10))   // rechts
         assertEquals(15, TachoFremdNavi.tachoTyp(15))   // links
         assertEquals(9, TachoFremdNavi.tachoTyp(9))     // leicht rechts
-        assertEquals(16, TachoFremdNavi.tachoTyp(10))   // leicht links
-        assertEquals(11, TachoFremdNavi.tachoTyp(12))   // scharf rechts
-        assertEquals(14, TachoFremdNavi.tachoTyp(16))   // scharf links
-        assertEquals(13, TachoFremdNavi.tachoTyp(14))   // wenden
+        assertEquals(16, TachoFremdNavi.tachoTyp(16))   // leicht links
+        assertEquals(11, TachoFremdNavi.tachoTyp(11))   // scharf rechts
+        assertEquals(14, TachoFremdNavi.tachoTyp(14))   // scharf links
+        assertEquals(13, TachoFremdNavi.tachoTyp(13))   // wenden
         assertEquals(26, TachoFremdNavi.tachoTyp(26))   // Kreisverkehr
         assertEquals(22, TachoFremdNavi.tachoTyp(22))
         assertEquals("unbekannt = geradeaus", 22, TachoFremdNavi.tachoTyp(999))

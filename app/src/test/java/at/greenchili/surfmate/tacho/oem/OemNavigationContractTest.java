@@ -18,9 +18,12 @@ public class OemNavigationContractTest {
     @Test
     public void valhallaMappingUsesFirmwareIdsAndNeverZero() {
         assertEquals(2, OemTurnIcon.fromValhalla(15));
-        assertEquals(3, OemTurnIcon.fromValhalla(11));
-        assertEquals(8, OemTurnIcon.fromValhalla(14));
-        assertEquals(19, OemTurnIcon.fromValhalla(13));
+        assertEquals(3, OemTurnIcon.fromValhalla(10));
+        assertEquals(7, OemTurnIcon.fromValhalla(11));
+        assertEquals(19, OemTurnIcon.fromValhalla(12));
+        assertEquals(8, OemTurnIcon.fromValhalla(13));
+        assertEquals(6, OemTurnIcon.fromValhalla(14));
+        assertEquals(4, OemTurnIcon.fromValhalla(16));
         assertEquals(15, OemTurnIcon.fromValhalla(4));
         assertEquals(11, OemTurnIcon.fromValhalla(26));
         assertEquals(9, OemTurnIcon.fromValhalla(999));

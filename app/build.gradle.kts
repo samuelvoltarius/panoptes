@@ -348,8 +348,8 @@ android {
         // value (e.g. `-PsurfmateVersionName=27.4 -PsurfmateVersionCode=12`)
         // without a source edit per release; the defaults track the current
         // rolling head so a plain local build is still accurate.
-        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 129
-        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.45"
+        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 130
+        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.46"
         // The public release identity is separate from Android's versionName:
         // versionName intentionally stays semver-only for compatibility, while
         // users must still be able to distinguish stable and test artifacts.
@@ -640,11 +640,9 @@ dependencies {
     // step advancement, ETA) is implemented natively in at.greenchili.surfmate.navmap.nav
     // against the Valhalla JSON — no heavy native dep, no toolchain change.
     
-    // RTMP streaming client for pushing to MediaMTX
-    implementation(libs.rtmp.client)
-    
     // ADB client for daemon launching
-    implementation(libs.dadb)
+    // 0.1.43.46: dadb zieht sonst JUnit (GraalVM-Testhilfe) mit in die APK
+    implementation(libs.dadb) { exclude(group = "org.graalvm.buildtools") }
     
     // WebSocket server for zero-latency H.264 streaming
     implementation("org.java-websocket:Java-WebSocket:1.5.4")

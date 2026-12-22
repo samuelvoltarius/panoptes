@@ -4799,9 +4799,11 @@ open class RoadSenseMapActivity : AppCompatActivity() {
 
     /** One guidance step: pull a fresh fix, advance the engine, update UI + voice. */
     private fun tickGuidance() {
+        if (!gpsAbfrageLaeuft.compareAndSet(false, true)) return   // nur eine Abfrage gleichzeitig, nichts staut sich
         ioExecutor().execute {
             // Only the network GPS fetch runs on the IO thread.
-            val fix = RoadSenseHazardApiClient.fetchCurrentLocation() ?: return@execute
+            val fix = try { RoadSenseHazardApiClient.fetchCurrentLocation() } finally { gpsAbfrageLaeuft.set(false) }
+                ?: return@execute
             mainHandler.post {
                 if (isFinishing || isDestroyed || !navigating) return@post
                 // NavGuidanceEngine is single-thread-contract — advance it on the
@@ -4813,15 +4815,18 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                     android.os.SystemClock.elapsedRealtime()
                 )
                 lastFix = fix
+                // 0.1.43.46: Tunnel/Funkloch. Die Position ist alt, das Auto faehrt aber: nichts daraus ableiten.
+                val gpsAlt = fix.veraltetInFahrt
                 // P3b: belegtes Tempolimit (OSM maxspeed laut Planer) an der Teilstrecke → Kern → Launcher. Nur auf der Route
                 // und nur wo etwas belegt ist; sonst „leer“. Nichts wird erfunden, ohne Route gibt es keinen Wert.
                 if (!clusterMode) {
                     at.greenchili.surfmate.navmap.nav.TempolimitMelder.aktualisiere(
-                        if (state.offRoute || state.arrived) null else guidance.tempolimitKmh())
+                        if (gpsAlt || state.offRoute || state.arrived) null else guidance.tempolimitKmh())
                     // V-5 „Ankunft teilen“: Restzeit + Namen an den Kern (nur Loopback, keine Position); hinaus geht
                     // erst etwas nach dem Tipp auf „Ankunft teilen“ (planer/AnkunftTeilen).
+                    if (!gpsAlt) stoppAbhaken(fix.lat, fix.lng)
                     if (!state.arrived && routeStops.isNotEmpty()) {
-                        val vor = remainingStopsAhead(fix.lat, fix.lng)
+                        val vor = routeStops
                         at.greenchili.surfmate.navmap.nav.AnkunftMelder.aktualisiere(
                             state.etaSeconds, routeStops.last().label, if (vor.size > 1) vor.first().label else null)
                     }
@@ -4859,7 +4864,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                 // driver HAS arrived. Same speed gate + 2-tick debounce as the near-stop
                 // net so a brief halt short of the pin can't end nav early. Head-unit
                 // only (the locked dest + estimator live here; the cluster has neither).
-                val puckArrived = puckReachedDestination() && fix.bestSpeedMps <= NEAR_STOP_SPEED_MPS
+                val puckArrived = puckReachedDestination() && fix.bestSpeedMps <= NEAR_STOP_SPEED_MPS &&
+                    state.remainingDistanceM <= at.greenchili.surfmate.navmap.nav.NavGuidanceEngine.ARRIVAL_MAX_REST_M
                 if (puckArrived) puckArrivedTicks++ else puckArrivedTicks = 0
                 val puckArrivedConfirmed = puckArrivedTicks >= NEAR_STOP_ARRIVAL_TICKS
                 // ARRIVAL + REROUTE are LIFECYCLE actions owned by the head-unit (the
@@ -4879,7 +4885,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                         stopGuidance()
                         return@post
                     }
-                    if (state.offRoute) {
+                    if (state.offRoute && !gpsAlt) {
                         // Driver diverged → auto-recompute a route to the LOCKED
                         // destination from the current fix, then keep navigating. Pass
                         // the heading only when genuinely moving (a stationary GPS
@@ -4889,6 +4895,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                         return@post
                     }
                 }
+                if (!state.offRoute) rerouteFehler = false
                 val m = state.currentManeuver
                 if (m != null) {
                     if (!clusterMode) {
@@ -4908,7 +4915,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                     val thenTxt = state.nextManeuver?.takeIf { state.distanceToManeuverM <= MANEUVER_ANNOUNCE_M }
                         ?.let { " ↱ ${getString(R.string.roadsense_map_then)} ${it.instruction}" } ?: ""
                     updateBannerText("$dist • $instr$thenTxt",
-                        "${formatDistance(state.remainingDistanceM)} • ${formatEta(state.etaSeconds)}")
+                        if (gpsAlt) getString(R.string.roadsense_map_kein_gps)
+                        else "${formatDistance(state.remainingDistanceM)} • ${formatEta(state.etaSeconds)}")
                     setManeuverIcon(m.type)
                     // Speak the instruction once when within the announce window.
                     // Prefer Valhalla's verbal_pre phrasing (purpose-built for TTS)
@@ -5415,6 +5423,17 @@ open class RoadSenseMapActivity : AppCompatActivity() {
      *  wall-clock fix time into the monotonic domain for dead-reckoning dt. */
     @Volatile private var lastTruthElapsedMs: Long = 0L
 
+    /** Letzte Neuberechnung gescheitert (Hinweis steht im Banner) und frueheste naechste Anfrage. Main-Thread. */
+    private var rerouteFehler = false
+    private var rerouteWarteBisMs = 0L
+    private val gpsAbfrageLaeuft = java.util.concurrent.atomic.AtomicBoolean(false)
+    @Volatile private var routenExecutor: ExecutorService? = null
+
+    /** Eigener Faden fuer Neuberechnungen; nur vom Main-Thread aufgerufen. */
+    private fun routenExecutor(): ExecutorService = routenExecutor ?: Executors.newSingleThreadExecutor { r ->
+        Thread(r, "RoadSenseRoute").apply { isDaemon = true }
+    }.also { routenExecutor = it }
+
     private var lastSpokenInstruction: String? = null
     /** Last camera bearing used in immersive follow (held when stationary). */
     private var lastBearing: Double = 0.0
@@ -5445,17 +5464,18 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         if (rerouting) return
         if (lockedDestLat.isNaN() || lockedDestLng.isNaN()) return
         val now = android.os.SystemClock.elapsedRealtime()
-        if (now - lastRerouteMs < REROUTE_MIN_INTERVAL_MS) return
+        if (now - lastRerouteMs < REROUTE_MIN_INTERVAL_MS || now < rerouteWarteBisMs) return
         lastRerouteMs = now
         rerouting = true
-        showSnackbar(getString(R.string.roadsense_map_rerouting))
+        if (!rerouteFehler) showSnackbar(getString(R.string.roadsense_map_rerouting))
         val dLat = lockedDestLat; val dLng = lockedDestLng
         // Itinerary-aware: build the list of stops still AHEAD of the car so a
         // multi-stop trip keeps its remaining via-stops on a reroute instead of
-        // collapsing to a direct run at the final destination. Snapshot on the main
+        // collapsing to a direct run at the final destination. Eigener Faden (0.1.43.46): eine haengende
+        // Anfrage (bis 45 s) darf Position und Banner nicht anhalten. Snapshot on the main
         // thread (routeStops is main-thread state).
-        val remainingStops = remainingStopsAhead(fromLat, fromLng)
-        ioExecutor().execute {
+        val remainingStops = ArrayList(routeStops)   // erreichte Stopps sind schon abgehakt (stoppAbhaken)
+        routenExecutor().execute {
             // Pass the travel heading so the new route departs in the direction the
             // car is already going (no demanded U-turn back to the old path).
             val routes: List<NavRoute> = if (remainingStops.size > 1) {
@@ -5473,7 +5493,16 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             mainHandler.post {
                 rerouting = false
                 if (isFinishing || isDestroyed || !navigating) return@post
-                if (routes.isEmpty()) return@post // keep the old route; try again next divergence
+                if (routes.isEmpty()) {
+                    // Alte Route behalten, aber sagen, warum nichts kommt, und die verlangte Wartezeit einhalten.
+                    rerouteFehler = true
+                    val warteS = if (ValhallaRouteClient.lastHttpCode > 0) ValhallaRouteClient.lastRetryAfterS else 0
+                    rerouteWarteBisMs = android.os.SystemClock.elapsedRealtime() + warteS * 1000L
+                    updateBannerText(routeFailureMessage(), "")
+                    setManeuverIcon(0)   // der alte Pfeil gilt abseits der Route nicht
+                    return@post
+                }
+                rerouteFehler = false
                 previewRoutes = routes
                 previewSelectedIdx = 0
                 guidance.start(routes[0])
@@ -5489,28 +5518,22 @@ open class RoadSenseMapActivity : AppCompatActivity() {
     }
 
     /**
-     * The itinerary stops still AHEAD of the car, for an itinerary-aware reroute.
-     * Drops any leading via-stop the car has already effectively reached (within
-     * [STOP_REACHED_M]) so a reroute doesn't send the car BACK to a stop it just
-     * passed. The final destination is always kept (never pruned). Returns the
-     * ordered [aheadStop1, …, destination]; for a single-destination trip this is
-     * just [destination]. Reads [routeStops] — call on the main thread.
+     * Erreichten naechsten Zwischenstopp aus [routeStops] streichen und die Reise so speichern: Neuberechnung,
+     * Wiederherstellen und „Ankunft teilen“ sehen nur noch, was vor dem Auto liegt. Main-Thread.
      */
-    private fun remainingStopsAhead(fromLat: Double, fromLng: Double): List<SearchResult> {
-        if (routeStops.isEmpty()) return emptyList()
-        val lastIdx = routeStops.size - 1
-        val out = ArrayList<SearchResult>(routeStops.size)
-        routeStops.forEachIndexed { idx, s ->
-            // Always keep the destination; prune only intermediate stops we've reached.
-            if (idx == lastIdx) { out.add(s); return@forEachIndexed }
-            val reached = guidance.haversineMeters(fromLat, fromLng, s.lat, s.lng) <= STOP_REACHED_M
-            if (!reached) out.add(s)
-        }
-        return out
+    private fun stoppAbhaken(lat: Double, lng: Double) {
+        val s = routeStops.firstOrNull() ?: return
+        if (!at.greenchili.surfmate.navmap.nav.ZwischenStopps.naechsterErreicht(
+                routeStops.size, guidance.haversineMeters(lat, lng, s.lat, s.lng))) return
+        routeStops.removeAt(0)
+        if (editingStopIndex >= 0) editingStopIndex--
+        persistTrip()
     }
 
     private fun stopGuidance() {
         navigating = false
+        rerouteFehler = false
+        rerouteWarteBisMs = 0L
         if (!clusterMode) {
             at.greenchili.surfmate.navmap.oem.OemNavigationClient.stop()
             at.greenchili.surfmate.tacho.TachoAnsichtManoever.loesche()
@@ -5586,37 +5609,10 @@ open class RoadSenseMapActivity : AppCompatActivity() {
     /** Set the banner's maneuver glyph from a Valhalla maneuver type (or hide it). */
     private fun setManeuverIcon(type: Int) {
         val iv = findViewById<ImageView>(R.id.navBannerIcon) ?: return
-        val res = maneuverIconRes(type)
+        val res = at.greenchili.surfmate.navmap.nav.ManoeverPfeil.res(type)
         if (res == 0) { iv.visibility = View.GONE; return }
         iv.setImageResource(res)
         iv.visibility = View.VISIBLE
-    }
-
-    /**
-     * Map a Valhalla `TripDirections::Maneuver::Type` to a turn glyph. Grouped by the
-     * documented Valhalla enum: 1=start, 4-6=destination, 8=continue, 9/10=slight
-     * right/left, 11/15=right/left, 12/16=sharp right/left, 13=uturn-right,
-     * 14=uturn-left, 17-21=ramp/exit/merge, 23/24=keep right/left, 26/27=roundabout
-     * enter/exit, 25=fork. Returns 0 for "no glyph" (continue/start/unknown).
-     */
-    private fun maneuverIconRes(type: Int): Int = when (type) {
-        4, 5, 6 -> R.drawable.ic_man_arrive
-        9 -> R.drawable.ic_man_slight_right
-        10 -> R.drawable.ic_man_slight_left
-        11 -> R.drawable.ic_man_turn_right
-        15 -> R.drawable.ic_man_turn_left
-        12 -> R.drawable.ic_man_sharp_right
-        16 -> R.drawable.ic_man_sharp_left
-        13, 14 -> R.drawable.ic_man_uturn
-        17, 18, 19 -> R.drawable.ic_man_ramp           // ramp straight/right/left
-        20, 21 -> R.drawable.ic_man_ramp               // exit right/left
-        22 -> R.drawable.ic_man_straight               // stay/continue on highway
-        23 -> R.drawable.ic_man_slight_right           // keep right
-        24 -> R.drawable.ic_man_slight_left            // keep left
-        25 -> R.drawable.ic_man_fork
-        26, 27 -> R.drawable.ic_man_roundabout
-        37, 38 -> R.drawable.ic_man_merge              // merge right/left
-        else -> 0                                       // 0/1/7/8: none/start/becomes/continue
     }
 
     // Honours the user's Trips km/miles preference (shared formatter).
@@ -6110,6 +6106,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         try { navVoice?.shutdown() } catch (_: Throwable) {}
         navVoice = null
         ioExecutor?.shutdownNow()
+        routenExecutor?.shutdownNow()
+        routenExecutor = null
         ioExecutor = null
         MapTilePrefetcher.cancelPending()
         hazardSource = null
@@ -6410,12 +6408,6 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         const val LOOKAHEAD_MIN_M = 30.0
         const val LOOKAHEAD_MAX_M = 220.0
         const val REROUTE_MIN_INTERVAL_MS = 8000L // min gap between auto-reroutes
-
-        // A via-stop within this distance of the car counts as "reached" — pruned
-        // from an itinerary-aware reroute so the car isn't sent back to a stop it
-        // just passed. Generous (covers head-unit GPS offset) but well under any
-        // realistic inter-stop spacing.
-        const val STOP_REACHED_M = 60.0
 
         // Near-stop arrival: when the along-route remainder is inside this band AND
         // the car has slowed to (near) a stop, declare arrival even if GPS parks us

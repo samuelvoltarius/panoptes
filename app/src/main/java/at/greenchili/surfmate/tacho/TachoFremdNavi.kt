@@ -34,19 +34,12 @@ object TachoFremdNavi {
     @Volatile private var stand: Stand? = null
 
     /**
-     * Typ des Parsers (Schema der OEM-Pfeile) → Valhalla-Typ des Tacho-Renderers (`manoeverArt` in tacho-designs.js).
-     * Wenden: Rechtsverkehr, also links herum. Unbekannt = geradeaus (nie eine Richtung erfinden).
+     * Typ des Parsers fuer den Tacho-Renderer (`manoeverArt` in tacho-designs.js). Seit 0.1.43.46 liefert der Parser
+     * selbst Valhalla-Nummern; hier bleibt nur der Schutz: Unbekannt = geradeaus (nie eine Richtung erfinden).
      */
     @JvmStatic
     fun tachoTyp(parserTyp: Int): Int = when (parserTyp) {
-        14 -> 13   // Wenden (links herum)
-        26 -> 26   // Kreisverkehr
-        12 -> 11   // scharf rechts
-        16 -> 14   // scharf links
-        9 -> 9     // leicht rechts
-        10 -> 16   // leicht links
-        11 -> 10   // rechts
-        15 -> 15   // links
+        9, 10, 11, 13, 14, 15, 16, 26 -> parserTyp
         else -> 22 // geradeaus
     }
 

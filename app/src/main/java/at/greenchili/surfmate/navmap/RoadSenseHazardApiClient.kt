@@ -36,6 +36,9 @@ object RoadSenseHazardApiClient {
     // Confirmed via CameraDaemon.HTTP_PORT == 8180 (also Constants.HTTP_PORT).
     private const val BASE_URL = "http://127.0.0.1:8180"
 
+    /** Aeltere Positionen gelten in Fahrt nicht mehr als aktuell. */
+    private const val FIX_ALT_MS = 8_000L
+
     private val JSON = "application/json; charset=utf-8".toMediaType()
 
     // Lazy so the OkHttpClient isn't built until the map is first opened.
@@ -152,7 +155,8 @@ object RoadSenseHazardApiClient {
                     // keys (no CAN / not initialized) parse to null → GPS-only fallback.
                     canSpeedKmh = if (loc.has("canSpeedKmh")) loc.optDouble("canSpeedKmh", Double.NaN).takeUnless { it.isNaN() } else null,
                     accelPercent = if (loc.has("accelPercent")) loc.optInt("accelPercent", -1).takeUnless { it < 0 } else null,
-                    brakePercent = if (loc.has("brakePercent")) loc.optInt("brakePercent", -1).takeUnless { it < 0 } else null
+                    brakePercent = if (loc.has("brakePercent")) loc.optInt("brakePercent", -1).takeUnless { it < 0 } else null,
+                    fixAlterMs = if (loc.isNull("fixAgeMs")) null else loc.optLong("fixAgeMs", 0L)
                 )
             }
         } catch (t: Throwable) {
@@ -174,8 +178,14 @@ object RoadSenseHazardApiClient {
         val timestampMs: Long? = null,
         val canSpeedKmh: Double? = null,
         val accelPercent: Int? = null,
-        val brakePercent: Int? = null
+        val brakePercent: Int? = null,
+        /** Alter der echten Position (nicht des Lebenszeichens), null = unbekannt. */
+        val fixAlterMs: Long? = null
     ) {
+        /** Position alt, obwohl das Auto faehrt (Tunnel, Tiefgarage). Im Stand liefert GPS oft nichts Neues, das zaehlt nicht. */
+        val veraltetInFahrt: Boolean
+            get() = (fixAlterMs ?: 0L) > FIX_ALT_MS && bestSpeedMps > 2.0
+
         /** Best available speed in m/s: prefer the smooth CAN wheel speed, fall back to
          *  the noisy GPS speed, else 0. The puck dead-reckoner uses this so its forward
          *  prediction tracks the true vehicle speed instead of GPS jitter. */

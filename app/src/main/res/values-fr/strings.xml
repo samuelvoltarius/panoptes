@@ -1172,6 +1172,7 @@
     <string name="roadsense_map_suche_fahrt">La recherche n\'est possible qu\'à l\'arrêt. En roulant, choisis un lieu enregistré ou récent.</string>
     <string name="roadsense_map_route_network">La connexion est trop lente pour trouver un itinéraire. Vérifiez votre internet et réessayez.</string>
     <string name="roadsense_map_route_http">Le service d\'itinéraire a rencontré un problème (%1$d). Réessayez bientôt.</string>
+    <string name="roadsense_map_kein_gps">Pas de signal GPS – l\'affichage peut être dépassé</string>
     <string name="roadsense_map_rerouting">Vous avez quitté l\'itinéraire. Recherche d\'un nouveau…</string>
     <string name="roadsense_map_arrived">Vous voilà arrivé.</string>
     <string name="roadsense_map_nav_started">En route vers %1$s</string>

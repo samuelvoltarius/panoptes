@@ -151,7 +151,12 @@ public class HudPfeileTest {
 
     @Test
     public void symboleOhneErfundeneRichtung() {
-        assertEquals(2, HudPfeile.symbol(11, 0));
+        assertEquals(2, HudPfeile.symbol(10, 0));
+        assertEquals(8, HudPfeile.symbol(11, 0));
+        assertEquals(10, HudPfeile.symbol(12, 0));
+        assertEquals(9, HudPfeile.symbol(13, 0));
+        assertEquals(7, HudPfeile.symbol(14, 0));
+        assertEquals(3, HudPfeile.symbol(16, 0));
         assertEquals(1, HudPfeile.symbol(15, 0));
         assertEquals(48, HudPfeile.symbol(4, 0));
         assertEquals(27, HudPfeile.symbol(26, 3));   // Kreisverkehr 3. Ausfahrt, gegen den Uhrzeigersinn

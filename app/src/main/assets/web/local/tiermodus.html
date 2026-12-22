@@ -212,7 +212,8 @@
             senden: function (url, body) {
                 var self = this;
                 return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
-                    .then(function (r) { return r.json().catch(function () { return {}; }); })
+                    .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); },
+                        function () { return { ok: false }; })   // keine Verbindung: melden statt still nichts tun
                     .then(function (r) {
                         if (r && r.ok === false) {
                             self.toast(self.t('tiermodus.err_' + (r.fehler || ''), self.t('tiermodus.err', 'Hat nicht geklappt.')), false);

@@ -1172,6 +1172,7 @@
     <string name="roadsense_map_suche_fahrt">La ricerca è possibile solo da fermi. Durante la guida scegli un luogo salvato o recente.</string>
     <string name="roadsense_map_route_network">La connessione è troppo lenta per trovare un percorso. Controlla internet e riprova.</string>
     <string name="roadsense_map_route_http">Il servizio dei percorsi ha avuto un problema (%1$d). Riprova a breve.</string>
+    <string name="roadsense_map_kein_gps">Nessun segnale GPS – la visualizzazione può non essere aggiornata</string>
     <string name="roadsense_map_rerouting">Sei uscito dal percorso. Ne cerco uno nuovo…</string>
     <string name="roadsense_map_arrived">Sei arrivato.</string>
     <string name="roadsense_map_nav_started">Verso %1$s</string>

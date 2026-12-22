@@ -17,7 +17,7 @@ class ExternalNavigationNotificationParserTest {
 
     @Test fun parsesCompactGoogleDistanceAndRightTurn() {
         val frame = parse("com.google.android.apps.maps", "In 500m, turn right")
-        assertEquals(11, frame!!.maneuverType)
+        assertEquals(10, frame!!.maneuverType)
         assertEquals(500, frame.distanceMeters)
     }
 

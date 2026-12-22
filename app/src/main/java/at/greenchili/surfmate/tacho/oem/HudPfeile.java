@@ -56,18 +56,18 @@ public final class HudPfeile {
         this.gate = gate;
     }
 
-    /** Manoever (Panoptes-Zaehlung wie {@link OemTurnIcon}) → BYD-HUD-Symbol 1..49. */
+    /** Manoever (Valhalla-Zaehlung wie {@link OemTurnIcon}) → BYD-HUD-Symbol 1..49. */
     static int symbol(int typ, int ausfahrt) {
         switch (typ) {
             case 4: case 5: case 6: return 48;                               // Ziel
             case 9: case 18: case 20: case 23: case 37: return 5;            // leicht rechts / Ausfahrt rechts
-            case 10: case 19: case 21: case 24: case 38: return 3;           // leicht links / Ausfahrt links
-            case 11: return 2;                                               // rechts
+            case 16: case 19: case 21: case 24: case 38: return 3;           // leicht links / Ausfahrt links
+            case 10: return 2;                                               // rechts
             case 15: return 1;                                               // links
-            case 12: return 8;                                               // scharf rechts
-            case 16: return 7;                                               // scharf links
-            case 13: return 10;                                              // wenden rechts
-            case 14: return 9;                                               // wenden links
+            case 11: return 8;                                               // scharf rechts
+            case 14: return 7;                                               // scharf links
+            case 12: return 10;                                              // wenden rechts
+            case 13: return 9;                                               // wenden links
             case 26: return ausfahrt >= 1 && ausfahrt <= 10 ? 24 + ausfahrt : 11;  // Kreisverkehr, n-te Ausfahrt
             default: return 11;                                              // geradeaus
         }

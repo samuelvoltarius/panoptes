@@ -23,7 +23,7 @@ public class AmapServiceBroadcastTest {
 
     @Test
     public void fuehrungHatGenauDieVertragsfelder() {
-        Map<String, Object> m = AmapServiceBroadcast.fuehrung(11, 350, 12_345, 900, 0, true, Locale.GERMAN);
+        Map<String, Object> m = AmapServiceBroadcast.fuehrung(10, 350, 12_345, 900, 0, true, Locale.GERMAN);
         assertEquals(Arrays.asList("KEY_TYPE", "TYPE", "IS_BYD_MAP", "NEW_ICON", "SEG_REMAIN_DIS_AUTO",
                 "ROUTE_REMAIN_DIS_AUTO", "ROUTE_REMAIN_TIME_AUTO", "ROUNG_ABOUT_NUM"), new ArrayList<>(m.keySet()));
         assertEquals(10001, m.get("KEY_TYPE"));
@@ -78,9 +78,9 @@ public class AmapServiceBroadcastTest {
     @Test
     public void gaodeSymbolTabelle() {
         int[][] tabelle = {
-                {15, 2}, {11, 3}, {10, 4}, {19, 4}, {21, 4}, {24, 4}, {38, 4},
+                {15, 2}, {10, 3}, {16, 4}, {19, 4}, {21, 4}, {24, 4}, {38, 4},
                 {9, 5}, {18, 5}, {20, 5}, {23, 5}, {37, 5},
-                {16, 6}, {12, 7}, {14, 8}, {13, 19}, {26, 11}, {27, 12},
+                {14, 6}, {11, 7}, {13, 8}, {12, 19}, {26, 11}, {27, 12},
                 {4, 15}, {5, 15}, {6, 15}, {8, 9}, {17, 9}, {22, 9}, {25, 9}, {0, 9}, {999, 9}, {-1, 9}};
         for (int[] z : tabelle) assertEquals("Valhalla " + z[0], z[1], AmapServiceBroadcast.gaodeSymbol(z[0]));
         for (int v = -2; v < 60; v++) assertTrue("nie 0", AmapServiceBroadcast.gaodeSymbol(v) > 0);

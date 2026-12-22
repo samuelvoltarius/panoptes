@@ -52,6 +52,9 @@ class NavGuidanceEngine {
          */
         const val ARRIVAL_RADIUS_M = 35.0
 
+        /** 0.1.43.46: Luftlinie zaehlt nur kurz vor Schluss; sonst endete eine Rundfahrt am Start oder an der Parallelstrasse. */
+        const val ARRIVAL_MAX_REST_M = 150.0
+
         /** Lateral off-route distance (m) for the adaptive latch — tighter than the
          *  legacy 50m because the heading gate + time budget now guard false trips. */
         private const val OFF_ROUTE_LATERAL_M = 38.0
@@ -120,7 +123,7 @@ class NavGuidanceEngine {
         }
         cumArcM = cum
         routeArcLenM = if (cum.isNotEmpty()) cum[cum.size - 1] else 0.0
-        Log.i(TAG, "guidance started: ${route.points.size} pts, ${route.maneuvers.size} maneuvers")
+        melde("guidance started: ${route.points.size} pts, ${route.maneuvers.size} maneuvers")
     }
 
     /**
@@ -166,7 +169,7 @@ class NavGuidanceEngine {
         this.offRouteSinceMs = 0L
         this.cumArcM = DoubleArray(0)
         this.routeArcLenM = 0.0
-        Log.i(TAG, "guidance stopped")
+        melde("guidance stopped")
     }
 
     /** Total polyline arc length (m) of the active route, or 0.0 when none. The
@@ -244,6 +247,17 @@ class NavGuidanceEngine {
                 bestLat = snap.lat; bestLng = snap.lng
             }
         }
+        // Erster Fix: Passt der Anfang der Route, gilt er. Bei einer Rundfahrt liegt das Ende am selben Ort.
+        if (matchedSegIndex < 0 && bestSegStart > MATCH_FWD_WINDOW) {
+            var d0 = Double.MAX_VALUE; var i0 = 0; var s0 = pointToSegment(lat, lng, pts[0].lat, pts[0].lng, pts[1].lat, pts[1].lng)
+            for (i in 0..MATCH_FWD_WINDOW) {
+                val snap = pointToSegment(lat, lng, pts[i].lat, pts[i].lng, pts[i + 1].lat, pts[i + 1].lng)
+                if (snap.distMeters < d0) { d0 = snap.distMeters; i0 = i; s0 = snap }
+            }
+            if (d0 <= ARRIVAL_RADIUS_M) {
+                bestDist = d0; bestSegStart = i0; bestT = s0.t; bestLat = s0.lat; bestLng = s0.lng
+            }
+        }
         // If the windowed match is poor (we likely diverged or the window was wrong),
         // do ONE global rescan so a real reroute/teleport re-acquires correctly.
         if (matchedSegIndex >= 0 && bestDist > OFF_ROUTE_LATERAL_M) {
@@ -317,7 +331,8 @@ class NavGuidanceEngine {
         //    off the final segment; the remainder check handles overshooting it.
         val last = pts[pts.size - 1]
         val distToEnd = haversineMeters(lat, lng, last.lat, last.lng)
-        val arrived = distToEnd <= ARRIVAL_RADIUS_M || remaining <= ARRIVAL_RADIUS_M
+        val arrived = remaining <= ARRIVAL_RADIUS_M ||
+            (distToEnd <= ARRIVAL_RADIUS_M && remaining <= ARRIVAL_MAX_REST_M)
 
         // 5) ETA: scale the route's total duration by the remaining fraction of
         //    its total distance (proportional model — robust when per-maneuver
@@ -541,6 +556,9 @@ class NavGuidanceEngine {
         val x = cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dLng)
         return (Math.toDegrees(atan2(y, x)) + 360.0) % 360.0
     }
+
+    /** Log ohne Android-Laufzeit (JVM-Test) darf die Führung nicht aufhalten. */
+    private fun melde(text: String) { try { Log.i(TAG, text) } catch (_: RuntimeException) {} }
 
     /** Shortest signed angular delta from→to, in -180..180. */
     private fun shortestArcDelta(from: Double, to: Double): Double = ((to - from + 540.0) % 360.0) - 180.0

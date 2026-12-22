@@ -33,14 +33,15 @@ object ExternalNavigationNotificationParser {
         return Details(frame, strasse(parts), limitKmh(normalized), if (packageName == WAZE) "waze" else "maps")
     }
 
+    /** Valhalla-Zaehlung wie ueberall, siehe [at.greenchili.surfmate.navmap.nav.ManoeverPfeil]; Wenden im Rechtsverkehr = links herum. */
     private fun maneuver(normalized: String): Int? = when {
-        containsAny(normalized, "u-turn", "uturn", "wenden", "demi-tour", "inversione", "omkeren") -> 14
+        containsAny(normalized, "u-turn", "uturn", "wenden", "demi-tour", "inversione", "omkeren") -> 13
         containsAny(normalized, "roundabout", "kreisverkehr", "rond-point", "rotatoria", "rotonda", "rotonde") -> 26
-        containsAny(normalized, "sharp right", "scharf rechts", "forte à droite", "net rechts", "destra stretta") -> 12
-        containsAny(normalized, "sharp left", "scharf links", "forte à gauche", "scherp links", "sinistra stretta") -> 16
+        containsAny(normalized, "sharp right", "scharf rechts", "forte à droite", "net rechts", "destra stretta") -> 11
+        containsAny(normalized, "sharp left", "scharf links", "forte à gauche", "scherp links", "sinistra stretta") -> 14
         containsAny(normalized, "slight right", "leicht rechts", "légèrement à droite", "flauw rechts", "leggermente a destra", "↗") -> 9
-        containsAny(normalized, "slight left", "leicht links", "légèrement à gauche", "flauw links", "leggermente a sinistra", "↖") -> 10
-        containsAny(normalized, "right", "rechts", "droite", "destra", "rechtsaf", "→", "↘") -> 11
+        containsAny(normalized, "slight left", "leicht links", "légèrement à gauche", "flauw links", "leggermente a sinistra", "↖") -> 16
+        containsAny(normalized, "right", "rechts", "droite", "destra", "rechtsaf", "→", "↘") -> 10
         containsAny(normalized, "left", "links", "gauche", "sinistra", "linksaf", "←", "↙") -> 15
         containsAny(normalized, "continue", "straight", "geradeaus", "continuer", "tout droit", "prosegui", "dritto", "rechtdoor", "↑") -> 22
         else -> null

@@ -1254,6 +1254,7 @@
     <string name="roadsense_map_suche_fahrt">Suchen geht nur im Stand. Während der Fahrt einen gespeicherten oder zuletzt gesuchten Ort wählen.</string>
     <string name="roadsense_map_route_network">Die Verbindung ist zu langsam, um eine Route zu finden. Prüfe dein Internet und versuche es noch einmal.</string>
     <string name="roadsense_map_route_http">Der Routendienst hat einen Fehler gemeldet (%1$d). Versuche es bald noch einmal.</string>
+    <string name="roadsense_map_kein_gps">Kein GPS-Empfang – Anzeige kann veraltet sein</string>
     <string name="roadsense_map_rerouting">Du bist von der Route abgekommen. Berechne neu…</string>
     <string name="roadsense_map_arrived">Du bist am Ziel.</string>
     <string name="roadsense_map_nav_started">Fahre nach %1$s</string>

@@ -975,7 +975,9 @@ public class SentryDaemon {
 
                     // Check if Location service is running
                     String result = execShell("dumpsys activity services " + LOCATION_SERVICE_NAME + " 2>/dev/null");
-                    
+                    // 0.1.43.46: Zeitlimit oder Startfehler heisst „unbekannt“, nicht „tot“ – sonst Neustart ohne Grund.
+                    if (result.startsWith("ERROR:")) continue;
+
                     boolean isRunning = result.contains("ServiceRecord") &&
                                        result.contains("app=ProcessRecord") &&
                                        !result.contains("app=null");

@@ -1172,6 +1172,7 @@
     <string name="roadsense_map_suche_fahrt">Zoeken kan alleen als je stilstaat. Kies tijdens het rijden een opgeslagen of recente plek.</string>
     <string name="roadsense_map_route_network">De verbinding is te traag om een route te vinden. Controleer je internet en probeer het opnieuw.</string>
     <string name="roadsense_map_route_http">De routedienst had een probleem (%1$d). Probeer het straks opnieuw.</string>
+    <string name="roadsense_map_kein_gps">Geen gps-signaal – weergave kan verouderd zijn</string>
     <string name="roadsense_map_rerouting">Je bent van de route af. Een nieuwe wordt gezocht…</string>
     <string name="roadsense_map_arrived">Je bent er.</string>
     <string name="roadsense_map_nav_started">Op weg naar %1$s</string>

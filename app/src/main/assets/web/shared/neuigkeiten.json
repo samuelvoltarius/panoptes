@@ -2366,29 +2366,58 @@
       "version": "0.1.43.45",
       "versionCode": 129,
       "de": [
-        "Im Stand braucht Panoptes weniger Strom, wenn der Wächter aus ist oder sich selbst gestoppt hat, zum Beispiel wegen schwacher Starterbatterie. Dann darf das Auto schlafen. Ist der Wächter scharf oder Telegram auch abgestellt erreichbar, bleibt das Auto wach wie bisher.",
+        "Im Stand braucht Panoptes weniger Strom, wenn der Wächter aus ist oder sich selbst gestoppt hat, zum Beispiel wegen schwacher Starterbatterie. Dann darf das Auto schlafen. Ist der Wächter scharf, Telegram auch abgestellt erreichbar oder benutzt du Smart Home, EV-Cockpit oder die Handy-App, bleibt das Auto wach wie bisher.",
         "Der Monatsbericht zeigt jetzt den Verlust im Stand je Tag, mit und ohne Wächter, und die tiefste Spannung der Starterbatterie im Stand.",
         "MQTT schickt im Stand höchstens einmal pro Minute, wenn du dafür keinen eigenen Wert eingestellt hast."
       ],
       "en": [
-        "When parked, Panoptes now uses less power if the guard is off or has stopped itself, for example because of a weak starter battery. The car may then sleep. If the guard is armed or Telegram stays reachable while parked, the car stays awake as before.",
+        "When parked, Panoptes now uses less power if the guard is off or has stopped itself, for example because of a weak starter battery. The car may then sleep. If the guard is armed, Telegram stays reachable while parked or you use smart home, the EV Cockpit or the phone app, the car stays awake as before.",
         "The monthly report now shows the loss while parked per day, with and without the guard, and the lowest starter battery voltage while parked.",
         "When parked, MQTT sends at most once a minute unless you set your own value for it."
       ],
       "fr": [
-        "À l’arrêt, Panoptes consomme moins si la surveillance est désactivée ou s’est arrêtée d’elle-même, par exemple à cause d’une batterie de démarrage faible. La voiture peut alors se mettre en veille. Si la surveillance est armée ou si Telegram reste joignable à l’arrêt, la voiture reste éveillée comme avant.",
+        "À l’arrêt, Panoptes consomme moins si la surveillance est désactivée ou s’est arrêtée d’elle-même, par exemple à cause d’une batterie de démarrage faible. La voiture peut alors se mettre en veille. Si la surveillance est armée, si Telegram reste joignable à l’arrêt ou si tu utilises la maison connectée, l’EV Cockpit ou l’appli mobile, la voiture reste éveillée comme avant.",
         "Le rapport mensuel affiche désormais la perte à l’arrêt par jour, avec et sans surveillance, ainsi que la tension la plus basse de la batterie de démarrage à l’arrêt.",
         "À l’arrêt, MQTT envoie au plus une fois par minute, sauf si tu as réglé ta propre valeur."
       ],
       "it": [
-        "Da fermo Panoptes consuma meno se la sorveglianza è spenta o si è fermata da sola, ad esempio per una batteria di avviamento debole. L’auto può allora andare a riposo. Se la sorveglianza è inserita o Telegram resta raggiungibile anche da fermo, l’auto resta sveglia come prima.",
+        "Da fermo Panoptes consuma meno se la sorveglianza è spenta o si è fermata da sola, ad esempio per una batteria di avviamento debole. L’auto può allora andare a riposo. Se la sorveglianza è inserita, se Telegram resta raggiungibile anche da fermo o se usi la casa intelligente, l’EV Cockpit o l’app per telefono, l’auto resta sveglia come prima.",
         "Il resoconto mensile ora mostra la perdita da fermo al giorno, con e senza sorveglianza, e la tensione più bassa della batteria di avviamento da fermo.",
         "Da fermo MQTT invia al massimo una volta al minuto, se non hai impostato un tuo valore."
       ],
       "nl": [
-        "Bij stilstand verbruikt Panoptes minder stroom als de bewaking uit staat of zichzelf heeft gestopt, bijvoorbeeld door een zwakke startaccu. De auto mag dan slapen. Is de bewaking actief of blijft Telegram ook geparkeerd bereikbaar, dan blijft de auto wakker zoals voorheen.",
+        "Bij stilstand verbruikt Panoptes minder stroom als de bewaking uit staat of zichzelf heeft gestopt, bijvoorbeeld door een zwakke startaccu. De auto mag dan slapen. Is de bewaking actief, blijft Telegram ook geparkeerd bereikbaar of gebruik je smart home, het EV Cockpit of de telefoonapp, dan blijft de auto wakker zoals voorheen.",
         "Het maandrapport toont nu het verlies bij stilstand per dag, met en zonder bewaking, en de laagste spanning van de startaccu bij stilstand.",
         "Bij stilstand stuurt MQTT hoogstens één keer per minuut, tenzij je daar zelf een waarde voor hebt ingesteld."
+      ]
+    },
+    {
+      "version": "0.1.43.46",
+      "versionCode": 130,
+      "de": [
+        "Die Abbiegepfeile der Panoptes-Navigation stimmen jetzt. Bisher zeigte zum Beispiel „rechts abbiegen“ einen Pfeil nach links. Text und Ansage waren richtig.",
+        "Erreichte Zwischenstopps werden abgehakt, und eine Rundfahrt endet nicht mehr schon am Start. Ohne GPS-Empfang oder wenn die Neuberechnung scheitert, sagt dir die Navigation das jetzt.",
+        "Tiermodus und Camping melden jetzt, wenn das Ein- oder Ausschalten nicht geklappt hat, zum Beispiel ohne Verbindung."
+      ],
+      "en": [
+        "The turn arrows in Panoptes navigation are now correct. Until now “turn right”, for example, showed an arrow to the left. Text and voice were right.",
+        "Stops you have reached are ticked off, and a round trip no longer ends at its start. The navigation now tells you when there is no GPS signal or recalculating fails.",
+        "Pet mode and camping now tell you when switching on or off did not work, for example without a connection."
+      ],
+      "fr": [
+        "Les flèches de la navigation Panoptes sont désormais correctes. Jusqu’ici, « tourner à droite » affichait par exemple une flèche vers la gauche. Le texte et la voix étaient justes.",
+        "Les étapes atteintes sont cochées et un circuit ne se termine plus dès le départ. La navigation te prévient désormais en l’absence de signal GPS ou si le nouveau calcul échoue.",
+        "Le mode animal et le camping signalent désormais si l’activation ou l’arrêt n’a pas fonctionné, par exemple sans connexion."
+      ],
+      "it": [
+        "Le frecce di svolta della navigazione Panoptes ora sono corrette. Finora, ad esempio, «svolta a destra» mostrava una freccia verso sinistra. Testo e voce erano giusti.",
+        "Le tappe raggiunte vengono spuntate e un giro ad anello non finisce più già alla partenza. La navigazione ora ti avvisa se manca il segnale GPS o se il ricalcolo non riesce.",
+        "La modalità animali e il campeggio ora segnalano se l’accensione o lo spegnimento non è riuscito, ad esempio senza connessione."
+      ],
+      "nl": [
+        "De afslagpijlen van de Panoptes-navigatie kloppen nu. Tot nu toe toonde bijvoorbeeld “rechtsaf” een pijl naar links. Tekst en stem waren juist.",
+        "Bereikte tussenstops worden afgevinkt en een rondrit eindigt niet meer al bij de start. De navigatie meldt nu als er geen gps-signaal is of als het herberekenen mislukt.",
+        "Dierenmodus en kamperen melden nu als in- of uitschakelen niet is gelukt, bijvoorbeeld zonder verbinding."
       ]
     }
   ]
