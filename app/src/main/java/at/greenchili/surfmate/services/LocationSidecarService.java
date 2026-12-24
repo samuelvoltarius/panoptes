@@ -377,7 +377,7 @@ public class LocationSidecarService extends Service implements LocationListener 
             Location lastGps = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
             Location lastNetwork = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
             
-            Log.i(TAG, "Last GPS: " + lastGps + ", Last Network: " + lastNetwork);
+            Log.i(TAG, "Last GPS: " + (lastGps != null) + ", Last Network: " + (lastNetwork != null));
             
             if (lastGps != null) {
                 onLocationChanged(lastGps);

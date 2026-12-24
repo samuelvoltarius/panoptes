@@ -374,8 +374,7 @@ public class TripDetector {
 
         state = State.ACTIVE;
         startKlimaSampler();
-        logger.info("Trip started at " + now + " (SoC=" + activeTrip.socStart
-                + "%, GPS=" + activeTrip.startLat + "," + activeTrip.startLon + ")");
+        logger.info("Trip started at " + now + " (SoC=" + activeTrip.socStart + "%)");
 
         if (listener != null) {
             try {

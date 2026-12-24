@@ -2131,8 +2131,7 @@ public class SocHistoryDatabase {
                 // back to this session row when it arrives. Best-effort.
                 resolvePlaceLabelAsync(chargingStartTime, chargingStartLat, chargingStartLng);
 
-                logger.info("Charging session started at " + soc + "% (gun=" + chargingGunState
-                    + ", loc=" + chargingStartLat + "," + chargingStartLng + ")");
+                logger.info("Charging session started at " + soc + "% (gun=" + chargingGunState + ")");
 
             } else if (isCharging && wasCharging) {
                 // ---- MID-SESSION TICK ----

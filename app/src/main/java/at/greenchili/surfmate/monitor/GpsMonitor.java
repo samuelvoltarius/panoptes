@@ -131,8 +131,7 @@ public class GpsMonitor {
         loadFromCache();
         GpsFixSnapshot fix = fixSnapshot;
         CameraDaemon.log(TAG + ": Initialized (IPC mode)" + 
-            (fix.hasLocation() ? " - cached: " + fix.latitude + ", " + fix.longitude
-                    + " (loadedFromCache=" + fix.loadedFromCache + ")"
+            (fix.hasLocation() ? " - cached (loadedFromCache=" + fix.loadedFromCache + ")"
                     : " - no cached location"));
         // P4 (RuhezonePause): gemerkter, frischer Standort belegt eine Ruhezone schon vor dem ersten Live-Fix
         if (fix.hasLocation() && fix.loadedFromCache) {
@@ -300,17 +299,13 @@ public class GpsMonitor {
     private void loadFromCache() {
         // Try primary cache first (daemon tmp)
         if (loadFromCacheFile(CACHE_FILE)) {
-            GpsFixSnapshot fix = fixSnapshot;
-            CameraDaemon.log(TAG + ": Loaded GPS from primary cache: "
-                    + fix.latitude + ", " + fix.longitude);
+            CameraDaemon.log(TAG + ": Loaded GPS from primary cache");
             return;
         }
         
         // Try secondary cache (app data directory - written by LocationSidecarService)
         if (loadFromCacheFile(CACHE_FILE_APP)) {
-            GpsFixSnapshot fix = fixSnapshot;
-            CameraDaemon.log(TAG + ": Loaded GPS from app cache: "
-                    + fix.latitude + ", " + fix.longitude);
+            CameraDaemon.log(TAG + ": Loaded GPS from app cache");
             return;
         }
         

@@ -280,7 +280,7 @@ object MapTilePrefetcher {
                             // Record the center only once the region is actually created/started.
                             lastCenterLat = centerLat
                             lastCenterLng = centerLng
-                            Log.i(TAG, "prefetch started around ($centerLat,$centerLng) z$MIN_ZOOM..$MAX_ZOOM")
+                            Log.i(TAG, "prefetch started z$MIN_ZOOM..$MAX_ZOOM")
                         } catch (t: Throwable) {
                             inFlight = false
                             Log.e(TAG, "onCreate: failed to start download", t)
