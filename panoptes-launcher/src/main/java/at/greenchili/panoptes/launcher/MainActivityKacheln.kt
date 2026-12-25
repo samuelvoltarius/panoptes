@@ -64,6 +64,7 @@ import java.util.Locale
                 background = GradientDrawable().apply { cornerRadius = ui.dpf(4f); setColor(if (i == seite) ui.p.aqua else ui.p.line) }
             }, ui.lp(ui.dp(if (i == seite) 22 else 8), ui.dp(8), rechts = 6))
         }
+        fahrtAnsicht.anwenden()   // 0.1.43.52: Seite „Fahrt 3D“ über den ganzen Bildschirm
         aktualisierer.forEach { it() }
         steigungSichtbarSetzen()
     }
@@ -261,6 +262,7 @@ import java.util.Locale
         Kachel.SPRACHE -> R.string.widget_sprache
         Kachel.BUEHNE -> R.string.widget_buehne; Kachel.SCHNELLKNOEPFE -> R.string.widget_schnellknoepfe
         Kachel.STEIGUNG -> R.string.p1_widget_steigung; Kachel.WOHIN -> R.string.p1_wohin_titel; Kachel.STUDIO -> R.string.p1_widget_studio
+        Kachel.FAHRT3D -> R.string.widget_fahrt3d
     })
 
     internal fun MainActivity.kachelHinzufuegen() {
@@ -278,6 +280,7 @@ import java.util.Locale
                 val g = when (k) { Kachel.PROJEKTION -> Projektion.GROESSEN; Kachel.HAUS -> listOf(2 to 2, 2 to 1); Kachel.PROFIL -> listOf(1 to 1, 2 to 1)
                     Kachel.BUEHNE -> listOf(4 to 2, 4 to 3, 6 to 3); Kachel.SCHNELLKNOEPFE -> listOf(4 to 2, 2 to 2, 2 to 1)
                     Kachel.STEIGUNG -> listOf(2 to 2, 2 to 1); Kachel.WOHIN -> listOf(3 to 1, 2 to 1); Kachel.STUDIO -> listOf(6 to 3, 6 to 2, 4 to 3)
+                    Kachel.FAHRT3D -> listOf(6 to 3)
                     else -> listOf(2 to 1, 1 to 1) }
                 val neu = Raster.widgetHinzufuegen(layout, seite, k, g)
                 // 0.1.40 (E2E G2): Seite voll → Kachel auf einer neuen Seite anlegen und dorthin wechseln (statt still nichts)
@@ -336,6 +339,11 @@ import java.util.Locale
             Kachel.STEIGUNG -> SteigungKachel(this, ui, { reg(it) }, { summary }, gross)
             Kachel.WOHIN -> WohinKachel(this, ui, client, e.b <= 2 && e.h >= 2, { starteNavi() }, { z -> wohinLos(z) }, { orteAnlegen() })
             Kachel.STUDIO -> StudioKachel(this, ui, { reg(it) }, { summary }, { Buehne.einheit(this) })
+            // 0.1.43.52: als Kachel nur ein Hinweis; allein auf einer Seite füllt „Fahrt 3D“ den ganzen Bildschirm (fahrtAnsicht)
+            Kachel.FAHRT3D -> spalte(20).apply {
+                addView(ui.titel(getString(R.string.widget_fahrt3d)))
+                addView(ui.text(getString(if (Fahrt3d.seiteGefuellt(layout.seiten[seite])) R.string.fahrt3d_platzhalter else R.string.fahrt3d_eigene_seite), 18f, 600), ui.lp(oben = 12))
+            }
         }
         // 0.1.38.5: direkt im Launcher; Panoptes nur über „Mehr in Panoptes“ im jeweiligen Feld
         when (k) {

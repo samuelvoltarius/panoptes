@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panoptes Launcher – Fahrt</title>
+    <!--
+        0.1.43.52 Launcher-Vorlage „Fahrt 3D“: nur die Bilder (Straße schräg von oben, flache Karte, 3D-Auto) für die
+        Launcher-APK. Alle Texte, Zahlen und Knöpfe zeichnet der Launcher selbst darüber. Zeichnen, Kacheln und Regeln stehen in
+        ../shared/launcher-fahrt.js. In der Adresse stehen nur Modell und Lackfarbe; Position und Route kommen vom Launcher
+        über evaluateJavascript und bleiben in der Seite.
+    -->
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #071A2B; }
+        body { touch-action: none; -webkit-user-select: none; user-select: none; --g: 7,26,43; --u: 64px; --s: 36%; }
+        canvas, div, img { position: absolute; }
+        #karte { left: 0; top: 0; width: 100%; height: 100%; }
+        /* Weiche Übergänge in den Seitengrund statt Kästen */
+        #oben { left: 0; top: 0; width: 46%; height: 52%; background: linear-gradient(to bottom, rgba(var(--g),1) 0%, rgba(var(--g),.94) 38%, rgba(var(--g),.55) 68%, rgba(var(--g),0) 100%); }
+        #rechts { left: 25%; top: 0; width: 21%; bottom: 0; background: linear-gradient(to right, rgba(var(--g),0) 0%, rgba(var(--g),.62) 34%, rgba(var(--g),1) 56%, rgba(var(--g),1) 78%, rgba(var(--g),0) 100%); }
+        #links { left: 0; top: 0; width: 6%; bottom: 0; background: linear-gradient(to left, rgba(var(--g),0), rgba(var(--g),.8)); }
+        #mitte { left: 40%; right: 0; top: 0; height: 68%; background: linear-gradient(to bottom, rgba(var(--g),1) 0%, rgba(var(--g),1) 77%, rgba(var(--g),.6) 88%, rgba(var(--g),0) 100%); }
+        #ankunft { left: 36%; width: 34%; bottom: 0; height: 46%; background: radial-gradient(ellipse 100% 100% at 0% 80%, rgba(var(--g),.97) 0%, rgba(var(--g),.86) 45%, rgba(var(--g),0) 100%); }
+        #unten { left: 0; right: 0; bottom: 0; height: calc(var(--u) + 56px); background: linear-gradient(to top, rgba(var(--g),1) 0%, rgba(var(--g),1) calc(var(--u) - 6px), rgba(var(--g),0) 100%); }
+        #rand { right: 0; width: 4%; top: 0; bottom: 0; background: linear-gradient(to right, rgba(var(--g),0), rgba(var(--g),.85)); }
+        #kulisse { left: 0; right: 0; top: 0; bottom: 0; display: none; }
+        #boden { border-radius: 50%; }
+        #auto { left: 37%; width: 63%; top: 5%; height: 54%; }
+        body.parken #kulisse { display: block; }
+        body.parken #karte, body.parken #oben, body.parken #rechts, body.parken #links, body.parken #mitte, body.parken #ankunft,
+        body.parken #unten, body.parken #rand { display: none; }
+        body.parken #auto { left: 6%; width: 74%; top: 6%; height: 58%; }
+    </style>
+</head>
+<body>
+<canvas id="karte" aria-hidden="true"></canvas>
+<div id="mitte"></div><div id="ankunft"></div><div id="oben"></div><div id="rechts"></div><div id="links"></div><div id="rand"></div><div id="unten"></div>
+<div id="kulisse"></div>
+<canvas id="auto" aria-hidden="true"></canvas>
+<script src="../shared/vendor/pmtiles-3.2.1.js"></script>
+<script src="../shared/fahrzeug-foto.js?v=3"></script>
+<script src="../shared/ev-card-3d.js?v=3"></script>
+<script src="../shared/launcher-fahrt.js?v=1"></script>
+</body>
+</html>

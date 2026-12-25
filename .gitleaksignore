@@ -1,1 +1,3 @@
 # Geprüfte Fehlalarme: Konfig-Schlüsselnamen, Testwerte, öffentlicher ABRP-App-Schlüssel des Ursprungsprojekts.
+# Geprüfter Fehlalarm (Release 0.1.43.52): Name einer Einstellung, kein Schlüssel.
+panoptes-launcher/src/main/java/at/greenchili/panoptes/launcher/Fahrt3d.kt:generic-api-key:28

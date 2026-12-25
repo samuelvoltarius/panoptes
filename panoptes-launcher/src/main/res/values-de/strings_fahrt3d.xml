@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_fahrt3d">Fahrt 3D</string>
+    <string name="vorlage_fahrt3d">Fahrt 3D</string>
+    <string name="vorlage_fahrt3d_text">Füllt den ganzen Bildschirm: beim Fahren 3D-Straße, Karte und dein Auto, beim Parken das Auto mit Navigation, Musik und letzter Fahrt. Zeigt Routen aus Panoptes, nicht aus CarPlay.</string>
+    <string name="fahrt3d_platzhalter">Fahrt 3D füllt die ganze Seite. Zum Ansehen das Bearbeiten beenden.</string>
+    <string name="fahrt3d_eigene_seite">Fahrt 3D braucht eine eigene Seite.</string>
+    <string name="fahrt3d_auto">Fahrt 3D: selbst zwischen Fahren und Parken wechseln</string>
+    <string name="fahrt3d_zu_parken">Parkansicht</string>
+    <string name="fahrt3d_zu_fahren">Fahransicht</string>
+    <string name="fahrt3d_position">Position wird gesucht</string>
+    <string name="fahrt3d_ohne_route">Keine Panoptes-Route</string>
+    <string name="fahrt3d_carplay_hinweis">Routen in CarPlay sind nur dort zu sehen.</string>
+    <string name="fahrt3d_carplay">CarPlay öffnen</string>
+    <string name="fahrt3d_androidauto">Android Auto öffnen</string>
+    <string name="fahrt3d_navi">Navigation öffnen</string>
+    <string name="fahrt3d_abseits">Route verlassen</string>
+    <string name="fahrt3d_abseits_text">Tippen: Karte öffnen, sie rechnet neu</string>
+    <string name="fahrt3d_angekommen">Ziel erreicht</string>
+    <string name="fahrt3d_ankunft">Ankunft</string>
+    <string name="fahrt3d_min">%1$s min</string>
+    <string name="fahrt3d_std">%1$s h %2$s min</string>
+    <string name="fahrt3d_karte_keine">Keine Karte gewählt (Panoptes, System)</string>
+    <string name="fahrt3d_karte_fehler">Karte nicht erreichbar</string>
+    <string name="fahrt3d_karte_laedt">Karte lädt …</string>
+    <string name="fahrt3d_einfach">Einfache Ansicht ohne 3D</string>
+    <string name="fahrt3d_akku">%1$s %% Akku</string>
+    <string name="fahrt3d_ladung">Lädt</string>
+    <string name="fahrt3d_letzte">Letzte Fahrt</string>
+    <string name="fahrt3d_keine_fahrt">Noch keine Fahrt</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Gerade keine Musik</string>
+    <string name="fahrt3d_naeher">Karte näher</string>
+    <string name="fahrt3d_weiter">Karte weiter weg</string>
+    <string name="fahrt3d_seiten">Weitere Seiten</string>
+    <string name="fahrt3d_kmh">km/h</string>
+    <string name="fahrt3d_in">In %1$s: %2$s</string>
+</resources>

@@ -470,6 +470,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // onNewIntent / can't be lost) OR the legacy `cluster` extra is set.
         clusterMode = this is RoadSenseClusterMapActivity ||
             intent?.getBooleanExtra("cluster", false) == true
+        // 0.1.43.52: laufende Route an den eigenen Kern (Launcher „Fahrt 3D“), nur bei Änderung, nur Loopback
+        if (!clusterMode) at.greenchili.surfmate.navmap.nav.FahrtRouteMelder.anmelden()
 
         // Safety: the cluster instance must NEVER end up on the default (head-unit)
         // display — if AMS placed it on display 0 (no cluster display present), it

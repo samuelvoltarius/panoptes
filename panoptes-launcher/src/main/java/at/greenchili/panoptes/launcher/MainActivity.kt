@@ -133,6 +133,9 @@ class MainActivity : AppCompatActivity() {
     internal var webAuto: WebView? = null
     /** 0.1.43.30 Vorlage „Bühne“: ein WebView für die Drehbühne, überlebt das Neuzeichnen ([BuehnenKachel.Halter]). */
     private val buehnenHalter = BuehnenKachel.Halter()
+    /** 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt): Fahr- und Parkansicht über den ganzen Bildschirm. */
+    internal val fahrtAnsicht = FahrtAnsicht(this)
+    internal lateinit var spalteAnsicht: View
     internal var webAutoUrl: String? = null
     internal var bildGeladen = false
     /** 0.1.43.3 (L3): gerade gezeigte Motiv-/Szenen-Nummer (Stand-Szene oder Fahrt-Szene). */
@@ -316,11 +319,13 @@ class MainActivity : AppCompatActivity() {
         if (!stopped && bildAn) {
             webAuto?.onResume()
             buehnenHalter.pausieren(false)
+            fahrtAnsicht.ruhen(false)
         } else {
             videoStopp()
             // 3D nur, wenn sichtbar: WebView anhalten (Renderer pausiert zusätzlich bei verdeckter Seite)
             webAuto?.onPause()
             buehnenHalter.pausieren(true)
+            fahrtAnsicht.ruhen(true)
         }
         if (Ruhe.taktLaeuft(stopped, bildAn, fokus)) { taktStand = ""; main.post(takt) }
     }
@@ -363,8 +368,15 @@ class MainActivity : AppCompatActivity() {
             layoutIo.shutdown()
             webAuto?.destroy()
             buehnenHalter.weg()
+            fahrtAnsicht.weg()
         }
         super.onDestroy()
+    }
+
+    /** 0.1.43.52: Braucht das Auto Speicher (CarPlay, Kamera), gibt der verdeckte Launcher die 3D-Seite „Fahrt 3D“ frei. */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (stopped && level >= android.content.ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) fahrtAnsicht.weg()
     }
 
     /** Hell/Dunkel des Systems (Modus „auto“ wie theme.js) ohne Neustart der Ansicht übernehmen. */
@@ -435,6 +447,7 @@ class MainActivity : AppCompatActivity() {
 
         val spalte = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(ui.dp(20), ui.dp(6), ui.dp(20), 0) }
         root.addView(spalte, FrameLayout.LayoutParams(-1, -1))
+        spalteAnsicht = spalte
         if (bearbeiten) spalte.addView(bearbeitenLeiste(), ui.lp(-1, ui.dp(72)))
         else if (layout.zeigeStatus) spalte.addView(statusLeiste(), ui.lp(-1, ui.dp(52)))
 
@@ -538,13 +551,13 @@ class MainActivity : AppCompatActivity() {
         layoutParams = LinearLayout.LayoutParams(ui.tipp(44), ui.tipp(44)); setPadding(ui.dp(9), ui.dp(9), ui.dp(9), ui.dp(9))
     }
 
-    private fun wlanAn(): Boolean = try {
+    internal fun wlanAn(): Boolean = try {
         val cm = getSystemService(ConnectivityManager::class.java)
         cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
     } catch (_: Throwable) { false }
 
     @SuppressLint("MissingPermission")
-    private fun btAn(): Boolean? = try { BluetoothAdapter.getDefaultAdapter()?.isEnabled } catch (_: Throwable) { null }
+    internal fun btAn(): Boolean? = try { BluetoothAdapter.getDefaultAdapter()?.isEnabled } catch (_: Throwable) { null }
 
     private fun ortAn(): Boolean = try { getSystemService(LocationManager::class.java).isLocationEnabled } catch (_: Throwable) { false }
 
@@ -764,6 +777,13 @@ class MainActivity : AppCompatActivity() {
             powerGrund.setColor(if (k?.an == true) ui.p.aqua else Farbe.alpha(ui.p.onSurface, 22))
         }
         return z
+    }
+
+    /** 0.1.43.52: dieselbe Klima-Leiste für die schmale Leiste in „Fahrt 3D“ (an/aus, Temperatur, Gebläse). */
+    internal fun klimaLeiste(kompakt: Boolean): View = klimaBedienung(kompakt).also { v ->
+        // Hier ist die Leiste niedriger als im Dock: Ein/Aus so breit wie hoch, sonst wird der Kreis oval
+        val an = ArrayList<View>(); v.findViewsWithText(an, getString(R.string.klima_an_aus), View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION)
+        an.forEach { it.layoutParams = it.layoutParams.apply { width = ui.bd(66) } }
     }
 
     /** Eine Klimaaktion an den Kern; solange eine läuft, werden weitere Tipps verworfen (der Kern drosselt zusätzlich). */
@@ -1266,7 +1286,7 @@ class MainActivity : AppCompatActivity() {
     internal enum class Ziel { DOCK, SCHNELL, STARTSEITE }
 
     /** App-Schublade: alle startbaren Apps mit Suche, Icons und Namen. [ziel] = Auswahl für Dock/Leiste/Startseite. */
-    private fun schublade(ziel: Ziel?) {
+    internal fun schublade(ziel: Ziel?) {
         teilbarLaden(apps.map { it.paket })
         val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(ui.dp(24), ui.dp(18), ui.dp(24), ui.dp(18)) }
         val suche = EditText(this).apply {

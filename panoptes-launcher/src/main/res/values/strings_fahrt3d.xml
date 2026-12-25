@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_fahrt3d">Drive 3D</string>
+    <string name="vorlage_fahrt3d">Drive 3D</string>
+    <string name="vorlage_fahrt3d_text">Fills the whole screen: while driving a 3D road, map and your car; when parked the car with navigation, music and last trip. Shows routes from Panoptes, not from CarPlay.</string>
+    <string name="fahrt3d_platzhalter">Drive 3D fills the whole page. Leave edit mode to see it.</string>
+    <string name="fahrt3d_eigene_seite">Drive 3D needs a page of its own.</string>
+    <string name="fahrt3d_auto">Drive 3D: switch between driving and parking automatically</string>
+    <string name="fahrt3d_zu_parken">Parking view</string>
+    <string name="fahrt3d_zu_fahren">Driving view</string>
+    <string name="fahrt3d_position">Looking for position</string>
+    <string name="fahrt3d_ohne_route">No Panoptes route</string>
+    <string name="fahrt3d_carplay_hinweis">Routes in CarPlay are only visible there.</string>
+    <string name="fahrt3d_carplay">Open CarPlay</string>
+    <string name="fahrt3d_androidauto">Open Android Auto</string>
+    <string name="fahrt3d_navi">Open navigation</string>
+    <string name="fahrt3d_abseits">Off route</string>
+    <string name="fahrt3d_abseits_text">Tap: open the map, it recalculates</string>
+    <string name="fahrt3d_angekommen">Destination reached</string>
+    <string name="fahrt3d_ankunft">Arrival</string>
+    <string name="fahrt3d_min">%1$s min</string>
+    <string name="fahrt3d_std">%1$s h %2$s min</string>
+    <string name="fahrt3d_karte_keine">No map chosen (Panoptes, System)</string>
+    <string name="fahrt3d_karte_fehler">Map cannot be reached</string>
+    <string name="fahrt3d_karte_laedt">Loading map …</string>
+    <string name="fahrt3d_einfach">Simple view without 3D</string>
+    <string name="fahrt3d_akku">%1$s %% battery</string>
+    <string name="fahrt3d_ladung">Charging</string>
+    <string name="fahrt3d_letzte">Last trip</string>
+    <string name="fahrt3d_keine_fahrt">No trip yet</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Nothing playing</string>
+    <string name="fahrt3d_naeher">Zoom map in</string>
+    <string name="fahrt3d_weiter">Zoom map out</string>
+    <string name="fahrt3d_seiten">More pages</string>
+    <string name="fahrt3d_kmh">km/h</string>
+    <string name="fahrt3d_in">In %1$s: %2$s</string>
+</resources>

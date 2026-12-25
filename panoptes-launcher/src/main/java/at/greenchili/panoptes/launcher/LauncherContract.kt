@@ -43,7 +43,9 @@ data class LauncherSummary(
     /** 0.1.43.4 (Rang 4): Gurt laut Kern (nur lesen), null = kein Wert. */
     val gurt: LauncherGurt? = null,
     /** 0.1.44 (P1): Live-Steigung (nur frisch, nur wenn eine Steigungs-Anzeige sichtbar ist), null = kein Wert. */
-    val steigung: LauncherSteigung? = null
+    val steigung: LauncherSteigung? = null,
+    /** 0.1.43.52 „Fahrt 3D“: Außentemperatur in °C (Kern env.tempC: Wetter am Ort, sonst Autofühler), null = kein Wert. */
+    val aussenC: Double? = null
 )
 
 /** 0.1.43.4 (Rang 4): true = angelegt, false = nicht angelegt, null = unbekannt (Beifahrer nur bei belegtem Sitz). */
@@ -179,6 +181,7 @@ object LauncherContract {
             battery?.nullableDouble("sohAutoPct")?.takeIf { it > 0 && it <= 110 },
             battery?.nullableDouble("sohSchaetzungPct")?.takeIf { it > 0 && it <= 110 },
             locked = state?.takeIf { it.has("locked") && !it.isNull("locked") }?.optBoolean("locked"),
+            aussenC = root.optJSONObject("env")?.let { e -> if (e.isNull("tempC")) null else e.optDouble("tempC").takeIf { it in -50.0..60.0 } },
             istNacht = root.optJSONObject("env")?.let { e -> if (e.has("isNight") && !e.isNull("isNight")) e.optBoolean("isNight") else null },
             koerper = root.optJSONObject("koerper")?.let { koerper(it) },
             tempolimit = Tempolimit.parse(root.optJSONObject("tempolimit")),

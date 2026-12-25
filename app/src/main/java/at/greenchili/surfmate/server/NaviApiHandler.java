@@ -101,6 +101,22 @@ public class NaviApiHandler {
             HttpResponse.sendJson(out, res.optBoolean("ok") ? 200 : 400, res.toString());
             return true;
         }
+        // 0.1.43.52 Launcher „Fahrt 3D“: die Führung (App-Prozess) gibt ihre Route bei Änderung an den eigenen Kern. Nur vom Auto
+        // selbst, nur im Speicher (FahrtRoute), nie im Log; „form“: null = Führung zu Ende.
+        if (path.equals("/api/navi/fahrt")) {
+            if (!"POST".equals(method)) {
+                HttpResponse.sendError(out, 405, "Method Not Allowed");
+                return true;
+            }
+            if (AuthMiddleware.isExternRequest()) {
+                HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"verboten\"}");
+                return true;
+            }
+            boolean ok = body != null && body.length() <= at.greenchili.surfmate.navmap.nav.FahrtRouteCodec.MAX_KOERPER
+                    && at.greenchili.surfmate.navmap.nav.FahrtRoute.LAUFZEIT.setze(body, System.currentTimeMillis());
+            HttpResponse.sendJson(out, ok ? 200 : 400, ok ? "{\"ok\":true}" : "{\"ok\":false,\"grund\":\"json\"}");
+            return true;
+        }
         // 0.1.43.39 (V-5) „Ankunft teilen“: die Führung (App-Prozess, Loopback) meldet Restzeit + Namen, keine Position;
         // teilen/beenden nur am Display oder mit Login (Web-Sitzung: WebSitzungRechte NIE), nie extern.
         if (path.equals("/api/navi/ankunft") || path.equals("/api/navi/ankunft/stand")) {

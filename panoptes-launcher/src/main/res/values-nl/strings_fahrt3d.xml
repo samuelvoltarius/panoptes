@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_fahrt3d">Rit 3D</string>
+    <string name="vorlage_fahrt3d">Rit 3D</string>
+    <string name="vorlage_fahrt3d_text">Vult het hele scherm: tijdens het rijden een 3D-weg, kaart en je auto; geparkeerd de auto met navigatie, muziek en laatste rit. Toont routes uit Panoptes, niet uit CarPlay.</string>
+    <string name="fahrt3d_platzhalter">Rit 3D vult de hele pagina. Stop met bewerken om het te zien.</string>
+    <string name="fahrt3d_eigene_seite">Rit 3D heeft een eigen pagina nodig.</string>
+    <string name="fahrt3d_auto">Rit 3D: zelf wisselen tussen rijden en parkeren</string>
+    <string name="fahrt3d_zu_parken">Parkeerweergave</string>
+    <string name="fahrt3d_zu_fahren">Rijweergave</string>
+    <string name="fahrt3d_position">Positie wordt gezocht</string>
+    <string name="fahrt3d_ohne_route">Geen Panoptes-route</string>
+    <string name="fahrt3d_carplay_hinweis">Routes in CarPlay zie je alleen daar.</string>
+    <string name="fahrt3d_carplay">CarPlay openen</string>
+    <string name="fahrt3d_androidauto">Android Auto openen</string>
+    <string name="fahrt3d_navi">Navigatie openen</string>
+    <string name="fahrt3d_abseits">Van de route af</string>
+    <string name="fahrt3d_abseits_text">Tik: kaart openen, die rekent opnieuw</string>
+    <string name="fahrt3d_angekommen">Bestemming bereikt</string>
+    <string name="fahrt3d_ankunft">Aankomst</string>
+    <string name="fahrt3d_min">%1$s min</string>
+    <string name="fahrt3d_std">%1$s u %2$s min</string>
+    <string name="fahrt3d_karte_keine">Geen kaart gekozen (Panoptes, Systeem)</string>
+    <string name="fahrt3d_karte_fehler">Kaart niet bereikbaar</string>
+    <string name="fahrt3d_karte_laedt">Kaart laadt …</string>
+    <string name="fahrt3d_einfach">Eenvoudige weergave zonder 3D</string>
+    <string name="fahrt3d_akku">%1$s %% accu</string>
+    <string name="fahrt3d_ladung">Laadt</string>
+    <string name="fahrt3d_letzte">Laatste rit</string>
+    <string name="fahrt3d_keine_fahrt">Nog geen rit</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Nu geen muziek</string>
+    <string name="fahrt3d_naeher">Kaart dichterbij</string>
+    <string name="fahrt3d_weiter">Kaart verder weg</string>
+    <string name="fahrt3d_seiten">Meer pagina’s</string>
+    <string name="fahrt3d_kmh">km/u</string>
+    <string name="fahrt3d_in">Over %1$s: %2$s</string>
+</resources>

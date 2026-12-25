@@ -1118,8 +1118,8 @@
     };
 
     // Seiten ohne Menüeintrag: Login kommt vor der Anmeldung, die Testseite ist absichtlich verborgen,
-    // launcher-fahrzeug und tacho-ansicht zeigen nur die nativen Ansichten (Launcher, Tacho-Activity).
-    var VERSTECKT = ['login.html', 'testfunktionen.html', 'launcher-fahrzeug.html', 'tacho-ansicht.html'];
+    // launcher-fahrzeug, launcher-fahrt und tacho-ansicht zeigen nur die nativen Ansichten (Launcher, Tacho-Activity).
+    var VERSTECKT = ['login.html', 'testfunktionen.html', 'launcher-fahrzeug.html', 'launcher-fahrt.html', 'tacho-ansicht.html'];
 
     var ICONS = {
         hilfe: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8"/><path d="M12 17h.01" stroke-linecap="round"/>',

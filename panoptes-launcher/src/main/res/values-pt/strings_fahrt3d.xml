@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_fahrt3d">Viagem 3D</string>
+    <string name="vorlage_fahrt3d">Viagem 3D</string>
+    <string name="vorlage_fahrt3d_text">Ocupa todo o ecrã: a conduzir, estrada em 3D, mapa e o teu carro; estacionado, o carro com navegação, música e última viagem. Mostra rotas do Panoptes, não do CarPlay.</string>
+    <string name="fahrt3d_platzhalter">Viagem 3D ocupa a página toda. Termina a edição para a ver.</string>
+    <string name="fahrt3d_eigene_seite">Viagem 3D precisa de uma página própria.</string>
+    <string name="fahrt3d_auto">Viagem 3D: alternar sozinho entre conduzir e estacionar</string>
+    <string name="fahrt3d_zu_parken">Vista estacionado</string>
+    <string name="fahrt3d_zu_fahren">Vista de condução</string>
+    <string name="fahrt3d_position">A procurar posição</string>
+    <string name="fahrt3d_ohne_route">Sem rota do Panoptes</string>
+    <string name="fahrt3d_carplay_hinweis">As rotas do CarPlay só se veem lá.</string>
+    <string name="fahrt3d_carplay">Abrir CarPlay</string>
+    <string name="fahrt3d_androidauto">Abrir Android Auto</string>
+    <string name="fahrt3d_navi">Abrir navegação</string>
+    <string name="fahrt3d_abseits">Fora da rota</string>
+    <string name="fahrt3d_abseits_text">Toca: abre o mapa e recalcula</string>
+    <string name="fahrt3d_angekommen">Destino alcançado</string>
+    <string name="fahrt3d_ankunft">Chegada</string>
+    <string name="fahrt3d_min">%1$s min</string>
+    <string name="fahrt3d_std">%1$s h %2$s min</string>
+    <string name="fahrt3d_karte_keine">Nenhum mapa escolhido (Panoptes, Sistema)</string>
+    <string name="fahrt3d_karte_fehler">Mapa indisponível</string>
+    <string name="fahrt3d_karte_laedt">A carregar o mapa …</string>
+    <string name="fahrt3d_einfach">Vista simples sem 3D</string>
+    <string name="fahrt3d_akku">%1$s %% bateria</string>
+    <string name="fahrt3d_ladung">A carregar</string>
+    <string name="fahrt3d_letzte">Última viagem</string>
+    <string name="fahrt3d_keine_fahrt">Ainda sem viagens</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Sem música agora</string>
+    <string name="fahrt3d_naeher">Aproximar mapa</string>
+    <string name="fahrt3d_weiter">Afastar mapa</string>
+    <string name="fahrt3d_seiten">Mais páginas</string>
+    <string name="fahrt3d_kmh">km/h</string>
+    <string name="fahrt3d_in">Em %1$s: %2$s</string>
+</resources>

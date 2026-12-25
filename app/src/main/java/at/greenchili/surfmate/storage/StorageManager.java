@@ -9865,7 +9865,7 @@ public class StorageManager {
                 continue;
             }
             attempted++;
-            long freed = deleteAnchorAndSidecars(c.file, c.category, reapDeadlineMs);
+            long freed = deleteAnchorAndSidecars(c.file, c.category, reapDeadlineMs, "physical-free emergency reap");
             if (freed > 0) {
                 freedTotal += freed;
                 deletedAnchors++;
@@ -9928,7 +9928,7 @@ public class StorageManager {
             long deadline = System.currentTimeMillis() + 2_000L;
             for (File f : Aufbewahrung.faellig(kandidaten, now, maxAgeMs)) {
                 if (deleted >= maxFiles || System.currentTimeMillis() > deadline) break;
-                if (deleteAnchorAndSidecars(f, category, deadline) > 0) deleted++;
+                if (deleteAnchorAndSidecars(f, category, deadline, "Aufbewahrung abgelaufen") > 0) deleted++;
             }
         }
         if (deleted > 0) {
@@ -9955,7 +9955,7 @@ public class StorageManager {
      * holding the category lock. Returns total bytes freed (anchor + companions).
      */
     private long deleteAnchorAndSidecars(File file, String category) {
-        return deleteAnchorAndSidecars(file, category, Long.MAX_VALUE);
+        return deleteAnchorAndSidecars(file, category, Long.MAX_VALUE, "physical-free emergency reap");
     }
 
     /**
@@ -9973,7 +9973,7 @@ public class StorageManager {
      *    (its in-process {@code File.delete()} failed), the volume is in trouble, so
      *    its companions also skip the shell fallback this tick.
      */
-    private long deleteAnchorAndSidecars(File file, String category, long deadlineMs) {
+    private long deleteAnchorAndSidecars(File file, String category, long deadlineMs, String grund) {
         final String primaryExt = primaryExtensionForCategory(category);
         final String[] sidecarExts = sidecarExtensionsForCategory(category);
         final String[] auxPrefixes = auxiliaryPrefixesForCategory(category);
@@ -9991,7 +9991,7 @@ public class StorageManager {
         }
         long freed = fileSize;
         logInfo("Deleted old file: " + file.getAbsolutePath() + " (" + formatSize(fileSize)
-            + ") — physical-free emergency reap [" + category + "]");
+            + ") — " + grund + " [" + category + "]");
 
         if (file.getName().endsWith(".mp4")) {
             try {

@@ -41,6 +41,7 @@ import java.io.OutputStream;
  *   <li>{@code GET  /api/launcher/v1/apps}        — proxy of {@link AppsApiHandler} list (§2.3)</li>
  *   <li>{@code POST /api/launcher/v1/apps/launch} — proxy of app launch (§2.3)</li>
  *   <li>{@code /api/launcher/v1/vehicle/*} — gesperrt, 404 (0.1.37, REGEL A+)</li>
+ *   <li>{@code GET  /api/launcher/v1/fahrt?route=<id>} — 0.1.43.52: Position + laufende Route, nur Launcher-APK, nur lesen</li>
  *   <li>{@code POST /api/launcher/v1/klima} — nur Klima, nur Launcher-APK ({@link LauncherKlimaBefehl})</li>
  *   <li>{@code POST /api/launcher/v1/fenster} — 0.1.44: nur Fenster auf/zu im Stand, nur Launcher-APK ({@link LauncherFensterBefehl})</li>
  *   <li>{@code GET  /api/launcher/v1/update}, {@code POST …/update/installieren} — Update-Karte (Stufe 4)</li>
@@ -186,6 +187,23 @@ public final class LauncherApiHandler {
                     if (fokus.length() > 200) fokus = null;
                 }
                 HttpResponse.sendJson(out, LauncherMusik.lesen(System.currentTimeMillis(), fokus).toString());
+                return true;
+            }
+            // 0.1.43.52 Vorlage „Fahrt 3D“: Position, Kartenquelle und laufende Panoptes-Route (FahrtRoute). NUR LESEN, nur GET, nur
+            // Launcher-APK (genaue Position). Die Führung rechnet nur bei dieser Abfrage weiter, kein eigener Takt.
+            if (cleanPath.equals(FAHRT_PFAD)) {
+                if (!launcherDarf(out)) return true;
+                if (!"GET".equals(method)) {
+                    HttpResponse.sendJson(out, 405, "{\"ok\":false,\"grund\":\"nur_lesen\"}");
+                    return true;
+                }
+                long bekannt = 0;
+                int i = path.indexOf("route=");
+                if (i >= 0) {
+                    String z = path.substring(i + 6).split("&", 2)[0];
+                    if (z.matches("[0-9]{1,18}")) bekannt = Long.parseLong(z);
+                }
+                HttpResponse.sendJson(out, fahrt(bekannt).toString());
                 return true;
             }
             // 0.1.43.4 (Kamera im Launcher): Liste der Aufnahmen, NUR LESEN, nur GET, nur Launcher-APK (Anzeigefelder, keine Pfade).
@@ -493,6 +511,40 @@ public final class LauncherApiHandler {
             o.put("geaendert", LauncherLayoutSpeicher.geaendert(layoutDatei()));
         } catch (Throwable t) {
             try { o.put("geaendert", JSONObject.NULL); } catch (Exception ignored) { }
+        }
+        return o;
+    }
+
+    static final String FAHRT_PFAD = "/api/launcher/v1/fahrt";
+
+    private static JSONObject fahrt(long bekannt) throws Exception {
+        long jetzt = System.currentTimeMillis();
+        at.greenchili.surfmate.navmap.nav.FahrtRoute.Fix fix = null;
+        try {
+            at.greenchili.surfmate.monitor.GpsMonitor.GpsFixSnapshot g =
+                    at.greenchili.surfmate.monitor.GpsMonitor.getInstance().getFixSnapshot();
+            if (g != null) {
+                // Alter des echten Fixes, nicht das der Meldung (die Keepalive des Sidecars frischt lastUpdate ohne neuen Fix auf)
+                long zeit = g.fixElapsedMs > 0
+                        ? jetzt - Math.max(0L, android.os.SystemClock.elapsedRealtime() - g.fixElapsedMs) : g.lastUpdate;
+                fix = new at.greenchili.surfmate.navmap.nav.FahrtRoute.Fix(g.latitude, g.longitude, g.heading, g.speed,
+                        zeit, g.loadedFromCache);
+            }
+        } catch (Throwable ignored) { }
+        JSONObject o = at.greenchili.surfmate.navmap.nav.FahrtRoute.LAUFZEIT.antwort(fix,
+                at.greenchili.surfmate.einstellungen.Kartenquelle.aktuell(), bekannt, jetzt);
+        // Tempo: nur ein echter Messwert (wie state.speedKmh), damit die große Zahl jede Sekunde stimmt
+        Object kmh = JSONObject.NULL;
+        try {
+            at.greenchili.surfmate.byd.BydVehicleData vd = at.greenchili.surfmate.byd.BydDataCollector.getInstance().getData();
+            kmh = speedOrNull(vd == null ? Double.NaN : vd.speedKmh);
+        } catch (Throwable ignored) { }
+        o.put("kmh", kmh);
+        // Belegtes Limit der Route auch in summary.tempolimit (dieselbe Quelle wie bei offener Karte)
+        JSONObject r = o.optJSONObject("route");
+        if (r != null && r.optInt("limit") > 0) {
+            at.greenchili.surfmate.navmap.nav.TempolimitStand.setze(r.optInt("limit"),
+                    at.greenchili.surfmate.navmap.nav.TempolimitStand.QUELLE_OSM, jetzt);
         }
         return o;
     }

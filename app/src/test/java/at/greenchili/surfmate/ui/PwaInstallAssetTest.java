@@ -23,6 +23,8 @@ public class PwaInstallAssetTest {
             "login.html", "testfunktionen.html",
             // 0.1.37: nur das 3D-Fahrzeug für die Kachel der Launcher-APK, keine Produktseite
             "launcher-fahrzeug.html",
+            // 0.1.43.52: nur Straße, Karte und Auto für die Launcher-Vorlage „Fahrt 3D“, keine Produktseite
+            "launcher-fahrt.html",
             // Nur fuer das Fahrerdisplay (TachoAnsichtActivity, ohne Netz), keine Seite der Web-App.
             "tacho-ansicht.html"));
 

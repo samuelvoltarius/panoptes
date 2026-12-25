@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt). Eigene Datei, damit strings.xml unberührt bleibt. -->
+<resources>
+    <string name="widget_fahrt3d">Sürüş 3D</string>
+    <string name="vorlage_fahrt3d">Sürüş 3D</string>
+    <string name="vorlage_fahrt3d_text">Tüm ekranı kaplar: sürerken 3D yol, harita ve aracın; park halinde araçla birlikte navigasyon, müzik ve son yolculuk. CarPlay değil, Panoptes rotalarını gösterir.</string>
+    <string name="fahrt3d_platzhalter">Sürüş 3D tüm sayfayı kaplar. Görmek için düzenlemeyi bitir.</string>
+    <string name="fahrt3d_eigene_seite">Sürüş 3D kendi sayfasına ihtiyaç duyar.</string>
+    <string name="fahrt3d_auto">Sürüş 3D: sürüş ve park arasında kendisi geçsin</string>
+    <string name="fahrt3d_zu_parken">Park görünümü</string>
+    <string name="fahrt3d_zu_fahren">Sürüş görünümü</string>
+    <string name="fahrt3d_position">Konum aranıyor</string>
+    <string name="fahrt3d_ohne_route">Panoptes rotası yok</string>
+    <string name="fahrt3d_carplay_hinweis">CarPlay rotaları yalnızca orada görünür.</string>
+    <string name="fahrt3d_carplay">CarPlay’i aç</string>
+    <string name="fahrt3d_androidauto">Android Auto’yu aç</string>
+    <string name="fahrt3d_navi">Navigasyonu aç</string>
+    <string name="fahrt3d_abseits">Rota dışında</string>
+    <string name="fahrt3d_abseits_text">Dokun: harita açılır, yeniden hesaplar</string>
+    <string name="fahrt3d_angekommen">Hedefe varıldı</string>
+    <string name="fahrt3d_ankunft">Varış</string>
+    <string name="fahrt3d_min">%1$s dk</string>
+    <string name="fahrt3d_std">%1$s sa %2$s dk</string>
+    <string name="fahrt3d_karte_keine">Harita seçilmedi (Panoptes, Sistem)</string>
+    <string name="fahrt3d_karte_fehler">Haritaya ulaşılamıyor</string>
+    <string name="fahrt3d_karte_laedt">Harita yükleniyor …</string>
+    <string name="fahrt3d_einfach">3D olmadan basit görünüm</string>
+    <string name="fahrt3d_akku">Batarya %% %1$s</string>
+    <string name="fahrt3d_ladung">Şarj oluyor</string>
+    <string name="fahrt3d_letzte">Son yolculuk</string>
+    <string name="fahrt3d_keine_fahrt">Henüz yolculuk yok</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Şu an müzik yok</string>
+    <string name="fahrt3d_naeher">Haritayı yakınlaştır</string>
+    <string name="fahrt3d_weiter">Haritayı uzaklaştır</string>
+    <string name="fahrt3d_seiten">Diğer sayfalar</string>
+    <string name="fahrt3d_kmh">km/sa</string>
+    <string name="fahrt3d_in">%1$s sonra: %2$s</string>
+</resources>

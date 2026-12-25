@@ -52,8 +52,8 @@
   "v": "pn13"
  },
  "app-shell.js": {
-  "sha256": "1c9d56278ec58c35cdc9f40925c2b59b48965497045653b25ff014a5379de952",
-  "v": "pn53"
+  "sha256": "a3e1beeda2edf5654c2706701d2e0951f997373ac7ed8c6d554cfe29fa0defb2",
+  "v": "pn54"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
@@ -273,6 +273,10 @@
  },
  "launcher-buehne.js": {
   "sha256": "5e062577725efffd0434f91eec9d089dc66e151d0c697a4f31cf44637c88cd7f",
+  "v": "1"
+ },
+ "launcher-fahrt.js": {
+  "sha256": "4dae62f4dee967494d9d63babb09cbfba3c74594887d155e7f573d97897fb7e2",
   "v": "1"
  },
  "launcher-karte.js": {

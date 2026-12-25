@@ -75,6 +75,7 @@ public final class LauncherLayoutPruefung {
                     "dockleiste", "reiterleiste",   // 0.1.44 (E2): Dock und Reiter als frei platzierbare Elemente
                     "haus", "profil",   // 0.1.44 (P4): Haus-Kachel (Home Assistant, nur lesen) und Fahrerprofil
                     "buehne", "schnellknoepfe",   // 0.1.43.30 Vorlage „Bühne“: 3D-Drehbühne, runde Schnellknöpfe
+                    "fahrt3d",   // 0.1.43.52 Vorlage „Fahrt 3D“: Fahr- und Parkansicht über den ganzen Bildschirm
                     "steigung", "wohin", "studio",   // 0.1.44 (P1): Live-Steigung, „Wohin?“, Studio-Startseite
                     "umgebung"));   // 0.1.44 (L1): Live-Umgebung (Skizze aus der Erkennung, ab Werk aus)
     /** Widget-Größen (Breite × Höhe in Zellen) wie {@code Raster.GROESSEN} + {@code Raster.ZUSATZ_GROESSEN} (0.1.44 P1: Streifen). */

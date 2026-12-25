@@ -64,11 +64,15 @@ class BuehnenKachel(
     }
 
     /** Speicher reicht für 3D? Nur gelesen (ActivityManager), nie etwas beendet. */
-    private fun speicherOk(): Boolean = runCatching {
-        val am = ctx.getSystemService(ActivityManager::class.java) ?: return false
-        val mi = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
-        Buehne.dreiDErlaubt(am.isLowRamDevice, mi.lowMemory, am.memoryClass, mi.availMem / (1024 * 1024))
-    }.getOrDefault(false)
+    private fun speicherOk(): Boolean = speicherOk(ctx)
+
+    companion object {
+        fun speicherOk(ctx: Context): Boolean = runCatching {
+            val am = ctx.getSystemService(ActivityManager::class.java) ?: return false
+            val mi = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+            Buehne.dreiDErlaubt(am.isLowRamDevice, mi.lowMemory, am.memoryClass, mi.availMem / (1024 * 1024))
+        }.getOrDefault(false)
+    }
 
     // ==================== Bühne ====================
 

@@ -18,7 +18,9 @@ enum class Kachel { FAHRZEUG, AKKU, NAVI, MUSIK, WAECHTER, UHR, SCHLOSS, LADEN, 
     /** 0.1.43.30 Vorlage „Bühne“: 3D-Auto auf der Drehbühne mit Reichweite/Reifen, runde Schnellknöpfe ([Buehne]). */
     BUEHNE, SCHNELLKNOEPFE,
     /** 0.1.44 (P1 Lücken-Paket): Live-Steigung, „Wohin?“ (Zuhause/Arbeit), Studio-Startseite (Auto mit Werten an den Rädern). */
-    STEIGUNG, WOHIN, STUDIO }
+    STEIGUNG, WOHIN, STUDIO,
+    /** 0.1.43.52 Vorlage „Fahrt 3D“: füllt eine ganze Seite, Fahr- und Parkansicht ([Fahrt3d], [FahrtAnsicht]). */
+    FAHRT3D }
 
 /** Fahrsicherheit: reine Regeln, im Unit-Test belegt. Starten und Ansehen geht immer. */
 object Fahrsicherheit {

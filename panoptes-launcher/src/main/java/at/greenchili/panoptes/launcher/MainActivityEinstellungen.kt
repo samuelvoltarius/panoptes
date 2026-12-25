@@ -106,6 +106,9 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
             // 0.1.44 (P1): dritter Bereich im Split, Startseite je Zustand automatisch
             zeile(R.drawable.ic_pn_apps, getString(R.string.p1_split_titel) + ": " + (layout.splitDritte?.let { kachelName(it) } ?: getString(R.string.aus))) { if (darfBedienen()) splitDritteWaehlen() }
             zeile(R.drawable.ic_pn_car, schalter(R.string.p1_zustand_auto, zustandAuto())) { zustandAutoUmschalten() }
+            // 0.1.43.52 „Fahrt 3D“: selbst zwischen Fahren und Parken wechseln (ab Werk an); nur, wenn die Vorlage benutzt wird
+            if (Raster.hatWidget(layout, Kachel.FAHRT3D)) zeile(R.drawable.ic_pn_map, schalter(R.string.fahrt3d_auto, FahrtAnsicht.auto(this))) {
+                if (darfBedienen()) { FahrtAnsicht.autoSetzen(this, !FahrtAnsicht.auto(this)); baueAlles(); einstellungen(erweitert = true) } }
             // 0.1.44 (P4): Fahrerprofile (ab Werk eines), Sitzposition nur gelesen
             zeile(R.drawable.ic_pn_auto_seite, getString(R.string.profil_titel) + ": " + profilKachel.name(Fahrerprofile.stand(this).aktiv)) { profilDialog() }
             gruppe(R.string.grp_musik)
@@ -297,13 +300,13 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
 
     internal fun MainActivity.vorlageName(v: String) = getString(when (v) {
         Vorlagen.EINFACH -> R.string.vorlage_einfach; Vorlagen.COCKPIT -> R.string.vorlage_cockpit; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug; Vorlagen.BUEHNE -> R.string.vorlage_buehne
-        Vorlagen.STUDIO -> R.string.p1_vorlage_studio
+        Vorlagen.STUDIO -> R.string.p1_vorlage_studio; Vorlagen.FAHRT3D -> R.string.vorlage_fahrt3d
         else -> R.string.vorlage_standard
     })
 
     internal fun MainActivity.vorlageText(v: String) = getString(when (v) {
         Vorlagen.EINFACH -> R.string.vorlage_einfach_text; Vorlagen.COCKPIT -> R.string.vorlage_cockpit_text; Vorlagen.FAHRZEUG -> R.string.vorlage_fahrzeug_text; Vorlagen.BUEHNE -> R.string.vorlage_buehne_text
-        Vorlagen.STUDIO -> R.string.p1_vorlage_studio_text
+        Vorlagen.STUDIO -> R.string.p1_vorlage_studio_text; Vorlagen.FAHRT3D -> R.string.vorlage_fahrt3d_text
         else -> R.string.vorlage_standard_text
     })
 
@@ -739,7 +742,7 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
             }
         } else if (!willBild) { bild.setImageDrawable(null); bild.visibility = View.GONE; bildGeladen = false }
         // Video nur mit Wahl „Video“, Kern-Schalter UND Gang P (Fahrsicherheit). Sonst sofort aus.
-        if (bildAn && !stopped && layout.hintergrund == "video" && Fahrsicherheit.videoErlaubt(a?.hintergrundVideo == true, summary?.gear)) videoStart() else videoStopp()
+        if (bildAn && !stopped && layout.hintergrund == "video" && !fahrtAnsicht.offen && Fahrsicherheit.videoErlaubt(a?.hintergrundVideo == true, summary?.gear)) videoStart() else videoStopp()
     }
 
     internal fun MainActivity.dekodieren(bytes: ByteArray) = try {

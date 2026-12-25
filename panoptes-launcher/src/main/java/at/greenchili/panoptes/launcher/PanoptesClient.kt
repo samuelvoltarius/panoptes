@@ -199,6 +199,9 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
         requestMitFehler("GET", "/api/launcher/v1/musik" + (fokus?.let { "?fokus=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: ""), null, 4_000)
     } catch (_: Exception) { null }
 
+    /** 0.1.43.52 „Fahrt 3D“: Position, Kartenquelle und laufende Panoptes-Route, nur lesen. [bekannt] = Route, deren Linie schon da ist. */
+    fun fahrt(bekannt: Long): String? = try { request("GET", "/api/launcher/v1/fahrt?route=$bekannt", null) } catch (_: Exception) { null }
+
     /** Kamera im Launcher: Liste der Aufnahmen vom Kern, nur lesen (Zeitfenster und Sortierung aus festen Listen). null = nicht erreichbar. */
     fun aufnahmen(zeit: String, sort: String): String? = try {
         requestMitFehler("GET", "/api/launcher/v1/aufnahmen?zeit=" + (if (zeit in Kamera.ZEITEN) zeit else "alle") + "&sort=" + (if (sort in Kamera.SORTIERUNGEN) sort else "neu"), null, 8_000)

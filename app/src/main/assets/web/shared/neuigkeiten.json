@@ -2574,6 +2574,35 @@
         "Zuiniger: de herkenning in de Bewaker vraagt minder rekenkracht. Nieuw: ‘Alleen Bewaker’ voor wie tijdens het rijden niets wil opnemen.",
         "Naderen: ligt je telefoon lang stil, dan ontgrendelt hij de auto niet meer. Daarvoor heeft ook de telefoon-app de volgende update nodig."
       ]
+    },
+    {
+      "version": "0.1.43.52",
+      "versionCode": 136,
+      "de": [
+        "Launcher: Neue Vorlage „Fahrt 3D“ mit Straße in 3D, Karte und deinem Auto. Du findest sie bei den Launcher-Vorlagen.",
+        "Mit der Community-Karte zeigt „Fahrt 3D“ auch Ampeln, Fahrspuren, Abbiegepfeile und Zebrastreifen, soweit sie in OpenStreetMap eingetragen sind. Die Farbe der Ampel kennt die Karte nicht.",
+        "Protokoll: Löscht Panoptes alte Aufnahmen nach Ablauf der Aufbewahrung, steht jetzt der richtige Grund dabei."
+      ],
+      "en": [
+        "Launcher: new “Drive 3D” template with a 3D road, a map and your car. You will find it among the launcher templates.",
+        "With the community map, “Drive 3D” also shows traffic lights, lanes, turn arrows and zebra crossings where OpenStreetMap has them. The map does not know the colour of a light.",
+        "Log: when Panoptes deletes old recordings at the end of their retention period, the correct reason is now given."
+      ],
+      "fr": [
+        "Lanceur : nouveau modèle « Trajet 3D » avec la route en 3D, la carte et votre voiture. Il se trouve parmi les modèles du lanceur.",
+        "Avec la carte communautaire, « Trajet 3D » montre aussi les feux, les voies, les flèches et les passages piétons présents dans OpenStreetMap. La carte ne connaît pas la couleur des feux.",
+        "Journal : quand Panoptes supprime d’anciens enregistrements à la fin de leur durée de conservation, la bonne raison est désormais indiquée."
+      ],
+      "it": [
+        "Launcher: nuovo modello «Viaggio 3D» con strada in 3D, mappa e la tua auto. Lo trovi tra i modelli del launcher.",
+        "Con la mappa della community, «Viaggio 3D» mostra anche semafori, corsie, frecce di svolta e strisce pedonali, se presenti in OpenStreetMap. La mappa non conosce il colore del semaforo.",
+        "Registro: quando Panoptes elimina le vecchie registrazioni alla fine del periodo di conservazione, ora è indicato il motivo corretto."
+      ],
+      "nl": [
+        "Launcher: nieuw sjabloon ‘Rit 3D’ met de weg in 3D, een kaart en je auto. Je vindt het bij de launchersjablonen.",
+        "Met de communitykaart toont ‘Rit 3D’ ook verkeerslichten, rijstroken, afslagpijlen en zebrapaden, voor zover ze in OpenStreetMap staan. De kleur van het verkeerslicht kent de kaart niet.",
+        "Logboek: als Panoptes oude opnamen na afloop van de bewaartermijn wist, staat nu de juiste reden erbij."
+      ]
     }
   ]
 }
