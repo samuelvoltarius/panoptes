@@ -150,7 +150,8 @@ public class LiveUmgebungTest {
         String yolo = lies("app/src/main/java/at/greenchili/surfmate/ai/YoloDetector.kt");
         assertTrue(yolo.contains("if (!leise) logger.info(\"Detected ${final.size} objects"));
         assertTrue(yolo.contains("cpuOptions.setNumThreads(cpuThreads.coerceIn(1, 4))"));
-        assertTrue("Waechter unveraendert 4 Threads", yolo.contains("private val cpuThreads: Int = 4"));
+        // 0.1.43.51: Standard fuer den Waechter kommt aus KiThreads (1, umschaltbar auf 4); Live-Umgebung bleibt bei 2
+        assertTrue(yolo.contains("private val cpuThreads: Int = KiThreads.anzahl()"));
     }
 
     @Test

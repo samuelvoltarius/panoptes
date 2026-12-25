@@ -7,9 +7,11 @@ Panoptes' own source code is licensed under the MIT License (see [LICENSE](LICEN
 Panoptes is based on **OverDrive** by Yash Srivastava, published under the MIT License. Its copyright
 and permission notice is retained in [LICENSE](LICENSE) and in the app (`app/src/main/assets/licenses/LICENSES.txt`).
 
-Since 0.1.43.22 Panoptes also carries later fixes from the OverDrive repository (https://github.com/yash-srivastava/Overdrive-release), contributed there under the same MIT License: pull requests #594, #595, #598, #627, #648, #649, #650, #651, #652, #653, #654, #656, #657, #689, #708, #771, #776, #788, #818 and #823 (the last two in the final form of the upstream main branch), and #674 together with the maintainer's revision of it in commit `d50b89966`. They were adapted to Panoptes' package names; the OverDrive copyright and permission notice above covers them.
+Since 0.1.43.22 Panoptes also carries later fixes from the OverDrive repository (https://github.com/yash-srivastava/Overdrive-release), contributed there under the same MIT License: pull requests #594, #595, #598, #627, #648, #649, #650, #651, #652, #653, #654, #656, #657, #689, #708, #771, #776, #788, #818 and #823 (the last two in the final form of the upstream main branch), and #674 together with the maintainer's revision of it in commit `d50b89966`. Since 0.1.43.51 the ideas of #2007, #2548 and #2673 are used in own code (`ai/KiThreads`, `geo/GpsZeit`, `parking/`). They were adapted to Panoptes' package names; the OverDrive copyright and permission notice above covers them.
 
 Since 0.1.43.23 it also carries OverDrive pull requests #1404, #1466, #1492, #1496, #1501, #1511, #1527, #1704, #1708, #1710, #1715, #1724, #1726 and #1759 (from the final form of the upstream main branch; #1404, #1501 and #1710 ported by hand, #1501 together with the arm-reload part of #1401), and pull requests #1401, #1473, #1506 and #1521 (#1401 and #1521 ported by hand), under the same MIT License and the OverDrive notice above.
+
+Since 0.1.43.51 interrupted recordings are repaired from a small journal written next to the recording. The idea comes from OverDrive pull requests #1826 and #1997 (MIT); the code is Panoptes' own. The pattern that tells removable cards apart for Android's media index follows pull request #2501 (MIT).
 
 The OEM navigation-payload layout, BYD cluster icon mapping and AutoContainer message contract are
 derived from **BYD DashCast** by Cedric Carre (https://github.com/Kiroha/byd-dashcast,

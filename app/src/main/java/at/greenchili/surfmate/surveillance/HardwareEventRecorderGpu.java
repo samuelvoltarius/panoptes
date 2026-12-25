@@ -604,6 +604,76 @@ public class HardwareEventRecorderGpu {
     // its splice frame to a drop policy or write it to the wrong muxer).
     private static final int TRACK_KIND_ROTATE = 2;
 
+    // ---- Begleitprotokoll je Muxer (0.1.43.51, Rettung abgebrochener Aufnahmen) ----
+    // An den Muxer gebunden statt an Instanzfelder: Beim Segmentwechsel, beim Zurückrollen und beim Abschluss
+    // im Hintergrund wandert es so ohne Zutun mit. Kein Aufruf hier greift auf einen Datenträger zu.
+    private static final java.util.concurrent.ConcurrentHashMap<MediaMuxer, AufnahmeProtokoll> PROTOKOLLE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.concurrent.ConcurrentHashMap<MediaMuxer, AudioConfig> PROTOKOLL_TON =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static void protokollStart(MediaMuxer mux, File tmp, MediaFormat format, int tonSpur) {
+        try {
+            AudioConfig ton = PROTOKOLL_TON.remove(mux);
+            AufnahmeProtokoll.Kopf k = new AufnahmeProtokoll.Kopf();
+            k.tmpPfad = tmp.getPath();
+            k.mime = format.getString(MediaFormat.KEY_MIME);
+            k.breite = format.getInteger(MediaFormat.KEY_WIDTH);
+            k.hoehe = format.getInteger(MediaFormat.KEY_HEIGHT);
+            k.csd0 = protokollBytes(format, "csd-0");
+            k.csd1 = protokollBytes(format, "csd-1");
+            if (tonSpur >= 0 && ton != null) {
+                k.tonCsd = ton.csd0;
+                k.abtastrate = ton.sampleRate;
+                k.kanaele = ton.channelCount;
+                k.bitrate = ton.bitrate;
+            }
+            AufnahmeRettung.prozessEintragen(k);
+            AufnahmeProtokoll p = AufnahmeProtokoll.beginnen(AufnahmeRettung.ordner(), k);
+            if (p != null) PROTOKOLLE.put(mux, p);
+        } catch (Throwable t) {
+            logger.warn("Aufnahmeprotokoll nicht möglich: " + t.getMessage());
+        }
+    }
+
+    private static byte[] protokollBytes(MediaFormat format, String name) {
+        ByteBuffer b = format.containsKey(name) ? format.getByteBuffer(name) : null;
+        if (b == null) return null;
+        b = b.duplicate();
+        b.position(0);
+        byte[] a = new byte[b.remaining()];
+        b.get(a);
+        return a;
+    }
+
+    private static void protokollBild(MediaMuxer mux, MediaCodec.BufferInfo info) {
+        AufnahmeProtokoll p = PROTOKOLLE.get(mux);
+        if (p != null) p.bild(info.flags, info.size, info.presentationTimeUs);
+    }
+
+    private static void protokollTon(MediaMuxer mux, ByteBuffer daten, MediaCodec.BufferInfo info) {
+        AufnahmeProtokoll p = PROTOKOLLE.get(mux);
+        if (p != null) p.ton(info.flags, daten, info.offset, info.size, info.presentationTimeUs);
+    }
+
+    /** Vom Muxer lösen. {@code null}, wenn es keines gibt. */
+    private static AufnahmeProtokoll protokollNehmen(MediaMuxer mux) {
+        if (mux == null) return null;
+        PROTOKOLL_TON.remove(mux);
+        return PROTOKOLLE.remove(mux);
+    }
+
+    /** Datei heil gespeichert oder leer: Protokoll weg. Sonst zur Rettung freigeben. */
+    private static void protokollEnde(AufnahmeProtokoll p, boolean erledigt) {
+        if (p == null) return;
+        if (erledigt) {
+            p.loeschen();
+        } else {
+            p.freigeben();
+            AufnahmeRettung.anstossen("defekt", 20_000L);
+        }
+    }
+
     /**
      * Rebase a packet's PTS to be relative to the muxer's origin (first
      * packet's PTS) and write it. On the first call after a muxer start
@@ -739,6 +809,7 @@ public class HardwareEventRecorderGpu {
         info.presentationTimeUs = rebasedPts;
         try {
             mux.writeSampleData(trackIdx, data, info);
+            protokollBild(mux, info);
         } catch (Exception e) {
             info.presentationTimeUs = absolutePts;
             throw e instanceof RuntimeException
@@ -846,6 +917,7 @@ public class HardwareEventRecorderGpu {
         info.presentationTimeUs = rebasedPts;
         try {
             mux.writeSampleData(trackIdx, data, info);
+            protokollTon(mux, data, info);
             lastAudioPtsUs = rebasedPts;
         } catch (Exception e) {
             info.presentationTimeUs = absolutePts;
@@ -931,6 +1003,7 @@ public class HardwareEventRecorderGpu {
             // change.
             audioFormat.setByteBuffer("csd-0", java.nio.ByteBuffer.wrap(cfg.csd0));
             int idx = mux.addTrack(audioFormat);
+            PROTOKOLL_TON.put(mux, cfg);
             logger.info(String.format(
                 "Audio track added (track=%d, %dHz %dch %dkbps, csd0=%d bytes)",
                 idx, cfg.sampleRate, cfg.channelCount,
@@ -3282,6 +3355,7 @@ public class HardwareEventRecorderGpu {
                     audioTrackIndex = maybeAddAudioTrack(muxer);
                     muxer.start();
                     muxerStarted = true;
+                    protokollStart(muxer, tempFile, savedFormat, audioTrackIndex);
                     logger.info("Muxer started with saved format (videoTrack="
                         + trackIndex + ", audioTrack=" + audioTrackIndex + ")");
                     muxerOk = true;
@@ -3289,6 +3363,7 @@ public class HardwareEventRecorderGpu {
                     logger.error("MediaMuxer setup failed", e);
                     if (muxer != null) {
                         try { muxer.release(); } catch (Exception ignored) {}
+                        protokollEnde(protokollNehmen(muxer), true);
                         muxer = null;
                     }
                     muxerStarted = false;
@@ -3506,6 +3581,7 @@ public class HardwareEventRecorderGpu {
             synchronized (muxerLock) {
                 if (muxer != null) {
                     try { muxer.release(); } catch (Exception ignored) {}
+                    protokollEnde(protokollNehmen(muxer), true);
                     muxer = null;
                 }
                 muxerStarted = false;
@@ -4065,6 +4141,7 @@ public class HardwareEventRecorderGpu {
         info.presentationTimeUs = rebasedPts;
         try {
             seg.muxer.writeSampleData(seg.trackIndex, packet.data, info);
+            protokollBild(seg.muxer, info);
         } finally {
             info.presentationTimeUs = absolutePts;
         }
@@ -4088,6 +4165,7 @@ public class HardwareEventRecorderGpu {
         info.presentationTimeUs = rebasedPts;
         try {
             seg.muxer.writeSampleData(seg.audioTrackIndex, packet.data, info);
+            protokollTon(seg.muxer, packet.data, info);
             seg.lastAudioPtsUs = rebasedPts;
             return true;
         } catch (Exception e) {
@@ -4178,6 +4256,9 @@ public class HardwareEventRecorderGpu {
             logger.info("Final muxer queue flush: " + flushed + " frames written");
         }
 
+        final AufnahmeProtokoll protokoll = protokollNehmen(seg.muxer);
+        boolean protokollErledigt = false;
+
         // 2. Stop muxer (may throw if no frames were written, or if the
         //    underlying file descriptor was severed by an SD-card unmount).
         //    Tracking stopOk lets us refuse to rename a file whose moov was
@@ -4213,6 +4294,7 @@ public class HardwareEventRecorderGpu {
             if (!recordingBroken && seg.recordedFrames > 0 && tempFile.length() > 1024) {
                 File finalFile = new File(outputPath);
                 if (tempFile.renameTo(finalFile)) {
+                    protokollErledigt = true;
                     // Use actual PTS range for accurate duration (not recordedFrames/fps
                     // which is misleading when pre-record frames are included)
                     float durationSec = (seg.firstFramePtsUs >= 0 && seg.lastFramePtsUs > seg.firstFramePtsUs)
@@ -4287,8 +4369,8 @@ public class HardwareEventRecorderGpu {
                         logger.warn("Geo sidecar submit failed: " + e.getMessage());
                     }
                 } else {
-                    logger.error("Failed to rename temp file — deleting orphan");
-                    tempFile.delete();
+                    // 0.1.43.51: Das Video ist fertig, nur der Name fehlt. Nie löschen, die Rettung holt es nach.
+                    logger.error("Failed to rename temp file — kept for recovery");
                 }
             } else if (recordingBroken) {
                 // Quarantine: keep evidence under a sidecar extension so the
@@ -4296,8 +4378,7 @@ public class HardwareEventRecorderGpu {
                 // operator can still find it on disk for diagnostics.
                 File broken = new File(outputPath + ".broken");
                 if (!tempFile.renameTo(broken)) {
-                    logger.warn("Quarantine rename failed; deleting broken tmp: " + tempFile.getName());
-                    tempFile.delete();
+                    logger.warn("Quarantine rename failed; tmp kept for recovery: " + tempFile.getName());
                 } else {
                     logger.warn("Quarantined broken recording (stopOk=" + stopOk
                             + ", writerAborted=" + seg.aborted
@@ -4308,6 +4389,7 @@ public class HardwareEventRecorderGpu {
                 logger.warn("Deleting empty/corrupt temp file: " + tempFile.getName() +
                         " (frames=" + seg.recordedFrames + ", size=" + tempFile.length() + ")");
                 tempFile.delete();
+                protokollErledigt = true;
             }
 
             // Every FAILURE branch above unlinks (or renames to .broken) a
@@ -4324,6 +4406,7 @@ public class HardwareEventRecorderGpu {
                 // StorageManager may not be initialised in every process.
             }
         }
+        protokollEnde(protokoll, protokollErledigt);
     }
 
     /**
@@ -6057,6 +6140,7 @@ public class HardwareEventRecorderGpu {
                             audioTrackIndex = maybeAddAudioTrack(muxer);
                             muxer.start();
                             muxerStarted = true;
+                            protokollStart(muxer, tempFile, format, audioTrackIndex);
                             logger.info("Muxer started (videoTrack=" + trackIndex
                                 + ", audioTrack=" + audioTrackIndex + ")");
                         }
@@ -6414,6 +6498,7 @@ public class HardwareEventRecorderGpu {
             } else {
                 logger.error("Cannot rotate: savedFormat is null (encoder hasn't published format)");
                 try { newMuxer.release(); } catch (Exception ignored) {}
+                protokollEnde(protokollNehmen(newMuxer), true);
                 abortRotationKeepOldSegment(ticket, newTempFile, true);
                 return;
             }
@@ -6423,6 +6508,7 @@ public class HardwareEventRecorderGpu {
             // addTrack/audio wiring threw — otherwise its fd leaks until GC.
             if (newMuxer != null) {
                 try { newMuxer.release(); } catch (Exception ignored) {}
+                protokollEnde(protokollNehmen(newMuxer), true);
             }
             abortRotationKeepOldSegment(ticket, newTempFile, true);
             return;
@@ -6482,6 +6568,7 @@ public class HardwareEventRecorderGpu {
                     + " superseded (ticket gen " + ticket.rotateGeneration
                     + ", live gen " + recordingGeneration + ")");
                 try { newMuxer.release(); } catch (Exception ignored) {}
+                protokollEnde(protokollNehmen(newMuxer), true);
                 if (newTempFile.exists()) newTempFile.delete();
                 // No segmentNumber back-out: the bump only happens below,
                 // after this re-check passes.
@@ -6575,9 +6662,12 @@ public class HardwareEventRecorderGpu {
                 closedStartGeoAgeMs = prevClosedGeoAgeMs;
                 closedStartGeoCapturedAtMs = prevClosedGeoCapturedAtMs;
                 try { newMuxer.release(); } catch (Exception ignored) {}
+                protokollEnde(protokollNehmen(newMuxer), true);
                 abortRotationKeepOldSegment(ticket, newTempFile, true);
                 return;
             }
+
+            protokollStart(newMuxer, newTempFile, savedFormat, newAudioTrackIndex);
 
             // Hot-swap: this.muxer now points at the new muxer. Reset the
             // per-segment counters (captured above) — ptsOriginUs especially,
@@ -6640,6 +6730,7 @@ public class HardwareEventRecorderGpu {
                 closedStartGeoCapturedAtMs = prevClosedGeoCapturedAtMs;
                 try { newMuxer.stop(); } catch (Exception ignored) {}
                 try { newMuxer.release(); } catch (Exception ignored) {}
+                protokollEnde(protokollNehmen(newMuxer), true);
                 abortRotationKeepOldSegment(ticket, newTempFile, true);
                 return;
             }
@@ -6803,6 +6894,8 @@ public class HardwareEventRecorderGpu {
                         android.os.Process.THREAD_PRIORITY_BACKGROUND);
             } catch (Throwable ignored) {}
 
+            final AufnahmeProtokoll protokoll = protokollNehmen(oldMuxer);
+            boolean protokollErledigt = false;
             boolean stopOk = false;
             try {
                 if (oldMuxer != null) {
@@ -6829,6 +6922,7 @@ public class HardwareEventRecorderGpu {
                     File finalFile = new File(oldOutputPath);
                     if (oldTemp.renameTo(finalFile)) {
                         finalisedSegment = finalFile;
+                        protokollErledigt = true;
                         float durationSec = (oldFirstPtsUs >= 0 && oldLastPtsUs > oldFirstPtsUs)
                                 ? (oldLastPtsUs - oldFirstPtsUs) / 1_000_000.0f
                                 : oldRecordedFrames / (float) fps;
@@ -6879,14 +6973,12 @@ public class HardwareEventRecorderGpu {
                                     + e.getMessage());
                         }
                     } else {
-                        logger.error("Failed to rename segment " + oldSegmentNumber + " — deleting orphan");
-                        oldTemp.delete();
+                        logger.error("Failed to rename segment " + oldSegmentNumber + " — kept for recovery");
                     }
                 } else if (segmentBroken) {
                     File broken = new File(oldOutputPath + ".broken");
                     if (!oldTemp.renameTo(broken)) {
-                        logger.warn("Quarantine rename failed; deleting broken tmp: " + oldTemp.getName());
-                        oldTemp.delete();
+                        logger.warn("Quarantine rename failed; tmp kept for recovery: " + oldTemp.getName());
                     } else {
                         logger.warn("Quarantined broken segment " + oldSegmentNumber
                                 + " (stopOk=" + stopOk + ", writerAborted=" + wasAbortedAtRotation
@@ -6895,6 +6987,7 @@ public class HardwareEventRecorderGpu {
                 } else {
                     logger.warn("Deleting empty segment " + oldSegmentNumber + " tmp file");
                     oldTemp.delete();
+                    protokollErledigt = true;
                 }
 
                 // Same reason as closeEventRecording: the failure branches unlink a
@@ -6908,6 +7001,8 @@ public class HardwareEventRecorderGpu {
                     // StorageManager may not be initialised in every process.
                 }
             }
+
+            protokollEnde(protokoll, protokollErledigt);
 
             // Notify the engine after the rename so consumers can read the
             // finalised file. COMMIT-POINT listener + OWNERSHIP FENCE +
@@ -7114,6 +7209,7 @@ public class HardwareEventRecorderGpu {
             } catch (Exception e) {
                 logger.warn("Aborted-muxer release error: " + e.getMessage());
             }
+            final AufnahmeProtokoll protokoll = protokollNehmen(muxer);
             muxer = null;
             muxerStarted = false;
             trackIndex = -1;
@@ -7124,12 +7220,12 @@ public class HardwareEventRecorderGpu {
                     logger.warn("Quarantined writer-aborted segment: "
                         + broken.getName());
                 } else {
-                    logger.warn("Quarantine rename failed; deleting aborted tmp: "
+                    logger.warn("Quarantine rename failed; aborted tmp kept for recovery: "
                         + tempFile.getName());
-                    tempFile.delete();
                 }
             }
             tempFile = null;
+            protokollEnde(protokoll, false);
         }
     }
 
@@ -7293,9 +7389,9 @@ public class HardwareEventRecorderGpu {
 
     /**
      * Clean up orphaned .tmp files that were left behind by crashed recordings,
-     * and reap *.broken quarantine sidecars produced by the close/rotate paths
-     * when a muxer.stop() failed or the disk writer aborted. Files older than
-     * 5 minutes are removed.
+     * older than 5 minutes. 0.1.43.51: never touches video remains
+     * ({@code .mp4.tmp}/{@code .mp4.broken}) — those are rescued or kept within a
+     * bound by {@link AufnahmeRettung} via StorageManager.sweepOrphanTempFiles.
      */
     public static void cleanupOrphanedTmpFiles(File directory) {
         if (!directory.exists() || !directory.isDirectory()) return;
@@ -7326,6 +7422,7 @@ public class HardwareEventRecorderGpu {
         long now = System.currentTimeMillis();
         boolean anyDeleted = false;
         for (File f : orphans) {
+            if (AufnahmeRettung.istVideoRest(f.getName())) continue;
             long age = now - f.lastModified();
             if (age > 5 * 60 * 1000) { // Older than 5 minutes
                 long size = f.length();

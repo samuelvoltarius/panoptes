@@ -961,6 +961,7 @@ public class TelegramBotDaemon {
             case "notifyGesundheit":
             case "notifyBattery12v":
             case "notifyUpdate":
+            case "notifyFremdfahrt":
                 return true;
             default:
                 return false;
@@ -1367,6 +1368,9 @@ public class TelegramBotDaemon {
             case "GUARD_STOP":   return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isGuardStopAlerts();
             case "UPDATE":       return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isUpdateAlerts();
             case "CAMPING":      return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isCampingAlerts();
+            case "STOSS":        return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isStossAlerts();
+            case "TUER":         return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isTuerAlerts();
+            case "SICHERHEIT":   return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isSicherheitAlerts();
             case "PARKING":      return at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isParkingMessages();
             // 0.1.28 P1: Ereignis-Clip gesichert – eigener Schalter, nicht criticalAlerts.
             case "EREIGNIS":     return ereignisTelegramAn();
@@ -1414,6 +1418,8 @@ public class TelegramBotDaemon {
             case "CRITICAL":
             case "BATTERY":
             case "GUARD_STOP":
+            case "STOSS":        // 0.1.43.51: Parkstoß, aufgesperrt, offen gelassen, Fremdfahrt
+            case "SICHERHEIT":
             case "EREIGNIS":   // 0.1.28: Stoß/Vollbremsung ist ein Alarm, wie bisher über CRITICAL
                 return true;
             default:
@@ -1713,7 +1719,9 @@ public class TelegramBotDaemon {
                     // PHOTO (with rich caption) when the path is available; fall
                     // back to text-only if the photo upload fails or there's no
                     // hero — never silently drop.
-                    if (!motionTextEnabled) {
+                    // 0.1.43.51: ein Parkstoß hat seinen eigenen Schalter und gilt als Alarm (auch in der Ruhezeit).
+                    boolean mitStoss = !cmd.optString("stoss", "").isEmpty();
+                    if (mitStoss ? !isCategoryEnabled("STOSS") : !motionTextEnabled) {
                         log("notifyMotionFinalized skipped - motion text alerts disabled");
                         response.put("status", "skipped");
                         response.put("message", "Motion text alerts disabled");
@@ -1721,7 +1729,8 @@ public class TelegramBotDaemon {
                     }
                     // No per-tier re-gate — see notifyMotion above (engine's
                     // emit-time OR-decision is authoritative).
-                    if (!passesQuiet("MOTION", "CRITICAL".equalsIgnoreCase(cmd.optString("severity", "")))) {
+                    if (!passesQuiet(mitStoss ? "STOSS" : "MOTION",
+                            "CRITICAL".equalsIgnoreCase(cmd.optString("severity", "")))) {
                         putQuietSkip(response, "notifyMotionFinalized");
                         break;
                     }
@@ -1927,6 +1936,24 @@ public class TelegramBotDaemon {
                                     {tr("kopplung.knopf_erlauben"), at.greenchili.surfmate.telegram.AnmeldungsKnopf.daten(aRef, true)},
                                     {tr("kopplung.knopf_ablehnen"), at.greenchili.surfmate.telegram.AnmeldungsKnopf.daten(aRef, false)}}});
                     response.put("status", aOk ? "ok" : "error");
+                    break;
+                }
+
+                case "notifyFremdfahrt": {
+                    // 0.1.43.51: Auto fährt, kein bekanntes Handy dabei – Meldung ohne Ort mit [Das bin ich]
+                    if (!isCategoryEnabled("SICHERHEIT")) {
+                        response.put("status", "skipped");
+                        break;
+                    }
+                    if (ownerChatId <= 0) {
+                        response.put("status", "error");
+                        response.put("message", "Owner not set");
+                        break;
+                    }
+                    boolean ffOk = sendMessageWithButtons(ownerChatId,
+                            "🚨 *" + mdEscape(cmd.optString("titel", "")) + "*\n" + mdEscape(cmd.optString("text", "")),
+                            new String[][][]{{{tr("fremdfahrt.knopf"), FREMDFAHRT_ICH}}});
+                    response.put("status", ffOk ? "ok" : "error");
                     break;
                 }
 
@@ -2871,6 +2898,10 @@ public class TelegramBotDaemon {
                 handleAnmeldungsKnopf(callbackQuery, callbackId, data, userId);
                 return;
             }
+            if (data.equals(FREMDFAHRT_ICH)) {
+                handleFremdfahrtKnopf(callbackQuery, callbackId, userId);
+                return;
+            }
             if (data.startsWith(at.greenchili.surfmate.daemon.telegram.UpdateCommandHandler.PREFIX)) {
                 handleUpdateKnopf(callbackQuery, callbackId, data, userId);
                 return;
@@ -2930,6 +2961,25 @@ public class TelegramBotDaemon {
         }
     }
     
+    /** 0.1.43.51 Knopf „Das bin ich“ unter der Fremdfahrt-Meldung. */
+    static final String FREMDFAHRT_ICH = "ff:ich";
+
+    /** „Das bin ich“: nur Absender UND Chat des Besitzers; danach eine Zeit lang keine Fremdfahrt-Meldung. */
+    private static void handleFremdfahrtKnopf(JSONObject callbackQuery, String callbackId, long userId) {
+        JSONObject msg = callbackQuery.optJSONObject("message");
+        JSONObject chat = msg == null ? null : msg.optJSONObject("chat");
+        long chatId = chat == null ? 0 : chat.optLong("id", 0);
+        if (!at.greenchili.surfmate.telegram.KopplungsKnopf.berechtigt(userId, chatId, ownerChatId)) {
+            answerCallbackQuery(callbackId, tr("callback.not_authorized"));
+            return;
+        }
+        boolean ok = at.greenchili.surfmate.surveillance.WarnungenKonfig.ruheSetzen(
+                System.currentTimeMillis() + at.greenchili.surfmate.surveillance.Fremdfahrt.RUHE_MS);
+        log("Fremdfahrt: vom Besitzer bestätigt, gespeichert=" + ok);
+        answerCallbackQuery(callbackId, tr(ok ? "fremdfahrt.danke" : "fremdfahrt.fehler"));
+        if (ok) editMessageRemoveButtons(chatId, msg.optLong("message_id", 0), msg.optString("text", ""));
+    }
+
     /**
      * 0.1.38.2 Update-Knöpfe ({@code up:…}): nur Absender UND Chat des gekoppelten Besitzers. Ja/Nein verlieren danach
      * ihre Knöpfe, damit ein zweiter Tipp nichts doppelt startet. Das Installieren selbst prüft der Kern.
@@ -3739,6 +3789,8 @@ public class TelegramBotDaemon {
         int totalActors  = personCount + vehicleCount + bikeCount + animalCount;
 
         StringBuilder msg = new StringBuilder();
+        String stoss = cmd.optString("stoss", "");
+        if (!stoss.isEmpty()) msg.append("💥 *").append(mdEscape(stoss)).append("*\n");
 
         // ---- Title line: "<icon> *<TIER> · <Class> at <camera>*" ----
         boolean haveActorInfo = totalActors > 0;

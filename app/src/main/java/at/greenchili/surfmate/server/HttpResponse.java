@@ -391,23 +391,25 @@ public class HttpResponse {
     }
 
     public static void sendVideo(OutputStream out, java.io.File file) throws Exception {
-        sendVideoInternal(out, file, null);
+        sendVideoInternal(out, file, null, null);
     }
 
-    public static void sendVideo(OutputStream out, java.io.File file, String etag) throws Exception {
-        sendVideoInternal(out, file, etag);
+    static void sendVideo(OutputStream out, java.io.File file, String etag, SchnellStartAnsicht ansicht) throws Exception {
+        sendVideoInternal(out, file, etag, ansicht);
     }
 
-    private static void sendVideoInternal(OutputStream out, java.io.File file, String etag) throws Exception {
+    private static void sendVideoInternal(OutputStream out, java.io.File file, String etag,
+                                          SchnellStartAnsicht ansicht) throws Exception {
         if (!file.exists()) {
             sendError(out, 404, "File not found");
             return;
         }
+        long laenge = ansicht != null ? ansicht.laenge : file.length();
 
         StringBuilder headers = new StringBuilder();
         headers.append("HTTP/1.1 200 OK\r\n")
                .append("Content-Type: video/mp4\r\n")
-               .append("Content-Length: ").append(file.length()).append("\r\n")
+               .append("Content-Length: ").append(laenge).append("\r\n")
                .append("Accept-Ranges: bytes\r\n");
         if (etag != null) {
             headers.append("Cache-Control: ").append(VIDEO_CACHE_CONTROL).append("\r\n")
@@ -418,32 +420,47 @@ public class HttpResponse {
         headers.append("Connection: close\r\n\r\n");
         out.write(headers.toString().getBytes());
 
-        // Stream file in chunks
-        try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
-            byte[] buffer = new byte[16384];
-            int count;
-            while ((count = fis.read(buffer)) != -1) {
-                out.write(buffer, 0, count);
-            }
-        }
+        videoSchreiben(out, file, 0, laenge - 1, ansicht);
         out.flush();
     }
 
+    /** Bytes {@code ab..bis} der Datei, mit Ansicht so, als stünde das Inhaltsverzeichnis vorne. */
+    private static void videoSchreiben(OutputStream out, java.io.File file, long ab, long bis,
+                                       SchnellStartAnsicht ansicht) throws java.io.IOException {
+        try (java.io.RandomAccessFile raf = new java.io.RandomAccessFile(file, "r")) {
+            if (ansicht != null) {
+                ansicht.schreiben(raf, out, ab, bis);
+                return;
+            }
+            raf.seek(ab);
+            byte[] buffer = new byte[16384];
+            long remaining = bis - ab + 1;
+            while (remaining > 0) {
+                int read = raf.read(buffer, 0, (int) Math.min(buffer.length, remaining));
+                if (read <= 0) break;
+                out.write(buffer, 0, read);
+                remaining -= read;
+            }
+        }
+    }
+
     public static void sendVideoRange(OutputStream out, java.io.File file, long start, long end) throws Exception {
-        sendVideoRangeInternal(out, file, start, end, null);
+        sendVideoRangeInternal(out, file, start, end, null, null);
     }
 
-    public static void sendVideoRange(OutputStream out, java.io.File file, long start, long end, String etag) throws Exception {
-        sendVideoRangeInternal(out, file, start, end, etag);
+    static void sendVideoRange(OutputStream out, java.io.File file, long start, long end, String etag,
+                               SchnellStartAnsicht ansicht) throws Exception {
+        sendVideoRangeInternal(out, file, start, end, etag, ansicht);
     }
 
-    private static void sendVideoRangeInternal(OutputStream out, java.io.File file, long start, long end, String etag) throws Exception {
+    private static void sendVideoRangeInternal(OutputStream out, java.io.File file, long start, long end, String etag,
+                                               SchnellStartAnsicht ansicht) throws Exception {
         if (!file.exists()) {
             sendError(out, 404, "File not found");
             return;
         }
 
-        long fileLength = file.length();
+        long fileLength = ansicht != null ? ansicht.laenge : file.length();
         if (start < 0 || start >= fileLength) {
             sendRangeNotSatisfiable(out, fileLength, "Range Not Satisfiable");
             return;
@@ -472,18 +489,7 @@ public class HttpResponse {
         headers.append("Connection: close\r\n\r\n");
         out.write(headers.toString().getBytes());
 
-        try (java.io.RandomAccessFile raf = new java.io.RandomAccessFile(file, "r")) {
-            raf.seek(start);
-            byte[] buffer = new byte[16384];
-            long remaining = contentLength;
-            while (remaining > 0) {
-                int toRead = (int) Math.min(buffer.length, remaining);
-                int read = raf.read(buffer, 0, toRead);
-                if (read <= 0) break;
-                out.write(buffer, 0, read);
-                remaining -= read;
-            }
-        }
+        videoSchreiben(out, file, start, end, ansicht);
         out.flush();
     }
 

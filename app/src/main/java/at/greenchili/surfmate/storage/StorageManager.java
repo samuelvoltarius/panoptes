@@ -295,6 +295,12 @@ public class StorageManager {
     // pulls the live filesystem total minus a safety reserve.
     private static final long MAX_LIMIT_MB_FALLBACK = 100000;  // 100GB
 
+    /**
+     * 0.1.43.51: Ist die Karte beim Laden noch nicht da, ist ihre Größe unbekannt. Die eingestellte Grenze bleibt
+     * dann stehen. Früher wurde sie auf 100 GB gekürzt und, sobald die Karte kam, alles darüber gelöscht.
+     */
+    private static final long GROESSE_UNBEKANNT_MB = 16L * 1024 * 1024;
+
     // NOTE (2026-06, per-category share removed): there used to be a
     // PER_CATEGORY_SHARE = 0.40 here that capped EACH category's slider max at
     // 40% of the volume so the four categories sharing one FS couldn't overcommit
@@ -868,6 +874,59 @@ public class StorageManager {
         return StorageType.INTERNAL;
     }
 
+    /** Eingehängte Datenträger, die beim Einschalten kein Schreiben annahmen ({@link Schreibprobe}). */
+    private final Set<StorageType> schreibVerweigert = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final AtomicBoolean schreibprobeLaeuft = new AtomicBoolean(false);
+    private volatile long schreibprobeZuletzt;
+
+    /** Eigener Faden: Die Probe darf weder das Einhängen noch den Zündungswechsel aufhalten. */
+    private void schreibprobeStarten(long wartenMs) {
+        if (!schreibprobeLaeuft.compareAndSet(false, true)) return;
+        try {
+            Thread t = new Thread(() -> {
+                try {
+                    Thread.sleep(wartenMs);
+                    Set<StorageType> typen = new HashSet<>(java.util.Arrays.asList(
+                            recordingsStorageType, surveillanceStorageType));
+                    schreibVerweigert.retainAll(typen);
+                    for (StorageType typ : typen) schreibprobe(typ);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                } catch (Throwable e) {
+                    logWarn("Schreibprobe: " + e.getMessage());
+                } finally {
+                    schreibprobeZuletzt = android.os.SystemClock.elapsedRealtime();
+                    schreibprobeLaeuft.set(false);
+                }
+            }, "SchreibprobeLauf");
+            t.setDaemon(true);
+            t.start();
+        } catch (Throwable t) {
+            schreibprobeLaeuft.set(false);
+        }
+    }
+
+    private void schreibprobe(StorageType typ) throws InterruptedException {
+        boolean da = typ == StorageType.SD_CARD ? sdCardAvailable : typ == StorageType.USB && usbAvailable;
+        File ordner = typ == StorageType.SD_CARD ? sdCardRecordingsDir : usbRecordingsDir;
+        if (!da || ordner == null) return;   // fehlt ganz: dafür gibt es den Rückfall schon
+        Schreibprobe.Ergebnis erste = Schreibprobe.pruefen(ordner), zweite = erste;
+        if (erste != Schreibprobe.Ergebnis.GEHT) {
+            Thread.sleep(8_000L);            // kurz nach dem Einhängen zickt manche Karte noch
+            zweite = Schreibprobe.pruefen(ordner);
+        }
+        boolean bisher = schreibVerweigert.contains(typ);
+        boolean neu = Schreibprobe.verweigert(bisher, erste, zweite, freeBytesForType(typ));
+        if (neu == bisher) {
+            if (zweite == Schreibprobe.Ergebnis.KEINE_ANTWORT) logWarn("Schreibprobe " + typ + ": keine Antwort, bleibt wie es ist");
+            return;
+        }
+        if (neu) schreibVerweigert.add(typ); else schreibVerweigert.remove(typ);
+        if (neu) logWarn("Schreibprobe: " + typ + " ist eingehängt, nimmt aber nichts an – Aufnahmen vorerst intern");
+        else logInfo("Schreibprobe: " + typ + " nimmt wieder Daten an");
+        updateActiveDirectories();
+    }
+
     /**
      * Coerce a configured storage type to {@code INTERNAL} when the
      * underlying volume isn't currently present. Per project spec, when the
@@ -881,6 +940,7 @@ public class StorageManager {
      * will return the user's original choice.
      */
     private StorageType normalizeStorageType(StorageType configured) {
+        if (schreibVerweigert.contains(configured)) return StorageType.INTERNAL;
         if (configured == StorageType.SD_CARD && !sdCardAvailable) return StorageType.INTERNAL;
         if (configured == StorageType.USB     && !usbAvailable)    return StorageType.INTERNAL;
         return configured;
@@ -1015,6 +1075,16 @@ public class StorageManager {
                 || candidatePath.equals(protectedPath + ".tmp");
     }
 
+    /** Aufgehobene Video-Reste je Aufnahmeart (Stand letztes Aufräumen); zählen zur Speichergrenze. */
+    private final java.util.Map<String, Long> videoResteBytes =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Wirklich knapp: der benutzte Datenträger ist lesbar und fast voll. Eine fehlende Karte (0) zählt nicht. */
+    private boolean platzWirklichKnapp(String category) {
+        long f = freeBytesForType(activeTypeForCategory(category));
+        return f > 0 && f < IDLE_LOW_DISK_FLOOR_BYTES;
+    }
+
     /**
      * Delete orphan {@code .mp4.tmp} and {@code .broken} files left behind by
      * abnormal daemon exits (SIGKILL, OOM, ACC-cycle kill mid-recording).
@@ -1031,6 +1101,12 @@ public class StorageManager {
      *
      * <p>Sweeps surveillance, proximity, and recordings dirs (current + legacy
      * locations).
+     *
+     * <p>0.1.43.51: video remains ({@code .mp4.tmp}/{@code .broken}) are no longer
+     * deleted by age. {@link at.greenchili.surfmate.surveillance.AufnahmeRettung}
+     * rebuilds what it can; the rest is kept within a bound that counts toward the
+     * category limit. A process that cannot see the recording journals (the app
+     * itself) leaves them alone.
      */
     private void sweepOrphanTempFiles() {
         final long graceMs = 10 * 60 * 1000L;
@@ -1038,8 +1114,11 @@ public class StorageManager {
         int deleted = 0;
         long bytesFreed = 0;
 
+        final boolean videoZustaendig =
+                at.greenchili.surfmate.surveillance.AufnahmeRettung.zustaendig();
         java.util.HashSet<String> seenPaths = new java.util.HashSet<>();
         for (String category : new String[]{"recordings", "surveillance", "proximity", "trips"}) {
+            final List<File> videoReste = new ArrayList<>();
             String[] partials = partialExtensionsForCategory(category);
             if (partials.length == 0) continue;
             // Take this category's lock for its iteration only — releases
@@ -1086,6 +1165,10 @@ public class StorageManager {
                         if (isProtectedTripFile(f)) {
                             continue;
                         }
+                        if (at.greenchili.surfmate.surveillance.AufnahmeRettung.istVideoRest(f.getName())) {
+                            videoReste.add(f);
+                            continue;
+                        }
                         if (f.lastModified() > cutoff) continue;  // grace window
                         long size = f.length();
                         boolean ok = f.delete();
@@ -1098,7 +1181,26 @@ public class StorageManager {
                         }
                     }
                 }
+                if (videoZustaendig && !"trips".equals(category)) {
+                    List<File> weg = at.greenchili.surfmate.surveillance.AufnahmeRettung.pruefen(
+                            videoReste, scopedLimitBytesForCategory(category), platzWirklichKnapp(category));
+                    for (File f : weg) {
+                        long size = f.length();
+                        if (f.delete() || deleteFileViaShell(f)) {
+                            deleted++;
+                            bytesFreed += size;
+                            logInfo("Nicht rettbarer Aufnahme-Rest gelöscht: " + f.getName()
+                                    + " (" + (size / 1024) + " KB)");
+                        }
+                    }
+                    long bleibt = 0;
+                    for (File f : videoReste) bleibt += f.length();   // gelöscht/umbenannt = 0
+                    videoResteBytes.put(category, bleibt);
+                }
             }
+        }
+        if (videoZustaendig) {
+            at.greenchili.surfmate.surveillance.AufnahmeRettung.anstossen("Aufräumen", 0L);
         }
         if (deleted > 0) {
             // These partials (.mp4.tmp/.broken/.json.tmp) ARE counted by the
@@ -1261,6 +1363,8 @@ public class StorageManager {
             if (usbCameOnline) what.append(what.length() > 0 ? ", " : "").append("USB came online");
             if (usbMoved) what.append(what.length() > 0 ? ", " : "").append("USB path changed");
             notifyRecordingsIndexOfStorageChange(reason + ": " + what);
+            // 0.1.43.51: Karte wieder da – unterbrochene Aufnahmen darauf fertigstellen.
+            at.greenchili.surfmate.surveillance.AufnahmeRettung.anstossen("Datenträger da", 20_000L);
             // Post-mount recording migration (mount-direction symmetry with
             // the watchdog FAILURE branch and setRecordingsStorageType, both
             // of which already force-stop a live session to move it). If the
@@ -3398,6 +3502,10 @@ public class StorageManager {
     private ResolvedDir resolveActive(StorageType type,
                                       File internalDir, File sdDir, File usbDir,
                                       String label) {
+        if (schreibVerweigert.contains(type)) {
+            logWarn(type + " nimmt kein Schreiben an (" + label + "), interner Speicher");
+            return new ResolvedDir(internalDir, StorageType.INTERNAL);
+        }
         if (type == StorageType.SD_CARD) {
             if (sdCardAvailable && sdDir != null) {
                 return new ResolvedDir(sdDir, StorageType.SD_CARD);
@@ -3580,6 +3688,8 @@ public class StorageManager {
             // Already internal — nothing to fall back to. Don't touch the flag:
             // an internal-configured user is never "fell back from external."
             if (istInternBasis(targetPath)) return targetDir;
+            File statt = stattVerweigert(targetPath, internalRecordingsDir, reserveBytes);
+            if (statt != null) return statt;
 
             // Measure free space on the target volume. A throw here means the
             // volume is unmounted/half-mounted (the GONE case) — not our job;
@@ -3676,6 +3786,17 @@ public class StorageManager {
         }
     }
 
+    /** Interner Ordner, wenn das Ziel auf einem Datenträger liegt, der nichts annimmt; sonst {@code null}. */
+    private File stattVerweigert(String ziel, File intern, long reserveBytes) {
+        if (schreibVerweigert.isEmpty() || intern == null) return null;
+        String sd = sdCardPath, usb = usbPath;
+        boolean betroffen = schreibVerweigert.contains(StorageType.SD_CARD) && sd != null && ziel.startsWith(sd + "/")
+                || schreibVerweigert.contains(StorageType.USB) && usb != null && ziel.startsWith(usb + "/");
+        if (!betroffen || getInternalFreeSpace() < reserveBytes) return null;
+        if (!intern.exists()) intern.mkdirs();
+        return intern;
+    }
+
     /**
      * SURVEILLANCE-bucket analogue of {@link #resolveTargetWithEnospcFallback}:
      * when the configured external surveillance volume is mounted-but-FULL,
@@ -3707,6 +3828,8 @@ public class StorageManager {
         try {
             String targetPath = targetDir.getAbsolutePath();
             if (istInternBasis(targetPath)) return targetDir;
+            File statt = stattVerweigert(targetPath, internalSurveillanceDir, reserveBytes);
+            if (statt != null) return statt;
 
             long targetFree;
             try {
@@ -4771,6 +4894,22 @@ public class StorageManager {
      * to internal under a label that says "SD card".
      */
     private boolean ensureExternalAvailable(StorageType type, String label) {
+        if (!externalEingehaengt(type, label)) return false;
+        // Nur beim Wechsel prüfen: Die Oberfläche schickt die Auswahl bei jedem Speichern der Grenze mit.
+        StorageType bisher = "trips".equals(label) ? tripsStorageType
+                : "surveillance".equals(label) ? surveillanceStorageType : recordingsStorageType;
+        if (type == StorageType.INTERNAL || type == bisher) return true;
+        File ordner = type == StorageType.SD_CARD ? sdCardRecordingsDir : usbRecordingsDir;
+        if (ordner != null && Schreibprobe.verweigert(false, Schreibprobe.pruefen(ordner),
+                Schreibprobe.pruefen(ordner), freeBytesForType(type))) {
+            logWarn("Cannot set " + label + " to " + type + " - volume refuses writes");
+            return false;
+        }
+        schreibVerweigert.remove(type);
+        return true;
+    }
+
+    private boolean externalEingehaengt(StorageType type, String label) {
         if (type == StorageType.SD_CARD) {
             if (sdCardAvailable) return true;
             logInfo("SD card not available, attempting to mount for " + label + "...");
@@ -4927,6 +5066,7 @@ public class StorageManager {
                 logInfo("ACC ON: USB-Einhängen läuft bereits (Watchdog) – kein zweiter sm mount, Watchdog bringt es zu Ende");
                 updateActiveDirectories();
                 notifyRecordingsIndexOfStorageChange("ACC-ON remount (läuft schon)");
+                schreibprobeStarten(20_000L);
                 return ok;
             }
             logInfo("ACC ON: force-remounting USB drive (bridged reader may have dropped across wake)...");
@@ -4949,6 +5089,8 @@ public class StorageManager {
         // fall-back-to-internal path, then poke the index.
         updateActiveDirectories();
         notifyRecordingsIndexOfStorageChange("ACC-ON remount");
+        // 0.1.43.51: eingehängt heißt nicht beschreibbar.
+        schreibprobeStarten(2_000L);
         return ok;
     }
     
@@ -5317,7 +5459,7 @@ public class StorageManager {
      * Shrink-or-hold only (see {@link #reclampTargetMb}): when the persisted limit exceeds
      * the mounted card's ceiling (a larger card was swapped for a smaller one, or an
      * oversized value was persisted while the card was absent — loadConfig/the setters
-     * clamp through loadTimeCeilingMb, which returns the 100GB sentinel for an unmounted
+     * clamp through loadTimeCeilingMb, which does not shrink for an unmounted
      * external), this shrinks it to the real ceiling so the slider max and the enforced
      * limit match the actual capacity and the card can't fill to physical-full. A limit at
      * or below the card ceiling (the user's deliberate choice) is left untouched — reclamp
@@ -5454,15 +5596,20 @@ public class StorageManager {
      * {@link #MIN_LIMIT_MB}. No per-category division — one category may be
      * configured up to (nearly) the whole disk.
      */
-    private long volumeCeilingMb(long totalBytes) {
+    private static long volumeCeilingMb(long totalBytes) {
         long usableMb = (totalBytes / 1024L / 1024L) - VOLUME_HEADROOM_MB;
         return usableMb <= MIN_LIMIT_MB ? MIN_LIMIT_MB : usableMb;
+    }
+
+    /** Rein: Obergrenze aus der gelesenen Größe; nicht lesbar (0) oder nicht da = nichts kürzen. */
+    static long grenzeOhneKuerzenMb(long totalBytes) {
+        return totalBytes > 0 ? volumeCeilingMb(totalBytes) : GROESSE_UNBEKANNT_MB;
     }
 
     /**
      * Load-time clamp ceiling (MB) for a configured storage type. Same as
      * {@link #getEffectiveMaxLimitMb} EXCEPT that an UNMOUNTED external volume yields
-     * the absolute {@link #MAX_LIMIT_MB_FALLBACK} sentinel rather than internal's
+     * {@link #GROESSE_UNBEKANNT_MB} (keep the limit) rather than internal's
      * ceiling — so a persisted external limit isn't silently shrunk to internal size
      * just because the card happens to be absent at boot (there is no upward
      * re-clamp on remount). When the external IS mounted we use the real ceiling, so
@@ -5473,10 +5620,9 @@ public class StorageManager {
      * {@link #effectiveReapLimitBytes} regardless of this persisted number.
      */
     private long loadTimeCeilingMb(StorageType type) {
-        if (type == StorageType.INTERNAL) return getEffectiveMaxLimitMb(StorageType.INTERNAL);
         boolean mounted = (type == StorageType.SD_CARD) ? sdCardAvailable
-                        : (type == StorageType.USB) ? usbAvailable : false;
-        return mounted ? getEffectiveMaxLimitMb(type) : MAX_LIMIT_MB_FALLBACK;
+                        : (type == StorageType.USB) ? usbAvailable : true;
+        return grenzeOhneKuerzenMb(mounted ? liveVolumeTotalBytes(type) : 0);
     }
 
     /**
@@ -5501,7 +5647,7 @@ public class StorageManager {
         if (type == StorageType.INTERNAL) return getEffectiveMaxLimitMb(StorageType.INTERNAL);
         boolean mounted = (type == StorageType.SD_CARD) ? sdCardAvailable
                         : (type == StorageType.USB) ? usbAvailable : false;
-        if (!mounted) return MAX_LIMIT_MB_FALLBACK; // unmounted: preserve persisted limit (no shrink)
+        if (!mounted) return currentLimitMb; // unmounted: preserve persisted limit (no shrink)
         long liveTotal = liveVolumeTotalBytes(type);
         if (liveTotal <= 0) return currentLimitMb; // mounted but transient StatFs 0: don't shrink
         // Reuse the read that just passed the guard — do NOT call getEffectiveMaxLimitMb(type),
@@ -5557,6 +5703,9 @@ public class StorageManager {
      * volume that can hold it.
      */
     private long effectiveReapLimitMb(StorageType activeType, long configuredMb) {
+        if (activeType == StorageType.INTERNAL && getInternalTotalSpace() <= 0) {
+            return Math.max(MIN_LIMIT_MB, configuredMb);   // Größe gerade nicht lesbar: nicht kürzen
+        }
         long ceiling = getEffectiveMaxLimitMb(activeType);
         return Math.max(MIN_LIMIT_MB, Math.min(configuredMb, ceiling));
     }
@@ -8015,8 +8164,8 @@ public class StorageManager {
         } else if (activeType != StorageType.INTERNAL) {
             // Active EXTERNAL volume (SD/USB), active == configured (no fallback).
             // A limit persisted while the card was absent — or carried over from a
-            // larger card before a swap — can be up to the 100 GB MAX_LIMIT_MB_FALLBACK
-            // sentinel (loadConfig + the set*LimitMb setters both clamp through
+            // larger card before a swap — can exceed this card (up to GROESSE_UNBEKANNT_MB
+            // while unmounted; loadConfig + the set*LimitMb setters both clamp through
             // loadTimeCeilingMb, which returns that sentinel for an unmounted external).
             // reclampLimitsToMountedCeilings() only re-clamps on SOME remount paths,
             // so an oversized value can survive on a now-mounted small card. Without a
@@ -8132,6 +8281,10 @@ public class StorageManager {
                 }
             }
         }
+
+        // 0.1.43.51: aufgehobene Video-Reste belegen Platz aus derselben Grenze (gedeckelt auf 5 %).
+        Long reste = videoResteBytes.get(category);
+        if (reste != null) currentSize += Math.min(reste, Math.max(0, limitBytes / 20));
 
         if (currentSize <= targetSize) {
             return true;  // Already within limit
@@ -8934,7 +9087,7 @@ public class StorageManager {
         // API 30+ MediaProvider indexes the file from the broadcast itself)
         if (sdkInt < 30 && !runBoundedScanCommand(starter, new String[]{
                 "content", "insert",
-                "--uri", "content://media/external/video/media",
+                "--uri", Schreibprobe.medienVerzeichnis(path, sdkInt),
                 "--bind", "_data:s:" + path
             }, MEDIA_SCAN_EXEC_TIMEOUT_MS, "content-insert(" + file.getName() + ")")) {
             return false;
@@ -9103,6 +9256,11 @@ public class StorageManager {
                 if (!probeWired.get()) {
                     logDebug("Periodic cleanup tick skipped — encoder probe not wired yet");
                     return;
+                }
+                // Nur solange ein Datenträger das Schreiben verweigert: alle 5 Minuten nachsehen, ob er wieder will.
+                if (!schreibVerweigert.isEmpty()
+                        && android.os.SystemClock.elapsedRealtime() - schreibprobeZuletzt > 5 * 60_000L) {
+                    schreibprobeStarten(0L);
                 }
                 // Self-clear a stale ENOSPC fallback. recordingsEnospcFallbackActive
                 // latches true when a mounted-but-full external volume redirects a

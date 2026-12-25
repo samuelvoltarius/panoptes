@@ -949,6 +949,30 @@ public class ParkingControllerLifecycleTest {
         assertFalse("a flat SoC is not reported", body.contains("SoC"));
     }
 
+    /** 0.1.43.51: Die Anzeige steigt beim Ruhen um 2 %, ohne dass geladen wurde. */
+    @Test
+    public void anstiegOhneLadungHeisstNichtGeladen() throws Exception {
+        startEnabled();
+        env.soc = 40; env.remainKwh = 30.0;
+        ParkingHooks.onAccOff(1);
+        await(() -> controller.currentSession() != null, 3000);
+        ParkingSession s = controller.currentSession();
+        env.now += 90 * 60_000L;
+        env.soc = 42; env.remainKwh = 31.2;
+        JSONObject live = controller.liveEnergyJson(s);
+        assertFalse(live.getBoolean("charged"));
+        env.charging = true;
+        assertTrue("mit Lade-Beleg", controller.liveEnergyJson(s).getBoolean("charged"));
+        env.charging = false;
+        controller.handleReturnSignal(ParkingSession.END_UNLOCK);
+        ParkingSession zu = controller.store().getSession(s.sessionId);
+        assertFalse(zu.chargedWhileParked);
+        String body = env.published.get(env.published.size() - 1).body;
+        assertTrue(body, body.contains("+2.0% SoC"));
+        assertFalse(body, body.contains("charged"));
+        assertFalse(body, body.contains("used"));
+    }
+
     @Test
     public void liveEnergyUsesBmsKwhWhilePlugged() throws Exception {
         startEnabled();

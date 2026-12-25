@@ -98,7 +98,7 @@ public final class ParkingSession {
     public double endSocPercent = Double.NaN;
     public double startRemainKwh = Double.NaN;
     public double endRemainKwh = Double.NaN;
-    /** The pack ended fuller than it started: the car charged while parked. */
+    /** The pack ended fuller than it started AND the car charged in that time (0.1.43.51). */
     public boolean chargedWhileParked;
     /** SoC-derived estimate |ΔSoC| × nominal × SOH, kWh, frozen at close; NaN unknown. */
     public double energyEstKwh = Double.NaN;
@@ -110,6 +110,8 @@ public final class ParkingSession {
     public static final double MIN_ENERGY_KWH = 0.05;
     /** Below this a SoC-only delta is the integer gauge's quantization, not a change. */
     public static final double MIN_SOC_DELTA_PERCENT = 0.5;
+    /** Ab so viel Anstieg war es sicher eine Ladung, auch wenn das Auto sie verschlafen hat. */
+    public static final double SICHER_GELADEN_PROZENT = 10;
 
     public boolean isOpen() { return endedMs <= 0; }
 
@@ -161,6 +163,12 @@ public final class ParkingSession {
         if (hasKwhBookends()) return Math.abs(endRemainKwh - startRemainKwh) >= MIN_ENERGY_KWH;
         double soc = socDeltaPercent();
         return !Double.isNaN(soc) && Math.abs(soc) >= MIN_SOC_DELTA_PERCENT;
+    }
+
+    /** Akku am Ende messbar voller. Eine ruhende Batterie kann das auch ohne Laden anzeigen. */
+    public boolean akkuGestiegen() {
+        if (hasKwhBookends()) return endRemainKwh - startRemainKwh >= MIN_ENERGY_KWH;
+        return socDeltaPercent() >= MIN_SOC_DELTA_PERCENT;
     }
 
     public boolean hasFix() { return !Double.isNaN(lat) && !Double.isNaN(lng); }

@@ -500,6 +500,11 @@ public class OemDashcamApiHandler {
         String surv = at.greenchili.surfmate.config.UnifiedConfigManager.getOemSurveillanceMode();
 
         boolean accOn = at.greenchili.surfmate.monitor.AccMonitor.isAccOn();
+        // „Nur Wächter“ (0.1.43.51): beim Fahren keine Aufnahme. Beim Parken bleibt alles, wie es ist.
+        if (accOn) {
+            rec = at.greenchili.surfmate.recording.NurWaechter.oemFahrt(rec, surv,
+                    at.greenchili.surfmate.recording.NurWaechter.an(false));
+        }
 
         // Surveillance-axis suppression: the user's safe-zone / schedule /
         // master-surveillance toggles already gate pano sentry; the OEM

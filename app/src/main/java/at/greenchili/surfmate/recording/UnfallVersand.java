@@ -17,14 +17,14 @@ public final class UnfallVersand {
 
     private UnfallVersand() {}
 
-    /** Gleich beim Erkennen: kurze Meldung mit Art, Zeit, Ort und Tempo, „Video folgt“. */
-    public static void vorab(String grund, long ereignisMs, double kmh) {
+    /** Gleich beim Erkennen: kurze Meldung mit Art, Zeit, Ort und Tempo, „Video folgt“ (bzw. ohne Video bei „Nur Wächter“). */
+    public static void vorab(String grund, long ereignisMs, double kmh, boolean videoFolgt) {
         try {
             if (!UnfallTelegram.an()) return;
             at.greenchili.surfmate.geo.GeoSnapshot geo = at.greenchili.surfmate.geo.GeoSnapshot.capture(0L);
             double lat = geo != null && geo.hasFix() ? geo.lat : Double.NaN;
             double lng = geo != null && geo.hasFix() ? geo.lng : Double.NaN;
-            String text = UnfallTelegram.vorabText(grund, ereignisMs, lat, lng, kmh);
+            String text = UnfallTelegram.vorabText(grund, ereignisMs, lat, lng, kmh, videoFolgt);
             at.greenchili.surfmate.telegram.TelegramNotifier.sendUnfallText(text, ereignisMs);
             logger.info("Unfall-Meldung an Telegram übergeben (" + grund + (Double.isNaN(lat) ? ", ohne GPS" : "") + ")");
         } catch (Throwable t) {

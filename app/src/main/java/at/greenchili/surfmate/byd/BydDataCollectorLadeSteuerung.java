@@ -77,6 +77,7 @@ public abstract class BydDataCollectorLadeSteuerung extends BydDataCollectorSteu
         } else {
             return; // INVALID/unreadable → no false edge, and don't disturb the streak
         }
+        at.greenchili.surfmate.surveillance.Warnungen.schloss(locked, "poll");   // 0.1.43.51
         try {
             if (isDiLink5ProducerActive()) {
                 if (state != diLink5DoorLockState) {

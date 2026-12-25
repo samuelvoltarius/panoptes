@@ -421,6 +421,26 @@
         "label": "Bewaker aanzetten (melding)",
         "note": "De eenmalige vraag na een update of de Bewaker aan moet. Telegram gaat rechtstreeks."
       },
+      "surveillance_shock": {
+        "label": "Stoot tegen de geparkeerde auto",
+        "note": "De bewaker voelt een schok. Komt ook als de camera niemand ziet."
+      },
+      "vehicle_security_unlocked": {
+        "label": "Auto ontgrendeld",
+        "note": "Alleen als dit onder Bewaker aan staat. Met de tijd, zonder plaats."
+      },
+      "vehicle_security_left_open": {
+        "label": "Auto nog open",
+        "note": "Een paar minuten na het parkeren: niet vergrendeld, of een deur, de kofferbak of een raam is open."
+      },
+      "vehicle_security_foreign_drive": {
+        "label": "Rit zonder jouw telefoon",
+        "note": "De auto rijdt en geen van je gekozen telefoons is verbonden."
+      },
+      "pflege_faellig": {
+        "label": "Onderhoud en wielen aan de beurt",
+        "note": "Alleen wat je in de rittenregistratie bij “Onderhoud” invult. Eén keer ervoor en één keer op het moment zelf."
+      },
       "navi_reicht_nicht": {
         "label": "Reikt niet – nieuwe route?",
         "note": "Tijdens een begeleide route, één keer per route als de accu niet tot de volgende stop of het doel reikt. Alleen de naam en aankomst in procent, nooit een locatie. Er gaat niets automatisch naar de navigatie."
@@ -431,7 +451,25 @@
     "gewohnheit_probelauf": "Proefrun: nu zou ik je gewoonte hebben uitgevoerd. Klopt dat?",
     "weiteres_geraet_titel": "Cockpit „{0}” wil een telefoon verbinden",
     "weiteres_geraet_text": "Controlegetal {0}",
+    "stoss_titel": "Stoot tegen de auto om {0}",
+    "stoss_text": "De bewaker heeft een schok gevoeld. De video staat bij de opnames.",
+    "stoss_ohne_video": "De bewaker heeft een schok gevoeld. Deze keer is er geen aparte video.",
+    "stoss_person": "Er was iemand bij de auto.",
+    "stoss_mehr": "Eerdere stoten: {0}.",
+    "aufgesperrt_titel": "Auto is ontgrendeld",
+    "aufgesperrt_text": "Om {0}. Was jij dat niet, kijk dan bij de auto.",
+    "offen_titel": "Auto is nog open",
+    "offen_text": "Geparkeerd om {0}. Kijk even na: {1}.",
+    "offen_schloss": "niet vergrendeld",
+    "offen_tuer": "deur open",
+    "offen_kofferraum": "kofferbak open",
+    "offen_fenster": "raam open",
+    "fremdfahrt_titel": "Auto rijdt zonder jouw telefoon",
+    "fremdfahrt_text": "Aangezet om {0}. Geen van je gekozen telefoons is in de auto verbonden. Ben jij dat niet, kijk dan bij de auto.",
     "ereignis_title": "Gebeurtenis om {0} opgeslagen",
+    "pflege_titel": "Onderhoud",
+    "pflege_faellig": "{0}: nu nodig",
+    "pflege_bald": "{0}: binnenkort nodig",
     "reicht_nicht_titel": "Reikt niet – nieuwe route?",
     "reicht_nicht_ziel": "je bestemming",
     "reicht_nicht_text": "Volgens de schatting reikt de accu niet tot {0} (aankomst ongeveer {1} %).",
@@ -455,6 +493,7 @@
   },
   "parking": {
     "notify": {
+      "energy_rose_soc": "+{0}% accu",
       "started_title": "Auto geparkeerd",
       "ended_title": "Je bent weer bij de auto",
       "ended_body": "Je was {0} weg\n{1} opnames · {2} voertuigen kwamen of gingen",
@@ -953,6 +992,18 @@
         "label": "Bewaking: foto's en video's",
         "note": "Stuurt opnames naar Telegram. De melding over media moet eerst bevestigd zijn."
       },
+      "waechter_stoss": {
+        "label": "Stoot tegen de geparkeerde auto",
+        "note": "De bewaker voelt een schok. Komt ook als de camera niemand ziet."
+      },
+      "fahrzeug_tuer": {
+        "label": "Deur geopend",
+        "note": "Een deur gaat open terwijl de auto geparkeerd staat. Standaard uit."
+      },
+      "fahrzeug_sicherheit": {
+        "label": "Auto open of door een ander verplaatst",
+        "note": "Ontgrendeld, open gelaten en rit zonder jouw telefoon. Onder Bewaker kies je wat je hoort."
+      },
       "waechter_schlaf": {
         "label": "Bewaking gepauzeerd",
         "note": "De bewaker is vanzelf uitgegaan (12V-accu, tijdslimiet) – met de reden."
@@ -1068,10 +1119,16 @@
       "erlaubt": "✅ Toegestaan – de Cockpit toont nu de code voor de telefoon.",
       "abgelehnt": "❌ Geweigerd."
     },
+    "fremdfahrt": {
+      "knopf": "Dat ben ik",
+      "danke": "Bedankt. Hierover komt 12 uur lang geen melding.",
+      "fehler": "Kon niet worden opgeslagen."
+    },
     "ereignis": {
       "gesichert": "Panoptes: gebeurtenis om {0} opgeslagen (alleen in de auto)."
     },
     "unfall": {
+      "vorab_ohne_video": "🚨 Panoptes: {0} op {1}\nLocatie: {2}\nSnelheid: {3} km/h\nGeen video, omdat “Alleen bewaker” aan staat.",
       "vorab": "🚨 Panoptes: {0} op {1}\nLocatie: {2}\nSnelheid: {3} km/h\nDe video volgt.",
       "video": "🎥 Panoptes: {0} op {1}",
       "teil": "Deel {0}/{1} ({2}–{3} s)",
@@ -2123,9 +2180,16 @@
       "stopp": "Bewaker stopt als …",
       "fahrt": "Rit",
       "aktionen": "Voertuigacties",
+      "warnungen": "Waarschuwingen",
       "webcam": "USB-webcam"
     },
     "surveillance": {
+      "kiThreads": {
+        "title": "Rekenkernen voor de herkenning",
+        "help": "Zuinig is genoeg: de bewaker herkent hetzelfde en de auto rekent minder. Kies “Zoals voorheen” alleen als de herkenning op jouw auto trager lijkt.",
+        "1": "Zuinig (standaard)",
+        "4": "Zoals voorheen"
+      },
       "triggerMode": {
         "title": "Wanneer moet de Bewaker opnemen?",
         "help": "Jij kiest. Zonder keuze geldt het vorige gedrag (AI-herkenning overal)."
@@ -2440,6 +2504,10 @@
       }
     },
     "energie": {
+      "schlafenInRuhezonen": {
+        "title": "Slapen in rustzones",
+        "help": "Staat de auto in een rustzone (bijv. thuis), dan mag hij helemaal slapen. Dat spaart de startaccu. Hij is daar dan tot de volgende start niet bereikbaar: niet met je telefoon, niet via Telegram en niet vanuit je smart home. Ook het laadplan en de regels pauzeren. In rustzones let de bewaker toch al niet op. Overal elders verandert er niets."
+      },
       "profil": {
         "title": "Energie bij stilstand",
         "help": "Hoe sterk Panoptes de startaccu spaart bij stilstand. Normaal = zoals voorheen. Zuinig: scherm alleen wakker houden als de bewaker aan staat, GPS bij stilstand elke 10 s, bewakercamera in rust gedrosseld (bij beweging direct volledige snelheid). Minimaal: bovendien het scherm niet wakker houden, GPS elke 30 s, sterkere beperking. Waarden die je zelf hebt ingesteld blijven gelden.",
@@ -2573,6 +2641,24 @@
       "startbildschirm": {
         "title": "Panoptes Launcher als startscherm",
         "help": "Met Home kom je dan bij de Panoptes Launcher in plaats van het BYD-startscherm. Na het inschakelen vraagt de launcher of hij moet blijven. Tik je niet binnen 5 minuten op Behouden, dan gaat alles vanzelf terug. Terug kan altijd: huisknop in de launcher, deze schakelaar of Telegram \"/startbildschirm original\". Het BYD-startscherm blijft in de auto en wordt nooit verwijderd."
+      }
+    },
+    "warnungen": {
+      "stoss": {
+        "title": "Stoot tegen de geparkeerde auto melden",
+        "help": "Stoot iemand tegen je auto, dan krijg je een melding, ook als de camera niemand ziet. De bewaker moet scherp staan. Veel stoten achter elkaar worden samengevat. Standaard: aan."
+      },
+      "offenGelassen": {
+        "title": "Melden als de auto open blijft",
+        "help": "Vijf minuten na het parkeren: niet vergrendeld, of een deur, de kofferbak of een raam is open. Eén keer per stop. Standaard: aan."
+      },
+      "aufgesperrt": {
+        "title": "Melden als de auto wordt ontgrendeld",
+        "help": "Komt ook als je zelf ontgrendelt. Met de tijd, zonder plaats. Standaard: uit."
+      },
+      "fremdfahrt": {
+        "title": "Melden als de auto zonder jouw telefoon rijdt",
+        "help": "Een minuut na het aanzetten kijkt Panoptes of je telefoon er via Bluetooth is. Kies hieronder je telefoon. Tijdens het rijden komt Telegram alleen meteen aan als de bot altijd draait. Standaard: uit."
       }
     },
     "webcam": {
@@ -2794,6 +2880,10 @@
       }
     },
     "recording": {
+      "nurWaechter": {
+        "title": "Alleen bewaker",
+        "help": "Tijdens het rijden neemt Panoptes niets op. Dat ontlast de auto. Belangrijk: er is dan tijdens het rijden ook geen ongevalsclip. Het directe bericht naar Telegram komt nog wel, maar zonder video. Bij het parkeren let de bewaker op zoals altijd. Zet je dit uit, dan gelden je eerdere instellingen weer. Het dodehoekbeeld heeft de camera nog nodig als het aan staat."
+      },
       "ereignisClip": {
         "title": "Gebeurtenissen automatisch opslaan",
         "help": "Na hard remmen of een stoot slaat Panoptes 20 seconden ervoor en erna op. Verder wordt niets opgeslagen. Clips blijven alleen in de auto of op de USB-stick. Werkt vanaf de volgende rit. Bij langzaam manoeuvreren aan het begin van een rit slaat Panoptes geen clip op.",
@@ -3045,6 +3135,42 @@
       "temp": "Buiten °C"
     }
   },
+  "fahrtenbuch_zweck": {
+    "titel": "Rittenregistratie {0}",
+    "dienstlich": "Zakelijk",
+    "privat": "Privé",
+    "offen": "Nog niet gemarkeerd",
+    "luecke": "Niet geregistreerd",
+    "zwischen": "tussen {0} en {1}",
+    "geld_summe": "Kilometervergoeding ({0} per km)",
+    "summe": "Totalen",
+    "leer": "Geen ritten in deze periode.",
+    "geloescht": "Rit verwijderd",
+    "hinweis": "Gemaakt in de auto. Het bestand blijft bij jou. Panoptes controleert niet of de belastingdienst het accepteert.",
+    "spalte": {
+      "datum": "Datum",
+      "beginn": "Vertrek",
+      "ende": "Aankomst",
+      "km_start": "Kilometerstand begin",
+      "km_ende": "Kilometerstand einde",
+      "km": "km",
+      "art": "Soort",
+      "zweck": "Doel",
+      "von": "Van",
+      "nach": "Naar",
+      "geld": "Kilometervergoeding",
+      "eingetragen": "Ingevuld op",
+      "geaendert": "Latere wijzigingen"
+    },
+    "protokoll": {
+      "titel": "Wijzigingen",
+      "wann": "Gewijzigd op",
+      "fahrt": "Rit",
+      "was": "Veld",
+      "alt": "Voor",
+      "neu": "Na"
+    }
+  },
   "update_hinweis": {
     "mobil": "Ongeveer {0} via mobiele data.",
     "titel": "Nieuwe versie {0}",
@@ -3157,7 +3283,7 @@
       },
       "annaeherung": {
         "title": "Ontgrendelen bij naderen",
-        "text": "De auto ontgrendelt vanzelf als je gekoppelde telefoon heel dichtbij is: de telefoon meldt zich, de auto zoekt hem kort via Bluetooth en vergelijkt de locaties (hoogstens 25 m). Alleen als de auto uit en vergrendeld is en de bewaking niets opneemt, hoogstens één keer per nadering. Opent niemand binnen 60 seconden een deur, dan vergrendelt hij weer. Wie je telefoon heeft, komt in de auto. Een radioversterker kan de telefoon dichterbij laten lijken dan hij is. Je krijgt elke keer meteen een Telegram-bericht en kunt de automaat daar uitzetten met /aktionen automatik aus."
+        "text": "De auto ontgrendelt vanzelf als je gekoppelde telefoon heel dichtbij is: de telefoon meldt zich, de auto zoekt hem kort via Bluetooth en vergelijkt de locaties (hoogstens 25 m). Alleen als de auto uit en vergrendeld is en de bewaking niets opneemt, hoogstens één keer per nadering. Meldt de telefoon dat hij al 10 minuten of langer stilligt, dan blijft de auto dicht. Opent niemand binnen 60 seconden een deur, dan vergrendelt hij weer. Wie je telefoon heeft, komt in de auto. Een radioversterker kan de telefoon dichterbij laten lijken dan hij is. Je krijgt elke keer meteen een Telegram-bericht en kunt de automaat daar uitzetten met /aktionen automatik aus."
       }
     },
     "push_annaeherung_auf": "Ontgrendeld bij naderen – telefoon ‘{0}’",

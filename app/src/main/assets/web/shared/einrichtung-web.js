@@ -24,6 +24,9 @@
         'empf.waechter': 'Nimmt auf, wenn jemand dein geparktes Auto anstößt oder aufbricht. Aus, bis du ihn einschaltest.',
         'empf.extra_handy': 'Sieh dein Auto am Handy und bekomm Meldungen dorthin.',
         'empf.extra_launcher': 'Panoptes als Startbildschirm im Auto. Mit einem Tipp jederzeit zurück zu BYD.',
+        'fahrpin.titel': 'Diebstahlschutz: Fahr-PIN von BYD',
+        'fahrpin.text': 'Manche BYD-Autos fragen vor dem Losfahren nach einer PIN. Falls dein Auto sie hat, findest du sie in den BYD-Einstellungen unter „Schlösser“. Dafür muss das Auto auf P stehen und mit der BYD-App verknüpft sein. Merk dir die PIN gut.',
+        'fahrpin.grenze': 'Grenze laut BYD-Handbuch (Dolphin G): Gefragt wird nur, wenn mit Funkschlüssel oder Türgriff-Taste aufgesperrt wurde, nicht bei NFC-Karte oder BYD-App. Panoptes kann die PIN weder einrichten noch prüfen.',
         'einrichten_knopf': 'Einrichten',
         'nur_display': 'Geht am Bildschirm im Auto.',
         'weitere_zeigen': 'Weitere Schritte ({anzahl})',
@@ -414,6 +417,7 @@
             });
             inhalt.appendChild(el('div', 'sys-note', t('offen_hinweis')));
         }
+        fahrPin(inhalt);
         alleSchritte(inhalt, d);
         // 0.1.38.3 („Wizard … muss jederzeit auch danach wieder einstellbar sein“): großer Knopf, nichts geht
         // verloren, jeder Schritt überspringbar (POST /api/einrichtung/durchgehen)
@@ -455,6 +459,16 @@
                     });
             };
         };
+    }
+
+    // 0.1.43.51: Hinweis auf BYDs eigene Fahr-PIN (nur Text; ob das Auto sie hat, weiß Panoptes nicht)
+    function fahrPin(inhalt) {
+        var kopf = el('div', null, t('fahrpin.titel'));
+        kopf.style.cssText = 'font-weight:600;margin-top:14px';
+        kopf.setAttribute('data-einr', 'fahrpin');
+        inhalt.appendChild(kopf);
+        inhalt.appendChild(el('div', 'sys-note', t('fahrpin.text')));
+        inhalt.appendChild(el('div', 'sys-note', t('fahrpin.grenze')));
     }
 
     // 0.1.38.3: Liste „Alle Schritte“ (nicht nur „Noch einrichten“). „Öffnen“ führt zur Seite, wo es eine gibt;

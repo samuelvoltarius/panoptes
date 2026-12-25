@@ -1623,10 +1623,14 @@ public class RecordingsApiHandler {
             HttpResponse.sendError(out, 403, Messages.get("errors.recordings_not_found"));
             return;
         }
+        // 0.1.43.51: Inhaltsverzeichnis vorne ausliefern, damit das erste Bild unterwegs schneller kommt.
+        // null = Datei geht unverändert hinaus. Die Datei selbst wird nie umgeschrieben.
+        SchnellStartAnsicht ansicht = SchnellStartAnsicht.von(file);
+
         // Conditional GET: if the client's cached copy matches our ETag,
         // skip re-streaming. Tag is "<length>-<mtime>" so any append/replace
         // invalidates without us needing a content hash.
-        String etag = buildVideoEtag(file);
+        String etag = buildVideoEtag(file, ansicht != null);
         if (ifNoneMatchHeader != null && etagMatches(ifNoneMatchHeader, etag)) {
             HttpResponse.sendNotModified(out, etag);
             return;
@@ -1635,9 +1639,9 @@ public class RecordingsApiHandler {
         try {
             long[] range = HttpResponse.parseSingleByteRange(rangeHeader, file.length());
             if (range != null) {
-                HttpResponse.sendVideoRange(out, file, range[0], range[1], etag);
+                HttpResponse.sendVideoRange(out, file, range[0], range[1], etag, ansicht);
             } else {
-                HttpResponse.sendVideo(out, file, etag);
+                HttpResponse.sendVideo(out, file, etag, ansicht);
             }
         } catch (IndexOutOfBoundsException e) {
             HttpResponse.sendRangeNotSatisfiable(
@@ -1655,10 +1659,11 @@ public class RecordingsApiHandler {
     /**
      * Build a strong ETag for a video file from its size and mtime. Anything
      * that mutates the file (replacement, append, ext-storage rotation)
-     * changes at least one of these, invalidating the client's cache.
+     * changes at least one of these, invalidating the client's cache. The
+     * index-first view has other bytes in the same place, hence its own tag.
      */
-    private static String buildVideoEtag(File file) {
-        return "\"" + file.length() + "-" + file.lastModified() + "\"";
+    private static String buildVideoEtag(File file, boolean schnellStart) {
+        return "\"" + file.length() + "-" + file.lastModified() + (schnellStart ? "-s" : "") + "\"";
     }
 
     /**

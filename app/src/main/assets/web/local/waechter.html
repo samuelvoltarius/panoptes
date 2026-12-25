@@ -88,6 +88,12 @@
                 <div class="sub" id="gSub">&nbsp;</div>
             </article>
 
+            <!-- 0.1.43.51 „Nur Wächter“: beim Fahren keine Kamera-Arbeit (recording.nurWaechter, ab Werk aus) -->
+            <article class="gc wide" id="nurWaechter">
+                <div id="nwBox"></div>
+                <div class="sub warn" id="nwAus" hidden data-i18n="guard.nur_waechter_aus">Der Wächter selbst ist gerade aus. So nimmt Panoptes auch beim Parken nichts auf.</div>
+            </article>
+
             <!-- 2. Status mit drei Zahlen (/api/surveillance/status, /api/recordings/stats; nur lesen) -->
             <article class="gc wide">
                 <div class="gzahlen">
@@ -144,6 +150,22 @@
                 <div id="abBox"></div>
             </article>
 
+            <!-- 0.1.43.51 Warnungen am geparkten Auto: Stoß, offen gelassen, aufgesperrt, Fahrt ohne Handy -->
+            <article class="gc wide" id="warnungen">
+                <h2 data-i18n="guard.warn_title">Warnungen am geparkten Auto</h2>
+                <p class="lead" data-i18n="guard.warn_lead">Panoptes meldet sich aufs Handy oder per Telegram.</p>
+                <div id="wnBox"></div>
+                <div id="wnHandys" hidden>
+                    <p class="sub"><strong data-i18n="guard.warn_handys_title">Dein Handy</strong></p>
+                    <p class="sub" data-i18n="guard.warn_handys_lead">Tippe dein Handy an. Fährt das Auto ohne es los, bekommst du eine Meldung.</p>
+                    <p class="sub warn" id="wnFehlt" hidden data-i18n="guard.warn_handys_fehlt">Noch kein Handy gewählt. Bis dahin kommt keine Meldung.</p>
+                    <div class="actions" id="wnListe"></div>
+                    <p class="sub" id="wnStatus" role="status" aria-live="polite"></p>
+                    <div class="actions"><button class="gbtn" type="button" id="wnZeigen" data-i18n="guard.warn_handys_zeigen">Handys anzeigen</button></div>
+                </div>
+                <p class="note"><a href="meldungen.html" style="color:var(--sm-aqua)" data-i18n="guard.warn_wohin">Handy oder Telegram einstellen</a></p>
+            </article>
+
             <!-- 5. Erweitert: alles Weitere, zugeklappt -->
             <details class="gc wide gerweitert">
                 <summary data-i18n="guard.erweitert">Erweitert</summary>
@@ -176,6 +198,13 @@
                 <h2 data-i18n="guard.webcam_title">Zusätzliche USB-Webcam</h2>
                 <p class="lead" data-i18n="guard.webcam_lead">Eine Webcam am USB-Anschluss des Displays. Ihr Bild siehst du unter „Kameras live“.</p>
                 <div id="wBox"></div>
+
+                <!-- 0.1.43.51 Behaltene Aufnahmen auf den eigenen Speicher kopieren (webdav-karte.js), ab Werk aus -->
+                <div id="webdavTeil" hidden>
+                    <h2 data-i18n="webdav.titel">Eigener Speicher</h2>
+                    <p class="lead" data-i18n="webdav.lead">Kopiert Aufnahmen, die du behalten willst, auf deinen eigenen Speicher im Internet, zum Beispiel Nextcloud (WebDAV). Nur während das Auto an ist.</p>
+                    <div id="webdavBox"></div>
+                </div>
             </details>
         </section>
         </div>
@@ -190,6 +219,7 @@
 <script src="../shared/waechter-zustand.js?v=3"></script>
 <script src="../shared/waechter-radar.js?v=2"></script>
 <script src="../shared/einstellungen.js?v=pn10"></script>
+<script src="../shared/webdav-karte.js?v=1"></script>
 <script>
 (function () {
     'use strict';
@@ -263,9 +293,16 @@
 
     // ---------------- 0.1.38 großer Schalter (POST /api/surveillance/enable|disable, wie surveillance.js)
     var istAn = null, schaltet = false;
+    /** Hinweis, wenn „Nur Wächter“ an, der Wächter selbst aber aus ist. */
+    var nurWaechterStore = null;
+    function nurWaechterHinweis() {
+        var w = nurWaechterStore && nurWaechterStore.wert('recording.nurWaechter');
+        $('nwAus').hidden = !(w && w.wirksam === true && istAn === false);
+    }
     function schalterZeigen(an) {
         if (schaltet) return;
         istAn = an;
+        nurWaechterHinweis();
         var b = $('gSchalter');
         b.disabled = false;
         b.setAttribute('aria-pressed', an ? 'true' : 'false');
@@ -477,15 +514,74 @@
                 nachSpeichern: function (f) {
                     if (f.key === ZONES && trig) { var z = store.wert(ZONES).wert; trig.setPrivatePlaces(Array.isArray(z) ? z.length : 0); trigJetzt(); }
                 } });
-            store.zeichne($('fBox'), { gruppe: 'waechter', abschnitt: 'fahrt' });
+            store.zeichne($('fBox'), { gruppe: 'waechter', abschnitt: 'fahrt', ohne: ['recording.nurWaechter'] });
+            store.zeichne($('nwBox'), { gruppe: 'waechter', abschnitt: 'fahrt', nur: ['recording.nurWaechter'] });
+            nurWaechterStore = store;
+            store.beiAenderung(nurWaechterHinweis);
+            nurWaechterHinweis();
             store.zeichne($('dBox'), { gruppe: 'waechter', abschnitt: 'abschreckung' });
             store.zeichne($('sBox'), { gruppe: 'waechter', abschnitt: 'stopp' });
             store.zeichne($('wBox'), { gruppe: 'waechter', abschnitt: 'webcam' });   // 0.1.43.30 USB-Webcam
+            store.zeichne($('wnBox'), { gruppe: 'waechter', abschnitt: 'warnungen',   // 0.1.43.51 Warnungen
+                nachSpeichern: function (f) { if (f.key === FREMD) wnZustand(); } });
+            store.beiAenderung(wnZustand);
+            wnZustand();
             store.zeichne($('sAuto'), { gruppe: 'auto' });
             // 0.1.38.8: Abschaltbericht-Schalter + Einstellungen (Gruppe system), Texte aus dem Schema-Katalog.
             store.zeichne($('abBox'), { gruppe: 'system', nur: ['telegram.abschaltBericht', 'telegram.abschaltBerichtMinMeter', 'telegram.abschaltBerichtMinMinuten'] });
         });
     }
+
+    // ---------------- 0.1.43.51 „Fahrt ohne dein Handy“: Handy auswählen (nur wenn der Schalter an ist)
+    var FREMD = 'warnungen.fremdfahrt', wnHandys = [], wnGeholt = false;
+    function wnZustand() {
+        var an = store.wert(FREMD).wert === true;
+        $('wnHandys').hidden = !an;
+        if (an && !wnGeholt) { wnGeholt = true; wnHolen(); }
+    }
+    function wnHolen() {
+        $('wnStatus').textContent = '…';
+        fetch('/api/ble/handys', { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+            .then(function (j) {
+                wnHandys = j.handys || [];
+                $('wnStatus').textContent = j.zustand === 'bt_aus'
+                    ? t('guard.warn_handys_bt_aus', 'Bluetooth ist im Auto aus. Schalte es ein und tippe noch einmal.')
+                    : j.zustand ? t('guard.warn_handys_fehler', 'Hat nicht geklappt. Bitte noch einmal tippen.')
+                    : wnHandys.length ? '' : t('guard.warn_handys_leer', 'Kein Handy ist per Bluetooth mit dem Auto gekoppelt.');
+                wnMalen();
+            }).catch(wnFehler);
+    }
+    function wnFehler() { $('wnStatus').textContent = t('guard.warn_handys_fehler', 'Hat nicht geklappt. Bitte noch einmal tippen.'); }
+    function wnMalen() {
+        var box = $('wnListe'), gewaehlt = 0;
+        box.textContent = '';
+        wnHandys.forEach(function (h) {
+            if (h.gewaehlt) gewaehlt++;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gbtn' + (h.gewaehlt ? ' lime' : '');
+            b.setAttribute('aria-pressed', h.gewaehlt ? 'true' : 'false');
+            b.textContent = (h.gewaehlt ? '✓ ' : '') + (h.name || t('guard.warn_handys_ohne_name', 'Gerät ohne Namen'))
+                + (h.da ? ' (' + t('guard.warn_handys_da', 'gerade verbunden') + ')' : '');
+            b.addEventListener('click', function () { wnWaehlen(h); });
+            box.appendChild(b);
+        });
+        $('wnFehlt').hidden = gewaehlt > 0;
+    }
+    function wnWaehlen(h) {
+        var alt = h.gewaehlt;
+        h.gewaehlt = !alt;
+        wnMalen();
+        $('wnStatus').textContent = '';
+        fetch('/api/ble/handys', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ handys: wnHandys.filter(function (x) { return x.gewaehlt; })
+                .map(function (x) { return { h: x.h, name: x.name }; }) }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (!j.ok) throw new Error('nicht gespeichert'); })
+            .catch(function () { h.gewaehlt = alt; wnMalen(); wnFehler(); });
+    }
+    $('wnZeigen').addEventListener('click', wnHolen);
 
     // ---------------- Ereignis-Clip: offene Frage „behalten?“ (nur lokal, nichts verlässt das Auto)
     var eOffen = [], eInfo = { stunden: 0, tage: 30 };

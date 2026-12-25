@@ -58,6 +58,9 @@ public final class DoorEventNotifier {
             logger.debug("door area " + area + " ignored: non-open/close state " + state);
             return;
         }
+        // 0.1.43.51: eigenes Zuschlagen der Tür ist kein Parkstoß (StossMeldung)
+        at.greenchili.surfmate.surveillance.TuerMerker.merke(area,
+                state == BodyworkConstants.STATE_OPEN, System.currentTimeMillis());
 
         // Gate out only when actually DRIVING (powerLevel ON/OK, i.e. >= ON),
         // matching AccMonitor's definition (isAccOn = level >= POWER_LEVEL_ON).

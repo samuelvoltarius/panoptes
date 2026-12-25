@@ -61,6 +61,10 @@ public class RecordingModeManager {
     // DRIVE_MODE-Maschine (Gang/ACC/Warmup/Resync), aber OHNE startRecording: kein cam_* auf den
     // Stick, nur der RAM-Ring für den Ereignis-Clip. Nach außen (getCurrentMode, Config) bleibt NONE.
     private volatile boolean nurRing = false;
+    /** „Nur Wächter“, so wie er gerade umgesetzt ist (Regeln: {@link NurWaechter}). Die Config kann schon weiter sein. */
+    private volatile boolean nurWaechterAn = NurWaechter.STANDARD;
+    private final java.util.concurrent.atomic.AtomicBoolean nurWaechterLaeuft =
+            new java.util.concurrent.atomic.AtomicBoolean();
     private volatile boolean accIsOn = false;  // Default: ACC OFF — wait for AccSentryDaemon to confirm
     private volatile int currentGear = GEAR_P;  // Default: Park
 
@@ -149,6 +153,7 @@ public class RecordingModeManager {
         pipeline.setStreamStateListener(this::reconcileCameraProfile);
 
         // Load persisted mode from config
+        nurWaechterAn = NurWaechter.an(NurWaechter.STANDARD);
         loadPersistedMode();
 
         logger.info("RecordingModeManager initialized: mode=" + currentMode);
@@ -1597,8 +1602,12 @@ public class RecordingModeManager {
      * the I/O (e.g., ACC OFF arriving on a sibling thread) is honored.
      */
     public void setMode(Mode mode) {
-        boolean ring = nurRingGewuenscht(mode);
-        setModeIntern(ring ? Mode.DRIVE_MODE : mode, ring, mode);
+        // „Nur Wächter“: die Wahl nur speichern, sie gilt nach dem Abschalten (intern bleibt es bei NONE).
+        synchronized (lifecycleSerializer) {   // nicht zwischen Prüfen und Setzen umschalten
+            if (nurWaechterAn) persistMode(mode);
+            NurWaechter.Ziel z = zielFuer(mode);
+            setModeIntern(z.modus, z.ring, mode);
+        }
     }
 
     /** Nur-Ring-Betrieb aktiv (siehe {@link #nurRing}). */
@@ -1610,13 +1619,56 @@ public class RecordingModeManager {
         return nurRingAktiv();
     }
 
-    private static boolean nurRingGewuenscht(Mode m) {
-        if (m != Mode.NONE) return false;
-        try {
-            return EreignisClip.aktiv();
-        } catch (Throwable t) {
-            return false;
+    private NurWaechter.Ziel zielFuer(Mode gespeichert) {
+        return NurWaechter.ziel(gespeichert, EreignisClip.aktiv(), nurWaechterAn);
+    }
+
+    /**
+     * Schalter „Nur Wächter“ mit der Config abgleichen: sofort nach dem Speichern und alle 5 s aus dem
+     * {@link EreignisMonitor} (Schreiben aus anderen Prozessen, verpasste Umschaltung). Ohne Änderung kostenlos.
+     */
+    public void nurWaechterAbgleichen() {
+        if (shuttingDown) return;
+        final boolean soll = NurWaechter.an(nurWaechterAn);
+        if (soll == nurWaechterAn || !nurWaechterLaeuft.compareAndSet(false, true)) return;
+        new Thread(() -> {
+            try {
+                nurWaechterUmsetzen(soll);
+            } catch (Throwable t) {
+                logger.warn("Nur Wächter nicht umgesetzt: " + t.getMessage());
+            } finally {
+                nurWaechterLaeuft.set(false);
+            }
+        }, "NurWaechter").start();
+    }
+
+    private void nurWaechterUmsetzen(boolean soll) {
+        synchronized (lifecycleSerializer) {
+            if (shuttingDown) return;
+            // Gerade erst abgestellt, Meldung noch unterwegs: zählt schon als aus, der Wächter hat Vorrang.
+            boolean accAn = accIsOn && queryAccStateFromHardware();
+            NurWaechter.Schritt s = NurWaechter.schritt(nurWaechterAn, soll, accAn, pipeline.isSurveillanceMode());
+            if (s == NurWaechter.Schritt.NICHTS || s == NurWaechter.Schritt.SPAETER) return;
+            Mode gespeichert = NurWaechter.modus(UnifiedConfigManager.getRecording());
+            logger.info("Nur Wächter " + (soll ? "an" : "aus") + " (" + s + ", gespeicherter Modus " + gespeichert + ")");
+            nurWaechterAn = soll;
+            NurWaechter.Ziel z = zielFuer(gespeichert);
+            if (s == NurWaechter.Schritt.NUR_MERKEN) {
+                synchronized (this) {
+                    currentMode = z.modus;
+                    nurRing = z.ring;
+                }
+                return;
+            }
+            setModeIntern(z.modus, z.ring, null);
         }
+        // Dashcam des Autos folgt demselben Schalter (nur Achse „beim Fahren“).
+        at.greenchili.surfmate.server.OemDashcamApiHandler.scheduleLifecycleRecalc();
+    }
+
+    /** „Nur Wächter“ ist umgesetzt (für /status). */
+    public boolean isNurWaechter() {
+        return nurWaechterAn;
     }
 
     /**
@@ -1624,6 +1676,9 @@ public class RecordingModeManager {
      * der Nur-Ring-Betrieb an- bzw. abgeht. Eigener Thread (setMode kann ~Sekunden dauern).
      */
     public void ereignisSchalterGeaendert() {
+        // „Nur Wächter“: kein Ring. Der Clip-Schalter wird beim Abschalten frisch gelesen; getCurrentMode() wäre hier
+        // NONE und würde den gespeicherten Modus überschreiben.
+        if (nurWaechterAn) return;
         final Mode wunsch = getCurrentMode();
         new Thread(() -> {
             try {
@@ -1839,7 +1894,7 @@ public class RecordingModeManager {
             // activation) so a crash during activation doesn't lose the
             // user's persisted setting.
             try {
-                persistMode(wunsch);
+                if (wunsch != null) persistMode(wunsch);   // null = „Nur Wächter“: Gespeichertes bleibt unberührt
             } catch (Exception persistErr) {
                 logger.warn("persistMode failed for " + wunsch + ": " + persistErr.getMessage());
             }
@@ -3783,11 +3838,12 @@ public class RecordingModeManager {
             String modeStr = recording.optString("mode", "NONE");
             
             try {
-                currentMode = Mode.valueOf(modeStr.toUpperCase());
-                nurRing = nurRingGewuenscht(currentMode);
-                if (nurRing) currentMode = Mode.DRIVE_MODE;
+                NurWaechter.Ziel z = zielFuer(Mode.valueOf(modeStr.toUpperCase()));
+                currentMode = z.modus;
+                nurRing = z.ring;
                 logger.info("Loaded persisted mode: " + getCurrentMode()
-                        + (nurRing ? " (Nur-Ring-Betrieb für Ereignis-Clips)" : ""));
+                        + (nurRing ? " (Nur-Ring-Betrieb für Ereignis-Clips)" : "")
+                        + (nurWaechterAn ? " (Nur Wächter; gespeichert ist " + modeStr + ")" : ""));
             } catch (IllegalArgumentException e) {
                 logger.warn("Invalid persisted mode: " + modeStr + ", using NONE");
                 currentMode = Mode.NONE;

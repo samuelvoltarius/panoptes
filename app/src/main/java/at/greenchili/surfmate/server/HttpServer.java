@@ -1451,6 +1451,12 @@ public class HttpServer {
                 && at.greenchili.surfmate.trips.FahrtenbuchDatei.handle(method, path, out,
                         at.greenchili.surfmate.trips.FahrtenbuchDatei.quelle(CameraDaemon.getTripAnalyticsManager()),
                         java.time.ZoneId.systemDefault())) return true;
+        // 0.1.43.51 Wartung, Pickerl, Räder (nur Login)
+        if (path.startsWith(at.greenchili.surfmate.pflege.PflegeApiHandler.PFAD)
+                && at.greenchili.surfmate.pflege.PflegeApiHandler.handle(method, path, body, out)) return true;
+        // 0.1.43.51 Fahrtenbuch mit Zweck (nur Login, Kopplungen sperrt ExternGuard)
+        if (at.greenchili.surfmate.trips.FahrtenbuchApi.zustaendig(path)
+                && at.greenchili.surfmate.trips.FahrtenbuchApi.handle(method, path, body, out)) return true;
         // Trip Analytics API
         if (path.startsWith("/api/trips")) {
             at.greenchili.surfmate.trips.TripAnalyticsManager tam = CameraDaemon.getTripAnalyticsManager();
@@ -1672,6 +1678,8 @@ public class HttpServer {
                 && EinstellungenApiHandler.handle(method, path, body, out)) {
             return true;
         }
+        // 0.1.43.51 Behaltene Aufnahmen auf den eigenen Speicher kopieren (ab Werk aus; nur Display oder Login)
+        if (path.equals(WebdavApiHandler.PFAD) && WebdavApiHandler.handle(method, body, out)) return true;
         if (path.startsWith("/api/einrichtung") && EinrichtungApiHandler.handle(method, path, body, out)) return true;
         // 0.1.30 Kern Tacho: Fähigkeitstest (nur lesend) + Navi-App am Tacho (Schalter, Standard aus)
         if (path.startsWith("/api/tacho/") && TachoApiHandler.handle(method, path, body, out)) return true;
@@ -1698,6 +1706,7 @@ public class HttpServer {
             return HandyApiHandler.handle(method, path, body, out, AuthMiddleware.requestKopplungsId());
         }
         // 0.1.16: BLE-Zählen (nur lesen, nur Anzahl/Typen, schaltet Bluetooth/Standort nie ein)
+        if (path.equals("/api/ble/handys")) return BleApiHandler.handys(method, body, out);   // 0.1.43.51
         if (path.startsWith("/api/ble/") && BleApiHandler.handle(method, path, out)) return true;
         // Weckwort-Messung Stufe 1: nur Zahlen lesen, nur direkt am Autobildschirm (Start/Stopp nur in der App)
         if (path.startsWith("/api/weckwort-messung") && WeckwortMessApiHandler.handle(method, path, out)) return true;
@@ -2091,6 +2100,7 @@ public class HttpServer {
             at.greenchili.surfmate.recording.RecordingModeManager rmm = CameraDaemon.getRecordingModeManager();
             if (rmm != null) {
                 recordingStatus.put("configuredMode", rmm.getCurrentMode().name());
+                recordingStatus.put("nurWaechter", rmm.isNurWaechter());
                 recordingStatus.put("isRecording", pipeline != null && pipeline.isRecording());
                 recordingStatus.put("pipelineRunning", pipeline != null && pipeline.isRunning());
                 // 0.1.38.13: alter Wert (Zündung aus) nicht als Gang zeigen

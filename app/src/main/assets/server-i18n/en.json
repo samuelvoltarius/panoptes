@@ -415,6 +415,26 @@
         "label": "Turn Guardian on (notice)",
         "note": "The one-time question after an update whether the Guardian should be on. Telegram goes direct."
       },
+      "surveillance_shock": {
+        "label": "Bump at the parked car",
+        "note": "The Guardian feels a shock. Also sent when the camera sees nobody."
+      },
+      "vehicle_security_unlocked": {
+        "label": "Car was unlocked",
+        "note": "Only if switched on under Guardian. With the time, no location."
+      },
+      "vehicle_security_left_open": {
+        "label": "Car is still open",
+        "note": "A few minutes after parking: not locked, or a door, the boot or a window is open."
+      },
+      "vehicle_security_foreign_drive": {
+        "label": "Drive without your phone",
+        "note": "The car is driving and none of your chosen phones is connected."
+      },
+      "pflege_faellig": {
+        "label": "Service and wheels due",
+        "note": "Only what you enter in the logbook under “Car care”. Once before and once when due."
+      },
       "navi_reicht_nicht": {
         "label": "Charge will not reach – new route?",
         "note": "During a guided route, once per route when the battery will not reach the next stop or destination. Only the name and arrival in percent, never a location. Nothing goes into the navigation automatically."
@@ -425,7 +445,25 @@
     "gewohnheit_probelauf": "Trial run: I would have carried out your habit now. Is that right?",
     "weiteres_geraet_titel": "Cockpit “{0}” wants to connect a phone",
     "weiteres_geraet_text": "Check number {0}",
+    "stoss_titel": "Bump at the car at {0}",
+    "stoss_text": "The Guardian felt a shock. You find the video in the recordings.",
+    "stoss_ohne_video": "The Guardian felt a shock. There is no separate video this time.",
+    "stoss_person": "A person was at the car.",
+    "stoss_mehr": "Earlier bumps before this: {0}.",
+    "aufgesperrt_titel": "Car was unlocked",
+    "aufgesperrt_text": "At {0}. If it was not you, check on the car.",
+    "offen_titel": "Car is still open",
+    "offen_text": "Parked at {0}. Please check: {1}.",
+    "offen_schloss": "not locked",
+    "offen_tuer": "door open",
+    "offen_kofferraum": "boot open",
+    "offen_fenster": "window open",
+    "fremdfahrt_titel": "Car is driving without your phone",
+    "fremdfahrt_text": "Switched on at {0}. None of your chosen phones is connected in the car. If it is not you, check on the car.",
     "ereignis_title": "Event at {0} saved",
+    "pflege_titel": "Car care",
+    "pflege_faellig": "{0}: due",
+    "pflege_bald": "{0}: due soon",
     "reicht_nicht_titel": "Charge will not reach – new route?",
     "reicht_nicht_ziel": "your destination",
     "reicht_nicht_text": "By estimate the battery will not reach {0} (arrival about {1} %).",
@@ -449,6 +487,7 @@
   },
   "parking": {
     "notify": {
+      "energy_rose_soc": "+{0}% battery",
       "started_title": "Car parked",
       "ended_title": "You're back at the car",
       "ended_body": "You were away {0}\n{1} clips · {2} vehicles came or went",
@@ -947,6 +986,18 @@
         "label": "Guard: photos and videos",
         "note": "Sends recordings to Telegram. The media notice must be confirmed first."
       },
+      "waechter_stoss": {
+        "label": "Bump at the parked car",
+        "note": "The Guardian feels a shock. Also sent when the camera sees nobody."
+      },
+      "fahrzeug_tuer": {
+        "label": "Door opened",
+        "note": "A door opens while the car is parked. Off by default."
+      },
+      "fahrzeug_sicherheit": {
+        "label": "Car open or moved by someone else",
+        "note": "Unlocked, left open and drive without your phone. You choose what is reported under Guardian."
+      },
       "waechter_schlaf": {
         "label": "Guard paused",
         "note": "The Guardian switched itself off (12 V battery, time limit) – with the reason."
@@ -1062,10 +1113,16 @@
       "erlaubt": "✅ Allowed – the Cockpit now shows the code for the phone.",
       "abgelehnt": "❌ Declined."
     },
+    "fremdfahrt": {
+      "knopf": "That is me",
+      "danke": "Thanks. No more alerts about this for 12 hours.",
+      "fehler": "Could not be saved."
+    },
     "ereignis": {
       "gesichert": "Panoptes: event at {0} saved (stored in the car only)."
     },
     "unfall": {
+      "vorab_ohne_video": "🚨 Panoptes: {0} on {1}\nLocation: {2}\nSpeed: {3} km/h\nNo video, because “Guardian only” is on.",
       "vorab": "🚨 Panoptes: {0} on {1}\nLocation: {2}\nSpeed: {3} km/h\nThe video follows.",
       "video": "🎥 Panoptes: {0} on {1}",
       "teil": "Part {0}/{1} ({2}–{3} s)",
@@ -2117,9 +2174,16 @@
       "stopp": "Guardian stops when …",
       "fahrt": "Driving",
       "aktionen": "Vehicle actions",
+      "warnungen": "Warnings",
       "webcam": "USB webcam"
     },
     "surveillance": {
+      "kiThreads": {
+        "title": "Processor cores for detection",
+        "help": "Economy is enough: the guardian detects the same things and the car computes less. Only pick “As before” if detection feels slower on your car.",
+        "1": "Economy (default)",
+        "4": "As before"
+      },
       "triggerMode": {
         "title": "When should the Guardian record?",
         "help": "Your choice. Without a choice the previous behaviour applies (AI detection everywhere)."
@@ -2434,6 +2498,10 @@
       }
     },
     "energie": {
+      "schlafenInRuhezonen": {
+        "title": "Sleep in quiet zones",
+        "help": "When the car is parked in a quiet zone (e.g. at home), it may sleep completely. This protects the starter battery. It then cannot be reached there until the next start: not from your phone, not via Telegram and not from your smart home. The charging plan and rules pause too. The guardian does not watch in quiet zones anyway. Everywhere else nothing changes."
+      },
       "profil": {
         "title": "Energy while parked",
         "help": "How much Panoptes protects the starter battery while parked. Normal = as before. Economy: keep-screen-awake only while the guardian is on, GPS every 10 s while parked, guardian camera throttled when idle (full rate on motion). Minimal: additionally no keep-screen-awake, GPS every 30 s, stronger throttling. Values you set yourself still apply.",
@@ -2567,6 +2635,24 @@
       "startbildschirm": {
         "title": "Panoptes Launcher as home screen",
         "help": "Pressing Home then takes you to the Panoptes Launcher instead of the BYD home screen. After switching on, the launcher asks whether it should stay. If you do not tap Keep within 5 minutes, everything goes back by itself. You can go back at any time: the house button in the launcher, this switch, or Telegram \"/startbildschirm original\". The BYD home screen stays in the car and is never deleted."
+      }
+    },
+    "warnungen": {
+      "stoss": {
+        "title": "Report a bump at the parked car",
+        "help": "If someone bumps your car you get an alert, even if the camera sees nobody. The Guardian must be armed. Many bumps in a row are combined. Default: on."
+      },
+      "offenGelassen": {
+        "title": "Report when the car stays open",
+        "help": "Five minutes after parking: not locked, or a door, the boot or a window is open. Once per stop. Default: on."
+      },
+      "aufgesperrt": {
+        "title": "Report when the car is unlocked",
+        "help": "Also comes when you unlock it yourself. With the time, no location. Default: off."
+      },
+      "fremdfahrt": {
+        "title": "Report when the car drives without your phone",
+        "help": "One minute after switching on, Panoptes checks whether your phone is there via Bluetooth. Choose your phone below. While driving, Telegram only arrives right away if the bot runs all the time. Default: off."
       }
     },
     "webcam": {
@@ -2788,6 +2874,10 @@
       }
     },
     "recording": {
+      "nurWaechter": {
+        "title": "Guardian only",
+        "help": "Panoptes records nothing while driving. That takes load off the car. Important: there is then no crash clip while driving either. The instant Telegram message still arrives, but without a video. While parked, the guardian watches as always. When you turn this off, your previous settings apply again. The blind-spot view still needs the camera if it is on."
+      },
       "ereignisClip": {
         "title": "Save events automatically",
         "help": "After hard braking or a bump, Panoptes saves 20 seconds before and after. Nothing else is stored. Clips stay only in the car or on the USB stick. Works from the next drive. Panoptes does not save a clip while slowly manoeuvring at the start of a drive.",
@@ -3039,6 +3129,42 @@
       "temp": "Outside °C"
     }
   },
+  "fahrtenbuch_zweck": {
+    "titel": "Logbook {0}",
+    "dienstlich": "Business",
+    "privat": "Private",
+    "offen": "Not marked yet",
+    "luecke": "Not recorded",
+    "zwischen": "between {0} and {1}",
+    "geld_summe": "Mileage allowance ({0} per km)",
+    "summe": "Totals",
+    "leer": "No trips in this period.",
+    "geloescht": "Trip deleted",
+    "hinweis": "Made in your car. The file stays with you. Panoptes does not check whether a tax office accepts it.",
+    "spalte": {
+      "datum": "Date",
+      "beginn": "Departure",
+      "ende": "Arrival",
+      "km_start": "Odometer start",
+      "km_ende": "Odometer end",
+      "km": "km",
+      "art": "Type",
+      "zweck": "Purpose",
+      "von": "From",
+      "nach": "To",
+      "geld": "Mileage allowance",
+      "eingetragen": "Entered on",
+      "geaendert": "Later changes"
+    },
+    "protokoll": {
+      "titel": "Changes",
+      "wann": "Changed on",
+      "fahrt": "Trip",
+      "was": "Field",
+      "alt": "Before",
+      "neu": "After"
+    }
+  },
   "update_hinweis": {
     "mobil": "About {0} over mobile data.",
     "titel": "New version {0}",
@@ -3151,7 +3277,7 @@
       },
       "annaeherung": {
         "title": "Unlock when approaching",
-        "text": "The car unlocks by itself when your paired phone is very close: the phone checks in, the car briefly looks for it via Bluetooth and compares the locations (at most 25 m). Only when the car is off and locked and the guard is not recording, at most once per approach. If nobody opens a door within 60 seconds, it locks again. Anyone who has your phone can get into the car. A radio amplifier could make the phone seem closer than it is. You get a Telegram message right away every time and can switch the automatic off there with /aktionen automatik aus."
+        "text": "The car unlocks by itself when your paired phone is very close: the phone checks in, the car briefly looks for it via Bluetooth and compares the locations (at most 25 m). Only when the car is off and locked and the guard is not recording, at most once per approach. If the phone reports that it has been lying still for 10 minutes or more, the car stays locked. If nobody opens a door within 60 seconds, it locks again. Anyone who has your phone can get into the car. A radio amplifier could make the phone seem closer than it is. You get a Telegram message right away every time and can switch the automatic off there with /aktionen automatik aus."
       }
     },
     "push_annaeherung_auf": "Unlocked on approach – phone “{0}”",

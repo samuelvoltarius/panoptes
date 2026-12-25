@@ -107,6 +107,10 @@
   "sha256": "71a01b30cfc9121696384828d02ad9cdc00b0115d0b2308c336d4aa4503fc82b",
   "v": "7"
  },
+ "belastung.js": {
+  "sha256": "546c63ecb600c03bf6d7e02cbed8c0b7b7d6abd126bdafd237ffef67964b8ecc",
+  "v": "1"
+ },
  "belegung.js": {
   "sha256": "e790948feae9e705587dabe0e776b650ae7e3a8ca5a2bd0b473291832af3f9fc",
   "v": "2"
@@ -172,8 +176,8 @@
   "v": "3"
  },
  "einrichtung-web.js": {
-  "sha256": "dfbe21910f40956b351b51d8799949a43e18f3d8947dd562b58081ddebbe3545",
-  "v": "15"
+  "sha256": "09bfb9b7fccba01f321337c01ae5e6a40f80038806bdf48877d38bb23250f7c7",
+  "v": "16"
  },
  "einstellungen.js": {
   "sha256": "00e44093af8c28f38c2c56ff622a652902e0d15d3412c486994d03b02c57f5ce",
@@ -198,6 +202,10 @@
  "fahrt-statistik.js": {
   "sha256": "b28da0ae280d3b555a7e7a91acea32fd21ce10fb62dd2b4629b24c9e4d613aab",
   "v": "6"
+ },
+ "fahrtenbuch-zweck.js": {
+  "sha256": "4e14aa1c8a7832c42bce49b93b2e2af7630784df4c464198127fb88ce2a8d84d",
+  "v": "1"
  },
  "fahrzeug-foto.js": {
   "sha256": "1efbef4b8ead6a9d36b63050d299357c607f3df1b5d3cd7318bd2b90f61747b7",
@@ -324,12 +332,16 @@
   "v": "4"
  },
  "parking.js": {
-  "sha256": "58bb134eb6e3ab2b99b7a2441ee574f9e3562812664314600b0d64ccb66154ab",
-  "v": "11"
+  "sha256": "4361128b71bfaa8b3786ca0c590008dc01008c76182703d1fa98ef928f023f5f",
+  "v": "12"
  },
  "performance.js": {
   "sha256": "6bd4981e95638c850cf87bd6e393a98a7c8a6e1c7226f0a9b51714c0312e0cfe",
   "v": "15"
+ },
+ "pflege.js": {
+  "sha256": "aeebdf2602cdf7638c3f4c5a8506377507f326f6582246e532f4e54edfa5b79e",
+  "v": "1"
  },
  "pip.js": {
   "sha256": "67678203b950ee124e67f530d0855cbfcdc9b18fa7716bdf7a41e048337578bf",
@@ -349,6 +361,10 @@
  },
  "regel-satz.js": {
   "sha256": "c2f2132f148edfdd772898e55ef4b9b0ba59ae165e7504215d1712c57f885b83",
+  "v": "1"
+ },
+ "regel-vorlagen.js": {
+  "sha256": "f842bff69d324bda3a2b260415e705018bb325e3d819f3c136930419095337cf",
   "v": "1"
  },
  "reinigung.js": {
@@ -491,9 +507,13 @@
   "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95",
   "v": "12"
  },
+ "trip-zaehler.js": {
+  "sha256": "d40531716bdbb9b2964af9fdce8ba1db47cea40f5c66f690451f2fcedb045f6c",
+  "v": "1"
+ },
  "trips.js": {
-  "sha256": "a345503bbe2cc0a0e868899c1b56da1a4abbcb8c04d63ec90cddb7d05e2e80fc",
-  "v": "panoptes13"
+  "sha256": "b61e9b9ee3b310c68fb70afb737f880f6b4efa4e887f342271ab1d50cbb70dd5",
+  "v": "panoptes14"
  },
  "ts-https.js": {
   "sha256": "f2de951e18771994bb10e4468b7161f31fc98b6781d4c4c92ad8128ae1f180cc",
@@ -517,6 +537,10 @@
  },
  "webcam-live.js": {
   "sha256": "d92583ae17c8de11bc536df3e67b4ee9ba75dd57d38238883e33199a79cb8772",
+  "v": "1"
+ },
+ "webdav-karte.js": {
+  "sha256": "c720cd0e95a0ddb3cf2a12d16cae3f92d7755306272538acb387616c9659a643",
   "v": "1"
  },
  "wireguard.js": {

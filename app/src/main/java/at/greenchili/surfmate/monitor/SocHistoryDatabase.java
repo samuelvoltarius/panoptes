@@ -2715,6 +2715,11 @@ public class SocHistoryDatabase {
         return 0L;
     }
 
+    /** Gab es seit {@code seitMs} eine Akku-Probe mit laufender Ladung? */
+    public synchronized boolean ladeProbeSeit(long seitMs) {
+        return maxChargingHeartbeat(seitMs, Long.MAX_VALUE) > 0L;
+    }
+
     /**
      * SoC% from the LAST charging heartbeat in the window, or NaN.
      *

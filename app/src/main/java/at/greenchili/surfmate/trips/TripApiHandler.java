@@ -792,6 +792,11 @@ public class TripApiHandler {
         if (!deleted) {
             return errorResponse("Failed to delete trip", 500);
         }
+        try {
+            FahrtAngabenSpeicher.fahrtGeloescht(db, trip.startTime, System.currentTimeMillis());
+        } catch (Exception e) {
+            logger.warn("Zweck-Angaben der gelöschten Fahrt blieben stehen (" + e.getClass().getSimpleName() + ")");
+        }
 
         // Delete telemetry file if it exists
         if (trip.telemetryFilePath != null && !trip.telemetryFilePath.isEmpty()) {

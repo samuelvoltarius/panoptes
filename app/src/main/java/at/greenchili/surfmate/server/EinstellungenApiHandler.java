@@ -617,6 +617,12 @@ public final class EinstellungenApiHandler {
             } catch (Throwable ignored) {
             }
         }
+        // 0.1.43.51 „Nur Wächter“ sofort umsetzen (sonst spätestens nach 5 s, EreignisMonitor)
+        if (e.gespeichert.has("recording." + at.greenchili.surfmate.recording.NurWaechter.SCHALTER)) {
+            at.greenchili.surfmate.recording.RecordingModeManager rmm =
+                    at.greenchili.surfmate.daemon.CameraDaemon.getRecordingModeManager();
+            if (rmm != null) rmm.nurWaechterAbgleichen();
+        }
         // 0.1.39 „Am PC anmelden“: sofort neu lesen; aus = alle PC-Kopplungen widerrufen (Zugang über die Brücke zu)
         if (e.gespeichert.has(at.greenchili.surfmate.auth.PcZugang.SCHALTER)
                 || e.gespeichert.has(at.greenchili.surfmate.auth.PcZugang.TAGES_MB_SCHLUESSEL)) {

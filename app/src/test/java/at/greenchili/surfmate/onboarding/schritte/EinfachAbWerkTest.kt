@@ -143,6 +143,23 @@ class EinfachAbWerkTest {
         }
     }
 
+    // ------------------------------------------------------------------ 0.1.43.51 Hinweis auf BYDs Fahr-PIN
+
+    @Test fun fahrPinHinweisAmDisplayUndImWeb() {
+        val fertig = datei("src/main/java/at/greenchili/surfmate/onboarding/schritte/WeitereSchritte.kt")
+        val web = datei("src/main/assets/web/shared/einrichtung-web.js")
+        for (k in listOf("titel", "text", "grenze")) {
+            assertTrue("Display $k", fertig.contains("t.web(\"einr.fahrpin.$k\")"))
+            assertTrue("Web $k", web.contains("t('fahrpin.$k')"))
+        }
+        for (l in listOf("de", "en", "fr", "it", "nl")) {
+            val f = JSONObject(datei("src/main/assets/web/i18n/$l.json")).getJSONObject("einr").getJSONObject("fahrpin")
+            for (k in listOf("titel", "text", "grenze")) assertTrue("$l/$k", f.optString(k).contains("PIN", ignoreCase = true))
+            // keine falsche Sicherheit: Grenze und „kann Panoptes nicht prüfen“ stehen immer dabei
+            assertTrue(l, f.getString("grenze").contains("NFC") && f.getString("grenze").contains("Panoptes"))
+        }
+    }
+
     @Test fun chromium74() {
         val web = datei("src/main/assets/web/shared/einrichtung-web.js")
         for (verboten in listOf("?.", "??", "gap:", "inset:", "=>", "let ", "const "))

@@ -127,11 +127,22 @@ public final class UnfallTelegram {
      * Datum steht mit dabei, weil die Meldung auch Stunden später nachgeholt werden kann.
      */
     public static String vorabText(String grund, long ereignisMs, double lat, double lng, double kmh) {
+        return vorabText(grund, ereignisMs, lat, lng, kmh, true);
+    }
+
+    /** {@code videoFolgt} false: „Nur Wächter“ ist an, es gibt kein Video. */
+    public static String vorabText(String grund, long ereignisMs, double lat, double lng, double kmh,
+                                   boolean videoFolgt) {
         String ort = ortLink(lat, lng);
         if (ort.isEmpty()) {
             ort = at.greenchili.surfmate.server.Messages.text("telegram.unfall.ort_unbekannt", "unknown (no GPS fix)");
         }
         String tempo = Double.isNaN(kmh) || kmh < 0 ? "–" : String.format(Locale.ROOT, "%.0f", kmh);
+        if (!videoFolgt) {
+            return at.greenchili.surfmate.server.Messages.text("telegram.unfall.vorab_ohne_video",
+                    "🚨 Panoptes: {0} at {1}\nLocation: {2}\nSpeed: {3} km/h\nNo video, because “Guardian only” is on.",
+                    artText(grund), zeitText(ereignisMs), ort, tempo);
+        }
         return at.greenchili.surfmate.server.Messages.text("telegram.unfall.vorab",
                 "🚨 Panoptes: {0} at {1}\nLocation: {2}\nSpeed: {3} km/h\nThe video follows.",
                 artText(grund), zeitText(ereignisMs), ort, tempo);

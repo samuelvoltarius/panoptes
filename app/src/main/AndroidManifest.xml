@@ -576,6 +576,17 @@
             </intent-filter>
         </receiver>
 
+        <!-- 0.1.43.51 Fahrt ohne dein Handy: welche gekoppelten Geräte verbunden sind. Nur Shell/System (DUMP), sucht nicht. -->
+        <receiver
+            android:name="at.greenchili.surfmate.receiver.HandyBluetoothReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="at.greenchili.surfmate.BT_HANDYS" />
+            </intent-filter>
+        </receiver>
+
         <!-- 0.1.27 Ereignis-Clip: „Ereignis gesichert“ (Toast, ohne Ton/Licht). Nur Shell/System (DUMP). -->
         <receiver
             android:name="at.greenchili.surfmate.receiver.EreignisReceiver"

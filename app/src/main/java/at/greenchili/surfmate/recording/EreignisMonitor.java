@@ -29,6 +29,9 @@ import java.util.concurrent.TimeUnit;
  *       Zeit, nach dem Sichern das Video (Kernstück um den Auslöser zuerst). Ist der Schalter aus, bleibt es beim
  *       optionalen Text ohne Ort ({@code recording.ereignisTelegram}).</li>
  * </ul>
+ * „Nur Wächter“ (0.1.43.51, {@link NurWaechter}): kein Ring, also kein Clip; mit {@code recording.unfallTelegram}
+ * bleibt die Erkennung an und schickt nur die Sofort-Nachricht.
+ *
  * Am Auto wird nichts geschaltet; es entsteht nur eine Videodatei im eigenen Ordner.
  */
 public final class EreignisMonitor {
@@ -45,7 +48,11 @@ public final class EreignisMonitor {
 
     private final EreignisErkenner erkenner = new EreignisErkenner(ZweiSensoren.geraet());
     private ScheduledExecutorService exec;
+    /** Clips werden gesichert (Schalter an und nicht „Nur Wächter“). */
     private volatile boolean aktiv;
+    /** Erkennung läuft: {@link #aktiv} oder „Nur Wächter“ mit Sofort-Nachricht. */
+    private volatile boolean erkennt;
+    private boolean schalter;
     private long configGelesen = Long.MIN_VALUE / 2;
     private long sensorBefehl;
     private boolean sensorVonUns;
@@ -83,7 +90,7 @@ public final class EreignisMonitor {
     /** Braucht der Ereignis-Clip gerade den Sensor? (für den Wächter, bevor er ihn abschaltet) */
     public static boolean brauchtSensor() {
         EreignisMonitor m = instance;
-        return m != null && m.aktiv && m.warFahrend;
+        return m != null && m.erkennt && m.warFahrend;
     }
 
     /** Für /status. */
@@ -94,18 +101,22 @@ public final class EreignisMonitor {
 
     private void takt() {
         long jetzt = System.currentTimeMillis();
+        at.greenchili.surfmate.recording.RecordingModeManager rmm =
+                at.greenchili.surfmate.daemon.CameraDaemon.getRecordingModeManager();
         if (jetzt - configGelesen >= CONFIG_MS) {
             configGelesen = jetzt;
             boolean neu = EreignisClip.aktiv();
-            if (neu != aktiv) {
-                aktiv = neu;
+            if (neu != schalter) {
+                schalter = neu;
                 logger.info("Ereignis-Clip " + (neu ? "an" : "aus"));
                 schalterGeaendert();
             }
+            if (rmm != null) rmm.nurWaechterAbgleichen();
+            NurWaechter.Ereignis e = NurWaechter.ereignis(neu, rmm != null && rmm.isNurWaechter(), UnfallTelegram.an());
+            aktiv = e == NurWaechter.Ereignis.CLIP;
+            erkennt = e != NurWaechter.Ereignis.AUS;
         }
 
-        at.greenchili.surfmate.recording.RecordingModeManager rmm =
-                at.greenchili.surfmate.daemon.CameraDaemon.getRecordingModeManager();
         boolean accAn = rmm != null && rmm.isAccOn();
         boolean fahrend = rmm != null && accAn
                 && RecordingModeManager.isDrivingGear(rmm.getCurrentGear());
@@ -115,7 +126,7 @@ public final class EreignisMonitor {
         if ((warFahrend && !fahrend && accAn) || (!warAccAn && accAn && !fahrend)) offeneUebernehmen();
         warAccAn = accAn;
 
-        if (!aktiv) {
+        if (!erkennt) {
             if (warFahrend) erkenner.tempo(jetzt, Double.NaN, false);
             warFahrend = false;
             sensorFreigeben();
@@ -189,7 +200,7 @@ public final class EreignisMonitor {
     /** IMU_BATCH vom Sidecar (IPC-Lesethread). Kostet nichts, solange nicht aktiv. */
     public static void onImuBatch(JSONObject frame) {
         EreignisMonitor m = instance;
-        if (m == null || !m.aktiv || !m.warFahrend || frame == null) return;
+        if (m == null || !m.erkennt || !m.warFahrend || frame == null) return;
         at.greenchili.surfmate.roadsense.detect.ImuFrameCodec.Decoded d;
         try {
             d = at.greenchili.surfmate.roadsense.detect.ImuFrameCodec.INSTANCE.decode(frame);
@@ -228,7 +239,8 @@ public final class EreignisMonitor {
     // ---------------------------------------------------------------- Sichern
 
     private void ausloesen(EreignisErkenner.Grund g) {
-        if (!aktiv) return;
+        if (!erkennt) return;
+        final boolean mitClip = aktiv;
         if (sichertGerade) {
             logger.info("Ereignis erkannt (" + g + "), Sicherung läuft schon");
             return;
@@ -238,8 +250,8 @@ public final class EreignisMonitor {
         // 0.1.36: Auslöser jetzt festhalten (Werte, Schwellen, Gang, Tempo), geschrieben wird er neben den Clip.
         final org.json.JSONObject ausloeser = ausloeserInfo(g, erkenner.letzteDetails(), ereignisMs,
                 erkenner.letzteKmh());
-        logger.info(String.format(java.util.Locale.ROOT, "Ereignis erkannt: %s – sichere Clip (Tempo %.0f km/h%s)",
-                g, erkenner.letzteKmh(),
+        logger.info(String.format(java.util.Locale.ROOT, "Ereignis erkannt: %s – %s (Tempo %.0f km/h%s)",
+                g, mitClip ? "sichere Clip" : "Nur Wächter, kein Clip", erkenner.letzteKmh(),
                 g == EreignisErkenner.Grund.STOSS
                         ? String.format(java.util.Locale.ROOT, ", Stoß %.1f m/s²", erkenner.letzteSpitze()) : ""));
         EreignisErkenner.Details det = erkenner.letzteDetails();
@@ -249,8 +261,8 @@ public final class EreignisMonitor {
             try {
                 // 0.1.43.28: sofort, noch vor dem Sichern – kommt auch an, wenn die Einheit danach ausfällt.
                 // Hier auf dem eigenen Thread, nicht auf dem Sensor-/IPC-Lesethread (Config lesen, GPS).
-                UnfallVersand.vorab(g.name(), ereignisMs, kmhJetzt);
-                sichern(g, ereignisMs, ausloeser);
+                UnfallVersand.vorab(g.name(), ereignisMs, kmhJetzt, mitClip);
+                if (mitClip) sichern(g, ereignisMs, ausloeser);
             } finally {
                 sichertGerade = false;
             }

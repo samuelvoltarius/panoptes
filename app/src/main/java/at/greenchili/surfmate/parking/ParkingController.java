@@ -364,11 +364,11 @@ public final class ParkingController implements ParkingHooks.Listener, Detection
                 e.put("liveKwh", kwhNow);
                 e.put("kwh", kwhDelta);
                 e.put("source", ParkingSession.ENERGY_SRC_BMS);
-                e.put("charged", kwhDelta >= ParkingSession.MIN_ENERGY_KWH);
+                e.put("charged", kwhDelta >= ParkingSession.MIN_ENERGY_KWH && warLadung(socDelta, s.startedMs));
                 e.put("measurable", Math.abs(kwhDelta) >= ParkingSession.MIN_ENERGY_KWH);
             } else {
                 boolean measurable = Math.abs(socDelta) >= ParkingSession.MIN_SOC_DELTA_PERCENT;
-                e.put("charged", socDelta >= ParkingSession.MIN_SOC_DELTA_PERCENT);
+                e.put("charged", socDelta >= ParkingSession.MIN_SOC_DELTA_PERCENT && warLadung(socDelta, s.startedMs));
                 e.put("measurable", measurable);
                 if (measurable) {
                     double est = env.estimateEnergyKwh(Math.abs(socDelta));
@@ -383,6 +383,15 @@ public final class ParkingController implements ParkingHooks.Listener, Detection
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    /**
+     * 0.1.43.51: Die Anzeige einer ruhenden Batterie kann von selbst um ein paar Prozent steigen. „Geladen“ heißt es
+     * deshalb nur mit einer Lade-Probe in dieser Zeit oder bei einem Anstieg, der anders nicht möglich ist.
+     */
+    private boolean warLadung(double socDelta, long seitMs) {
+        if (socDelta >= ParkingSession.SICHER_GELADEN_PROZENT) return true;
+        try { return env.geladenSeit(seitMs); } catch (Throwable t) { return false; }
     }
 
     /** Asset directory for a session (created lazily by writers). */
@@ -829,13 +838,7 @@ public final class ParkingController implements ParkingHooks.Listener, Detection
                 }
             } catch (Throwable ignored) {}
             try { s.endRemainKwh = env.readRemainKwh(); } catch (Throwable ignored) {}
-            // "Charged" follows the channel that answers: BMS kWh first (its own
-            // noise floor), else SoC above one quantization step.
-            if (s.hasKwhBookends()) {
-                s.chargedWhileParked = s.endRemainKwh - s.startRemainKwh >= ParkingSession.MIN_ENERGY_KWH;
-            } else if (s.hasSocBookends()) {
-                s.chargedWhileParked = s.socDeltaPercent() >= ParkingSession.MIN_SOC_DELTA_PERCENT;
-            }
+            s.chargedWhileParked = s.akkuGestiegen() && warLadung(s.socDeltaPercent(), s.startedMs);
         }
         // -1 = the recordings index is not available (e.g. still warming up
         // right after a daemon restart): unknown, not zero.

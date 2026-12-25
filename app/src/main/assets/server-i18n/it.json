@@ -421,6 +421,26 @@
         "label": "Attiva il Guardiano (avviso)",
         "note": "La domanda unica dopo un aggiornamento: il Guardiano deve essere attivo. Telegram parte direttamente."
       },
+      "surveillance_shock": {
+        "label": "Urto all’auto parcheggiata",
+        "note": "Il Guardiano sente una scossa. Arriva anche se la telecamera non vede nessuno."
+      },
+      "vehicle_security_unlocked": {
+        "label": "Auto sbloccata",
+        "note": "Solo se attivato in Guardiano. Con l’ora, senza luogo."
+      },
+      "vehicle_security_left_open": {
+        "label": "Auto ancora aperta",
+        "note": "Qualche minuto dopo il parcheggio: non chiusa a chiave, oppure porta, bagagliaio o finestrino aperti."
+      },
+      "vehicle_security_foreign_drive": {
+        "label": "Viaggio senza il tuo telefono",
+        "note": "L’auto è in marcia e nessuno dei telefoni scelti è collegato."
+      },
+      "pflege_faellig": {
+        "label": "Manutenzione e ruote in scadenza",
+        "note": "Solo ciò che inserisci nel diario di viaggio in “Cura”. Una volta prima e una volta alla scadenza."
+      },
       "navi_reicht_nicht": {
         "label": "Non basta – nuovo percorso?",
         "note": "Durante un percorso guidato, una volta per percorso se la batteria non basta fino alla prossima sosta o alla destinazione. Solo il nome e l’arrivo in percentuale, mai una posizione. Nulla va automaticamente al navigatore."
@@ -431,7 +451,25 @@
     "gewohnheit_probelauf": "Prova: adesso avrei eseguito la tua abitudine. Va bene?",
     "weiteres_geraet_titel": "Cockpit «{0}» vuole collegare un telefono",
     "weiteres_geraet_text": "Numero di controllo {0}",
+    "stoss_titel": "Urto all’auto alle {0}",
+    "stoss_text": "Il Guardiano ha sentito una scossa. Trovi il video nelle registrazioni.",
+    "stoss_ohne_video": "Il Guardiano ha sentito una scossa. Questa volta non c’è un video separato.",
+    "stoss_person": "Una persona era vicino all’auto.",
+    "stoss_mehr": "Altri urti prima: {0}.",
+    "aufgesperrt_titel": "L’auto è stata sbloccata",
+    "aufgesperrt_text": "Alle {0}. Se non eri tu, controlla l’auto.",
+    "offen_titel": "L’auto è ancora aperta",
+    "offen_text": "Parcheggiata alle {0}. Controlla: {1}.",
+    "offen_schloss": "non chiusa a chiave",
+    "offen_tuer": "porta aperta",
+    "offen_kofferraum": "bagagliaio aperto",
+    "offen_fenster": "finestrino aperto",
+    "fremdfahrt_titel": "L’auto viaggia senza il tuo telefono",
+    "fremdfahrt_text": "Accesa alle {0}. Nessuno dei telefoni scelti è collegato in auto. Se non sei tu, controlla l’auto.",
     "ereignis_title": "Evento delle {0} salvato",
+    "pflege_titel": "Cura dell’auto",
+    "pflege_faellig": "{0}: scaduto",
+    "pflege_bald": "{0}: in scadenza",
     "reicht_nicht_titel": "Non basta – nuovo percorso?",
     "reicht_nicht_ziel": "la tua destinazione",
     "reicht_nicht_text": "Secondo la stima la batteria non basta fino a {0} (arrivo circa {1} %).",
@@ -455,6 +493,7 @@
   },
   "parking": {
     "notify": {
+      "energy_rose_soc": "+{0}% batteria",
       "started_title": "Auto parcheggiata",
       "ended_title": "Sei tornato all'auto",
       "ended_body": "Sei stato via {0}\n{1} registrazioni · {2} veicoli arrivati o partiti",
@@ -953,6 +992,18 @@
         "label": "Sorveglianza: foto e video",
         "note": "Invia le registrazioni a Telegram. Prima va confermato l'avviso sui contenuti multimediali."
       },
+      "waechter_stoss": {
+        "label": "Urto all’auto parcheggiata",
+        "note": "Il Guardiano sente una scossa. Arriva anche se la telecamera non vede nessuno."
+      },
+      "fahrzeug_tuer": {
+        "label": "Porta aperta",
+        "note": "Si apre una porta mentre l’auto è parcheggiata. Spento di serie."
+      },
+      "fahrzeug_sicherheit": {
+        "label": "Auto aperta o spostata da altri",
+        "note": "Sbloccata, lasciata aperta e viaggio senza il tuo telefono. In Guardiano scegli cosa segnalare."
+      },
       "waechter_schlaf": {
         "label": "Sorveglianza in pausa",
         "note": "Il Guardiano si è spento da solo (batteria 12 V, limite di tempo) – con il motivo."
@@ -1068,10 +1119,16 @@
       "erlaubt": "✅ Consentito – il Cockpit ora mostra il codice per il telefono.",
       "abgelehnt": "❌ Rifiutato."
     },
+    "fremdfahrt": {
+      "knopf": "Sono io",
+      "danke": "Grazie. Nessun altro avviso per 12 ore.",
+      "fehler": "Impossibile salvare."
+    },
     "ereignis": {
       "gesichert": "Panoptes: evento delle {0} salvato (solo nell’auto)."
     },
     "unfall": {
+      "vorab_ohne_video": "🚨 Panoptes: {0} il {1}\nLuogo: {2}\nVelocità: {3} km/h\nNessun video, perché «Solo Guardiano» è attivo.",
       "vorab": "🚨 Panoptes: {0} il {1}\nLuogo: {2}\nVelocità: {3} km/h\nIl video segue.",
       "video": "🎥 Panoptes: {0} il {1}",
       "teil": "Parte {0}/{1} ({2}–{3} s)",
@@ -2123,9 +2180,16 @@
       "stopp": "Il Guardiano si ferma quando …",
       "fahrt": "Viaggio",
       "aktionen": "Azioni del veicolo",
+      "warnungen": "Avvisi",
       "webcam": "Webcam USB"
     },
     "surveillance": {
+      "kiThreads": {
+        "title": "Core del processore per il rilevamento",
+        "help": "La modalità risparmio basta: il Guardiano riconosce le stesse cose e l’auto calcola meno. Scegli «Come prima» solo se il rilevamento sembra più lento sulla tua auto.",
+        "1": "Risparmio (predefinito)",
+        "4": "Come prima"
+      },
       "triggerMode": {
         "title": "Quando deve registrare il Guardiano?",
         "help": "Decidi tu. Senza una scelta vale il comportamento precedente (riconoscimento con IA ovunque)."
@@ -2440,6 +2504,10 @@
       }
     },
     "energie": {
+      "schlafenInRuhezonen": {
+        "title": "Dormire nelle zone tranquille",
+        "help": "Quando l’auto è parcheggiata in una zona tranquilla (ad es. a casa), può dormire del tutto. Così si protegge la batteria di avviamento. Lì non è raggiungibile fino al prossimo avvio: né dal telefono, né tramite Telegram, né dalla smart home. Anche il piano di ricarica e le regole vanno in pausa. Nelle zone tranquille il Guardiano comunque non sorveglia. Altrove non cambia nulla."
+      },
       "profil": {
         "title": "Energia da fermo",
         "help": "Quanto Panoptes protegge la batteria di avviamento da fermo. Normale = come prima. Risparmio: schermo sempre acceso solo con il Guardiano attivo, GPS da fermo ogni 10 s, telecamera del Guardiano rallentata a riposo (a piena frequenza al primo movimento). Minimo: inoltre niente schermo sempre acceso, GPS ogni 30 s, rallentamento più forte. I valori che hai impostato tu restano validi.",
@@ -2573,6 +2641,24 @@
       "startbildschirm": {
         "title": "Panoptes Launcher come schermata iniziale",
         "help": "Con Home si arriva poi al Panoptes Launcher invece che alla schermata iniziale BYD. Dopo l'attivazione il launcher chiede se deve restare. Se non tocchi Mantieni entro 5 minuti, tutto torna da solo. Si può tornare indietro in ogni momento: tasto casa nel launcher, questo interruttore o Telegram \"/startbildschirm original\". La schermata iniziale BYD resta nell'auto e non viene mai cancellata."
+      }
+    },
+    "warnungen": {
+      "stoss": {
+        "title": "Segnala un urto all’auto parcheggiata",
+        "help": "Se qualcuno urta la tua auto ricevi un avviso, anche se la telecamera non vede nessuno. Il Guardiano deve essere armato. Molti urti di seguito vengono riuniti. Di serie: attivo."
+      },
+      "offenGelassen": {
+        "title": "Segnala se l’auto resta aperta",
+        "help": "Cinque minuti dopo il parcheggio: non chiusa a chiave, oppure porta, bagagliaio o finestrino aperti. Una volta per sosta. Di serie: attivo."
+      },
+      "aufgesperrt": {
+        "title": "Segnala quando l’auto viene sbloccata",
+        "help": "Arriva anche quando la sblocchi tu. Con l’ora, senza luogo. Di serie: spento."
+      },
+      "fremdfahrt": {
+        "title": "Segnala se l’auto viaggia senza il tuo telefono",
+        "help": "Un minuto dopo l’accensione Panoptes controlla se il tuo telefono è presente via Bluetooth. Scegli il telefono qui sotto. In viaggio Telegram arriva subito solo se il bot è sempre attivo. Di serie: spento."
       }
     },
     "webcam": {
@@ -2794,6 +2880,10 @@
       }
     },
     "recording": {
+      "nurWaechter": {
+        "title": "Solo Guardiano",
+        "help": "Durante la guida Panoptes non registra nulla. Così l’auto è meno sotto carico. Importante: durante la guida non c’è quindi nemmeno una clip d’incidente. Il messaggio immediato su Telegram arriva comunque, ma senza video. Da fermo il Guardiano sorveglia come sempre. Se lo spegni, valgono di nuovo le impostazioni di prima. La vista dell’angolo cieco usa ancora la telecamera, se è attiva."
+      },
       "ereignisClip": {
         "title": "Salva eventi automaticamente",
         "help": "Dopo una frenata brusca o un urto, Panoptes salva 20 secondi prima e dopo. Nient’altro viene salvato. Le clip restano solo in auto o sulla chiavetta USB. Attivo dal prossimo viaggio. Durante le manovre lente all’inizio di un viaggio, Panoptes non salva nessuna clip.",
@@ -3045,6 +3135,42 @@
       "temp": "Esterno °C"
     }
   },
+  "fahrtenbuch_zweck": {
+    "titel": "Diario di viaggio {0}",
+    "dienstlich": "Di lavoro",
+    "privat": "Privato",
+    "offen": "Ancora da indicare",
+    "luecke": "Non registrato",
+    "zwischen": "tra {0} e {1}",
+    "geld_summe": "Rimborso chilometrico ({0} al km)",
+    "summe": "Totali",
+    "leer": "Nessun viaggio in questo periodo.",
+    "geloescht": "Viaggio eliminato",
+    "hinweis": "Creato nell’auto. Il file resta a te. Panoptes non verifica se il fisco lo accetta.",
+    "spalte": {
+      "datum": "Data",
+      "beginn": "Partenza",
+      "ende": "Arrivo",
+      "km_start": "Km iniziali",
+      "km_ende": "Km finali",
+      "km": "km",
+      "art": "Tipo",
+      "zweck": "Motivo",
+      "von": "Luogo di partenza",
+      "nach": "Luogo di arrivo",
+      "geld": "Rimborso chilometrico",
+      "eingetragen": "Inserito il",
+      "geaendert": "Modifiche successive"
+    },
+    "protokoll": {
+      "titel": "Modifiche",
+      "wann": "Modificato il",
+      "fahrt": "Viaggio",
+      "was": "Campo",
+      "alt": "Prima",
+      "neu": "Dopo"
+    }
+  },
   "update_hinweis": {
     "mobil": "Circa {0} con i dati mobili.",
     "titel": "Nuova versione {0}",
@@ -3157,7 +3283,7 @@
       },
       "annaeherung": {
         "title": "Apri all’avvicinamento",
-        "text": "L’auto si apre da sola quando il tuo telefono associato è vicinissimo: il telefono si annuncia, l’auto lo cerca brevemente via Bluetooth e confronta le posizioni (al massimo 25 m). Solo se l’auto è spenta e chiusa e la sorveglianza non sta registrando, al massimo una volta per avvicinamento. Se nessuno apre una porta entro 60 secondi, si richiude. Chi ha il tuo telefono entra in auto. Un amplificatore radio potrebbe far sembrare il telefono più vicino di quanto sia. Ricevi ogni volta subito un messaggio Telegram e puoi disattivare l’automatico lì con /aktionen automatik aus."
+        "text": "L’auto si apre da sola quando il tuo telefono associato è vicinissimo: il telefono si annuncia, l’auto lo cerca brevemente via Bluetooth e confronta le posizioni (al massimo 25 m). Solo se l’auto è spenta e chiusa e la sorveglianza non sta registrando, al massimo una volta per avvicinamento. Se il telefono segnala di essere fermo da 10 minuti o più, l’auto resta chiusa. Se nessuno apre una porta entro 60 secondi, si richiude. Chi ha il tuo telefono entra in auto. Un amplificatore radio potrebbe far sembrare il telefono più vicino di quanto sia. Ricevi ogni volta subito un messaggio Telegram e puoi disattivare l’automatico lì con /aktionen automatik aus."
       }
     },
     "push_annaeherung_auf": "Aperta all’avvicinamento – telefono «{0}»",

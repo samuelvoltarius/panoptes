@@ -36,6 +36,7 @@ public final class WebHandyGuard {
             "/api/bruecke", "/api/dev-view/",
             "/api/appupdate", "/api/update/",
             "/api/handy/",
+            "/api/ble/handys",   // 0.1.43.51 Handy-Auswahl für „Fahrt ohne dein Handy“: nur am Auto oder mit vollem Login
             "/api/dateien",   // Dateien Handy ↔ Auto: nur mit Recht „dateien“ der Kopplung dahinter (dateienErlaubt)
             "/api/apk",   // 0.1.43.30 Apps installieren: Hochladen/Lesen/Verwerfen nur mit Recht „apps_installieren“ (apkErlaubt)
             "/api/display",   // 0.1.37 Hintergrundbild und Display-Sperre: nur am Auto oder mit vollem Login
@@ -72,6 +73,8 @@ public final class WebHandyGuard {
             "fahrzeugAktionen",
             // P3 (06.12.2026): Regel-Aktion „HTTP an fremde Adresse“ (Zielliste, verschlüsselte Kopfzeile)
             "httpExtern",
+            // 0.1.43.51 eigener Speicher für behaltene Aufnahmen: nur über /api/aufnahmen/webdav am Auto oder mit Login
+            "webdav",
             // Web-Feinschliff 07.12.2026 (Befund B6): „Shell-Befehle erlauben“ (automation.allowShell) nur am Display
             // oder mit vollem Login; der direkte Weg POST /api/automations/settings sperrt AutomationApiHandler
             "automation",

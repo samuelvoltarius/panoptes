@@ -177,6 +177,11 @@ public final class BluetoothStateMonitor {
                     } catch (Throwable ignored) { /* malformed extra — fall back to the adapter */ }
                     String action = intent.getAction();
                     boolean connectEdge = BluetoothDevice.ACTION_ACL_CONNECTED.equals(action);
+                    // 0.1.43.51: für „Fahrt ohne dein Handy“ merken, wann ein Gerät zuletzt da war (nur im Speicher)
+                    if (connectEdge && hint != null) {
+                        at.greenchili.surfmate.ble.HandyBluetooth.verbunden(hint.getAddress(),
+                                android.os.SystemClock.elapsedRealtime());
+                    }
                     publish(false, connectEdge ? hint : null);
                     // A connect whose name is still unresolved gets one short retry, so the name
                     // lands in ~1s instead of waiting for the next periodic re-assert.

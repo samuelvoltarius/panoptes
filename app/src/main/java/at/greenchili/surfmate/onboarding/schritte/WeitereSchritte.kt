@@ -414,6 +414,10 @@ class FertigSchritt(a: Assistent, private val host: AssistentHost) : SchrittAnsi
         liste = spalte()
         dazu(liste)
         liste.dazu(a.text(t.res(R.string.einr_fertig_pruefe), 17f, leise = true))
+        // 0.1.43.51: Hinweis auf BYDs eigene Fahr-PIN (nur Text; ob das Auto sie hat, weiß Panoptes nicht)
+        dazu(a.text(t.web("einr.fahrpin.titel"), 19f, fett = true), 28f)
+        dazu(a.text(t.web("einr.fahrpin.text"), 16f), 4f)
+        dazu(a.text(t.web("einr.fahrpin.grenze"), 16f, leise = true), 6f)
     }
 
     override fun betreten() {

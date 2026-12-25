@@ -229,7 +229,7 @@ public final class FahrtenbuchDatei {
         };
     }
 
-    private static java.util.Map<String, String> abfrage(String path) {
+    static java.util.Map<String, String> abfrage(String path) {
         java.util.Map<String, String> m = new java.util.HashMap<>();
         int q = path.indexOf('?');
         if (q < 0) return m;

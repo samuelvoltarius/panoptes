@@ -4804,6 +4804,8 @@ public class CameraDaemon {
             } catch (Exception e) {
                 log("Tmp cleanup error: " + e.getMessage());
             }
+            // 0.1.43.51: abgebrochene Aufnahmen im Hintergrund retten
+            at.greenchili.surfmate.surveillance.AufnahmeRettung.einschalten();
 
             // Initialize TelemetryDataCollector for overlay (needs app context)
             // Moved after RecordingModeManager init since sharedAppContext may not exist yet
@@ -5762,6 +5764,7 @@ public class CameraDaemon {
                 // knows lock state is READABLE on this trim and must NOT override a
                 // genuine unlock.
                 sawValidLockReading = true;
+                at.greenchili.surfmate.surveillance.Warnungen.schloss(locked, source);   // 0.1.43.51
                 // Publish the central-lock state to the AUTOMATION engine — this is the single
                 // funnel every definite lock reading (SDK OTA poll + cloud) converges through, so
                 // a "when the car locks/unlocks" trigger and a "only while locked" condition both
@@ -8348,8 +8351,10 @@ public class CameraDaemon {
             at.greenchili.surfmate.telegram.ZurueckAmAuto.beiAccAus(System.currentTimeMillis());
             // 03.11.2026 Abschaltbericht (ohne Ort) + Wächter-Merker für „Verlust im Stand“, eigener Thread
             at.greenchili.surfmate.telegram.AbschaltBericht.beiAccAus(System.currentTimeMillis());
+            at.greenchili.surfmate.surveillance.Warnungen.beiAccAus(System.currentTimeMillis());   // 0.1.43.51
         } else {
             at.greenchili.surfmate.telegram.AbschaltBericht.beiAccAn(System.currentTimeMillis());
+            at.greenchili.surfmate.surveillance.Warnungen.beiAccAn(System.currentTimeMillis());   // 0.1.43.51
             at.greenchili.surfmate.handy.Annaeherung.zuendungAn();   // 0.1.38.8: nächste Annäherung darf wieder
             at.greenchili.surfmate.telegram.ZurueckAmAuto.beiAccAn(System.currentTimeMillis());
             at.greenchili.surfmate.parking.ParkingHooks.onAccOn(transitionGeneration);
@@ -9530,6 +9535,7 @@ public class CameraDaemon {
      */
     private static void startStandWachZustand() {
         Thread t = new Thread(() -> {
+            boolean ruhezone = false;
             while (true) {
                 try {
                     at.greenchili.surfmate.surveillance.GpuSurveillancePipeline p = gpuPipeline;
@@ -9547,6 +9553,11 @@ public class CameraDaemon {
                         at.greenchili.surfmate.mqtt.MqttConnectionManager m = mqttConnectionManager;
                         mqtt = m != null && m.hatEingeschaltete();
                     } catch (Throwable ignored) { }
+                    at.greenchili.surfmate.monitor.GpsMonitor g = at.greenchili.surfmate.monitor.GpsMonitor.getInstance();
+                    long fix = g.isLoadedFromCache() ? 0L : g.getFixElapsedMs();
+                    ruhezone = at.greenchili.surfmate.power.StandWachBedarf.ruhezoneBelegt(ruhezone, accAus,
+                            at.greenchili.surfmate.surveillance.SafeLocationManager.getInstance().isInSafeZone(),
+                            fix > 0 ? android.os.SystemClock.elapsedRealtime() - fix : -1L);
                     at.greenchili.surfmate.power.StandWachBedarf.schreibe(
                             at.greenchili.surfmate.power.StandWachBedarf.zustand(System.currentTimeMillis(),
                                     android.os.SystemClock.uptimeMillis(),
@@ -9555,7 +9566,7 @@ public class CameraDaemon {
                                     at.greenchili.surfmate.surveillance.GuardStopMonitor.aktuellerGrund(),
                                     at.greenchili.surfmate.camping.Camping.aktiv(),
                                     at.greenchili.surfmate.camping.Tiermodus.aktiv(),
-                                    fernansicht, accAus, mqtt));
+                                    fernansicht, accAus, mqtt, ruhezone));
                 } catch (Throwable t2) {
                     log("StandWachZustand: " + t2.getMessage());
                 }

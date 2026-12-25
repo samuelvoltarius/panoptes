@@ -207,6 +207,16 @@ public final class DaemonParkingEnvironment implements ParkingEnvironment {
     }
 
     @Override
+    public boolean geladenSeit(long seitMs) {
+        if (isCharging()) return true;
+        try {
+            return at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance().ladeProbeSeit(seitMs);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
     public double readSocPercent() {
         try {
             at.greenchili.surfmate.byd.BydVehicleData d = BydDataCollector.getInstance().getData();

@@ -409,4 +409,104 @@ public class StandWachBedarfTest {
     static String lies(String p) throws Exception {
         return new String(Files.readAllBytes(Paths.get(p)), StandardCharsets.UTF_8);
     }
+
+    // ------------------------------------------------------------------ 0.1.43.51 Schlafen in Ruhezonen
+
+    /** Zu Hause abgestellt, Wächter pausiert, alles gekoppelt, Option an. */
+    private static StandWachBedarf.Lage zuhause() {
+        StandWachBedarf.Lage l = new StandWachBedarf.Lage();
+        l.waechterAn = l.telegramErreichbar = l.haGekoppelt = l.mqtt = l.gekoppelt = true;
+        l.zustandBekannt = l.accAus = l.ruhezone = l.schlafOption = true;
+        return l;
+    }
+
+    @Test
+    public void ruhezoneSchlaeftNurMitOption() {
+        StandWachBedarf.Lage l = zuhause();
+        assertNull(StandWachBedarf.grund(l));
+        assertFalse(StandWachBedarf.mcuWecken(l));
+        l.schlafOption = false;
+        assertEquals("waechter", StandWachBedarf.grund(l));
+        assertTrue(StandWachBedarf.mcuWecken(l));
+    }
+
+    @Test
+    public void ruhezoneNurSicherAbgestelltUndOhneKamera() {
+        StandWachBedarf.Lage l = zuhause();
+        l.ruhezone = false;
+        assertEquals("woanders bleibt der Wächter wach", "waechter", StandWachBedarf.grund(l));
+        l = zuhause();
+        l.kameraLaeuft = true;
+        assertEquals("Wächter doch scharf", "waechter", StandWachBedarf.grund(l));
+        l = zuhause();
+        l.accAus = false;
+        assertEquals("Auto an oder Zustand noch von der Fahrt", "waechter", StandWachBedarf.grund(l));
+        l = zuhause();
+        l.zustandBekannt = false;
+        assertEquals("waechter", StandWachBedarf.grund(l));
+        assertTrue(StandWachBedarf.mcuWecken(l));
+    }
+
+    @Test
+    public void ruhezoneLaufendesHaeltWach() {
+        StandWachBedarf.Lage l = zuhause(); l.camping = true;
+        assertEquals("camping", StandWachBedarf.grund(l));
+        assertTrue(StandWachBedarf.mcuWecken(l));
+        l.batterieStopp = true;
+        assertNull("Batterieschutz geht auch hier vor", StandWachBedarf.grund(l));
+        l = zuhause(); l.tiermodus = true;
+        assertEquals("tiermodus", StandWachBedarf.grund(l));
+        l.batterieStopp = true;
+        assertEquals("tiermodus", StandWachBedarf.grund(l));
+        l = zuhause(); l.aufnahme = true;
+        assertEquals("aufnahme", StandWachBedarf.grund(l));
+        l = zuhause(); l.update = true;
+        assertEquals("update", StandWachBedarf.grund(l));
+        l = zuhause(); l.fernzugriff = true;
+        assertEquals("fernzugriff", StandWachBedarf.grund(l));
+    }
+
+    /** Ganzer Weg über Config und Zustandsdatei: schlafen zu Hause, losfahren, woanders abstellen. */
+    @Test
+    public void ruhezoneUeberDieZustandsdatei() throws Exception {
+        JSONObject root = new JSONObject().put("surveillance", new JSONObject().put("surveillanceEnabled", true))
+                .put("energie", new JSONObject().put(StandWachBedarf.SCHLAF_SCHALTER, true));
+        JSONObject daheim = StandWachBedarf.zustand(JETZT, 1_000L, false, false, null, false, false, false, true,
+                true, true);
+        assertNull(StandWachBedarf.grund(StandWachBedarf.lage(root, daheim, false, JETZT + 10_000L, 11_000L)));
+        // nach acht Stunden Schlaf (Wachzeit kaum weiter): schläft wieder ein statt zu pendeln
+        assertNull(StandWachBedarf.grund(StandWachBedarf.lage(root, daheim, false, JETZT + 8 * 3_600_000L, 20_000L)));
+        JSONObject faehrt = StandWachBedarf.zustand(JETZT, 1_000L, false, false, null, false, false, false, false,
+                true, true);
+        assertEquals("waechter", StandWachBedarf.grund(StandWachBedarf.lage(root, faehrt, false, JETZT, 1_000L)));
+        JSONObject woanders = StandWachBedarf.zustand(JETZT, 1_000L, false, false, null, false, false, false, true,
+                true, false);
+        assertEquals("waechter", StandWachBedarf.grund(StandWachBedarf.lage(root, woanders, false, JETZT, 1_000L)));
+        // Zustand einer älteren Version (Feld fehlt) und Option nicht gesetzt: wie bisher
+        daheim.remove("ruhezone");
+        assertEquals("waechter", StandWachBedarf.grund(StandWachBedarf.lage(root, daheim, false, JETZT, 1_000L)));
+        root.remove("energie");
+        daheim.put("ruhezone", true);
+        assertEquals("waechter", StandWachBedarf.grund(StandWachBedarf.lage(root, daheim, false, JETZT, 1_000L)));
+    }
+
+    @Test
+    public void ruhezoneNurMitFrischemOrt() {
+        long f = StandWachBedarf.ORT_FRISCH_MS;
+        assertTrue("frischer Ort beim Abstellen", StandWachBedarf.ruhezoneBelegt(false, true, true, 5_000));
+        assertTrue("Garage: danach kein GPS mehr", StandWachBedarf.ruhezoneBelegt(true, true, true, 8 * 3_600_000L));
+        assertFalse("Fahrt ohne GPS, alter Ort", StandWachBedarf.ruhezoneBelegt(false, true, true, f + 1));
+        assertFalse("Neustart im Stand, nur gemerkter Ort", StandWachBedarf.ruhezoneBelegt(false, true, true, -1));
+        assertFalse("losgefahren", StandWachBedarf.ruhezoneBelegt(true, false, true, 0));
+        assertFalse("Zone verlassen oder abgeschaltet", StandWachBedarf.ruhezoneBelegt(true, true, false, 0));
+    }
+
+    @Test
+    public void ruhezoneSchalterAbWerkAus() {
+        at.greenchili.surfmate.einstellungen.Feld f = at.greenchili.surfmate.einstellungen.Katalog.finde(
+                at.greenchili.surfmate.einstellungen.Katalog.felder(
+                        new at.greenchili.surfmate.einstellungen.Katalog.Kontext()), "energie.schlafenInRuhezonen");
+        assertEquals(Boolean.FALSE, f.standard);
+        assertTrue(f.nurLesendExtern);
+    }
 }

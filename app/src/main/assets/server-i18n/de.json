@@ -415,6 +415,26 @@
         "label": "Wächter einschalten (Hinweis)",
         "note": "Die einmalige Frage nach einem Update, ob der Wächter an sein soll. Telegram geht direkt."
       },
+      "surveillance_shock": {
+        "label": "Stoß am geparkten Auto",
+        "note": "Der Wächter spürt eine Erschütterung. Kommt auch, wenn die Kamera niemanden erkennt."
+      },
+      "vehicle_security_unlocked": {
+        "label": "Auto wurde aufgesperrt",
+        "note": "Nur wenn unter Wächter eingeschaltet. Mit Uhrzeit, ohne Ort."
+      },
+      "vehicle_security_left_open": {
+        "label": "Auto ist noch offen",
+        "note": "Einige Minuten nach dem Abstellen: nicht zugesperrt oder Tür, Kofferraum oder Fenster offen."
+      },
+      "vehicle_security_foreign_drive": {
+        "label": "Fahrt ohne dein Handy",
+        "note": "Das Auto fährt und keins deiner gewählten Handys ist verbunden."
+      },
+      "pflege_faellig": {
+        "label": "Wartung und Räder fällig",
+        "note": "Nur was du im Fahrtenbuch unter „Pflege“ einträgst. Einmal vorher und einmal zum Termin."
+      },
       "navi_reicht_nicht": {
         "label": "Reicht nicht – neue Route?",
         "note": "Während einer geführten Route einmal je Route, wenn der Akku bis zum nächsten Stopp oder Ziel nicht reicht. Nur Name und Ankunft in Prozent, nie ein Ort. Ins Navi geht nichts automatisch."
@@ -425,7 +445,25 @@
     "gewohnheit_probelauf": "Probelauf: Jetzt hätte ich deine Gewohnheit ausgeführt. Passt das?",
     "weiteres_geraet_titel": "Cockpit „{0}“ möchte ein Handy verbinden",
     "weiteres_geraet_text": "Prüfzahl {0}",
+    "stoss_titel": "Stoß am Auto um {0}",
+    "stoss_text": "Der Wächter hat eine Erschütterung gespürt. Das Video findest du bei den Aufnahmen.",
+    "stoss_ohne_video": "Der Wächter hat eine Erschütterung gespürt. Dieses Mal gibt es kein eigenes Video.",
+    "stoss_person": "Eine Person war beim Auto.",
+    "stoss_mehr": "Weitere Stöße davor: {0}.",
+    "aufgesperrt_titel": "Auto wurde aufgesperrt",
+    "aufgesperrt_text": "Um {0}. Warst du das nicht, schau nach dem Auto.",
+    "offen_titel": "Auto ist noch offen",
+    "offen_text": "Abgestellt um {0}. Bitte nachsehen: {1}.",
+    "offen_schloss": "nicht zugesperrt",
+    "offen_tuer": "Tür offen",
+    "offen_kofferraum": "Kofferraum offen",
+    "offen_fenster": "Fenster offen",
+    "fremdfahrt_titel": "Auto fährt ohne dein Handy",
+    "fremdfahrt_text": "Eingeschaltet um {0}. Keins deiner gewählten Handys ist im Auto verbunden. Bist du das nicht, schau nach dem Auto.",
     "ereignis_title": "Ereignis um {0} gesichert",
+    "pflege_titel": "Pflege",
+    "pflege_faellig": "{0}: fällig",
+    "pflege_bald": "{0}: bald fällig",
     "reicht_nicht_titel": "Reicht nicht – neue Route?",
     "reicht_nicht_ziel": "dein Ziel",
     "reicht_nicht_text": "Bis {0} reicht der Akku laut Schätzung nicht (Ankunft etwa {1} %).",
@@ -449,6 +487,7 @@
   },
   "parking": {
     "notify": {
+      "energy_rose_soc": "+{0} % Akku",
       "started_title": "Auto geparkt",
       "ended_title": "Du bist wieder am Auto",
       "ended_body": "Du warst {0} weg\n{1} Aufnahmen · {2} Fahrzeuge kamen oder gingen",
@@ -947,6 +986,18 @@
         "label": "Wächter: Fotos und Videos",
         "note": "Schickt Aufnahmen an Telegram. Vorher muss der Hinweis zu Medien bestätigt sein."
       },
+      "waechter_stoss": {
+        "label": "Stoß am geparkten Auto",
+        "note": "Der Wächter spürt eine Erschütterung. Kommt auch, wenn die Kamera niemanden erkennt."
+      },
+      "fahrzeug_tuer": {
+        "label": "Tür geöffnet",
+        "note": "Eine Tür geht auf, während das Auto parkt. Standard aus."
+      },
+      "fahrzeug_sicherheit": {
+        "label": "Auto offen oder fremd bewegt",
+        "note": "Aufgesperrt, offen gelassen und Fahrt ohne dein Handy. Was gemeldet wird, stellst du unter Wächter ein."
+      },
       "waechter_schlaf": {
         "label": "Wächter pausiert",
         "note": "Der Wächter ist von selbst ausgegangen (12-V-Batterie, Zeitgrenze) – mit Grund."
@@ -1062,10 +1113,16 @@
       "erlaubt": "✅ Erlaubt – das Cockpit zeigt jetzt den Code fürs Handy.",
       "abgelehnt": "❌ Abgelehnt."
     },
+    "fremdfahrt": {
+      "knopf": "Das bin ich",
+      "danke": "Danke. 12 Stunden lang kommt dazu keine Meldung.",
+      "fehler": "Konnte nicht gespeichert werden."
+    },
     "ereignis": {
       "gesichert": "Panoptes: Ereignis um {0} gesichert (nur im Auto gespeichert)."
     },
     "unfall": {
+      "vorab_ohne_video": "🚨 Panoptes: {0} am {1}\nOrt: {2}\nTempo: {3} km/h\nKein Video, weil „Nur Wächter“ an ist.",
       "vorab": "🚨 Panoptes: {0} am {1}\nOrt: {2}\nTempo: {3} km/h\nDas Video folgt.",
       "video": "🎥 Panoptes: {0} am {1}",
       "teil": "Teil {0}/{1} ({2}–{3} s)",
@@ -2117,9 +2174,16 @@
       "stopp": "Wächter stoppt, wenn …",
       "fahrt": "Fahrt",
       "aktionen": "Fahrzeug-Aktionen",
+      "warnungen": "Warnungen",
       "webcam": "USB-Webcam"
     },
     "surveillance": {
+      "kiThreads": {
+        "title": "Rechenkerne für die Erkennung",
+        "help": "Sparsam reicht: Der Wächter erkennt damit dasselbe und das Auto rechnet weniger. „Wie früher“ nur nehmen, wenn die Erkennung auf deinem Auto träger wirkt.",
+        "1": "Sparsam (Standard)",
+        "4": "Wie früher"
+      },
       "triggerMode": {
         "title": "Wann soll der Wächter aufnehmen?",
         "help": "Du entscheidest selbst. Ohne Wahl gilt das bisherige Verhalten (KI-Erkennung überall)."
@@ -2434,6 +2498,10 @@
       }
     },
     "energie": {
+      "schlafenInRuhezonen": {
+        "title": "In Ruhezonen schlafen",
+        "help": "Steht das Auto in einer Ruhezone (z. B. Zuhause), darf es ganz schlafen. Das schont die Starterbatterie. Dort ist es dann bis zum nächsten Start nicht erreichbar: nicht vom Handy, nicht über Telegram und nicht vom Smart Home. Auch Ladeplan und Regeln pausieren. Der Wächter passt in Ruhezonen ohnehin nicht auf. Überall sonst bleibt alles wie gehabt."
+      },
       "profil": {
         "title": "Energie im Stand",
         "help": "Wie stark Panoptes die Starterbatterie im Stand schont. Normal = wie bisher. Sparsam: Bildschirm-Wachhalten nur bei eingeschaltetem Wächter, GPS im Stand alle 10 s, Wächter-Kamera im Leerlauf gedrosselt (bei Bewegung sofort volle Rate). Minimal: zusätzlich kein Bildschirm-Wachhalten, GPS alle 30 s, stärkere Drosselung. Einzelwerte, die du selbst gesetzt hast, gelten weiter.",
@@ -2567,6 +2635,24 @@
       "startbildschirm": {
         "title": "Panoptes Launcher als Startbildschirm",
         "help": "Mit „Home“ kommst du dann zum Panoptes Launcher statt zum BYD-Startbildschirm. Nach dem Einschalten fragt der Launcher, ob er bleiben soll. Tippst du nicht innerhalb von 5 Minuten auf „Behalten“, geht alles von selbst zurück. Zurück geht jederzeit: Haus-Knopf im Launcher, dieser Schalter oder Telegram „/startbildschirm original“. Der BYD-Startbildschirm bleibt im Auto und wird nie gelöscht."
+      }
+    },
+    "warnungen": {
+      "stoss": {
+        "title": "Stoß am geparkten Auto melden",
+        "help": "Stößt jemand an dein Auto, kommt eine Meldung, auch wenn die Kamera niemanden erkennt. Der Wächter muss scharf sein. Bei vielen Stößen hintereinander werden sie zusammengefasst. Ab Werk: an."
+      },
+      "offenGelassen": {
+        "title": "Melden, wenn das Auto offen bleibt",
+        "help": "Fünf Minuten nach dem Abstellen: nicht zugesperrt, oder Tür, Kofferraum oder Fenster offen. Einmal je Halt. Ab Werk: an."
+      },
+      "aufgesperrt": {
+        "title": "Melden, wenn das Auto aufgesperrt wird",
+        "help": "Kommt auch, wenn du selbst aufsperrst. Mit Uhrzeit, ohne Ort. Ab Werk: aus."
+      },
+      "fremdfahrt": {
+        "title": "Melden, wenn das Auto ohne dein Handy fährt",
+        "help": "Eine Minute nach dem Einschalten schaut Panoptes, ob dein Handy per Bluetooth da ist. Wähle dazu unten dein Handy aus. Telegram kommt beim Fahren nur sofort an, wenn der Bot dauernd läuft. Ab Werk: aus."
       }
     },
     "webcam": {
@@ -2788,6 +2874,10 @@
       }
     },
     "recording": {
+      "nurWaechter": {
+        "title": "Nur Wächter",
+        "help": "Beim Fahren macht Panoptes keine Aufnahmen. Das entlastet das Auto. Wichtig: Dann gibt es beim Fahren auch keinen Unfall-Clip. Die Sofort-Nachricht an Telegram kommt weiter, aber ohne Video. Beim Parken passt der Wächter auf wie immer. Schaltest du es aus, gelten wieder deine bisherigen Einstellungen. Der Tote-Winkel-Blick braucht die Kamera weiter, wenn er an ist."
+      },
       "ereignisClip": {
         "title": "Ereignisse automatisch sichern",
         "help": "Bei einer Vollbremsung oder einem Stoß sichert Panoptes 20 Sekunden davor und danach. Sonst wird nichts gespeichert. Die Clips bleiben nur im Auto bzw. auf dem Stick. Wirkt ab der nächsten Fahrt. Beim langsamen Rangieren am Anfang einer Fahrt sichert Panoptes keinen Clip.",
@@ -3039,6 +3129,42 @@
       "temp": "Außen °C"
     }
   },
+  "fahrtenbuch_zweck": {
+    "titel": "Fahrtenbuch {0}",
+    "dienstlich": "Dienstlich",
+    "privat": "Privat",
+    "offen": "Noch offen",
+    "luecke": "Nicht aufgezeichnet",
+    "zwischen": "zwischen {0} und {1}",
+    "geld_summe": "Kilometergeld ({0} je km)",
+    "summe": "Summen",
+    "leer": "In diesem Zeitraum gibt es keine Fahrten.",
+    "geloescht": "Fahrt gelöscht",
+    "hinweis": "Im Auto erstellt. Die Datei bleibt bei dir. Ob ein Finanzamt sie anerkennt, prüft Panoptes nicht.",
+    "spalte": {
+      "datum": "Datum",
+      "beginn": "Abfahrt",
+      "ende": "Ankunft",
+      "km_start": "km-Stand Anfang",
+      "km_ende": "km-Stand Ende",
+      "km": "km",
+      "art": "Art",
+      "zweck": "Zweck",
+      "von": "Start",
+      "nach": "Ziel",
+      "geld": "Kilometergeld",
+      "eingetragen": "Eingetragen am",
+      "geaendert": "Spätere Änderungen"
+    },
+    "protokoll": {
+      "titel": "Änderungen",
+      "wann": "Geändert am",
+      "fahrt": "Fahrt",
+      "was": "Feld",
+      "alt": "Vorher",
+      "neu": "Nachher"
+    }
+  },
   "update_hinweis": {
     "mobil": "Etwa {0} über mobile Daten.",
     "titel": "Neue Version {0}",
@@ -3151,7 +3277,7 @@
       },
       "annaeherung": {
         "title": "Aufsperren beim Annähern",
-        "text": "Das Auto sperrt von selbst auf, wenn dein gekoppeltes Handy ganz nah ist: Das Handy meldet sich, das Auto sucht kurz per Bluetooth nach ihm und vergleicht die Standorte (höchstens 25 m). Nur wenn das Auto aus und zugesperrt ist und der Wächter gerade nichts aufnimmt, höchstens einmal je Annäherung. Öffnet in 60 Sekunden niemand eine Tür, sperrt es wieder zu. Wer dein Handy hat, kommt ins Auto. Ein Funk-Verstärker könnte das Handy näher wirken lassen, als es ist. Du bekommst jedes Mal sofort eine Telegram-Nachricht und kannst die Automatik dort mit /aktionen automatik aus abschalten."
+        "text": "Das Auto sperrt von selbst auf, wenn dein gekoppeltes Handy ganz nah ist: Das Handy meldet sich, das Auto sucht kurz per Bluetooth nach ihm und vergleicht die Standorte (höchstens 25 m). Nur wenn das Auto aus und zugesperrt ist und der Wächter gerade nichts aufnimmt, höchstens einmal je Annäherung. Meldet das Handy, dass es seit 10 Minuten oder länger still liegt, bleibt das Auto zu. Öffnet in 60 Sekunden niemand eine Tür, sperrt es wieder zu. Wer dein Handy hat, kommt ins Auto. Ein Funk-Verstärker könnte das Handy näher wirken lassen, als es ist. Du bekommst jedes Mal sofort eine Telegram-Nachricht und kannst die Automatik dort mit /aktionen automatik aus abschalten."
       }
     },
     "push_annaeherung_auf": "Aufgesperrt beim Annähern – Handy „{0}“",

@@ -520,7 +520,10 @@ public abstract class BydDataCollectorSammeln extends BydDataCollectorFastPoll {
         // dead outside that narrow window (the reported "lock trigger doesn't fire" bug).
         // Self-gated by anyReferenced so it costs nothing unless a rule keys off it.
         if (!diLink5FastRefresh
-                && anyReferenced(at.greenchili.surfmate.automation.condition.BydEvent.LOCK)) {
+                && (anyReferenced(at.greenchili.surfmate.automation.condition.BydEvent.LOCK)
+                // 0.1.43.51 „aufgesperrt“ melden, auch wenn der Wächter nicht aufs Schloss wartet (ab Werk aus)
+                || at.greenchili.surfmate.surveillance.WarnungenKonfig.an(
+                        at.greenchili.surfmate.surveillance.WarnungenKonfig.AUFGESPERRT))) {
             collectLockState();
         }
         // Nearest radar obstacle (cm) — radar/PDC device (parked-radar dependent).

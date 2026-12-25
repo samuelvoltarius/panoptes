@@ -346,6 +346,15 @@ public final class UnifiedTelegramConfig {
     public static boolean isHealthAlerts() { return load().optBoolean(K_HEALTH_ALERTS, true); }
     /** Update eingespielt / zurückgerollt. Std. an. */
     public static boolean isUpdateAlerts()   { return load().optBoolean(K_UPDATE_ALERTS, true); }
+    /** 0.1.43.51 Parkstoß. Std. an. */
+    public static final String K_STOSS_ALERTS = "stossAlerts";
+    public static boolean isStossAlerts()      { return load().optBoolean(K_STOSS_ALERTS, true); }
+    /** 0.1.43.51 Tür geöffnet beim Parken. Std. aus. */
+    public static final String K_TUER_ALERTS = "tuerAlerts";
+    public static boolean isTuerAlerts()       { return load().optBoolean(K_TUER_ALERTS, false); }
+    /** 0.1.43.51 Aufgesperrt, offen gelassen, Fremdfahrt (jede mit eigenem Hauptschalter {@code warnungen.*}). Std. an. */
+    public static final String K_SICHERHEIT_ALERTS = "sicherheitAlerts";
+    public static boolean isSicherheitAlerts() { return load().optBoolean(K_SICHERHEIT_ALERTS, true); }
     public static boolean isCampingAlerts()  { return load().optBoolean(K_CAMPING_ALERTS, true); }
 
     public static long getMediaNoticeAckAt() {

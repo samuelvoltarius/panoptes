@@ -106,6 +106,8 @@ public interface ParkingEnvironment {
      */
     default boolean isAccStateAuthoritative() { return true; }
     boolean isCharging();
+    /** Hat das Auto seit {@code seitMs} irgendwann geladen? */
+    default boolean geladenSeit(long seitMs) { return isCharging(); }
 
     /**
      * HV battery state of charge right now, percent in (0, 100], or NaN when no

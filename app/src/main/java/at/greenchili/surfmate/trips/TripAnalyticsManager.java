@@ -156,6 +156,7 @@ public class TripAnalyticsManager {
      * fire reliably during power-down, so this is a safety net.
      */
     public void onAccOff() {
+        at.greenchili.surfmate.pflege.Pflege.beiAccAus();   // 0.1.43.51: Erinnerung, auch ohne Fahrtenaufzeichnung
         if (!enabled || detector == null) return;
         if (detector.isTripActive()) {
             logger.info("ACC OFF — finalizing active trip");

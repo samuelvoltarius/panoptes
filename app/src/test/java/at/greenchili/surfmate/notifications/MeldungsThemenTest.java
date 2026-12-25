@@ -97,8 +97,11 @@ public class MeldungsThemenTest {
         a = MeldungsThemen.sicht(themen, null, std, geraete, true);
         assertTrue(zeile(a, "laden").getBoolean("handyTeilweise"));
         // Thema ohne Telegram / ohne Push
-        assertFalse(zeile(a, "tueren").getBoolean("telegramMoeglich"));
-        assertTrue(zeile(a, "tueren").isNull("telegram"));
+        assertFalse(zeile(a, "reicht_nicht").getBoolean("telegramMoeglich"));
+        assertTrue(zeile(a, "reicht_nicht").isNull("telegram"));
+        // 0.1.43.51: „Tür geöffnet“ gibt es auch per Telegram, ab Werk aus
+        assertTrue(zeile(a, "tueren").getBoolean("telegramMoeglich"));
+        assertFalse(zeile(a, "tueren").getBoolean("telegram"));
         // 0.1.38.1: „Updates“ hat jetzt auch Handy-Push (Kategorie system.updates, UpdateMeldung)
         assertTrue(zeile(a, "updates").getBoolean("handyMoeglich"));
     }

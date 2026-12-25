@@ -3302,6 +3302,7 @@ const TRIPS = {
             if (!tripData.success || !tripData.trip) return;
             const trip = tripData.trip;
             // 0.1.43.30: Aufnahmen dieser Fahrt darunter (fahrt-clips.js)
+            if (window.FahrtenbuchZweck) FahrtenbuchZweck.zeigen(trip, () => this._isCurrentDetailRequest(detailRequest));
             if (window.FahrtClips) FahrtClips.zeigen(trip, () => this._isCurrentDetailRequest(detailRequest));
 
             const recovered = this.isRecoveredTrip(trip);
@@ -3596,6 +3597,7 @@ const TRIPS = {
 
     hideDetail() {
         this._cancelDetailRequest();
+        if (window.FahrtenbuchZweck) FahrtenbuchZweck.leeren();
         if (window.FahrtClips) FahrtClips.leeren();
         this._resetDetailViewState();
         const detail = document.getElementById('tripDetail');

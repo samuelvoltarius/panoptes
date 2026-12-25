@@ -183,6 +183,61 @@ public class AnnaeherungTest {
         assertTrue(gemeldetAktionen.contains("aktionen.automatik_aus"));
     }
 
+    // ------------------------------------------------------------------ 0.1.43.51: Handy liegt still
+
+    JSONObject meldenStill(Object stillSeitS) throws Exception {
+        return Annaeherung.melden(meldung(LAT + 0.0001, LON, 6, naehe, LAT + 0.0001).put(StillGelegen.FELD, stillSeitS),
+                kid, kopplungen, u);
+    }
+
+    @Test
+    public void langeStillGelegenBleibtZu() throws Exception {
+        for (Object s : new Object[] {StillGelegen.MAX_S, StillGelegen.MAX_S + 0.5, 30L * 86_400}) {
+            JSONObject r = meldenStill(s);
+            assertEquals(r.toString(), StillGelegen.GRUND, r.optString("grund"));
+            assertEquals(Annaeherung.ABGELEHNT, status());
+            assertTrue("weder Scan noch Befehl", scans.isEmpty() && befehle.isEmpty());
+            jetzt += Annaeherung.SCAN_ABSTAND_MS + 1;
+        }
+        assertTrue("die Automatik bleibt an", FahrzeugAktionen.an(FahrzeugAktionen.ANNAEHERUNG));
+        // danach mit bewegtem Handy geht es ganz normal
+        meldenStill(3);
+        assertEquals(Annaeherung.WIEDER_ZU, status());
+    }
+
+    @Test
+    public void kurzStillOderOhneAngabeWieBisher() throws Exception {
+        for (Object s : new Object[] {0, StillGelegen.MAX_S - 1, JSONObject.NULL}) {
+            befehle.clear();
+            assertEquals(Annaeherung.PRUEFE, meldenStill(s).optString("status"));
+            assertEquals("[auf:" + kid + ", zu]", befehle.toString());
+            jetzt += Annaeherung.NEU_SCHARF_MS;
+        }
+    }
+
+    /** Die Angabe sperrt nur: „bewegt“ hebt keine andere Prüfung auf. */
+    @Test
+    public void bewegtHebtNichtsAuf() throws Exception {
+        schloss = -1;
+        assertEquals("schloss_unbekannt", meldenStill(0).optString("grund"));
+        schloss = 1;
+        jetzt += Annaeherung.SCAN_ABSTAND_MS + 1;
+        bakeSichtbar = false;
+        meldenStill(0);
+        assertEquals("nicht_in_der_naehe", Annaeherung.stand(kid).optString("grund"));
+        assertTrue(befehle.isEmpty());
+    }
+
+    @Test
+    public void unsinnigeStillAngabeWirdAbgelehnt() throws Exception {
+        for (Object s : new Object[] {-1, "3", true, new JSONObject()}) {
+            JSONObject r = meldenStill(s);
+            assertFalse(r.toString(), r.getBoolean("ok"));
+            assertEquals("werte", r.optString("grund"));
+        }
+        assertTrue(befehle.isEmpty());
+    }
+
     // ------------------------------------------------------------------ jede Bedingung sperrt
 
     void abgelehnt(String grund) throws Exception {

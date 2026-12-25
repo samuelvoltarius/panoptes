@@ -38,6 +38,16 @@
       "note": "Person at very close range or sustained dwell at the vehicle. Drop-everything alert."
     },
     {
+      "id": "surveillance.shock",
+      "label": "Bump at the parked car",
+      "group": "Surveillance",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/events.html?filter=sentry",
+      "bypassQuietHours": true,
+      "note": "The guard feels a shock while the car is parked. Sent even when the camera sees nobody."
+    },
+    {
       "id": "surveillance.proximity",
       "label": "Proximity alert",
       "group": "Surveillance",
@@ -163,6 +173,36 @@
       "severity": "info",
       "defaultClickUrl": "/vehicle-control.html",
       "note": "Fires when any door, hood, or trunk is closed while parked (ACC OFF)"
+    },
+    {
+      "id": "vehicle.security.unlocked",
+      "label": "Car unlocked",
+      "group": "Security",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/local/waechter.html",
+      "bypassQuietHours": true,
+      "note": "The parked car was unlocked. Main switch on the guard page, off by default."
+    },
+    {
+      "id": "vehicle.security.left_open",
+      "label": "Car still open",
+      "group": "Security",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/local/waechter.html",
+      "bypassQuietHours": true,
+      "note": "A few minutes after parking the car is not locked or a door, the boot or a window is open."
+    },
+    {
+      "id": "vehicle.security.foreign_drive",
+      "label": "Drive without your phone",
+      "group": "Security",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/local/waechter.html",
+      "bypassQuietHours": true,
+      "note": "The car is driving and none of the chosen phones is connected. Main switch on the guard page, off by default."
     },
     {
       "id": "vehicle.charging.started",
@@ -298,6 +338,15 @@
       "severity": "info",
       "defaultClickUrl": "/local/navi.html",
       "note": "0.1.43.41 V-9b: during a guided route, once per route when the battery will not reach the next stop or destination. Only the stop name and the estimated arrival in percent, never a position. Nothing goes into the navigation automatically. INFO, so TelegramSink skips it."
+    },
+    {
+      "id": "pflege.faellig",
+      "label": "Service, inspection, wheels due",
+      "group": "Vehicle",
+      "defaultEnabled": true,
+      "severity": "info",
+      "defaultClickUrl": "/local/trips.html#pflege",
+      "note": "0.1.43.51: only for entries the user added under Trips, Car care. Checked when the car is switched off, once 30 days or 1000 km before and once when due. INFO, so TelegramSink skips it."
     }
   ],
   "telegramHinweis": "Telegram-Kategorien (0.1.11, Koordination): NUR Ein/Aus je Kategorie; stufe dient nur der Sortierung/Anzeige. Eine Quelle für Web, Cockpit und Kern. key = Schlüssel im Abschnitt telegram.",
@@ -349,6 +398,15 @@
       "bestaetigung": "telegramMedien"
     },
     {
+      "id": "waechter.stoss",
+      "key": "stossAlerts",
+      "gruppe": "waechter",
+      "stufe": "warn",
+      "standard": true,
+      "label": "Bump at the parked car",
+      "note": "The guard feels a shock, even when the camera sees nobody."
+    },
+    {
       "id": "waechter.schlaf",
       "key": "guardStopAlerts",
       "gruppe": "waechter",
@@ -374,6 +432,24 @@
       "standard": true,
       "label": "Critical vehicle messages",
       "note": "Serious problems reported by the car or the app."
+    },
+    {
+      "id": "fahrzeug.sicherheit",
+      "key": "sicherheitAlerts",
+      "gruppe": "fahrzeug",
+      "stufe": "warn",
+      "standard": true,
+      "label": "Car open or moved by someone else",
+      "note": "Unlocked, left open, drive without your phone. Each has its own main switch on the guard page."
+    },
+    {
+      "id": "fahrzeug.tuer",
+      "key": "tuerAlerts",
+      "gruppe": "fahrzeug",
+      "stufe": "warn",
+      "standard": false,
+      "label": "Door opened",
+      "note": "A door opens while the car is parked. Off by default."
     },
     {
       "id": "fahrzeug.reifen",
@@ -444,6 +520,28 @@
       "telegram": [
         "tierAlerts",
         "tierCritical"
+      ]
+    },
+    {
+      "id": "stoss",
+      "label": "Bump at the parked car",
+      "push": [
+        "surveillance.shock"
+      ],
+      "telegram": [
+        "stossAlerts"
+      ]
+    },
+    {
+      "id": "sicherheit",
+      "label": "Car open or moved by someone else",
+      "push": [
+        "vehicle.security.unlocked",
+        "vehicle.security.left_open",
+        "vehicle.security.foreign_drive"
+      ],
+      "telegram": [
+        "sicherheitAlerts"
       ]
     },
     {
@@ -526,7 +624,9 @@
       "push": [
         "vehicle.security.door.opened"
       ],
-      "telegram": []
+      "telegram": [
+        "tuerAlerts"
+      ]
     },
     {
       "id": "wichtig",
@@ -554,6 +654,14 @@
       "label": "Charge will not reach",
       "push": [
         "navi.reicht_nicht"
+      ],
+      "telegram": []
+    },
+    {
+      "id": "pflege",
+      "label": "Service and wheels",
+      "push": [
+        "pflege.faellig"
       ],
       "telegram": []
     }

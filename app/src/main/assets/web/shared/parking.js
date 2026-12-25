@@ -60,7 +60,7 @@
         'parking.map': 'Map', 'parking.kind_close_pass': 'Close pass', 'parking.vehicle': 'Vehicle', 'parking.bike': 'Bike', 'parking.person': 'Person', 'parking.animal': 'Animal',
         'parking.status_paused': 'On · not running', 'parking.load_more': 'Load more sessions', 'parking.filter_all': 'All', 'parking.filter_days_90': '90 Days',
         'parking.enable': 'Turn on Parking Intelligence', 'parking.gps_label': 'GPS', 'parking.sentry_label': 'Sentry',
-        'parking.energy_used': 'Energy used', 'parking.soc_charged': 'Charged while parked',
+        'parking.battery_rise': 'Battery level', 'parking.energy_used': 'Energy used', 'parking.soc_charged': 'Charged while parked',
         'trip.filter.days_7': '7 Days', 'trip.filter.days_30': '30 Days'
     };
     function fallback(key, vars) {
@@ -133,13 +133,17 @@
     //   source     'bms' | 'soc'   (a '≈' marks the estimate)
     //   measurable above the source's noise floor — a flat reading is hidden,
     //              never shown as "0": the polled SoC gauge is whole-percent.
+    //   charged    gestiegen UND geladen; ein Anstieg ohne Ladung zeigt nur den Akkustand (0.1.43.51)
+    function nurGestiegen(e) { return !e.charged && (e.kwh != null ? e.kwh : e.socDelta) > 0; }
     function hasEnergy(s) {
-        return !!(s.energy && s.energy.measurable && (s.energy.kwh != null || s.energy.socDelta != null));
+        var e = s.energy;
+        if (!e || !e.measurable) return false;
+        return nurGestiegen(e) ? e.socDelta >= 0.5 : (e.kwh != null || e.socDelta != null);
     }
     function fmtEnergy(s) {
         if (!hasEnergy(s)) return null;
         var e = s.energy, parts = [];
-        if (e.kwh != null) {
+        if (e.kwh != null && !nurGestiegen(e)) {
             // "≈" leads for the SoC-derived estimate: "≈−0.66 kWh", never "−≈0.66".
             parts.push((e.source === 'soc' ? '≈' : '') + (e.kwh > 0 ? '+' : '−') + Math.abs(e.kwh).toFixedL(2) + ' kWh');
         }
@@ -151,6 +155,7 @@
         return parts.join(' · ');
     }
     function energyLabel(s) {
+        if (s.energy && nurGestiegen(s.energy)) return t('parking.battery_rise');
         return t(s.energy && s.energy.charged ? 'parking.soc_charged' : 'parking.energy_used');
     }
     function energyCapsule(s) {

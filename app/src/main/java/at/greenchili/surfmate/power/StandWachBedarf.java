@@ -33,6 +33,12 @@ import java.nio.file.Files;
  * <p>Der Wächter-Stopp mit Grund {@code window} oder {@code quietzone} zählt bewusst nicht: {@code window} hebt sich
  * zeitgesteuert auf, ein schlafendes Gerät würde das Wieder-Einschalten verpassen.
  *
+ * <p><b>Schlafen in Ruhezonen</b> (0.1.43.51, {@link #SCHLAF_SCHALTER}, ab Werk aus): Steht das Auto in einer aktiven
+ * Ruhezone (dort pausiert der Wächter ohnehin) und läuft die Kamera nicht, halten Wächter, Telegram, Smarthome und
+ * Kopplungen nicht mehr wach. Das Auto ist dort dann nicht erreichbar. Was gerade läuft (Aufnahme, Update, Fernzugriff,
+ * Camping, Tiermodus), hält weiter wach. Beim nächsten Start ist {@code accAus} falsch und die Regel gilt nicht mehr;
+ * an jedem anderen Ort ändert sich nichts.
+ *
  * <p>Den Laufzeit-Zustand (Wächter-Stopp, Camping, Tiermodus, Aufnahme, Kamera, Fernzugriff) kennt nur der
  * Kamera-Daemon. Er schreibt ihn alle {@link #SCHREIB_TAKT_MS} in {@link #DATEI}. Ist die Datei älter als
  * {@link #FRISCH_MS} oder fehlt sie, gilt „unbekannt“ und es bleibt wie bisher (wach).
@@ -45,6 +51,9 @@ import java.nio.file.Files;
 public final class StandWachBedarf {
 
     private StandWachBedarf() {}
+
+    /** Option in {@code energie}: in Ruhezonen schlafen, auch wenn etwas das Auto erreichbar halten soll. */
+    public static final String SCHLAF_SCHALTER = "schlafenInRuhezonen";
 
     /** Zustand des Kamera-Daemons für AccSentry-Daemon und App (gleicher Ordner, für alle lesbar). */
     public static final String DATEI = at.greenchili.surfmate.util.DaemonStorage.rebase(
@@ -88,6 +97,10 @@ public final class StandWachBedarf {
         public boolean kameraLaeuft;
         /** ACC aus laut Kamera-Daemon (autoritativ). */
         public boolean accAus;
+        /** Auto steht nachweislich in einer aktiven Ruhezone ({@link #ruhezoneBelegt}). */
+        public boolean ruhezone;
+        /** Option {@link #SCHLAF_SCHALTER}. */
+        public boolean schlafOption;
     }
 
     /** Hebel 1 + 10: Wachhalter (Schleife, künstliche Aktivität, WakeLocks, MCU wach) behalten? */
@@ -98,6 +111,11 @@ public final class StandWachBedarf {
     /** Erster Grund fürs Wachhalten (für Logs) oder null = darf schlafen. */
     public static String grund(Lage l) {
         if (l == null) return "unbekannt";
+        if (schlafOrt(l)) {
+            if (l.camping && !batterieschutz(l)) return "camping";
+            return l.tiermodus ? "tiermodus" : l.aufnahme ? "aufnahme" : l.update ? "update"
+                    : l.fernzugriff ? "fernzugriff" : null;
+        }
         if (l.waechterAn && !l.waechterGestoppt) return "waechter";
         if (batterieschutz(l)) {
             // Batterieschutz: nur, was gerade läuft oder ausdrücklich gewollt ist (und der Tiermodus, Tierschutz)
@@ -118,6 +136,25 @@ public final class StandWachBedarf {
         if (l.zustandBekannt && l.kameraLaeuft) return "kamera";   // Kamera läuft (auch ohne Wächter): nicht abwürgen
         if (!l.zustandBekannt) return "unbekannt";   // wie bisher: im Zweifel wach
         return null;
+    }
+
+    /** Schlafen in Ruhezonen gilt jetzt: nur mit frischem Zustand, sicher abgestellt und ohne laufende Kamera. */
+    public static boolean schlafOrt(Lage l) {
+        return l != null && l.schlafOption && l.zustandBekannt && l.accAus && l.ruhezone && !l.kameraLaeuft;
+    }
+
+    /** So alt darf der GPS-Ort beim Abstellen höchstens sein, damit er als „hier in der Ruhezone“ zählt. */
+    public static final long ORT_FRISCH_MS = 2 * 60_000L;
+
+    /**
+     * Steht das Auto nachweislich in der Ruhezone? Nur mit einem GPS-Ort von kurz vor oder nach dem Abstellen: Ohne
+     * GPS auf der ganzen Fahrt oder nach einem Neustart gälte sonst noch der alte Ort, das Auto schliefe woanders ein
+     * und der Wächter würde nie scharf. Einmal belegt gilt es bis zum nächsten Start (in der Garage gibt es kein GPS).
+     *
+     * @param fixAlterMs Alter des letzten echten GPS-Orts, negativ = keiner
+     */
+    public static boolean ruhezoneBelegt(boolean bisher, boolean accAus, boolean inRuhezone, long fixAlterMs) {
+        return accAus && inRuhezone && (bisher || (fixAlterMs >= 0 && fixAlterMs <= ORT_FRISCH_MS));
     }
 
     /** Wächter-Stopp v12/soc bekannt: Batterieschutz geht vor. */
@@ -144,6 +181,7 @@ public final class StandWachBedarf {
         if (l == null || !l.zustandBekannt) return true;
         if (l.kameraLaeuft || l.fernzugriff || l.update || l.tiermodus) return true;
         if (batterieschutz(l)) return false;
+        if (schlafOrt(l)) return l.camping;
         // Netz (an derselben Schiene) für Telegram, Smarthome, Kopplungen und Camping-Meldungen
         return l.telegramErreichbar || smarthome(l) || l.gekoppelt || l.camping;
     }
@@ -216,6 +254,7 @@ public final class StandWachBedarf {
         l.aufnahme = z.optBoolean("aufnahme", false);
         l.kameraLaeuft = z.optBoolean("kamera", false);
         l.accAus = z.optBoolean("accAus", false);
+        l.ruhezone = z.optBoolean("ruhezone", false);
         long fernBis = z.optLong("fernBis", 0L);
         l.fernzugriff = fernBis > now;
     }
@@ -245,6 +284,8 @@ public final class StandWachBedarf {
         l.waechterAn = s != null && s.optBoolean("surveillanceEnabled", false);
         l.telegramErreichbar = telegramErreichbar(root == null ? null : root.optJSONObject("telegram"));
         l.update = updateLaeuft;
+        JSONObject e = root == null ? null : root.optJSONObject("energie");
+        l.schlafOption = e != null && e.optBoolean(SCHLAF_SCHALTER, false);
         uebernehmen(l, zustand, now, upNow);
         return l;
     }
@@ -313,6 +354,13 @@ public final class StandWachBedarf {
     public static JSONObject zustand(long now, long up, boolean kamera, boolean aufnahme, String guardStop,
                                      boolean camping, boolean tiermodus, boolean fernansicht, boolean accAus,
                                      boolean mqtt) {
+        return zustand(now, up, kamera, aufnahme, guardStop, camping, tiermodus, fernansicht, accAus, mqtt, false);
+    }
+
+    /** Dazu: Auto steht in einer aktiven Ruhezone. */
+    public static JSONObject zustand(long now, long up, boolean kamera, boolean aufnahme, String guardStop,
+                                     boolean camping, boolean tiermodus, boolean fernansicht, boolean accAus,
+                                     boolean mqtt, boolean ruhezone) {
         JSONObject o = new JSONObject();
         try {
             o.put("ms", now);
@@ -326,6 +374,7 @@ public final class StandWachBedarf {
             long fern = letzterFernzugriffMs;
             o.put("fernBis", fernansicht ? now + FERN_HALTEN_MS : fern > 0L ? fern + FERN_HALTEN_MS : 0L);
             o.put("accAus", accAus);
+            o.put("ruhezone", ruhezone);
         } catch (Exception ignored) {
         }
         return o;

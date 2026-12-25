@@ -73,13 +73,23 @@ public final class BleZaehlung {
     private static final Pattern DATA = Pattern.compile("Broadcast completed: result=-?\\d+, data=\"(.*)\"",
             Pattern.DOTALL);
 
-    /** Ergebnis aus der Ausgabe von {@code am broadcast} ({@code data="…"}); null, wenn keins da ist. */
-    public static JSONObject ausAmAusgabe(String ausgabe) {
+    /** Ganze Antwort eines Receivers aus der Ausgabe von {@code am broadcast}; null, wenn keine da ist. */
+    static JSONObject antwort(String ausgabe) {
         if (ausgabe == null) return null;
         Matcher m = DATA.matcher(ausgabe.trim());
         if (!m.find()) return null;
         try {
-            JSONObject o = new JSONObject(m.group(1));
+            return new JSONObject(m.group(1));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Ergebnis aus der Ausgabe von {@code am broadcast} ({@code data="…"}); null, wenn keins da ist. */
+    public static JSONObject ausAmAusgabe(String ausgabe) {
+        JSONObject o = antwort(ausgabe);
+        if (o == null) return null;
+        try {
             // nur erlaubte Felder weiterreichen (Schutz gegen alles, was nicht hierher gehört)
             JSONObject r = new JSONObject();
             for (String k : new String[]{"ok", "anzahl", "typen", "scanMs", "zustand"}) {

@@ -421,6 +421,26 @@
         "label": "Activer le Gardien (avis)",
         "note": "La question unique après une mise à jour : le Gardien doit-il être activé. Telegram part directement."
       },
+      "surveillance_shock": {
+        "label": "Choc sur la voiture garée",
+        "note": "Le Gardien sent une secousse. Envoyé aussi quand la caméra ne voit personne."
+      },
+      "vehicle_security_unlocked": {
+        "label": "Voiture déverrouillée",
+        "note": "Seulement si activé sous Gardien. Avec l’heure, sans lieu."
+      },
+      "vehicle_security_left_open": {
+        "label": "Voiture encore ouverte",
+        "note": "Quelques minutes après l’arrêt : pas verrouillée, ou porte, coffre ou vitre ouverts."
+      },
+      "vehicle_security_foreign_drive": {
+        "label": "Trajet sans votre téléphone",
+        "note": "La voiture roule et aucun des téléphones choisis n’est connecté."
+      },
+      "pflege_faellig": {
+        "label": "Entretien et roues à échéance",
+        "note": "Seulement ce que vous indiquez dans le carnet de route sous « Entretien ». Une fois avant et une fois à l’échéance."
+      },
       "navi_reicht_nicht": {
         "label": "Autonomie insuffisante – nouvel itinéraire ?",
         "note": "Pendant un itinéraire guidé, une fois par itinéraire si la batterie ne suffit pas jusqu’au prochain arrêt ou à la destination. Seulement le nom et l’arrivée en pourcentage, jamais de position. Rien n’est envoyé automatiquement à la navigation."
@@ -431,7 +451,25 @@
     "gewohnheit_probelauf": "Essai : j’aurais exécuté ton habitude maintenant. C’est bon ?",
     "weiteres_geraet_titel": "Cockpit « {0} » veut connecter un téléphone",
     "weiteres_geraet_text": "Numéro de contrôle {0}",
+    "stoss_titel": "Choc sur la voiture à {0}",
+    "stoss_text": "Le Gardien a senti une secousse. Vous trouverez la vidéo dans les enregistrements.",
+    "stoss_ohne_video": "Le Gardien a senti une secousse. Cette fois, il n’y a pas de vidéo séparée.",
+    "stoss_person": "Une personne était près de la voiture.",
+    "stoss_mehr": "Autres chocs avant : {0}.",
+    "aufgesperrt_titel": "La voiture a été déverrouillée",
+    "aufgesperrt_text": "À {0}. Si ce n’était pas vous, vérifiez la voiture.",
+    "offen_titel": "La voiture est encore ouverte",
+    "offen_text": "Garée à {0}. À vérifier : {1}.",
+    "offen_schloss": "pas verrouillée",
+    "offen_tuer": "porte ouverte",
+    "offen_kofferraum": "coffre ouvert",
+    "offen_fenster": "vitre ouverte",
+    "fremdfahrt_titel": "La voiture roule sans votre téléphone",
+    "fremdfahrt_text": "Mise en marche à {0}. Aucun des téléphones choisis n’est connecté dans la voiture. Si ce n’est pas vous, vérifiez la voiture.",
     "ereignis_title": "Événement de {0} enregistré",
+    "pflege_titel": "Entretien",
+    "pflege_faellig": "{0} : à faire",
+    "pflege_bald": "{0} : bientôt à faire",
     "reicht_nicht_titel": "Autonomie insuffisante – nouvel itinéraire ?",
     "reicht_nicht_ziel": "ta destination",
     "reicht_nicht_text": "Selon l’estimation, la batterie ne suffit pas jusqu’à {0} (arrivée vers {1} %).",
@@ -455,6 +493,7 @@
   },
   "parking": {
     "notify": {
+      "energy_rose_soc": "+{0} % batterie",
       "started_title": "Voiture garée",
       "ended_title": "Vous êtes de retour à la voiture",
       "ended_body": "Vous êtes resté absent {0}\n{1} enregistrements · {2} véhicules sont venus ou partis",
@@ -953,6 +992,18 @@
         "label": "Surveillance : photos et vidéos",
         "note": "Envoie les enregistrements sur Telegram. L'avis sur les médias doit d'abord être confirmé."
       },
+      "waechter_stoss": {
+        "label": "Choc sur la voiture garée",
+        "note": "Le Gardien sent une secousse. Envoyé aussi quand la caméra ne voit personne."
+      },
+      "fahrzeug_tuer": {
+        "label": "Porte ouverte",
+        "note": "Une porte s’ouvre pendant que la voiture est garée. Désactivé par défaut."
+      },
+      "fahrzeug_sicherheit": {
+        "label": "Voiture ouverte ou déplacée",
+        "note": "Déverrouillée, laissée ouverte et trajet sans votre téléphone. Vous choisissez sous Gardien ce qui est signalé."
+      },
       "waechter_schlaf": {
         "label": "Surveillance en pause",
         "note": "Le Gardien s'est désactivé de lui-même (batterie 12 V, limite de temps) – avec la raison."
@@ -1068,10 +1119,16 @@
       "erlaubt": "✅ Autorisé – le Cockpit affiche maintenant le code pour le téléphone.",
       "abgelehnt": "❌ Refusé."
     },
+    "fremdfahrt": {
+      "knopf": "C’est moi",
+      "danke": "Merci. Plus d’alerte à ce sujet pendant 12 heures.",
+      "fehler": "Enregistrement impossible."
+    },
     "ereignis": {
       "gesichert": "Panoptes : événement de {0} enregistré (uniquement dans la voiture)."
     },
     "unfall": {
+      "vorab_ohne_video": "🚨 Panoptes : {0} le {1}\nLieu : {2}\nVitesse : {3} km/h\nPas de vidéo, car « Gardien seulement » est activé.",
       "vorab": "🚨 Panoptes : {0} le {1}\nLieu : {2}\nVitesse : {3} km/h\nLa vidéo suit.",
       "video": "🎥 Panoptes : {0} le {1}",
       "teil": "Partie {0}/{1} ({2}–{3} s)",
@@ -2123,9 +2180,16 @@
       "stopp": "Le Gardien s'arrête quand …",
       "fahrt": "Trajet",
       "aktionen": "Actions du véhicule",
+      "warnungen": "Avertissements",
       "webcam": "Webcam USB"
     },
     "surveillance": {
+      "kiThreads": {
+        "title": "Cœurs de calcul pour la détection",
+        "help": "Le mode économique suffit : le Gardien détecte la même chose et la voiture calcule moins. Ne choisissez « Comme avant » que si la détection semble plus lente sur votre voiture.",
+        "1": "Économique (par défaut)",
+        "4": "Comme avant"
+      },
       "triggerMode": {
         "title": "Quand le Gardien doit-il enregistrer ?",
         "help": "À vous de choisir. Sans choix, l'ancien comportement s'applique (détection par IA partout)."
@@ -2440,6 +2504,10 @@
       }
     },
     "energie": {
+      "schlafenInRuhezonen": {
+        "title": "Dormir dans les zones calmes",
+        "help": "Quand la voiture est garée dans une zone calme (par ex. à la maison), elle peut dormir complètement. Cela ménage la batterie de démarrage. Elle n’y est alors pas joignable jusqu’au prochain démarrage : ni par le téléphone, ni par Telegram, ni par la maison connectée. Le plan de charge et les règles sont aussi en pause. Dans les zones calmes, le Gardien ne surveille de toute façon pas. Partout ailleurs, rien ne change."
+      },
       "profil": {
         "title": "Énergie à l'arrêt",
         "help": "Dans quelle mesure Panoptes ménage la batterie de démarrage à l'arrêt. Normal = comme avant. Économique : écran maintenu allumé seulement quand le Gardien est activé, GPS toutes les 10 s à l'arrêt, caméra du Gardien ralentie au repos (pleine cadence dès qu'il y a du mouvement). Minimal : en plus, écran jamais maintenu allumé, GPS toutes les 30 s, ralentissement plus fort. Les valeurs que vous avez réglées vous-même restent appliquées.",
@@ -2573,6 +2641,24 @@
       "startbildschirm": {
         "title": "Panoptes Launcher comme écran d'accueil",
         "help": "Avec Home, vous arrivez alors sur le Panoptes Launcher au lieu de l'écran d'accueil BYD. Après l'activation, le launcher demande s'il doit rester. Si vous ne touchez pas Garder en 5 minutes, tout revient de lui-même. Retour possible à tout moment : bouton maison dans le launcher, cet interrupteur ou Telegram \"/startbildschirm original\". L'écran d'accueil BYD reste dans la voiture et n'est jamais supprimé."
+      }
+    },
+    "warnungen": {
+      "stoss": {
+        "title": "Signaler un choc sur la voiture garée",
+        "help": "Si quelqu’un heurte votre voiture, vous recevez une alerte, même si la caméra ne voit personne. Le Gardien doit être armé. Plusieurs chocs de suite sont regroupés. Par défaut : activé."
+      },
+      "offenGelassen": {
+        "title": "Signaler si la voiture reste ouverte",
+        "help": "Cinq minutes après l’arrêt : pas verrouillée, ou porte, coffre ou vitre ouverts. Une fois par arrêt. Par défaut : activé."
+      },
+      "aufgesperrt": {
+        "title": "Signaler quand la voiture est déverrouillée",
+        "help": "Vient aussi quand vous la déverrouillez vous-même. Avec l’heure, sans lieu. Par défaut : désactivé."
+      },
+      "fremdfahrt": {
+        "title": "Signaler si la voiture roule sans votre téléphone",
+        "help": "Une minute après la mise en marche, Panoptes vérifie si votre téléphone est là en Bluetooth. Choisissez votre téléphone ci-dessous. En roulant, Telegram n’arrive tout de suite que si le bot tourne en permanence. Par défaut : désactivé."
       }
     },
     "webcam": {
@@ -2794,6 +2880,10 @@
       }
     },
     "recording": {
+      "nurWaechter": {
+        "title": "Gardien seulement",
+        "help": "En roulant, Panoptes n’enregistre rien. Cela soulage la voiture. Important : il n’y a alors pas non plus de clip d’accident en roulant. Le message immédiat sur Telegram arrive toujours, mais sans vidéo. À l’arrêt, le Gardien veille comme d’habitude. Si vous le désactivez, vos réglages précédents s’appliquent à nouveau. La vue de l’angle mort a toujours besoin de la caméra si elle est activée."
+      },
       "ereignisClip": {
         "title": "Sauvegarder les événements automatiquement",
         "help": "En cas de freinage d’urgence ou de choc, Panoptes sauvegarde 20 secondes avant et après. Rien d’autre n’est enregistré. Les clips restent dans la voiture ou sur la clé USB. Actif dès le prochain trajet. En manœuvrant lentement au début d’un trajet, Panoptes ne sauvegarde pas de clip.",
@@ -3045,6 +3135,42 @@
       "temp": "Extérieur °C"
     }
   },
+  "fahrtenbuch_zweck": {
+    "titel": "Carnet de route {0}",
+    "dienstlich": "Professionnel",
+    "privat": "Privé",
+    "offen": "Pas encore indiqué",
+    "luecke": "Non enregistré",
+    "zwischen": "entre {0} et {1}",
+    "geld_summe": "Indemnité kilométrique ({0} par km)",
+    "summe": "Totaux",
+    "leer": "Aucun trajet sur cette période.",
+    "geloescht": "Trajet supprimé",
+    "hinweis": "Créé dans la voiture. Le fichier reste chez vous. Panoptes ne vérifie pas si l’administration fiscale l’accepte.",
+    "spalte": {
+      "datum": "Date",
+      "beginn": "Départ",
+      "ende": "Arrivée",
+      "km_start": "Compteur départ",
+      "km_ende": "Compteur arrivée",
+      "km": "km",
+      "art": "Type",
+      "zweck": "Motif",
+      "von": "Lieu de départ",
+      "nach": "Lieu d’arrivée",
+      "geld": "Indemnité kilométrique",
+      "eingetragen": "Indiqué le",
+      "geaendert": "Modifications ultérieures"
+    },
+    "protokoll": {
+      "titel": "Modifications",
+      "wann": "Modifié le",
+      "fahrt": "Trajet",
+      "was": "Champ",
+      "alt": "Avant",
+      "neu": "Après"
+    }
+  },
   "update_hinweis": {
     "mobil": "Environ {0} via les données mobiles.",
     "titel": "Nouvelle version {0}",
@@ -3157,7 +3283,7 @@
       },
       "annaeherung": {
         "title": "Déverrouiller à l’approche",
-        "text": "La voiture se déverrouille seule quand ton téléphone couplé est tout près : le téléphone se signale, la voiture le cherche brièvement par Bluetooth et compare les positions (25 m au plus). Seulement si la voiture est éteinte et verrouillée et que la surveillance n’enregistre rien, au plus une fois par approche. Si personne n’ouvre de porte en 60 secondes, elle se reverrouille. Quiconque a ton téléphone peut entrer dans la voiture. Un amplificateur radio pourrait faire paraître le téléphone plus proche qu’il ne l’est. Tu reçois chaque fois tout de suite un message Telegram et peux y désactiver l’automatique avec /aktionen automatik aus."
+        "text": "La voiture se déverrouille seule quand ton téléphone couplé est tout près : le téléphone se signale, la voiture le cherche brièvement par Bluetooth et compare les positions (25 m au plus). Seulement si la voiture est éteinte et verrouillée et que la surveillance n’enregistre rien, au plus une fois par approche. Si le téléphone signale qu’il n’a pas bougé depuis 10 minutes ou plus, la voiture reste verrouillée. Si personne n’ouvre de porte en 60 secondes, elle se reverrouille. Quiconque a ton téléphone peut entrer dans la voiture. Un amplificateur radio pourrait faire paraître le téléphone plus proche qu’il ne l’est. Tu reçois chaque fois tout de suite un message Telegram et peux y désactiver l’automatique avec /aktionen automatik aus."
       }
     },
     "push_annaeherung_auf": "Déverrouillée à l’approche – téléphone « {0} »",

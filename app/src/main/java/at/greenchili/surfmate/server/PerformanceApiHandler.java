@@ -249,6 +249,15 @@ public class PerformanceApiHandler {
         }
     }
     
+    /** 0.1.43.51: Feld {@code belastung} (nur Vorhandenes auswerten; ein Fehler darf die Werte nicht verhindern). */
+    private static void belastungDazu(JSONObject o) {
+        try {
+            o.put("belastung", at.greenchili.surfmate.monitor.Belastung.jetzt());
+        } catch (Exception e) {
+            logger.debug("belastung: " + e.getMessage());
+        }
+    }
+
     private static boolean handleGetCurrent(OutputStream out) throws Exception {
         try {
             PerformanceMonitor monitor = PerformanceMonitor.getInstance();
@@ -260,8 +269,10 @@ public class PerformanceApiHandler {
                 response.put("status", "no_data");
                 response.put("message", Messages.get("errors.performance_no_data"));
                 response.put("monitoring", monitor.isRunning());
+                belastungDazu(response);
                 HttpResponse.sendJson(out, response.toString());
             } else {
+                belastungDazu(data);
                 HttpResponse.sendJson(out, data.toString());
             }
             return true;

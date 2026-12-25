@@ -52,9 +52,10 @@ data class Detection(
  * contention because YOLO inference itself was still GPU-bound. The only
  * physical bypass is to move inference off the GPU entirely.
  *
- * **Why XNNPACK 4-thread.** TFLite's CPU backend ships XNNPACK by default
- * (since 2.5). On ARM it dispatches to NEON SIMD kernels, and at 4 threads
- * the inference cost on this hardware is ~200–300 ms vs ~50–80 ms via GPU
+ * **Why XNNPACK.** TFLite's CPU backend ships XNNPACK by default
+ * (since 2.5). It runs on ONE thread; [cpuThreads] only reaches the few
+ * kernels XNNPACK leaves out (see [KiThreads]). On ARM it dispatches to NEON
+ * SIMD kernels, and the inference cost on this hardware is ~200–300 ms vs ~50–80 ms via GPU
  * delegate. That is well within {@code AI_COOLDOWN_MS = 500 ms}, so the
  * trigger pathway sees no regression. The 150–200 ms additional latency is
  * invisible to the user-facing trigger contract.
@@ -88,9 +89,9 @@ data class Detection(
  */
 /**
  * 0.1.44 (L1): [cpuThreads] und [leise] fuer die Live-Umgebung im Launcher – weniger Threads, damit die Dashcam
- * fluessig bleibt, und keine Zeile je Lauf im Log (nichts ueber Erkanntes speichern). Waechter unveraendert (4, laut).
+ * fluessig bleibt, und keine Zeile je Lauf im Log (nichts ueber Erkanntes speichern). Waechter: Anzahl aus [KiThreads] (0.1.43.51), laut.
  */
-class YoloDetector @JvmOverloads constructor(private val context: Context, private val cpuThreads: Int = 4) {
+class YoloDetector @JvmOverloads constructor(private val context: Context, private val cpuThreads: Int = KiThreads.anzahl()) {
 
     /** 0.1.44 (L1): true = keine Protokollzeilen je Lauf (Live-Umgebung). */
     @Volatile var leise: Boolean = false
@@ -231,7 +232,7 @@ class YoloDetector @JvmOverloads constructor(private val context: Context, priva
     }
     
     /**
-     * Initialize the detector. CPU-only (XNNPACK 4-thread). See class
+     * Initialize the detector. CPU-only (XNNPACK). See class
      * doc for the rationale on why GPU/NNAPI tiers were removed.
      */
     fun init(): Boolean {
@@ -268,7 +269,7 @@ class YoloDetector @JvmOverloads constructor(private val context: Context, priva
             logger.info("Loading model asset: $loadedPath")
             val modelFile = loaded
 
-            // CPU XNNPACK, 4 threads. Worker pthreads inherit nice +10
+            // CPU XNNPACK. Worker pthreads inherit nice +10
             // from the calling aiExecutor thread; the 12-point CFS gradient
             // versus the encoder/drainer (nice -2) keeps the encoder fed
             // even when YOLO threads happen to land on the same physical

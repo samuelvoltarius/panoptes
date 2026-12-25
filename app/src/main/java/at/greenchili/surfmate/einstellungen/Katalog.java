@@ -118,6 +118,14 @@ public final class Katalog {
         unfallTg.nurLesendExtern = true;
         l.add(unfallTg);
 
+        // 0.1.43.51 „Nur Wächter“: beim Fahren keine Kamera-Arbeit. Ab Werk aus; eigener Platz oben auf der
+        // Wächter-Seite. Vor den Nachbarn einsortiert, damit deren Reihenfolge gleich bleibt.
+        Feld nurW = new Feld("recording." + at.greenchili.surfmate.recording.NurWaechter.SCHALTER, Feld.Typ.BOOL);
+        nurW.gruppe = "waechter"; nurW.abschnitt = "fahrt"; nurW.reihenfolge = 5;
+        nurW.standard = at.greenchili.surfmate.recording.NurWaechter.STANDARD;
+        nurW.nurLesendExtern = true;
+        l.add(nurW);
+
         Feld ereignisTg = new Feld("recording." + at.greenchili.surfmate.recording.EreignisClip.TELEGRAM,
                 Feld.Typ.BOOL);
         ereignisTg.gruppe = "waechter"; ereignisTg.abschnitt = "fahrt"; ereignisTg.reihenfolge = r += 10;
@@ -196,6 +204,15 @@ public final class Katalog {
             }
             l.add(f);
         }
+        // Hilfsthreads der Erkennung (0.1.43.51): 1 spart Rechenzeit, 4 = wie früher, falls es am Auto schlechter ist
+        Feld kiThreads = new Feld("surveillance." + at.greenchili.surfmate.ai.KiThreads.SCHALTER, Feld.Typ.AUSWAHL);
+        kiThreads.gruppe = "waechter"; kiThreads.abschnitt = "aufnahme"; kiThreads.reihenfolge = r + 5;
+        kiThreads.standard = String.valueOf(at.greenchili.surfmate.ai.KiThreads.STANDARD);
+        kiThreads.erweitert = true; kiThreads.neustartNoetig = true;
+        for (int n : new int[] {at.greenchili.surfmate.ai.KiThreads.STANDARD, at.greenchili.surfmate.ai.KiThreads.FRUEHER}) {
+            kiThreads.optionen.add(new Feld.Option(String.valueOf(n), "settings.surveillance.kiThreads." + n));
+        }
+        l.add(kiThreads);
 
         // ---------------------------------------------------------------- Wächter: Abschreckung
         Feld disp = new Feld("deterrent.display", Feld.Typ.BOOL);
@@ -577,6 +594,11 @@ public final class Katalog {
         parkLesen.gruppe = "energie"; parkLesen.reihenfolge = 40; parkLesen.standard = 90; parkLesen.min = 90.0; parkLesen.max = 180.0;
         parkLesen.schritt = 10.0; parkLesen.einheit = "s"; parkLesen.erweitert = true;
         l.add(parkLesen);
+        // 0.1.43.51: Auto ist dort dann nicht erreichbar, deshalb ab Werk aus und nicht über eine Kopplung schaltbar
+        Feld ruheSchlaf = new Feld("energie." + at.greenchili.surfmate.power.StandWachBedarf.SCHLAF_SCHALTER, Feld.Typ.BOOL);
+        ruheSchlaf.gruppe = "energie"; ruheSchlaf.reihenfolge = 50; ruheSchlaf.standard = false;
+        ruheSchlaf.erweitert = true; ruheSchlaf.nurLesendExtern = true;
+        l.add(ruheSchlaf);
         // Kamera im Stand ausruhen (Opt-in, Standard aus; Totwinkel = Sicherheit). Nur DiLink 3: auf DiLink 4/5
         // hält der Code die Kamera ohnehin dauerhaft offen, dort ausgeblendet (wirkungslos).
         Feld parkFrei = new Feld("kamera.parkFreigeben", Feld.Typ.BOOL);
@@ -584,6 +606,19 @@ public final class Katalog {
         parkFrei.standard = false;
         parkFrei.verborgen = k.kameraDauerhaft;
         l.add(parkFrei);
+        // 0.1.43.51 Warnungen am geparkten Auto: Stoß und „offen gelassen“ ab Werk an; Aufgesperrt und Fahrt ohne Handy aus.
+        // Eigene Reihenfolge, damit sich die übrigen Felder nicht verschieben. Aus der Ferne nur lesbar.
+        int rw = 900;
+        for (String w : new String[] {at.greenchili.surfmate.surveillance.WarnungenKonfig.STOSS,
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.OFFEN_GELASSEN,
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.AUFGESPERRT,
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.FREMDFAHRT}) {
+            Feld warn = new Feld(at.greenchili.surfmate.surveillance.WarnungenKonfig.ABSCHNITT + "." + w, Feld.Typ.BOOL);
+            warn.gruppe = "waechter"; warn.abschnitt = "warnungen"; warn.reihenfolge = rw += 10;
+            warn.standard = at.greenchili.surfmate.surveillance.WarnungenKonfig.standard(w);
+            warn.nurLesendExtern = true;
+            l.add(warn);
+        }
         // 0.1.43.30 USB-Webcam zusätzlich zu den Fahrzeugkameras: ab Werk aus. Aus = kein USB-Empfänger, keine Rückfrage,
         // keine Last. An = beim Anstecken Rückfrage zur USB-Berechtigung, Bild nur, solange jemand zuschaut.
         Feld webcam = new Feld("webcam.aktiv", Feld.Typ.BOOL);

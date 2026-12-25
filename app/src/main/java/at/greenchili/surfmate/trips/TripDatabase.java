@@ -603,6 +603,14 @@ public class TripDatabase {
                 "sum_squared_litres_per_km REAL DEFAULT 0" +
                 ")"
             );
+
+            // 0.1.43.51: Zweck je Fahrt in eigenen Tabellen, trips bleibt unverändert. Ein Fehler hier darf die
+            // Fahrten-Datenbank nie sperren; der nächste Start versucht es erneut.
+            try {
+                FahrtAngabenSpeicher.tabellen(stmt);
+            } catch (Exception e) {
+                logger.warn("trip_angaben: Tabellen nicht angelegt (" + e.getClass().getSimpleName() + ")");
+            }
         }
     }
 
@@ -1685,6 +1693,11 @@ public class TripDatabase {
                 total += n;
                 logger.info("resetAll: cleared " + n + " rows from " + t);
             }
+            try {
+                FahrtAngabenSpeicher.allesLoeschen(stmt);
+            } catch (Exception e) {
+                logger.warn("resetAll: trip_angaben nicht geleert (" + e.getClass().getSimpleName() + ")");
+            }
             return total;
         } catch (Exception e) {
             logger.error("resetAll failed", e);
@@ -2656,6 +2669,13 @@ public class TripDatabase {
     public org.json.JSONArray exportTripsJson() {
         org.json.JSONArray arr = new org.json.JSONArray();
         if (!ensureConnection()) return arr;
+        // 0.1.43.51: privat/dienstlich und Zweck gehen mit, eingetragene Orte nie
+        java.util.TreeMap<Long, org.json.JSONObject> angaben = new java.util.TreeMap<>();
+        try {
+            angaben = FahrtAngabenSpeicher.sicherung(this);
+        } catch (Exception e) {
+            logger.warn("exportTripsJson: ohne Zweck-Angaben (" + e.getClass().getSimpleName() + ")");
+        }
         synchronized (this) {
             // end_time > 0: never export a half-open (in-flight/unfinalized)
             // row — importing one elsewhere would plant a phantom active trip.
@@ -2664,7 +2684,10 @@ public class TripDatabase {
                  ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     TripRecord t = readTripFromResultSet(rs);
-                    arr.put(tripToJson(t));
+                    org.json.JSONObject o = tripToJson(t);
+                    Long schluessel = FahrtAngabenSpeicher.schluessel(angaben, t.startTime);
+                    if (schluessel != null) o.put("angaben", angaben.get(schluessel));
+                    arr.put(o);
                 }
             } catch (Exception e) {
                 logger.error("exportTripsJson failed", e);
@@ -2704,11 +2727,13 @@ public class TripDatabase {
         }
 
         int inserted = 0;
+        java.util.Map<Long, org.json.JSONObject> angaben = new java.util.TreeMap<>();
         for (int i = 0; i < arr.length(); i++) {
             org.json.JSONObject o = arr.optJSONObject(i);
             if (o == null) continue;
             TripRecord t = tripFromJson(o);
             if (t == null) continue;
+            if (o.optJSONObject("angaben") != null) angaben.put(t.startTime, o.optJSONObject("angaben"));
 
             String sig = tripSignature(t.startTime, t.endTime, t.distanceKm);
             if (existing.contains(sig)) continue;   // already have this trip
@@ -2736,6 +2761,11 @@ public class TripDatabase {
                     updateTrip(t);
                 }
             }
+        }
+        try {
+            FahrtAngabenSpeicher.wiederherstellen(this, angaben);
+        } catch (Exception e) {
+            logger.warn("importTripsJson: Zweck-Angaben nicht übernommen (" + e.getClass().getSimpleName() + ")");
         }
         logger.info("importTripsJson: inserted " + inserted + " of " + arr.length()
                 + " trips (deduped " + (arr.length() - inserted) + ")");

@@ -26,6 +26,7 @@
         window.OT_TABS = [
             { id: 'trips',   label: 'Trips',   i18n: 'trip.tab_trips',   svg: '<path d="M3 17h2v-7l4 4 4-4 4 4 4-4v7h2"/><path d="M4 5h16"/>' },
             { id: 'stats',   label: 'Stats',   i18n: 'trip.tab_stats',   svg: '<polygon points="12 2 22 8.5 19 20 5 20 2 8.5"/>' },
+            { id: 'pflege',  label: 'Care',    i18n: 'pflege.reiter',    svg: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-3-3z"/>' },
             { id: 'storage', label: 'Storage', i18n: 'trip.tab_storage', svg: '<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' }
         ];
     </script>
@@ -1440,6 +1441,13 @@
                         <div id="ersparnisCard" style="display:none;background:linear-gradient(135deg, rgba(34,197,94,0.08) 0%, rgba(34,197,94,0.03) 100%);border:1px solid rgba(34,197,94,0.18);border-radius:20px;padding:20px 18px;"></div>
                     </div>
 
+                    <!-- 0.1.43.51: Trip 1 / Trip 2 (trip-zaehler.js) -->
+                    <div class="summary-card" data-tab="stats" style="margin-top:16px;">
+                        <div class="card-title" style="font-size:14px;"><span data-i18n="trip_zaehler.titel">Trip 1 und Trip 2</span></div>
+                        <p style="margin:8px 0 0;color:var(--text-secondary);font-size:14px;" data-i18n="trip_zaehler.hinweis">Zählt ab dem Antippen, zum Beispiel für den Urlaub.</p>
+                        <div id="tripZaehler"></div>
+                    </div>
+
                     <!-- Top Row: Radar + Summary -->
                     <div class="top-row" data-tab="stats">
                         <div class="radar-card">
@@ -1604,6 +1612,18 @@
                             if (window.PanoptesErsparnis) PanoptesErsparnis.lade_export(document.getElementById('fbZeitraum'), 'fahrten');
                         })();
                     </script>
+
+                    <!-- 0.1.43.51: privat/dienstlich, Zweck, Kilometergeld, Kilometer-Lücken (fahrtenbuch-zweck.js) -->
+                    <div class="summary-card" data-tab="trips" id="fbZweck" style="margin-top:20px;">
+                        <div class="card-title" style="font-size:14px;">
+                            <span data-i18n="fahrtenbuch_zweck.titel">Fahrtenbuch mit Zweck</span>
+                        </div>
+                        <p style="margin:8px 0 12px;color:var(--text-secondary);font-size:14px;" data-i18n="fahrtenbuch_zweck.hinweis">Fahrten als privat oder dienstlich merken, mit Kilometerstand und Kilometergeld.</p>
+                        <div id="fbZweckInhalt"></div>
+                    </div>
+
+                    <!-- 0.1.43.51: Wartung, Pickerl, Räder (pflege.js) -->
+                    <div data-tab="pflege" id="pflegeInhalt" style="margin-top:20px;"></div>
 
                     <!-- Trip Storage -->
                     <div class="card" data-tab="storage" style="margin-top:24px;">
@@ -2136,7 +2156,10 @@
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/ersparnis.js?v=3"></script>
     <script src="../shared/fahrt-clips.js?v=2"></script>
-    <script src="../shared/trips.js?v=panoptes13"></script>
+    <script src="../shared/fahrtenbuch-zweck.js?v=1"></script>
+    <script src="../shared/trip-zaehler.js?v=1"></script>
+    <script src="../shared/pflege.js?v=1"></script>
+    <script src="../shared/trips.js?v=panoptes14"></script>
     <script src="../shared/fahrt-statistik.js?v=6"></script>
     <script>
         function toggleSidebar() {
@@ -2145,6 +2168,9 @@
         }
         BYD.i18n.init().then(function () {
             if (typeof BYD !== 'undefined' && BYD.core) BYD.core.init();
+            if (window.FahrtenbuchZweck) FahrtenbuchZweck.karte(document.getElementById('fbZweckInhalt'));
+            if (window.TripZaehler) TripZaehler.karte(document.getElementById('tripZaehler'));
+            if (window.Pflege) Pflege.karte(document.getElementById('pflegeInhalt'));
             return TRIPS.init();
         }).catch(function (error) {
             console.error('Failed to initialize trips:', error);

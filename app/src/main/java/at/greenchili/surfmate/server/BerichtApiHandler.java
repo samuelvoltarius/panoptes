@@ -1,5 +1,6 @@
 package at.greenchili.surfmate.server;
 
+import at.greenchili.surfmate.bericht.Jahresbericht;
 import at.greenchili.surfmate.bericht.Monatsbericht;
 import at.greenchili.surfmate.fahrtenbuch.FahrtenbuchPostfach;
 import at.greenchili.surfmate.fahrtenbuch.FahrtenbuchSeite;
@@ -16,6 +17,7 @@ import java.util.TreeSet;
 /**
  * H7: {@code GET /api/bericht/monat?monat=YYYY-MM} (Login oder Kopplung, nur lesen; NEUBAU2 §3). Ohne monat = laufender
  * Monat. Gerechnet aus Fahrten (TripDatabase) und Ladevorgängen (SocHistoryDatabase) im Auto.
+ * 0.1.43.51: {@code GET /api/bericht/jahr?jahr=YYYY} Jahresrückblick, nur mit Login (nicht für Kopplungen).
  */
 public final class BerichtApiHandler {
 
@@ -23,6 +25,7 @@ public final class BerichtApiHandler {
 
     public static boolean handle(String method, String path, String body, OutputStream out) throws Exception {
         String pathOnly = path.contains("?") ? path.substring(0, path.indexOf('?')) : path;
+        if (pathOnly.equals("/api/bericht/jahr") && method.equals("GET")) return jahr(path, out);
         if (!pathOnly.equals("/api/bericht/monat") || !method.equals("GET")) return false;
         String query = path.contains("?") ? path.substring(path.indexOf('?') + 1) : "";
         TimeZone tz = TimeZone.getDefault();
@@ -56,6 +59,47 @@ public final class BerichtApiHandler {
         } catch (Throwable ignored) { }
         HttpResponse.sendJson(out, Monatsbericht.bericht(monat, monate(jetzt, tz), monat.equals(jetzt),
                 fahren, laden, vor, stand, v12, waechterAufnahmen(z[0], z[1])).toString());
+        return true;
+    }
+
+    private static boolean jahr(String path, OutputStream out) throws Exception {
+        TimeZone tz = TimeZone.getDefault();
+        String jetzt = Monatsbericht.monatVon(System.currentTimeMillis(), tz).substring(0, 4), jahr = jetzt;
+        int q = path.indexOf('?');
+        if (q >= 0) for (String p : path.substring(q + 1).split("&")) if (p.startsWith("jahr=")) jahr = p.substring(5);
+        long[] z = Jahresbericht.jahr(jahr, tz);
+        if (z == null) {
+            HttpResponse.sendJson(out, 400, "{\"ok\":false,\"grund\":\"jahr\"}");
+            return true;
+        }
+        JSONObject laden = null;
+        try {
+            JSONArray alle = new JSONArray();
+            for (int ab = 0; ab < 20_000; ab += 1000) {
+                JSONArray s = at.greenchili.surfmate.monitor.SocHistoryDatabase.getInstance()
+                        .getChargingSessionsV2RangeStrict(z[0], z[1] - 1, 1000, ab);
+                for (int i = 0; i < s.length(); i++) alle.put(s.get(i));
+                if (s.length() < 1000) break;
+            }
+            laden = Monatsbericht.laden(alle, zonen());
+        } catch (Throwable ignored) { }   // null = „nicht verfügbar“, nie 0
+        TreeSet<Integer> jahre = new TreeSet<>();
+        jahre.add(Integer.parseInt(jetzt));
+        double luecke = 0;
+        try {
+            at.greenchili.surfmate.trips.TripAnalyticsManager m =
+                    at.greenchili.surfmate.daemon.CameraDaemon.getTripAnalyticsManager();
+            at.greenchili.surfmate.trips.TripDatabase db = m == null ? null : m.getDatabase();
+            if (db != null) {
+                for (at.greenchili.surfmate.trips.MonthlyRollup r : db.getRecentMonthlyRollups(240)) {
+                    if (r.tripCount > 0) jahre.add(r.year);
+                }
+                luecke = at.greenchili.surfmate.trips.FahrtenbuchApi.nichtAufgezeichnetKm(db, z[0], z[1] - 1);
+            }
+        } catch (Throwable ignored) { }
+        long[] v = Jahresbericht.jahr(String.valueOf(Integer.parseInt(jahr) - 1), tz);
+        HttpResponse.sendJson(out, Jahresbericht.bericht(jahr, new ArrayList<>(jahre), jahr.equals(jetzt), fahrten(z[0], z[1]),
+                v == null ? null : fahrten(v[0], v[1]), laden, luecke, tz).toString());
         return true;
     }
 

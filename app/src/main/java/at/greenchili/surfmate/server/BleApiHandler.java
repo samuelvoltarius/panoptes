@@ -29,6 +29,61 @@ public final class BleApiHandler {
 
     private BleApiHandler() {}
 
+    /** 0.1.43.51 {@code /api/ble/handys}: gekoppelte Handys zeigen (GET) und für „Fahrt ohne dein Handy“ wählen (POST). */
+    public static boolean handys(String method, String body, OutputStream out) throws Exception {
+        if ("POST".equals(method)) {
+            java.util.Map<String, String> neu = new java.util.LinkedHashMap<>();
+            org.json.JSONArray a;
+            try {
+                a = new JSONObject(body == null || body.isEmpty() ? "{}" : body).optJSONArray("handys");
+            } catch (org.json.JSONException e) {
+                a = null;
+            }
+            if (a == null) {
+                HttpResponse.sendJson(out, 400, "{\"ok\":false,\"error\":\"handys_fehlt\"}");
+                return true;
+            }
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.optJSONObject(i);
+                if (o != null) neu.put(o.optString("h", ""), o.optString("name", ""));
+            }
+            boolean ok = at.greenchili.surfmate.surveillance.WarnungenKonfig.handysSpeichern(neu);
+            HttpResponse.sendJson(out, ok ? 200 : 500, new JSONObject().put("ok", ok).toString());
+            return true;
+        }
+        if (!"GET".equals(method)) {
+            HttpResponse.sendJson(out, 405, "{\"ok\":false,\"error\":\"nur_get\"}");
+            return true;
+        }
+        HttpResponse.sendJson(out, handyListe(
+                at.greenchili.surfmate.ble.HandyBluetooth.fragen(0L, true),
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.handys()).toString());
+        return true;
+    }
+
+    /** Liste für die Auswahl; ein gewähltes, aber nicht mehr gekoppeltes Handy bleibt sichtbar und abwählbar. */
+    static JSONObject handyListe(JSONObject antwort, java.util.Map<String, String> gewaehlt) throws Exception {
+        JSONObject r = new JSONObject();
+        org.json.JSONArray liste = new org.json.JSONArray();
+        java.util.Set<String> drin = new java.util.HashSet<>();
+        org.json.JSONArray a = antwort == null ? null : antwort.optJSONArray("geraete");
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            String h = o == null ? "" : o.optString("h", "");
+            if (h.isEmpty() || !drin.add(h)) continue;
+            liste.put(new JSONObject().put("h", h).put("name", o.optString("name", ""))
+                    .put("da", o.optBoolean("da", false)).put("gewaehlt", gewaehlt.containsKey(h)));
+        }
+        for (java.util.Map.Entry<String, String> e : gewaehlt.entrySet()) {
+            if (drin.add(e.getKey())) {
+                liste.put(new JSONObject().put("h", e.getKey()).put("name", e.getValue()).put("da", false).put("gewaehlt", true));
+            }
+        }
+        r.put("ok", true).put("handys", liste);
+        if (a == null) r.put("zustand", antwort == null ? "app_antwortet_nicht" : antwort.optString("zustand", "unbekannt"));
+        return r;
+    }
+
     public static boolean handle(String method, String path, OutputStream out) throws Exception {
         String p = path.contains("?") ? path.substring(0, path.indexOf('?')) : path;
         if (!p.equals("/api/ble/zaehlen")) return false;
@@ -56,7 +111,7 @@ public final class BleApiHandler {
         letztesAm = 0;
     }
 
-    private static String shellAus(String cmd, int sekunden) {
+    public static String shellAus(String cmd, int sekunden) {
         try {
             Process pr = new ProcessBuilder("sh", "-c", cmd).redirectErrorStream(true).start();
             // Aufpasser: hängt am broadcast, wird der Prozess beendet, damit das Lesen unten nie ewig blockiert

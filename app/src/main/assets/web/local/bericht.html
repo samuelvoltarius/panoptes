@@ -18,6 +18,13 @@
         .mb-nav h2 { font: 700 20px var(--family-display, sans-serif); margin: 0; min-width: 0; flex: 1; color: var(--text-primary); }
         .mb-nav .btn { min-width: 44px; min-height: 44px; }
         .mb-nav .btn:disabled { opacity: .35; }
+        .mb-art .btn { min-height: 48px; min-width: 96px; margin: 4px 5px; font-size: 16px; }
+        .mb-art .btn[aria-pressed="true"] { background: var(--primary, #1d9bf0); color: var(--on-primary, #fff); }
+        .mb-monat { display: flex; align-items: center; font-size: 14px; padding: 3px 0; }
+        .mb-monat span:first-child { width: 48px; }
+        .mb-monat i { flex: 1; height: 14px; background: var(--border-subtle); border-radius: 7px; margin: 0 10px; overflow: hidden; }
+        .mb-monat b { display: block; height: 100%; background: var(--primary, #1d9bf0); }
+        .mb-monat span:last-child { min-width: 76px; text-align: right; font-family: var(--family-mono, monospace); }
         .mb-tag { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
         .mb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
         @media (max-width: 860px) { .mb-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -40,7 +47,7 @@
         .mb-note { font-size: 14px; color: var(--text-muted); margin-top: 14px; line-height: 1.5; }
         .mb-empty { padding: 18px 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
         @media print {
-            .sidebar, .mobile-header, .pn-head, .header-actions, .mb-nav .btn, #mbPrint, .sidebar-overlay, .toast-container { display: none !important; }
+            .sidebar, .mobile-header, .pn-head, .header-actions, .mb-nav .btn, .mb-art, #mbPrint, .sidebar-overlay, .toast-container { display: none !important; }
             body, .main-content, .card { background: #fff !important; color: #000 !important; }
             .mb-tile { background: #f3f6f8 !important; break-inside: avoid; }
             .mb-big, .mb-row span:last-child, .mb-nav h2 { color: #000 !important; }
@@ -63,9 +70,13 @@
             <div class="page-body">
                 <div class="card">
                     <div class="card-body">
+                        <div class="mb-art">
+                            <button class="btn" id="mbArtMonat" type="button" aria-pressed="true" data-i18n="report.month">Monat</button>
+                            <button class="btn" id="mbArtJahr" type="button" aria-pressed="false" data-i18n="report.year">Jahr</button>
+                        </div>
                         <div class="mb-nav">
                             <button class="btn" id="mbPrev" type="button" aria-label="‹">‹</button>
-                            <div style="flex:1;min-width:0;">
+                            <div style="flex:1 1 170px;min-width:0;">
                                 <h2 id="mbMonth">--</h2>
                                 <div class="mb-tag" id="mbTag"></div>
                             </div>
@@ -95,6 +106,7 @@
         // Wahrheitsregel: null heißt „nicht verfügbar“ – nie 0 anzeigen, nie schätzen.
         var Bericht = {
             daten: null,
+            jahr: false,
             t: function (k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; },
             lang: function () { try { return BYD.i18n.getLang(); } catch (e) { return 'de'; } },
             esc: function (x) { return BYD.core._esc(x); },
@@ -153,30 +165,7 @@
                     + this.reihe(this.t('report.hours', 'Fahrzeit'), this.da(f.stunden) ? this.zahl(f.stunden, 1) + ' h' : null));
                 h += this.kachel(this.t('report.consumption', 'Verbrauch'), this.gross(this.zahl(f.kwhPro100km, 1), 'kWh/100 km') + delta
                     + this.reihe(this.t('report.energy_used', 'Verbraucht'), this.da(f.kwh) ? this.zahl(f.kwh, 1) + ' kWh' : null));
-                var lh = '';
-                if (!l) lh = this.gross(null);
-                else {
-                    var zu = l.zuhause || {}, un = l.unterwegs || {};
-                    var teil = function (x) {
-                        if (!self.da(x.kwh)) return null;
-                        var k = self.geld(x.kosten, l.waehrung);
-                        return self.zahl(x.kwh, 1) + ' kWh' + (k ? ' · ' + k : '');
-                    };
-                    lh = this.gross(this.da(l.kwh) ? this.zahl(l.kwh, 1) : null, 'kWh')
-                        + this.reihe(this.t('report.charges', 'Ladevorgänge'), this.zahl(l.anzahl, 0))
-                        + this.reihe(this.t('report.home', 'Zuhause'), teil(zu))
-                        + this.reihe(this.t('report.away', 'Unterwegs'), teil(un));
-                    // Web-Feinschliff 07.12.2026 (Befund B4): kein „nicht verfügbar“, wenn ein Teil einen Preis hat. Summe der bekannten Teile,
-                    // und ehrlich dazuschreiben, welcher Teil ohne Preis fehlt (Teil ohne Laden zählt als 0).
-                    var ohnePreis = function (x) { return self.da(x.kwh) && x.kwh > 0 && !self.da(x.kosten); };
-                    var bekannt = (this.da(zu.kosten) ? 1 : 0) + (this.da(un.kosten) ? 1 : 0);
-                    var sum = bekannt ? (this.da(zu.kosten) ? zu.kosten : 0) + (this.da(un.kosten) ? un.kosten : 0) : null;
-                    var fehlt = ohnePreis(zu) && ohnePreis(un) ? null : ohnePreis(zu) ? this.t('report.cost_without_home', 'ohne Zuhause (kein Preis hinterlegt)')
-                        : ohnePreis(un) ? this.t('report.cost_without_away', 'ohne Unterwegs (kein Preis hinterlegt)') : null;
-                    lh += this.reihe(this.t('report.cost_total', 'Kosten gesamt'), this.geld(sum, l.waehrung));
-                    if (sum !== null && fehlt) lh += '<div class="mb-hinweis">' + this.esc(fehlt) + '</div>';
-                }
-                h += this.kachel(this.t('report.charged', 'Geladen'), lh);
+                h += this.ladenKachel(l);
                 // 0.1.43.45: Standverlust je Tag (proTag), getrennt nach Wächter an/aus, wenn belegt
                 var jeTag = s && s.proTag ? ' ' + this.t('report.per_day', 'pro Tag') : '';
                 var sh = this.gross(s && this.da(s.prozent) ? this.zahl(s.prozent, 1) : null, '%' + jeTag)
@@ -208,13 +197,84 @@
                 document.getElementById('mbBody').innerHTML = h;
             },
 
+            ladenKachel: function (l) {
+                var self = this;
+                var lh = '';
+                if (!l) lh = this.gross(null);
+                else {
+                    var zu = l.zuhause || {}, un = l.unterwegs || {};
+                    var teil = function (x) {
+                        if (!self.da(x.kwh)) return null;
+                        var k = self.geld(x.kosten, l.waehrung);
+                        return self.zahl(x.kwh, 1) + ' kWh' + (k ? ' · ' + k : '');
+                    };
+                    lh = this.gross(this.da(l.kwh) ? this.zahl(l.kwh, 1) : null, 'kWh')
+                        + this.reihe(this.t('report.charges', 'Ladevorgänge'), this.zahl(l.anzahl, 0))
+                        + this.reihe(this.t('report.home', 'Zuhause'), teil(zu))
+                        + this.reihe(this.t('report.away', 'Unterwegs'), teil(un));
+                    // Web-Feinschliff 07.12.2026 (Befund B4): kein „nicht verfügbar“, wenn ein Teil einen Preis hat. Summe der bekannten Teile,
+                    // und ehrlich dazuschreiben, welcher Teil ohne Preis fehlt (Teil ohne Laden zählt als 0).
+                    var ohnePreis = function (x) { return self.da(x.kwh) && x.kwh > 0 && !self.da(x.kosten); };
+                    var bekannt = (this.da(zu.kosten) ? 1 : 0) + (this.da(un.kosten) ? 1 : 0);
+                    var sum = bekannt ? (this.da(zu.kosten) ? zu.kosten : 0) + (this.da(un.kosten) ? un.kosten : 0) : null;
+                    var fehlt = ohnePreis(zu) && ohnePreis(un) ? null : ohnePreis(zu) ? this.t('report.cost_without_home', 'ohne Zuhause (kein Preis hinterlegt)')
+                        : ohnePreis(un) ? this.t('report.cost_without_away', 'ohne Unterwegs (kein Preis hinterlegt)') : null;
+                    lh += this.reihe(this.t('report.cost_total', 'Kosten gesamt'), this.geld(sum, l.waehrung));
+                    if (sum !== null && fehlt) lh += '<div class="mb-hinweis">' + this.esc(fehlt) + '</div>';
+                }
+                return this.kachel(this.t('report.charged', 'Geladen'), lh);
+            },
+
+            // 0.1.43.51 Jahresrückblick (GET /api/bericht/jahr)
+            datum: function (ms) { return new Date(ms).toLocaleDateString(this.lang(), { day: 'numeric', month: 'long' }); },
+            zeichneJahr: function (d) {
+                var self = this, f = d.fahren || {}, v = d.vorjahr, i = (d.jahre || []).indexOf(Number(d.jahr));
+                this.daten = d;
+                document.getElementById('mbMonth').textContent = this.t('report.year_title', 'Jahresrückblick {jahr}', { jahr: d.jahr });
+                document.getElementById('mbTag').textContent = d.bisHeute ? this.t('report.year_so_far', 'Laufendes Jahr, Stand heute') : '';
+                document.getElementById('mbPrev').disabled = i <= 0;
+                document.getElementById('mbNext').disabled = i < 0 || i >= d.jahre.length - 1;
+                var strecke = function (x) { return x ? self.zahl(x.km, 0) + ' km · ' + self.datum(x.start) : null; };
+                var h = '<div class="mb-grid">';
+                var g = this.gross(this.zahl(f.km, 0), 'km')
+                    + this.reihe(this.t('report.trips', 'Fahrten'), this.zahl(f.fahrten, 0))
+                    + this.reihe(this.t('report.hours', 'Fahrzeit'), this.da(f.stunden) ? this.zahl(f.stunden, 1) + ' h' : null)
+                    + this.reihe(this.t('report.longest_trip', 'Längste Fahrt'), strecke(d.laengsteFahrt))
+                    + this.reihe(this.t('report.longest_day', 'Längster Tag'), strecke(d.laengsterTag));
+                if (this.da(d.nichtAufgezeichnetKm)) g += this.reihe(this.t('report.not_recorded', 'Nicht aufgezeichnet'), this.zahl(d.nichtAufgezeichnetKm, 0) + ' km');
+                h += this.kachel(this.t('report.driven', 'Gefahren'), g);
+                var c = this.gross(this.zahl(f.kwhPro100km, 1), 'kWh/100 km')
+                    + this.reihe(this.t('report.energy_used', 'Verbraucht'), this.da(f.kwh) ? this.zahl(f.kwh, 0) + ' kWh' : null);
+                if (v) c += this.reihe(this.t('report.last_year', 'Vorjahr'), this.zahl(v.km, 0) + ' km' + (this.da(v.kwhPro100km) ? ' · ' + this.zahl(v.kwhPro100km, 1) + ' kWh/100 km' : ''));
+                h += this.kachel(this.t('report.consumption', 'Verbrauch'), c);
+                h += this.ladenKachel(d.laden) + '</div>';
+                var max = d.monate.reduce(function (a, m) { return Math.max(a, m.km); }, 0), m = '';
+                d.monate.forEach(function (x) {
+                    var name = new Date(Number(d.jahr), Number(x.monat.slice(5)) - 1, 1).toLocaleDateString(self.lang(), { month: 'short' });
+                    m += '<div class="mb-monat"><span>' + self.esc(name) + '</span><i><b style="width:' + (max > 0 ? Math.round(x.km / max * 100) : 0) + '%"></b></i><span>'
+                        + self.esc(self.zahl(x.km, 0) + ' km') + '</span></div>';
+                });
+                h += '<div class="mb-tile" style="margin-top:12px;"><h3>' + this.esc(this.t('report.per_month', 'Kilometer je Monat')) + '</h3>' + m + '</div>';
+                document.getElementById('mbBody').innerHTML = h;
+            },
+
             laden: function (monat) {
                 var self = this;
-                var url = '/api/bericht/monat' + (monat ? '?monat=' + encodeURIComponent(monat) : '');
+                var jahr = this.jahr;
+                document.getElementById('mbArtMonat').setAttribute('aria-pressed', jahr ? 'false' : 'true');
+                document.getElementById('mbArtJahr').setAttribute('aria-pressed', jahr ? 'true' : 'false');
+                var url = jahr ? '/api/bericht/jahr' + (monat ? '?jahr=' + encodeURIComponent(monat) : '')
+                    : '/api/bericht/monat' + (monat ? '?monat=' + encodeURIComponent(monat) : '');
                 return fetch(url, { cache: 'no-store' }).then(function (r) {
                     if (r.status === 404) return { fehlt: true };
                     return r.ok ? r.json() : null;
                 }).then(function (d) {
+                    if (jahr !== self.jahr) return;   // inzwischen umgeschaltet
+                    if (d && d.jahr) {
+                        self.zeichneJahr(d);
+                        try { history.replaceState(null, '', '#' + d.jahr); } catch (e) {}
+                        return;
+                    }
                     if (d && d.fehlt) {
                         document.getElementById('mbBody').innerHTML = '<div class="mb-empty">' + self.esc(self.t('report.missing', 'Der Monatsbericht kommt mit einem späteren Panoptes-Update.')) + '</div>';
                         document.getElementById('mbPrev').disabled = document.getElementById('mbNext').disabled = true;
@@ -227,7 +287,7 @@
                     self.zeichne(d);
                     try { history.replaceState(null, '', '#' + d.monat); } catch (e) {}
                 }, function () {
-                    self.fehler(monat);
+                    if (jahr === self.jahr) self.fehler(monat);
                 });
             },
 
@@ -245,6 +305,11 @@
 
             blaettern: function (schritt) {
                 var d = this.daten;
+                if (d && d.jahr) {
+                    var j = d.jahre.indexOf(Number(d.jahr)) + schritt;
+                    if (j >= 0 && j < d.jahre.length) this.laden(String(d.jahre[j]));
+                    return;
+                }
                 if (!d || !d.monate) return;
                 var i = d.monate.indexOf(d.monat) + schritt;
                 if (i >= 0 && i < d.monate.length) this.laden(d.monate[i]);
@@ -255,7 +320,10 @@
                 document.getElementById('mbPrev').onclick = function () { self.blaettern(-1); };
                 document.getElementById('mbNext').onclick = function () { self.blaettern(1); };
                 document.getElementById('mbPrint').onclick = function () { window.print(); };
-                var m = /^#(\d{4}-\d{2})$/.exec(location.hash);
+                document.getElementById('mbArtMonat').onclick = function () { clearTimeout(self.wieder); self.jahr = false; self.laden(null); };
+                document.getElementById('mbArtJahr').onclick = function () { clearTimeout(self.wieder); self.jahr = true; self.laden(null); };
+                var m = /^#(\d{4}(-\d{2})?)$/.exec(location.hash);
+                this.jahr = !!(m && !m[2]);
                 this.laden(m ? m[1] : null);
             }
         };

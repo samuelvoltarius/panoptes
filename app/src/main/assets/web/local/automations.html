@@ -99,6 +99,21 @@
                     </div>
                 </div>
 
+                <!-- 0.1.43.51 Feste Vorlagen: füllen das Formular vor; gespeichert wird erst mit „Speichern“. -->
+                <div class="card" data-tab="automations" id="regelVorlagen">
+                    <div class="card-header">
+                        <div class="card-title"><span data-i18n="automation.vorlagen_title">Fertige Vorlagen</span></div>
+                    </div>
+                    <div class="card-body">
+                        <p class="setting-desc" data-i18n="automation.vorlagen_lead">Antippen, kurz ansehen, speichern.</p>
+                        <div id="regelVorlagenListe" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+                            <button class="btn btn-secondary" type="button" onclick="RegelVorlagen.oeffnen('aufgesperrt')" data-i18n="automation.vorlage_aufgesperrt">Auto aufgesperrt</button>
+                            <button class="btn btn-secondary" type="button" onclick="RegelVorlagen.oeffnen('schluessel')" data-i18n="automation.vorlage_schluessel">Schlüsselbatterie schwach</button>
+                            <button class="btn btn-secondary" type="button" onclick="RegelVorlagen.oeffnen('ladekabel')" data-i18n="automation.vorlage_ladekabel">Ladekabel abgezogen</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Automation-wide settings (Automations tab). The shell-action
                      gate governs autonomous shell execution, so it lives here on
                      the automations surface — a distinct opt-in from the
@@ -423,6 +438,7 @@
     <script src="../shared/community-automations.js?v=9"></script>
     <script src="../shared/cluster-projection.js?v=1"></script>
     <script src="../shared/p3-http-extern.js?v=1"></script>
+    <script src="../shared/regel-vorlagen.js?v=1"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

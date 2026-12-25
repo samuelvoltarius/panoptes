@@ -22,7 +22,7 @@ public class WebHandyGuardTest {
                 "/api/bydcloud/setup", "/api/abrp/token", "/api/backup/export", "/api/backup/import",
                 "/api/system/tailscale", "/api/system/tailscale/hostname", "/api/tailscale/https", "/api/wireguard",
                 "/api/wireguard/config", "/api/notzugang/an", "/api/hotspot/enable", "/api/bruecke",
-                "/api/appupdate/installieren", "/api/update/x", "/api/handy/v1/aktion",
+                "/api/appupdate/installieren", "/api/ble/handys", "/api/update/x", "/api/handy/v1/aktion",
                 "/wireguard.html", "/remote-dev-view", "/api/dev-view/frame", "/api/x/../kopplungen"};
         for (String p : gesperrt) assertTrue(p, WebHandyGuard.blocks("GET", p));
         String[] offen = {

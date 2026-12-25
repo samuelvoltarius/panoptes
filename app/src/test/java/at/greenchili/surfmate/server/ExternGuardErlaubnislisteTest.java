@@ -62,6 +62,15 @@ public class ExternGuardErlaubnislisteTest {
     }
 
     @Test
+    public void fahrtenbuchMitZweckTripZaehlerGpxUndPflegeNurMitLogin() {
+        for (String p : new String[]{"/api/trips/zweck", "/api/trips/12/zweck", "/api/trips/zweck/einstellungen",
+                "/api/trips/zweck/orte-loeschen", "/api/trips/fahrtenbuch", "/api/trips/12/gpx", "/api/trips/zaehler",
+                "/api/bericht/jahr", "/api/pflege", "/api/pflege/raeder"}) {
+            for (String m : METHODEN) assertFalse(m + " " + p, ExternGuard.erlaubt(m, p));
+        }
+    }
+
+    @Test
     public void vehicleCommandsFireTestAndAdminAreNeverAllowed() {
         String[] nie = {
                 "/api/vehicle/lock", "/api/vehicle/unlock", "/api/vehicle/climate", "/api/vehicle/window",

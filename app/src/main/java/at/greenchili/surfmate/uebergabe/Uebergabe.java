@@ -102,7 +102,7 @@ public final class Uebergabe {
         kategorien(e, "bydCloud", "abrpToken");
         e.ergebnis("pin", at.greenchili.surfmate.auth.PinManager.disable());
         // Abschnitte mit Schlüsseln oder Konten des Besitzers: ganz leeren.
-        for (String a : new String[] {"genAi", "spracheCloud", "httpExtern", "ha", "community", "fahrtenbuch"}) {
+        for (String a : new String[] {"genAi", "spracheCloud", "httpExtern", "webdav", "ha", "community", "fahrtenbuch"}) {
             e.ergebnis("abschnitt:" + a, at.greenchili.surfmate.config.UnifiedConfigManager.replaceSection(a, new JSONObject()));
         }
         // Einzelne Schlüssel in sonst nötigen Abschnitten.

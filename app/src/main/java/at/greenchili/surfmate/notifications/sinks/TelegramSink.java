@@ -69,7 +69,17 @@ public final class TelegramSink implements NotificationBus.Sink {
                     || event.category.equals("vehicle.health.battery12v"))) {
                 return;
             }
-            // Door open/close stays Web-Push-only. This sink rides the
+            // 0.1.43.51 Aufgesperrt, offen gelassen, Fremdfahrt: Warnungen schickt Telegram selbst (Kategorie SICHERHEIT).
+            if (at.greenchili.surfmate.surveillance.Warnungen.istWarnung(event.category)) {
+                return;
+            }
+            // 0.1.43.51 Tür geöffnet: eigener Schalter tuerAlerts, ab Werk aus (prüft der TelegramNotifier).
+            if ("vehicle.security.door.opened".equals(event.category)) {
+                // Nur welche Tür; der Zusatz „Geparkt bei …“ bleibt im Auto und im Push.
+                TelegramNotifier.sendMessage("🚪 *" + md(event.title) + "*", "TUER");
+                return;
+            }
+            // Other door edges (closed) stay Web-Push-only. This sink rides the
             // criticalAlerts toggle, a blunt master switch (proximity,
             // low-battery, tyre, charging faults all ride it too), so it can't
             // silence ONLY doors — and a parked door edge is a push-tier event,

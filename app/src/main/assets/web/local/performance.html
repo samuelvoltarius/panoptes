@@ -57,6 +57,11 @@
             opacity: 0.6;
         }
         
+        .bel-zeile { display: flex; justify-content: space-between; padding: 10px 0; font-size: 16px; border-top: 1px solid var(--border-subtle); }
+        .bel-zeile strong { margin-left: 16px; white-space: nowrap; }
+        .bel-mittel { color: var(--warning); }
+        .bel-viel { color: var(--danger); }
+
         .metric-card.warning::before { background: var(--warning); opacity: 1; }
         .metric-card.danger::before { background: var(--danger); opacity: 1; }
         
@@ -1008,6 +1013,17 @@
                     </div>
                 </div>
 
+                <!-- 0.1.43.51: Messung von jetzt + eingeschaltete Dauerverbraucher (shared/belastung.js) -->
+                <div class="metric-card" data-tab="system" id="belastungKarte" style="margin-bottom:16px">
+                    <div class="metric-header">
+                        <div class="metric-title"><span data-i18n="performance.belastung.titel">So stark belasten deine Einstellungen das Auto</span></div>
+                    </div>
+                    <div class="metric-value" id="belStufe">–</div>
+                    <div class="metric-subtitle" id="belText" data-i18n="performance.belastung.misst">Messung läuft …</div>
+                    <div id="belListe"></div>
+                    <div class="metric-subtitle" data-i18n="performance.belastung.hinweis">Oben steht die Messung von jetzt. Die Stufen in der Liste sind geschätzt.</div>
+                </div>
+
                 <!-- Quick Stats Grid -->
                 <div class="metrics-grid">
                     <!-- CPU Card -->
@@ -1428,6 +1444,7 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/core.js?v=pn8"></script>
     <script src="../shared/performance.js?v=15"></script>
+    <script src="../shared/belastung.js?v=1"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

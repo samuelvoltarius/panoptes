@@ -79,6 +79,27 @@
                     </div>
                 </div>
 
+                <!-- 0.1.43.51 „Nur Wächter“ ist an: die Wahl hier gilt erst nach dem Ausschalten -->
+                <div class="card" data-tab="capture" id="nurWaechterKarte" style="display:none;">
+                    <div class="card-body">
+                        <div class="setting-row" style="border-bottom:none;">
+                            <div class="setting-info">
+                                <div class="setting-desc" data-i18n="recording.nur_waechter_hinweis">„Nur Wächter“ ist an: Beim Fahren wird nichts aufgenommen, auch kein Unfall-Clip. Deine Einstellungen hier bleiben gespeichert und gelten nach dem Ausschalten.</div>
+                                <a href="waechter.html#nurWaechter" class="value link-value" data-i18n="recording.nur_waechter_oeffnen">Zum Schalter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                (function () {
+                    fetch('/status', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+                        var rec = d && d.recordingStatus;
+                        if (rec && rec.nurWaechter === true) document.getElementById('nurWaechterKarte').style.display = '';
+                    }).catch(function () { });
+                })();
+                </script>
+
                 <!-- Recording Mode (ACC ON) -->
                 <div class="card" data-tab="capture">
                     <div class="card-header">

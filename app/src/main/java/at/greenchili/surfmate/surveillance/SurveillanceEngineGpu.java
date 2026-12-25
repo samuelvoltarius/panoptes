@@ -1380,6 +1380,9 @@ public class SurveillanceEngineGpu {
     // NEAR/approaching triggers set it — plain LOW/MEDIUM passing motion stays
     // NOTICE so we don't flood the user with Alerts for distant passers-by.
     private volatile boolean eventTriggerWasStrongThreat = false;
+    /** 0.1.43.51 Parkstoß im laufenden Ereignis: Zeitpunkt des ersten Stoßes (0 = keiner), siehe StossMeldung. */
+    private volatile long eventStossMs = 0L;
+    private volatile boolean eventStossTuerOffen = false;
     private volatile float   eventMaxLuma = 0f;                  // brightest quadrant meanLuma seen while recording
     private volatile float   eventMinLuma = Float.MAX_VALUE;     // darkest non-black quadrant meanLuma seen while recording
     // NIGHT-path discriminators (luma-free, YOLO-free) for the dark-scene discard.
@@ -1899,7 +1902,7 @@ public class SurveillanceEngineGpu {
                     if (yoloLoaded) {
                         useObjectDetection = true;
                         logger.info("YOLO model loaded successfully - object detection enabled");
-                        logger.info("YOLO backend: CPU XNNPACK (4-thread, encoder-isolated via nice gradient)");
+                        logger.info("YOLO backend: CPU XNNPACK (encoder-isolated via nice gradient)");
                     } else {
                         logger.warn("Failed to load YOLO model");
                         useObjectDetection = false;
@@ -1922,7 +1925,7 @@ public class SurveillanceEngineGpu {
                     if (yoloLoaded) {
                         useObjectDetection = true;
                         logger.info("YOLO model loaded successfully - object detection enabled");
-                        logger.info("YOLO backend: CPU XNNPACK (4-thread, encoder-isolated via nice gradient)");
+                        logger.info("YOLO backend: CPU XNNPACK (encoder-isolated via nice gradient)");
                     } else {
                         logger.warn("Failed to load YOLO model");
                         useObjectDetection = false;
@@ -8703,7 +8706,7 @@ public class SurveillanceEngineGpu {
         // currentEventFile are cleared before the publish tail runs).
         java.util.List<Actor> liveSnap = finalNotificationActors();
         sendFinalTelegramNotification(videoFilename, heroPhotoPath,
-                liveSnap, lastActors, snapshotSceneryIds(liveSnap), currentEventFile, null);
+                liveSnap, lastActors, snapshotSceneryIds(liveSnap), currentEventFile, null, null);
     }
 
     /** Snapshot variant (audit R8-2 / ExtC-3): consumes the caller's actor
@@ -8715,7 +8718,8 @@ public class SurveillanceEngineGpu {
                                                java.util.Set<Long> sceneryIdsIn,
                                                File eventFile,
                                                at.greenchili.surfmate.camera.OemDashcamPipeline.FinalizedClip
-                                                       oemFinalizedClip) {
+                                                       oemFinalizedClip,
+                                               StossMeldung stoss) {
         // Event-peak union (not the TTL-pruned lastActors) so the caption names
         // the same actor the hero shows — see finalNotificationActors().
         java.util.List<Actor> snap = snapIn != null
@@ -8811,7 +8815,10 @@ public class SurveillanceEngineGpu {
         // of lastActors — the field is cleared before this runs.
         boolean liveOk = at.greenchili.surfmate.notifications.NotificationGate.shouldTelegram(
                 meldeStufe(liveActors), config);
-        if (!liveOk && !snapOk && !peakOk) {
+        // 0.1.43.51: Parkstoß hat seinen eigenen Schalter und hängt nicht an den Wächter-Stufen.
+        final boolean stossTelegram = stoss != null
+                && at.greenchili.surfmate.telegram.config.UnifiedTelegramConfig.isStossAlerts();
+        if (!liveOk && !snapOk && !peakOk && !stossTelegram) {
             logger.debug("Telegram final-stage suppressed by per-tier toggle (eventPeak="
                     + eventPeakSeverity + ", snapshot=" + peakSev + ")");
             return;
@@ -8828,7 +8835,8 @@ public class SurveillanceEngineGpu {
                     gateSev != null ? gateSev.name() : null,
                     persons, vehicles, bikes, animals,
                     closest != null ? closest.name() : null,
-                    camHint);
+                    camHint,
+                    stossTelegram ? stoss.titel() : null);
         } catch (Throwable t) {
             logger.debug("Telegram finalized notify failed: " + t.getMessage());
         }
@@ -9517,7 +9525,7 @@ public class SurveillanceEngineGpu {
         // cleared before the publish tail runs).
         java.util.List<Actor> liveSnap = finalNotificationActors();
         publishMotionFinal(videoFilename, heroJpegName, heroIsCloseUp,
-                liveSnap, snapshotSceneryIds(liveSnap));
+                liveSnap, snapshotSceneryIds(liveSnap), null);
     }
 
     /** Snapshot variant (audit R8-2 / ExtC-3): consumes the caller's actor
@@ -9525,7 +9533,8 @@ public class SurveillanceEngineGpu {
     private void publishMotionFinal(String videoFilename, String heroJpegName,
                                     boolean heroIsCloseUp,
                                     java.util.List<Actor> snapIn,
-                                    java.util.Set<Long> sceneryIdsIn) {
+                                    java.util.Set<Long> sceneryIdsIn,
+                                    StossMeldung stoss) {
         try {
             // Event-peak union (NOT the bare TTL-pruned lastActors) so the push
             // title/body name the same actor the hero thumbnail shows. A close
@@ -9797,6 +9806,16 @@ public class SurveillanceEngineGpu {
             else if (peakSev == Actor.Severity.ALERT) subCategory = "surveillance.motion.alert";
             else subCategory = "surveillance.motion.notice";
 
+            // 0.1.43.51 Parkstoß: eigene Kategorie, wird immer gemeldet (auch ohne erkannte Person)
+            if (stoss != null) {
+                subCategory = StossMeldung.KATEGORIE;
+                title = stoss.titel();
+                body = stoss.text(true, persons > 0);
+                if (peakSev != Actor.Severity.CRITICAL) {
+                    nsev = at.greenchili.surfmate.notifications.NotificationEvent.Severity.WARN;
+                }
+            }
+
             at.greenchili.surfmate.notifications.NotificationEvent ev =
                     new at.greenchili.surfmate.notifications.NotificationEvent(
                             subCategory,
@@ -9827,7 +9846,7 @@ public class SurveillanceEngineGpu {
             // threatClassified, NOT (threat != null): the all-scenery headline
             // demotion above nulls `threat` for cosmetic reasons and must not be
             // able to swallow a push.
-            boolean pushWorthy = threatClassified || eventTriggerWasStrongThreat;
+            boolean pushWorthy = stoss != null || threatClassified || eventTriggerWasStrongThreat;
             if (!pushWorthy) {
                 logger.info("publishMotionFinal: web-push suppressed (no YOLO actor + "
                         + "weak/untrusted trigger) — still persisting to Log");
@@ -10360,12 +10379,28 @@ public class SurveillanceEngineGpu {
         logger.info(String.format(java.util.Locale.ROOT,
                 ">>> RECORDING TRIGGERED <<<\n  Source: shock | Spitze %.2f m/s² (Erschütterung/Berührung)",
                 spitzeMs2));
+        long stossMs = System.currentTimeMillis();
+        boolean tuerOffen = TuerMerker.offen();
         long startedGeneration = startRecording();
         boolean gestartet;
+        boolean ohneEreignis = false;
         synchronized (recordingLifecycleLock) {
             gestartet = startedGeneration >= 0 && recording
                     && recordingGeneration.get() == startedGeneration;
+            // 0.1.43.51: Grund „Stoß“ bis zur Meldung behalten, auch wenn die Aufnahme schon lief. Zündung an oder
+            // unscharf: nichts melden.
+            if (active && !at.greenchili.surfmate.monitor.AccMonitor.isAccOn()) {
+                if (recording && !continuousMode) {
+                    if (eventStossMs == 0L) {
+                        eventStossMs = stossMs;
+                        eventStossTuerOffen = tuerOffen;
+                    }
+                } else {
+                    ohneEreignis = true;
+                }
+            }
         }
+        if (ohneEreignis) StossMeldung.ohneAufnahme(stossMs);
         if (gestartet) {
             // Modus a: Abschreckung bei Erschütterung (nicht bei bloßer Bewegung). Beide
             // prüfen selbst Schalter, ACC, Ruhegrenze; die Cloud-Abschreckung ist Standard „silent“.
@@ -10669,6 +10704,8 @@ public class SurveillanceEngineGpu {
         eventYoloSawRawDetections = false;
         eventTriggerWasAiTimeout = false;
         eventTriggerWasStrongThreat = false;
+        eventStossMs = 0L;
+        eventStossTuerOffen = false;
         eventMaxLuma = 0f;
         eventMinLuma = Float.MAX_VALUE;
         eventEverSawCoherentMotion = false;
@@ -11381,6 +11418,8 @@ public class SurveillanceEngineGpu {
         // joined (no further rotations) and no successor can have overwritten
         // the field yet.
         final java.io.File stoppingFile = currentEventFile;
+        final long stoppingStossMs = eventStossMs;
+        final boolean stoppingStossTuerOffen = eventStossTuerOffen;
         // Actor/scenery snapshots for the notify tail — MUST be taken before
         // the clears below: finalNotificationActors() reads lastActors, and
         // snapshotSceneryIds() reads the thumbnail buffer's staticness
@@ -11429,7 +11468,8 @@ public class SurveillanceEngineGpu {
         actorTracker.reset();
         lastActors = java.util.Collections.emptyList();
 
-        if (stoppingFile != null && stoppingFile.exists() && shouldDiscardEvent()) {
+        // 0.1.43.51: ein Ereignis mit Stoß wird nie als Fehlalarm gelöscht.
+        if (stoppingFile != null && stoppingFile.exists() && stoppingStossMs == 0L && shouldDiscardEvent()) {
             // Empty-bright-motion false positive (shadow over a parked car, etc.):
             // delete the clip + sidecars + H2 row and emit NO notification. Runs
             // BEFORE flushSegmentMetadata so the hero/JSON/SRT are usually never
@@ -11529,12 +11569,13 @@ public class SurveillanceEngineGpu {
             // no-snapshot overloads read lastActors / thumbnailBuffer /
             // currentEventFile, all cleared above.
             if (!videoName.equals(lastFinalNotifiedEvent.getAndSet(videoName))) {
+                final StossMeldung stoss = StossMeldung.pruefe(stoppingStossMs, stoppingStossTuerOffen);
                 try { publishMotionFinal(videoName, heroName, heroIsCloseUp,
-                        stoppingNotifActors, stoppingSceneryIds); }
+                        stoppingNotifActors, stoppingSceneryIds, stoss); }
                 catch (Throwable t) { logger.debug("publishMotionFinal threw: " + t.getMessage()); }
                 try { sendFinalTelegramNotification(videoName, heroPath,
                         stoppingNotifActors, stoppingActors, stoppingSceneryIds, stoppingFile,
-                        oemFinalizedClip); }
+                        oemFinalizedClip, stoss); }
                 catch (Throwable t) { logger.debug("sendFinalTelegramNotification threw: " + t.getMessage()); }
             } else {
                 logger.debug("Final notification already sent for " + videoName + "; skipping duplicate");

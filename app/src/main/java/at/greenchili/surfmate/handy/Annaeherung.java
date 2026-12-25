@@ -22,7 +22,8 @@ import java.util.Map;
  * – nie dauerhaft – scannt das Auto kurz nach der BLE-Bake des Handys. Aufgesperrt wird nur, wenn ALLES stimmt:
  * Schalter, Recht, gültiger Nähe-Schlüssel, Signatur, Handy-Genauigkeit ≤ {@link #MAX_GENAUIGKEIT_M} m und Abstand
  * ≤ {@link #MAX_ABSTAND_M} m zum Auto, Bake gesehen, Auto aus, verriegelt, kein Wächter-Ereignis, und nur einmal je
- * Annäherung. Danach: bleibt {@link #ZU_NACH_MS} jede Tür zu, sperrt das Auto wieder zu und liest das Schloss zurück;
+ * Annäherung. 0.1.43.51: Meldet das Handy, dass es schon lange unbewegt liegt ({@link StillGelegen}), bleibt das Auto zu –
+ * eine zusätzliche Sperre, sie ersetzt keine andere Prüfung. Danach: bleibt {@link #ZU_NACH_MS} jede Tür zu, sperrt das Auto wieder zu und liest das Schloss zurück;
  * klappt das nicht, sofort Telegram „Auto ist offen“ und die Automatik geht aus.
  *
  * <p>Selbst-Abschaltung: Kopplung entfernt, Nähe-Schlüssel abgelaufen, {@link #FEHLVERSUCHE} ungültige Signaturen in
@@ -110,6 +111,8 @@ public final class Annaeherung {
         }
         double lat = req.optDouble("lat", Double.NaN), lon = req.optDouble("lon", Double.NaN);
         double acc = req.optDouble("genauigkeitM", Double.NaN);
+        StillGelegen still = StillGelegen.aus(req);
+        if (still == StillGelegen.UNGUELTIG) return fehler("werte");
         if (!gueltig(lat, -90, 90) || !gueltig(lon, -180, 180) || !gueltig(acc, 0, 100_000)) return fehler("werte");
         Zustand z;
         synchronized (ZUSTAND) {
@@ -137,6 +140,7 @@ public final class Annaeherung {
             z.letzteMeldung = jetzt;
             if (z.schonAusgeloest) return stand(z, ABGELEHNT, "schon_ausgeloest");
         }
+        if (still == StillGelegen.ZU_LANGE) return stand(z, ABGELEHNT, StillGelegen.GRUND);
         if (acc > MAX_GENAUIGKEIT_M) return stand(z, ABGELEHNT, "ungenau");
         String grund = autoGrund(u, lat, lon);
         if (grund != null) return stand(z, ABGELEHNT, grund);

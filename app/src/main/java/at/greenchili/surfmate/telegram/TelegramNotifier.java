@@ -80,7 +80,9 @@ public class TelegramNotifier {
     public enum Category { CRITICAL, CONNECTIVITY, MOTION, VIDEO, PARKING,
             CHARGING, BATTERY, GUARD_STOP, UPDATE, HEALTH, CAMPING,
             /** 0.1.28 P1: Ereignis-Clip gesichert (Schalter recording.ereignisTelegram, nicht criticalAlerts). */
-            EREIGNIS }
+            EREIGNIS,
+            /** 0.1.43.51: Parkstoß / Tür geöffnet / aufgesperrt, offen gelassen, Fremdfahrt – je eigener Schalter. */
+            STOSS, TUER, SICHERHEIT }
 
     /**
      * Read the matching pref directly from the unified config so a toggle
@@ -109,6 +111,9 @@ public class TelegramNotifier {
                 case HEALTH:       return UnifiedTelegramConfig.isHealthAlerts();
                 case UPDATE:       return UnifiedTelegramConfig.isUpdateAlerts();
                 case CAMPING:      return UnifiedTelegramConfig.isCampingAlerts();
+                case STOSS:        return UnifiedTelegramConfig.isStossAlerts();
+                case TUER:         return UnifiedTelegramConfig.isTuerAlerts();
+                case SICHERHEIT:   return UnifiedTelegramConfig.isSicherheitAlerts();
                 case EREIGNIS:     return at.greenchili.surfmate.recording.EreignisClip.telegram(
                                            UnifiedConfigManager.loadConfig());
                 default:           return true;
@@ -281,21 +286,23 @@ public class TelegramNotifier {
      * text-only message — never silently drops.
      *
      * @param heroPhotoPath  ABSOLUTE filesystem path to the hero JPEG, or null
+     * @param stossTitel     0.1.43.51: Titelzeile eines Parkstoßes (eigener Schalter stossAlerts) oder null
      */
     public static void notifyMotionFinalized(String videoFilename, String heroPhotoPath,
                                              String severity,
                                              int personCount, int vehicleCount, int bikeCount, int animalCount,
-                                             String closestProximity, String camera) {
+                                             String closestProximity, String camera, String stossTitel) {
         // Capture the finalization time at the call moment (see notifyMotion).
         final long eventTimeMs = System.currentTimeMillis();
         executor.execute(() -> {
             try {
-                if (!isEnabled(Category.MOTION)) {
+                if (!isEnabled(stossTitel != null ? Category.STOSS : Category.MOTION)) {
                     Log.d(TAG, "notifyMotionFinalized skipped — motion text alerts disabled");
                     return;
                 }
                 JSONObject cmd = new JSONObject();
                 cmd.put("cmd", "notifyMotionFinalized");
+                if (stossTitel != null) cmd.put("stoss", stossTitel);
                 cmd.put("eventTimeMs", eventTimeMs);
                 if (videoFilename != null && !videoFilename.isEmpty()) {
                     cmd.put("videoFilename", videoFilename);
@@ -606,6 +613,22 @@ public class TelegramNotifier {
                 sendIpc(cmd, /*spoolOnDaemonDown=*/false);
             } catch (Exception e) {
                 Log.e(TAG, "notifyFernvollAnfrage IPC error", e);
+            }
+        });
+    }
+
+    /** 0.1.43.51 Fremdfahrt: Meldung (ohne Ort) mit Knopf „Das bin ich“; gepuffert, wenn der Bot gerade nicht läuft. */
+    public static void notifyFremdfahrt(String titel, String text) {
+        criticalExecutor.execute(() -> {
+            try {
+                if (!isEnabled(Category.SICHERHEIT)) return;
+                JSONObject cmd = new JSONObject();
+                cmd.put("cmd", "notifyFremdfahrt");
+                cmd.put("titel", titel);
+                cmd.put("text", text);
+                sendIpc(cmd, /*spoolOnDaemonDown=*/true);
+            } catch (Exception e) {
+                Log.e(TAG, "notifyFremdfahrt IPC error", e);
             }
         });
     }
@@ -962,7 +985,8 @@ public class TelegramNotifier {
      */
     static boolean spoolbar(Category cat) {
         return cat == Category.CRITICAL || cat == Category.CHARGING || cat == Category.BATTERY
-                || cat == Category.EREIGNIS || cat == Category.PARKING;
+                || cat == Category.EREIGNIS || cat == Category.PARKING
+                || cat == Category.STOSS || cat == Category.SICHERHEIT;
     }
 
     /** 0.1.38.14: Ergebnis von {@link #sendMessageJetzt}. */

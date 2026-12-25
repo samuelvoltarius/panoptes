@@ -59,4 +59,32 @@ public class BleApiHandlerTest {
         assertTrue(new String(out.toByteArray(), StandardCharsets.UTF_8).startsWith("HTTP/1.1 405"));
         assertFalse(BleApiHandler.handle("GET", "/api/ble/anders", new ByteArrayOutputStream()));
     }
+
+    /** 0.1.43.51 Handy-Auswahl: Name und Kurzwert, Gewähltes bleibt sichtbar, Fehler werden genannt. */
+    @Test
+    public void handyListeZeigtGewaehltesAuchOhneKopplung() throws Exception {
+        java.util.Map<String, String> wahl = java.util.Collections.singletonMap("0123456789abcdef", "Alt");
+        JSONObject a = new JSONObject("{\"ok\":true,\"geraete\":[{\"h\":\"aaaaaaaaaaaaaaaa\",\"name\":\"Neu\",\"da\":true}]}");
+        JSONObject r = BleApiHandler.handyListe(a, wahl);
+        assertEquals(2, r.getJSONArray("handys").length());
+        assertFalse(r.getJSONArray("handys").getJSONObject(0).getBoolean("gewaehlt"));
+        assertTrue(r.getJSONArray("handys").getJSONObject(1).getBoolean("gewaehlt"));
+        assertFalse(r.has("zustand"));
+        JSONObject aus = BleApiHandler.handyListe(at.greenchili.surfmate.ble.BleZaehlung.nicht("bt_aus"), wahl);
+        assertEquals("bt_aus", aus.getString("zustand"));
+        assertEquals(1, aus.getJSONArray("handys").length());
+        assertEquals("app_antwortet_nicht", BleApiHandler.handyListe(null, wahl).getString("zustand"));
+    }
+
+    @Test
+    public void handysRechteUndFehlerhafterAufruf() throws Exception {
+        assertTrue("Kopplungen nicht", ExternGuard.blocks("GET", "/api/ble/handys"));
+        assertTrue("Kopplungen nicht", ExternGuard.blocks("POST", "/api/ble/handys"));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        assertTrue(BleApiHandler.handys("POST", "quatsch", out));
+        assertTrue(new String(out.toByteArray(), StandardCharsets.UTF_8).startsWith("HTTP/1.1 400"));
+        out = new ByteArrayOutputStream();
+        assertTrue(BleApiHandler.handys("DELETE", null, out));
+        assertTrue(new String(out.toByteArray(), StandardCharsets.UTF_8).startsWith("HTTP/1.1 405"));
+    }
 }

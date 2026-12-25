@@ -5188,7 +5188,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // Capture instant in the MONOTONIC domain (== the render tick's nowMono clock).
         // A stub/emulated provider can report 0 here → fall back to "now" (loses age
         // compensation but keeps the no-poll/no-IPC latency win).
-        val capRaw = loc.elapsedRealtimeNanos / 1_000_000L
+        val capRaw = at.greenchili.surfmate.geo.GpsZeit.seitStart(
+            loc.provider, loc.elapsedRealtimeNanos / 1_000_000L, loc.time)
         val captureMono = if (capRaw > 0L) capRaw else android.os.SystemClock.elapsedRealtime()
         mainHandler.post {
             if (isFinishing || isDestroyed) return@post

@@ -2535,6 +2535,45 @@
       "nl": [
         "Opgelost: coördinaten staan ook bij het starten, aan het begin van een rit of laadbeurt en bij het vooraf laden van de kaart niet meer in de logregels."
       ]
+    },
+    {
+      "version": "0.1.43.51",
+      "versionCode": 135,
+      "de": [
+        "Wächter: Panoptes meldet einen Stoß am geparkten Auto jetzt auch, wenn die Kamera niemanden erkennt, und erinnert dich, wenn das Auto offen geblieben ist. Weitere Meldungen kannst du einschalten, zum Beispiel Fahrt ohne dein Handy.",
+        "Aufnahmen: Ein abgebrochenes Video wird nach Möglichkeit gerettet statt gelöscht, und lange Videos starten schneller. Behaltene Aufnahmen kannst du auf Wunsch in deinen eigenen Speicher kopieren.",
+        "Fahrtenbuch: Fahrten als privat oder dienstlich kennzeichnen, Kilometergeld, Export, Jahresrückblick und zwei Tageszähler. Unter „Pflege“ erinnert dich Panoptes an Wartung, Pickerl und Räder.",
+        "Sparsamer: Die Erkennung im Wächter braucht weniger Rechenleistung. Neu ist „Nur Wächter“ für alle, die beim Fahren nichts aufnehmen möchten.",
+        "Annähern: Liegt dein Handy lange still, sperrt es das Auto nicht mehr auf. Dafür braucht auch die Handy-App das nächste Update."
+      ],
+      "en": [
+        "Guardian: Panoptes now reports a knock on the parked car even if the camera sees nobody, and reminds you if the car was left open. You can turn on more alerts, for example a drive without your phone.",
+        "Recordings: an interrupted video is rescued where possible instead of deleted, and long videos start faster. If you like, kept recordings can be copied to your own storage.",
+        "Trip log: mark trips as private or business, mileage allowance, export, yearly review and two trip meters. Under “Car care”, Panoptes reminds you of servicing, inspection and wheels.",
+        "More economical: detection in the Guardian needs less computing power. New: “Guardian only” for anyone who does not want to record while driving.",
+        "Approach: if your phone has been lying still for a long time, it no longer unlocks the car. The phone app also needs its next update for this."
+      ],
+      "fr": [
+        "Gardien : Panoptes signale désormais un choc sur la voiture garée même si la caméra ne voit personne, et vous prévient si la voiture est restée ouverte. D’autres alertes peuvent être activées, par exemple un trajet sans votre téléphone.",
+        "Enregistrements : une vidéo interrompue est récupérée si possible au lieu d’être supprimée, et les longues vidéos démarrent plus vite. Les enregistrements conservés peuvent être copiés vers votre propre stockage.",
+        "Carnet de route : trajets privés ou professionnels, indemnité kilométrique, export, bilan annuel et deux compteurs journaliers. Sous « Entretien », Panoptes vous rappelle la révision, le contrôle technique et les roues.",
+        "Plus économe : la détection du Gardien demande moins de puissance de calcul. Nouveau : « Gardien seulement » pour ceux qui ne veulent rien enregistrer en roulant.",
+        "Approche : si votre téléphone reste longtemps immobile, il ne déverrouille plus la voiture. L’application mobile doit aussi recevoir sa prochaine mise à jour."
+      ],
+      "it": [
+        "Guardiano: Panoptes segnala ora un urto all’auto parcheggiata anche se la telecamera non vede nessuno e ti avvisa se l’auto è rimasta aperta. Puoi attivare altri avvisi, ad esempio un viaggio senza il tuo telefono.",
+        "Registrazioni: un video interrotto viene recuperato, se possibile, invece di essere eliminato, e i video lunghi partono più in fretta. Le registrazioni conservate si possono copiare nel tuo spazio di archiviazione.",
+        "Diario di viaggio: viaggi privati o di lavoro, rimborso chilometrico, esportazione, riepilogo annuale e due contachilometri parziali. In «Cura» Panoptes ti ricorda tagliando, revisione e ruote.",
+        "Più parsimonioso: il rilevamento del Guardiano richiede meno potenza di calcolo. Nuovo: «Solo Guardiano» per chi non vuole registrare durante la guida.",
+        "Avvicinamento: se il telefono resta fermo a lungo, non sblocca più l’auto. Serve anche il prossimo aggiornamento dell’app per telefono."
+      ],
+      "nl": [
+        "Bewaker: Panoptes meldt een stoot tegen de geparkeerde auto nu ook als de camera niemand ziet, en waarschuwt als de auto open is gebleven. Je kunt meer meldingen inschakelen, bijvoorbeeld een rit zonder je telefoon.",
+        "Opnamen: een afgebroken video wordt zo mogelijk gered in plaats van gewist, en lange video’s starten sneller. Bewaarde opnamen kun je desgewenst naar je eigen opslag kopiëren.",
+        "Rittenboek: ritten als privé of zakelijk markeren, kilometervergoeding, export, jaaroverzicht en twee dagtellers. Onder ‘Onderhoud’ herinnert Panoptes je aan service, keuring en wielen.",
+        "Zuiniger: de herkenning in de Bewaker vraagt minder rekenkracht. Nieuw: ‘Alleen Bewaker’ voor wie tijdens het rijden niets wil opnemen.",
+        "Naderen: ligt je telefoon lang stil, dan ontgrendelt hij de auto niet meer. Daarvoor heeft ook de telefoon-app de volgende update nodig."
+      ]
     }
   ]
 }

@@ -229,6 +229,7 @@ public final class Aufbewahrung {
         // 0.1.36: Log-Archiv (Tage, MB, wenig Platz) und Auslöser-Dateien ohne Clip
         at.greenchili.surfmate.logging.LogArchiv.pflege();
         at.greenchili.surfmate.recording.AusloeserInfo.waisenPflegen();
+        WebdavSicherung.takt();   // 0.1.43.51: nur wenn eingeschaltet und das Auto an ist; eigener Thread
         try {
             long maxAge = maxAlterMs(UnifiedConfigManager.loadConfig());
             if (maxAge <= 0) return;

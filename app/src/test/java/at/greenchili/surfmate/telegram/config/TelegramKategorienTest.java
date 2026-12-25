@@ -27,7 +27,7 @@ public class TelegramKategorienTest {
     @Test
     public void registryHatAlleTelegramSchalterGenauEinmal() throws Exception {
         List<TelegramKategorien.Kat> k = TelegramKategorien.aus(asset("notifications-categories.json"));
-        assertEquals(14, k.size());   // 0.1.16: + Camping
+        assertEquals(17, k.size());   // 0.1.16: + Camping; 0.1.43.51: + Stoß, Tür, Sicherheit
         java.util.Set<String> keys = new java.util.HashSet<>();
         for (TelegramKategorien.Kat x : k) assertTrue("doppelter Schlüssel " + x.key, keys.add(x.key));
         for (String s : new String[] {UnifiedTelegramConfig.K_TIER_CRITICAL, UnifiedTelegramConfig.K_TIER_ALERTS,
@@ -36,7 +36,9 @@ public class TelegramKategorienTest {
                 UnifiedTelegramConfig.K_PARKING_MESSAGES, UnifiedTelegramConfig.K_CONNECTIVITY,
                 UnifiedTelegramConfig.K_CHARGING_ALERTS, UnifiedTelegramConfig.K_BATTERY_ALERTS,
                 UnifiedTelegramConfig.K_GUARD_STOP_ALERTS, UnifiedTelegramConfig.K_HEALTH_ALERTS,
-                UnifiedTelegramConfig.K_UPDATE_ALERTS, UnifiedTelegramConfig.K_CAMPING_ALERTS}) {
+                UnifiedTelegramConfig.K_UPDATE_ALERTS, UnifiedTelegramConfig.K_CAMPING_ALERTS,
+                UnifiedTelegramConfig.K_STOSS_ALERTS, UnifiedTelegramConfig.K_TUER_ALERTS,
+                UnifiedTelegramConfig.K_SICHERHEIT_ALERTS}) {
             assertTrue("fehlt: " + s, keys.contains(s));
         }
     }
@@ -52,6 +54,9 @@ public class TelegramKategorienTest {
         erwartet.put("waechter.medien", true);    // 0.1.38.11 Standard an (MedienStandard)
         erwartet.put("system.verbindung", false);
         erwartet.put("fahrzeug.kritisch", true);
+        erwartet.put("waechter.stoss", true);
+        erwartet.put("fahrzeug.tuer", false);     // 0.1.43.51 ab Werk aus
+        erwartet.put("fahrzeug.sicherheit", true);
         for (int i = 0; i < s.length(); i++) {
             JSONObject o = s.getJSONObject(i);
             if (erwartet.containsKey(o.getString("id"))) {

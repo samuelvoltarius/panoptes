@@ -162,6 +162,9 @@ public class TelegramApiHandler {
         response.put("healthAlerts",        UnifiedTelegramConfig.isHealthAlerts());
         response.put("updateAlerts",        UnifiedTelegramConfig.isUpdateAlerts());
         response.put("campingAlerts",       UnifiedTelegramConfig.isCampingAlerts());
+        response.put("stossAlerts",         UnifiedTelegramConfig.isStossAlerts());
+        response.put("tuerAlerts",          UnifiedTelegramConfig.isTuerAlerts());
+        response.put("sicherheitAlerts",    UnifiedTelegramConfig.isSicherheitAlerts());
         response.put("quietHours",          UnifiedTelegramConfig.getQuietHours());
         response.put("remote",              UnifiedTelegramConfig.getRemote());
         response.put("mediaNoticeAckAt",    UnifiedTelegramConfig.getMediaNoticeAckAt());
@@ -353,6 +356,9 @@ public class TelegramApiHandler {
                 { "healthAlerts",        UnifiedTelegramConfig.K_HEALTH_ALERTS },
                 { "updateAlerts",        UnifiedTelegramConfig.K_UPDATE_ALERTS },
                 { "campingAlerts",       UnifiedTelegramConfig.K_CAMPING_ALERTS },
+                { "stossAlerts",         UnifiedTelegramConfig.K_STOSS_ALERTS },
+                { "tuerAlerts",          UnifiedTelegramConfig.K_TUER_ALERTS },
+                { "sicherheitAlerts",    UnifiedTelegramConfig.K_SICHERHEIT_ALERTS },
                 // 0.1.11: die drei Wächter-Kategorien (früher „Stufen“)
                 { "tierNotices",         UnifiedTelegramConfig.K_TIER_NOTICES },
                 { "tierAlerts",          UnifiedTelegramConfig.K_TIER_ALERTS },
