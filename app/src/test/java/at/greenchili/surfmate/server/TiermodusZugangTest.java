@@ -195,7 +195,7 @@ public class TiermodusZugangTest {
         for (String l : new String[]{"de:", "en:", "fr:", "it:", "nl:"}) assertTrue(l, h.contains(l + " { okay:"));
         assertTrue("immer sichtbar", h.contains("data-i18n=\"tiermodus.garantie\""));
         assertTrue(h.contains("/api/tiermodus/hinweis"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject w = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json"))).getJSONObject("tiermodus");
             for (String key : new String[]{"hinweis_text", "hinweis_knopf", "garantie"}) assertTrue(l + ":" + key, w.has(key));
         }

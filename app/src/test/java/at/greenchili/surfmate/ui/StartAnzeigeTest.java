@@ -31,7 +31,7 @@ public class StartAnzeigeTest {
     }
 
     static final String WVF = "src/main/java/at/greenchili/surfmate/ui/fragment/WebViewFragment.kt";
-    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     @Test
     public void zeileJeStufeMitZeichen() {

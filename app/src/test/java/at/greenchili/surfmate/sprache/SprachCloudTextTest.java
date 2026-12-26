@@ -22,7 +22,18 @@ public class SprachCloudTextTest {
         assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("pt", "Apaga o clima."));
         // „desliga“ ist nur eine Silbe von „liga“ entfernt: kein Befehl, statt das Gegenteil zu riskieren
         assertNull(SprachBefehle.befehlAusCloudText("pt", "Desliga o clima."));
-        for (String sp : new String[] {"es", "pt"}) for (String b : SprachBefehle.FAHRZEUG)
+        // Türkisch: großes I und İ dürfen nicht stören
+        assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("tr", "Klimayı aç."));
+        assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("tr", "KLİMAYI AÇ"));
+        assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("tr", "KLIMAYI KAPAT"));
+        assertEquals(SprachBefehle.NEIN, SprachBefehle.befehlAusCloudText("tr", "İptal"));
+        assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("pl", "Włącz klimę."));
+        assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("pl", "Zatrzymaj klimę!"));
+        assertNull("eine Silbe neben „włącz“", SprachBefehle.befehlAusCloudText("pl", "Wyłącz klimę."));
+        assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("hu", "Klíma be."));
+        assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("hu", "Klíma ki."));
+        assertEquals(SprachBefehle.VERBOTEN, SprachBefehle.befehlAusCloudText("hu", "Duda"));
+        for (String sp : new String[] {"es", "pt", "tr", "pl", "hu"}) for (String b : SprachBefehle.FAHRZEUG)
             assertTrue(sp + " " + b, SprachBefehle.brauchtRueckfrage(b));
         // Freie Sätze werden nie zu einem Befehl.
         assertNull(SprachBefehle.befehlAusCloudText("de", "Mach bitte die Klima an und öffne das Fenster"));

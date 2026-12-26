@@ -33,7 +33,7 @@ public class AutoSchrittMenuewegTest {
     @Test
     public void menuewegWortgleichMitDerWebOberflaeche() throws Exception {
         String[][] sp = {{"values", "en"}, {"values-de", "de"}, {"values-fr", "fr"}, {"values-it", "it"}, {"values-nl", "nl"},
-                {"values-es", "es"}, {"values-pt", "pt"}};
+                {"values-es", "es"}, {"values-pt", "pt"}, {"values-tr", "tr"}, {"values-pl", "pl"}, {"values-hu", "hu"}};
         for (String[] x : sp) {
             String xml = lies("src/main/res/" + x[0] + "/strings_einrichtung.xml")
                     .replace("&amp;", "&").replace("\\'", "'");

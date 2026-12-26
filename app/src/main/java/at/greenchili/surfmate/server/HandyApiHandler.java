@@ -227,6 +227,11 @@ public final class HandyApiHandler {
             HttpResponse.sendJson(out, w == null ? 403 : 200, (w == null ? fehler("nur_handy") : w).toString());
             return true;
         }
+        // 0.1.43.57 Meldeabstand: jedes Handy nur für sich selbst (lesen und ändern)
+        if (MeldeabstandApiHandler.HANDY.equals(p)) {
+            MeldeabstandApiHandler.handy(method, body, out, kopplungId);
+            return true;
+        }
         // P3 06.12.2026 (VERTRAG_P3): SIM-Daten, Innenklang-Stand und Fähigkeiten lesen (jede Handy-Kopplung, nur lesen)
         if ("/api/handy/v1/p3".equals(p) && "GET".equals(method)) {
             if (kopplungId == null || !k().istHandy(kopplungId)) {

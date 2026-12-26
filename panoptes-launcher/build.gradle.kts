@@ -13,14 +13,14 @@ android {
     }
 
     // 0.1.43.49: nur die Sprachen, für die es eigene Texte gibt (res/values-*)
-    androidResources { localeFilters += listOf("en", "de", "es", "fr", "it", "nl", "pt", "tr") }
+    androidResources { localeFilters += listOf("en", "de", "es", "fr", "it", "nl", "pt", "tr", "pl", "hu") }
 
     defaultConfig {
         applicationId = "at.greenchili.panoptes.launcher"
         minSdk = 28
         targetSdk = 35
-        versionCode = 51
-        versionName = "0.1.43.56"
+        versionCode = 52
+        versionName = "0.1.43.57"
     }
 
     buildTypes {

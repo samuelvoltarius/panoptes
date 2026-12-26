@@ -113,7 +113,7 @@ public final class AppOrdner {
 
     public static synchronized void merke(String volumeWurzel, Ergebnis e) {
         try {
-            if (e == Ergebnis.BEIDE_DA || e == Ergebnis.FEHLGESCHLAGEN) offen.put(volumeWurzel, e.name().toLowerCase());
+            if (e == Ergebnis.BEIDE_DA || e == Ergebnis.FEHLGESCHLAGEN) offen.put(volumeWurzel, e.name().toLowerCase(java.util.Locale.ROOT));
             else offen.remove(volumeWurzel);
         } catch (Exception ignored) {
         }

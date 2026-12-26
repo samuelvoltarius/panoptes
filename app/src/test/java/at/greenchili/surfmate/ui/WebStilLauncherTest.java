@@ -28,7 +28,7 @@ import java.util.regex.Pattern;
  */
 public class WebStilLauncherTest {
     private static final String WEB = "src/main/assets/web/";
-    private static final String[] SPRACHEN = { "de", "en", "fr", "it", "nl", "es", "pt" };
+    private static final String[] SPRACHEN = { "de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu" };
 
     // ---------- Kern: Feld, Standard, Speicherung ----------
 

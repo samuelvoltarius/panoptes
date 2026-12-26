@@ -492,7 +492,7 @@ public final class PositionsApiHandler {
         // the old colour and looks like the write was ignored at random.
         if (!changed) {
             HttpResponse.sendJsonError(out, "this position stores no "
-                    + (zone == null ? "front or rear" : zone.toLowerCase())
+                    + (zone == null ? "front or rear" : zone.toLowerCase(java.util.Locale.ROOT))
                     + " ambient zone to change");
             return true;
         }

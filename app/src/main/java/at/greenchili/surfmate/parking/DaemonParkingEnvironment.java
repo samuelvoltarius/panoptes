@@ -425,7 +425,7 @@ public final class DaemonParkingEnvironment implements ParkingEnvironment {
                     return;
                 }
                 // 0.1.43.30: mit Vorschaubild (lädt die Karte selbst über /thumb/id/) und „Abschreckung lief n-mal“
-                at.greenchili.surfmate.byd.MessageOverlayController.showRueckkehr(karte.art.name().toLowerCase(),
+                at.greenchili.surfmate.byd.MessageOverlayController.showRueckkehr(karte.art.name().toLowerCase(java.util.Locale.ROOT),
                         karte.titel(), karte.textMitAbschreckung(abschreckungen), RueckkehrKarte.knopfAnsehen(),
                         RueckkehrKarte.knopfSchliessen(), erste, karte.sichtbarSek());
             } catch (Throwable e) {

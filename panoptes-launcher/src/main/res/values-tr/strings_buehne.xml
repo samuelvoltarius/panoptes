@@ -18,7 +18,7 @@
     <string name="buehne_sperre_fahrt">Yalnızca dururken.</string>
     <string name="buehne_sperre_gang">Yalnızca P’de.</string>
     <string name="buehne_kein_dach">Bu araç sunroof bildirmiyor.</string>
-    <string name="buehne_kofferraum_frage">Launcher bagajı asla açıp kapatmaz. Panoptes’te araç sayfası açılsın mı? Orada bir kez daha onaylarsınız.</string>
+    <string name="buehne_kofferraum_frage">Launcher bagajı asla açmaz ve kapatmaz. Panoptes’te araç sayfası açılsın mı? Orada bir kez daha onaylarsın.</string>
     <string name="buehne_offen">Şu an: açık</string>
     <string name="buehne_zu">Şu an: kapalı</string>
     <string name="buehne_tacho_wahl">Gösterge görünümünü Panoptes’te seçin</string>
@@ -28,7 +28,7 @@
     <string name="buehne_einheit">Lastik basıncı: %1$s</string>
     <string name="buehne_knoepfe">Düğmeleri düzenle</string>
     <string name="buehne_foto_waehlen">Kendi fotoğrafını seç …</string>
-    <string name="buehne_foto_hinweis">Telefondan kendi fotoğrafınız: Panoptes (Dosyalar) ile araca gönderin, sonra burada seçin.</string>
+    <string name="buehne_foto_hinweis">Telefondan kendi fotoğrafın: Panoptes (Dosyalar) ile araca gönder, sonra burada seç.</string>
     <string name="buehne_knoepfe_hinweis">Düğmeyi göster, gizle veya taşı. Yalnızca bu ekranda kaydedilir.</string>
     <string name="buehne_ausblenden">Gizle</string>
     <string name="buehne_einblenden">Göster</string>

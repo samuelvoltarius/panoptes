@@ -109,7 +109,7 @@ class KartenStatusTest {
         val leiste = lies("src/main/java/at/greenchili/panoptes/launcher/StatusLeiste.kt")
         assertTrue(leiste.contains("KartenStatus.leisteZeigen(aktiv, Settings.canDrawOverlays(ctx), s?.gear)"))
         assertTrue("keine Texteingabe", !leiste.contains("EditText"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = lies("src/main/res/$d/strings.xml")
             for (k in listOf("leiste_musik", "leiste_zurueck", "leiste_weiter", "leiste_kamera", "leiste_start", "leiste_waechter_an",
                     "leiste_waechter_aus", "leiste_recht_titel", "leiste_recht_text", "leiste_ohne")) {

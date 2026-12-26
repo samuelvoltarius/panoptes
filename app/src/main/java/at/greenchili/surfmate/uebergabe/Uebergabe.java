@@ -158,6 +158,7 @@ public final class Uebergabe {
     private static void laden(Teil e) throws Exception {
         kategorien(e, "socHistory", "soh");
         for (String d : new String[] {"ladekurve.json", "ladeplan.json", "ladeplan_zustand.json", "abfahrt_klima.json",
+                "abfahrt_akku.json",
                 "surfmate_charging_lifecycle.json"}) loesche(e, d);
         e.offen.add("tarife_mit_ort");  // Tarif-Zonen in den Lade-Einstellungen bleiben, bitte dort prüfen
     }

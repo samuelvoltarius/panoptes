@@ -12,7 +12,7 @@ class LauncherE2e01434Test {
     private fun basis() = if (File("src/main").isDirectory) File(".") else File("panoptes-launcher")
     private fun quelle(n: String) = File(basis(), "src/main/java/at/greenchili/panoptes/launcher/$n").readText().replace("\r\n", "\n")
     private fun s(json: String) = LauncherContract.parseSummary(json)
-    private val sprachen = listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr")
+    private val sprachen = listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")
     private fun strings(o: String) = File(basis(), "src/main/res/$o/strings.xml").readText()
 
     @Test

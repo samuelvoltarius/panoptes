@@ -445,6 +445,10 @@
         "label": "Auto wordt weggesleept",
         "note": "De geparkeerde auto wordt opgetild of verplaatst terwijl hij uit staat."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Accuverwarming niet uitgeschakeld",
+        "note": "Alleen met “Accu warm bij vertrek”: als uitschakelen na meerdere pogingen niet is gelukt."
+      },
       "pflege_faellig": {
         "label": "Onderhoud en wielen aan de beurt",
         "note": "Alleen wat je in de rittenregistratie bij “Onderhoud” invult. Eén keer ervoor en één keer op het moment zelf."
@@ -488,6 +492,8 @@
     "werkstatt_pin_text": "Op het autoscherm is {0} keer een verkeerde pincode ingevoerd.",
     "ereignis_title": "Gebeurtenis om {0} opgeslagen",
     "pflege_titel": "Onderhoud",
+    "akku_heizt_titel": "Accu verwarmt misschien nog",
+    "akku_heizt_text": "Panoptes kon de accuverwarming niet uitschakelen. Tik onder Klimaat op “Accu verwarmen uit”.",
     "pflege_faellig": "{0}: nu nodig",
     "pflege_bald": "{0}: binnenkort nodig",
     "reicht_nicht_titel": "Reikt niet – nieuwe route?",

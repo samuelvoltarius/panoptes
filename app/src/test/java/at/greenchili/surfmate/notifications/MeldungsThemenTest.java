@@ -197,7 +197,7 @@ public class MeldungsThemenTest {
         String[] seite = {"title", "lead", "handy", "telegram", "teilweise", "kein_handy", "handy_verbinden",
                 "kein_telegram", "telegram_verbinden", "ruhe_title", "ruhe_text", "ruhe_an", "von", "bis",
                 "gespeichert", "fehler", "laden", "genauer"};
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject m = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + sp + ".json")))
                     .getJSONObject("meldungen");
             for (String k : seite) assertFalse(sp + ": " + k, m.getString(k).trim().isEmpty());

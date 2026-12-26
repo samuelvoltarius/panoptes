@@ -19,7 +19,7 @@ public final class TachoSprache {
     private TachoSprache() {}
 
     public static final String ABSCHNITT = "tacho_bild";
-    public static final List<String> SPRACHEN = Collections.unmodifiableList(Arrays.asList("de", "en", "fr", "it", "nl", "es", "pt"));
+    public static final List<String> SPRACHEN = Collections.unmodifiableList(Arrays.asList("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"));
     /** Ersatz, wenn die Sprache nicht unterstützt ist oder ein Wort fehlt (wie BYD.i18n in der Web-Oberfläche). */
     public static final String ERSATZ = "en";
 

@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         /* Tiermodus (03.11.2026). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator.
-           Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, sieben Sprachen. */
+           Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, zehn Sprachen. */
         .tm-kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
         .tm-kopf > * { margin: 4px 6px; }
         .tm-kopf h2 { font: 700 22px var(--family-display, sans-serif); margin: 0; color: var(--text-primary); }
@@ -33,16 +33,16 @@
             background: #06251a; color: #ffffff; text-align: center; overflow: hidden; }
         #tmGross.an { display: block; }
         #tmGross.pruefen { background: #4a0c0c; }
-        #tmGross .g-pfote { font-size: 9vh; line-height: 1; margin-top: 4vh; }
+        #tmGross .g-pfote { font-size: 8vh; line-height: 1; margin-top: 3vh; }
         #tmGross .g-haupt { font-size: 8.5vh; font-weight: 800; line-height: 1.15; margin: 2vh 4vw 0; }
         #tmGross .g-klima { font-size: 6vh; font-weight: 700; line-height: 1.2; margin: 2vh 4vw 0; color: #b9f5d4; }
         #tmGross.pruefen .g-klima { color: #ffd0d0; }
         #tmGross .g-zurueck { font-size: 5vh; font-weight: 600; margin: 1.5vh 4vw 0; }
         #tmGross .g-innen { font-size: 4.5vh; font-weight: 600; margin-top: 2vh; color: #d8e6e0; }
-        #tmGross .g-andere { position: absolute; left: 3vw; right: 3vw; bottom: 11vh; font-size: 2.6vh; line-height: 1.45; color: #cfe1d9; }
+        #tmGross .g-andere { position: absolute; left: 3vw; right: 3vw; bottom: 13vh; font-size: 2.4vh; line-height: 1.4; color: #cfe1d9; }
         #tmGross.pruefen .g-andere { color: #f3d6d6; }
         #tmGross .g-andere div { margin: 0.4vh 0; }
-        /* Hochkant (gedrehter Bildschirm): Größe nach der Breite, sonst laufen die sieben Sprachen ineinander */
+        /* Hochkant (gedrehter Bildschirm): Größe nach der Breite, sonst laufen die zehn Sprachen ineinander */
         @media (orientation: portrait) {
             #tmGross .g-haupt { font-size: 8vw; }
             #tmGross .g-klima { font-size: 6vw; }
@@ -119,7 +119,7 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn9"></script>
+    <script src="../shared/core.js?v=pn10"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
     <script src="../shared/einstellungen.js?v=pn10"></script>
     <script>
@@ -131,7 +131,7 @@
         // eine Innentemperatur nur, wenn das Auto sie wirklich misst (innenC), nie der Klima-Sollwert.
         var Tier = {
             s: null,
-            // Die große Karte spricht Leute am Fenster an: alle sieben Sprachen, die gewählte groß oben.
+            // Die große Karte spricht Leute am Fenster an: alle zehn Sprachen, die gewählte groß oben.
             KARTE: {
                 de: { okay: 'Mein Tier ist okay.', klima: 'Klima läuft: {t}', klimaOhne: 'Klima läuft.', zurueck: 'Ich bin gleich zurück.',
                       innen: 'Innen: {t}', pruefen: 'Klima aus.', informiert: 'Der Besitzer wurde benachrichtigt.' },
@@ -147,7 +147,13 @@
                 es: { okay: 'Mi mascota está bien.', klima: 'Clima encendido: {t}', klimaOhne: 'Clima encendido.', zurueck: 'Vuelvo enseguida.',
                       innen: 'Interior: {t}', pruefen: 'Clima apagado.', informiert: 'Se ha avisado al propietario.' },
                 pt: { okay: 'O meu animal está bem.', klima: 'Climatização ligada: {t}', klimaOhne: 'Climatização ligada.', zurueck: 'Volto já.',
-                      innen: 'Interior: {t}', pruefen: 'Climatização desligada.', informiert: 'O proprietário foi avisado.' }
+                      innen: 'Interior: {t}', pruefen: 'Climatização desligada.', informiert: 'O proprietário foi avisado.' },
+                tr: { okay: 'Hayvanım iyi.', klima: 'Klima çalışıyor: {t}', klimaOhne: 'Klima çalışıyor.', zurueck: 'Hemen dönüyorum.',
+                      innen: 'İçerisi: {t}', pruefen: 'Klima kapalı.', informiert: 'Sahibine haber verildi.' },
+                pl: { okay: 'Moje zwierzę czuje się dobrze.', klima: 'Klimatyzacja działa: {t}', klimaOhne: 'Klimatyzacja działa.', zurueck: 'Zaraz wracam.',
+                      innen: 'W środku: {t}', pruefen: 'Klimatyzacja wyłączona.', informiert: 'Właściciel został powiadomiony.' },
+                hu: { okay: 'Az állatom jól van.', klima: 'Megy a klíma: {t}', klimaOhne: 'Megy a klíma.', zurueck: 'Mindjárt jövök.',
+                      innen: 'Bent: {t}', pruefen: 'A klíma nem megy.', informiert: 'A tulajdonos értesítést kapott.' }
             },
             t: function (k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; },
             lang: function () { try { var l = BYD.i18n.getLang(); return this.KARTE[l] ? l : 'de'; } catch (e) { return 'de'; } },
@@ -181,7 +187,7 @@
                     ? this.t('tiermodus.innen_nicht_verfuegbar', 'Innentemperatur: nicht verfügbar')
                     : this.ersetze(k.innen, innen === null ? this.t('tiermodus.innen_na', 'nicht messbar') : innen);
                 var h = '', self = this;
-                ['de', 'en', 'fr', 'it', 'nl', 'es', 'pt'].forEach(function (x) {
+                ['de', 'en', 'fr', 'it', 'nl', 'es', 'pt', 'tr', 'pl', 'hu'].forEach(function (x) {
                     if (x === l) return;
                     var a = self.KARTE[x];
                     // Stufen-Text gibt es nur in der gewählten Sprache; °C ist überall gleich

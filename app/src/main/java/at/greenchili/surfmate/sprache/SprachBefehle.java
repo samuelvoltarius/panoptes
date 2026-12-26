@@ -32,8 +32,8 @@ public final class SprachBefehle {
     public static final String SCHALTER_WECKWORT = "sprache.weckwort";
     public static final String ABSCHNITT = "sprache";
 
-    /** Sprachen mit Sätzen (Oberfläche 7 Sprachen). */
-    public static final List<String> SPRACHEN = liste("de", "en", "fr", "it", "nl", "es", "pt");
+    /** Sprachen mit Sätzen (alle Sprachen der Oberfläche). */
+    public static final List<String> SPRACHEN = liste("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu");
     /** Sprachen mit echter Erkennung (Modell mit Apache-2.0 belegt). */
     public static final List<String> ERKENNUNG = liste("de", "en");
     /** Modellordner je Sprache unter {@code getExternalFilesDir("sprache")}. */
@@ -217,11 +217,57 @@ public final class SprachBefehle {
         pt.put(NEIN, liste("não", "cancelar"));
         pt.put(VERBOTEN, liste("buzina", "pisca", "luzes", "alarme"));
         SAETZE.put("pt", pt);
+        Map<String, List<String>> tr = new LinkedHashMap<>();
+        tr.put(KLIMA_AN, liste("klimayı aç"));
+        tr.put(KLIMA_AUS, liste("klimayı kapat"));
+        tr.put(WAERMER, liste("daha sıcak"));
+        tr.put(KAELTER, liste("daha soğuk"));
+        tr.put(NAVI_HEIM, liste("eve git"));
+        tr.put(MUSIK_WEITER, liste("sonraki şarkı"));
+        tr.put(MUSIK_ZURUECK, liste("önceki şarkı"));
+        tr.put(MUSIK_PAUSE, liste("duraklat"));
+        tr.put(WO_BIN_ICH, liste("neredeyim"));
+        tr.put(REICHWEITE, liste("menzil"));
+        tr.put(JA, liste("evet"));
+        tr.put(NEIN, liste("hayır", "iptal"));
+        tr.put(VERBOTEN, liste("korna", "sinyal", "farlar", "alarm"));
+        SAETZE.put("tr", tr);
+        // „wyłącz klimę“ fehlt mit Absicht: verschluckt klingt es wie „włącz klimę“, also das Gegenteil.
+        Map<String, List<String>> pl = new LinkedHashMap<>();
+        pl.put(KLIMA_AN, liste("włącz klimę"));
+        pl.put(KLIMA_AUS, liste("zatrzymaj klimę"));
+        pl.put(WAERMER, liste("cieplej"));
+        pl.put(KAELTER, liste("chłodniej"));
+        pl.put(NAVI_HEIM, liste("jedź do domu"));
+        pl.put(MUSIK_WEITER, liste("następny utwór"));
+        pl.put(MUSIK_ZURUECK, liste("poprzedni utwór"));
+        pl.put(MUSIK_PAUSE, liste("pauza"));
+        pl.put(WO_BIN_ICH, liste("gdzie jestem"));
+        pl.put(REICHWEITE, liste("zasięg"));
+        pl.put(JA, liste("tak"));
+        pl.put(NEIN, liste("nie", "anuluj"));
+        pl.put(VERBOTEN, liste("klakson", "kierunkowskaz", "światła", "alarm"));
+        SAETZE.put("pl", pl);
+        Map<String, List<String>> hu = new LinkedHashMap<>();
+        hu.put(KLIMA_AN, liste("klíma be"));
+        hu.put(KLIMA_AUS, liste("klíma ki"));
+        hu.put(WAERMER, liste("melegebb"));
+        hu.put(KAELTER, liste("hidegebb"));
+        hu.put(NAVI_HEIM, liste("vigyél haza"));
+        hu.put(MUSIK_WEITER, liste("következő szám"));
+        hu.put(MUSIK_ZURUECK, liste("előző szám"));
+        hu.put(MUSIK_PAUSE, liste("szünet"));
+        hu.put(WO_BIN_ICH, liste("hol vagyok"));
+        hu.put(REICHWEITE, liste("hatótáv"));
+        hu.put(JA, liste("igen"));
+        hu.put(NEIN, liste("nem", "mégse"));
+        hu.put(VERBOTEN, liste("duda", "index", "lámpák", "riasztó"));
+        SAETZE.put("hu", hu);
     }
 
     private static List<String> liste(String... s) { return Collections.unmodifiableList(Arrays.asList(s)); }
 
-    /** Sprache auf eine der sieben abbilden; Unbekanntes = Englisch (wie die Oberfläche). */
+    /** Sprache auf eine der angebotenen abbilden; Unbekanntes = Englisch (wie die Oberfläche). */
     public static String sprache(String code) {
         String s = code == null ? "" : code.trim().toLowerCase(Locale.ROOT);
         if (s.length() > 2) s = s.substring(0, 2);
@@ -319,7 +365,8 @@ public final class SprachBefehle {
 
     static String norm(String s) {
         if (s == null) return "";
-        return s.toLowerCase(Locale.ROOT).replace("[unk]", " ").replaceAll("[^\\p{L}\\p{N} ]", " ")
+        // Türkisch: İ/I/ı/i gleich behandeln, die Cloud schreibt am Satzanfang mal so, mal so (gilt für Satz und Vergleich)
+        return s.replace('İ', 'i').toLowerCase(Locale.ROOT).replace('ı', 'i').replace("[unk]", " ").replaceAll("[^\\p{L}\\p{N} ]", " ")
                 .replaceAll("\\s+", " ").trim();
     }
 
@@ -340,7 +387,7 @@ public final class SprachBefehle {
     }
 
     /**
-     * Cloud-Stufe: Befehl zu einem Text der Cloud-Erkennung. Dieselben festen Sätze wie offline, aber in allen sieben
+     * Cloud-Stufe: Befehl zu einem Text der Cloud-Erkennung. Dieselben festen Sätze wie offline, aber in allen
      * Sprachen (die Cloud braucht kein Vosk-Modell). Freie Sätze werden nie zu einem Befehl; Satzzeichen und Groß-/
      * Kleinschreibung der Cloud stören nicht ({@link #norm}).
      */

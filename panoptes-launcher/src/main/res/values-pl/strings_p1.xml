@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p1_widget_steigung">Nachylenie</string>
+    <string name="p1_steigung_bergauf">Pod górę</string>
+    <string name="p1_steigung_bergab">Z góry</string>
+    <string name="p1_steigung_eben">Płasko</string>
+    <string name="p1_steigung_kein_wert">Teraz brak wartości (czujnik czyta tylko, gdy ten kafelek jest widoczny)</string>
+    <string name="p1_wohin_titel">Dokąd?</string>
+    <string name="p1_wohin_zuhause">Dom</string>
+    <string name="p1_wohin_arbeit">Praca</string>
+    <string name="p1_widget_studio">Studio</string>
+    <string name="p1_gruss_morgen">Dzień dobry</string>
+    <string name="p1_gruss_tag">Cześć</string>
+    <string name="p1_gruss_abend">Dobry wieczór</string>
+    <string name="p1_gruss_nacht">Dobrej nocy</string>
+    <string name="p1_zustand_laedt">Ładuje się</string>
+    <string name="p1_zustand_versperrt">Zablokowane</string>
+    <string name="p1_zustand_offen">Odblokowane</string>
+    <string name="p1_zeichen_tueren">Drzwi</string>
+    <string name="p1_zeichen_kofferraum">Bagażnik</string>
+    <string name="p1_zeichen_schloss">Zamek</string>
+    <string name="p1_zeichen_fenster">Szyby</string>
+    <string name="p1_vorlage_studio">Studio</string>
+    <string name="p1_vorlage_studio_text">Jasna scena studyjna, wartości przy samych kołach, karty z mlecznego szkła i „Dokąd?”.</string>
+    <string name="p1_groesse_genau">Dokładny rozmiar …</string>
+    <string name="p1_zustand_parken">Parkowanie</string>
+    <string name="p1_zustand_fahren">Jazda</string>
+    <string name="p1_zustand_laden">Ładowanie</string>
+    <string name="p1_zustand_bearbeiten">Edytujesz stronę Start dla: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Usunąć własny układ dla „%1$s”? Wtedy będzie tam znów strona Start z parkowania.</string>
+    <string name="p1_zustand_auto">Automatyczna strona Start dla stanu (parkowanie/jazda/ładowanie)</string>
+    <string name="p1_split_titel">Trzeci obszar na podzielonym ekranie</string>
+    <string name="p1_split_hinweis">Android dzieli ekran tylko między dwie aplikacje. Połowa launchera pokazuje wtedy kolumnę stanu i ten kafelek jako trzeci obszar.</string>
+</resources>

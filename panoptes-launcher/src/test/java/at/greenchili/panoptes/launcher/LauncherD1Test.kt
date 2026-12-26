@@ -207,7 +207,7 @@ class LauncherD1Test {
         }
         val c = quelle("PanoptesClient.kt")
         assertTrue(c.contains("\"/api/launcher/v1/fenster\", LauncherContract.fensterBody(fenster, ziel)"))
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = lies("src/main/res/$o/strings.xml")
             for (key in listOf("widget_fahrstatus", "widget_autoansicht", "vorlage_fahrzeug", "vorlage_fahrzeug_text", "motiv_11", "motiv_12", "motiv_13", "motiv_14",
                     "fs_reichweite", "fs_akku", "fenster_vl", "fenster_dach", "fenster_jetzt", "fenster_nur_stand", "fenster_gesendet",

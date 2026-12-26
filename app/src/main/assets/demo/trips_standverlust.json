@@ -29,20 +29,66 @@
   },
   "parkzeiten": [
     {
-      "von": 1792306800000,
-      "bis": 1792341000000,
+      "von": 1792278000000,
+      "bis": 1792398600000,
       "stunden": 33.5,
       "verlustProzent": 0.9,
       "verlustKwh": 0.39,
-      "waechter": "an"
+      "waechter": "an",
+      "aufteilung": {
+        "gesamtKwh": 0.39,
+        "posten": [
+          {
+            "art": "waechter",
+            "stunden": 30.1,
+            "kwh": 0.19,
+            "geschaetzt": true
+          },
+          {
+            "art": "wach",
+            "stunden": 2.4,
+            "kwh": 0.01,
+            "geschaetzt": true
+          },
+          {
+            "art": "auto",
+            "stunden": 33.5,
+            "kwh": 0.16,
+            "geschaetzt": true
+          },
+          {
+            "art": "unbekannt",
+            "stunden": 0.5,
+            "kwh": 0.03,
+            "geschaetzt": true
+          }
+        ]
+      }
     },
     {
-      "von": 1792342800000,
-      "bis": 1792398600000,
+      "von": 1791955800000,
+      "bis": 1792270800000,
       "stunden": 87.5,
       "verlustProzent": 1.1,
       "verlustKwh": 0.48,
-      "waechter": "aus"
+      "waechter": "aus",
+      "aufteilung": {
+        "gesamtKwh": 0.48,
+        "posten": [
+          {
+            "art": "auto",
+            "stunden": 87.5,
+            "kwh": 0.44,
+            "geschaetzt": true
+          },
+          {
+            "art": "unbekannt",
+            "stunden": 0.4,
+            "kwh": 0.04,
+            "geschaetzt": true
+          }
+        ]
+      }
     },
     {
       "von": 1792310400000,
@@ -69,5 +115,35 @@
       "waechter": "an"
     }
   ],
-  "minStunden": 3
+  "minStunden": 3,
+  "verursacher": {
+    "parkzeiten": 2,
+    "gesamtKwh": 0.87,
+    "posten": [
+      {
+        "art": "waechter",
+        "stunden": 30.1,
+        "kwh": 0.19,
+        "geschaetzt": true
+      },
+      {
+        "art": "wach",
+        "stunden": 2.4,
+        "kwh": 0.01,
+        "geschaetzt": true
+      },
+      {
+        "art": "auto",
+        "stunden": 121.0,
+        "kwh": 0.6,
+        "geschaetzt": true
+      },
+      {
+        "art": "unbekannt",
+        "stunden": 0.9,
+        "kwh": 0.07,
+        "geschaetzt": true
+      }
+    ]
+  }
 }

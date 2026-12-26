@@ -375,7 +375,7 @@ public class BydEvent {
     /** The {@code power} vocabulary word for a raw bodywork level (off/acc/on). Single source of
      *  truth for both publishers, so the edge and the snapshot always speak the same words. */
     private static String powerLevelWord(int powerLevel) {
-        return BodyworkConstants.powerLevelToString(powerLevel).toLowerCase();
+        return BodyworkConstants.powerLevelToString(powerLevel).toLowerCase(java.util.Locale.ROOT);
     }
 
     /** The word an ACC edge publishes. The edge is boolean, so it only ever says off or on —
@@ -685,7 +685,7 @@ public class BydEvent {
         if (Automations.isDisabled() && !Automations.editorSeedActive()) return;
 
         publishPower(data.powerLevel);
-        publishFromSnapshot(GEAR, GearMonitor.gearToString(data.gearMode).toLowerCase());
+        publishFromSnapshot(GEAR, GearMonitor.gearToString(data.gearMode).toLowerCase(java.util.Locale.ROOT));
         // windowOpenPercent is nullable (defaults null; only populated when the bodywork HAL device is
         // present, and may be left null if the HAL reflection threw), and the HAL fills unavailable /
         // unreadable slots with a negative sentinel (-1). Guard the whole block so the telemetry poll
@@ -1198,7 +1198,7 @@ public class BydEvent {
         // every gear-triggered automation right at power-on. An unknown reading is a non-reading:
         // skip it and keep the last good gear (Automations.update dedups repeats anyway).
         if (gear < GearMonitor.GEAR_P || gear > GearMonitor.GEAR_S) return;
-        Automations.update(GEAR, GearMonitor.gearToString(gear).toLowerCase());
+        Automations.update(GEAR, GearMonitor.gearToString(gear).toLowerCase(java.util.Locale.ROOT));
     }
 
     /**

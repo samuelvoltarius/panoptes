@@ -68,9 +68,9 @@ public final class BydCryptoUtils {
             for (int i = 0; i < digest.length; i++) {
                 String hex = String.format("%02x", digest[i] & 0xFF);
                 if (i % 2 == 0) {
-                    mixed.append(hex.toUpperCase());
+                    mixed.append(hex.toUpperCase(java.util.Locale.ROOT));
                 } else {
-                    mixed.append(hex.toLowerCase());
+                    mixed.append(hex.toLowerCase(java.util.Locale.ROOT));
                 }
             }
 

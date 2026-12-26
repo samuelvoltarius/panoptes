@@ -98,7 +98,7 @@ public class SystemFelderKartenTest {
 
     @Test
     public void texteUndChromium74() throws Exception {
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject s = new JSONObject(lies("i18n/" + sp + ".json")).getJSONObject("system");
             assertFalse(sp, s.getString("weitere_title").trim().isEmpty());
             assertFalse(sp, s.getString("weitere_lead").trim().isEmpty());

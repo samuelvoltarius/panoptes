@@ -20,7 +20,7 @@
         return;
     }
 
-    var SHORT_LABELS = { 'en': 'EN', 'de': 'DE', 'fr': 'FR', 'it': 'IT', 'nl': 'NL', 'es': 'ES', 'pt': 'PT' };
+    var SHORT_LABELS = { 'en': 'EN', 'de': 'DE', 'fr': 'FR', 'it': 'IT', 'nl': 'NL', 'es': 'ES', 'pt': 'PT', 'tr': 'TR', 'pl': 'PL', 'hu': 'HU' };
 
     function shortLabel(lang) {
         return SHORT_LABELS[lang] || lang.slice(0, 2).toUpperCase();

@@ -380,7 +380,7 @@ public class UpdateQuelleTest {
     public void texteInFuenfSprachen() throws Exception {
         File ordner = new File("src/main/assets/server-i18n");
         if (!ordner.isDirectory()) ordner = new File("app/src/main/assets/server-i18n");
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject u = new JSONObject(new String(Files.readAllBytes(new File(ordner, l + ".json").toPath()),
                     StandardCharsets.UTF_8)).getJSONObject("settings").getJSONObject("update");
             for (String k : new String[]{"quelle", "repo", "token"}) {

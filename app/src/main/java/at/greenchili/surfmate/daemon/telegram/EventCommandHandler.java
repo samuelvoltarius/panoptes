@@ -325,11 +325,17 @@ public class EventCommandHandler implements TelegramCommandHandler {
         return Locale.ENGLISH;
     }
 
+    /** Sprachen, in denen der Tag vor dem Monat steht. */
+    private static boolean tagZuerst(Locale locale) {
+        String l = locale.getLanguage();
+        return "pt".equals(l) || "tr".equals(l) || "pl".equals(l);
+    }
+
     private static String eventListDatePattern(Locale locale) {
-        return "pt".equals(locale.getLanguage()) ? "dd MMM HH:mm" : "MMM dd HH:mm";
+        return tagZuerst(locale) ? "dd MMM HH:mm" : "MMM dd HH:mm";
     }
 
     private static String eventCaptionDatePattern(Locale locale) {
-        return "pt".equals(locale.getLanguage()) ? "dd MMM, HH:mm:ss" : "MMM dd, HH:mm:ss";
+        return tagZuerst(locale) ? "dd MMM, HH:mm:ss" : "MMM dd, HH:mm:ss";
     }
 }

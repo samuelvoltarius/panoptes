@@ -117,7 +117,7 @@ public class NachUpdateTest {
 
     @Test
     public void meldungTextInFuenfSprachen() throws Exception {
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject k = new JSONObject(UpdateHinweisTest.lies("src/main/assets/server-i18n/" + sp + ".json"))
                     .getJSONObject("update_klein");
             for (String s : new String[]{"autostart_titel", "autostart_fehlt", "launcher_home"}) {

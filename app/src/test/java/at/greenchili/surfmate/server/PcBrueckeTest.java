@@ -249,7 +249,7 @@ public class PcBrueckeTest {
 
     @Test
     public void schalterTexteInFuenfSprachen() throws Exception {
-        for (String sprache : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sprache : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject d = new JSONObject(new String(java.nio.file.Files.readAllBytes(
                     new File("src/main/assets/server-i18n/" + sprache + ".json").toPath()), StandardCharsets.UTF_8));
             JSONObject b = d.getJSONObject("settings").getJSONObject("bruecke");

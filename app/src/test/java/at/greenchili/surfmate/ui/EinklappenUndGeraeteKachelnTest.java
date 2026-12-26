@@ -66,7 +66,7 @@ public class EinklappenUndGeraeteKachelnTest {
         int a = s.indexOf("kacheln: function (geraete) {"), b = s.indexOf("offenesGeraet: null,", a);
         assertFalse(s.substring(a, b).contains("aufsperren"));
         assertTrue("wartende Kopplungs-Anfrage nie eingeklappt", s.contains("PanoptesEinklappen.oeffne('kopplung')"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String k = lies("app/src/main/assets/web/i18n/" + l + ".json");
             assertTrue(l, k.contains("\"paired_back\"") && k.contains("\"paired_art_cockpit\"") && k.contains("\"paired_art_brille\""));
         }

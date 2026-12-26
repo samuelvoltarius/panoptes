@@ -177,7 +177,7 @@ public class TachoTeilenWebTest {
             "link_kopieren", "link_kopiert", "link_markieren", "galerie_info_kurz", "galerie_host", "uebernehmen", "galerie_feld",
             "galerie_pruefen", "galerie_qr", "link_ok", "link_leer", "link_zu_gross", "link_ungueltig", "link_kein_https", "link_host",
             "link_verboten", "link_nicht_gefunden", "link_umleitung", "link_server", "link_netz"};
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject k = new JSONObject(lesen(datei("i18n/" + sp + ".json"))).getJSONObject("tacho_gestalten");
             for (String s : schluessel) {
                 assertTrue(sp + ":" + s, k.optString(s, "").trim().length() > 0);

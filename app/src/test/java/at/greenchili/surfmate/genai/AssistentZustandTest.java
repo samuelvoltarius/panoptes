@@ -154,6 +154,9 @@ public class AssistentZustandTest {
                 {"nl", "Alles in orde.", "Verwarmen stand 4"},
                 {"es", "Todo está bien.", "Calefacción nivel 4"},
                 {"pt", "Está tudo bem.", "Aquecer nível 4"},
+                {"tr", "Her şey yolunda.", "Isıtma kademe 4"},
+                {"pl", "Wszystko w porządku.", "Ogrzewanie, stopień 4"},
+                {"hu", "Minden rendben.", "Fűtés 4. fokozat"},
         };
         for (String[] e : erwartet) {
             String s = GenAiContext.withResponseLanguage("x", e[0]);

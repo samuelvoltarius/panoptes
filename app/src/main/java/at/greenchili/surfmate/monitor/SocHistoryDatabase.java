@@ -59,6 +59,8 @@ public class SocHistoryDatabase {
     private static final String TABLE_CHARGING = "charging_sessions";
     private static final String TABLE_CHARGING_IDENTITY = "charging_identity_allocator";
     private static final String TABLE_ACC_EVENTS = "acc_events";
+    /** 0.1.43.57: was im Stand lief ({@link StandPhasen}), gleiche Aufbewahrung wie acc_events. */
+    private static final String TABLE_STAND_PHASEN = "stand_phasen";
     private static final String TABLE_CPS = "charging_power_samples";  // per-session ramp curves
     private static final String TABLE_CHARGING_DAILY = "charging_daily"; // permanent rollup
     private static final String TABLE_SOC_DAILY = "soc_daily";           // permanent rollup
@@ -873,6 +875,12 @@ public class SocHistoryDatabase {
             } catch (Exception ignored) {}
 
             logger.info("acc_events table ready (migration idempotent)");
+            // 0.1.43.57 Verlust im Stand nach Verursacher: Beiwerk, darf den Start der Datenbank nie aufhalten
+            try {
+                legeStandPhasenAn(stmt);
+            } catch (Exception e) {
+                logger.warn("stand_phasen table: " + e.getMessage());
+            }
         }
     }
 
@@ -12751,6 +12759,7 @@ public class SocHistoryDatabase {
                             + stmt.executeUpdate("DELETE FROM " + TABLE_SOC_DAILY)
                             + stmt.executeUpdate("DELETE FROM " + TABLE_ACC_EVENTS);
                 }
+                loescheStandPhasen(Long.MAX_VALUE);
                 insertActiveChargingReplacement(replacement);
             });
             publishCommittedChargingMaintenance(intent, replacement);
@@ -12857,6 +12866,8 @@ public class SocHistoryDatabase {
                 pstmt.executeUpdate();
             }
 
+            loescheStandPhasen(accCutoff);
+
             // charging_sessions / charging_daily / soc_daily are NOT auto-pruned.
             // The v1 "DELETE FROM charging_sessions WHERE start_time < cutoff"
             // is intentionally removed; individual sessions may still be deleted via
@@ -12936,7 +12947,7 @@ public class SocHistoryDatabase {
                                             Boolean waechterScharf) {
         try {
             if (eventType == null) return;
-            String type = eventType.trim().toUpperCase();
+            String type = eventType.trim().toUpperCase(java.util.Locale.ROOT);
             if (!"ON".equals(type) && !"OFF".equals(type)) return;
 
             if (!isAvailable()) {
@@ -13061,6 +13072,78 @@ public class SocHistoryDatabase {
         }
     }
 
+    static void legeStandPhasenAn(Statement stmt) throws java.sql.SQLException {
+        stmt.execute("CREATE TABLE IF NOT EXISTS " + TABLE_STAND_PHASEN + " (id IDENTITY PRIMARY KEY,"
+                + " von BIGINT NOT NULL, bis BIGINT NOT NULL, klasse VARCHAR(12) NOT NULL,"
+                + " kwh_von REAL, kwh_bis REAL);");
+        stmt.execute("CREATE INDEX IF NOT EXISTS idx_stand_phasen_von ON " + TABLE_STAND_PHASEN + "(von);");
+    }
+
+    /** Abschnitte, die vor {@code vorMs} endeten, löschen. Fehlt die Tabelle, passiert nichts. */
+    private void loescheStandPhasen(long vorMs) {
+        try (PreparedStatement ps = connection.prepareStatement(
+                "DELETE FROM " + TABLE_STAND_PHASEN + " WHERE bis < ?")) {
+            ps.setLong(1, vorMs);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            logger.debug("loescheStandPhasen: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 0.1.43.57: einen Abschnitt im Stand anlegen ({@code id <= 0}) oder fortschreiben ({@link StandPhasen.Ablage}).
+     *
+     * @return Kennung oder -1, wenn nichts gespeichert wurde
+     */
+    public synchronized long schreibeStandPhase(long id, long von, long bis, String klasse, Double kwhVon, Double kwhBis) {
+        if (!isAvailable()) return -1;
+        try {
+            if (id > 0) {
+                try (PreparedStatement ps = connection.prepareStatement("UPDATE " + TABLE_STAND_PHASEN
+                        + " SET bis = ?, kwh_bis = ? WHERE id = ?")) {
+                    ps.setLong(1, bis);
+                    ps.setObject(2, kwhBis, java.sql.Types.REAL);
+                    ps.setLong(3, id);
+                    if (ps.executeUpdate() == 1) return id;
+                }
+            }
+            try (PreparedStatement ps = connection.prepareStatement("INSERT INTO " + TABLE_STAND_PHASEN
+                    + " (von, bis, klasse, kwh_von, kwh_bis) VALUES (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+                ps.setLong(1, von);
+                ps.setLong(2, bis);
+                ps.setString(3, klasse);
+                ps.setObject(4, kwhVon, java.sql.Types.REAL);
+                ps.setObject(5, kwhBis, java.sql.Types.REAL);
+                ps.executeUpdate();
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    return rs.next() ? rs.getLong(1) : -1;
+                }
+            }
+        } catch (Exception e) {
+            logger.debug("schreibeStandPhase: " + e.getMessage());
+            return -1;
+        }
+    }
+
+    /** Alle gespeicherten Abschnitte (höchstens 90 Tage), aufsteigend; leer ohne Tabelle. */
+    private java.util.List<StandAufteilung.Phase> leseStandPhasen() {
+        java.util.List<StandAufteilung.Phase> out = new java.util.ArrayList<>();
+        try (PreparedStatement ps = connection.prepareStatement("SELECT von, bis, klasse, kwh_von, kwh_bis FROM "
+                + TABLE_STAND_PHASEN + " ORDER BY von ASC, id ASC");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                double a = rs.getDouble(4);
+                Double kwhVon = rs.wasNull() ? null : a;
+                double b = rs.getDouble(5);
+                Double kwhBis = rs.wasNull() ? null : b;
+                out.add(new StandAufteilung.Phase(rs.getLong(1), rs.getLong(2), rs.getString(3), kwhVon, kwhBis));
+            }
+        } catch (Exception e) {
+            logger.debug("leseStandPhasen: " + e.getMessage());
+        }
+        return out;
+    }
+
     /**
      * 03.11.2026 Verlust im Stand: Zündungs-Ereignisse und Ladezeiträume seit {@code vonMs}, ausgewertet von
      * {@link Standverlust}. Ohne Orte.
@@ -13078,7 +13161,11 @@ public class SocHistoryDatabase {
         long leseBis = bisMs >= Long.MAX_VALUE - 31L * 86_400_000L ? Long.MAX_VALUE : bisMs + 31L * 86_400_000L;
         java.util.List<Standverlust.Ereignis> ereignisse = new java.util.ArrayList<>();
         java.util.List<long[]> ladungen = new java.util.ArrayList<>();
+        java.util.List<StandAufteilung.Phase> phasen = null;
         if (isAvailable()) {
+            phasen = leseStandPhasen();
+            // Die Sätze lernen aus allen Abschnitten, also auch die Ladungen davor kennen
+            long ladenVon = phasen.isEmpty() ? vonMs : Math.min(vonMs, phasen.get(0).von);
             try (PreparedStatement ps = connection.prepareStatement("SELECT timestamp, event_type, soc_percent,"
                     + " remaining_kwh, waechter_scharf FROM " + TABLE_ACC_EVENTS
                     + " WHERE timestamp >= ? AND timestamp <= ? ORDER BY timestamp ASC, id ASC")) {
@@ -13102,7 +13189,7 @@ public class SocHistoryDatabase {
             }
             try (PreparedStatement ps = connection.prepareStatement("SELECT start_time, end_time FROM "
                     + TABLE_CHARGING + " WHERE end_time IS NULL OR end_time = 0 OR end_time >= ?")) {
-                ps.setLong(1, vonMs);
+                ps.setLong(1, ladenVon);
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         long start = rs.getLong(1);
@@ -13115,8 +13202,8 @@ public class SocHistoryDatabase {
                 logger.debug("getStandverlust charging: " + e.getMessage());
             }
         }
-        JSONObject out = bisMs == Long.MAX_VALUE ? Standverlust.berechne(ereignisse, ladungen)
-                : Standverlust.berechne(ereignisse, ladungen, vonMs, bisMs);
+        JSONObject out = Standverlust.berechne(ereignisse, ladungen, bisMs == Long.MAX_VALUE ? Long.MIN_VALUE : vonMs,
+                bisMs, phasen);
         try { out.put("datenbank", isAvailable()); } catch (Exception ignored) {}
         return out;
     }

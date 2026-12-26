@@ -177,7 +177,7 @@ public class TachoGalerieTest {
 
     @Test
     public void namenUndGalerieTexteInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             JSONObject vc = j.getJSONObject("vehicle_control");
             for (String d : TachoAnsicht.GALERIE) assertTrue(l + ": " + d, vc.optString("cluster_design_" + d, "").length() > 1);

@@ -86,7 +86,7 @@ public class BotSchlaf12vTest {
 
     @Test
     public void nachrichtInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String t = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram")
                     .getJSONObject("erreichbar").getString("schlaf_12v");
             assertTrue(l, t.startsWith("🔋") && t.length() > 30);

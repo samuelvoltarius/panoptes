@@ -49,7 +49,7 @@ public class WebEineStelleTest {
         assertTrue(meldungen.contains("<article class=\"gc\" id=\"ruhe\">") && meldungen.contains("ruheMsg"));
         assertTrue(telegram.contains("href=\"meldungen.html#ruhe\" data-i18n=\"tgp.quiet_link\""));
         assertFalse("kein zweites Formular", telegram.contains("type=\"time\"") || telegram.contains("quietHours"));
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject i = new JSONObject(lies("i18n/" + sp + ".json"));
             assertEquals(sp, i.getJSONObject("tgp").getString("quiet_title"), i.getJSONObject("meldungen").getString("ruhe_title"));
             assertFalse(sp, i.getJSONObject("tgp").getString("quiet_link").isEmpty());
@@ -71,7 +71,7 @@ public class WebEineStelleTest {
     public void menuepunkteSindUnterscheidbar() throws Exception {
         String shell = lies("shared/app-shell.js");
         assertTrue("erst laden, dann einrichten", shell.indexOf("href: 'ladeplan.html'") < shell.indexOf("href: 'wallbox.html'"));
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject i = new JSONObject(lies("i18n/" + sp + ".json")), m = i.getJSONObject("shell");
             assertFalse(sp, m.getString("page_fernansicht").equals(m.getString("page_bildschirm")));
             assertEquals(sp, m.getString("page_fernansicht"), i.getJSONObject("fernansicht").getString("titel"));

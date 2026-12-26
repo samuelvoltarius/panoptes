@@ -59,6 +59,23 @@ public final class Ladeplan {
         return a;
     }
 
+    private static volatile AbfahrtAkku abfahrtAkku;
+
+    /** 0.1.43.57: Akku vor der Abfahrt heizen (unabhängig vom Lade-Modus). */
+    public static AbfahrtAkku abfahrtAkku() {
+        AbfahrtAkku a = abfahrtAkku;
+        if (a == null) {
+            synchronized (Ladeplan.class) {
+                a = abfahrtAkku;
+                if (a == null) {
+                    a = new AbfahrtAkku(new File(DaemonStorage.path("abfahrt_akku.json")), AbfahrtAkku.ECHT);
+                    abfahrtAkku = a;
+                }
+            }
+        }
+        return a;
+    }
+
     /** Letzter Zustand des Ladeplans für HA (ohne Abruf); null, solange noch nichts bekannt ist. */
     public static JSONObject schnappschuss() {
         try {
@@ -112,6 +129,18 @@ public final class Ladeplan {
                 logger.warn("Abfahrt-Klima: " + t.getMessage());
             }
         }, 100, 60, java.util.concurrent.TimeUnit.SECONDS);
+        // 0.1.43.57: Akku warm zur Abfahrt – Standard aus; ohne Schalter nur noch das eigene Ausschalten zu Ende bringen
+        ex.scheduleWithFixedDelay(() -> {
+            try {
+                LadeplanDienst d = dienst();
+                JSONObject s = d.einstellungen();
+                JSONObject v = s.optJSONObject("akkuwarm");
+                if ((v == null || !v.optBoolean("an")) && !abfahrtAkku().offen()) return;
+                abfahrtAkku().takt(s, ZoneId.systemDefault(), d.feiertagsLand());
+            } catch (Throwable t) {
+                logger.warn("Akku warm zur Abfahrt: " + t.getMessage());
+            }
+        }, 110, 60, java.util.concurrent.TimeUnit.SECONDS);
     }
 
     private static volatile BoersenPreise boerse;

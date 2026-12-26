@@ -445,6 +445,10 @@
         "label": "Auto rimossa",
         "note": "L’auto parcheggiata viene sollevata o spostata anche se è spenta."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Riscaldamento batteria non spento",
+        "note": "Solo con “Batteria calda alla partenza”: se lo spegnimento non è riuscito dopo più tentativi."
+      },
       "pflege_faellig": {
         "label": "Manutenzione e ruote in scadenza",
         "note": "Solo ciò che inserisci nel diario di viaggio in “Cura”. Una volta prima e una volta alla scadenza."
@@ -488,6 +492,8 @@
     "werkstatt_pin_text": "Sullo schermo dell’auto è stato inserito {0} volte un PIN errato.",
     "ereignis_title": "Evento delle {0} salvato",
     "pflege_titel": "Cura dell’auto",
+    "akku_heizt_titel": "La batteria forse si scalda ancora",
+    "akku_heizt_text": "Panoptes non è riuscito a spegnere il riscaldamento della batteria. Tocca “Riscaldamento batteria spento” in Clima.",
     "pflege_faellig": "{0}: scaduto",
     "pflege_bald": "{0}: in scadenza",
     "reicht_nicht_titel": "Non basta – nuovo percorso?",

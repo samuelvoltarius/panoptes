@@ -301,6 +301,19 @@ public final class StandWachBedarf {
         }
     }
 
+    /**
+     * 0.1.43.57 Verlust im Stand nach Verursacher: Wird das Gerät laut diesem frisch erzeugten Zustand wach gehalten?
+     * Gleiche Regel wie überall, ohne die Datei erneut zu lesen. Nicht bestimmbar = ja (dann bleibt es auch wach).
+     */
+    public static boolean wachHalten(JSONObject zustand, long now, long upNow) {
+        try {
+            JSONObject root = at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig();
+            return wachHalten(lage(root, zustand, updateLaeuft(now), now, upNow));
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
     /** Kurzform für Aufrufer, die nur ja/nein brauchen. */
     public static boolean wachHaltenJetzt() {
         return wachHalten(jetzt());

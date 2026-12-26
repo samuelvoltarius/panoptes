@@ -48,6 +48,26 @@ public class WarnungenRegelnTest {
     }
 
     @Test
+    public void parkstossStehtNebenDemClip() throws Exception {
+        TuerMerker.leeren();
+        java.io.File ordner = java.nio.file.Files.createTempDirectory("stoss").toFile();
+        java.io.File clip = new java.io.File(ordner, "event_20260101_120000.mp4");
+        assertFalse("Clip fehlt", StossMeldung.vermerke(clip, 100_000, false, 3.2));
+        assertTrue(clip.createNewFile());
+        assertFalse("kein Stoß", StossMeldung.vermerke(clip, 0, false, 3.2));
+        assertFalse("eigene Tür", StossMeldung.vermerke(clip, 100_000, true, 3.2));
+        assertEquals(null, at.greenchili.surfmate.recording.AusloeserInfo.lies(clip));
+        assertTrue(StossMeldung.vermerke(clip, 100_000, false, 3.2));
+        JSONObject o = at.greenchili.surfmate.recording.AusloeserInfo.lies(clip);
+        assertEquals("stoss", o.getString("art"));
+        assertEquals(100_000, o.getLong("zeit"));
+        assertEquals(3.2, o.getJSONObject("werte").getDouble("spitzeMs2"), 0.001);
+        assertTrue(clip.delete());
+        assertEquals("ohne Clip aufgeräumt", 1, at.greenchili.surfmate.recording.AusloeserInfo.waisenEntfernen(ordner));
+        assertTrue(ordner.delete());
+    }
+
+    @Test
     public void tuerMerkerVergisstHaengendesOffen() {
         TuerMerker.leeren();
         TuerMerker.merke(1, true, 1_000);

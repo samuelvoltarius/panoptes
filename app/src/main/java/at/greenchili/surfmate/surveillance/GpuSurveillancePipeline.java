@@ -7627,7 +7627,7 @@ public class GpuSurveillancePipeline {
      */
     private static String canonicalCorner(String corner, String fallback) {
         if (corner != null) {
-            String c = corner.trim().toLowerCase();
+            String c = corner.trim().toLowerCase(java.util.Locale.ROOT);
             if ("center".equals(c) || "tl".equals(c) || "tr".equals(c)
                     || "bl".equals(c) || "br".equals(c)) {
                 return c;

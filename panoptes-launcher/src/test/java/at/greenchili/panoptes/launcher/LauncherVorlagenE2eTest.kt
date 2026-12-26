@@ -87,7 +87,8 @@ class LauncherVorlagenE2eTest {
         // der Hinweis unter Erweitert sagt es (nichts still umstellen), in 5 Sprachen
         for ((d, wort) in listOf("values" to "Automatic", "values-de" to "Automatisch", "values-fr" to "Automatique",
                 "values-it" to "Automatica", "values-nl" to "Automatisch",
-                "values-es" to "Automático", "values-pt" to "Automático")) {
+                "values-es" to "Automático", "values-pt" to "Automático",
+                "values-tr" to "Otomatik", "values-pl" to "Automatycznie", "values-hu" to "Automatikus")) {
             val x = lies("src/main/res/$d/strings.xml")
             val hinweis = Regex("name=\"vorlage_hinweis\">([^<]*)<").find(x)!!.groupValues[1]
             assertTrue("$d: $hinweis", hinweis.contains(wort))

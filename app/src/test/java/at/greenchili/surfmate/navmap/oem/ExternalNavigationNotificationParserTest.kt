@@ -57,6 +57,22 @@ class ExternalNavigationNotificationParserTest {
         }
     }
 
+    /** 0.1.43.57: türkische, polnische und ungarische Sätze; „Isola“ ist kein „sola“. */
+    @Test fun parsesTurkishPolishHungarianTurns() {
+        val rechts = listOf("300 m sonra sağa dön", "Za 300 m skręć w prawo", "300 m múlva fordulj jobbra")
+        val links = listOf("300 m sonra sola dön", "Za 300 m skręć w lewo", "300 m múlva fordulj balra")
+        for (s in rechts) assertEquals(s, 10, parse("com.google.android.apps.maps", s)!!.maneuverType)
+        for (s in links) assertEquals(s, 15, parse("com.google.android.apps.maps", s)!!.maneuverType)
+        for (s in rechts + links) assertEquals(s, 300, parse("com.google.android.apps.maps", s)!!.distanceMeters)
+        assertEquals(11, parse("com.google.android.apps.maps", "Za 300 m skręć ostro w prawo")!!.maneuverType)
+        assertEquals(16, parse("com.google.android.apps.maps", "300 m múlva fordulj enyhén balra")!!.maneuverType)
+        for (s in listOf("300 m sonra dönel kavşakta 2. çıkış", "Za 300 m na rondzie 2. zjazd", "300 m múlva a körforgalomban 2. kijárat")) {
+            val frame = parse("com.google.android.apps.maps", s)!!
+            assertEquals(s, 26, frame.maneuverType)
+            assertEquals(s, 2, frame.roundaboutExit)
+        }
+    }
+
     private fun parse(packageName: String, text: String) =
         ExternalNavigationNotificationParser.parse(packageName, listOf(text))
 }

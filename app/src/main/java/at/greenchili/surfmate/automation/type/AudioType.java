@@ -46,7 +46,7 @@ public class AudioType extends BaseType<String> {
         if (value == null || value.isEmpty() || value.length() > 80) return false;
         int dot = value.lastIndexOf('.');
         if (dot <= 0 || dot >= value.length() - 1) return false;
-        String ext = value.substring(dot + 1).toLowerCase();
+        String ext = value.substring(dot + 1).toLowerCase(java.util.Locale.ROOT);
         boolean okExt = ext.equals("mp3") || ext.equals("wav") || ext.equals("mp4")
                 || ext.equals("m4a") || ext.equals("aac") || ext.equals("ogg");
         if (!okExt) return false;

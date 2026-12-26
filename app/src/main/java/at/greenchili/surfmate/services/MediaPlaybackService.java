@@ -664,7 +664,7 @@ public final class MediaPlaybackService extends Service {
 
     private static int usageForChannel(String channel) {
         if (channel == null) return AudioAttributes.USAGE_MEDIA;
-        switch (channel.trim().toLowerCase()) {
+        switch (channel.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "navigation": return AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE;
             case "voice":
             case "assistant":  return AudioAttributes.USAGE_ASSISTANT;
@@ -696,7 +696,7 @@ public final class MediaPlaybackService extends Service {
 
     static int streamForChannel(String channel) {
         if (channel == null) return AudioManager.STREAM_MUSIC;
-        switch (channel.trim().toLowerCase()) {
+        switch (channel.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "phone":
             case "call":       return AudioManager.STREAM_VOICE_CALL;
             case "alarm":      return AudioManager.STREAM_ALARM;

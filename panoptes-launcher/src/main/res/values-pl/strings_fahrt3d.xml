@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_fahrt3d">Jazda 3D</string>
+    <string name="vorlage_fahrt3d">Jazda 3D</string>
+    <string name="vorlage_fahrt3d_text">Wypełnia cały ekran: podczas jazdy droga 3D, mapa i twoje auto, na postoju auto z nawigacją, muzyką i ostatnim przejazdem. Pokazuje trasy z Panoptes, nie z CarPlay.</string>
+    <string name="fahrt3d_platzhalter">Jazda 3D wypełnia całą stronę. Aby ją zobaczyć, zakończ edycję.</string>
+    <string name="fahrt3d_eigene_seite">Jazda 3D potrzebuje osobnej strony.</string>
+    <string name="fahrt3d_auto">Jazda 3D: sama przełącza widok jazdy i postoju</string>
+    <string name="fahrt3d_zu_parken">Widok postoju</string>
+    <string name="fahrt3d_zu_fahren">Widok jazdy</string>
+    <string name="fahrt3d_position">Szukanie pozycji</string>
+    <string name="fahrt3d_ohne_route">Brak trasy Panoptes</string>
+    <string name="fahrt3d_carplay_hinweis">Trasy z CarPlay widać tylko tam.</string>
+    <string name="fahrt3d_carplay">Otwórz CarPlay</string>
+    <string name="fahrt3d_androidauto">Otwórz Android Auto</string>
+    <string name="fahrt3d_navi">Otwórz nawigację</string>
+    <string name="fahrt3d_abseits">Poza trasą</string>
+    <string name="fahrt3d_abseits_text">Dotknij: otwórz mapę, wyznaczy trasę od nowa</string>
+    <string name="fahrt3d_angekommen">Cel osiągnięty</string>
+    <string name="fahrt3d_ankunft">Przyjazd</string>
+    <string name="fahrt3d_min">%1$s min</string>
+    <string name="fahrt3d_std">%1$s godz. %2$s min</string>
+    <string name="fahrt3d_karte_keine">Nie wybrano mapy (Panoptes, System)</string>
+    <string name="fahrt3d_karte_fehler">Mapa niedostępna</string>
+    <string name="fahrt3d_karte_laedt">Ładowanie mapy …</string>
+    <string name="fahrt3d_einfach">Prosty widok bez 3D</string>
+    <string name="fahrt3d_akku">%1$s %% baterii</string>
+    <string name="fahrt3d_ladung">Ładuje się</string>
+    <string name="fahrt3d_letzte">Ostatni przejazd</string>
+    <string name="fahrt3d_keine_fahrt">Jeszcze bez przejazdu</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Teraz nic nie gra</string>
+    <string name="fahrt3d_naeher">Przybliż mapę</string>
+    <string name="fahrt3d_weiter">Oddal mapę</string>
+    <string name="fahrt3d_seiten">Więcej stron</string>
+    <string name="fahrt3d_kmh">km/h</string>
+    <string name="fahrt3d_in">Za %1$s: %2$s</string>
+</resources>

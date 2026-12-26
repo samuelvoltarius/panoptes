@@ -89,6 +89,24 @@
                 <p class="hint" data-i18n="abfahrt_klima.hint">Die Abfahrtszeit stellst du unten bei Schritt 2 ein. Ist das Auto an, schaltet Panoptes im Auto; ist es aus, über BYD.</p>
             </article>
 
+            <!-- 0.1.43.57: kalten Fahrakku vor der Abfahrt heizen (nur BYD-Cloud, nur bei Auto aus, ab Werk aus) -->
+            <article class="tc" id="akkuwarm">
+                <h2 data-i18n="abfahrt_akku.title">Akku warm zur Abfahrt</h2>
+                <label style="font-size:17px"><input type="checkbox" id="awAn" style="width:22px;height:22px;vertical-align:middle">
+                    <span data-i18n="abfahrt_akku.switch">Kalten Akku vor der Abfahrt heizen</span></label>
+                <div class="reihe"><span class="hint" data-i18n="abfahrt_klima.lead">Wie lange vorher?</span>
+                    <select id="awVorlauf"><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+                <div class="reihe"><span class="hint" data-i18n="abfahrt_akku.below">Nur wenn der Akku kälter ist als</span>
+                    <select id="awUnter"><option value="0">0 °C</option><option value="5">5 °C</option><option value="10">10 °C</option><option value="15">15 °C</option></select></div>
+                <div class="reihe"><span class="hint" data-i18n="abfahrt_akku.cable">Ohne Ladekabel nur ab Akku</span>
+                    <select id="awOhneKabel"><option value="0" data-i18n="abfahrt_akku.cable_only">nur mit Kabel</option><option value="30">30 %</option><option value="40">40 %</option><option value="50">50 %</option><option value="60">60 %</option><option value="80">80 %</option></select></div>
+                <p class="werte" id="awNaechste"></p>
+                <p class="hint" id="awJetzt"></p>
+                <p class="hint" id="awKann"></p>
+                <p class="hint" id="awLetztes"></p>
+                <p class="hint" data-i18n="abfahrt_akku.hint">Geht nur über BYD und nur, wenn das Auto aus ist. Zur Abfahrt oder ab etwa 20 °C schaltet Panoptes wieder aus. Das Heizen braucht Strom. Schläft Panoptes zu der Zeit, startet nichts.</p>
+            </article>
+
             <article class="tc">
                 <h2 data-i18n="ladeplan.setup">Einrichten in 3 Schritten</h2>
 
@@ -180,7 +198,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn9"></script>
+<script src="../shared/core.js?v=pn10"></script>
 <script>
 (function () {
     'use strict';
@@ -285,6 +303,7 @@
         $('btnFrei').hidden = fr.an; $('btnNichtFrei').hidden = !fr.an;
         $('freiSeit').textContent = fr.an && fr.zeit ? t('ladeplan.allowed_since', 'Erlaubt seit {zeit}', { zeit: (window.BYD && BYD.fmt ? BYD.fmt.dateTime(fr.zeit) : new Date(fr.zeit).toLocaleString()) }) : '';
         zeigeVorklima(d);
+        zeigeAkkuwarm(d);
         $('log').innerHTML = (d.letzte || []).slice(0, 12).map(function (x) {
             var was = x.aktion === 'start' ? t('ladeplan.l_start', 'Start') : t('ladeplan.l_stop', 'Stopp');
             return '<li>' + esc((window.BYD && BYD.fmt ? BYD.fmt.dateTime(x.zeit) : new Date(x.zeit).toLocaleString())) + ' – ' + esc(was) + ' · ' + esc(x.grund) + (x.ok ? '' : ' ✗') + '</li>';
@@ -304,6 +323,62 @@
             : t('abfahrt_klima.no_departure', 'Keine Abfahrt eingestellt (Schritt 2).');
         var l = vs.letztes;
         $('vkLetztes').textContent = l ? tag(l.zeit) + ' – ' + t('abfahrt_klima.r_' + l.ergebnis, VK[l.ergebnis] || l.ergebnis) : '';
+    }
+    // 0.1.43.57 Akku warm zur Abfahrt
+    var AW = {
+        now: 'Akku jetzt {t} °C',
+        now_unknown: 'Akkutemperatur gerade unbekannt',
+        running: 'Akkuheizung läuft laut Befehl.',
+        kann_ja: 'BYD meldet: Dein Auto kann das. Ob es wirklich heizt, steht nach dem ersten Mal hier.',
+        kann_nein: 'BYD meldet für dein Auto keinen Heizbefehl, den Panoptes kennt. Es wird nichts gestartet.',
+        kann_unbekannt: 'Ob dein Auto das kann, ist noch nicht bekannt. Panoptes fragt BYD, bevor es etwas sendet.',
+        kann_ohne_konto: 'Dafür muss dein BYD-Konto mit PIN eingerichtet sein.',
+        r_ein: 'Heizbefehl von BYD angenommen.',
+        r_unbestaetigt: 'Heizbefehl gesendet, BYD hat nicht bestätigt. Panoptes schaltet trotzdem wieder aus.',
+        r_abgelehnt: 'BYD hat den Befehl abgelehnt.',
+        r_besetzt: 'BYD war beschäftigt, nicht gestartet.',
+        r_kann_nicht: 'Dein Auto bietet das über BYD nicht an, nicht gestartet.',
+        r_kann_unbekannt: 'BYD hat nicht gesagt, ob dein Auto das kann. Nicht gestartet.',
+        r_ohne_konto: 'BYD-Konto fehlt, nicht gestartet.',
+        r_zu_spaet: 'Zu spät, nicht gestartet.',
+        r_auto_an: 'Auto war an, nicht gestartet.',
+        r_akku_niedrig: 'Akku zu leer, nicht gestartet.',
+        r_akku_unbekannt: 'Akkustand unbekannt, nicht gestartet.',
+        r_kein_kabel: 'Kein Ladekabel, nicht gestartet.',
+        r_temperatur_unbekannt: 'Akkutemperatur nicht sicher bekannt, nicht gestartet.',
+        r_warm_genug: 'Akku war warm genug.',
+        r_zustand_unklar: 'Nicht sicher, ob das Auto aus ist. Nicht gestartet.',
+        r_heizt_schon: 'Akkuheizung lief schon. Panoptes hat nichts geändert.',
+        r_fehler: 'Hat nicht geklappt, nicht gestartet.',
+        best_ja: 'Auto meldet: Akkuheizung an.',
+        best_nein: 'Auto meldet: Akkuheizung nicht an.',
+        best_offen: 'Vom Auto noch nicht bestätigt.',
+        e_aus_bestaetigt: 'Wieder aus, vom Auto bestätigt.',
+        e_aus_laut_befehl: 'Ausgeschaltet laut BYD, vom Auto nicht bestätigt.',
+        e_aus_fehler: 'Ausschalten hat nicht geklappt. Bitte unter Klima „Akku heizen aus“ antippen.',
+        e_aus_offen: 'Das Auto war lange an. Panoptes hat nicht ausgeschaltet.'
+    };
+    function awText(k, v) { return t('abfahrt_akku.' + k, AW[k] || k, v); }
+    function zeigeAkkuwarm(d) {
+        var e = d.einstellungen.akkuwarm || { an: false, vorlaufMin: 30, unterC: 10, ohneKabelAb: 50 }, vs = d.akkuwarm || {};
+        if (document.activeElement !== $('awAn')) $('awAn').checked = !!e.an;
+        [['awVorlauf', e.vorlaufMin], ['awUnter', e.unterC], ['awOhneKabel', e.ohneKabelAb]].forEach(function (p) {
+            if (document.activeElement !== $(p[0])) $(p[0]).value = String(p[1]);
+            $(p[0]).disabled = !e.an;
+        });
+        var n = vs.naechste, l = vs.letztes;
+        $('awNaechste').textContent = vs.laeuft ? awText('running') : !e.an ? '' : n
+            ? t('abfahrt_klima.next', 'Startet {start} · Abfahrt {abfahrt}', { start: tag(n.start), abfahrt: zeit(n.abfahrt) })
+            : t('abfahrt_klima.no_departure', 'Keine Abfahrt eingestellt (Schritt 2).');
+        $('awJetzt').textContent = vs.tempC == null ? awText('now_unknown') : awText('now', { t: vs.tempC });
+        $('awKann').textContent = awText('kann_' + (vs.kann || 'unbekannt'));
+        var s = '';
+        if (l) {
+            s = tag(l.zeit) + ' – ' + awText('r_' + l.ergebnis);
+            if (l.ergebnis === 'ein' || l.ergebnis === 'unbestaetigt') s += ' ' + awText(l.bestaetigt === true ? 'best_ja' : l.bestaetigt === false ? 'best_nein' : 'best_offen');
+            if (l.ende) s += ' ' + tag(l.ende.zeit) + ' – ' + awText('e_' + l.ende.ergebnis);
+        }
+        $('awLetztes').textContent = s;
     }
     function zeigeTarif() {
         [].forEach.call(document.querySelectorAll('#tarifWahl [data-tarif]'), function (b) { b.classList.toggle('an', b.getAttribute('data-tarif') === tarifArt); });
@@ -432,6 +507,12 @@
                 .then(function (d) { if (d) toast(t('ladeplan.saved', 'Gespeichert'), true); });
         };
         $('vkVorlauf').onchange = function () { plan({ vorklima: { vorlaufMin: parseInt($('vkVorlauf').value, 10) } }); };
+        $('awAn').onchange = function () {
+            plan({ akkuwarm: { an: $('awAn').checked } }).then(function (d) { if (d) toast(t('ladeplan.saved', 'Gespeichert'), true); });
+        };
+        $('awVorlauf').onchange = function () { plan({ akkuwarm: { vorlaufMin: parseInt($('awVorlauf').value, 10) } }); };
+        $('awUnter').onchange = function () { plan({ akkuwarm: { unterC: parseInt($('awUnter').value, 10) } }); };
+        $('awOhneKabel').onchange = function () { plan({ akkuwarm: { ohneKabelAb: parseInt($('awOhneKabel').value, 10) } }); };
         laden().then(ladepunkteLaden);
         setInterval(function () { if (!document.hidden && $('dlg').style.display !== 'flex') laden(); }, 20000);
     });

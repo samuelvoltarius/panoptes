@@ -129,13 +129,13 @@ public class DaemonLogger {
     
     private DaemonLogger(String tag) {
         this.tag = tag;
-        this.logFilePath = globalConfig.logDir + "/" + tag.toLowerCase() + ".log";
+        this.logFilePath = globalConfig.logDir + "/" + tag.toLowerCase(java.util.Locale.ROOT) + ".log";
         // Lazy init - don't create file until first write
     }
     
     private DaemonLogger(String tag, String logDir) {
         this.tag = tag;
-        this.logFilePath = logDir + "/" + tag.toLowerCase() + ".log";
+        this.logFilePath = logDir + "/" + tag.toLowerCase(java.util.Locale.ROOT) + ".log";
         // Lazy init - don't create file until first write
     }
     

@@ -292,7 +292,7 @@ public class KopplungsRechteBesitzerTest {
         assertTrue(s.contains("['cockpit', 'homeassistant', 'dienst', 'web'].indexOf(g.art) >= 0 ? self.fremdBlock(g)"));
         assertTrue(s.contains("g.art === 'web' ? ['route']"));
         assertTrue(s.contains("id=\"pairNurLogin\""));
-        List<String> sprachen = Arrays.asList("de", "en", "fr", "it", "nl", "es", "pt");
+        List<String> sprachen = Arrays.asList("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu");
         for (String l : sprachen) {
             JSONObject j = new JSONObject(at.greenchili.surfmate.testutil.Quelltext.lies(java.nio.file.Paths.get(
                     "src/main/assets/web/i18n/" + l + ".json")));

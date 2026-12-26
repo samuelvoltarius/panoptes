@@ -694,7 +694,7 @@ public class StreamingApiHandler {
             return true;
         }
         if (path.startsWith("/api/stream/quality/") && method.equals("POST")) {
-            String quality = path.substring(20).toUpperCase();
+            String quality = path.substring(20).toUpperCase(java.util.Locale.ROOT);
             handleSetStreamQuality(out, quality);
             return true;
         }
@@ -1113,7 +1113,7 @@ public class StreamingApiHandler {
      *  is the OEM-dashcam texture, neither of which is a camera view. */
     private static int parseCamMode(String cam) {
         if (cam == null) return 0;
-        String c = cam.trim().toLowerCase();
+        String c = cam.trim().toLowerCase(java.util.Locale.ROOT);
         switch (c) {
             case "all": case "mosaic": case "all4": case "0": return 0;
             case "front": case "1": return 1;
@@ -1155,7 +1155,7 @@ public class StreamingApiHandler {
      */
     static String normalizeCorner(String raw) {
         if (raw == null) return null;
-        String c = raw.trim().toLowerCase();
+        String c = raw.trim().toLowerCase(java.util.Locale.ROOT);
         return VALID_CORNERS.contains(c) ? c : null;
     }
 
@@ -1362,7 +1362,7 @@ public class StreamingApiHandler {
         Integer fisheye = null;
         String rawFish = p.get("fisheye");
         if (rawFish != null) {
-            String f = rawFish.trim().toLowerCase();
+            String f = rawFish.trim().toLowerCase(java.util.Locale.ROOT);
             if ("up".equals(f) || "down".equals(f)) {
                 fisheyeStepDir = "up".equals(f) ? 1 : -1;
             } else {
@@ -1382,7 +1382,7 @@ public class StreamingApiHandler {
         // ── Cameras shown (merge mode) ──
         String cameras = p.get("cameras");
         if (cameras != null) {
-            cameras = cameras.trim().toLowerCase();
+            cameras = cameras.trim().toLowerCase(java.util.Locale.ROOT);
             if (!"both".equals(cameras) && !"side".equals(cameras) && !"rear".equals(cameras)) {
                 HttpResponse.sendJsonError(out, "cameras must be both, side or rear");
                 return;
@@ -1396,8 +1396,8 @@ public class StreamingApiHandler {
         //    angle (see BsAnglePreset). ──
         String rotation = p.get("rotation");
         if (rotation != null) {
-            String r = rotation.trim().toLowerCase();
-            String sideSel = p.containsKey("side") ? p.get("side").trim().toLowerCase() : "both";
+            String r = rotation.trim().toLowerCase(java.util.Locale.ROOT);
+            String sideSel = p.containsKey("side") ? p.get("side").trim().toLowerCase(java.util.Locale.ROOT) : "both";
             if (!"left".equals(sideSel) && !"right".equals(sideSel) && !"both".equals(sideSel)) {
                 HttpResponse.sendJsonError(out, "side must be left, right or both");
                 return;
@@ -1430,7 +1430,7 @@ public class StreamingApiHandler {
         Boolean enable = null;
         String rawEnabled = p.get("enabled");
         if (rawEnabled != null) {
-            String e = rawEnabled.trim().toLowerCase();
+            String e = rawEnabled.trim().toLowerCase(java.util.Locale.ROOT);
             // Strict parse: Boolean.parseBoolean maps every typo to false, which would
             // silently DISABLE a safety view a binding meant to turn on.
             if ("true".equals(e) || "1".equals(e) || "on".equals(e)) enable = Boolean.TRUE;
@@ -2716,7 +2716,7 @@ public class StreamingApiHandler {
     
     public static void setStreamingQuality(String quality) {
         if (quality == null) return;
-        String q = quality.toUpperCase();
+        String q = quality.toUpperCase(java.util.Locale.ROOT);
         // Mirror the StreamingQuality enum (GpuPipelineConfig). SMOOTH and MAX
         // are recent additions; the cold-start loader (QualitySettingsApiHandler.
         // loadPersistedSettings) calls this with whatever tag is on disk, so if

@@ -212,7 +212,7 @@ public final class GenAiAction {
             }
             if (SUNSHADE.equals(type)) {
                 String operation = fields.optString(
-                        "operation", "").trim().toLowerCase();
+                        "operation", "").trim().toLowerCase(java.util.Locale.ROOT);
                 if (!"open".equals(operation)
                         && !"close".equals(operation)) {
                     throw new ValidationException(

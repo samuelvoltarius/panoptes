@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wgsetup_title">WireGuard beállítása</string>
+    <string name="wgsetup_explainer">Az autót WireGuardon át az otthoni hálózatodhoz köti. Az AllowedIPs címei, például a Home Assistant szervered, ezen a kapcsolaton mennek. Minden más a szokásos úton. A routered kliensfájlját (peer) használd, például OPNsense, Fritz!Box vagy wg-easy.</string>
+    <string name="wgsetup_status_loading">Állapot ellenőrzése...</string>
+    <string name="wgsetup_status_none">Még nincs mentett adat</string>
+    <string name="wgsetup_status_stopped">Mentve, de ki van kapcsolva. Kapcsold be a Szolgáltatások alatt.</string>
+    <string name="wgsetup_status_connected">Csatlakozva ide: %1$s</string>
+    <string name="wgsetup_status_connecting">Csatlakozás ide: %1$s...</string>
+    <string name="wgsetup_status_reloading">Új beállítások átvétele ...</string>
+    <string name="wgsetup_status_error">Hiba: %1$s</string>
+    <string name="wgsetup_status_unavailable">Nincs állapot, a szolgáltatás nem válaszol</string>
+    <string name="wgsetup_handshake_seconds">Utolsó kapcsolat %1$d s-ja</string>
+    <string name="wgsetup_handshake_minutes">Utolsó kapcsolat %1$d perce</string>
+    <string name="wgsetup_handshake_hours">Utolsó kapcsolat %1$d órája</string>
+    <string name="wgsetup_handshake_none">Még nem volt kapcsolat</string>
+    <string name="wgsetup_detail_address">Saját cím: %1$s</string>
+    <string name="wgsetup_detail_routes">Ezen a kapcsolaton megy: %1$s</string>
+    <string name="wgsetup_expose">Panoptes elérése WireGuardon át</string>
+    <string name="wgsetup_expose_warning">Aki a kapcsolaton át eléri az autó címét, meg tudja nyitni a bejelentkező oldalt. Korlátozd a hozzáférést a WireGuard-szerveren.</string>
+    <string name="wgsetup_expose_url">Cím: %1$s</string>
+    <string name="wgsetup_expose_failed">A beállítást nem sikerült módosítani</string>
+    <string name="wgsetup_config_hint">Illeszd be ide a WireGuard-fájlodat ([Interface] … [Peer] …)</string>
+    <string name="wgsetup_key_note">A privát kulcs az autóban marad, és többé nem jelenik meg. Az új fájl lecseréli a régit.</string>
+    <string name="wgsetup_paste">Beillesztés</string>
+    <string name="wgsetup_import">Fájl választása</string>
+    <string name="wgsetup_phone">Beállítás telefonról</string>
+    <string name="wgsetup_delete">Fájl törlése</string>
+    <string name="wgsetup_clipboard_empty">A vágólap üres</string>
+    <string name="wgsetup_import_failed">Nem sikerült beolvasni a fájlt</string>
+    <string name="wgsetup_import_too_large">A fájl túl nagy</string>
+    <string name="wgsetup_import_no_qr">Nincs QR-kód a képen</string>
+    <string name="wgsetup_imported">Betöltve. Ellenőrizd a szöveget, és koppints a Mentés gombra.</string>
+    <string name="wgsetup_phone_title">Folytatás a telefonon</string>
+    <string name="wgsetup_phone_steps">Olvasd be a kódot, és jelentkezz be. Aztán töltsd fel vagy illeszd be a routered fájlját. A telefonnak el kell érnie az autót: ugyanaz a WLAN, az autó hotspotja vagy egy aktív alagút.</string>
+    <string name="wgsetup_phone_lan_note">Ezt csak a saját WLAN-odon vagy az autó hotspotján csináld.</string>
+    <string name="wgsetup_phone_no_url">Még nincs cím. Előbb csatlakoztasd az autót WLAN-hoz, kapcsold be a hotspotot, vagy indíts alagutat.</string>
+    <string name="wgsetup_empty">Előbb illessz be vagy válassz egy fájlt</string>
+    <string name="wgsetup_saved">WireGuard-fájl mentve</string>
+    <string name="wgsetup_delete_title">Törlöd a WireGuard-fájlt?</string>
+    <string name="wgsetup_delete_message">A mentett fájl a privát kulccsal együtt törlődik, és a kapcsolat kikapcsol.</string>
+    <string name="wgsetup_deleted">WireGuard-fájl törölve</string>
+    <string name="wgsetup_delete_failed">A fájlt nem sikerült törölni</string>
+</resources>

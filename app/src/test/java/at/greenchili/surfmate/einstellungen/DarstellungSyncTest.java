@@ -122,7 +122,7 @@ public class DarstellungSyncTest {
         assertTrue(html.contains("id=\"befehleWahl\"") && html.contains("id=\"fahrzeugWahl\""));
         // Sprache und UI-Merker bleiben "nur dieses Gerät" und sind so beschriftet (in allen fünf Sprachen)
         assertTrue(html.contains("id=\"nurGeraetSprache\"") && html.contains("display.nur_geraet_sprache"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             assertTrue(l, quelle("app/src/main/assets/web/i18n/" + l + ".json").contains("\"nur_geraet_sprache\""));
         }
     }

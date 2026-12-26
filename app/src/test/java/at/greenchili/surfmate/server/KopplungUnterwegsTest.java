@@ -51,13 +51,15 @@ public class KopplungUnterwegsTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             org.json.JSONObject sys = new org.json.JSONObject(datei("i18n/" + l + ".json")).getJSONObject("system");
             for (String k : new String[]{"pair_nur_wlan", "pair_zur_bruecke", "pair_kein_internet", "pair_unterwegs",
                     "app_holen_titel", "app_holen_web", "app_holen_android", "app_holen_qr"}) {
                 assertTrue(l + " " + k, !sys.optString(k, "").isEmpty());
             }
-            assertTrue(l + " pair_lead nennt die Handy-App", sys.getString("pair_lead").toLowerCase().contains("app"));
+            // Türkisch sagt „uygulama“, Polnisch „aplikacja“ (enthält kein „app“)
+            String app = l.equals("tr") ? "uygulama" : l.equals("pl") ? "aplikacj" : "app";
+            assertTrue(l + " pair_lead nennt die Handy-App", sys.getString("pair_lead").toLowerCase(java.util.Locale.ROOT).contains(app));
         }
     }
 }

@@ -388,7 +388,7 @@ public class AutowerteVertragTest {
     @Test
     public void satzUndKartenTexteInFuenfSprachen() throws Exception {
         java.io.File web = GemeinsamFahrzeugeTest.gemeinsam("QUELLE.txt").getParentFile().getParentFile().getParentFile();
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(GemeinsamFahrzeugeTest.lies(new java.io.File(web, "i18n/" + l + ".json")));
             JSONObject sys = j.getJSONObject("system"), navi = j.getJSONObject("navi");
             for (String k : new String[] {"planer_aw_satz", "planer_aw_titel", "planer_aw_hinweis", "planer_aw_ja", "planer_aw_nein"}) {

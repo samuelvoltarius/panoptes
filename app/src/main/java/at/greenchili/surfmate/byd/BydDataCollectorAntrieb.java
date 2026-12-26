@@ -1247,6 +1247,7 @@ public abstract class BydDataCollectorAntrieb extends BydDataCollectorSammeln {
             case "low": b.lowCellTempC(tempC); break;
             case "avg": b.avgCellTempC(tempC); break;
         }
+        b.cellTempAtMs(System.currentTimeMillis());
     }
 
     /**

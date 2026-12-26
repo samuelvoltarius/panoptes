@@ -224,7 +224,7 @@ public class AnkunftTeilenTest {
         assertTrue(navi.contains("id=\"nAnk\""));
         assertTrue(navi.contains("../shared/ankunft-teilen.js"));
         assertTrue(navi.indexOf("qrcode-generator") < navi.indexOf("ankunft-teilen.js"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(GemeinsamFahrzeugeTest.lies(new File(w, "app/src/main/assets/web/i18n/" + l + ".json")));
             for (String k : new String[]{"ank_titel", "ank_an", "ank_frage", "ank_teilen", "ank_link_hinweis", "ank_beenden",
                     "ank_kein_schluessel", "ank_kein_netz", "ank_keine_fuehrung", "ank_gesperrt", "ank_fehler"}) {

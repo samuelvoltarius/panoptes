@@ -1271,7 +1271,7 @@ public class SurveillanceIpcServer implements Runnable {
             
             // Handle surveillance storage type change (INTERNAL, SD_CARD, USB)
             if (config.has("surveillanceStorageType")) {
-                String typeStr = config.getString("surveillanceStorageType").toUpperCase();
+                String typeStr = config.getString("surveillanceStorageType").toUpperCase(java.util.Locale.ROOT);
                 at.greenchili.surfmate.storage.StorageManager storageManager =
                     at.greenchili.surfmate.storage.StorageManager.getInstance();
                 at.greenchili.surfmate.storage.StorageManager.StorageType type;
@@ -1361,7 +1361,7 @@ public class SurveillanceIpcServer implements Runnable {
             
             // Handle sensitivity setting (maps to minObjectSize)
             if (config.has("sensitivity")) {
-                String sensitivity = config.optString("sensitivity", "MEDIUM").toUpperCase();
+                String sensitivity = config.optString("sensitivity", "MEDIUM").toUpperCase(java.util.Locale.ROOT);
                 float minSize;
                 switch (sensitivity) {
                     case "LOW":
@@ -1463,9 +1463,9 @@ public class SurveillanceIpcServer implements Runnable {
             // legacy `bitrate` (LOW/MEDIUM/HIGH) only as a fallback.
             String tierIn = null;
             if (config.has("recordingQuality")) {
-                tierIn = config.optString("recordingQuality", "").toUpperCase();
+                tierIn = config.optString("recordingQuality", "").toUpperCase(java.util.Locale.ROOT);
             } else if (config.has("bitrate")) {
-                String legacy = config.optString("bitrate", "").toUpperCase();
+                String legacy = config.optString("bitrate", "").toUpperCase(java.util.Locale.ROOT);
                 switch (legacy) {
                     case "LOW":    tierIn = "ECONOMY"; break;
                     case "MEDIUM": tierIn = "STANDARD"; break;
@@ -1481,7 +1481,7 @@ public class SurveillanceIpcServer implements Runnable {
             
             // Handle codec setting
             if (config.has("codec")) {
-                String codec = config.optString("codec", "H264").toUpperCase();
+                String codec = config.optString("codec", "H264").toUpperCase(java.util.Locale.ROOT);
                 if (codec.equals("H264") || codec.equals("H265")) {
                     CameraDaemon.setRecordingCodec(codec);
                     // Also update HttpServer's static setting for web UI sync
@@ -1654,7 +1654,7 @@ public class SurveillanceIpcServer implements Runnable {
             
             // Environment preset (outdoor/garage/street) — sets slider defaults
             if (config.has("environmentPreset")) {
-                String preset = config.optString("environmentPreset", "outdoor").toLowerCase();
+                String preset = config.optString("environmentPreset", "outdoor").toLowerCase(java.util.Locale.ROOT);
                 sentryConfig.setEnvironmentPreset(preset);
                 if (sentry != null) {
                     sentry.applyV2EnvironmentPreset(preset);
@@ -1676,7 +1676,7 @@ public class SurveillanceIpcServer implements Runnable {
             
             // Detection zone (close/normal/extended)
             if (config.has("detectionZone")) {
-                String zone = config.optString("detectionZone", "normal").toLowerCase();
+                String zone = config.optString("detectionZone", "normal").toLowerCase(java.util.Locale.ROOT);
                 sentryConfig.setDetectionZone(zone);
                 configChanged = true;
                 logger.info("V2 detection zone: " + zone);

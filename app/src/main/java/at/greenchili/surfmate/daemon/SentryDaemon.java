@@ -816,7 +816,7 @@ public class SentryDaemon {
                         
                         String command = reader.readLine();
                         if (command != null) {
-                            command = command.trim().toUpperCase();
+                            command = command.trim().toUpperCase(java.util.Locale.ROOT);
                             log("Control command: " + command);
                             
                             switch (command) {

@@ -24,7 +24,7 @@ public class TachoAppFensterTest {
     private static final String EDITOR = "app/src/main/assets/web/shared/tacho-gestalten.js";
     private static final String AKTIVITAET = "app/src/main/java/at/greenchili/surfmate/tacho/TachoAnsichtActivity.kt";
     private static final String START = "app/src/main/java/at/greenchili/surfmate/launcher/TachoAppFensterStart.java";
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     private static String lies(String r) throws Exception { return TachoFaehigkeitTest.lies(r).replace("\r\n", "\n"); }
 

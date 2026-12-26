@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_zu_gross">A fájl túl nagy egy elrendezéshez (legfeljebb 256 kB).</string>
+    <string name="zurueckgesetzt">Az elrendezés alapállapotba állítva</string>
+    <string name="rueckgaengig_ok">Visszajött a korábbi elrendezésed</string>
+    <string name="notfall_titel">A Panoptes Launcher többször összeomlott</string>
+    <string name="notfall_text">Hogy az autó kezelhető maradjon, helyette ez az egyszerű nézet nyílik meg. Válaszd ki, hogyan tovább.</string>
+    <string name="notfall_byd">Vissza a BYD kezdőképernyőre</string>
+    <string name="notfall_home_wahl">Alapértelmezett kezdőképernyő választása</string>
+    <string name="notfall_einstellungen">Android-beállítások</string>
+    <string name="notfall_layout_zurueck">Elrendezés visszaállítása és újraindítás</string>
+    <string name="notfall_normal">Indítás normálisan</string>
+    <string name="daten_ohne_panoptes">Panoptes nélkül nincs járműadat (sebesség, akku, gumik)</string>
+    <string name="daten_keine_verbindung">A Panoptes most nem válaszol – a sebesség, akku és gumik később jönnek</string>
+    <string name="daten_wartet">Várakozás a járműadatokra …</string>
+</resources>

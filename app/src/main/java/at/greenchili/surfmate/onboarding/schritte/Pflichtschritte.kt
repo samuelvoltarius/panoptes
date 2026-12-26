@@ -43,7 +43,7 @@ class SpracheSchritt(a: Assistent) : SchrittAnsicht("sprache", a) {
     override val spaeterZeigen: Boolean get() = a.stand().wiederholung
     private val wahl = Wahl(a) { a.geaendert() }
     private val namen = linkedMapOf("de" to "Deutsch", "en" to "English", "fr" to "Français", "it" to "Italiano", "nl" to "Nederlands",
-        "es" to "Español", "pt" to "Português")
+        "es" to "Español", "pt" to "Português", "tr" to "Türkçe", "pl" to "Polski", "hu" to "Magyar")
 
     override fun ansicht(): View = spalte().apply {
         dazu(titel(t.res(R.string.einr_sprache_titel)), 0f)

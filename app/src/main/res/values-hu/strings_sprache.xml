@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sprache_titel">Hangparancsok</string>
+    <string name="sprache_hoere">Hallgatlak …</string>
+    <string name="sprache_beispiel">Mondd például angolul: „climate on”, „warmer”, „navigate home”, „next song”, „range”.</string>
+    <string name="sprache_nicht_verstanden">Nem értettem</string>
+    <string name="sprache_verboten">Duda, irányjelző, lámpa és riasztó soha nem indítható hanggal.</string>
+    <string name="sprache_navi_heim">A hazaút látszik. Az elinduláshoz koppints a térképen az „Indítás” gombra.</string>
+    <string name="sprache_kein_zuhause">Még nincs mentett otthon. Előbb mentsd az „Otthon” helyet a navigációban.</string>
+    <string name="sprache_frage_klima_an">Bekapcsolod a klímát?</string>
+    <string name="sprache_frage_klima_aus">Kikapcsolod a klímát?</string>
+    <string name="sprache_frage_waermer">Egy fokozattal melegebb?</string>
+    <string name="sprache_frage_kaelter">Egy fokozattal hidegebb?</string>
+    <string name="sprache_ja_nein">Mondd: „yes” vagy „no”, vagy koppints. Válasz nélkül nemnek számít.</string>
+    <string name="sprache_ja">Igen</string>
+    <string name="sprache_nein">Nem</string>
+    <string name="sprache_abgebrochen">Megszakítva. Semmi nem változott.</string>
+    <string name="sprache_schalter_aus">A hangparancsok ki vannak kapcsolva. Bekapcsolás: Beállítások → Minden beállítás → Adatmegosztás.</string>
+    <string name="sprache_grenze">A klíma már a határon van.</string>
+    <string name="sprache_stufe_unbekannt">A klímafokozat most nem olvasható. Semmi nem változott.</string>
+    <string name="sprache_fehler">Nem sikerült.</string>
+    <string name="sprache_reichweite_unbekannt">A hatótáv most nem ismert.</string>
+    <string name="sprache_ort_unbekannt">A hely hálózat nélkül most nem ismert.</string>
+    <string name="sprache_reichweite">Hatótáv: %1$d km</string>
+    <string name="sprache_ort">Itt vagy: %1$s</string>
+    <string name="sprache_musik_weiter">Következő szám</string>
+    <string name="sprache_musik_zurueck">Előző szám</string>
+    <string name="sprache_musik_pause">Szünet</string>
+    <string name="sprache_erledigt">Elintézve</string>
+    <string name="sprache_mikrofon_belegt">A Panoptes most hangot vesz fel. A mikrofon zárva marad.</string>
+    <string name="sprache_weckwort_aus">Az ébresztőszó ki van kapcsolva. Bekapcsolás: Beállítások → Minden beállítás → Adatmegosztás.</string>
+    <string name="sprache_noch_nicht">Ezen a nyelven a Panoptes még nem ismer fel hangparancsot (csak német és angol).</string>
+    <string name="sprache_kein_modell">Az offline beszédmodell hiányzik az autóból. Semmi nem töltődik le automatikusan.</string>
+    <string name="sprache_kein_mikrofon">Mikrofonengedély nélkül nincsenek hangparancsok.</string>
+    <string name="sprache_keine_anzeige">Az ébresztőszóhoz engedély kell, hogy felül megjelenjen a „mikrofon figyel” felirat.</string>
+    <string name="sprache_weckwort_start">Figyelj erre: „%1$s”</string>
+    <string name="sprache_weckwort_stopp">Ne figyelj erre: „%1$s”</string>
+    <string name="sprache_weckwort_anzeige">A mikrofon erre figyel: „%1$s” – koppints a leállításhoz</string>
+    <string name="sprache_schliessen">Bezárás</string>
+    <string name="sprachmodell_kanal">Beszédmodell</string>
+    <string name="sprachmodell_laedt">Beszédmodell letöltése …</string>
+</resources>

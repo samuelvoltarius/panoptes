@@ -83,7 +83,7 @@ public class BelastungTest {
         java.util.List<String> ids = new java.util.ArrayList<>();
         while (m.find()) ids.add(m.group(1));
         assertEquals(9, ids.size());
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject b = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json")))
                     .getJSONObject("performance").getJSONObject("belastung");
             for (String id : ids) assertFalse(l + " " + id, b.optString("p_" + id).isEmpty());

@@ -828,7 +828,7 @@ public final class VehicleControlCatalog {
     private static final List<String> SEAT_LEVELS = java.util.Arrays.asList("off", "low", "high");
     private static int seatLevel(String payload) {
         if ("medium".equalsIgnoreCase(payload.trim())) return 2;
-        return SEAT_LEVELS.indexOf(payload.trim().toLowerCase());
+        return SEAT_LEVELS.indexOf(payload.trim().toLowerCase(java.util.Locale.ROOT));
     }
     private static long seatSnapshotAtMs(BydVehicleData s, boolean fresh) {
         return fresh ? s.seatClimateAtMs : 0L;
@@ -839,7 +839,7 @@ public final class VehicleControlCatalog {
             java.util.Arrays.asList("off", "auto", "parking", "low_beam");
     static int headlightModeValue(String payload) {
         if (payload == null) return BydVehicleData.UNAVAILABLE;
-        switch (payload.trim().toLowerCase()) {
+        switch (payload.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "off": return at.greenchili.surfmate.byd.BydDataCollector.HEADLIGHT_MODE_OFF;
             case "auto": return at.greenchili.surfmate.byd.BydDataCollector.HEADLIGHT_MODE_AUTO;
             case "parking": return at.greenchili.surfmate.byd.BydDataCollector.HEADLIGHT_MODE_PARKING;
@@ -860,7 +860,7 @@ public final class VehicleControlCatalog {
             "front", "front_wide", "rear", "rear_wide", "left", "right", "left_right");
     static int nativeCameraViewCode(String payload) {
         if (payload == null) return -1;
-        switch (payload.trim().toLowerCase()) {
+        switch (payload.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "front": return at.greenchili.surfmate.byd.BydDataCollector.NATIVE_CAMERA_VIEW_FRONT;
             case "front_wide":
                 return at.greenchili.surfmate.byd.BydDataCollector.NATIVE_CAMERA_VIEW_FRONT_WIDE;
@@ -879,7 +879,7 @@ public final class VehicleControlCatalog {
     // Stable SurfMate config axis (see BydDataCollector.setDriveConfigMode):
     // NORMAL=1, ECO=2, SPORT=3, SNOW=4. This is not the energy setter's public numbering.
     private static int driveModeValue(String payload) {
-        String p = payload.trim().toLowerCase();
+        String p = payload.trim().toLowerCase(java.util.Locale.ROOT);
         if ("normal".equals(p)) return 1;
         if ("eco".equals(p) || "economy".equals(p)) return 2;
         if ("sport".equals(p)) return 3;
@@ -892,7 +892,7 @@ public final class VehicleControlCatalog {
      * Modes 2/4/5 remain decodable as telemetry but are not field-validated writes.
      */
     static Integer powertrainModeValue(String payload) {
-        String p = payload == null ? "" : payload.trim().toLowerCase();
+        String p = payload == null ? "" : payload.trim().toLowerCase(java.util.Locale.ROOT);
         switch (p) {
             case "ev":                            return at.greenchili.surfmate.byd.BydDataCollector.ENERGY_MODE_EV;
             case "hev": case "auto":              return at.greenchili.surfmate.byd.BydDataCollector.ENERGY_MODE_HEV;
@@ -1406,7 +1406,7 @@ public final class VehicleControlCatalog {
         register(select("battery_hold", "Battery Hold", "mdi:battery-lock", null, null,
                 java.util.Arrays.asList("off", "at_current", "at_target", "at_floor"),
                 (sub, payload, snap) -> {
-                    String p = payload == null ? "" : payload.trim().toLowerCase();
+                    String p = payload == null ? "" : payload.trim().toLowerCase(java.util.Locale.ROOT);
                     if ("off".equals(p)) {
                         return ControlAction.of(new VehicleCommandRouter.SocHoldToggleCommand(false));
                     }

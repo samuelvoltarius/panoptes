@@ -1850,7 +1850,7 @@ public class SurveillanceApiHandler {
                     }
                 } catch (NumberFormatException e) {
                     // Handle preset names (CLOSE, MEDIUM, FAR, VERY_FAR)
-                    String presetName = distanceStr.toUpperCase();
+                    String presetName = distanceStr.toUpperCase(java.util.Locale.ROOT);
                     switch (presetName) {
                         case "CLOSE": minObjSize = 0.25f; distanceLabel = "CLOSE (~3m)"; break;
                         case "NEAR": minObjSize = 0.18f; distanceLabel = "NEAR (~5m)"; break;
@@ -2440,7 +2440,7 @@ public class SurveillanceApiHandler {
                         // Legacy path: translate LOW/MEDIUM/HIGH → tier name
                         // and persist under the canonical key.
                         String bitrate = configJson.optString("recordingBitrate", "MEDIUM");
-                        switch (bitrate.toUpperCase()) {
+                        switch (bitrate.toUpperCase(java.util.Locale.ROOT)) {
                             case "LOW":    appliedTier = "ECONOMY"; break;
                             case "MEDIUM": appliedTier = "STANDARD"; break;
                             case "HIGH":   appliedTier = "HIGH"; break;

@@ -28,6 +28,12 @@ public final class KlimaZustand {
         }
     }
 
+    /** Läuft im Stand eine Fern-Klima: aus der Cloud belegt oder laut eigenem Befehl. Liest nur Gemerktes, fragt nichts ab. */
+    public static boolean fernLaeuft() {
+        KlimaLaeuft.Ergebnis e = aktuell(false, -1);
+        return KlimaLaeuft.LAEUFT.equals(e.zustand) || (e.befohlen && !KlimaLaeuft.AUS.equals(e.zustand));
+    }
+
     /** Rein: Cloud-Beobachtung liegt vor dem Start der Fern-Sitzung (dann kein Beleg für sie). */
     static boolean vorDemStart(long beobachtetMs, long startMs) {
         return startMs > 0L && beobachtetMs < startMs;

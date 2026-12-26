@@ -160,7 +160,7 @@ public final class GuardStopMonitor {
         if (m != null) {
             double med = m.v12.lastMedian();
             status.put("guardStopV12Median", Double.isNaN(med) ? null : Math.round(med * 100) / 100.0);
-            status.put("guardStopV12State", m.v12.state().name().toLowerCase());
+            status.put("guardStopV12State", m.v12.state().name().toLowerCase(java.util.Locale.ROOT));
             status.put("guardStopV12Samples", m.v12.sampleCount());
             status.put("guardStopParkedSince", m.parkedSinceMs);
         }

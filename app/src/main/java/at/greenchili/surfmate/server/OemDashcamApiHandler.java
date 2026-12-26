@@ -1047,7 +1047,7 @@ public class OemDashcamApiHandler {
             // post their own flag independently. updateSection merges
             // per-key so a partial post doesn't clobber the other.
             if (req.has("recordingMode")) {
-                String m = req.optString("recordingMode", "off").toLowerCase();
+                String m = req.optString("recordingMode", "off").toLowerCase(java.util.Locale.ROOT);
                 if (!"off".equals(m) && !"continuous".equals(m) && !"smart".equals(m)) {
                     JSONObject err = new JSONObject();
                     err.put("success", false);
@@ -1058,7 +1058,7 @@ public class OemDashcamApiHandler {
                 delta.put("recordingMode", m);
             }
             if (req.has("surveillanceMode")) {
-                String m = req.optString("surveillanceMode", "off").toLowerCase();
+                String m = req.optString("surveillanceMode", "off").toLowerCase(java.util.Locale.ROOT);
                 if (!"off".equals(m) && !"continuous".equals(m) && !"smart".equals(m)) {
                     JSONObject err = new JSONObject();
                     err.put("success", false);
@@ -1077,14 +1077,14 @@ public class OemDashcamApiHandler {
             // these accept explicit OEM-only overrides from the future
             // dedicated picker.
             if (req.has("recordingQuality")) {
-                String t = req.optString("recordingQuality", "").toUpperCase();
+                String t = req.optString("recordingQuality", "").toUpperCase(java.util.Locale.ROOT);
                 if (t.equals("ECONOMY") || t.equals("STANDARD") || t.equals("HIGH")
                         || t.equals("PREMIUM") || t.equals("MAX")) {
                     delta.put("recordingQuality", t);
                 }
             }
             if (req.has("codec")) {
-                String c = req.optString("codec", "").toUpperCase();
+                String c = req.optString("codec", "").toUpperCase(java.util.Locale.ROOT);
                 if ("H264".equals(c) || "H265".equals(c)) delta.put("codec", c);
             }
             if (req.has("fps")) {

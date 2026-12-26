@@ -80,7 +80,7 @@ public class NaviFuehrungTest {
         assertTrue("erst fragen, dann senden", n.indexOf("frage(", s) < n.indexOf("post('/api/telenav/navigate'", s));
         assertTrue(n.contains("frage(t('navi.fue_beenden_titel'"));
         assertTrue(n.contains("frage(t('navi.fg_weg_titel'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject navi = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             for (String k : new String[] {"fg_weg_titel", "fg_weg_ja", "fue_beenden_titel", "frage_werk_titel", "frage_send_titel", "frage_send_ja"}) {
                 assertFalse(l + " navi." + k, navi.optString(k, "").isEmpty());
@@ -93,7 +93,7 @@ public class NaviFuehrungTest {
     public void texteInFuenfSprachen() throws Exception {
         String[] keys = {"fue_band", "fue_ziel", "fue_zur", "fue_beenden", "fue_beenden_frage", "fue_nicht", "fue_rueckfall",
                 "fue_hinweis", "send_werk_display"};
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject navi = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             for (String k : keys) assertFalse(l + " navi." + k, navi.optString(k, "").isEmpty());
             assertTrue(l, navi.getString("fue_ziel").contains("{name}"));

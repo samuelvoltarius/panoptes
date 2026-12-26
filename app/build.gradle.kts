@@ -348,8 +348,8 @@ android {
         // value (e.g. `-PsurfmateVersionName=27.4 -PsurfmateVersionCode=12`)
         // without a source edit per release; the defaults track the current
         // rolling head so a plain local build is still accurate.
-        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 140
-        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.56"
+        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 141
+        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.57"
         // The public release identity is separate from Android's versionName:
         // versionName intentionally stays semver-only for compatibility, while
         // users must still be able to distinguish stable and test artifacts.
@@ -397,7 +397,7 @@ android {
 
     // 0.1.43.49: nur die angebotenen Sprachen (res/xml/locales_config.xml) in resources.arsc, sonst liegen alle
     // rund 80 Sprachen von AndroidX/Material mit in der APK.
-    androidResources { localeFilters += listOf("en", "de", "fr", "it", "nl", "es", "pt") }
+    androidResources { localeFilters += listOf("en", "de", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu") }
 
     lint {
         // This stops the build from failing due to the old targetSdk 28

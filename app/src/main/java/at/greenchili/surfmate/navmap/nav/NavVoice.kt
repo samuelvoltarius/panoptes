@@ -67,11 +67,11 @@ class NavVoice(
                     }
                     try {
                         // Speak in the user's chosen app language (matches the
-                        // language the Valhalla maneuver instructions come back in).
+                        // language the Valhalla maneuver instructions come back in; tr/pl/hu: English text, English voice).
                         // Fall back to the system default when the TTS engine has
                         // no voice for that locale, so guidance is never silenced.
                         val want = Locale.forLanguageTag(
-                            at.greenchili.surfmate.server.LocaleManager.get())
+                            ValhallaRouteClient.sprache(at.greenchili.surfmate.server.LocaleManager.get()))
                         val avail = tts?.isLanguageAvailable(want)
                         tts?.language =
                             if (avail == TextToSpeech.LANG_AVAILABLE ||

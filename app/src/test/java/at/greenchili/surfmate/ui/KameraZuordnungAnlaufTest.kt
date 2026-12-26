@@ -184,7 +184,7 @@ class KameraZuordnungAnlaufTest {
 
     @Test
     fun neuerTextInFuenfSprachenOhneVerboteneWoerter() {
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val f = File("src/main/res/$d/strings.xml").takeIf { it.exists() } ?: File("app/src/main/res/$d/strings.xml")
             val s = f.readText()
             val i = s.indexOf("name=\"camera_mapping_starting\"")

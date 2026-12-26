@@ -250,13 +250,14 @@ public final class AusloeserInfo {
         return weg;
     }
 
-    /** 10-min-Takt: Ereignis-Ordner und Aufnahme-Ordner (manuelle Clips). */
+    /** 10-min-Takt: Ereignis-, Aufnahme- (manuelle Clips) und Wächter-Ordner (Parkstoß). */
     public static int waisenPflegen() {
         int weg = 0;
         try {
             at.greenchili.surfmate.storage.StorageManager sm = at.greenchili.surfmate.storage.StorageManager.getInstance();
             for (File d : sm.getAllEreignisDirs()) weg += waisenEntfernen(d);
             weg += waisenEntfernen(sm.getRecordingsDir());
+            for (File d : sm.getAllSurveillanceDirs()) weg += waisenEntfernen(d);   // 0.1.43.57: Parkstoß
         } catch (Throwable ignored) {
         }
         return weg;

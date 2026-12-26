@@ -69,7 +69,7 @@ class LauncherDateiQrTest {
         val keys = listOf("datei_qr_titel", "datei_qr_warte", "datei_qr_adresse", "datei_qr_ordner", "datei_qr_laeuft_ab", "datei_qr_erneuern",
             "datei_qr_kopieren", "datei_qr_schliessen", "datei_qr_empfangen", "datei_qr_laeuft_ue", "datei_qr_abgelaufen", "datei_qr_kein_lan",
             "datei_qr_fehler", "datei_qr_hinweis")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = quelle("res/$d/strings.xml")
             for (k in keys) assertTrue("$d $k", s.contains("name=\"$k\">"))
         }

@@ -110,10 +110,10 @@ final class RouterHeizweg implements Heizweg {
         if (autoAn(l)) {
             VehicleCommandRouter.CommandResult r = router.apply(new VehicleCommandRouter.ClimateOnCommand(stufe, 20));
             if (r == null || r.outcome != VehicleCommandRouter.Outcome.SUCCESS) {
-                e = Ergebnis.fehler("lokal_" + (r == null ? "null" : r.outcome.name().toLowerCase()));
+                e = Ergebnis.fehler("lokal_" + (r == null ? "null" : r.outcome.name().toLowerCase(java.util.Locale.ROOT)));
             } else if (r.path != VehicleCommandRouter.Path.SDK) {
                 // Bei Auto an darf nie die Cloud gelaufen sein (localOnlyWhenAwake) – sonst Fehler melden
-                e = Ergebnis.fehler("pfad_" + r.path.name().toLowerCase());
+                e = Ergebnis.fehler("pfad_" + r.path.name().toLowerCase(java.util.Locale.ROOT));
             } else {
                 VehicleCommandRouter.CommandResult f = router.apply(new VehicleCommandRouter.ClimateSetFanCommand(geblaese));
                 if (f == null || f.outcome != VehicleCommandRouter.Outcome.SUCCESS) {
@@ -161,13 +161,13 @@ final class RouterHeizweg implements Heizweg {
                             cloudPausiert = true;
                             logger.warn("Cloud-Heizen pausiert: " + cloudFehlVersuche + " Fehlschläge ohne Bestätigung");
                         }
-                        e = Ergebnis.fehler("cloud_" + (r == null ? "null" : r.outcome.name().toLowerCase()));
+                        e = Ergebnis.fehler("cloud_" + (r == null ? "null" : r.outcome.name().toLowerCase(java.util.Locale.ROOT)));
                     }
                     put(eintrag, "temperatur", cloudTemperatur);
                     put(eintrag, "dauerMin", dauer);
                     put(eintrag, "weckung", weckungen);
-                    put(eintrag, "outcome", r == null ? "null" : r.outcome.name().toLowerCase());
-                    put(eintrag, "pfad", r == null || r.path == null ? "null" : r.path.name().toLowerCase());
+                    put(eintrag, "outcome", r == null ? "null" : r.outcome.name().toLowerCase(java.util.Locale.ROOT));
+                    put(eintrag, "pfad", r == null || r.path == null ? "null" : r.path.name().toLowerCase(java.util.Locale.ROOT));
                     put(eintrag, "bestaetigt", bestaetigt);
                     put(eintrag, "ms", System.currentTimeMillis() - t0);
                     put(eintrag, "fehlVersuche", cloudFehlVersuche);
@@ -195,7 +195,7 @@ final class RouterHeizweg implements Heizweg {
             VehicleCommandRouter.CommandResult r = router.apply(new VehicleCommandRouter.ClimateOffCommand());
             e = r != null && r.outcome == VehicleCommandRouter.Outcome.SUCCESS && r.path == VehicleCommandRouter.Path.SDK
                     ? Ergebnis.lokal()
-                    : Ergebnis.fehler("lokal_aus_" + (r == null ? "null" : r.outcome.name().toLowerCase()));
+                    : Ergebnis.fehler("lokal_aus_" + (r == null ? "null" : r.outcome.name().toLowerCase(java.util.Locale.ROOT)));
         } else {
             // Auto aus: lokale AC läuft nicht; eine Cloud-Sitzung läuft von selbst ab. Nie CLOSEAIR.
             e = Ergebnis.uebersprungen("auto_nicht_an");

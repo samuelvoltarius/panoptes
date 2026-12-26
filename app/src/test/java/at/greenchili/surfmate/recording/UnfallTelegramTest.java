@@ -81,7 +81,7 @@ public class UnfallTelegramTest {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject k = new JSONObject(asset("server-i18n/" + l + ".json"));
             JSONObject s = k.getJSONObject("settings").getJSONObject("recording").getJSONObject("unfallTelegram");
             assertFalse(l, s.getString("title").isEmpty());

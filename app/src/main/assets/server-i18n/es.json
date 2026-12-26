@@ -445,6 +445,10 @@
         "label": "Se llevan el coche con grúa",
         "note": "El coche aparcado se levanta o se mueve sin estar encendido."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Calefacción de la batería sin apagar",
+        "note": "Solo con «Batería templada a la salida»: si no se ha podido apagar tras varios intentos."
+      },
       "pflege_faellig": {
         "label": "Mantenimiento y ruedas pendientes",
         "note": "Solo lo que apuntes en el diario de viajes en «Cuidado del coche». Una vez antes y otra en la fecha."
@@ -488,6 +492,8 @@
     "werkstatt_pin_text": "En la pantalla del coche se ha introducido {0} veces un PIN incorrecto.",
     "ereignis_title": "Evento de las {0} guardado",
     "pflege_titel": "Cuidado del coche",
+    "akku_heizt_titel": "Puede que la batería siga calentándose",
+    "akku_heizt_text": "Panoptes no ha podido apagar la calefacción de la batería. Toca «Calentamiento de batería desactivado» en Clima.",
     "pflege_faellig": "{0}: pendiente",
     "pflege_bald": "{0}: pronto pendiente",
     "reicht_nicht_titel": "No llega: ¿ruta nueva?",

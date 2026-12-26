@@ -51,6 +51,8 @@ public final class LadeplanApiHandler {
                 HttpResponse.sendJson(out, "nur_am_auto".equals(f) ? 403 : 400, fehler(f));
                 return true;
             }
+            JSONObject aw = e.optJSONObject("akkuwarm");
+            if (aw != null && aw.optBoolean("an")) at.greenchili.surfmate.ladeplan.AbfahrtAkku.faehigkeitHolen();
         }
         switch (b.optString("aktion", "")) {
             case "": break;
@@ -85,6 +87,10 @@ public final class LadeplanApiHandler {
     private static JSONObject mitVorklima(LadeplanDienst d, JSONObject st) {
         try {
             st.put("vorklima", Ladeplan.abfahrtKlima().vorschau(d.einstellungen(), java.time.ZoneId.systemDefault(),
+                    d.feiertagsLand()));
+        } catch (Exception ignored) { }
+        try {
+            st.put("akkuwarm", Ladeplan.abfahrtAkku().vorschau(d.einstellungen(), java.time.ZoneId.systemDefault(),
                     d.feiertagsLand()));
         } catch (Exception ignored) { }
         return st;

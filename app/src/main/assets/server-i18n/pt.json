@@ -445,6 +445,10 @@
         "label": "O carro está a ser rebocado",
         "note": "O carro estacionado é levantado ou deslocado sem estar ligado."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Aquecimento da bateria não desligado",
+        "note": "Só com «Bateria quente à partida»: se não foi possível desligar após várias tentativas."
+      },
       "pflege_faellig": {
         "label": "Manutenção e rodas pendentes",
         "note": "Só o que registas no diário de viagens em «Manutenção». Uma vez antes e uma vez na data."
@@ -488,6 +492,8 @@
     "werkstatt_pin_text": "No ecrã do carro foi introduzido {0} vezes um PIN errado.",
     "ereignis_title": "Evento às {0} guardado",
     "pflege_titel": "Manutenção",
+    "akku_heizt_titel": "A bateria pode ainda estar a aquecer",
+    "akku_heizt_text": "O Panoptes não conseguiu desligar o aquecimento da bateria. Toca em «Desligar aquecimento da bateria» em Clima.",
     "pflege_faellig": "{0}: está na altura",
     "pflege_bald": "{0}: está quase na altura",
     "reicht_nicht_titel": "Não chega – nova rota?",

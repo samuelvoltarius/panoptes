@@ -22,7 +22,7 @@ import java.util.List;
  */
 public class TelegramTexteStimmenTest {
 
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     private static JSONObject json(String rel) throws Exception {
         Path p = Paths.get("src/main/assets/" + rel);
@@ -111,7 +111,8 @@ public class TelegramTexteStimmenTest {
     public void hilfetextParkmeldungenSagtNichtMehrBeiNeuerEinrichtungAus() throws Exception {
         String[] alt = {"Bei neuer Einrichtung aus", "Off for new setups", "Désactivé pour les nouvelles installations",
                 "Disattivato nelle nuove configurazioni", "Uit bij nieuwe installaties",
-                "Desactivado en configuraciones nuevas", "Desligado em novas configurações"};
+                "Desactivado en configuraciones nuevas", "Desligado em novas configurações",
+                "Yeni kurulumlarda kapalı", "Wyłączone przy nowej konfiguracji", "Új beállításnál kikapcsolva"};
         for (int i = 0; i < SPRACHEN.length; i++) {
             JSONObject srv = json("server-i18n/" + SPRACHEN[i] + ".json");
             List<String> help = new ArrayList<>();

@@ -40,7 +40,7 @@ class VehicleVersionInfoWebAssetTest {
         assertTrue("nie ewig warten", html.contains("abbruch.abort()"))
         val de = org.json.JSONObject(readRepositoryFile("app/src/main/assets/web/i18n/de.json"))
         assertTrue(de.getJSONObject("about").getString("vehicle_unavailable") == "nicht verfügbar")
-        for (l in listOf("en", "fr", "it", "nl", "es", "pt")) {
+        for (l in listOf("en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")) {
             val t = org.json.JSONObject(readRepositoryFile("app/src/main/assets/web/i18n/$l.json"))
                 .getJSONObject("about").getString("vehicle_unavailable")
             assertTrue(l, t.isNotBlank())

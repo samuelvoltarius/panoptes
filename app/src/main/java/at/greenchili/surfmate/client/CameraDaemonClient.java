@@ -331,7 +331,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setBitrate");
-            cmd.put("value", bitrate.toUpperCase());
+            cmd.put("value", bitrate.toUpperCase(java.util.Locale.ROOT));
             sendCommandAsync(cmd, callback);
         } catch (Exception e) {
             if (callback != null) callback.onError(e.getMessage());
@@ -346,7 +346,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setCodec");
-            cmd.put("value", codec.toUpperCase());
+            cmd.put("value", codec.toUpperCase(java.util.Locale.ROOT));
             sendCommandAsync(cmd, callback);
         } catch (Exception e) {
             if (callback != null) callback.onError(e.getMessage());
@@ -375,7 +375,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setBitrate");
-            cmd.put("value", bitrate.toUpperCase());
+            cmd.put("value", bitrate.toUpperCase(java.util.Locale.ROOT));
             JSONObject response = sendCommand(cmd);
             return "ok".equals(response.optString("status"));
         } catch (Exception e) {
@@ -393,7 +393,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setCodec");
-            cmd.put("value", codec.toUpperCase());
+            cmd.put("value", codec.toUpperCase(java.util.Locale.ROOT));
             JSONObject response = sendCommand(cmd);
             return "ok".equals(response.optString("status"));
         } catch (Exception e) {
@@ -411,7 +411,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setRecordingMode");
-            cmd.put("mode", mode.toUpperCase());
+            cmd.put("mode", mode.toUpperCase(java.util.Locale.ROOT));
             JSONObject response = sendCommand(cmd);
             return "ok".equals(response.optString("status"));
         } catch (Exception e) {
@@ -429,7 +429,7 @@ public class CameraDaemonClient {
         try {
             JSONObject cmd = new JSONObject();
             cmd.put("cmd", "setRecordingsStorageType");
-            cmd.put("value", type.toUpperCase());
+            cmd.put("value", type.toUpperCase(java.util.Locale.ROOT));
             JSONObject response = sendCommand(cmd);
             return "ok".equals(response.optString("status"));
         } catch (Exception e) {

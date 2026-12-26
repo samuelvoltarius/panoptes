@@ -32,7 +32,7 @@ public class WallboxAdapterTitelTest {
         String html = lies("app/src/main/assets/web/local/wallbox.html");
         assertTrue(html.contains("t('wallbox.ad_ueber_bruecke'"));
         assertFalse(html.contains("t('wallbox.ad_bruecke'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject w = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("wallbox");
             assertFalse(l + ": ad_bruecke wäre der Titel des Adapters „bruecke“", w.has("ad_bruecke"));
             assertFalse(l, w.optString("ad_ueber_bruecke").isEmpty());

@@ -151,7 +151,7 @@ public class AmapServiceBroadcastTest {
     public void hinweisEinfachInFuenfSprachen() throws Exception {
         String html = read("app/src/main/assets/web/local/road-sense.html");
         assertTrue(html.contains("data-i18n=\"road_sense.oem_turn_guidance_einfach\""));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             org.json.JSONObject rs = new org.json.JSONObject(read("app/src/main/assets/web/i18n/" + l + ".json"))
                     .getJSONObject("road_sense");
             assertTrue(l, rs.getString("oem_turn_guidance_einfach").length() > 20);

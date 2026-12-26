@@ -375,7 +375,7 @@ public final class MessageOverlayService extends Service {
 
     /** Stufenfarben aus dem F1-Konzept: Limette, Bernstein, Koralle. */
     private static int bandFarbe(String stufe) {
-        String s = stufe == null ? "" : stufe.trim().toLowerCase();
+        String s = stufe == null ? "" : stufe.trim().toLowerCase(java.util.Locale.ROOT);
         switch (s) {
             case "passt":        return 0xFFB5D334;
             case "knapp":        return 0xFFF2A900;
@@ -1038,7 +1038,7 @@ public final class MessageOverlayService extends Service {
 
     private static int gravityFor(String position) {
         if (position == null) return Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        switch (position.trim().toLowerCase()) {
+        switch (position.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "top":    return Gravity.TOP | Gravity.CENTER_HORIZONTAL;
             case "center": return Gravity.CENTER;
             case "bottom":
@@ -1048,7 +1048,7 @@ public final class MessageOverlayService extends Service {
 
     /** Severity → accent color, using the app's status tokens. Default info. */
     private int accentFor(String severity) {
-        String s = severity == null ? "info" : severity.trim().toLowerCase();
+        String s = severity == null ? "info" : severity.trim().toLowerCase(java.util.Locale.ROOT);
         switch (s) {
             case "warning": return 0xFFA6601C; // status_warning
             case "alert":

@@ -95,7 +95,7 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn9"></script>
+    <script src="../shared/core.js?v=pn10"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
@@ -175,6 +175,19 @@
                 };
                 if (s && s.waechterAn) sh += this.reihe(this.t('report.standby_guard_on', 'Mit Wächter'), teilStand(s.waechterAn));
                 if (s && s.waechterAus) sh += this.reihe(this.t('report.standby_guard_off', 'Ohne Wächter'), teilStand(s.waechterAus));
+                // 0.1.43.57: Aufteilung nach Verursacher, immer geschätzt („ca.“); Summe = gemessener Verlust
+                var vu = s && s.verursacher;
+                if (vu && vu.posten) {
+                    var vuNamen = { waechter: 'Wächter mit Kamera', kamera: 'Kamera ohne Wächter', wach: 'Fernzugriff und Funk',
+                        klima: 'Klima und Camping', auto: 'Auto selbst', unbekannt: 'Nicht zuzuordnen' };
+                    sh += this.reihe(this.t('trip.statistik.v_titel', 'Wohin ging der Strom?'), this.zahl(vu.gesamtKwh, 2) + ' kWh');
+                    vu.posten.forEach(function (p) {
+                        if (!vuNamen[p.art] || !self.da(p.kwh)) return;
+                        var wert = self.zahl(p.kwh, 2);
+                        sh += self.reihe(self.t('trip.statistik.v_' + p.art, vuNamen[p.art]), p.geschaetzt === false ? wert + ' kWh'
+                            : self.t('trip.statistik.v_ca', 'ca. {kwh} kWh', { kwh: wert }));
+                    });
+                }
                 h += this.kachel(this.t('report.standby', 'Standverlust'), sh);
                 // Web-Feinschliff 07.12.2026 (Befund B4): Der Bericht zählt die Wächter-Ereignisse (noch) nicht – das heißt nicht, dass der
                 // Wächter aus ist. Statt „nicht verfügbar“ das sagen und zu den Ereignissen führen.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_zu_gross">Plik jest za duży na układ (najwyżej 256 kB).</string>
+    <string name="zurueckgesetzt">Przywrócono domyślny układ</string>
+    <string name="rueckgaengig_ok">Twój poprzedni układ wrócił</string>
+    <string name="notfall_titel">Panoptes Launcher kilka razy się zawiesił</string>
+    <string name="notfall_text">Aby dało się obsługiwać auto, zamiast niego otwiera się ten prosty widok. Wybierz, co dalej.</string>
+    <string name="notfall_byd">Wróć do ekranu głównego BYD</string>
+    <string name="notfall_home_wahl">Wybierz domyślny ekran startowy</string>
+    <string name="notfall_einstellungen">Ustawienia Androida</string>
+    <string name="notfall_layout_zurueck">Zresetuj układ i uruchom od nowa</string>
+    <string name="notfall_normal">Uruchom normalnie</string>
+    <string name="daten_ohne_panoptes">Bez Panoptes brak danych auta (prędkość, bateria, opony)</string>
+    <string name="daten_keine_verbindung">Panoptes teraz nie odpowiada – prędkość, bateria i opony pojawią się później</string>
+    <string name="daten_wartet">Czekam na dane auta …</string>
+</resources>

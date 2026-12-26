@@ -131,7 +131,7 @@ class LauncherL48Test {
         assertTrue(uhr.contains("getInt(KEY, 0)"))
         assertTrue(uhr.contains("setOnClickListener { beenden() }"))
         assertFalse("keine Bilddatei", mot.contains("R.drawable") || mot.contains("BitmapFactory") || mot.contains("assets"))
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = File(basis(), "src/main/res/$o/strings.xml").readText()
             for (k in listOf("hg_motiv", "motiv_1", "motiv_10", "selbst_titel", "selbst_hinweis", "selbst_d", "selbst_p", "selbst_laden",
                     "stand_uhr", "stand_uhr_hinweis", "stand_uhr_tipp", "stand_uhr_minuten"))

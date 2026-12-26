@@ -87,7 +87,8 @@ class StartKarteGewolltTest {
         // Alltagssprache (REGEL DAU, MenueEineQuelleTest: kein „Fernansicht“ im Menü): was man sieht
         val erwartet = mapOf("de" to "Nur Panoptes ansehen", "en" to "View Panoptes only", "fr" to "Voir seulement Panoptes",
             "it" to "Vedi solo Panoptes", "nl" to "Alleen Panoptes bekijken",
-            "es" to "Ver solo Panoptes", "pt" to "Ver apenas o Panoptes")
+            "es" to "Ver solo Panoptes", "pt" to "Ver apenas o Panoptes",
+            "tr" to "Yalnızca Panoptes’i gör", "pl" to "Tylko ekran Panoptes", "hu" to "Csak a Panoptes megtekintése")
         for ((l, v) in erwartet) {
             val j = org.json.JSONObject(lies("src/main/assets/web/i18n/$l.json"))
             assertEquals(l, v, j.getJSONObject("shell").getString("page_bildschirm"))

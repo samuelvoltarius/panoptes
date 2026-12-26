@@ -46,7 +46,7 @@ public class LauncherProjektionKernTest {
         String h = lies("src/main/assets/web/local/launcher.html");
         assertTrue(h.contains("'kamera', 'projektion', "));
         assertTrue(h.contains("k !== 'projektion' || projektionDa()"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             assertTrue(l, j.getJSONObject("launcherlayout").getString("k_projektion").contains("CarPlay"));
         }

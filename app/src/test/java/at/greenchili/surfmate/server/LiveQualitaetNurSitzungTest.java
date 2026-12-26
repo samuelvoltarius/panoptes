@@ -72,7 +72,7 @@ public class LiveQualitaetNurSitzungTest {
         int s = js.indexOf("async startStream() {");
         assertTrue(js.indexOf("this._ueberBruecke()", s) > s && js.indexOf("this._ueberBruecke()", s) < js.indexOf("this.streamStarted = true;", s));
         assertTrue(js.contains("data.gespeichert || data.current"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String t = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("stream").optString("ueber_bruecke", "");
             assertFalse(l, t.isEmpty());
             assertTrue(l, t.contains("Live"));

@@ -114,7 +114,7 @@ public class GpuPipelineConfig {
 
         public static RecordingQuality fromString(String name) {
             if (name == null) return STANDARD;
-            switch (name.toUpperCase()) {
+            switch (name.toUpperCase(java.util.Locale.ROOT)) {
                 case "ECONOMY": return ECONOMY;
                 case "STANDARD": return STANDARD;
                 case "HIGH": return HIGH;
@@ -248,7 +248,7 @@ public class GpuPipelineConfig {
         
         public static StreamingQuality fromString(String name) {
             if (name == null) return MEDIUM;
-            switch (name.toUpperCase()) {
+            switch (name.toUpperCase(java.util.Locale.ROOT)) {
                 case "ULTRA_LOW": return ULTRA_LOW;
                 case "LOW":
                 case "LQ": return LOW;

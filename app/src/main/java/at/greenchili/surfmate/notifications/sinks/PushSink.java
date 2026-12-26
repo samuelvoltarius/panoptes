@@ -1,7 +1,10 @@
 package at.greenchili.surfmate.notifications.sinks;
 
 import at.greenchili.surfmate.logging.DaemonLogger;
+import at.greenchili.surfmate.auth.Kopplungen;
 import at.greenchili.surfmate.notifications.CategoryRegistry;
+import at.greenchili.surfmate.notifications.MeldeAbstand;
+import at.greenchili.surfmate.notifications.NaeheStand;
 import at.greenchili.surfmate.notifications.NotificationBus;
 import at.greenchili.surfmate.notifications.NotificationEvent;
 import at.greenchili.surfmate.notifications.push.PushPayloadEncoder;
@@ -13,7 +16,9 @@ import at.greenchili.surfmate.notifications.push.VapidSigner;
 
 import org.json.JSONObject;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
@@ -44,6 +49,36 @@ public final class PushSink implements NotificationBus.Sink {
     // pays this cost — the early-return below short-circuits before this
     // is touched.
     private final AtomicReference<ExecutorService> executorRef = new AtomicReference<>();
+
+    /** 0.1.43.57 Meldeabstand: Wahl und Nähe des Handys hinter einem Abo; im Test ersetzt. */
+    interface Abstand {
+        /** Kopplung des Abos, nur wenn sie „am Auto still“ gewählt hat, sonst null. */
+        String kopplung(String aboId);
+        MeldeAbstand.Wahl wahl(String kopplung);
+        MeldeAbstand.Naehe naehe(String kopplung, String bt);
+        long jetzt();
+    }
+
+    Abstand abstand = new Abstand() {
+        public String kopplung(String aboId) {
+            Kopplungen k = Kopplungen.get();
+            String id = k.idZuPush(aboId);
+            return id != null && k.meldeabstand(id).nahStill ? id : null;
+        }
+        public MeldeAbstand.Wahl wahl(String id) { return Kopplungen.get().meldeabstand(id); }
+        public MeldeAbstand.Naehe naehe(String id, String bt) { return NaeheStand.get().naehe(id, bt); }
+        public long jetzt() { return android.os.SystemClock.elapsedRealtime(); }
+    };
+
+    /** Verschlüsseln und senden; im Test ersetzt. */
+    interface Versand { void sende(PushSubscription sub, NotificationEvent event, boolean leise); }
+
+    Versand versand = this::sendOne;
+
+    /** Eigener Faden: Die Frage nach der Nähe darf nie eine andere Meldung aufhalten. */
+    private final AtomicReference<ExecutorService> naeheRef = new AtomicReference<>();
+    /** Kopplung → letzte leise Meldung; nur auf dem Nähe-Faden benutzt. */
+    private final Map<String, Long> letzteLeise = new HashMap<>();
 
     public PushSink(SubscriptionStore subs, CategoryRegistry registry,
                     VapidKeyStore keyStore, VapidSigner signer) {
@@ -121,8 +156,59 @@ public final class PushSink implements NotificationBus.Sink {
             }
             if (exec == null) exec = executor();
             final PushSubscription target = sub;
-            exec.execute(() -> sendOne(target, enriched));
+            final String kopplung = bypassPrefs ? null : stillesHandy(sub.id, event);
+            if (kopplung == null) {
+                exec.execute(() -> versand.sende(target, enriched, false));
+                continue;
+            }
+            final ExecutorService senden = exec;
+            naeheFaden().execute(() -> {
+                MeldeAbstand.Urteil u = urteil(kopplung, event);
+                if (u == MeldeAbstand.Urteil.ZURUECK) {
+                    logger.info("am Auto zurückgehalten: " + event.category);
+                    return;
+                }
+                senden.execute(() -> versand.sende(target, enriched, u == MeldeAbstand.Urteil.LEISE));
+            });
         }
+    }
+
+    /** Nur für Meldungen, die still sein dürfen; alles andere kommt hier nie weiter. Fehler = wie bisher melden. */
+    private String stillesHandy(String aboId, NotificationEvent event) {
+        if (!MeldeAbstand.darfStill(event.category, event.severity)) return null;
+        try {
+            return abstand.kopplung(aboId);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private MeldeAbstand.Urteil urteil(String kopplung, NotificationEvent event) {
+        try {
+            MeldeAbstand.Wahl w = abstand.wahl(kopplung);
+            MeldeAbstand.Naehe n = abstand.naehe(kopplung, w.bt);
+            Long letzte = letzteLeise.get(kopplung);
+            long jetzt = abstand.jetzt();
+            MeldeAbstand.Urteil u = MeldeAbstand.urteil(w, event.category, event.severity, n,
+                    letzte == null ? 0L : letzte, jetzt);
+            if (u == MeldeAbstand.Urteil.LEISE) letzteLeise.put(kopplung, jetzt);
+            return u;
+        } catch (Throwable t) {
+            return MeldeAbstand.Urteil.NORMAL;
+        }
+    }
+
+    private ExecutorService naeheFaden() {
+        ExecutorService e = naeheRef.get();
+        if (e != null) return e;
+        ExecutorService neu = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "PushNaehe");
+            t.setDaemon(true);
+            return t;
+        });
+        if (naeheRef.compareAndSet(null, neu)) return neu;
+        neu.shutdown();
+        return naeheRef.get();
     }
 
     /**
@@ -143,9 +229,10 @@ public final class PushSink implements NotificationBus.Sink {
         return executorRef.get();
     }
 
-    private void sendOne(PushSubscription sub, NotificationEvent event) {
+    private void sendOne(PushSubscription sub, NotificationEvent event, boolean leise) {
         try {
             JSONObject payload = event.toPayloadJson();
+            if (leise) payload.put("leise", true);   // ältere Apps kennen das Feld nicht und melden wie bisher
             byte[] plaintext = payload.toString().getBytes("UTF-8");
 
             PushPayloadEncoder.Encoded encoded =

@@ -82,7 +82,7 @@ class LauncherFensterAlleTest {
 
     @Test
     fun texteInAllenSprachen() {
-        for (o in listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr")) {
+        for (o in listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = lies("src/main/res/$o/strings.xml")
             for (key in listOf("fenster_alle", "fenster_alle_titel", "fenster_alle_auf", "fenster_alle_zu", "fenster_spalt",
                     "fenster_alle_stand", "fenster_alle_achtung", "fenster_sperre_fahrt"))

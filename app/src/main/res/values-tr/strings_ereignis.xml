@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ereignis_gesichert">Olay kaydedildi</string>
+    <string name="ereignis_frage">Saat %1$s olayı kaydedildi – saklansın mı?</string>
+    <string name="ereignis_behalten">Sakla</string>
+    <string name="ereignis_nein">Hayır, teşekkürler</string>
+    <string name="ereignis_pflichttext_b">Olay kayıtları %1$d gün sonra otomatik silinir. “Sakla” dersen bu kayıt sen silene kadar kalır. Yalnızca bir hasar veya kaza için gerekiyorsa sakla.</string>
+    <string name="ereignis_gespeichert">Klip saklanacak</string>
+    <string name="ereignis_fehler">Olmadı. Tekrar dene.</string>
+</resources>

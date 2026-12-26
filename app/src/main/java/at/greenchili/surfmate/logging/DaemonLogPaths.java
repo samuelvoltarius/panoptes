@@ -32,7 +32,7 @@ public final class DaemonLogPaths {
     /** @return the log path for a daemon key, or null if unknown. */
     public static String pathFor(String key) {
         if (key == null) return null;
-        return PATHS.get(key.trim().toLowerCase());
+        return PATHS.get(key.trim().toLowerCase(java.util.Locale.ROOT));
     }
 
     /** Stable, ordered set of known daemon keys. */

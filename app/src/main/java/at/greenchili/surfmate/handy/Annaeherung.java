@@ -146,7 +146,7 @@ public final class Annaeherung {
         if (grund != null) return stand(z, ABGELEHNT, grund);
         stand(z, PRUEFE, null);
         final HandySignatur.Freigabe freigabe = e.freigabe;
-        u.spaeter(() -> pruefenUndAufsperren(z, bake, freigabe, name, lat, lon, u));
+        u.spaeter(() -> pruefenUndAufsperren(z, kid, bake, freigabe, name, lat, lon, u));
         return new JSONObject().put("ok", true).put("status", PRUEFE);
     }
 
@@ -169,7 +169,7 @@ public final class Annaeherung {
         return null;
     }
 
-    static void pruefenUndAufsperren(Zustand z, byte[] bake, HandySignatur.Freigabe f, String name, double lat,
+    static void pruefenUndAufsperren(Zustand z, String kid, byte[] bake, HandySignatur.Freigabe f, String name, double lat,
                                      double lon, Umgebung u) {
         try {
             JSONObject b = u.bleSuchen(BleNaehe.erwartet(bake, u.jetzt()));
@@ -181,6 +181,7 @@ public final class Annaeherung {
                 stand(z, ABGELEHNT, "nicht_in_der_naehe");
                 return;
             }
+            at.greenchili.surfmate.notifications.NaeheStand.get().gesehen(kid);   // 0.1.43.57 Meldeabstand
             // der Scan hat gedauert: Auto noch einmal frisch prüfen
             String grund = autoGrund(u, lat, lon);
             if (grund != null) {

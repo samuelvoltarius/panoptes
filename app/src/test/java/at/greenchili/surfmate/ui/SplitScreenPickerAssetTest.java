@@ -50,7 +50,7 @@ public class SplitScreenPickerAssetTest {
                 "loading", "launch", "note", "choose_different", "ready", "unsupported",
                 "too_few", "load_failed", "opening", "opened", "open_failed"
         };
-        for (String language : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String language : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject root = new JSONObject(read(
                     "src/main/assets/web/i18n/" + language + ".json"));
             assertFalse(language + ":shell.page_apps",

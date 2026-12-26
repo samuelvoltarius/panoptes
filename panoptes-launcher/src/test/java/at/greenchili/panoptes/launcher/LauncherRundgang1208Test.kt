@@ -211,7 +211,7 @@ class LauncherRundgang1208Test {
     @Test fun d4AlleSprachenHabenAlleTexte() {
         val res = listOf(File("src/main/res"), File("panoptes-launcher/src/main/res")).first { it.isDirectory }
         val sprachen = res.listFiles()!!.filter { it.name == "values" || it.name.matches(Regex("values-[a-z]{2}")) }
-        assertEquals(8, sprachen.size)
+        assertEquals(10, sprachen.size)
         fun namen(f: File) = Regex("<string name=\"([^\"]+)\"").findAll(f.readText()).map { it.groupValues[1] }.toSet()
         listOf("strings_sprache.xml", "strings_rundgang.xml", "strings_p1.xml", "strings_buehne.xml").forEach { datei ->
             val basis = namen(File(res, "values/$datei"))

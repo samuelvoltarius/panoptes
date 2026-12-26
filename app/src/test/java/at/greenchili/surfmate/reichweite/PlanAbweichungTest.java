@@ -117,7 +117,7 @@ public class PlanAbweichungTest {
         assertTrue("öffentlich, ohne Schlüssel", body.contains("http(\"POST\", \"plan-abweichung\", null, body.toString())"));
         assertTrue(body.contains("v.quelle = Neuplanung.QUELLE_ABWEICHUNG;"));
         assertFalse("nichts automatisch ins Navi", body.contains("navigate") || body.contains("setPendingNav"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             File s = new File("src/main/assets/server-i18n/" + l + ".json");
             if (!s.isFile()) s = new File("app/" + s.getPath());
             JSONObject t = new JSONObject(new String(Files.readAllBytes(s.toPath()), StandardCharsets.UTF_8))

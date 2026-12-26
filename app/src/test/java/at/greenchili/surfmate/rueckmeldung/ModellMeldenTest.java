@@ -95,7 +95,7 @@ public class ModellMeldenTest {
         String seite = lies("src/main/assets/web/local/auto-funktionen.html");
         assertFalse("die Seite sendet nichts", seite.contains("method: 'POST'") || seite.contains("method:'POST'"));
         assertTrue("Verweis auf die Homepage", seite.contains("id=\"afHomepage\""));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject d = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject r = d.getJSONObject("rueckmeldung");
             for (String k : new String[] {"abd_haken", "abd_hilfe", "abd_firmware", "abd_link", "af_titel", "af_intro", "af_dein",

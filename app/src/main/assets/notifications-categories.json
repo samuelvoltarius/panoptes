@@ -366,6 +366,15 @@
       "severity": "info",
       "defaultClickUrl": "/local/trips.html#pflege",
       "note": "0.1.43.51: only for entries the user added under Trips, Car care. Checked when the car is switched off, once 30 days or 1000 km before and once when due. INFO, so TelegramSink skips it."
+    },
+    {
+      "id": "vehicle.battery.heat_on",
+      "label": "Battery heating not switched off",
+      "group": "Vehicle",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/local/vehicle-control.html",
+      "note": "0.1.43.57: only with the opt-in battery heating before departure, once when switching it off failed after several tries."
     }
   ],
   "telegramHinweis": "Telegram-Kategorien (0.1.11, Koordination): NUR Ein/Aus je Kategorie; stufe dient nur der Sortierung/Anzeige. Eine Quelle für Web, Cockpit und Kern. key = Schlüssel im Abschnitt telegram.",
@@ -653,6 +662,7 @@
       "label": "Other important messages",
       "push": [
         "vehicle.health.soh.frame_mismatch",
+        "vehicle.battery.heat_on",
         "network.hotspot.limit"
       ],
       "telegram": [

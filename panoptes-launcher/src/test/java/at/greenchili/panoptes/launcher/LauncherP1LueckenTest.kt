@@ -212,7 +212,7 @@ class LauncherP1LueckenTest {
             .findAll(datei("src/main/res/$d/strings_p1.xml").readText()).associate { it.groupValues[1] to it.groupValues[2] }
         val basis = eintraege("values")
         assertTrue(basis.size >= 30)
-        for (d in listOf("values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr")) {
+        for (d in listOf("values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val e = eintraege(d)
             assertEquals(d, basis.keys, e.keys)
             for ((k, v) in e) {

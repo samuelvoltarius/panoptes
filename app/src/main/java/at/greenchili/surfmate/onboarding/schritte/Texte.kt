@@ -52,6 +52,6 @@ class Texte(private val ctx: Context) {
     }
 
     companion object {
-        val SPRACHEN = listOf("de", "en", "fr", "it", "nl", "es", "pt")
+        val SPRACHEN = listOf("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")
     }
 }

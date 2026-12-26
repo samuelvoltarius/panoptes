@@ -1180,7 +1180,7 @@ public class VehicleControlApiHandler {
                 HttpResponse.sendJson(out, response.toString());
                 return;
             }
-            action = req.getString("action").trim().toLowerCase();
+            action = req.getString("action").trim().toLowerCase(java.util.Locale.ROOT);
         } catch (Exception e) {
             response.put("success", false);
             response.put("error", "invalid trunk request");
@@ -2002,7 +2002,7 @@ public class VehicleControlApiHandler {
             JSONObject req = new JSONObject(body);
             Object actionValue = req.opt("action");
             String action = actionValue instanceof String
-                    ? ((String) actionValue).trim().toLowerCase() : "";
+                    ? ((String) actionValue).trim().toLowerCase(java.util.Locale.ROOT) : "";
             if (!"heating".equals(action) && !"ventilation".equals(action)
                     && !"position".equals(action) && !"save".equals(action)) {
                 response.put("success", false);
@@ -2956,7 +2956,7 @@ public class VehicleControlApiHandler {
      */
     private static int streamForChannel(String channel) {
         if (channel == null) return android.media.AudioManager.STREAM_MUSIC;
-        switch (channel.trim().toLowerCase()) {
+        switch (channel.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "phone":
             case "call":        return android.media.AudioManager.STREAM_VOICE_CALL;
             case "system":      return android.media.AudioManager.STREAM_SYSTEM;
@@ -3081,7 +3081,7 @@ public class VehicleControlApiHandler {
     /** 0.1.44 (P2): auch für Sprachbefehle ({@link SprachApiHandler}). */
     static boolean dispatchMediaKey(String key) {
         int code;
-        switch (key == null ? "" : key.trim().toLowerCase()) {
+        switch (key == null ? "" : key.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "play_pause":
             case "toggle":     code = android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE; break; // 85
             case "play":       code = android.view.KeyEvent.KEYCODE_MEDIA_PLAY; break;        // 126
@@ -4170,7 +4170,7 @@ public class VehicleControlApiHandler {
             resp.put("path", r.pathString());
             resp.put("latencyMs", r.latencyMs);
             resp.put("message", r.displayMessage);
-            resp.put("outcome", r.outcome.name().toLowerCase());
+            resp.put("outcome", r.outcome.name().toLowerCase(java.util.Locale.ROOT));
             resp.put("action", action);
             // 0.1.20 P5: Grund + wohin (Display zeigt dann einen Knopf „BYD-Cloud einrichten“)
             if (r.grund != null) {

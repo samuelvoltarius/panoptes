@@ -20,6 +20,9 @@ import java.util.List;
  * Wächter an/aus nur, wenn beide Enden es belegen: beim Abstellen (nach dem Scharfschalten gemerkt) und beim
  * Einschalten scharf = „an“, beide nicht scharf = „aus“, sonst „unbekannt“ (auch alte Zeilen ohne Merker).
  * Je Gruppe: Summe Verlust / Summe Stunden × 24. Keine Orte.
+ *
+ * <p>0.1.43.57: Mit aufgezeichneten Phasen dazu {@code verursacher} (Summe) und je Parkzeit {@code aufteilung}
+ * ({@link StandAufteilung}, Anteile immer geschätzt, Summe = gemessener Verlust).
  */
 public final class Standverlust {
 
@@ -131,6 +134,12 @@ public final class Standverlust {
      * begonnen haben (Abstellen im Zeitraum). Eine Parkzeit über das Monatsende zählt ganz zum Monat des Abstellens.
      */
     public static JSONObject berechne(List<Ereignis> ereignisse, List<long[]> ladungen, long vonMs, long bisMs) {
+        return berechne(ereignisse, ladungen, vonMs, bisMs, null);
+    }
+
+    /** @param phasen aufgezeichnete Abschnitte ({@link StandPhasen}) oder null = ohne Aufteilung */
+    public static JSONObject berechne(List<Ereignis> ereignisse, List<long[]> ladungen, long vonMs, long bisMs,
+                                      List<StandAufteilung.Phase> phasen) {
         List<Park> parks = new ArrayList<>();
         for (Park p : parkzeiten(ereignisse, ladungen)) {
             if (p.von >= vonMs && p.von < bisMs) parks.add(p);
@@ -143,6 +152,11 @@ public final class Standverlust {
             gruppen.put(AUS, gruppe(parks, AUS));
             gruppen.put(UNBEKANNT, gruppe(parks, UNBEKANNT));
             out.put("gruppen", gruppen);
+            java.util.Map<String, Double> saetze = StandAufteilung.saetze(phasen, ladungen);
+            List<JSONObject> teile = new ArrayList<>();
+            for (Park p : parks) teile.add(StandAufteilung.aufteilen(p.von, p.bis, p.verlustKwh, phasen, saetze));
+            JSONObject verursacher = StandAufteilung.summe(teile);
+            if (verursacher != null) out.put("verursacher", verursacher);
             JSONArray liste = new JSONArray();
             for (int i = parks.size() - 1; i >= 0 && liste.length() < 20; i--) {
                 Park p = parks.get(i);
@@ -153,6 +167,7 @@ public final class Standverlust {
                 o.put("verlustProzent", runde(p.verlustProzent, 1));
                 o.put("verlustKwh", p.verlustKwh == null ? JSONObject.NULL : runde(p.verlustKwh, 2));
                 o.put("waechter", p.waechter);
+                if (teile.get(i) != null) o.put("aufteilung", teile.get(i));
                 liste.put(o);
             }
             out.put("parkzeiten", liste);

@@ -402,7 +402,7 @@ public class AssistenzHinweisTest {
 
     @Test
     public void hinweisInFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject web = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject a = web.getJSONObject("assistenz");
             for (String key : new String[]{"hinweis_titel", "hinweis_text", "hinweis_knopf", "hinweis_fehler",
@@ -410,7 +410,8 @@ public class AssistenzHinweisTest {
                 assertFalse(l + "." + key, a.optString(key, "").trim().isEmpty());
             }
             assertTrue(l, a.getString("hinweis_text").contains("Panoptes"));
-            assertTrue(l, a.getString("hinweis_text").contains("EU") || a.getString("hinweis_text").contains("UE"));
+            assertTrue(l, a.getString("hinweis_text").contains("EU") || a.getString("hinweis_text").contains("UE")
+                    || (l.equals("tr") && a.getString("hinweis_text").contains("AB’de")));
             JSONObject server = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json"))
                     .getJSONObject("vehicle_control");
             assertFalse(l, server.optString("assistenz_hinweis_fehlt", "").isEmpty());

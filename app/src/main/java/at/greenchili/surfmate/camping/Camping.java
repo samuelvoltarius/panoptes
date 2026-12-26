@@ -464,8 +464,8 @@ public final class Camping {
             }
             JSONObject p = new JSONObject();
             try {
-                p.put("zeit", System.currentTimeMillis()).put("aktion", d.aktion.name().toLowerCase())
-                        .put("phase", d.phase == null ? JSONObject.NULL : d.phase.name().toLowerCase())
+                p.put("zeit", System.currentTimeMillis()).put("aktion", d.aktion.name().toLowerCase(java.util.Locale.ROOT))
+                        .put("phase", d.phase == null ? JSONObject.NULL : d.phase.name().toLowerCase(java.util.Locale.ROOT))
                         .put("stufe", d.stufe).put("geblaese", d.geblaese).put("trockenlauf", probe)
                         .put("ergebnis", ergebnis);
             } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("Camping").warn("Camping.verarbeiten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
@@ -723,7 +723,7 @@ public final class Camping {
             if (tabellenFehler != null) o.put("fehler", tabellenFehler);
             o.put("waechterBewohnt", bewohnt).put("aussenBewegung", aussenBewegung);
             CampingRegler.Lage l = lage();
-            o.put("fahrt", l.fahrt.name().toLowerCase());
+            o.put("fahrt", l.fahrt.name().toLowerCase(java.util.Locale.ROOT));
             o.put("soc", Double.isNaN(l.soc) ? JSONObject.NULL : l.soc);
             o.put("v12", Double.isNaN(l.v12Median) ? JSONObject.NULL : Math.round(l.v12Median * 10) / 10.0);
             // Nur Außentemperatur – eine Innentemperatur gibt es ohne echten Fühler nicht (KabinenTemperatur).
@@ -741,7 +741,7 @@ public final class Camping {
             }
             if (regler != null) {
                 o.put("seit", aktiv ? regler.aktivSeitMs() : 0);
-                o.put("phase", regler.phase().name().toLowerCase());
+                o.put("phase", regler.phase().name().toLowerCase(java.util.Locale.ROOT));
             }
             if (letzte != null && aktiv) {
                 if (letzte.zeile != null) o.put("tabelle", letzte.zeile.alsJson());

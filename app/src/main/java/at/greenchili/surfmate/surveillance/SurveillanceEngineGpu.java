@@ -1383,6 +1383,9 @@ public class SurveillanceEngineGpu {
     /** 0.1.43.51 Parkstoß im laufenden Ereignis: Zeitpunkt des ersten Stoßes (0 = keiner), siehe StossMeldung. */
     private volatile long eventStossMs = 0L;
     private volatile boolean eventStossTuerOffen = false;
+    /** 0.1.43.57: Clip, in dem der Stoß passiert ist (lange Ereignisse haben mehrere Dateien). */
+    private volatile java.io.File eventStossDatei = null;
+    private volatile double eventStossSpitze = Double.NaN;
     private volatile float   eventMaxLuma = 0f;                  // brightest quadrant meanLuma seen while recording
     private volatile float   eventMinLuma = Float.MAX_VALUE;     // darkest non-black quadrant meanLuma seen while recording
     // NIGHT-path discriminators (luma-free, YOLO-free) for the dark-scene discard.
@@ -10394,6 +10397,8 @@ public class SurveillanceEngineGpu {
                     if (eventStossMs == 0L) {
                         eventStossMs = stossMs;
                         eventStossTuerOffen = tuerOffen;
+                        eventStossDatei = currentEventFile;
+                        eventStossSpitze = spitzeMs2;
                     }
                 } else {
                     ohneEreignis = true;
@@ -10706,6 +10711,8 @@ public class SurveillanceEngineGpu {
         eventTriggerWasStrongThreat = false;
         eventStossMs = 0L;
         eventStossTuerOffen = false;
+        eventStossDatei = null;
+        eventStossSpitze = Double.NaN;
         eventMaxLuma = 0f;
         eventMinLuma = Float.MAX_VALUE;
         eventEverSawCoherentMotion = false;
@@ -11420,6 +11427,8 @@ public class SurveillanceEngineGpu {
         final java.io.File stoppingFile = currentEventFile;
         final long stoppingStossMs = eventStossMs;
         final boolean stoppingStossTuerOffen = eventStossTuerOffen;
+        final java.io.File stoppingStossDatei = eventStossDatei;
+        final double stoppingStossSpitze = eventStossSpitze;
         // Actor/scenery snapshots for the notify tail — MUST be taken before
         // the clears below: finalNotificationActors() reads lastActors, and
         // snapshotSceneryIds() reads the thumbnail buffer's staticness
@@ -11569,6 +11578,7 @@ public class SurveillanceEngineGpu {
             // no-snapshot overloads read lastActors / thumbnailBuffer /
             // currentEventFile, all cleared above.
             if (!videoName.equals(lastFinalNotifiedEvent.getAndSet(videoName))) {
+              StossMeldung.vermerke(stoppingStossDatei, stoppingStossMs, stoppingStossTuerOffen, stoppingStossSpitze);
               if (StossMeldung.still(stoppingStossMs, stoppingStossTuerOffen)) {
                 logger.info("Werkstattmodus: Stoß nur gezählt, Aufnahme bleibt");   // 0.1.43.55
               } else {

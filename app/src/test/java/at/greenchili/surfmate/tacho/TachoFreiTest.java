@@ -24,7 +24,7 @@ public class TachoFreiTest {
 
     private static final String JS = "app/src/main/assets/web/shared/tacho-designs.js";
     private static final String EDITOR = "app/src/main/assets/web/shared/tacho-gestalten.js";
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     private static String lies(String r) throws Exception { return TachoFaehigkeitTest.lies(r).replace("\r\n", "\n"); }
 

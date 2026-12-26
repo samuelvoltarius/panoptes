@@ -360,7 +360,7 @@ public class SystemApiHandler {
 
     private static void setHostname(String body, OutputStream out) throws Exception {
         JSONObject req = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
-        String name = req.optString("hostname", "").trim().toLowerCase();
+        String name = req.optString("hostname", "").trim().toLowerCase(java.util.Locale.ROOT);
         if (!HOSTNAME.matcher(name).matches()) {
             HttpResponse.sendJson(out, 400, error("hostname: a-z, 0-9 and '-', max 63").toString());
             return;

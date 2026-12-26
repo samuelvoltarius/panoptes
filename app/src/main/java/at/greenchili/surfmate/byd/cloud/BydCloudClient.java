@@ -1763,7 +1763,7 @@ public final class BydCloudClient {
         boolean cn = config.isChinaRegion();
         String prefix = cn ? "dynasty" : "oversea";
         String uid = cn ? s.effectiveApiIdentifier() : s.userId;
-        String clientId = prefix + "_" + config.imeiMd5.toUpperCase();
+        String clientId = prefix + "_" + config.imeiMd5.toUpperCase(java.util.Locale.ROOT);
         long tsSeconds = System.currentTimeMillis() / 1000;
         String passwordBase = s.signToken + clientId + uid + tsSeconds;
         String password = tsSeconds + at.greenchili.surfmate.byd.cloud.crypto.BydCryptoUtils.md5Hex(passwordBase);

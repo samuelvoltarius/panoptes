@@ -131,7 +131,7 @@ public class SprachModellKernTest {
         e = e.substring(0, e.indexOf("/>"));
         assertTrue(e.contains("android:exported=\"true\"") && e.contains("android:permission=\"android.permission.DUMP\""));
         // Weg von Hand passt zum neuen Ort (Download), in 5 Sprachen
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject t = new JSONObject(new String(Files.readAllBytes(lies("app/src/main/assets/web/i18n/" + l + ".json").toPath()),
                     StandardCharsets.UTF_8)).getJSONObject("sprachmodell");
             assertTrue(l, t.getString("hand").contains("/sdcard/Download") && t.getString("hand").contains("{datei}"));

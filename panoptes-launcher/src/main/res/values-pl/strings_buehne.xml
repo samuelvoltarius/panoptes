@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_buehne">Scena</string>
+    <string name="widget_schnellknoepfe">Szybkie przyciski</string>
+    <string name="vorlage_buehne">Scena</string>
+    <string name="vorlage_buehne_text">Auto 3D na podświetlonej obrotowej scenie, sceneria, okrągłe szybkie przyciski, zasięg i ciśnienie w oponach, zegar i muzyka</string>
+    <string name="buehne_einstellungen">Ustawienia sceny</string>
+    <string name="buehne_drehen_hinweis">Auto 3D: przesuń, aby obrócić</string>
+    <string name="buehne_leiste">Zasięg i ciśnienie w oponach</string>
+    <string name="buehne_k_schloss">Zamek</string>
+    <string name="buehne_k_fenster">Szyby</string>
+    <string name="buehne_k_dach">Szyberdach</string>
+    <string name="buehne_k_kofferraum">Bagażnik</string>
+    <string name="buehne_k_klima">Klima</string>
+    <string name="buehne_k_ton">Dźwięk</string>
+    <string name="buehne_k_tacho">Zegary</string>
+    <string name="buehne_sperre_fahrt">Tylko na postoju.</string>
+    <string name="buehne_sperre_gang">Tylko na P.</string>
+    <string name="buehne_kein_dach">To auto nie zgłasza szyberdachu.</string>
+    <string name="buehne_kofferraum_frage">Launcher nigdy nie otwiera ani nie zamyka bagażnika. Otworzyć stronę auta w Panoptes? Tam potwierdzasz jeszcze raz.</string>
+    <string name="buehne_offen">Teraz: otwarte</string>
+    <string name="buehne_zu">Teraz: zamknięte</string>
+    <string name="buehne_tacho_wahl">Wybierz widok zegarów w Panoptes</string>
+    <string name="buehne_szene">Sceneria</string>
+    <string name="buehne_drehen_aus">Wyłącz wolne obracanie</string>
+    <string name="buehne_drehen_an">Obracaj powoli w bezczynności</string>
+    <string name="buehne_einheit">Ciśnienie w oponach w %1$s</string>
+    <string name="buehne_knoepfe">Ułóż przyciski</string>
+    <string name="buehne_foto_waehlen">Wybierz własne zdjęcie …</string>
+    <string name="buehne_foto_hinweis">Własne zdjęcie z telefonu: wyślij je do auta przez Panoptes (Pliki), a potem wybierz tutaj.</string>
+    <string name="buehne_knoepfe_hinweis">Pokaż, ukryj lub przesuń przycisk. Zapisywane tylko na tym ekranie.</string>
+    <string name="buehne_ausblenden">Ukryj</string>
+    <string name="buehne_einblenden">Pokaż</string>
+    <string name="buehne_nach_links">W lewo</string>
+    <string name="buehne_nach_rechts">W prawo</string>
+</resources>

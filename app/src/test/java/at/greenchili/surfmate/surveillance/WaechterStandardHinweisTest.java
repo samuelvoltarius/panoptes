@@ -163,7 +163,7 @@ public class WaechterStandardHinweisTest {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject s = new JSONObject(lies("app/src/main/assets/server-i18n/" + l + ".json"));
             JSONObject n = s.getJSONObject("notifications");
             for (String key : new String[] {"waechter_standard_titel", "waechter_standard_text", "waechter_standard_display"}) {

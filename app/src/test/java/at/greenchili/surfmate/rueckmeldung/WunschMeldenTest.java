@@ -65,7 +65,7 @@ public class WunschMeldenTest {
         assertTrue(js.contains("/api/rueckmeldung/wunsch"));
         String de = lies("app/src/main/assets/web/i18n/de.json");
         assertTrue(new JSONObject(de).getJSONObject("shell").getString("page_fehler").equals("Problem oder Wunsch melden"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject r = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("rueckmeldung");
             for (String k : new String[]{"wunsch_frage", "wunsch_senden", "wunsch_danke", "wunsch_leer", "wunsch_zuviel",
                     "wunsch_kein_netz", "wunsch_fehler", "problem_titel"}) {

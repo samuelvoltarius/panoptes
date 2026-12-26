@@ -105,7 +105,7 @@ public class TachoNaviRendererTest {
         String ges = lies("app/src/main/assets/web/shared/tacho-gestalten.js");
         assertTrue(ges.contains("['n_naviinfo', 'Navi', { typ: 'naviinfo'"));
         assertTrue(ges.contains("['n_blitzer', 'Blitzer', { typ: 'blitzer'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             for (String k : new String[] {"n_naviinfo", "n_blitzer"})
                 assertTrue(l + " " + k, j.getJSONObject("tacho_gestalten").optString(k).length() > 1);

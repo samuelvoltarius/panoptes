@@ -112,7 +112,7 @@ class EinfachAbWerkTest {
     }
 
     @Test fun launcherTextSagtDieWahrheit() {
-        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")) {
             val j = JSONObject(datei("src/main/assets/web/i18n/$l.json"))
             val sys = j.getJSONObject("system")
             assertFalse(l, sys.getString("lnc_home_hint").contains("nie selbst") || sys.getString("lnc_home_hint").contains("never"))
@@ -124,13 +124,13 @@ class EinfachAbWerkTest {
     // ------------------------------------------------------------------ Texte in 5 Sprachen, ES5
 
     @Test fun texteIn5Sprachen() {
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = datei("src/main/res/$d/strings_einrichtung.xml")
             for (k in listOf("einr_st_freiwillig", "einr_empf_titel", "einr_empf_waechter", "einr_empf_handy",
                     "einr_empf_launcher", "einr_weitere_zeigen", "einr_weitere_verbergen"))
                 assertTrue("$d/$k", Regex("<string name=\"$k\">[^<]+</string>").containsMatchIn(x))
         }
-        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")) {
             val j = JSONObject(datei("src/main/assets/web/i18n/$l.json"))
             val e = j.getJSONObject("einr")
             for (k in listOf("einrichten_knopf", "nur_display", "weitere_zeigen", "weitere_verbergen"))
@@ -152,7 +152,7 @@ class EinfachAbWerkTest {
             assertTrue("Display $k", fertig.contains("t.web(\"einr.fahrpin.$k\")"))
             assertTrue("Web $k", web.contains("t('fahrpin.$k')"))
         }
-        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")) {
             val f = JSONObject(datei("src/main/assets/web/i18n/$l.json")).getJSONObject("einr").getJSONObject("fahrpin")
             for (k in listOf("titel", "text", "grenze")) assertTrue("$l/$k", f.optString(k).contains("PIN", ignoreCase = true))
             // keine falsche Sicherheit: Grenze und „kann Panoptes nicht prüfen“ stehen immer dabei

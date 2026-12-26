@@ -98,7 +98,7 @@ class LauncherSpracheTest {
         val hilfe = quelle("SprachHilfe.kt") + quelle("SprachKnopf.kt") + MainQuelle.text()
         val genutzt = Regex("R\\.string\\.(sh_[a-z_]+)").findAll(hilfe).map { it.groupValues[1] }.toSet()
         assertTrue(genutzt.size > 20)
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = File(basis(), "src/main/res/$d/strings_sprache.xml").readText()
             for (k in genutzt) assertTrue("$d: $k", x.contains("name=\"$k\""))
             for (b in befehle) {

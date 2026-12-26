@@ -72,7 +72,7 @@ public class Schnellstart2Test {
         assertTrue(w.contains("R.string.panoptes_fremd_app"));
         String l = quelle("src/main/res/layout/fragment_webview.xml");
         assertTrue(l.contains("@+id/startFremd"));
-        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
+        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu"}) {
             String s = quelle("src/main/res/" + d + "/strings.xml");
             assertTrue(d, s.contains("name=\"panoptes_fremd_app\"") && s.contains("%1$s"));
         }

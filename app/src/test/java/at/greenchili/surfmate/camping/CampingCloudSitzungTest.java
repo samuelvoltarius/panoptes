@@ -211,7 +211,7 @@ public class CampingCloudSitzungTest {
         String q = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/camping/Camping.java"));
         assertTrue(q.contains("einmalMelden(\"cloud_pausiert\", l);"));
         assertTrue(q.contains("new RouterHeizweg(tabelle.cloudTemperatur, this::cloudProtokoll, () -> daten.get())"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject d = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + l + ".json")));
             assertTrue(l, d.getJSONObject("notifications").getString("camping_cloud_pausiert").length() > 20);
         }

@@ -98,7 +98,7 @@ public final class SeatDebugApiHandler {
                 return true;
             }
         } else {
-            String group = q.getOrDefault("group", "seat").toLowerCase();
+            String group = q.getOrDefault("group", "seat").toLowerCase(java.util.Locale.ROOT);
             switch (group) {
                 case "keyfob": ids = BodyworkSeatProbe.keyfobIds(); break;
                 case "all":    ids = concat(BodyworkSeatProbe.seatIds(), BodyworkSeatProbe.keyfobIds()); break;
@@ -167,7 +167,7 @@ public final class SeatDebugApiHandler {
             for (String pair : java.net.URLDecoder.decode(full, "UTF-8").split(",")) {
                 int c = pair.indexOf(':');
                 if (c <= 0) continue;
-                try { ov.put(pair.substring(0, c).trim().toUpperCase(), Float.parseFloat(pair.substring(c + 1).trim())); }
+                try { ov.put(pair.substring(0, c).trim().toUpperCase(java.util.Locale.ROOT), Float.parseFloat(pair.substring(c + 1).trim())); }
                 catch (NumberFormatException e) { HttpResponse.sendJsonError(out, "Bad value in full: '" + pair + "'"); return true; }
             }
             for (float v : ov.values()) { if (v < 0 || v > 255) { HttpResponse.sendJsonError(out, "Value out of 0..255"); return true; } }

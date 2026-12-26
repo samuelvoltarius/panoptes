@@ -566,7 +566,7 @@ public final class GeocodingResolver {
                         addr.optString("county", ""),
                         addr.optString("state", ""));
                 country = addr.optString("country", "");
-                cc = addr.optString("country_code", "").toUpperCase();
+                cc = addr.optString("country_code", "").toUpperCase(java.util.Locale.ROOT);
             }
             if (displayName.isEmpty() && district.isEmpty() && city.isEmpty()) {
                 NominatimRateLimiter.recordSuccess();

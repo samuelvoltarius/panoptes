@@ -51,7 +51,7 @@ public class ReinigungAssetTest {
         String s = lies("local/display.html");
         assertTrue(s.contains("data-reinigung data-nur-display"));
         assertTrue(s.contains("../shared/reinigung.js"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject g = new JSONObject(lies("i18n/" + l + ".json")).getJSONObject("reinigung");
             for (String k : new String[] {"titel", "text", "beenden", "nur_p", "hilfe", "knopf"}) {
                 assertTrue(l + " " + k, g.optString(k).length() > 3);

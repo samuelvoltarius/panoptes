@@ -118,25 +118,29 @@
     var schemaTreffer = null;
 
     // Fixrunde E2E 0.1.43.2 (G2): Einstellungen außerhalb dieser Seite und ohne Schema-Feld, die Leute mit eigenen
-    // Wörtern suchen („Benachrichtigung“, „Waze“, „Pfeile“, „Overlay“). Suchwörter in allen 7 Sprachen (de, en, fr,
-    // it, nl, es, pt), weil die Suche sprachunabhängig über den Text geht; der Titel kommt aus der gewählten Sprache.
+    // Wörtern suchen („Benachrichtigung“, „Waze“, „Pfeile“, „Overlay“). Suchwörter in allen 10 Sprachen (de, en, fr,
+    // it, nl, es, pt, tr, pl, hu), weil die Suche sprachunabhängig über den Text geht; der Titel kommt aus der gewählten Sprache.
     var STICHWOERTER = [
         { ziel: 'road-sense.html', titel: 'road_sense.external_nav_guidance', fallback: 'Google-Maps-/Waze-Pfeile übernehmen',
           woerter: 'google maps waze pfeile pfeil abbiegepfeile benachrichtigung benachrichtigungen benachrichtigungszugriff '
             + 'mitteilungen navigation fremde navi notification notifications notification access arrows turn arrows '
             + 'fleches fleche notifications acces frecce freccia notifiche accesso notifiche pijlen pijl meldingen meldingtoegang '
-            + 'flechas flecha notificaciones avisos acceso setas seta notificacoes acesso' },
+            + 'flechas flecha notificaciones avisos acceso setas seta notificacoes acesso '
+            + 'oklar ok bildirimler bildirim erisimi strzalki strzalka powiadomienia dostep nyilak nyil ertesitesek hozzaferes' },
         { ziel: 'road-sense.html', titel: 'road_sense.oem_turn_guidance', fallback: 'Abbiegepfeile im Fahrerdisplay',
           woerter: 'pfeile pfeil abbiegepfeile fahrerdisplay kombi kombiinstrument tacho cluster arrows turn arrows '
             + 'driver display fleches combine frecce quadro strumenti pijlen instrumentenpaneel '
-            + 'flechas cuadro pantalla del conductor setas painel de instrumentos ecra do condutor' },
+            + 'flechas cuadro pantalla del conductor setas painel de instrumentos ecra do condutor '
+            + 'oklar gosterge paneli surucu ekrani strzalki zegary ekran kierowcy nyilak muszerfal soforkijelzo' },
         { ziel: 'meldungen.html', titel: 'shell.page_meldungen_start', fallback: 'Meldungen',
           woerter: 'benachrichtigung benachrichtigungen mitteilungen push meldungen notification notifications alerts '
-            + 'notifications alertes notifiche avvisi meldingen notificaciones avisos alertas notificacoes' },
+            + 'notifications alertes notifiche avvisi meldingen notificaciones avisos alertas notificacoes '
+            + 'bildirimler bildirim powiadomienia powiadomienie ertesitesek ertesites' },
         { ziel: 'system.html#einrichtung', titel: 'einr.schritt.ueberlagerung', fallback: 'Anzeige über anderen Apps',
           woerter: 'overlay ueberlagerung uber anderen apps einblenden schwebend draw over other apps display over apps '
             + 'superposition au dessus des applis sovrapposizione sopra altre app weergave over andere apps '
-            + 'superposicion sobre otras apps sobreposicao sobre outras apps' }
+            + 'superposicion sobre otras apps sobreposicao sobre outras apps '
+            + 'diger uygulamalarin uzerinde goster wyswietlanie nad innymi aplikacjami megjelenites mas alkalmazasok felett' }
     ];
 
     function stichListe() {
@@ -153,7 +157,7 @@
     function norm(s) {
         s = String(s || '').toLowerCase();
         try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
-        return s.replace(/ß/g, 'ss').replace(/\s+/g, ' ');
+        return s.replace(/ß/g, 'ss').replace(/ı/g, 'i').replace(/ł/g, 'l').replace(/\s+/g, ' ');
     }
 
     function sprache() {

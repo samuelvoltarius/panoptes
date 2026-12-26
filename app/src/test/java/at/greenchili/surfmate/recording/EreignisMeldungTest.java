@@ -122,7 +122,7 @@ public class EreignisMeldungTest {
     /** Texte in allen 5 Sprachen, mit Platzhalter. */
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject c = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + sp + ".json")));
             assertTrue(sp, c.getJSONObject("telegram").getJSONObject("ereignis").getString("gesichert").contains("{0}"));
             assertTrue(sp, c.getJSONObject("notifications").getString("ereignis_title").contains("{0}"));

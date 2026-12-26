@@ -355,9 +355,9 @@ public class ExternalStorageCleaner {
         
         File[] files = dir.listFiles(file -> {
             if (!file.isFile()) return false;
-            String name = file.getName().toLowerCase();
+            String name = file.getName().toLowerCase(java.util.Locale.ROOT);
             for (String ext : VIDEO_EXTENSIONS) {
-                if (name.endsWith(ext.toLowerCase())) return true;
+                if (name.endsWith(ext.toLowerCase(java.util.Locale.ROOT))) return true;
             }
             return false;
         });
@@ -697,9 +697,9 @@ public class ExternalStorageCleaner {
     }
     
     private boolean isVideoFile(File file) {
-        String name = file.getName().toLowerCase();
+        String name = file.getName().toLowerCase(java.util.Locale.ROOT);
         for (String ext : VIDEO_EXTENSIONS) {
-            if (name.endsWith(ext.toLowerCase())) return true;
+            if (name.endsWith(ext.toLowerCase(java.util.Locale.ROOT))) return true;
         }
         return false;
     }

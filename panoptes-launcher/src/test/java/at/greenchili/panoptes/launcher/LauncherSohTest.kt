@@ -45,7 +45,7 @@ class LauncherSohTest {
         assertTrue(main.contains("getString(R.string.akku_gesundheit_erklaerung)"))
         assertTrue("fehlt = nicht verfügbar", main.contains("?: getString(R.string.nicht_verfuegbar)"))
         assertTrue("Regel 50+: große Werte, kleine Bezeichnung", main.contains("val gesund = ui.zahl(\"\", 20f)"))
-        listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt").forEach { d ->
+        listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu").forEach { d ->
             val x = String(Files.readAllBytes(Paths.get("src/main/res/$d/strings.xml")), Charsets.UTF_8)
             listOf("akku_gesundheit_titel", "akku_gesundheit_werte", "akku_gesundheit_auto_zeile", "akku_gesundheit_schaetzung_zeile",
                 "akku_gesundheit_erklaerung", "akku_prozent", "nicht_verfuegbar").forEach { n ->

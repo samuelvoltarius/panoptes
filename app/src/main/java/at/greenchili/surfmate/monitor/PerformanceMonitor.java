@@ -818,7 +818,7 @@ public class PerformanceMonitor {
                 typeReader.close();
 
                 if (type != null) {
-                    String typeLower = type.toLowerCase().trim();
+                    String typeLower = type.toLowerCase(java.util.Locale.ROOT).trim();
                     for (String keyword : cpuThermalKeywords) {
                         if (typeLower.contains(keyword)) {
                             java.io.File tempFile = new java.io.File(
@@ -993,7 +993,7 @@ public class PerformanceMonitor {
                 typeReader.close();
 
                 if (type != null) {
-                    String typeLower = type.toLowerCase().trim();
+                    String typeLower = type.toLowerCase(java.util.Locale.ROOT).trim();
                     for (String keyword : gpuThermalKeywords) {
                         if (typeLower.contains(keyword)) {
                             java.io.File tempFile = new java.io.File(

@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 public class WarnungenVerdrahtungTest {
 
     private static final String J = "src/main/java/at/greenchili/surfmate/";
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     private static String lies(String rel) throws Exception {
         return new String(Files.readAllBytes(Paths.get(rel)), StandardCharsets.UTF_8);

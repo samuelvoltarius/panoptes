@@ -180,7 +180,7 @@ public class ProximityGuardConfig {
         
         public Builder triggerLevel(String triggerLevelStr) {
             try {
-                this.triggerLevel = TriggerLevel.valueOf(triggerLevelStr.toUpperCase());
+                this.triggerLevel = TriggerLevel.valueOf(triggerLevelStr.toUpperCase(java.util.Locale.ROOT));
             } catch (IllegalArgumentException e) {
                 logger.warn("Invalid trigger level: " + triggerLevelStr + ", using default RED");
                 this.triggerLevel = TriggerLevel.RED;

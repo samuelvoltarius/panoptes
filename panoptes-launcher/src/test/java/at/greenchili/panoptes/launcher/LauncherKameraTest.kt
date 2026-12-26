@@ -97,7 +97,7 @@ class LauncherKameraTest {
 
     @Test
     fun texteInFuenfSprachen() {
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val t = datei("src/main/res/$d/strings.xml").readText()
             assertTrue("$d aufn_qr_titel", t.contains("name=\"aufn_qr_titel\""))
             assertTrue("$d aufn_qr", t.contains("name=\"aufn_qr\""))
@@ -106,7 +106,7 @@ class LauncherKameraTest {
             "aufn_titel", "aufn_zeit_alle", "aufn_zeit_heute", "aufn_zeit_7", "aufn_zeit_30", "aufn_sort_neu", "aufn_sort_alt", "aufn_zaehler",
             "aufn_quelle_fahrt", "aufn_quelle_allein", "aufn_ausl_manuell", "aufn_ausl_auto", "aufn_da", "aufn_fehlt", "aufn_abspielen",
             "aufn_leer", "aufn_nicht_lesbar", "aufn_laedt")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val t = datei("src/main/res/$d/strings.xml").readText()
             for (k in schluessel) assertTrue("$d fehlt $k", t.contains("name=\"$k\""))
         }

@@ -208,7 +208,7 @@ public final class AdasBlindSpotProbe {
                     all.put(n, v);
                     // The names a blind-spot/lane-change/cross-traffic alert could plausibly
                     // hide behind, so the fix doesn't require eyeballing 100+ entries.
-                    String u = n.toUpperCase();
+                    String u = n.toUpperCase(java.util.Locale.ROOT);
                     if (u.contains("BLIND") || u.contains("BSD") || u.contains("LCA")
                             || u.contains("RCTA") || u.contains("DOW") || u.contains("RADAR")
                             || u.contains("WARN") || u.contains("ALARM")) {

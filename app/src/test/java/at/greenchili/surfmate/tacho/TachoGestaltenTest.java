@@ -256,7 +256,7 @@ public class TachoGestaltenTest {
         Matcher m = Pattern.compile("tacho_gestalten\\.([a-z_]+)").matcher(ed + html);
         while (m.find()) if (!keys.contains(m.group(1))) keys.add(m.group(1));
         assertTrue(keys.size() > 40);
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(TachoFaehigkeitTest.lies("app/src/main/assets/web/i18n/" + lang + ".json"));
             JSONObject tg = j.getJSONObject("tacho_gestalten");
             for (String k : keys) {

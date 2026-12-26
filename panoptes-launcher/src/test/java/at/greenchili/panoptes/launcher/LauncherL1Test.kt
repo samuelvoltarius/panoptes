@@ -70,7 +70,7 @@ class LauncherL1Test {
     fun statusTexteInFuenfSprachen() {
         val keys = listOf("widget_umgebung", "umgebung_aus", "umgebung_einschalten", "umgebung_ausschalten", "umgebung_startet",
             "umgebung_live", "umgebung_verzoegert", "umgebung_keine", "umgebung_leistung", "umgebung_warm", "umgebung_modell")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = lies("src/main/res/$d/strings.xml")
             for (k in keys) assertTrue("$d/$k", x.contains("name=\"$k\""))
             assertTrue("$d: Platzhalter", Regex("name=\"umgebung_verzoegert\">[^<]*%1\\\$s").containsMatchIn(x))

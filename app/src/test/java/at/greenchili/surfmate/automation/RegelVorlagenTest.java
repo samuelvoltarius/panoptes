@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 /** 0.1.43.51 Feste Regel-Vorlagen auf der Regel-Seite. */
 public class RegelVorlagenTest {
 
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"};
 
     private static String lies(String rel) throws Exception {
         return new String(Files.readAllBytes(Paths.get(rel)), StandardCharsets.UTF_8);

@@ -22,9 +22,9 @@ window.BYD = window.BYD || {};
  *   - One synchronous load before first paint avoids the flash-of-English.
  */
 BYD.i18n = (function () {
-    var SUPPORTED = ['en', 'de', 'fr', 'it', 'nl', 'es', 'pt'];
+    var SUPPORTED = ['en', 'de', 'fr', 'it', 'nl', 'es', 'pt', 'tr', 'pl', 'hu'];
     // Maschinell übersetzt, nur stichprobenweise gelesen: die Sprachauswahl schreibt es dazu (wie LocaleManager.MASCHINELL).
-    var MASCHINELL = { 'es': true, 'pt': true };
+    var MASCHINELL = { 'es': true, 'pt': true, 'tr': true, 'pl': true, 'hu': true };
     var DEFAULT_LANG = 'en';
     var STORAGE_KEY = 'surfmate_locale';
 
@@ -39,7 +39,10 @@ BYD.i18n = (function () {
         'it': 'Italiano',
         'nl': 'Nederlands',
         'es': 'Español',
-        'pt': 'Português'
+        'pt': 'Português',
+        'tr': 'Türkçe',
+        'pl': 'Polski',
+        'hu': 'Magyar'
     };
 
     // CLDR plural rules condensed to two-form (one/other) and language-specific quirks.
@@ -71,6 +74,11 @@ BYD.i18n = (function () {
                 if (mod10 === 1 && mod100 !== 11) return 'one';
                 if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'few';
                 return 'many';
+            case 'pl':
+                // Polnisch (CLDR): 1 = one, 2–4 (nicht 12–14) = few, übrige ganze Zahlen = many, Bruchzahlen = other
+                if (n !== i) return 'other';
+                if (n === 1) return 'one';
+                return i % 10 >= 2 && i % 10 <= 4 && (i % 100 < 12 || i % 100 > 14) ? 'few' : 'many';
             case 'ar':
                 // Arabic six-form plural per CLDR. If a catalog entry only
                 // carries one/other (the common case), plural()'s lookup falls
@@ -92,7 +100,7 @@ BYD.i18n = (function () {
                 if (n === 2) return 'two';
                 return 'other';
             default:
-                // en, es, de, it, nb, nl, pt (europäisch)
+                // en, es, de, it, nb, nl, hu, pt (europäisch)
                 return n === 1 ? 'one' : 'other';
         }
     }

@@ -33,7 +33,7 @@ public class I18nVollstaendigTest {
     public void gepflegteSprachenHabenAlleEnSchluessel() throws Exception {
         Set<String> en = new LinkedHashSet<>();
         schluessel(new JSONObject(lies("app/src/main/assets/web/i18n/en.json")), "", en);
-        for (String l : new String[] {"de", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             Set<String> s = new LinkedHashSet<>();
             schluessel(new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")), "", s);
             Set<String> fehlt = new LinkedHashSet<>(en);

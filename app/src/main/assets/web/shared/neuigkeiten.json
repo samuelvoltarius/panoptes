@@ -2724,6 +2724,45 @@
         "Nieuwe automodellen: BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 en Ti7, plus Denza Z9GT, D9, B5, B8 en Bao 3. Ook Shark en Seal 6 kun je nu kiezen. Voor de nieuwe modellen is er nog geen afbeelding.",
         "Accu’s tot 150 kWh kun je invoeren."
       ]
+    },
+    {
+      "version": "0.1.43.57",
+      "versionCode": 141,
+      "de": [
+        "Wohin ging der Strom? Die Statistik schätzt den Verlust beim Parken nach Wächter, Kamera, Fernzugriff, Klima und Auto. Geschätzte Werte tragen „ca.“.",
+        "Am Auto still: Jedes Handy kann Hinweise leise bekommen, solange du beim Auto bist. Alarme kommen immer. Ab Werk aus.",
+        "Akku warm zur Abfahrt: heizt einen kalten Fahrakku vor der geplanten Abfahrt über die BYD-Cloud, wenn dein Auto das kann. Ab Werk aus.",
+        "Neue Sprachen: Türkisch, Polnisch und Ungarisch, maschinell übersetzt. Abbiegehinweise bleiben dort Englisch.",
+        "Ein Stoß am geparkten Auto steht jetzt beim Wächter-Video, damit du danach suchen kannst."
+      ],
+      "en": [
+        "Where did the energy go? Statistics estimate the loss while parked by guard, camera, remote access, climate and car. Estimates are marked “approx.”.",
+        "Silent at the car: each phone can receive notices silently while you are at the car. Alarms always come through. Off by default.",
+        "Battery warm when you leave: heats a cold drive battery before the planned departure via the BYD cloud, if your car supports it. Off by default.",
+        "New languages: Turkish, Polish and Hungarian, machine-translated. Turn instructions stay in English there.",
+        "A bump to the parked car is now noted with the guard video, so you can search for it."
+      ],
+      "fr": [
+        "Où est passée l’énergie ? Les statistiques estiment la perte à l’arrêt : Gardien, caméra, accès à distance, climatisation et voiture. Les estimations portent la mention « env. ».",
+        "Silencieux près de la voiture : chaque téléphone peut recevoir les avis sans son quand vous êtes près de la voiture. Les alarmes passent toujours. Désactivé par défaut.",
+        "Batterie chaude au départ : chauffe une batterie froide avant le départ prévu via le cloud BYD, si votre voiture le permet. Désactivé par défaut.",
+        "Nouvelles langues : turc, polonais et hongrois, traduits automatiquement. Les instructions de navigation y restent en anglais.",
+        "Un choc sur la voiture garée est maintenant noté avec la vidéo du Gardien, pour pouvoir le rechercher."
+      ],
+      "it": [
+        "Dov’è finita l’energia? Le statistiche stimano la perdita in sosta: Guardiano, telecamera, accesso remoto, clima e auto. Le stime sono indicate con «circa».",
+        "Silenzioso in auto: ogni telefono può ricevere gli avvisi senza suono quando sei vicino all’auto. Gli allarmi arrivano sempre. Disattivato di fabbrica.",
+        "Batteria calda alla partenza: riscalda la batteria fredda prima della partenza prevista tramite il cloud BYD, se la tua auto lo consente. Disattivato di fabbrica.",
+        "Nuove lingue: turco, polacco e ungherese, tradotte automaticamente. Le indicazioni di svolta restano in inglese.",
+        "Un urto all’auto parcheggiata viene ora annotato accanto al video del Guardiano, così puoi cercarlo."
+      ],
+      "nl": [
+        "Waar ging de stroom heen? De statistiek schat het verlies tijdens parkeren: Bewaker, camera, toegang op afstand, klimaat en auto. Schattingen hebben ‘ca.’.",
+        "Stil bij de auto: elke telefoon kan meldingen zonder geluid krijgen zolang je bij de auto bent. Alarmen komen altijd door. Standaard uit.",
+        "Accu warm bij vertrek: verwarmt een koude aandrijfaccu vóór het geplande vertrek via de BYD-cloud, als je auto dat kan. Standaard uit.",
+        "Nieuwe talen: Turks, Pools en Hongaars, automatisch vertaald. Afslagaanwijzingen blijven daar Engels.",
+        "Een stoot tegen de geparkeerde auto staat nu bij de video van de Bewaker, zodat je erop kunt zoeken."
+      ]
     }
   ]
 }

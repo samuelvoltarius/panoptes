@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="daemon_name_wireguard">WireGuard-alagút</string>
+    <string name="daemon_config_no_wireguard">A WireGuard nincs beállítva</string>
+    <string name="daemon_status_wireguard_connected">Csatlakozva · %1$s</string>
+    <string name="daemon_status_wireguard_connecting">Csatlakozás ide: %1$s...</string>
+    <string name="daemon_status_wireguard_error">Hiba: %1$s</string>
+</resources>

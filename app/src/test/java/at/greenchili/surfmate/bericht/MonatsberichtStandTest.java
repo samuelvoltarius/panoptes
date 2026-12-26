@@ -156,7 +156,7 @@ public class MonatsberichtStandTest {
                 StandardCharsets.UTF_8);
         assertTrue(web.contains("report.per_day"));
         assertTrue(web.contains("report.standby_guard_on"));
-        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject r = new JSONObject(new String(Files.readAllBytes(Paths.get(
                     "src/main/assets/web/i18n/" + lang + ".json")), StandardCharsets.UTF_8)).getJSONObject("report");
             for (String k : new String[]{"per_day", "standby_guard_on", "standby_guard_off", "recordings_stored"}) {

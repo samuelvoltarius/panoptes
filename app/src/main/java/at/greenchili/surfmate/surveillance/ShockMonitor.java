@@ -100,7 +100,7 @@ public final class ShockMonitor {
                 stufe = e;
                 aktiv = true;
                 letzterStartBefehl = 0L;
-                logger.info("Erschütterungserkennung an (" + e.name().toLowerCase() + ", "
+                logger.info("Erschütterungserkennung an (" + e.name().toLowerCase(java.util.Locale.ROOT) + ", "
                         + e.schwelleMs2 + " m/s²)");
             } else if (!soll && aktiv) {
                 aktiv = false;
@@ -216,6 +216,6 @@ public final class ShockMonitor {
     public static void putStatus(java.util.Map<String, Object> status) {
         ShockMonitor m = instance;
         status.put("shockActive", m != null && m.aktiv);
-        if (m != null && m.stufe != null && m.aktiv) status.put("shockSensitivity", m.stufe.name().toLowerCase());
+        if (m != null && m.stufe != null && m.aktiv) status.put("shockSensitivity", m.stufe.name().toLowerCase(java.util.Locale.ROOT));
     }
 }

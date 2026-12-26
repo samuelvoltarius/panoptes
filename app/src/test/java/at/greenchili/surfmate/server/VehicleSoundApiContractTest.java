@@ -75,7 +75,7 @@ public class VehicleSoundApiContractTest {
 
     @Test
     public void allWebLanguagesContainSoundSafetyErrors() throws Exception {
-        for (String language : new String[] { "de", "en", "fr", "it", "nl", "es", "pt" }) {
+        for (String language : new String[] { "de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu" }) {
             JSONObject vehicle = new JSONObject(WebHandyGuardTest.quelle(
                     "assets/web/i18n/" + language + ".json")).getJSONObject("vehicle");
             assertFalse(language, vehicle.getString("avas_park_required").trim().isEmpty());

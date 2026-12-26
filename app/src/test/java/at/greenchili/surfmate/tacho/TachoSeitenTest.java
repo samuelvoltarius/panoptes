@@ -225,7 +225,7 @@ public class TachoSeitenTest {
                 "tacho_seite_umgebung", "tacho_seite_steigung", "tacho_seite_navi"};
         String js = lies(ZW);
         for (String k : bild) assertTrue("Renderer nutzt " + k, js.contains("'" + k + "'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             for (String k : bild) assertTrue(l + ": " + k, j.getJSONObject("tacho_bild").optString(k, "").length() > 1);
             for (String k : ui) assertTrue(l + ": " + k, j.getJSONObject("p2_cluster").optString(k, "").length() > 1);

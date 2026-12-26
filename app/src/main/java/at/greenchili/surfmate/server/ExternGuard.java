@@ -147,6 +147,7 @@ public final class ExternGuard {
             "/api/handy/v1/gewohnheit",   // 0.1.23 Gewohnheiten: Karte lesen/beantworten
             "/api/handy/v1/push",
             "/api/handy/v1/push/aus",
+            "/api/handy/v1/meldeabstand",   // 0.1.43.57: nur die eigene Kopplung
             "/api/handy/v1/bruecke",   // 0.1.20 Panoptes-Brücke: Handy-Schlüssel + Zugang (BRUECKE_VERTRAG §2.4)
             "/api/handy/v1/bruecke/aus",
             "/api/handy/v1/websitzung",   // 0.1.20 Weboberfläche in der Handy-App (HANDY_WEB_SITZUNG_VERTRAG)
@@ -174,6 +175,7 @@ public final class ExternGuard {
     static final Set<String> HANDY_LESEN = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "/api/handy/v1/update",
             "/api/handy/v1/agent/werkzeuge",   // 06.12.2026 agent/1: Werkzeuge dieser Kopplung (nach Rechten gefiltert)
+            "/api/handy/v1/meldeabstand",   // 0.1.43.57: eigene Wahl „am Auto still“
             "/api/handy/v1/p3",   // P3 06.12.2026: SIM-Daten, Innenklang-Stand, Fähigkeiten (VERTRAG_P3, nur lesen)
             "/api/handy/v1/clips",
             "/api/handy/v1/waechter/radar",   // P4 Wächter-Radar: Recht „standbild“/„kamera“ prüft der Handler

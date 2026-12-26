@@ -246,7 +246,7 @@ public final class GenAiAutomation {
     }
 
     private static boolean isForbiddenType(String raw) {
-        String type = raw == null ? "" : raw.trim().toLowerCase();
+        String type = raw == null ? "" : raw.trim().toLowerCase(java.util.Locale.ROOT);
         return type.contains("shell") || "actiongroup".equals(type);
     }
 

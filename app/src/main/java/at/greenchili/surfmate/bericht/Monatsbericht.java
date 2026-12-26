@@ -148,6 +148,8 @@ public final class Monatsbericht {
             o.put("stunden", g.opt("stunden"));
             o.put("waechterAn", teilGruppe(gr.optJSONObject(at.greenchili.surfmate.monitor.Standverlust.AN)));
             o.put("waechterAus", teilGruppe(gr.optJSONObject(at.greenchili.surfmate.monitor.Standverlust.AUS)));
+            // 0.1.43.57: geschätzte Anteile, Summe = gemessener Verlust der aufgezeichneten Parkzeiten
+            if (berechnet.optJSONObject("verursacher") != null) o.put("verursacher", berechnet.opt("verursacher"));
         } catch (Exception ignored) { }
         return o;
     }

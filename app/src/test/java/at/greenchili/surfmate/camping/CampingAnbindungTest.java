@@ -68,7 +68,7 @@ public class CampingAnbindungTest {
         assertTrue("Chromium 74: kein optional chaining", !h.contains("?.") && !h.contains("??"));
         String shell = Quelltext.lies(Paths.get("src/main/assets/web/shared/app-shell.js"));
         assertTrue(shell.contains("{ href: 'camping.html'"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject d = new JSONObject(new String(Files.readAllBytes(
                     Paths.get("src/main/assets/web/i18n/" + l + ".json")), StandardCharsets.UTF_8));
             assertTrue(l, d.getJSONObject("shell").has("page_camping"));

@@ -458,7 +458,7 @@ public class UpdateHinweisTest {
         assertEquals("Panoptes installiert das Update etwa 10 Minuten, nachdem du das Auto abgestellt hast. "
                 + "Der Wächter ist dabei ein paar Minuten aus.", h.getString("vorgemerkt"));
         assertEquals("Zurücknehmen", h.getString("zuruecknehmen"));
-        for (String l : new String[]{"en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("update_hinweis");
             assertTrue(l, j.getString("vorgemerkt").contains("10"));
             assertTrue(l, j.getString("zuruecknehmen").length() > 2);
@@ -593,7 +593,7 @@ public class UpdateHinweisTest {
 
     @Test
     public void textePlusSchalterInAllenFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json"));
             JSONObject h = j.getJSONObject("update_hinweis");
             for (String k : new String[]{"titel", "frage", "installieren", "spaeter", "was_neu", "schliessen", "fehler",
@@ -772,7 +772,7 @@ public class UpdateHinweisTest {
     @Test
     public void klartextVorDemTipp() throws Exception {
         assertTrue(UpdateHinweis.frage().contains(UpdateHinweis.textNeustart()));
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("src/main/assets/server-i18n/" + sp + ".json"));
             assertTrue(sp, j.getJSONObject("update_hinweis").getString("neustart").length() > 20);
             assertTrue(sp, j.getJSONObject("update_fern").getString("waechter_aktiv").length() > 20);
@@ -854,7 +854,7 @@ public class UpdateHinweisTest {
         assertTrue("Sprache ohne Notizen: Englisch",
                 UpdateHinweis.wasNeu(fix, "0.1.38.4", "fr").contains("Update works with the car on"));
         // Texte in allen Sprachen, drei verschiedene
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject u = new JSONObject(lies("src/main/assets/server-i18n/" + sp + ".json")).getJSONObject("update_art");
             assertEquals(sp, 3, new java.util.HashSet<>(java.util.Arrays.asList(
                     u.getString("fix"), u.getString("funktion"), u.getString("beides"))).size());
@@ -1063,7 +1063,7 @@ public class UpdateHinweisTest {
         for (Feld.Option o : f.optionen) werte.add(o.wert);
         assertEquals(java.util.Arrays.asList("melden", "korrekturen", "automatisch"), werte);
         assertEquals("Bestand ohne Wert = Nur melden", "melden", f.standard);
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject m = new JSONObject(lies("src/main/assets/server-i18n/" + sp + ".json"))
                     .getJSONObject("settings").getJSONObject("update").getJSONObject("modus");
             assertTrue(sp, m.has("melden") && m.has("korrekturen") && m.has("automatisch"));

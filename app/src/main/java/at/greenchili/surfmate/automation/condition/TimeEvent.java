@@ -99,7 +99,7 @@ public class TimeEvent {
     private static void publishNow() {
         LocalDateTime now = LocalDateTime.now();
         Automations.update(BydEvent.TIME, now.get(ChronoField.MINUTE_OF_DAY));
-        Automations.update(BydEvent.DAY, now.getDayOfWeek().name().toLowerCase());
+        Automations.update(BydEvent.DAY, now.getDayOfWeek().name().toLowerCase(java.util.Locale.ROOT));
         Automations.update(BydEvent.DAY_OF_MONTH, now.getDayOfMonth());
         Automations.update(BydEvent.MONTH, String.valueOf(now.getMonthValue()));
         publishSunPhase(now);

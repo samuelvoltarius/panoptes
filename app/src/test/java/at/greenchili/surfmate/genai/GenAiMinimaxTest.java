@@ -91,7 +91,7 @@ public class GenAiMinimaxTest {
     public void vorschlaegeUndFehlerInAllenFuenfSprachen() throws Exception {
         String[] keys = {"minimax_hinweis", "prompt_more_battery", "prompt_latest_trip", "prompt_find_automation",
                 "err_empty_provider_response", "err_provider_error", "err_provider_output_limit"};
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject g = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("genai");
             for (String k : keys) assertFalse(l + " " + k, g.optString(k, "").isEmpty());
         }

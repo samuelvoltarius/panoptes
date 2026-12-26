@@ -108,7 +108,7 @@ public class TelegramPinSeiteTest {
 
     @Test
     public void textePinUngueltigUndKonfliktInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject tgp = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("tgp");
             assertFalse(l, tgp.optString("pin_invalid", "").isEmpty());
             assertFalse(l, tgp.optString("poll_conflict", "").isEmpty());
@@ -121,7 +121,9 @@ public class TelegramPinSeiteTest {
         String[][] weg = {{"de", "Regeln → Meldungen → Telegram-Meldungen"}, {"en", "Rules → Alerts → Telegram alerts"},
                 {"fr", "Règles → Alertes → Alertes Telegram"}, {"it", "Regole → Avvisi → Avvisi Telegram"},
                 {"nl", "Regels → Meldingen → Telegram-meldingen"},
-                {"es", "Reglas → Avisos → Avisos de Telegram"}, {"pt", "Regras → Avisos → Avisos do Telegram"}};
+                {"es", "Reglas → Avisos → Avisos de Telegram"}, {"pt", "Regras → Avisos → Avisos do Telegram"},
+                {"tr", "Kurallar → Bildirimler → Telegram bildirimleri"}, {"pl", "Reguły → Powiadomienia → Powiadomienia Telegram"},
+                {"hu", "Szabályok → Értesítések → Telegram-értesítések"}};
         for (String[] w : weg) {
             String roh = lies("src/main/assets/server-i18n/" + w[0] + ".json");
             JSONObject pair = new JSONObject(roh).getJSONObject("telegram").getJSONObject("pair");

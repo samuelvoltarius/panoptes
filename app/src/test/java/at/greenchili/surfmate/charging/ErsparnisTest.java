@@ -198,7 +198,7 @@ public class ErsparnisTest {
         assertTrue(js.contains("E('schaetzung')"));
         assertTrue("Fahrt-Zeile", js.contains("E('schaetzung_kurz')"));
         assertTrue(js.contains("ersparnisSchaetzung"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject g = new JSONObject(new String(java.nio.file.Files.readAllBytes(
                     new java.io.File(web, "i18n/" + l + ".json").toPath()), java.nio.charset.StandardCharsets.UTF_8))
                     .getJSONObject("ersparnis");

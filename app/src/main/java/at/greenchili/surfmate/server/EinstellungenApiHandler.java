@@ -148,6 +148,11 @@ public final class EinstellungenApiHandler {
             HttpResponse.sendJson(out, res.toString());
             return true;
         }
+        // 0.1.43.57 Meldeabstand je Handy: nur direkt am Autobildschirm
+        if (pathOnly.equals(MeldeabstandApiHandler.AUTO)) {
+            MeldeabstandApiHandler.auto(method, body, out);
+            return true;
+        }
         // Kopplung per Anfrage: offene Anfragen + Erlauben/Ablehnen, nur Login/lokal (nie Kopplungs-JWT).
         if (pathOnly.equals("/api/kopplung/anfragen") && method.equals("GET")) {
             if (AuthMiddleware.isExternRequest()) return verboten(out);

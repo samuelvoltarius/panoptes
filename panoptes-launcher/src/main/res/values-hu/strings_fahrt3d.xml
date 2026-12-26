@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_fahrt3d">3D út</string>
+    <string name="vorlage_fahrt3d">3D út</string>
+    <string name="vorlage_fahrt3d_text">Kitölti az egész képernyőt: menet közben 3D út, térkép és az autód, parkolva az autó navigációval, zenével és az utolsó úttal. A Panoptes útvonalait mutatja, a CarPlayét nem.</string>
+    <string name="fahrt3d_platzhalter">A 3D út az egész oldalt kitölti. A megtekintéshez fejezd be a szerkesztést.</string>
+    <string name="fahrt3d_eigene_seite">A 3D útnak saját oldal kell.</string>
+    <string name="fahrt3d_auto">3D út: váltson magától vezetés és parkolás között</string>
+    <string name="fahrt3d_zu_parken">Parkolási nézet</string>
+    <string name="fahrt3d_zu_fahren">Vezetési nézet</string>
+    <string name="fahrt3d_position">Helyzet keresése</string>
+    <string name="fahrt3d_ohne_route">Nincs Panoptes-útvonal</string>
+    <string name="fahrt3d_carplay_hinweis">A CarPlay útvonalai csak ott látszanak.</string>
+    <string name="fahrt3d_carplay">CarPlay megnyitása</string>
+    <string name="fahrt3d_androidauto">Android Auto megnyitása</string>
+    <string name="fahrt3d_navi">Navigáció megnyitása</string>
+    <string name="fahrt3d_abseits">Letértél az útról</string>
+    <string name="fahrt3d_abseits_text">Koppints: megnyílik a térkép, újratervez</string>
+    <string name="fahrt3d_angekommen">Cél elérve</string>
+    <string name="fahrt3d_ankunft">Érkezés</string>
+    <string name="fahrt3d_min">%1$s perc</string>
+    <string name="fahrt3d_std">%1$s ó %2$s perc</string>
+    <string name="fahrt3d_karte_keine">Nincs választott térkép (Panoptes, Rendszer)</string>
+    <string name="fahrt3d_karte_fehler">A térkép nem elérhető</string>
+    <string name="fahrt3d_karte_laedt">Térkép betöltése …</string>
+    <string name="fahrt3d_einfach">Egyszerű nézet 3D nélkül</string>
+    <string name="fahrt3d_akku">%1$s%% akku</string>
+    <string name="fahrt3d_ladung">Tölt</string>
+    <string name="fahrt3d_letzte">Utolsó út</string>
+    <string name="fahrt3d_keine_fahrt">Még nincs út</string>
+    <string name="fahrt3d_verbrauch">%1$s kWh/100 km</string>
+    <string name="fahrt3d_keine_musik">Most nem szól zene</string>
+    <string name="fahrt3d_naeher">Térkép közelebb</string>
+    <string name="fahrt3d_weiter">Térkép távolabb</string>
+    <string name="fahrt3d_seiten">További oldalak</string>
+    <string name="fahrt3d_kmh">km/h</string>
+    <string name="fahrt3d_in">%1$s múlva: %2$s</string>
+</resources>

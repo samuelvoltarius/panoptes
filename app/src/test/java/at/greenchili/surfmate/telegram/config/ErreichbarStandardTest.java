@@ -76,7 +76,7 @@ public class ErreichbarStandardTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject e = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram")
                     .getJSONObject("erreichbar");
             assertTrue(l, e.getString("standard_an").contains("/erreichbar aus"));

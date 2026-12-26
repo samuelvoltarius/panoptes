@@ -85,7 +85,7 @@ public class PwaInstallAssetTest {
         assertTrue(icons.toString().contains("512x512"));
         assertTrue(icons.toString().contains("maskable"));
 
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject home = new JSONObject(read(locate(
                     "app/src/main/assets/web/i18n/" + lang + ".json")))
                     .getJSONObject("home");

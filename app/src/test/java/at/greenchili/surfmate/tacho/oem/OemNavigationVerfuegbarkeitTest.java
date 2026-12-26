@@ -72,7 +72,7 @@ public class OemNavigationVerfuegbarkeitTest {
 
         String html = read("app/src/main/assets/web/local/road-sense.html");
         assertTrue(html.contains("id=\"rsOemTurnGesperrt\" style=\"display:none\" data-i18n=\"road_sense.oem_turn_guidance_gesperrt\""));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject rs = new JSONObject(read("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("road_sense");
             String t = rs.getString("oem_turn_guidance_gesperrt");
             assertTrue(l, t.length() > 10);

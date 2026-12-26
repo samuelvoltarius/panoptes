@@ -3,6 +3,8 @@
  *  1. Verbrauch gegen Außentemperatur (GET /api/trips/verbrauch-temperatur): ein Punkt je 5 °C, gewichtet nach Strecke.
  *     Fahrten ohne bekannte Außentemperatur zählen nicht mit und werden nur genannt.
  *  2. Verlust im Stand (GET /api/trips/standverlust): % und kWh je Tag, Wächter scharf/aus getrennt, wenn belegt.
+ *     0.1.43.57: dazu „Wohin ging der Strom?“ (verursacher, je Parkzeit aufteilung). Gemessen sind nur Gesamtverlust und
+ *     Zeiten; jeder Anteil ist geschätzt und steht mit „ca.“ da.
  *  3. 0.1.43.20 Verbrauch laut BYD (GET /api/trips/byd-verbrauch): BYDs Fahrtenbuch, still aus ohne Datei.
  *  4. 0.1.43.25 Woche im Vergleich (GET /api/trips/byd-woche): BYD-Wochenkurve gegen den Modellschnitt.
  * Nur Lesen, keine Orte. Lädt erst, wenn eine Karte sichtbar wird.
@@ -97,6 +99,74 @@
         ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:6px;', hinweis));
     }
 
+    var ARTEN = { waechter: 'Wächter mit Kamera', kamera: 'Kamera ohne Wächter', wach: 'Fernzugriff und Funk',
+        klima: 'Klima und Camping', auto: 'Auto selbst', unbekannt: 'Nicht zuzuordnen' };
+    function verursacherName(art) { return t('trip.statistik.v_' + art, ARTEN[art]); }
+    function verursacherWert(p) {
+        if (p.kwh == null) return t('trip.statistik.v_offen', 'noch offen');
+        return p.geschaetzt === false ? zahl(p.kwh, 2) + ' kWh' : t('trip.statistik.v_ca', 'ca. {kwh} kWh', { kwh: zahl(p.kwh, 2) });
+    }
+
+    /** Posten einer Aufteilung: Name, Stunden, Anteil am gemessenen Verlust. */
+    function verursacher(teil) {
+        var box = el('div', 'display:grid;gap:10px;width:100%;margin-top:8px;');
+        (teil.posten || []).forEach(function (p) {
+            if (!ARTEN[p.art]) return;
+            var zeile = el('div', '');
+            var kopf = el('div', 'display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:14px;');
+            var name = el('span', '', verursacherName(p.art));
+            if (p.art !== 'auto' && p.stunden > 0) {
+                name.appendChild(el('span', 'color:var(--text-muted);', ' · ' + t('trip.statistik.v_stunden', '{h} h', { h: zahl(p.stunden, 1) })));
+            }
+            kopf.appendChild(name);
+            kopf.appendChild(el('span', 'text-align:right;white-space:nowrap;' + (p.kwh == null ? 'color:var(--text-muted);' : ''), verursacherWert(p)));
+            zeile.appendChild(kopf);
+            if (p.kwh != null && teil.gesamtKwh > 0) {
+                var bahn = el('div', 'height:6px;border-radius:3px;background:var(--border-subtle);margin-top:4px;overflow:hidden;');
+                var balken = el('div', 'height:100%;border-radius:3px;background:' + (p.art === 'unbekannt' ? 'var(--text-muted)' : 'var(--brand-primary)') + ';');
+                balken.style.width = Math.max(0, Math.min(100, p.kwh / teil.gesamtKwh * 100)).toFixed(1) + '%';
+                bahn.appendChild(balken);
+                zeile.appendChild(bahn);
+            }
+            box.appendChild(zeile);
+        });
+        return box;
+    }
+
+    function zeitpunkt(ms) {
+        try {
+            return new Date(ms).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de',
+                { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        } catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); }
+    }
+
+    function wohin(ziel, d, h) {
+        ziel.appendChild(el('div', 'font-weight:700;font-size:15px;margin-top:18px;', t('trip.statistik.v_titel', 'Wohin ging der Strom?')));
+        var v = d.verursacher;
+        if (!v || !v.posten || !v.posten.length) {
+            ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:6px;', t('trip.statistik.v_leer',
+                'Panoptes merkt sich ab jetzt, was im Stand läuft. Die Aufteilung erscheint nach der nächsten Parkzeit ab {h} Stunden.', { h: h })));
+            return;
+        }
+        ziel.appendChild(el('div', 'color:var(--text-secondary);font-size:14px;margin-top:4px;', t('trip.statistik.v_gemessen',
+            'Gemessen: {kwh} kWh in {n} Parkzeiten', { kwh: zahl(v.gesamtKwh, 2), n: v.parkzeiten })));
+        ziel.appendChild(verursacher(v));
+        ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:10px;', t('trip.statistik.v_hinweis',
+            'Gemessen sind nur der gesamte Verlust und die Zeiten. Die Anteile schätzt Panoptes aus deinen eigenen Parkzeiten. Dafür braucht es längere Zeiten mit und ohne Wächter.')));
+        var halte = (d.parkzeiten || []).filter(function (p) { return p.aufteilung; }).slice(0, 10);
+        if (!halte.length) return;
+        ziel.appendChild(el('div', 'font-weight:700;font-size:15px;margin-top:14px;', t('trip.statistik.v_halte', 'Letzte Parkzeiten')));
+        halte.forEach(function (p) {
+            var halt = el('details', 'border-bottom:1px solid var(--border-subtle);padding-bottom:6px;');
+            var kopf = el('summary', 'min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:14px;cursor:pointer;');
+            kopf.appendChild(el('span', '', zeitpunkt(p.von) + ' – ' + zeitpunkt(p.bis)));
+            kopf.appendChild(el('span', 'text-align:right;white-space:nowrap;font-weight:700;', zahl(p.aufteilung.gesamtKwh, 2) + ' kWh ▾'));
+            halt.appendChild(kopf);
+            halt.appendChild(verursacher(p.aufteilung));
+            ziel.appendChild(halt);
+        });
+    }
+
     function stand(ziel, d) {
         ziel.innerHTML = '';
         var h = d && d.minStunden != null ? d.minStunden : 3;
@@ -126,6 +196,7 @@
         ziel.appendChild(tab);
         ziel.appendChild(el('div', 'color:var(--text-muted);font-size:14px;margin-top:8px;',
             t('trip.statistik.stand_hinweis', 'Aus „Zündung aus“ und „Zündung an“, ohne Ladezeiten, nur Parkzeiten ab {h} Stunden.', { h: h })));
+        wohin(ziel, d, h);
     }
 
     // 0.1.43.20 „Verbrauch laut BYD“ (GET /api/trips/byd-verbrauch): BYDs eigenes Fahrtenbuch, nur gelesen.

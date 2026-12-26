@@ -206,7 +206,7 @@ public class HaengerFehlerberichtTest {
 
     @Test
     public void neueTexteInFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject s = new JSONObject(lies("assets/server-i18n/" + l + ".json")).getJSONObject("telegram");
             assertTrue(l, s.getJSONObject("help").getString("fehler").startsWith("/fehler"));
             JSONObject f = s.getJSONObject("fehler");

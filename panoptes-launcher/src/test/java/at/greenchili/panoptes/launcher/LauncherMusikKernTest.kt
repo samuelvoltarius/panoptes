@@ -104,7 +104,7 @@ class LauncherMusikKernTest {
 
     @Test
     fun texteInFuenfSprachen() {
-        for (ordner in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (ordner in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = File(basis(), "src/main/res/$ordner/strings.xml").readText()
             for (n in listOf("medien_kern_fehlt", "medien_zugriff_byd")) {
                 val t = Regex("name=\"$n\">([^<]*)<").find(x)?.groupValues?.get(1)

@@ -51,7 +51,7 @@ public class IntValue extends BaseValue<Integer> {
         if (getValue() == null || other == null || comparator == null) return null;
 
         int compare = getValue().compareTo(other);
-        switch (comparator.toLowerCase()) {
+        switch (comparator.toLowerCase(java.util.Locale.ROOT)) {
             case "eq":
                 return compare == 0;
             case "neq":

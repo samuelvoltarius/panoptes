@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="p1_widget_steigung">Lejtés</string>
+    <string name="p1_steigung_bergauf">Emelkedő</string>
+    <string name="p1_steigung_bergab">Lejtő</string>
+    <string name="p1_steigung_eben">Sík</string>
+    <string name="p1_steigung_kein_wert">Most nincs érték (az érzékelő csak akkor olvas, ha ez a csempe látszik)</string>
+    <string name="p1_wohin_titel">Hová?</string>
+    <string name="p1_wohin_zuhause">Otthon</string>
+    <string name="p1_wohin_arbeit">Munkahely</string>
+    <string name="p1_widget_studio">Stúdió</string>
+    <string name="p1_gruss_morgen">Jó reggelt</string>
+    <string name="p1_gruss_tag">Szia</string>
+    <string name="p1_gruss_abend">Jó estét</string>
+    <string name="p1_gruss_nacht">Jó éjszakát</string>
+    <string name="p1_zustand_laedt">Tölt</string>
+    <string name="p1_zustand_versperrt">Lezárva</string>
+    <string name="p1_zustand_offen">Feloldva</string>
+    <string name="p1_zeichen_tueren">Ajtók</string>
+    <string name="p1_zeichen_kofferraum">Csomagtartó</string>
+    <string name="p1_zeichen_schloss">Zár</string>
+    <string name="p1_zeichen_fenster">Ablakok</string>
+    <string name="p1_vorlage_studio">Stúdió</string>
+    <string name="p1_vorlage_studio_text">Világos stúdiójelenet, értékek közvetlenül a kerekeknél, tejüveg kártyák és „Hová?”.</string>
+    <string name="p1_groesse_genau">Pontos méret …</string>
+    <string name="p1_zustand_parken">Parkolás</string>
+    <string name="p1_zustand_fahren">Vezetés</string>
+    <string name="p1_zustand_laden">Töltés</string>
+    <string name="p1_zustand_bearbeiten">Ennek a kezdőlapját szerkeszted: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Törlöd a(z) „%1$s” saját elrendezését? Akkor ott újra a Parkolás kezdőlapja érvényes.</string>
+    <string name="p1_zustand_auto">Kezdőlap állapot szerint (parkolás/vezetés/töltés) automatikusan</string>
+    <string name="p1_split_titel">Harmadik terület osztott képernyőn</string>
+    <string name="p1_split_hinweis">Az Android csak két appnak engedi a képernyő megosztását. A Launcher fele ekkor az állapotoszlopot és ezt a csempét mutatja harmadik területként.</string>
+</resources>

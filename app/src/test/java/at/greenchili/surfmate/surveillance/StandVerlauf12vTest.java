@@ -129,7 +129,7 @@ public class StandVerlauf12vTest {
 
     @Test
     public void telegramTextInFuenfSprachenUndVerdrahtet() throws Exception {
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String roh = at.greenchili.surfmate.launcher.Daemon014321Test.read("app/src/main/assets/server-i18n/" + sp + ".json");
             String t = new JSONObject(roh).getJSONObject("telegram").getJSONObject("alerts").getString("battery12v_dauer");
             assertTrue(sp, t.contains("{0}"));

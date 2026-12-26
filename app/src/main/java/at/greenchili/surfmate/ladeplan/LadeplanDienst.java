@@ -116,7 +116,9 @@ public final class LadeplanDienst {
                 .put("ladepunkt", JSONObject.NULL)
                 .put("freigabe", new JSONObject().put("an", false).put("zeit", JSONObject.NULL).put("ladepunkt", JSONObject.NULL))
                 // 0.1.28 (P6): „zur Abfahrt warm“ – Standard aus, eigener Takt in AbfahrtKlima (schaltet das Klima, nie die Wallbox)
-                .put("vorklima", AbfahrtKlima.standard());
+                .put("vorklima", AbfahrtKlima.standard())
+                // 0.1.43.57: „Akku warm zur Abfahrt“ – Standard aus, eigener Takt in AbfahrtAkku
+                .put("akkuwarm", AkkuWarmRegel.standard());
     }
 
     public synchronized JSONObject einstellungen() throws JSONException {
@@ -141,7 +143,7 @@ public final class LadeplanDienst {
         for (Iterator<String> it = neu.keys(); it.hasNext(); ) {
             String k = it.next();
             if (!s.has(k) || "v".equals(k)) continue;
-            if ("vorklima".equals(k) && neu.opt(k) instanceof JSONObject) {
+            if (("vorklima".equals(k) || "akkuwarm".equals(k)) && neu.opt(k) instanceof JSONObject) {
                 // 0.1.28: Teil-Änderung ({an} oder {vorlaufMin}) mit dem Bestand zusammenführen
                 JSONObject vk = new JSONObject(s.getJSONObject(k).toString());
                 JSONObject n = neu.getJSONObject(k);
@@ -160,6 +162,9 @@ public final class LadeplanDienst {
         }
         String f = pruefe(s);
         if (f != null) return f;
+        if (extern && s.getJSONObject("akkuwarm").getBoolean("an") && !alt.getJSONObject("akkuwarm").optBoolean("an")) {
+            return "nur_am_auto";
+        }
         JSONObject fa = s.getJSONObject("freigabe");
         JSONObject altF = alt.getJSONObject("freigabe");
         if (fa.optBoolean("an") && !altF.optBoolean("an")) {
@@ -214,7 +219,8 @@ public final class LadeplanDienst {
         }
         if (!s.isNull("ladepunkt") && !s.optString("ladepunkt").matches("[a-z]{2,8}:[A-Za-z0-9_.:-]{1,64}")) return "ladepunkt_ungueltig";
         if (s.optJSONObject("freigabe") == null) return "einstellung_ungueltig";
-        return AbfahrtKlima.pruefe(s.optJSONObject("vorklima"));
+        String vk = AbfahrtKlima.pruefe(s.optJSONObject("vorklima"));
+        return vk != null ? vk : AkkuWarmRegel.pruefe(s.optJSONObject("akkuwarm"));
     }
 
     private static boolean zahl(JSONObject s, String k, int min, int max) {

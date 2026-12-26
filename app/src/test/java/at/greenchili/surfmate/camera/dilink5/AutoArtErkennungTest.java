@@ -111,7 +111,7 @@ public class AutoArtErkennungTest {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
+        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu"}) {
             String x = lies("src/main/res/" + d + "/strings.xml");
             for (String k : new String[] {"camera_mode_erkannt_hinweis", "camera_mode_vorschlag_knopf", "camera_mode_sicher",
                     "camera_mode_vermutlich", "camera_mode_kurz_default", "camera_mode_kurz_dilink4",
@@ -119,7 +119,7 @@ public class AutoArtErkennungTest {
                 assertTrue(d + " " + k, x.contains("<string name=\"" + k + "\">"));
             }
         }
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject j = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject g = j.getJSONObject("guard");
             for (String k : new String[] {"hinweis", "knopf", "zurueck", "sicher", "vermutlich", "nur_auto", "frage",

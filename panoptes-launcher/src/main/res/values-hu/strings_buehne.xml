@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_buehne">Színpad</string>
+    <string name="widget_schnellknoepfe">Gyorsgombok</string>
+    <string name="vorlage_buehne">Színpad</string>
+    <string name="vorlage_buehne_text">3D autó megvilágított forgószínpadon, jelenettel, kerek gyorsgombokkal, hatótávval és guminyomással, órával és zenével</string>
+    <string name="buehne_einstellungen">Színpad beállítása</string>
+    <string name="buehne_drehen_hinweis">3D jármű: húzással forgatható</string>
+    <string name="buehne_leiste">Hatótáv és guminyomás</string>
+    <string name="buehne_k_schloss">Zár</string>
+    <string name="buehne_k_fenster">Ablakok</string>
+    <string name="buehne_k_dach">Napfénytető</string>
+    <string name="buehne_k_kofferraum">Csomagtartó</string>
+    <string name="buehne_k_klima">Klíma</string>
+    <string name="buehne_k_ton">Hang</string>
+    <string name="buehne_k_tacho">Műszerfal</string>
+    <string name="buehne_sperre_fahrt">Csak álló autónál.</string>
+    <string name="buehne_sperre_gang">Csak P-ben.</string>
+    <string name="buehne_kein_dach">Ez az autó nem jelez napfénytetőt.</string>
+    <string name="buehne_kofferraum_frage">A Launcher soha nem nyitja és nem csukja a csomagtartót. Megnyitod a jármű oldalát a Panoptesben? Ott még egyszer megerősíted.</string>
+    <string name="buehne_offen">Most: nyitva</string>
+    <string name="buehne_zu">Most: becsukva</string>
+    <string name="buehne_tacho_wahl">Műszerfalnézet választása a Panoptesben</string>
+    <string name="buehne_szene">Jelenet</string>
+    <string name="buehne_drehen_aus">Lassú forgás ki</string>
+    <string name="buehne_drehen_an">Tétlenül lassan forogjon</string>
+    <string name="buehne_einheit">Guminyomás: %1$s</string>
+    <string name="buehne_knoepfe">Gombok rendezése</string>
+    <string name="buehne_foto_waehlen">Saját fotó választása …</string>
+    <string name="buehne_foto_hinweis">Saját fotó a telefonról: küldd az autóba a Panoptesszel (Fájlok), majd itt válaszd ki.</string>
+    <string name="buehne_knoepfe_hinweis">Gomb megjelenítése, elrejtése vagy áthelyezése. Csak ezen a kijelzőn mentődik.</string>
+    <string name="buehne_ausblenden">Elrejtés</string>
+    <string name="buehne_einblenden">Mutatás</string>
+    <string name="buehne_nach_links">Balra</string>
+    <string name="buehne_nach_rechts">Jobbra</string>
+</resources>

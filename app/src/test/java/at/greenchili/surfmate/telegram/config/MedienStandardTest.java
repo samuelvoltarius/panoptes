@@ -96,7 +96,7 @@ public class MedienStandardTest {
         assertTrue("nur wenn Bilder an", bedingung > a && bedingung < hinweis);
         assertTrue("Hinweis vor dem Versand", hinweis > 0 && hinweis < senden);
         assertTrue("Merker gesetzt", merker > 0 && merker < senden);
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String t = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram")
                     .getJSONObject("pair").getString("medien_hinweis");
             assertTrue(l, t.contains("/bilder aus") && t.contains("Telegram"));
@@ -105,7 +105,7 @@ public class MedienStandardTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject tg = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram");
             assertTrue(l, tg.getJSONObject("media").getString("standard_an").contains("/bilder aus"));
             for (String k : new String[] {"stand_an", "stand_aus", "aus", "an", "an_in_panoptes", "fehler", "btn_aus"}) {

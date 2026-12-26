@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ereignis_gesichert">Zapisano zdarzenie</string>
+    <string name="ereignis_frage">Zapisano zdarzenie z %1$s – zachować?</string>
+    <string name="ereignis_behalten">Zachowaj</string>
+    <string name="ereignis_nein">Nie, dziękuję</string>
+    <string name="ereignis_pflichttext_b">Nagrania zdarzeń są automatycznie usuwane po %1$d dniach. Po „Zachowaj” to nagranie zostaje, dopóki go nie usuniesz. Tylko jeśli jest potrzebne w sprawie szkody lub wypadku.</string>
+    <string name="ereignis_gespeichert">Nagranie zostanie zachowane.</string>
+    <string name="ereignis_fehler">Nie udało się. Spróbuj jeszcze raz.</string>
+</resources>

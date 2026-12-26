@@ -3,9 +3,11 @@ package at.greenchili.surfmate.surveillance;
 import at.greenchili.surfmate.logging.DaemonLogger;
 import at.greenchili.surfmate.notifications.NotificationBus;
 import at.greenchili.surfmate.notifications.NotificationEvent;
+import at.greenchili.surfmate.recording.AusloeserInfo;
 import at.greenchili.surfmate.server.Messages;
 import at.greenchili.surfmate.telegram.TelegramNotifier;
 
+import java.io.File;
 import java.util.ArrayDeque;
 
 /**
@@ -93,6 +95,16 @@ public final class StossMeldung {
             at.greenchili.surfmate.server.Werkstatt.get().schluckt(KATEGORIE);
         }
         return true;
+    }
+
+    /**
+     * 0.1.43.57: „Stoß“ neben dem Clip festhalten ({@code <clip>.ausloeser.json}), damit man danach suchen kann. Unabhängig
+     * von Schalter, Bremse und Werkstattmodus, denn hier wird nichts gemeldet. Eigene Türen zählen nicht.
+     */
+    static boolean vermerke(File clip, long stossMs, boolean tuerOffen, double spitzeMs2) {
+        if (clip == null || stossMs <= 0 || !clip.isFile() || vonTuer(stossMs, TuerMerker.letztesZu(), tuerOffen)) return false;
+        return AusloeserInfo.schreibe(clip, AusloeserInfo.wert(AusloeserInfo.neu(stossMs, AusloeserInfo.STOSS,
+                AusloeserInfo.QUELLE_SENSOR, "parkstoss"), "spitzeMs2", spitzeMs2));
     }
 
     public String uhrzeit() {

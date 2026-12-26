@@ -95,7 +95,7 @@ class LauncherTempoMessenTest {
         assertTrue(m.contains("Tempolimit.setze(tempoSchild, tempo, s, online, ui.p.onSurface, ui.p.warning)"))
         assertTrue(m.contains("frische.hinweis(this@MainActivity, online, System.currentTimeMillis())"))
         assertTrue(quelle("ZusatzKacheln.kt").contains("Tempolimit.setze(schild, zahl, s, true, ui.p.onSurface, ui.p.warning)"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val f = listOf(File("src/main/res/$d/strings.xml"), File("panoptes-launcher/src/main/res/$d/strings.xml")).first { it.exists() }
             val x = f.readText()
             for (k in listOf("tempolimit_beschreibung", "zuletzt_gerade", "zuletzt_vor_min")) assertTrue("$d $k", x.contains("name=\"$k\""))

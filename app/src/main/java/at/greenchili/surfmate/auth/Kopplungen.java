@@ -1,5 +1,7 @@
 package at.greenchili.surfmate.auth;
 
+import at.greenchili.surfmate.notifications.MeldeAbstand;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -1305,6 +1307,44 @@ public final class Kopplungen {
             return false;
         }
         return speichernSofort();
+    }
+
+    // ------------------------------------------------------------------ 0.1.43.57 Meldeabstand
+
+    static final String MELDEABSTAND = "meldeabstand";
+
+    /** Wahl dieser Kopplung; ohne Eintrag oder bei Unsinn die Werkseinstellung (alles wie bisher). */
+    public synchronized MeldeAbstand.Wahl meldeabstand(String id) {
+        JSONObject g = finde(id);
+        JSONObject m = g == null ? null : g.optJSONObject(MELDEABSTAND);
+        return m == null ? MeldeAbstand.Wahl.WERK
+                : new MeldeAbstand.Wahl(m.optBoolean("nahStill", false), m.optInt("abstandMin", 0), m.optString("bt", ""));
+    }
+
+    /** @return false, wenn es die Handy-Kopplung nicht gibt oder nicht gespeichert werden konnte. */
+    public synchronized boolean meldeabstandSetzen(String id, MeldeAbstand.Wahl w) {
+        JSONObject g = finde(id);
+        if (g == null || w == null || !istHandy(id)) return false;
+        Object vorher = g.opt(MELDEABSTAND);
+        try {
+            g.put(MELDEABSTAND, new JSONObject().put("nahStill", w.nahStill).put("abstandMin", w.abstandMin).put("bt", w.bt));
+            if (speichernSofort()) return true;
+            g.put(MELDEABSTAND, vorher);   // null entfernt den Eintrag: nichts gilt, was nicht gespeichert ist
+        } catch (Exception e) {
+            logger.warn("Meldeabstand nicht gespeichert (" + e.getClass().getSimpleName() + ")");
+        }
+        return false;
+    }
+
+    /** Kopplung zu einem Push-Abo oder null (Browser ohne Kopplung). */
+    public synchronized String idZuPush(String pushId) {
+        if (pushId == null || pushId.isEmpty()) return null;
+        JSONArray l = liste();
+        for (int i = 0; i < l.length(); i++) {
+            JSONObject g = l.optJSONObject(i);
+            if (g != null && pushId.equals(g.optString("pushId", ""))) return g.optString("id", null);
+        }
+        return null;
     }
 
     private boolean speichernSofort() {

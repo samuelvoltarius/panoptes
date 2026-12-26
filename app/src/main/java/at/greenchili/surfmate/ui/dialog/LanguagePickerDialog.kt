@@ -41,7 +41,10 @@ object LanguagePickerDialog {
         "it" to "Italiano",
         "nl" to "Nederlands",
         "es" to "Español",
-        "pt" to "Português"
+        "pt" to "Português",
+        "tr" to "Türkçe",
+        "pl" to "Polski",
+        "hu" to "Magyar"
     )
 
     @JvmOverloads

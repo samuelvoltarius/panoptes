@@ -168,8 +168,8 @@
   "v": "1"
  },
  "core.js": {
-  "sha256": "559b3e88755136d6067b6971f27609e25855fdc8a703d6e4c1aef562566d35a9",
-  "v": "pn9"
+  "sha256": "7956db94f4c72c2e93cb234f3a9346631587f678ee294319b19a01cd57bab9a4",
+  "v": "pn10"
  },
  "design-tokens.css": {
   "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
@@ -204,8 +204,8 @@
   "v": "2"
  },
  "fahrt-statistik.js": {
-  "sha256": "b28da0ae280d3b555a7e7a91acea32fd21ce10fb62dd2b4629b24c9e4d613aab",
-  "v": "6"
+  "sha256": "dc8d508c5c5333837275a5fc3bd80de88bc3fddebb883242e8a714057c5ca819",
+  "v": "7"
  },
  "fahrtenbuch-zweck.js": {
   "sha256": "4e14aa1c8a7832c42bce49b93b2e2af7630784df4c464198127fb88ce2a8d84d",
@@ -448,8 +448,8 @@
   "v": "survtoggle18"
  },
  "system-overview.js": {
-  "sha256": "5cfdb3214666b4a8c1fb1fc2de0884cfc2f34616388c6af162b3cdf3990ddc6c",
-  "v": "16"
+  "sha256": "0e692009d37d2331c2e367790fd20ed862de7c0f7a062b1d5607d3f8ad79f590",
+  "v": "17"
  },
  "system.js": {
   "sha256": "aee17fb7e9f6854a97c35d19941ba546567e7172798deace500814f13e460026",

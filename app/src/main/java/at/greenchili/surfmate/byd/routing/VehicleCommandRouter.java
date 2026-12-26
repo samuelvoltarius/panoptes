@@ -2309,7 +2309,7 @@ public final class VehicleCommandRouter {
             if (policy == null) return null;
             String raw = policy.optString(commandName, "");
             if (raw.isEmpty()) return null;
-            switch (raw.toLowerCase()) {
+            switch (raw.toLowerCase(java.util.Locale.ROOT)) {
                 case "cloud_first": return RoutePreference.CLOUD_FIRST;
                 case "sdk_first": return RoutePreference.SDK_FIRST;
                 case "cloud_only": return RoutePreference.CLOUD_ONLY;

@@ -170,7 +170,7 @@ public class StoppKnopfTest {
 
     @Test
     public void textenInFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject home = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("home");
             assertTrue(l, !home.optString("stop_cloud", "").isEmpty());
             assertTrue(l, home.getString("stop_endet_selbst").contains("{bis}"));

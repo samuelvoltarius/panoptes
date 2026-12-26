@@ -359,7 +359,7 @@ public class RechteHeilungTest {
         assertTrue("Telegram", d.contains("TelegramNotifier.sendMessage("));
         assertTrue("täglich", d.contains("24L * 3600"));
         assertFalse("kein Root", d.contains("\"su\"") || d.contains("su -c"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject g = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + l + ".json")))
                     .getJSONObject("rechte_heilung");
             for (String k : new String[] {"titel", "text", "wort_kamera", "wort_mikrofon", "wort_standort",

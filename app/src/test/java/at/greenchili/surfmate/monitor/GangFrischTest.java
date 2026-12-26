@@ -97,7 +97,7 @@ public class GangFrischTest {
                 .contains("+ \" (roh \" + gear + \", Modell \" + modell() + \")\");"));
         assertTrue(q("src/main/java/at/greenchili/surfmate/server/RueckmeldungApiHandler.java").contains("a.put(\"gang\", gangAngaben());"));
         assertTrue(q("src/main/assets/web/local/fehler-melden.html").contains("<span id=\"fmGang\">"));
-        for (String s : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String s : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject r = new JSONObject(q("src/main/assets/web/i18n/" + s + ".json")).getJSONObject("rueckmeldung");
             assertFalse(s, r.optString("auto_gang").isEmpty() || r.optString("gang_alt").isEmpty());
         }

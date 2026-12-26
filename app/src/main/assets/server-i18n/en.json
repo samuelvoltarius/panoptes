@@ -439,6 +439,10 @@
         "label": "Car is being towed",
         "note": "The parked car is lifted or moved although it is switched off."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Battery heating not switched off",
+        "note": "Only with “Battery warm when you leave”: if switching off failed after several tries."
+      },
       "pflege_faellig": {
         "label": "Service and wheels due",
         "note": "Only what you enter in the logbook under “Car care”. Once before and once when due."
@@ -482,6 +486,8 @@
     "werkstatt_pin_text": "A wrong PIN was entered {0} times on the car screen.",
     "ereignis_title": "Event at {0} saved",
     "pflege_titel": "Car care",
+    "akku_heizt_titel": "Battery may still be heating",
+    "akku_heizt_text": "Panoptes could not switch off battery heating. Please tap “Battery heating off” under Climate.",
     "pflege_faellig": "{0}: due",
     "pflege_bald": "{0}: due soon",
     "reicht_nicht_titel": "Charge will not reach – new route?",

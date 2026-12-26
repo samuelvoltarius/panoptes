@@ -202,7 +202,7 @@ public final class BodyworkSeatProbe {
     /** Resolve a seat-axis label (case-insensitive, SEAT_ prefix optional) to its WRITE id, or null. */
     public static Integer writeIdForAxis(String axis) {
         if (axis == null) return null;
-        String want = axis.trim().toUpperCase();
+        String want = axis.trim().toUpperCase(java.util.Locale.ROOT);
         if (!want.startsWith("SEAT_")) want = "SEAT_" + want;
         for (Id id : seatWriteIds()) {
             if (id.label.equals(want)) return id.featureId;
@@ -231,7 +231,7 @@ public final class BodyworkSeatProbe {
     /** Resolve a mirror-axis label (LEFT_H/LEFT_V/RIGHT_H/RIGHT_V, case-insensitive) to its WRITE id, or null. */
     public static Integer writeIdForMirror(String axis) {
         if (axis == null) return null;
-        String want = axis.trim().toUpperCase();
+        String want = axis.trim().toUpperCase(java.util.Locale.ROOT);
         for (Id id : mirrorWriteIds()) {
             if (id.label.equals(want)) return id.featureId;
         }
@@ -537,7 +537,7 @@ public final class BodyworkSeatProbe {
             // Resolve current value per axis (double read), apply override.
             Axis[] axes = fullAxes();
             java.util.Map<String, Float> ov = new LinkedHashMap<>();
-            if (overrides != null) for (Map.Entry<String, Float> e : overrides.entrySet()) ov.put(e.getKey().trim().toUpperCase(), e.getValue());
+            if (overrides != null) for (Map.Entry<String, Float> e : overrides.entrySet()) ov.put(e.getKey().trim().toUpperCase(java.util.Locale.ROOT), e.getValue());
             JSONObject applied = new JSONObject();
             float[] valByIdx = new float[axes.length];
             JSONArray rejected = new JSONArray();

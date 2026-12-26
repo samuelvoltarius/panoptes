@@ -71,6 +71,8 @@ public class BydVehicleData {
     public final double highCellTempC;    // highest cell temp (°C)
     public final double lowCellTempC;     // lowest cell temp (°C)
     public final double avgCellTempC;     // average pack temp (°C)
+    /** Zeit der letzten gelungenen Zelltemperatur-Lesung; 0 = nie. Der Wert selbst wird sonst zeitlos weitergetragen. */
+    public final long cellTempAtMs;
     public final double waterTempC;       // coolant temp
     public final double outsideTempC;     // external temp
     public final double insideTempC;      // cabin temp
@@ -383,6 +385,7 @@ public class BydVehicleData {
         this.highCellTempC = b.highCellTempC;
         this.lowCellTempC = b.lowCellTempC;
         this.avgCellTempC = b.avgCellTempC;
+        this.cellTempAtMs = b.cellTempAtMs;
         this.waterTempC = b.waterTempC;
         this.outsideTempC = b.outsideTempC;
         this.insideTempC = b.insideTempC;
@@ -611,6 +614,7 @@ public class BydVehicleData {
             putIfValid(therm, "highCellTempC", highCellTempC, roundDoubles);
             putIfValid(therm, "lowCellTempC", lowCellTempC, roundDoubles);
             putIfValid(therm, "avgCellTempC", avgCellTempC, roundDoubles);
+            if (cellTempAtMs > 0L) therm.put("cellTempAtMs", cellTempAtMs);
             putIfValid(therm, "waterTempC", waterTempC, roundDoubles);
             putIfValid(therm, "outsideTempC", outsideTempC, roundDoubles);
             if (hasFreshCabinTemperature()) {
@@ -1072,6 +1076,7 @@ public class BydVehicleData {
                 b.highCellTempC = thermal.optDouble("highCellTempC", NaN);
                 b.lowCellTempC = thermal.optDouble("lowCellTempC", NaN);
                 b.avgCellTempC = thermal.optDouble("avgCellTempC", NaN);
+                b.cellTempAtMs = thermal.optLong("cellTempAtMs", 0L);
                 b.waterTempC = thermal.optDouble("waterTempC", NaN);
                 b.outsideTempC = thermal.optDouble("outsideTempC", NaN);
                 b.insideTempC = thermal.optDouble("insideTempC", NaN);
@@ -1432,6 +1437,7 @@ public class BydVehicleData {
         b.voltageLevelRaw = voltageLevelRaw;
         b.highCellTempC = highCellTempC;
         b.lowCellTempC = lowCellTempC; b.avgCellTempC = avgCellTempC;
+        b.cellTempAtMs = cellTempAtMs;
         // insideTempReadAt rides along with insideTempC: the value is carried forward, and so is
         // the age of the read that produced it (NOT refreshed here — that would make every stale
         // carry-forward look brand new, defeating the whole point of the stamp).
@@ -1540,6 +1546,7 @@ public class BydVehicleData {
         long voltage12vAtMs = 0L;
         int voltageLevelRaw = UNAVAILABLE;
         double highCellTempC = NaN, lowCellTempC = NaN, avgCellTempC = NaN;
+        long cellTempAtMs = 0L;
         double waterTempC = NaN, outsideTempC = NaN, insideTempC = NaN, bodyworkBattTempC = NaN;
         double highCellVoltage = NaN, lowCellVoltage = NaN;
         double speedKmh = NaN; int accelPercent = UNAVAILABLE, brakePercent = UNAVAILABLE;
@@ -1657,6 +1664,7 @@ public class BydVehicleData {
         public Builder highCellTempC(double v) { highCellTempC = v; return this; }
         public Builder lowCellTempC(double v) { lowCellTempC = v; return this; }
         public Builder avgCellTempC(double v) { avgCellTempC = v; return this; }
+        public Builder cellTempAtMs(long v) { cellTempAtMs = v; return this; }
         public Builder waterTempC(double v) { waterTempC = v; return this; }
         public Builder outsideTempC(double v) { outsideTempC = v; return this; }
         /** Publish one cabin observation to both legacy fields with a local observation time. */

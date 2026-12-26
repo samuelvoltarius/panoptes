@@ -3838,7 +3838,7 @@ public class RecordingModeManager {
             String modeStr = recording.optString("mode", "NONE");
             
             try {
-                NurWaechter.Ziel z = zielFuer(Mode.valueOf(modeStr.toUpperCase()));
+                NurWaechter.Ziel z = zielFuer(Mode.valueOf(modeStr.toUpperCase(java.util.Locale.ROOT)));
                 currentMode = z.modus;
                 nurRing = z.ring;
                 logger.info("Loaded persisted mode: " + getCurrentMode()

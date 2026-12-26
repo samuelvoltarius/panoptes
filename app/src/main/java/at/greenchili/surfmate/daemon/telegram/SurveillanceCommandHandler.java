@@ -277,7 +277,7 @@ public class SurveillanceCommandHandler implements TelegramCommandHandler {
                     type = br.readLine();
                 }
                 if (type == null) continue;
-                String typeLower = type.toLowerCase().trim();
+                String typeLower = type.toLowerCase(java.util.Locale.ROOT).trim();
                 boolean match = false;
                 for (String kw : CPU_THERMAL_KEYWORDS) {
                     if (typeLower.contains(kw)) { match = true; break; }

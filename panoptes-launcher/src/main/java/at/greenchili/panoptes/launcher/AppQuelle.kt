@@ -20,7 +20,7 @@ object AppSuche {
     }
 
     fun normal(s: String): String = java.text.Normalizer.normalize(s.trim().lowercase(Locale.ROOT), java.text.Normalizer.Form.NFD)
-        .replace(Regex("\\p{M}+"), "")
+        .replace(Regex("\\p{M}+"), "").replace('ı', 'i').replace('ł', 'l')   // tr/pl: „ışık“ mit „isik“, „ładowanie“ mit „ladowanie“ finden
 }
 
 /**

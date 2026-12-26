@@ -38,7 +38,7 @@ public class TelegramCatalogParityTest {
     public static void loadCatalogs() throws IOException, JSONException {
         english = loadTelegramCatalog("en");
         portuguese = loadTelegramCatalog("de"); // Panoptes: gepflegtes Paar de/en
-        for (String lang : new String[] {"fr", "it", "nl", "es", "pt"}) {
+        for (String lang : new String[] {"fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             others.put(lang, loadTelegramCatalog(lang));
         }
     }

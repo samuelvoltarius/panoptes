@@ -382,7 +382,7 @@ public class TcpCommandServer {
             
             case "setBitrate":
                 // Set recording bitrate: LOW (2Mbps), MEDIUM (3Mbps), HIGH (6Mbps)
-                String bitrateValue = cmd.optString("value", "").toUpperCase();
+                String bitrateValue = cmd.optString("value", "").toUpperCase(java.util.Locale.ROOT);
                 if (bitrateValue.equals("LOW") || bitrateValue.equals("MEDIUM") || bitrateValue.equals("HIGH")) {
                     CameraDaemon.setRecordingBitrate(bitrateValue);
                     HttpServer.setRecordingBitrate(bitrateValue);
@@ -397,7 +397,7 @@ public class TcpCommandServer {
 
             case "setCodec":
                 // Set recording codec: H264 or H265
-                String codecValue = cmd.optString("value", "").toUpperCase();
+                String codecValue = cmd.optString("value", "").toUpperCase(java.util.Locale.ROOT);
                 if (codecValue.equals("H264") || codecValue.equals("H265")) {
                     CameraDaemon.setRecordingCodec(codecValue);
                     HttpServer.setRecordingCodec(codecValue);
@@ -412,7 +412,7 @@ public class TcpCommandServer {
 
             case "setRecordingsStorageType":
                 // Set recordings storage type: INTERNAL, SD_CARD, or USB
-                String recStorageTypeValue = cmd.optString("value", "").toUpperCase();
+                String recStorageTypeValue = cmd.optString("value", "").toUpperCase(java.util.Locale.ROOT);
                 at.greenchili.surfmate.storage.StorageManager.StorageType recType = null;
                 switch (recStorageTypeValue) {
                     case "INTERNAL": recType = at.greenchili.surfmate.storage.StorageManager.StorageType.INTERNAL; break;

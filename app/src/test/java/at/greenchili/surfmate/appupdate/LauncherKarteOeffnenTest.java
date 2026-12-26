@@ -33,7 +33,7 @@ public class LauncherKarteOeffnenTest {
         assertTrue(js.contains("$('lncInstall').style.display = amAuto && "));
         assertTrue(js.contains("$('lncRemove').style.display = amAuto && "));
         assertTrue(js.contains("j.recht === 'launcher'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             String k = lies("app/src/main/assets/web/i18n/" + l + ".json");
             assertTrue(l, k.contains("\"lnc_open_hint\"") && k.contains("\"lnc_opened\"") && k.contains("\"lnc_open_fail\""));
         }

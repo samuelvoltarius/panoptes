@@ -363,7 +363,7 @@ public final class GenAiContext {
 
     /**
      * 0.1.27: dieselben Wörter wie die App (i18n {@code klima_stufe}) für Entwarnung und Klima-Stufe, damit die
-     * Antwort in jeder der 7 Sprachen zur Anzeige im Auto passt.
+     * Antwort in jeder angebotenen Sprache zur Anzeige im Auto passt.
      */
     static String languageHints(String language) {
         String ok, heat, cool, neutral, klima, waechter;
@@ -415,6 +415,30 @@ public final class GenAiContext {
                 heat = "Aquecer nível 4";
                 cool = "Arrefecer nível 2";
                 neutral = "Neutro";
+                break;
+            case "tr":
+                klima = "klima";
+                waechter = "Panoptes Bekçisi";
+                ok = "Her şey yolunda.";
+                heat = "Isıtma kademe 4";
+                cool = "Soğutma kademe 2";
+                neutral = "Nötr";
+                break;
+            case "pl":
+                klima = "klimatyzacja";
+                waechter = "Strażnik Panoptes";
+                ok = "Wszystko w porządku.";
+                heat = "Ogrzewanie, stopień 4";
+                cool = "Chłodzenie, stopień 2";
+                neutral = "Neutralnie";
+                break;
+            case "hu":
+                klima = "klíma";
+                waechter = "Panoptes Őr";
+                ok = "Minden rendben.";
+                heat = "Fűtés 4. fokozat";
+                cool = "Hűtés 2. fokozat";
+                neutral = "Semleges";
                 break;
             default:
                 klima = "climate";

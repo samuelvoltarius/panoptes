@@ -37,7 +37,7 @@ public class ExternalNavigationContractTest {
         String html = read("app/src/main/assets/web/local/road-sense.html");
         assertTrue(html.contains("id=\"rsExternalNavGuidance\""));
         assertTrue(html.contains("external_nav_guidance_permission"));
-        for (String language : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String language : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject roadSense = new JSONObject(read("app/src/main/assets/web/i18n/" + language + ".json"))
                     .getJSONObject("road_sense");
             assertTrue(roadSense.getString("external_nav_guidance").length() > 5);

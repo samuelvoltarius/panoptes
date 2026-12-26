@@ -172,11 +172,11 @@ public final class OpenLocationCode {
    * @throws IllegalArgumentException when the passed code is not valid.
    */
   public OpenLocationCode(String code) {
-    if (!isValidCode(code.toUpperCase())) {
+    if (!isValidCode(code.toUpperCase(java.util.Locale.ROOT))) {
       throw new IllegalArgumentException(
           "The provided code '" + code + "' is not a valid Open Location Code.");
     }
-    this.code = code.toUpperCase();
+    this.code = code.toUpperCase(java.util.Locale.ROOT);
   }
 
   /**
@@ -554,7 +554,7 @@ public final class OpenLocationCode {
     if (code == null || code.length() < 2) {
       return false;
     }
-    code = code.toUpperCase();
+    code = code.toUpperCase(java.util.Locale.ROOT);
 
     // There must be exactly one separator.
     int separatorPosition = code.indexOf(SEPARATOR);

@@ -213,7 +213,7 @@ public class Starterbatterie12vTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject c = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + sp + ".json")));
             assertTrue(sp, c.getJSONObject("telegram").getJSONObject("alerts").getString("battery12v_sehr_niedrig").contains("{0}"));
             JSONObject n = c.getJSONObject("notifications");

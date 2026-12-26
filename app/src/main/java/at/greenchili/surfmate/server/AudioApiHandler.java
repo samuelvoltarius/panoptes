@@ -105,7 +105,7 @@ public class AudioApiHandler {
         String cleaned = sb.toString();
         int dot = cleaned.lastIndexOf('.');
         if (dot <= 0 || dot >= cleaned.length() - 1) return null; // must have an extension
-        if (!isAudioExt(cleaned.substring(dot + 1).toLowerCase())) return null;
+        if (!isAudioExt(cleaned.substring(dot + 1).toLowerCase(java.util.Locale.ROOT))) return null;
         return cleaned;
     }
 
@@ -122,7 +122,7 @@ public class AudioApiHandler {
                     if (!f.isFile()) continue;
                     String name = f.getName();
                     int dot = name.lastIndexOf('.');
-                    if (dot < 0 || !isAudioExt(name.substring(dot + 1).toLowerCase())) continue;
+                    if (dot < 0 || !isAudioExt(name.substring(dot + 1).toLowerCase(java.util.Locale.ROOT))) continue;
                     JSONObject o = new JSONObject();
                     o.put("name", name);
                     o.put("path", f.getAbsolutePath());
@@ -335,7 +335,7 @@ public class AudioApiHandler {
         if (safe == null) { HttpResponse.sendError(out, 400, "Invalid name"); return; }
         java.io.File f = new java.io.File(AUDIO_DIR, safe);
         if (!f.exists() || !f.isFile()) { HttpResponse.sendError(out, 404, "Not found"); return; }
-        String ext = safe.substring(safe.lastIndexOf('.') + 1).toLowerCase();
+        String ext = safe.substring(safe.lastIndexOf('.') + 1).toLowerCase(java.util.Locale.ROOT);
         HttpResponse.sendMediaFileRanged(out, f, mimeForAudioExt(ext), rangeHeader);
     }
 

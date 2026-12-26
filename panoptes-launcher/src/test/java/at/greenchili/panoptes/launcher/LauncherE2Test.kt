@@ -212,7 +212,7 @@ class LauncherE2Test {
         val web = File(basis().parentFile ?: File(".."), "app/src/main/assets/web/local/launcher.html").let { if (it.exists()) it else File("../app/src/main/assets/web/local/launcher.html") }.readText()
         assertTrue(web.contains("delete f.e.fx; delete f.e.fy; delete f.e.fb; delete f.e.fh;"))
         assertTrue(web.contains("KACHELN.push('dockleiste', 'reiterleiste');"))
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val s = lies("src/main/res/$o/strings.xml")
             for (key in listOf("rueckgaengig", "wiederholen", "einrasten_an", "einrasten_aus", "text_hinzu", "vorlage_zuruecksetzen", "bearbeiten_gesperrt",
                     "widget_dockleiste", "widget_reiterleiste", "stil_titel", "stil_ecken", "stil_deckung", "stil_unschaerfe", "stil_akzent",

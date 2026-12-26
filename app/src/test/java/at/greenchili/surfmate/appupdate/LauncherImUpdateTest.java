@@ -192,7 +192,7 @@ public class LauncherImUpdateTest {
         assertTrue(js.contains("d.launcher") && js.contains("updLauncherInstall") && js.contains("upd_launcher_mit"));
         String html = UpdateHinweisTest.lies("src/main/assets/web/local/system.html");
         assertTrue(html.contains("id=\"updLauncherHinweis\"") && html.contains("href=\"launcher.html\""));
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject w = new JSONObject(UpdateHinweisTest.lies("src/main/assets/web/i18n/" + sp + ".json")).getJSONObject("system");
             for (String k : new String[]{"upd_launcher", "upd_launcher_none", "upd_launcher_hinweis", "upd_launcher_mit",
                     "upd_launcher_btn", "upd_launcher_neu", "upd_regeln"}) {

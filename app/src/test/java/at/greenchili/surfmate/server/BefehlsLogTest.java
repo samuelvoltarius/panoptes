@@ -453,7 +453,7 @@ public class BefehlsLogTest {
         assertTrue(js.contains("/api/system/befehle"));
         // Einträge nur als Text, nie als HTML (Gerätenamen kommen vom Gerät)
         assertFalse(java.util.regex.Pattern.compile("innerHTML\\s*=\\s*[^'\\s]").matcher(js).find());
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject k = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json")));
             assertTrue(l, k.getJSONObject("protokoll").has("titel") && k.getJSONObject("protokoll").has("a_aufsperren"));
         }
@@ -484,7 +484,7 @@ public class BefehlsLogTest {
         assertTrue(js.contains("T('protokoll.a_saeule'"));
         String d = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/server/DateienApiHandler.java"));
         assertTrue("Dateien schreiben eigene Ereignisse (ohne Dateinamen)", d.contains("BefehlsLog.ereignis(\"dateien.hochladen\""));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject p = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json")))
                     .getJSONObject("protokoll");
             assertTrue(l, p.has("a_tiermodus") && p.has("a_dateien") && p.has("a_saeule"));

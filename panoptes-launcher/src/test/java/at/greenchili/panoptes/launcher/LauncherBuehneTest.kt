@@ -198,7 +198,7 @@ class LauncherBuehneTest {
 
     @Test
     fun alleSprachenVollstaendig() {
-        val ordner = listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr")
+        val ordner = listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr", "values-pl", "values-hu")
         fun eintraege(d: String) = Regex("""<string name="([^"]+)">(.*?)</string>""").findAll(lies(l + "res/$d/strings_buehne.xml"))
             .associate { it.groupValues[1] to it.groupValues[2] }
         val basis = eintraege("values")

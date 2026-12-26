@@ -135,7 +135,7 @@ public class TachoKameraAnsichtTest {
         assertTrue(html.contains("<section id=\"tachoAnsichten\"") && html.contains("tacho-ansichten.js"));
         String[] keys = {"titel", "hilfe", "kamera", "seite", "heck", "heck_ohne_byd", "rundum", "video",
                 "video_waehlen", "video_hilfe", "nur_im_stand", "fehler"};
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject o = new JSONObject(TachoFaehigkeitTest.lies("app/src/main/assets/web/i18n/" + l + ".json"))
                     .getJSONObject("tacho_ansichten");
             for (String k : keys) {

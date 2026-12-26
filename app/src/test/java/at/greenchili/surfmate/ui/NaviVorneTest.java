@@ -64,7 +64,7 @@ public class NaviVorneTest {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
             JSONObject d = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject navi = d.getJSONObject("navi");
             for (String k : new String[] {"send_display", "send_stop_display", "confirm_send_display", "sent_display", "send_fail_display", "no_car_display"}) {
@@ -74,7 +74,7 @@ public class NaviVorneTest {
             // am Auto-Display kein „ans Auto schicken“
             assertFalse(l, navi.getString("send_display").equalsIgnoreCase(navi.getString("send")));
             JSONObject shell = d.getJSONObject("shell");
-            String navigation = l.equals("es") || l.equals("pt") ? "navega" : "navi";   // Navegación / Navegação
+            String navigation = l.equals("es") || l.equals("pt") ? "navega" : l.equals("pl") ? "nawi" : "navi";   // Navegación / Navegação / Nawigacja
             assertTrue(l + " Bereichsname nennt die Navigation", shell.getString("sec_fahrten").toLowerCase().contains(navigation));
             assertFalse(l, shell.getString("kurz_fahrten").isEmpty());
         }

@@ -763,9 +763,9 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn9"></script>
+    <script src="../shared/core.js?v=pn10"></script>
     <script src="../shared/system.js?v=8"></script>
-    <script src="../shared/system-overview.js?v=16"></script>
+    <script src="../shared/system-overview.js?v=17"></script>
     <script src="../shared/zugangscode.js?v=1"></script>
     <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
     <script src="../shared/alles-verbinden.js?v=2"></script>
@@ -1326,6 +1326,7 @@
                             cb.onchange = function () { self.fremdRechte(cb); };
                         });
                         Array.prototype.forEach.call(rows.querySelectorAll('[data-ha-geraete]'), function (box) { self.haGeraeteLaden(box); });
+                        Array.prototype.forEach.call(rows.querySelectorAll('[data-meldeabstand]'), function (box) { self.meldeabstandLaden(box); });
                         Array.prototype.forEach.call(rows.querySelectorAll('button[data-handy-schluessel]'), function (b) {
                             b.onclick = function () { self.handySchluesselWeg(b); };
                         });
@@ -1426,7 +1427,52 @@
                         + ' <button class="btn" type="button" data-schluessel-besitzer="' + self.esc(g.id) + '" data-fp="' + self.esc(g.schluesselFingerabdruck) + '">'
                         + self.esc(self.t('system.schluessel_besitzer_knopf', 'Für Besitzer-Aktionen bestätigen')) + '</button></div>';
                 }
-                return html + '</div>' + self.passkeyBlock(g);
+                return html + '</div><div data-meldeabstand="' + self.esc(g.id) + '"></div>' + self.passkeyBlock(g);
+            },
+            // 0.1.43.57 Meldeabstand: „Am Auto still“ je Handy. Nur am Autobildschirm (sonst 403, dann bleibt der Platz leer).
+            meldeabstandLaden: function (box) {
+                var self = this, id = box.getAttribute('data-meldeabstand');
+                fetch('/api/kopplungen/meldeabstand', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+                    var h = d && Array.isArray(d.handys) ? d.handys.filter(function (x) { return x.id === id; })[0] : null;
+                    if (!h) { box.innerHTML = ''; return; }
+                    function wahl(was, titel, opt) {
+                        return '<label class="pn-recht"><span class="pn-recht-text"><span class="pn-recht-info">' + self.esc(titel) + '</span></span><select data-melde="' + was
+                            + '" style="min-height:44px;max-width:60%;">' + opt.map(function (o) {
+                                return '<option value="' + self.esc(String(o[0])) + '"' + (o[2] ? ' selected' : '') + '>' + self.esc(o[1]) + '</option>';
+                            }).join('') + '</select></label>';
+                    }
+                    var wort = self.t('system.melde_still', 'Am Auto still');
+                    var html = '<div class="pn-rechte"><label class="pn-recht"><span class="pn-recht-text"><span class="pn-recht-wort">' + self.esc(wort) + '</span><span class="pn-recht-info">'
+                        + self.esc(self.t('system.melde_still_info', 'Ist dieses Handy am Auto, kommen Hinweise ohne Ton. Alarm, Stoß, Abschleppen und andere Sicherheitsmeldungen kommen immer wie gewohnt.'))
+                        + '</span></span><span class="toggle-switch"><input type="checkbox" data-melde="nahStill"' + (h.nahStill ? ' checked' : '') + ' aria-label="' + self.esc(wort) + '"><span class="toggle-slider"></span></span></label>';
+                    if (h.nahStill) {
+                        html += wahl('abstandMin', self.t('system.melde_abstand', 'Abstand zwischen Hinweisen'), d.abstaende.map(function (n) {
+                            return [n, n ? self.t('system.melde_minuten', '{n} Minuten', { n: n }) : self.t('system.melde_kein_abstand', 'kein Abstand'), n === h.abstandMin];
+                        }));
+                        var bt = [['', self.t('system.melde_bt_keins', 'nicht gewählt'), !h.bt]], da = false;
+                        d.geraete.forEach(function (x) { da = da || x.h === h.bt; bt.push([x.h, x.name || self.t('system.paired_noname', 'Gerät ohne Namen'), x.h === h.bt]); });
+                        if (h.bt && !da) bt.push([h.bt, self.t('system.melde_bt_weg', 'gewählt, gerade nicht in der Liste'), true]);
+                        html += wahl('bt', self.t('system.melde_bt', 'Bluetooth dieses Handys'), bt);
+                        html += '<div class="pn-recht-info">' + self.esc(h.bt
+                            ? self.t('system.melde_weggelassen', 'Was wegen des Abstands nicht aufs Handy kommt, steht in Panoptes unter „Meldungen“.')
+                            : self.t('system.melde_bt_fehlt', 'Wähle das Bluetooth-Gerät dieses Handys. Sonst weiß Panoptes meist nicht, ob es am Auto ist, und meldet wie bisher.')) + '</div>';
+                    }
+                    box.innerHTML = html + '</div>';
+                    Array.prototype.forEach.call(box.querySelectorAll('[data-melde]'), function (e) {
+                        e.onchange = function () {
+                            var was = e.getAttribute('data-melde'), rumpf = { id: id };
+                            rumpf[was] = was === 'nahStill' ? e.checked : was === 'abstandMin' ? Number(e.value) : e.value;
+                            e.disabled = true;
+                            fetch('/api/kopplungen/meldeabstand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rumpf) })
+                                .then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (ok) {
+                                    if (window.BYD && BYD.utils && BYD.utils.toast) {
+                                        BYD.utils.toast(ok ? self.t('system.handy_gespeichert', 'Gespeichert') : self.t('system.handy_fehler', 'Konnte nicht speichern.'), ok ? 'success' : 'error');
+                                    }
+                                    self.meldeabstandLaden(box);   // echten Stand zurücklesen
+                                });
+                        };
+                    });
+                });
             },
             // 0.1.33 Web-Aufsperren: Standard aus, nur der Autobildschirm kann es einrichten (Server: nur_am_auto).
             passkeyBlock: function (g) {

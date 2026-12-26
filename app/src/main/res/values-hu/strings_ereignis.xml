@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ereignis_gesichert">Esemény elmentve</string>
+    <string name="ereignis_frage">%1$s: esemény elmentve – megtartod?</string>
+    <string name="ereignis_behalten">Megtartás</string>
+    <string name="ereignis_nein">Köszönöm, nem</string>
+    <string name="ereignis_pflichttext_b">Az eseményfelvételek %1$d nap után automatikusan törlődnek. A „Megtartás” gombbal ez a felvétel marad, amíg magad nem törlöd. Csak akkor, ha kár vagy baleset miatt kell.</string>
+    <string name="ereignis_gespeichert">Megtartva</string>
+    <string name="ereignis_fehler">Nem sikerült. Próbáld újra.</string>
+</resources>

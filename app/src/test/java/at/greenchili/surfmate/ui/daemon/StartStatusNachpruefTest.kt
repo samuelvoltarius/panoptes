@@ -132,10 +132,10 @@ class StartStatusNachpruefTest {
         assertTrue(js.contains("rest: 'Telegram',"))
         assertFalse(js.contains("Brücke"))
         assertTrue("„startet nicht“: langsam weiter nachlesen", js.contains("timer = setTimeout(lesen, d.fertig ? NACH_MS : TAKT_MS);"))
-        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu")) {
             assertEquals(l, "Telegram", JSONObject(q("src/main/assets/web/i18n/$l.json")).getJSONObject("home").getString("start_rest"))
         }
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             assertTrue(d, q("src/main/res/$d/strings.xml").contains("<string name=\"start_dienst_rest\">Telegram</string>"))
         }
     }

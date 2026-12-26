@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sprache_titel">Polecenia głosowe</string>
+    <string name="sprache_hoere">Słucham …</string>
+    <string name="sprache_beispiel">Powiedz na przykład: „climate on”, „warmer”, „navigate home”, „next song”, „range”.</string>
+    <string name="sprache_nicht_verstanden">Nie rozumiem</string>
+    <string name="sprache_verboten">Klakson, kierunkowskazy, światła i alarm nigdy nie działają głosem.</string>
+    <string name="sprache_navi_heim">Pokazuję trasę do domu. Aby ruszyć, dotknij „Start” na mapie.</string>
+    <string name="sprache_kein_zuhause">Dom nie jest jeszcze zapisany. Najpierw ustaw „Dom” w nawigacji.</string>
+    <string name="sprache_frage_klima_an">Włączyć klimatyzację?</string>
+    <string name="sprache_frage_klima_aus">Wyłączyć klimatyzację?</string>
+    <string name="sprache_frage_waermer">O stopień cieplej?</string>
+    <string name="sprache_frage_kaelter">O stopień chłodniej?</string>
+    <string name="sprache_ja_nein">Powiedz „yes” lub „no” albo dotknij. Brak odpowiedzi oznacza Nie.</string>
+    <string name="sprache_ja">Tak</string>
+    <string name="sprache_nein">Nie</string>
+    <string name="sprache_abgebrochen">Przerwano. Nic nie zmieniono.</string>
+    <string name="sprache_schalter_aus">Polecenia głosowe są wyłączone. Włącz je: Ustawienia → Wszystkie ustawienia → Udostępnianie danych.</string>
+    <string name="sprache_grenze">Klimatyzacja jest już na granicy.</string>
+    <string name="sprache_stufe_unbekannt">Nie można teraz odczytać stopnia klimatyzacji. Nic nie zmieniono.</string>
+    <string name="sprache_fehler">Nie udało się.</string>
+    <string name="sprache_reichweite_unbekannt">Zasięg jest teraz nieznany.</string>
+    <string name="sprache_ort_unbekannt">Bez sieci miejsce jest teraz nieznane.</string>
+    <string name="sprache_reichweite">Zasięg: %1$d km</string>
+    <string name="sprache_ort">Jesteś w: %1$s</string>
+    <string name="sprache_musik_weiter">Następny utwór</string>
+    <string name="sprache_musik_zurueck">Poprzedni utwór</string>
+    <string name="sprache_musik_pause">Pauza</string>
+    <string name="sprache_erledigt">Załatwione</string>
+    <string name="sprache_mikrofon_belegt">Panoptes właśnie nagrywa dźwięk. Mikrofon pozostaje zamknięty.</string>
+    <string name="sprache_weckwort_aus">Słowo wybudzające jest wyłączone. Włącz je: Ustawienia → Wszystkie ustawienia → Udostępnianie danych.</string>
+    <string name="sprache_noch_nicht">W tym języku Panoptes nie rozpoznaje jeszcze poleceń głosowych (tylko niemiecki i angielski).</string>
+    <string name="sprache_kein_modell">W tym aucie brakuje modelu mowy offline. Nic nie jest pobierane automatycznie.</string>
+    <string name="sprache_kein_mikrofon">Bez zgody na mikrofon nie ma poleceń głosowych.</string>
+    <string name="sprache_keine_anzeige">Słowo wybudzające potrzebuje zgody na pokazywanie u góry napisu „Mikrofon słucha”.</string>
+    <string name="sprache_weckwort_start">Słuchaj słów „%1$s”</string>
+    <string name="sprache_weckwort_stopp">Przestań słuchać słów „%1$s”</string>
+    <string name="sprache_weckwort_anzeige">Mikrofon słucha „%1$s” – dotknij = wył.</string>
+    <string name="sprache_schliessen">Zamknij</string>
+    <string name="sprachmodell_kanal">Model mowy</string>
+    <string name="sprachmodell_laedt">Pobieranie modelu mowy …</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wgsetup_title">WireGuard’ı ayarla</string>
+    <string name="wgsetup_explainer">Aracı WireGuard ile ev ağına bağlar. AllowedIPs’teki adresler, örneğin Home Assistant sunucun, bağlantıdan geçer. Diğer her şey normal yoldan gider. Yönlendiricinden istemci dosyasını (peer) al, örneğin OPNsense, Fritz!Box veya wg-easy’den.</string>
+    <string name="wgsetup_status_loading">Durum kontrol ediliyor...</string>
+    <string name="wgsetup_status_none">Henüz kayıt yok</string>
+    <string name="wgsetup_status_stopped">Kaydedildi, ama kapalı. Hizmetler altından aç.</string>
+    <string name="wgsetup_status_connected">Bağlı: %1$s</string>
+    <string name="wgsetup_status_connecting">Bağlanılıyor: %1$s...</string>
+    <string name="wgsetup_status_reloading">Yeni ayarlar uygulanıyor ...</string>
+    <string name="wgsetup_status_error">Hata: %1$s</string>
+    <string name="wgsetup_status_unavailable">Durum alınamıyor, hizmet yanıt vermiyor</string>
+    <string name="wgsetup_handshake_seconds">Son temas %1$d sn önce</string>
+    <string name="wgsetup_handshake_minutes">Son temas %1$d dk önce</string>
+    <string name="wgsetup_handshake_hours">Son temas %1$d sa önce</string>
+    <string name="wgsetup_handshake_none">Henüz temas yok</string>
+    <string name="wgsetup_detail_address">Kendi adresi: %1$s</string>
+    <string name="wgsetup_detail_routes">Bağlantıdan geçen: %1$s</string>
+    <string name="wgsetup_expose">Panoptes WireGuard üzerinden erişilebilir</string>
+    <string name="wgsetup_expose_warning">Bağlantı üzerinden aracın adresine ulaşan herkes giriş sayfasını açabilir. Erişimi WireGuard sunucusunda sınırla.</string>
+    <string name="wgsetup_expose_url">Adres: %1$s</string>
+    <string name="wgsetup_expose_failed">Bu ayar değiştirilemedi</string>
+    <string name="wgsetup_config_hint">WireGuard dosyanı buraya yapıştır ([Interface] … [Peer] …)</string>
+    <string name="wgsetup_key_note">Özel anahtar araçta kalır ve bir daha asla gösterilmez. Yeni dosya kaydedilince eskisinin yerine geçer.</string>
+    <string name="wgsetup_paste">Yapıştır</string>
+    <string name="wgsetup_import">Dosya seç</string>
+    <string name="wgsetup_phone">Telefonla kur</string>
+    <string name="wgsetup_delete">Dosyayı sil</string>
+    <string name="wgsetup_clipboard_empty">Panoda hiçbir şey yok</string>
+    <string name="wgsetup_import_failed">Dosya okunamadı</string>
+    <string name="wgsetup_import_too_large">Dosya çok büyük</string>
+    <string name="wgsetup_import_no_qr">Resimde QR kodu bulunamadı</string>
+    <string name="wgsetup_imported">Yüklendi. Metni kontrol et, sonra Kaydet’e dokun.</string>
+    <string name="wgsetup_phone_title">Telefonda devam et</string>
+    <string name="wgsetup_phone_steps">Kodu tara ve oturum aç. Sonra yönlendiricinden dosyayı yükle veya yapıştır. Telefonun araca ulaşabilmesi gerekir: aynı Wi-Fi, aracın erişim noktası veya etkin bir tünel.</string>
+    <string name="wgsetup_phone_lan_note">Bunu yalnızca kendi Wi-Fi ağında veya aracın erişim noktasında yap.</string>
+    <string name="wgsetup_phone_no_url">Henüz adres yok. Önce aracı bir Wi-Fi ağına bağla, erişim noktasını aç veya bir tünel başlat.</string>
+    <string name="wgsetup_empty">Önce bir dosya yapıştır veya seç</string>
+    <string name="wgsetup_saved">WireGuard dosyası kaydedildi</string>
+    <string name="wgsetup_delete_title">WireGuard dosyası silinsin mi?</string>
+    <string name="wgsetup_delete_message">Kayıtlı dosya ve özel anahtarı silinir, bağlantı kapatılır.</string>
+    <string name="wgsetup_deleted">WireGuard dosyası silindi</string>
+    <string name="wgsetup_delete_failed">Dosya silinemedi</string>
+</resources>

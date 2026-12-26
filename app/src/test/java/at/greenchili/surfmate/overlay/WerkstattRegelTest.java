@@ -75,7 +75,11 @@ public class WerkstattRegelTest {
         assertFalse(WerkstattRegel.ausJson(new JSONObject(), 0).eingeschaltet());
         JSONObject gut = an(8 * H).alsJson(MONO);
         assertTrue(WerkstattRegel.ausJson(gut, 0).eingeschaltet());
-        assertFalse(gut.toString(), gut.toString().contains("4711"));
+        JSONObject ohneZufall = new JSONObject(gut.toString());   // Salz und Hash sind zufällige Hexziffern, „4711“ kann darin vorkommen
+        ohneZufall.remove("salz");
+        ohneZufall.remove("hash");
+        assertFalse(gut.toString(), ohneZufall.toString().contains("4711"));
+        assertEquals(64, gut.getString("hash").length());
         for (String k : new String[] {"start", "bis", "dauer", "verbraucht", "salz", "hash"}) {
             JSONObject j = new JSONObject(gut.toString());
             j.remove(k);

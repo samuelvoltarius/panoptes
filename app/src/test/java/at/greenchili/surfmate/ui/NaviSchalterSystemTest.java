@@ -38,7 +38,7 @@ public class NaviSchalterSystemTest {
         assertTrue(sys.contains("id=\"navigationFelder\""));
         assertTrue(sys.contains("PanoptesSystemOverview.naviFelder"));
         assertTrue(sys.contains("store.zeichne(document.getElementById('navigationFelder'), { gruppe: 'system', nur: naviKeys });"));
-        assertTrue("Zwischenspeicher neu", sys.contains("system-overview.js?v=16"));
+        assertTrue("Zwischenspeicher neu", sys.contains("system-overview.js?v=17"));
         for (String k : KEYS) {
             assertFalse("keine Kopie der Liste in system.html: " + k, sys.contains("'" + k + "'"));
         }
@@ -61,7 +61,9 @@ public class NaviSchalterSystemTest {
                 {"fr", "Réglages → Tous les réglages → Voiture et affichage → Navigation"},
                 {"it", "Impostazioni → Tutte le impostazioni → Auto e display → Navigazione"},
                 {"nl", "Instellingen → Alle instellingen → Auto en scherm → Navigatie"},
-                {"es", "Ajustes → Todos los ajustes → Coche y pantalla → Navegación"}, {"pt", "Definições → Todas as definições → Carro e ecrã → Navegação"}};
+                {"es", "Ajustes → Todos los ajustes → Coche y pantalla → Navegación"}, {"pt", "Definições → Todas as definições → Carro e ecrã → Navegação"},
+                {"tr", "Ayarlar → Tüm ayarlar → Araç ve ekran → Navigasyon"}, {"pl", "Ustawienia → Wszystkie ustawienia → Auto i ekran → Nawigacja"},
+                {"hu", "Beállítások → Minden beállítás → Autó és kijelző → Navigáció"}};
         for (String[] w : weg) {
             JSONObject j = new JSONObject(lies("i18n/" + w[0] + ".json"));
             JSONObject sys = j.getJSONObject("system");

@@ -294,7 +294,7 @@ class LauncherEigenstaendigTest {
         val k = listOf("mit_panoptes", "mit_panoptes_link", "mit_panoptes_seite", "stand_frage_titel", "stand_frage_text", "stand_frage_ja",
             "stand_frage_ok", "eigen_update_text", "eigen_update_laedt", "eigen_update_laden", "eigen_update_erlaubnis",
             "eigen_update_fehler", "einr_lokal_text", "einr_lokal_keine_seite", "stand_gps_knopf", "stand_gps_erklaerung", "stand_gps_erlauben")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = File(res, "$d/strings.xml").readText()
             for (n in k) assertTrue("$d $n", x.contains("name=\"$n\""))
             assertTrue("$d mit_panoptes mit Platzhalter", Regex("name=\"mit_panoptes\">[^<]*%1\\\$s<").containsMatchIn(x))

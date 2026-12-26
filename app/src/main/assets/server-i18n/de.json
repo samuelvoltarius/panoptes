@@ -439,6 +439,10 @@
         "label": "Auto wird abgeschleppt",
         "note": "Das geparkte Auto wird angehoben oder wegbewegt, ohne dass es eingeschaltet ist."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Akkuheizung nicht ausgeschaltet",
+        "note": "Nur mit „Akku warm zur Abfahrt“: wenn das Ausschalten nach mehreren Versuchen nicht geklappt hat."
+      },
       "pflege_faellig": {
         "label": "Wartung und Räder fällig",
         "note": "Nur was du im Fahrtenbuch unter „Pflege“ einträgst. Einmal vorher und einmal zum Termin."
@@ -482,6 +486,8 @@
     "werkstatt_pin_text": "Am Autobildschirm wurde {0} Mal eine falsche PIN eingegeben.",
     "ereignis_title": "Ereignis um {0} gesichert",
     "pflege_titel": "Pflege",
+    "akku_heizt_titel": "Akku heizt vielleicht noch",
+    "akku_heizt_text": "Panoptes konnte die Akkuheizung nicht ausschalten. Bitte unter Klima „Akku heizen aus“ antippen.",
     "pflege_faellig": "{0}: fällig",
     "pflege_bald": "{0}: bald fällig",
     "reicht_nicht_titel": "Reicht nicht – neue Route?",

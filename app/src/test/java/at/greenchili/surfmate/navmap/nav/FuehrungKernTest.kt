@@ -55,6 +55,8 @@ class FuehrungKernTest {
         // Seit 26.12.2026 kennt der Planer auch Spanisch und Portugiesisch
         assertEquals("es", ValhallaRouteClient.sprache("es-ES"))
         assertEquals("pt", ValhallaRouteClient.sprache("pt"))
+        // Türkisch, Polnisch, Ungarisch: vom Planer nicht bestätigt, also englische Abbiegetexte (und englische Stimme, NavVoice)
+        for (l in listOf("tr", "pl", "hu")) assertEquals("en", ValhallaRouteClient.sprache(l))
         assertEquals("en", ValhallaRouteClient.sprache(null))
     }
 
@@ -192,7 +194,7 @@ class FuehrungKernTest {
         val sys = quelle("assets/web/local/system.html")
         assertTrue(sys.contains("id=\"planerKarte\"") && sys.contains("data-i18n=\"system.planer_title\""))
         val res = mapOf("de" to "values-de", "en" to "values", "fr" to "values-fr", "it" to "values-it", "nl" to "values-nl",
-            "es" to "values-es", "pt" to "values-pt")
+            "es" to "values-es", "pt" to "values-pt", "tr" to "values-tr", "pl" to "values-pl", "hu" to "values-hu")
         for ((l, ordner) in res) {
             val t = JSONObject(quelle("assets/web/i18n/$l.json"))
             val weg = t.getJSONObject("shell").getString("sec_einstellungen") + " → " +
@@ -229,7 +231,7 @@ class FuehrungKernTest {
         assertEquals("nur die zwei gesperrten showSoftInput", 2, Regex("imm\\.showSoftInput\\(input").findAll(a).count())
         assertTrue(a.contains("input.showSoftInputOnFocus = !fahrsperre()"))
         assertTrue(a.contains("const val FAHRT_SPERRE_MPS = 1.5"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = quelle("res/$d/strings.xml")
             for (k in listOf("roadsense_map_fuehrung_keine_karte", "roadsense_map_fuehrung_kein_standort", "roadsense_map_suche_fahrt"))
                 assertTrue("$d $k", x.contains("<string name=\"$k\">"))

@@ -123,7 +123,7 @@
     <string name="klima_luft_hoch">Fanı artır</string>
     <string name="klima_an_aus">Klima aç/kapat</string>
     <string name="klima_nicht_erlaubt">Klima kontrolü, Panoptes ile aynı imzaya sahip bir Panoptes Launcher gerektirir.</string>
-    <string name="klima_gesperrt">Klima şu anda kilitli.</string>
+    <string name="klima_gesperrt">Klima şu anda kullanılamıyor.</string>
     <string name="klima_keine_wirkung">Klima sistemi yanıt vermedi.</string>
     <string name="klima_stufe_unbekannt">Fan kademesi bilinmiyor. Önce klimayı aç.</string>
     <string name="update_titel">Güncelleme mevcut</string>
@@ -208,7 +208,7 @@
     <string name="groesse_kleiner">Daha küçük</string>
     <string name="groesse_groesser">Daha büyük</string>
     <string name="groesse_hinweis">“Otomatik”, launcher’ı ekranına uyarlar. Yine de her şey fazla büyük veya küçük görünüyorsa Daha küçük veya Daha büyük’ü seç.</string>
-    <string name="erweitert">Daha fazla</string>
+    <string name="erweitert">Diğer</string>
     <string name="grp_aussehen">Görünüm</string>
     <string name="grp_startseite">Ana sayfa</string>
     <string name="grp_musik">Müzik ve ses</string>
@@ -267,7 +267,7 @@
     <string name="widget_laden">Şarj</string>
     <string name="widget_kamera">Canlı kamera</string>
     <string name="schloss_zu">Kilitli</string>
-    <string name="schloss_offen">Kilitsiz</string>
+    <string name="schloss_offen">Kilidi açık</string>
     <string name="schloss_frage">Kilitleme ve kilit açma Panoptes’te yapılır; komutu orada onaylarsın. Panoptes şimdi açılsın mı?</string>
     <string name="in_panoptes">Panoptes’te aç</string>
     <string name="laden_aktiv">Şarj oluyor</string>
@@ -310,7 +310,7 @@
     <string name="schnell_haus">Ana ekran</string>
     <string name="schnell_leiser">Sesi kıs</string>
     <string name="schnell_lauter">Sesi aç</string>
-    <string name="schnell_hinweis">Ana ekran, Geri, Son uygulama ve ses düğmeleri olan küçük bir çubuk diğer uygulamaların üzerinde kalır. Geri vitesde ve launcher’ın üzerinde kaybolur.</string>
+    <string name="schnell_hinweis">Ana ekran, Geri, Son uygulama ve ses düğmeleri olan küçük bir çubuk diğer uygulamaların üzerinde kalır. Geri viteste ve launcher’ın üzerinde kaybolur.</string>
     <string name="schnell_recht_text">Çubuğun diğer uygulamaların üzerinde görünmesi için Android’in “Diğer uygulamaların üzerinde göster” iznine ihtiyacı var. Android şimdi ayarı açıyor – orada Panoptes Launcher’a izin ver.</string>
     <string name="tagnacht">Otomatik gündüz/gece</string>
     <string name="tagnacht_hinweis">Geceleyin “Gece” tasarımı geçerlidir. Saat, araçtaki güneş konumundan, yoksa saatten alınır.</string>
@@ -344,8 +344,8 @@
     <string name="seitenblick_aus">Kapat</string>
     <string name="seitenblick_ist_an">Sinyal verirken yan görüntü açık.</string>
     <string name="seitenblick_ist_aus">Sinyal verirken yan görüntü kapalı.</string>
-    <string name="seitenblick_fehler">Yan görüntü değiştirilemedi. Hiçbir şey değişmedi. Lütfen daha sonra tekrar dene veya Panoptes’te kontrol et.</string>
-    <string name="seitenblick_nicht_erreichbar">Panoptes şu anda yanıt vermiyor, bu yüzden yan görüntü ayarı gösterilemiyor. Lütfen birazdan tekrar dene.</string>
+    <string name="seitenblick_fehler">Yan görüntü değiştirilemedi. Hiçbir şey değişmedi. Daha sonra tekrar dene veya Panoptes’te kontrol et.</string>
+    <string name="seitenblick_nicht_erreichbar">Panoptes şu anda yanıt vermiyor, bu yüzden yan görüntü ayarı gösterilemiyor. Birazdan tekrar dene.</string>
     <string name="hg_motiv">Desen</string>
     <string name="motiv_1">Dalgalar</string>
     <string name="motiv_2">Noktalar</string>
@@ -413,7 +413,7 @@
     <string name="fenster_spalt">Aralık bırak (havalandır)</string>
     <string name="fenster_alle_stand">%2$d yan camdan %1$d tanesi açık.</string>
     <string name="fenster_alle_achtung">Camlarda el veya hayvan olmadığından emin ol.</string>
-    <string name="fenster_sperre_fahrt">Sürüş sırasında kilitli – önce dur.</string>
+    <string name="fenster_sperre_fahrt">Sürüş sırasında kullanılamaz – önce dur.</string>
     <string name="ansicht_verriegelt">Kilitli</string>
     <string name="ansicht_entriegelt">Kilitsiz</string>
     <string name="ansicht_tuer_offen">Kapı açık</string>
@@ -518,8 +518,8 @@
     <string name="einr_alles_byd">Her şey BYD’ye geri</string>
     <string name="einr_alles_byd_frage">Ana ekran BYD’ye dönsün ve tüm uygulamaların üzerindeki çubuk kapatılsın mı?</string>
     <string name="einr_alles_byd_ok">Her şey BYD’ye geri döndü.</string>
-    <string name="einr_alles_byd_lokal">Panoptes Launcher artık ana ekran değil. Panoptes yanıt vermedi; lütfen anahtarı daha sonra Panoptes’te kontrol et.</string>
-    <string name="einr_fehler_kern">Panoptes yanıt vermiyor. Lütfen Panoptes’i açıp yeniden dene.</string>
+    <string name="einr_alles_byd_lokal">Panoptes Launcher artık ana ekran değil. Panoptes yanıt vermedi; anahtarı daha sonra Panoptes’te kontrol et.</string>
+    <string name="einr_fehler_kern">Panoptes yanıt vermiyor. Panoptes’i açıp yeniden dene.</string>
     <string name="einr_fertig">Tamam</string>
     <string name="einr_nochmal">Yeniden dene</string>
     <string name="widget_sprache">Konuş</string>
@@ -580,7 +580,7 @@
     <string name="datei_qr_schliessen">Kapat</string>
     <string name="datei_qr_empfangen">Alındı: %1$s</string>
     <string name="datei_qr_laeuft_ue">Dosya aktarılıyor …</string>
-    <string name="datei_qr_abgelaufen">Süresi doldu – lütfen yenile</string>
+    <string name="datei_qr_abgelaufen">Süresi doldu – yenile</string>
     <string name="datei_qr_kein_lan">Yerel ağ yok. Arabayı Wi-Fi’ye bağla veya hotspot’u aç.</string>
     <string name="datei_qr_fehler">Olmadı.</string>
     <string name="datei_qr_hinweis">Telefon ve araba aynı Wi-Fi veya hotspot üzerinde olmalı.</string>

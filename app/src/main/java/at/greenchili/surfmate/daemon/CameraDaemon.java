@@ -1650,7 +1650,7 @@ public class CameraDaemon {
             if (codec != null) {
                 // Just update the config, don't reinitialize encoder
                 at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec videoCodec;
-                switch (codec.toUpperCase()) {
+                switch (codec.toUpperCase(java.util.Locale.ROOT)) {
                     case "H265":
                     case "HEVC":
                         videoCodec = at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec.H265;
@@ -4733,7 +4733,7 @@ public class CameraDaemon {
             String persistedCodec = HttpServer.getRecordingCodec();
             if (persistedCodec != null) {
                 at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec videoCodec;
-                switch (persistedCodec.toUpperCase()) {
+                switch (persistedCodec.toUpperCase(java.util.Locale.ROOT)) {
                     case "H265":
                     case "HEVC":
                         videoCodec = at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec.H265;
@@ -4769,7 +4769,7 @@ public class CameraDaemon {
                 String persistedBitrate = HttpServer.getRecordingBitrate();
                 if (persistedBitrate != null) {
                     at.greenchili.surfmate.surveillance.GpuPipelineConfig.BitratePreset preset;
-                    switch (persistedBitrate.toUpperCase()) {
+                    switch (persistedBitrate.toUpperCase(java.util.Locale.ROOT)) {
                         case "LOW":
                             preset = at.greenchili.surfmate.surveillance.GpuPipelineConfig.BitratePreset.LOW;
                             break;
@@ -9190,7 +9190,7 @@ public class CameraDaemon {
         try {
             at.greenchili.surfmate.automation.Automations.update(
                     at.greenchili.surfmate.automation.condition.BydEvent.GEAR,
-                    at.greenchili.surfmate.monitor.GearMonitor.gearToString(gear).toLowerCase());
+                    at.greenchili.surfmate.monitor.GearMonitor.gearToString(gear).toLowerCase(java.util.Locale.ROOT));
         } catch (Throwable t) {
             if (!redundant) log("gear automation publish failed: " + t.getMessage());
         }
@@ -9536,6 +9536,10 @@ public class CameraDaemon {
     private static void startStandWachZustand() {
         Thread t = new Thread(() -> {
             boolean ruhezone = false;
+            // 0.1.43.57 Verlust im Stand nach Verursacher: dieser Takt merkt sich nur, was ohnehin läuft
+            final at.greenchili.surfmate.monitor.StandPhasen phasen = new at.greenchili.surfmate.monitor.StandPhasen(
+                    (id, von, bis, klasse, kwhVon, kwhBis) -> at.greenchili.surfmate.monitor.SocHistoryDatabase
+                            .getInstance().schreibeStandPhase(id, von, bis, klasse, kwhVon, kwhBis));
             while (true) {
                 try {
                     at.greenchili.surfmate.surveillance.GpuSurveillancePipeline p = gpuPipeline;
@@ -9558,15 +9562,17 @@ public class CameraDaemon {
                     ruhezone = at.greenchili.surfmate.power.StandWachBedarf.ruhezoneBelegt(ruhezone, accAus,
                             at.greenchili.surfmate.surveillance.SafeLocationManager.getInstance().isInSafeZone(),
                             fix > 0 ? android.os.SystemClock.elapsedRealtime() - fix : -1L);
-                    at.greenchili.surfmate.power.StandWachBedarf.schreibe(
-                            at.greenchili.surfmate.power.StandWachBedarf.zustand(System.currentTimeMillis(),
-                                    android.os.SystemClock.uptimeMillis(),
+                    long jetzt = System.currentTimeMillis(), wachMs = android.os.SystemClock.uptimeMillis();
+                    org.json.JSONObject z =
+                            at.greenchili.surfmate.power.StandWachBedarf.zustand(jetzt, wachMs,
                                     p != null && p.isRunning(),
                                     p != null && p.isRecording(),
                                     at.greenchili.surfmate.surveillance.GuardStopMonitor.aktuellerGrund(),
                                     at.greenchili.surfmate.camping.Camping.aktiv(),
                                     at.greenchili.surfmate.camping.Tiermodus.aktiv(),
-                                    fernansicht, accAus, mqtt, ruhezone));
+                                    fernansicht, accAus, mqtt, ruhezone);
+                    at.greenchili.surfmate.power.StandWachBedarf.schreibe(z);
+                    standPhase(phasen, z, p, accAus, jetzt, wachMs);
                 } catch (Throwable t2) {
                     log("StandWachZustand: " + t2.getMessage());
                 }
@@ -9579,6 +9585,31 @@ public class CameraDaemon {
         }, "StandWachZustand");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** 0.1.43.57: aktuelle Phase im Stand merken. Nur vorhandene Werte aus dem Speicher, keine Abfrage am Auto. */
+    private static void standPhase(at.greenchili.surfmate.monitor.StandPhasen phasen, org.json.JSONObject z,
+                                   at.greenchili.surfmate.surveillance.GpuSurveillancePipeline p, boolean accAus,
+                                   long jetzt, long wachMs) {
+        try {
+            Boolean aus = at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative() ? accAus : null;
+            String klasse = at.greenchili.surfmate.monitor.StandPhasen.RUHE;
+            double kwh = Double.NaN;
+            if (aus != null) {
+                kwh = at.greenchili.surfmate.monitor.VehicleDataMonitor.getInstance().getBatteryRemainPowerKwh();
+            }
+            if (accAus) {
+                boolean kamera = p != null && p.isRunning();
+                klasse = at.greenchili.surfmate.monitor.StandPhasen.klasse(
+                        z.optBoolean("camping") || z.optBoolean("tiermodus")
+                                || at.greenchili.surfmate.byd.KlimaZustand.fernLaeuft(),
+                        kamera && surveillanceEnabled && p.isSurveillanceMode(), kamera,
+                        at.greenchili.surfmate.power.StandWachBedarf.wachHalten(z, jetzt, wachMs));
+            }
+            phasen.takt(jetzt, android.os.SystemClock.elapsedRealtime(), wachMs, aus, klasse, kwh);
+        } catch (Throwable t) {
+            // Beiwerk: darf den Zustand fürs Wachhalten nie stören
+        }
     }
 
     /** Anbindung des Wächter-Stopps an diesen Daemon. */
@@ -9663,7 +9694,7 @@ public class CameraDaemon {
     public static void setRecordingBitrate(String bitrate) {
         if (bitrate == null) return;
         String tier;
-        switch (bitrate.toUpperCase()) {
+        switch (bitrate.toUpperCase(java.util.Locale.ROOT)) {
             case "LOW":    tier = "ECONOMY"; break;
             case "MEDIUM": tier = "STANDARD"; break;
             case "HIGH":   tier = "HIGH"; break;
@@ -9685,7 +9716,7 @@ public class CameraDaemon {
 
         try {
             at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec videoCodec;
-            switch (codec.toUpperCase()) {
+            switch (codec.toUpperCase(java.util.Locale.ROOT)) {
                 case "H265":
                 case "HEVC":
                     videoCodec = at.greenchili.surfmate.surveillance.GpuPipelineConfig.VideoCodec.H265;
@@ -9843,7 +9874,7 @@ public class CameraDaemon {
 
         try {
             at.greenchili.surfmate.recording.RecordingModeManager.Mode modeEnum =
-                at.greenchili.surfmate.recording.RecordingModeManager.Mode.valueOf(mode.toUpperCase());
+                at.greenchili.surfmate.recording.RecordingModeManager.Mode.valueOf(mode.toUpperCase(java.util.Locale.ROOT));
             recordingModeManager.setMode(modeEnum);
             log("Recording mode set to: " + mode);
         } catch (IllegalArgumentException e) {
@@ -10336,7 +10367,7 @@ public class CameraDaemon {
             if (tags != null) {
                 for (String tag : tags) {
                     int id = (int) mGetId.invoke(null, tag);
-                    log("FOUND: [" + tag.toUpperCase() + "] -> ID: " + id);
+                    log("FOUND: [" + tag.toUpperCase(java.util.Locale.ROOT) + "] -> ID: " + id);
                 }
             }
         } catch (Exception e) {

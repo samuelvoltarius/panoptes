@@ -445,6 +445,10 @@
         "label": "Voiture remorquée",
         "note": "La voiture garée est soulevée ou déplacée alors qu’elle est éteinte."
       },
+      "vehicle_battery_heat_on": {
+        "label": "Chauffage de la batterie non coupé",
+        "note": "Seulement avec « Batterie chaude au départ » : si l’arrêt a échoué après plusieurs essais."
+      },
       "pflege_faellig": {
         "label": "Entretien et roues à échéance",
         "note": "Seulement ce que vous indiquez dans le carnet de route sous « Entretien ». Une fois avant et une fois à l’échéance."
@@ -488,6 +492,8 @@
     "werkstatt_pin_text": "Un code PIN erroné a été saisi {0} fois sur l’écran de la voiture.",
     "ereignis_title": "Événement de {0} enregistré",
     "pflege_titel": "Entretien",
+    "akku_heizt_titel": "La batterie chauffe peut-être encore",
+    "akku_heizt_text": "Panoptes n’a pas pu couper le chauffage de la batterie. Touchez « Chauffer la batterie : arrêt » sous Climatisation.",
     "pflege_faellig": "{0} : à faire",
     "pflege_bald": "{0} : bientôt à faire",
     "reicht_nicht_titel": "Autonomie insuffisante – nouvel itinéraire ?",

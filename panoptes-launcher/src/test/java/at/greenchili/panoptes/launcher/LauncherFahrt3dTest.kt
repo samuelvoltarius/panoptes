@@ -261,7 +261,7 @@ class LauncherFahrt3dTest {
 
     @Test
     fun alleSprachen() {
-        val ordner = listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr")
+        val ordner = listOf("values", "values-de", "values-es", "values-fr", "values-it", "values-nl", "values-pt", "values-tr", "values-pl", "values-hu")
         fun e(d: String) = Regex("""<string name="([^"]+)">(.*?)</string>""").findAll(lies(l + "res/$d/strings_fahrt3d.xml")).associate { it.groupValues[1] to it.groupValues[2] }
         val basis = e("values"); assertTrue(basis.size >= 30)
         for (d in ordner) {

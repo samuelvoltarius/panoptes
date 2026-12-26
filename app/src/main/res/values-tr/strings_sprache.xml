@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sprache_titel">Sesli komutlar</string>
+    <string name="sprache_hoere">Dinliyorum …</string>
+    <string name="sprache_beispiel">Örneğin şunları söyle: “climate on”, “warmer”, “navigate home”, “next song”, “range”.</string>
+    <string name="sprache_nicht_verstanden">Anlaşılmadı</string>
+    <string name="sprache_verboten">Korna, sinyal, farlar ve alarm sesle asla çalışmaz.</string>
+    <string name="sprache_navi_heim">Eve rota gösteriliyor. Yola çıkmak için haritada “Başlat”a dokun.</string>
+    <string name="sprache_kein_zuhause">Henüz ev kaydedilmedi. Önce navigasyonda “Ev” konumunu belirle.</string>
+    <string name="sprache_frage_klima_an">Klima açılsın mı?</string>
+    <string name="sprache_frage_klima_aus">Klima kapatılsın mı?</string>
+    <string name="sprache_frage_waermer">Bir kademe daha sıcak olsun mu?</string>
+    <string name="sprache_frage_kaelter">Bir kademe daha soğuk olsun mu?</string>
+    <string name="sprache_ja_nein">“yes” veya “no” de ya da dokun. Yanıt yoksa Hayır sayılır.</string>
+    <string name="sprache_ja">Evet</string>
+    <string name="sprache_nein">Hayır</string>
+    <string name="sprache_abgebrochen">İptal edildi. Hiçbir şey değiştirilmedi.</string>
+    <string name="sprache_schalter_aus">Sesli komutlar kapalı. Ayarlar → Tüm ayarlar → Veri paylaşımı altından aç.</string>
+    <string name="sprache_grenze">Klima zaten sınırda.</string>
+    <string name="sprache_stufe_unbekannt">Klima kademesi şu an okunamıyor. Hiçbir şey değiştirilmedi.</string>
+    <string name="sprache_fehler">Olmadı.</string>
+    <string name="sprache_reichweite_unbekannt">Menzil şu an bilinmiyor.</string>
+    <string name="sprache_ort_unbekannt">Ağ olmadan yer şu an bilinmiyor.</string>
+    <string name="sprache_reichweite">Menzil: %1$d km</string>
+    <string name="sprache_ort">Konumun: %1$s</string>
+    <string name="sprache_musik_weiter">Sonraki şarkı</string>
+    <string name="sprache_musik_zurueck">Önceki şarkı</string>
+    <string name="sprache_musik_pause">Duraklatıldı</string>
+    <string name="sprache_erledigt">Tamamlandı</string>
+    <string name="sprache_mikrofon_belegt">Panoptes şu an ses kaydediyor. Mikrofon kapalı kalır.</string>
+    <string name="sprache_weckwort_aus">Uyandırma sözcüğü kapalı. Ayarlar → Tüm ayarlar → Veri paylaşımı altından aç.</string>
+    <string name="sprache_noch_nicht">Panoptes bu dilde henüz sesli komut tanımıyor (yalnızca Almanca ve İngilizce).</string>
+    <string name="sprache_kein_modell">Bu araçta çevrimdışı konuşma modeli yok. Otomatik olarak hiçbir şey indirilmez.</string>
+    <string name="sprache_kein_mikrofon">Mikrofon izni olmadan sesli komut olmaz.</string>
+    <string name="sprache_keine_anzeige">Uyandırma sözcüğü, üstte “mikrofon dinliyor” yazısını göstermek için izin gerektirir.</string>
+    <string name="sprache_weckwort_start">“%1$s” sözünü dinle</string>
+    <string name="sprache_weckwort_stopp">“%1$s” sözünü artık dinleme</string>
+    <string name="sprache_weckwort_anzeige">Mikrofon “%1$s” sözünü dinliyor – kapatmak için dokun</string>
+    <string name="sprache_schliessen">Kapat</string>
+    <string name="sprachmodell_kanal">Konuşma modeli</string>
+    <string name="sprachmodell_laedt">Konuşma modeli indiriliyor …</string>
+</resources>
