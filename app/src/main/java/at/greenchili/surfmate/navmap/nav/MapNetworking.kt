@@ -166,9 +166,12 @@ object MapNetworking {
      * Call AFTER {@code MapLibre.getInstance(...)} and before the first style load.
      * Idempotent — safe to call on every map open.
      */
-    fun installMapLibreHttpClient() {
+    fun installMapLibreHttpClient(context: android.content.Context) {
         try {
+            // Luftbild (0.1.43.53): Kacheln an der österreichischen Grenze zuschneiden, außerhalb nichts anfragen
+            at.greenchili.surfmate.navmap.Luftbild.vorbereiten(context)
             val tileClient = builder()
+                .addInterceptor(at.greenchili.surfmate.navmap.Luftbild.filter())
                 .connectTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
                 .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
                 .build()

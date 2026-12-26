@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luftbild ein/aus: gestapelte Kartenebenen (eigene Zeichnung, wie im Web). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurface">
+    <path
+        android:pathData="M12,3l9,5 -9,5 -9,-5zM3,12.5l9,5 9,-5M3,17l9,5 9,-5"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round" />
+</vector>

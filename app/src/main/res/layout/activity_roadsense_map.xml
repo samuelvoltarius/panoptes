@@ -389,6 +389,7 @@
             android:id="@+id/fabMap3d"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
             android:contentDescription="@string/roadsense_map_dimension_toggle"
             android:src="@drawable/ic_map_3d"
             app:fabSize="mini"
@@ -398,7 +399,38 @@
             app:pressedTranslationZ="0dp"
             android:stateListAnimator="@null"
             tools:ignore="ImageContrastCheck" />
+
+        <!-- Luftbild von basemap.at (0.1.43.53): nur bei der Community-Karte sichtbar, ab Werk aus. -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabLuftbild"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/karte_luftbild"
+            android:src="@drawable/ic_map_luftbild"
+            android:visibility="gone"
+            app:fabSize="mini"
+            app:backgroundTint="?attr/colorSurfaceContainerHighest"
+            app:tint="?attr/colorOnSurface"
+            app:elevation="0dp"
+            app:pressedTranslationZ="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="ImageContrastCheck" />
     </LinearLayout>
+
+    <!-- Namensnennung, solange das Luftbild an ist (Bedingung von basemap.at, CC BY 4.0). -->
+    <TextView
+        android:id="@+id/luftbildNennung"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="8dp"
+        android:background="#CC0A2238"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:text="@string/karte_luftbild_quelle"
+        android:textColor="#EAF6F8"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
     <!-- Zoom +/- stack, bottom-end above the locate FAB. Mini FABs in a tonal
          surface so they read as map controls, not primary actions. -->

@@ -42,9 +42,13 @@ import org.maplibre.android.style.layers.FillExtrusionLayer
 import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.layers.PropertyValue
+import org.maplibre.android.style.layers.RasterLayer
 import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.sources.RasterSource
+import org.maplibre.android.style.sources.TileSet
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.Point
 import at.greenchili.surfmate.navmap.nav.ForwardGeocoder
@@ -455,7 +459,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // run after getInstance() and before the first style load. Without it the
         // basemap would bypass sing-box/Tailscale on a proxied head unit while
         // search/routing (already proxy-aware) worked.
-        at.greenchili.surfmate.navmap.nav.MapNetworking.installMapLibreHttpClient()
+        at.greenchili.surfmate.navmap.nav.MapNetworking.installMapLibreHttpClient(this)
 
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -546,6 +550,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             else fab.setOnClickListener { cycleMapTheme() }
         }
         updateMapThemeFab()
+        findViewById<FloatingActionButton>(R.id.fabLuftbild)?.setOnClickListener { luftbildUmschalten() }
 
         // Explicit zoom +/- (MapLibre 11.x has no built-in zoom buttons; on a
         // head-unit an on-screen control is expected over pinch alone).
@@ -1722,6 +1727,9 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         //     and BEFORE the overlay layers below so it never touches our route/puck.
         recolorBasemapForTheme(style)
 
+        // 5g) Luftbild (0.1.43.53): gemerkter Stand, nur Community-Karte, nie auf dem Tacho.
+        luftbildNachStil(style)
+
         // 6+7) Tap-to-verify (query the hazard symbol layer at the tap point) and
         //      refetch on every camera-idle (debounced inside). Wired ONCE — a style
         //      reload re-runs onStyleLoaded but the map listeners persist, so a guard
@@ -2413,6 +2421,121 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             fab.backgroundTintList = android.content.res.ColorStateList.valueOf(
                 com.google.android.material.color.MaterialColors.getColor(fab, attr)
             )
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // Luftbild (basemap.at, nur Österreich) – 0.1.43.53
+    // ---------------------------------------------------------------------
+
+    private var luftbildAn = false
+    /** Deckkraft der Straßen und Sichtbarkeit der 3D-Gebäude vor dem Einschalten, zum Zurücksetzen. */
+    private val luftbildVorher = HashMap<String, PropertyValue<*>>()
+
+    /** Nach jedem (Neu-)Laden des Stils: Knopf nur bei der Community-Karte, gemerkten Stand wieder anwenden. */
+    private fun luftbildNachStil(style: Style) {
+        val moeglich = !clusterMode &&
+            kartenquelleStand == at.greenchili.surfmate.einstellungen.Kartenquelle.COMMUNITY
+        findViewById<View>(R.id.fabLuftbild)?.visibility = if (moeglich) View.VISIBLE else View.GONE
+        luftbildVorher.clear()
+        luftbildAn = false
+        val an = moeglich && getSharedPreferences(PREFS_NAVMAP, MODE_PRIVATE).getBoolean(KEY_LUFTBILD, false)
+        if (an) luftbildSetzen(style, true) else luftbildAnzeige()
+    }
+
+    /** Beim ersten Mal steht da, wer die Bilder liefert und was der Anbieter sieht (Datenschutz Regel Nr. 2). */
+    private fun luftbildUmschalten() {
+        val prefs = getSharedPreferences(PREFS_NAVMAP, MODE_PRIVATE)
+        val an = !luftbildAn
+        fun los() {
+            val style = map?.style?.takeIf { it.isFullyLoaded } ?: return
+            prefs.edit().putBoolean(KEY_LUFTBILD, an).apply()
+            luftbildSetzen(style, an)
+            showSnackbar(getString(if (an) R.string.karte_luftbild_an else R.string.karte_luftbild_aus))
+        }
+        if (!an || prefs.getBoolean(KEY_LUFTBILD_ERKLAERT, false)) { los(); return }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.karte_luftbild_titel)
+            .setMessage(R.string.karte_luftbild_text)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.karte_luftbild_zeigen) { _, _ ->
+                prefs.edit().putBoolean(KEY_LUFTBILD_ERKLAERT, true).apply()
+                los()
+            }
+            .show()
+    }
+
+    /** Bild unter Straßen und Beschriftung legen bzw. wieder wegnehmen, ohne den Stil neu zu laden. */
+    private fun luftbildSetzen(style: Style, an: Boolean) {
+        try {
+            if (an && style.getLayer(LUFTBILD_ID) == null) {
+                if (style.getSource(LUFTBILD_ID) == null) {
+                    val satz = TileSet("2.1.0", Luftbild.KACHELN)
+                    satz.setMinZoom(Luftbild.MIN_ZOOM.toFloat())
+                    satz.setMaxZoom(Luftbild.MAX_ZOOM.toFloat())
+                    // Keine Bounds: TileSet.setBounds ruft sich in MapLibre endlos selbst auf. Außerhalb antwortet Luftbild.filter().
+                    satz.attribution = "basemap.at"
+                    style.addSource(RasterSource(LUFTBILD_ID, satz, 256))
+                }
+                val vor = style.layers.firstOrNull { it is LineLayer || it is SymbolLayer }
+                val bild = RasterLayer(LUFTBILD_ID, LUFTBILD_ID).apply { minZoom = Luftbild.MIN_ZOOM.toFloat() }
+                if (vor != null) style.addLayerBelow(bild, vor.id) else style.addLayer(bild)
+                // Gebäudeflächen unter das Bild: in Österreich verdeckt, jenseits der Grenze weiter zu sehen
+                style.getLayer("buildings-flat")?.let { if (style.removeLayer(it)) style.addLayerBelow(it, LUFTBILD_ID) }
+            }
+            style.getLayer(LUFTBILD_ID)?.setProperties(
+                PropertyFactory.visibility(if (an) Property.VISIBLE else Property.NONE))
+            for (l in style.layers) {
+                val strasse = l is LineLayer && (l.id.startsWith("roads-") || l.id.startsWith("rail"))
+                if (!strasse && l !is FillExtrusionLayer) continue
+                if (an) {
+                    if (!luftbildVorher.containsKey(l.id)) {
+                        luftbildVorher[l.id] = if (l is LineLayer) l.lineOpacity else l.visibility
+                    }
+                    l.setProperties(if (l is LineLayer) PropertyFactory.lineOpacity(0.5f)
+                                    else PropertyFactory.visibility(Property.NONE))
+                } else {
+                    val alt = luftbildVorher[l.id] ?: continue
+                    if (l is LineLayer) {
+                        val e = alt.expression
+                        l.setProperties(if (e != null) PropertyFactory.lineOpacity(e)
+                                        else PropertyFactory.lineOpacity((alt.value as? Float) ?: 1f))
+                    } else l.setProperties(PropertyFactory.visibility((alt.value as? String) ?: Property.VISIBLE))
+                }
+            }
+            if (!an) luftbildVorher.clear()
+            luftbildAn = an
+        } catch (t: Throwable) {
+            android.util.Log.w("RoadSenseMap", "Luftbild", t)
+        }
+        luftbildAnzeige()
+    }
+
+    /** Knopf einfärben; Namensnennung immer sichtbar, solange das Luftbild an ist (Bedingung von basemap.at). */
+    private fun luftbildAnzeige() {
+        findViewById<FloatingActionButton>(R.id.fabLuftbild)?.let { fab ->
+            val attr = if (luftbildAn) androidx.appcompat.R.attr.colorPrimary
+                       else com.google.android.material.R.attr.colorSurfaceContainerHighest
+            fab.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                com.google.android.material.color.MaterialColors.getColor(fab, attr))
+            fab.imageTintList = android.content.res.ColorStateList.valueOf(
+                com.google.android.material.color.MaterialColors.getColor(fab,
+                    if (luftbildAn) com.google.android.material.R.attr.colorOnPrimary
+                    else com.google.android.material.R.attr.colorOnSurface))
+            fab.isSelected = luftbildAn
+        }
+        findViewById<android.widget.TextView>(R.id.luftbildNennung)?.let { n ->
+            n.visibility = if (luftbildAn) View.VISIBLE else View.GONE
+            (n.layoutParams as? android.view.ViewGroup.MarginLayoutParams)?.let { p ->
+                p.bottomMargin = rootBottomInsetPx() + (36 * resources.displayMetrics.density).toInt()
+                n.layoutParams = p
+            }
+            n.setOnClickListener {
+                try {
+                    startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://basemap.at")))
+                } catch (_: Throwable) {}
+            }
         }
     }
 
@@ -6512,6 +6635,10 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         const val MAP_THEME_LIGHT = 1
         const val MAP_THEME_DARK = 2
         const val KEY_MAP_THEME = "map_theme_mode" // persisted map theme override
+
+        const val LUFTBILD_ID = "roadsense-luftbild"
+        const val KEY_LUFTBILD = "luftbild"                     // ab Werk aus
+        const val KEY_LUFTBILD_ERKLAERT = "luftbild_erklaert"
 
         const val EMPTY_FEATURE_COLLECTION =
             "{\"type\":\"FeatureCollection\",\"features\":[]}"

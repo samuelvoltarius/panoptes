@@ -48,8 +48,8 @@
   "v": "3"
  },
  "app-shell.css": {
-  "sha256": "15470833d4cce12b1e8c5619e4e7ed75b4a9cb7a2f2744b6d190418a39a6bfc2",
-  "v": "pn13"
+  "sha256": "71a2bfccbdea74f8b6b7f6fb9c169799e4676a990fc4d1c311c49ec585c6f005",
+  "v": "pn14"
  },
  "app-shell.js": {
   "sha256": "a3e1beeda2edf5654c2706701d2e0951f997373ac7ed8c6d554cfe29fa0defb2",
@@ -283,6 +283,10 @@
   "sha256": "6ad75753aa828b9aebf0b21ea7a2a9d75dbfde0d4df5ac176f157028cc6b401f",
   "v": "5"
  },
+ "luftbild.js": {
+  "sha256": "39c23a2974433035dc4628ca6bb5bd1806a1ee5b7eec32b191ed9a3bbe7c9acb",
+  "v": "1"
+ },
  "map.js": {
   "sha256": "00a5f9c3d54ce582321d85465cac481a50083049307012d62a2d46d85c6d2ec9",
   "v": "10"
@@ -328,8 +332,8 @@
   "v": "2"
  },
  "panoptes-map.js": {
-  "sha256": "405df4018ec0d57814efc6b0ebfcb661270b91100d7681462d894a822f226816",
-  "v": "13"
+  "sha256": "f85f4a428908307de54a1739866047c253517f4ed926b863a81c1cf2c6b17fda",
+  "v": "14"
  },
  "parking-settings.js": {
   "sha256": "86c739e08112f6af3e1ec951f7f00f4b40e0e0fe2b88edc5fa2eca4bb65a1fc3",
@@ -432,8 +436,8 @@
   "v": "index6"
  },
  "styles.css": {
-  "sha256": "d0a7dbb56a55e0c4a33c97db81830cf0181657e8e7cb469eb05e055e3e8e4bd0",
-  "v": "pn20"
+  "sha256": "c5060206024557e7cf24fa48fe56cff078ebdc1e7bfbdac6094d024c99ad8c65",
+  "v": "pn21"
  },
  "surveillance.js": {
   "sha256": "9be137025856319dacb4611490556e493921e06a50d485408e7b4f2c4739ab23",

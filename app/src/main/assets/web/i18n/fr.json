@@ -6158,6 +6158,16 @@
     "fehler": "L’enregistrement a échoué. La source de carte n’a pas changé.",
     "zeit": "La voiture ne répond pas pour le moment. La source de carte n’a pas changé – réessayez dans un instant."
   },
+  "luftbild": {
+    "knopf": "Vue aérienne",
+    "an": "Activer la vue aérienne",
+    "aus": "Désactiver la vue aérienne",
+    "titel": "Vue aérienne de basemap.at",
+    "text": "Les images aériennes viennent directement de basemap.at, un service des Länder autrichiens. Le fournisseur voit votre adresse IP et la zone affichée, donc à peu près où se trouve votre voiture. Ces images consomment plus de données que la carte normale et n’existent que pour l’Autriche.",
+    "zeigen": "Afficher la vue aérienne",
+    "abbrechen": "Annuler",
+    "nennung": "Source des données :"
+  },
   "speedcam": {
     "karte_titel": "Radars sur la carte",
     "rechtshinweis": {

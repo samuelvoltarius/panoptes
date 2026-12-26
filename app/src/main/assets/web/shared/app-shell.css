@@ -154,6 +154,19 @@ html[data-cap-hud="0"] [data-needs~="hud"] { display: none !important; }
 .pn-marker-end { border-color: var(--status-danger); color: var(--status-danger); border-radius: 50%; }
 .pn-mode-ctrl .pn-mode-btn { width: 29px; height: 29px; font: 700 14px var(--family-display, sans-serif); color: #EAF6F8; letter-spacing: .02em; }
 .pn-mode-ctrl .pn-mode-btn:hover { color: var(--sm-aqua); }
+.pn-luft-ctrl .pn-luft-btn { width: 29px; height: 29px; display: flex; align-items: center; justify-content: center; color: #EAF6F8; }
+.pn-luft-ctrl .pn-luft-btn[aria-pressed="true"] { color: #071a2b; background: var(--sm-aqua, #5FD6E6) !important; }
+.pn-luft-nennung { background: rgba(10, 34, 56, .8); color: #EAF6F8; font-size: 14px; padding: 2px 8px; border-radius: 6px; }
+.pn-luft-nennung a { color: inherit; text-decoration: underline; }
+.pn-luft-box { position: absolute; z-index: 1100; top: 50%; left: 50%; transform: translate(-50%, -50%); box-sizing: border-box;
+               width: calc(100% - 24px); max-width: 460px; max-height: calc(100% - 16px); overflow: auto; padding: 16px 18px;
+               border-radius: 16px; background: var(--surface, #0b2236); color: var(--on-surface, #e6f1f4);
+               border: 1px solid var(--outline, #2a6474); font-size: 15px; line-height: 1.45; }
+.pn-luft-box h3 { margin: 0 0 8px; font-size: 17px; }
+.pn-luft-box p { margin: 0 0 12px; }
+.pn-luft-box button { min-height: 48px; padding: 0 18px; margin: 0 8px 0 0; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer;
+                      border: 1px solid var(--outline, #2a6474); background: transparent; color: inherit; }
+.pn-luft-box .pn-luft-zeigen { background: var(--primary, #5FD6E6); color: var(--on-primary, #06283a); }
 .pn-map-unavailable { display: flex; align-items: center; justify-content: center; color: var(--on-surface-variant); font-size: 14px; }
 .maplibregl-ctrl-group { background: rgba(10, 34, 56, .85) !important; border: 1px solid var(--sm-line); }
 .maplibregl-ctrl-group button span { filter: invert(1); }

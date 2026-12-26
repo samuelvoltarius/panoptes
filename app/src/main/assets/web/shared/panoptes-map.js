@@ -4,6 +4,7 @@
  * Quelle wählt der Nutzer (shared/kartenquelle.js, Standard „keine“):
  *   community – die eigene Europakarte auf https://byd.serveone.at/tiles/ (PMTiles,
  *               Stil surfmate-dark.json, mit Gelände und Live-Belegung)
+ *               Dazu auf Wunsch das Luftbild von basemap.at (luftbild.js, nur Österreich, ab Werk aus).
  *   osm       – Rasterkacheln von tile.openstreetmap.de, dunkel umgefärbt
  *   keine     – keine Kacheln, Hinweis mit Knopf zum Wählen
  * Ist die gewählte Quelle nicht erreichbar, erscheint „Karte nicht erreichbar“.
@@ -359,7 +360,7 @@
         api.mode = wunschModus();
 
         // 2D: von oben, ohne Gelände und ohne Gebäude-Körper. 3D: geneigt, mit beidem.
-        api.setMode = function (m, remember) {
+        api.setMode = function (m, remember, ohneFahrt) {
             api.mode = m === '2d' ? '2d' : '3d';
             if (remember) storeMode(api.mode);
             if (api._ctrl) api._ctrl.sync();
@@ -367,13 +368,13 @@
                 var map = api.map, is3d = api.mode === '3d';
                 (map.getStyle().layers || []).forEach(function (l) {
                     if (l.type === 'fill-extrusion' && l.id !== 'pn-car') {
-                        try { map.setLayoutProperty(l.id, 'visibility', is3d ? 'visible' : 'none'); } catch (e) {}
+                        try { map.setLayoutProperty(l.id, 'visibility', is3d && !api.luftbild ? 'visible' : 'none'); } catch (e) {}
                     }
                 });
                 try { map.setTerrain(is3d && api._terrain ? api._terrain : null); } catch (e) {}
                 if (is3d) { map.dragRotate.enable(); map.touchPitch.enable(); }
                 else { map.dragRotate.disable(); map.touchPitch.disable(); }
-                map.easeTo(is3d ? { pitch: pitch3d, duration: 600 } : { pitch: 0, bearing: 0, duration: 600 });
+                if (!ohneFahrt) map.easeTo(is3d ? { pitch: pitch3d, duration: 600 } : { pitch: 0, bearing: 0, duration: 600 });
             });
         };
 
@@ -555,9 +556,11 @@
                 map.addSource('pn-kreise', { type: 'geojson', data: empty });
                 map.addLayer({ id: 'pn-kreise-flaeche', type: 'fill', source: 'pn-kreise',
                     paint: { 'fill-color': ['get', 'farbe'], 'fill-opacity': 0.14 } }, before);
-                map.addLayer({ id: 'pn-kreise-rand', type: 'line', source: 'pn-kreise',
-                    paint: { 'line-color': ['get', 'farbe'], 'line-width': 2,
-                             'line-dasharray': ['case', ['==', ['get', 'strich'], 1], ['literal', [2, 2]], ['literal', [1, 0]]] } }, before);
+                // 0.1.43.53: line-dasharray kann keine Werte je Kreis (MapLibre 4 lehnte die Ebene ab, der Rand fehlte) → zwei Ebenen
+                map.addLayer({ id: 'pn-kreise-rand', type: 'line', source: 'pn-kreise', filter: ['==', ['get', 'strich'], 0],
+                    paint: { 'line-color': ['get', 'farbe'], 'line-width': 2 } }, before);
+                map.addLayer({ id: 'pn-kreise-strich', type: 'line', source: 'pn-kreise', filter: ['==', ['get', 'strich'], 1],
+                    paint: { 'line-color': ['get', 'farbe'], 'line-width': 2, 'line-dasharray': [2, 2] } }, before);
                 map.addSource('pn-car', { type: 'geojson', data: empty });
                 map.addSource('pn-car-glow', { type: 'geojson', data: empty });
                 map.addLayer({ id: 'pn-car-glow', type: 'fill', source: 'pn-car-glow',
@@ -573,6 +576,10 @@
                     try { setupLive(api); } catch (e) { console.warn('[PanoptesMap] Live-Ebene', e); }
                 }
                 if (source === 'panoptes') blitzerNachEinstellung(api);
+                // Luftbild (0.1.43.53, luftbild.js): nur zur Community-Karte und nur auf bedienbaren Karten, ab Werk aus
+                if (source === 'panoptes' && opts.interactive !== false && window.PanoptesLuftbild) {
+                    try { window.PanoptesLuftbild.einrichten(api, el); } catch (e) { console.warn('[PanoptesMap] Luftbild', e); }
+                }
                 var p = api._pending; api._pending = [];
                 for (var i = 0; i < p.length; i++) { try { p[i](); } catch (e) { console.warn('[PanoptesMap]', e); } }
                 if (typeof opts.onReady === 'function') opts.onReady(api);

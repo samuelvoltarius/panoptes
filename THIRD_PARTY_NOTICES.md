@@ -111,6 +111,7 @@ from the fixed official source and only with the fixed SHA-256 below; a mismatch
 ## Map data, 3D models and other data
 
 - **Map data** © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/). Protomaps basemap, terrain © Mapterhorn. The attribution is shown on every map.
+- **Aerial images** (optional, off by default, since 0.1.43.53): orthophoto by [basemap.at](https://basemap.at), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), loaded directly from the provider, Austria only; tiles at the border are cropped (changed). “Datenquelle: basemap.at” is shown on the map while it is on. The outline of Austria (`web/shared/oesterreich-grenze.json`) is derived from OpenStreetMap relation 16239 (© OpenStreetMap contributors, ODbL 1.0, simplified).
 - **Speed cameras** from OpenStreetMap (ODbL), served via the project's own server.
 - **Speed limits** (Panoptes Launcher, optional) from OpenStreetMap `maxspeed` (© OpenStreetMap contributors, ODbL 1.0), along the Panoptes route, served via the project's own route planner (Valhalla). Only where OpenStreetMap has a value; no guessing.
 - **3D vehicle models:** models by [Nazh Design](https://sketchfab.com/NazhDesign) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (logos removed, mesh reduced, Draco-compressed), plus models built for Panoptes under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Full list: `app/src/main/assets/licenses/MODELLE_LIZENZEN.md`.

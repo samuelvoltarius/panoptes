@@ -819,6 +819,13 @@
     <string name="roadsense_map_deleted_toast">Danger removed</string>
     <string name="roadsense_map_action_failed">Road watch didn\'t respond. Try again.</string>
     <string name="roadsense_map_no_location">Looking for a GPS signal…</string>
+    <string name="karte_luftbild">Aerial view</string>
+    <string name="karte_luftbild_an">Aerial view on</string>
+    <string name="karte_luftbild_aus">Aerial view off</string>
+    <string name="karte_luftbild_titel">Aerial images from basemap.at</string>
+    <string name="karte_luftbild_text">The aerial images come straight from basemap.at, a service run by the Austrian provinces. The provider sees your IP address and the map section, so roughly where your car is. Aerial images use more data than the normal map and are only available for Austria.</string>
+    <string name="karte_luftbild_zeigen">Show aerial view</string>
+    <string name="karte_luftbild_quelle">Data source: basemap.at</string>
     <string name="karte_keine_quelle">No map source chosen. Pick one under Settings → All settings → Car &amp; display → Map source.</string>
     <string name="karte_suche_hinweis">Map search sends only your search text to the Panoptes route planner (our server). No ID is sent. Turn off under Settings → Privacy.</string>
     <string name="karte_suche_aus">Internet search is off. Turn it on under Settings → Privacy.</string>

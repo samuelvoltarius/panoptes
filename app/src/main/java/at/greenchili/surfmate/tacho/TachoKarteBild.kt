@@ -112,7 +112,7 @@ class TachoKarteBild(private val ctx: Context, private val fertig: (JSONObject) 
         if (!kachelnMoeglich(ctx)) return
         if (!bereit) {
             MapLibre.getInstance(ctx.applicationContext)
-            try { at.greenchili.surfmate.navmap.nav.MapNetworking.installMapLibreHttpClient() } catch (_: Throwable) { }
+            try { at.greenchili.surfmate.navmap.nav.MapNetworking.installMapLibreHttpClient(ctx) } catch (_: Throwable) { }
             bereit = true
         }
         val zoom = TachoKachelKarte.zoom(lat, b, TachoKachelKarte.meter(blick))

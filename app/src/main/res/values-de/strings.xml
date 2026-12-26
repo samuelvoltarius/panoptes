@@ -578,6 +578,13 @@
     <string name="roadsense_map_deleted_toast">Gefahrenstelle entfernt</string>
     <string name="roadsense_map_action_failed">Straßenzustand antwortet nicht. Versuche es noch einmal.</string>
     <string name="roadsense_map_no_location">Suche GPS-Signal…</string>
+    <string name="karte_luftbild">Luftbild</string>
+    <string name="karte_luftbild_an">Luftbild an</string>
+    <string name="karte_luftbild_aus">Luftbild aus</string>
+    <string name="karte_luftbild_titel">Luftbild von basemap.at</string>
+    <string name="karte_luftbild_text">Die Luftbilder kommen direkt von basemap.at, einem Dienst der österreichischen Länder. Der Anbieter sieht deine IP-Adresse und den Kartenausschnitt, also ungefähr, wo dein Auto steht. Luftbilder brauchen mehr Datenvolumen als die normale Karte und gibt es nur für Österreich.</string>
+    <string name="karte_luftbild_zeigen">Luftbild zeigen</string>
+    <string name="karte_luftbild_quelle">Datenquelle: basemap.at</string>
     <string name="karte_keine_quelle">Keine Kartenquelle gewählt. Auswahl unter Einstellungen → Alle Einstellungen → Auto &amp; Anzeige → Kartenquelle.</string>
     <string name="karte_suche_hinweis">Die Kartensuche schickt nur deinen Suchtext an den Panoptes-Routenplaner (unser Server). Eine Kennung wird nicht gesendet. Abschalten unter Einstellungen → Datenschutz.</string>
     <string name="karte_suche_aus">Die Suche im Internet ist aus. Einschalten unter Einstellungen → Datenschutz.</string>

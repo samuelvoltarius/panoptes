@@ -6158,6 +6158,16 @@
     "fehler": "Speichern hat nicht geklappt. Die Kartenquelle ist unverändert.",
     "zeit": "Das Auto antwortet gerade nicht. Die Kartenquelle ist unverändert – bitte gleich noch einmal versuchen."
   },
+  "luftbild": {
+    "knopf": "Luftbild",
+    "an": "Luftbild einschalten",
+    "aus": "Luftbild ausschalten",
+    "titel": "Luftbild von basemap.at",
+    "text": "Die Luftbilder kommen direkt von basemap.at, einem Dienst der österreichischen Länder. Der Anbieter sieht deine IP-Adresse und den Kartenausschnitt, also ungefähr, wo dein Auto steht. Luftbilder brauchen mehr Datenvolumen als die normale Karte und gibt es nur für Österreich.",
+    "zeigen": "Luftbild zeigen",
+    "abbrechen": "Abbrechen",
+    "nennung": "Datenquelle:"
+  },
   "speedcam": {
     "karte_titel": "Blitzer auf der Karte",
     "rechtshinweis": {

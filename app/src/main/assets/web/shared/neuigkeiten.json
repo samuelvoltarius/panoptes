@@ -2603,6 +2603,30 @@
         "Met de communitykaart toont ‘Rit 3D’ ook verkeerslichten, rijstroken, afslagpijlen en zebrapaden, voor zover ze in OpenStreetMap staan. De kleur van het verkeerslicht kent de kaart niet.",
         "Logboek: als Panoptes oude opnamen na afloop van de bewaartermijn wist, staat nu de juiste reden erbij."
       ]
+    },
+    {
+      "version": "0.1.43.53",
+      "versionCode": 137,
+      "de": [
+        "Karte: In Österreich kannst du jetzt ein Luftbild einschalten (Knopf mit den Ebenen, nur mit der Community-Karte). Die Bilder kommen direkt von basemap.at und sind ab Werk aus.",
+        "Ruhezonen: Der Rand der Kreise auf der Karte ist wieder zu sehen."
+      ],
+      "en": [
+        "Map: in Austria you can now turn on an aerial view (button with the layers, community map only). The images come straight from basemap.at and are off by default.",
+        "Quiet zones: the outline of the circles on the map is visible again."
+      ],
+      "fr": [
+        "Carte : en Autriche, vous pouvez maintenant activer une vue aérienne (bouton avec les couches, uniquement avec la carte communautaire). Les images viennent directement de basemap.at et sont désactivées par défaut.",
+        "Zones de repos : le contour des cercles sur la carte est de nouveau visible."
+      ],
+      "it": [
+        "Mappa: in Austria ora puoi attivare una vista aerea (pulsante con i livelli, solo con la mappa della community). Le immagini arrivano direttamente da basemap.at e sono disattivate per impostazione predefinita.",
+        "Zone di riposo: il bordo dei cerchi sulla mappa è di nuovo visibile."
+      ],
+      "nl": [
+        "Kaart: in Oostenrijk kun je nu een luchtfoto inschakelen (knop met de lagen, alleen met de communitykaart). De beelden komen rechtstreeks van basemap.at en staan standaard uit.",
+        "Rustzones: de rand van de cirkels op de kaart is weer zichtbaar."
+      ]
     }
   ]
 }

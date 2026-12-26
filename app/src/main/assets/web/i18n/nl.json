@@ -6158,6 +6158,16 @@
     "fehler": "Opslaan is niet gelukt. De kaartbron is ongewijzigd.",
     "zeit": "De auto reageert nu niet. De kaartbron is ongewijzigd – probeer het zo nog eens."
   },
+  "luftbild": {
+    "knopf": "Luchtfoto",
+    "an": "Luchtfoto inschakelen",
+    "aus": "Luchtfoto uitschakelen",
+    "titel": "Luchtfoto van basemap.at",
+    "text": "De luchtfoto’s komen rechtstreeks van basemap.at, een dienst van de Oostenrijkse deelstaten. De aanbieder ziet je IP-adres en het kaartgedeelte, dus ongeveer waar je auto staat. Luchtfoto’s gebruiken meer data dan de gewone kaart en zijn er alleen voor Oostenrijk.",
+    "zeigen": "Luchtfoto tonen",
+    "abbrechen": "Annuleren",
+    "nennung": "Gegevensbron:"
+  },
   "speedcam": {
     "karte_titel": "Flitspalen op de kaart",
     "rechtshinweis": {

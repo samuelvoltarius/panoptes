@@ -6158,6 +6158,16 @@
     "fehler": "Salvataggio non riuscito. La fonte della mappa non è cambiata.",
     "zeit": "L’auto non risponde in questo momento. La fonte della mappa è invariata – riprova tra poco."
   },
+  "luftbild": {
+    "knopf": "Vista aerea",
+    "an": "Attiva la vista aerea",
+    "aus": "Disattiva la vista aerea",
+    "titel": "Vista aerea di basemap.at",
+    "text": "Le immagini aeree arrivano direttamente da basemap.at, un servizio dei Länder austriaci. Il fornitore vede il tuo indirizzo IP e la zona della mappa, quindi più o meno dove si trova la tua auto. Le immagini aeree consumano più dati della mappa normale e sono disponibili solo per l’Austria.",
+    "zeigen": "Mostra la vista aerea",
+    "abbrechen": "Annulla",
+    "nennung": "Fonte dei dati:"
+  },
   "speedcam": {
     "karte_titel": "Autovelox sulla mappa",
     "rechtshinweis": {

@@ -6158,6 +6158,16 @@
     "fehler": "Saving did not work. The map source is unchanged.",
     "zeit": "The car is not responding right now. The map source is unchanged – please try again in a moment."
   },
+  "luftbild": {
+    "knopf": "Aerial view",
+    "an": "Turn on aerial view",
+    "aus": "Turn off aerial view",
+    "titel": "Aerial images from basemap.at",
+    "text": "The aerial images come straight from basemap.at, a service run by the Austrian provinces. The provider sees your IP address and the map section, so roughly where your car is. Aerial images use more data than the normal map and are only available for Austria.",
+    "zeigen": "Show aerial view",
+    "abbrechen": "Cancel",
+    "nennung": "Data source:"
+  },
   "speedcam": {
     "karte_titel": "Speed cameras on the map",
     "rechtshinweis": {
