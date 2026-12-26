@@ -606,13 +606,14 @@ public final class Katalog {
         parkFrei.standard = false;
         parkFrei.verborgen = k.kameraDauerhaft;
         l.add(parkFrei);
-        // 0.1.43.51 Warnungen am geparkten Auto: Stoß und „offen gelassen“ ab Werk an; Aufgesperrt und Fahrt ohne Handy aus.
+        // 0.1.43.51 Warnungen am geparkten Auto: Stoß und „offen gelassen“ ab Werk an; die übrigen aus.
         // Eigene Reihenfolge, damit sich die übrigen Felder nicht verschieben. Aus der Ferne nur lesbar.
         int rw = 900;
         for (String w : new String[] {at.greenchili.surfmate.surveillance.WarnungenKonfig.STOSS,
                 at.greenchili.surfmate.surveillance.WarnungenKonfig.OFFEN_GELASSEN,
                 at.greenchili.surfmate.surveillance.WarnungenKonfig.AUFGESPERRT,
-                at.greenchili.surfmate.surveillance.WarnungenKonfig.FREMDFAHRT}) {
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.FREMDFAHRT,
+                at.greenchili.surfmate.surveillance.WarnungenKonfig.ABSCHLEPPEN}) {
             Feld warn = new Feld(at.greenchili.surfmate.surveillance.WarnungenKonfig.ABSCHNITT + "." + w, Feld.Typ.BOOL);
             warn.gruppe = "waechter"; warn.abschnitt = "warnungen"; warn.reihenfolge = rw += 10;
             warn.standard = at.greenchili.surfmate.surveillance.WarnungenKonfig.standard(w);

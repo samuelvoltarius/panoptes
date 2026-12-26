@@ -75,7 +75,7 @@ public class SpoolParkNachholenTest {
                 "Spool replay send error", "Spool full"}) {
             assertTrue(g, s.contains(g));
         }
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String t = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram")
                     .getJSONObject("spool").getString("verspaetet");
             assertTrue(l, t.contains("{0}"));

@@ -123,7 +123,7 @@ public class BandRegelTest {
 
     @Test
     public void allLanguagesHaveTheBandTexts() throws Exception {
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(NeuplanungTest.lies("app/src/main/assets/server-i18n/" + lang + ".json"))
                     .getJSONObject("notifications");
             for (String k : new String[] {"f1_ziel", "f1_passt_titel", "f1_ankunft", "f1_knapp_titel", "f1_knapp_zeile",

@@ -121,7 +121,7 @@ public class GenAiAssetContractTest {
         assertTrue(html.contains("margin: 0 !important;"));
         assertTrue(html.contains(
                 "class=\"card ai-insight-card\""));
-        assertTrue(html.contains("core.js?v=pn8"));
+        assertTrue(html.contains("core.js?v=pn9"));
         assertTrue(html.contains("placeholder=\"Frag Panoptes …\""));
         assertTrue(html.contains("data-i18n-attr=\"placeholder:genai.input_placeholder\""));
         assertTrue(html.contains(

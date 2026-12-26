@@ -35,7 +35,7 @@ object ValhallaRouteClient {
     const val MAX_VIA = 5
 
     /** Sprachen, die der Planer fuer die Manoever-Texte kennt; sonst Englisch. */
-    private val SPRACHEN = setOf("de", "en", "fr", "it", "nl")
+    private val SPRACHEN = setOf("de", "en", "es", "fr", "it", "nl", "pt")
 
     // Kern -> Planer -> Valhalla: lange Routen ueber LTE brauchen Zeit, Kern und Planer begrenzen selbst.
     private val http: OkHttpClient by lazy {

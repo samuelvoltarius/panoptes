@@ -131,7 +131,7 @@ class FahrzeugBildTest {
         assertArrayEquals(intArrayOf(400, 0, 1200, 1000), SzenenBilder.ausschnitt(1600, 1000, 800f, 1000f))
         val a = SzenenBilder.ausschnitt(1600, 1000, 1600f, 600f)
         assertEquals(1600, a[2]); assertEquals(600, a[3] - a[1]); assertEquals(280, a[1])
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = lies("src/main/res/$d/strings.xml")
             for (i in 15..20) assertTrue("$d motiv_$i", x.contains("name=\"motiv_$i\""))
         }
@@ -204,7 +204,8 @@ class FahrzeugBildTest {
         assertTrue(kk.contains("R.string.fahrzeug_modell_bitte"))
         // Bitte in 5 Sprachen, Du-Form
         val du = mapOf("values" to "Do you have a 3D model", "values-de" to "Hast du ein 3D-Modell von diesem Auto",
-            "values-fr" to "Tu as un modèle 3D", "values-it" to "Hai un modello 3D", "values-nl" to "Heb je een 3D-model")
+            "values-fr" to "Tu as un modèle 3D", "values-it" to "Hai un modello 3D", "values-nl" to "Heb je een 3D-model",
+            "values-es" to "¿Tienes un modelo 3D", "values-pt" to "Tens um modelo 3D")
         for ((d, w) in du) {
             val x = lies("src/main/res/$d/strings.xml")
             val z = x.substring(x.indexOf("name=\"fahrzeug_modell_bitte\""))

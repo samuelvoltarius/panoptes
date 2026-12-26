@@ -30,7 +30,7 @@ public class GekoppelteGeraeteAnzeigeTest {
         assertTrue(h.contains("data-neu-koppeln"));
         // 403 vom Server ehrlich melden (nur am Autobildschirm bzw. angemeldet)
         assertTrue(h.contains("r.status === 403 ? 'login'"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject sys = new JSONObject(LiveQualitaetNurSitzungTest.lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("system");
             for (String k : new String[]{"handy_wort_klima", "handy_wort_kamera", "handy_wort_update", "handy_mehr", "handy_darf_nichts",
                     "handy_nur_login", "paired_alt", "paired_neu_koppeln"}) {
@@ -63,7 +63,7 @@ public class GekoppelteGeraeteAnzeigeTest {
         assertTrue("Vertrag nennt weiterhin Prüfzahl-Anfrage",
                 h.contains("/auth/kopplung/anfrage") && h.contains("vierstelliger Prüfzahl"));
 
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject sys = new JSONObject(LiveQualitaetNurSitzungTest.lies(
                     "src/main/assets/web/i18n/" + l + ".json")).getJSONObject("system");
             for (String k : new String[]{"ha_refresh", "ha_connected", "ha_not_connected",

@@ -76,7 +76,7 @@ public class FernKlimaAnzeigenTest {
 
     @Test
     public void textenInFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject web = new JSONObject(datei("assets/web/i18n/" + l + ".json")).getJSONObject("klima_laeuft");
             for (String k : new String[]{"fern_laeuft", "fern_beendet", "zuendung_aus", "art_heizen", "art_kuehlen", "art_neutral"}) {
                 assertTrue(l + " web " + k, !web.optString(k, "").isEmpty());

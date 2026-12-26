@@ -25,7 +25,7 @@ public class ManualVehicleProfileContractTest {
         assertTrue(html.contains("id=\"manualVehicleBattery\""));
         assertTrue(html.contains("id=\"manualVehicleSoc\""));
         assertTrue(js.contains("/api/system/manual-vehicle"));
-        for (String lang : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject catalog = new JSONObject(read(
                     "src/main/assets/web/i18n/" + lang + ".json"));
             JSONObject system = catalog.getJSONObject("system");

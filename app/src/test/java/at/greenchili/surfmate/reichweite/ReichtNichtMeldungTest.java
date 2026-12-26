@@ -94,7 +94,7 @@ public class ReichtNichtMeldungTest {
             if ("reicht_nicht".equals(t.getString("id"))) thema = t.getJSONArray("push").toString().contains(ReichtNichtMeldung.KATEGORIE);
         }
         assertTrue("abschaltbar auf der Meldungs-Seite", thema);
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("notifications");
             for (String k : new String[] {"reicht_nicht_titel", "reicht_nicht_ziel", "reicht_nicht_text", "reicht_nicht_text_ohne",
                     "reicht_nicht_vorschlag", "reicht_nicht_neu"}) {

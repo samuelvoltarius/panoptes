@@ -87,7 +87,8 @@ class LauncherFix0143bTest {
         val erwartet = mapOf(
             "values" to listOf("Back", "Last app"), "values-de" to listOf("Zurück", "Letzte App"),
             "values-fr" to listOf("Retour", "Dernière app"), "values-it" to listOf("Indietro", "Ultima app"),
-            "values-nl" to listOf("Terug", "Vorige app"))
+            "values-nl" to listOf("Terug", "Vorige app"),
+            "values-es" to listOf("Atrás"), "values-pt" to listOf("Voltar"))
         for ((ordner, woerter) in erwartet) {
             val x = File(basis(), "src/main/res/$ordner/strings.xml").readText()
             val t = Regex("name=\"schnell_hinweis\">([^<]*)<").find(x)!!.groupValues[1]

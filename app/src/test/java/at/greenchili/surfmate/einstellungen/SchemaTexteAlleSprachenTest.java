@@ -23,7 +23,7 @@ import java.util.TreeSet;
  */
 public class SchemaTexteAlleSprachenTest {
 
-    private static final String[] SPRACHEN = {"en", "de", "fr", "it", "nl"};
+    private static final String[] SPRACHEN = {"en", "de", "fr", "it", "nl", "es", "pt"};
     private static final Map<String, JSONObject> SERVER = new LinkedHashMap<>();
     private static final Map<String, JSONObject> WEB = new LinkedHashMap<>();
 

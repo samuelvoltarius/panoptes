@@ -248,6 +248,12 @@ public class RecordingsApiHandler {
             return true;
         }
 
+        // 0.1.43.55: mehrere Clips zu einem Video
+        if (ClipsVerbindenApi.istPfad(path)) {
+            ClipsVerbindenApi.handle(method, path, body, out);
+            return true;
+        }
+
         // In-flight recording probe — used by events.js to show a pinned
         // "Recording in progress" placeholder when the user taps a fresh
         // notification before the .mp4.tmp has been finalized to .mp4.
@@ -1133,6 +1139,7 @@ public class RecordingsApiHandler {
                     case "proximity": canon.add("proximity"); break;
                     case "replay": canon.add("replay"); break;
                     case "ereignis": canon.add("ereignis"); break;
+                    case "verbunden": canon.add("verbunden"); break;
                     case "oemdashcam":
                     case "oem_dashcam": canon.add("oemDashcam"); break;
                     default: canon.add(t); // unknown — pass through (logs as zero matches)
@@ -1508,6 +1515,7 @@ public class RecordingsApiHandler {
         byType.put("proximity", typeBlock(s.proximityCount, s.proximityBytes, s.proximityToday));
         byType.put("replay", typeBlock(s.replayCount, s.replayBytes, s.replayToday));
         byType.put("ereignis", typeBlock(s.ereignisCount, s.ereignisBytes, s.ereignisToday));
+        byType.put("verbunden", typeBlock(s.verbundenCount, s.verbundenBytes, s.verbundenToday));
         response.put("byType", byType);
 
         // Index health surface — clients can detect a still-warming index.

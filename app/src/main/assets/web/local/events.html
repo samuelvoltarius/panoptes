@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn54"></script>
+    <script src="../shared/app-shell.js?v=pn55"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         /* Events Page Specific Styles */
@@ -693,6 +693,11 @@
         .recording-badge.ereignis {
             background: rgba(239, 68, 68, 0.2);
             color: #ef4444;
+        }
+
+        .recording-badge.verbunden {
+            background: rgba(95, 214, 230, 0.18);
+            color: #5FD6E6;
         }
 
         /* v3 severity badges + actor summary (item 6) */
@@ -1934,6 +1939,24 @@
             color: white;
         }
         
+        .select-action-btn:disabled { opacity: 0.45; cursor: default; }
+
+        /* 0.1.43.55 Clips verbinden: Fortschritt und Ergebnis über der Liste */
+        .verbinden-karte {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        .verbinden-karte[hidden], .select-action-btn[hidden] { display: none; }
+        .verbinden-karte span { flex: 1 1 220px; }
+        .verbinden-karte progress { flex: 1 1 160px; height: 8px; accent-color: var(--brand-primary); }
+
         .select-action-btn.cancel {
             color: var(--text-muted);
         }
@@ -1997,6 +2020,7 @@
                         <button class="filter-tab" data-filter="proximity" onclick="BYD.events.setFilter('proximity')" data-i18n="events.badge_proximity">Annäherung</button>
                         <button class="filter-tab" data-filter="replay" onclick="BYD.events.setFilter('replay')" data-i18n="events.tab_replays">Rückblicke</button>
                         <button class="filter-tab" data-filter="ereignis" onclick="BYD.events.setFilter('ereignis')" data-i18n="events.tab_ereignisse">Ereignisse</button>
+                        <button class="filter-tab" data-filter="verbunden" onclick="BYD.events.setFilter('verbunden')" data-i18n="events.tab_verbunden">Verbunden</button>
                     </div>
 
                     <div class="storage-stats" id="storageStats">
@@ -2141,6 +2165,7 @@
                         <div class="select-actions">
                             <button class="select-action-btn" onclick="BYD.events.selectAll()" data-i18n="common.select_all">Alle wählen</button>
                             <button class="select-action-btn" onclick="BYD.events.deselectAll()" data-i18n="events.deselect">Auswahl aufheben</button>
+                            <button class="select-action-btn" id="verbindenBtn" type="button" hidden disabled data-i18n="events.verb_knopf">Zu einem Video verbinden</button>
                             <button class="select-action-btn danger" onclick="BYD.events.batchDelete()" data-i18n="common.delete">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <polyline points="3 6 5 6 21 6"/>
@@ -2151,6 +2176,7 @@
                             <button class="select-action-btn cancel" onclick="BYD.events.exitSelectMode()" data-i18n="common.cancel">Abbrechen</button>
                         </div>
                     </div>
+                    <div class="verbinden-karte" id="verbindenKarte" role="status" hidden></div>
                     <div class="recordings-list" id="recordingsList">
                         <div class="loading">
                             <div class="spinner"></div>
@@ -2347,8 +2373,9 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn8"></script>
-    <script src="../shared/events.js?v=zurueck14d1"></script>
+    <script src="../shared/core.js?v=pn9"></script>
+    <script src="../shared/events.js?v=zurueck14d2"></script>
+    <script src="../shared/clips-verbinden.js?v=verb1"></script>
     <script src="../shared/clip-keep.js?v=pn9"></script>
     <script>
         function toggleSidebar() {
@@ -2360,6 +2387,10 @@
             BYD.i18n.init().then(function () {
                 BYD.core.init();
                 BYD.events.init();
+                if (window.PanoptesVerbinden) {
+                    PanoptesVerbinden.init({ events: BYD.events, knopf: document.getElementById('verbindenBtn'),
+                                             karte: document.getElementById('verbindenKarte') });
+                }
                 // „Behalten“ (Pflichttext B) am geöffneten Clip, Rückfrage nach Ablauf oben.
                 if (window.PanoptesKeep) {
                     PanoptesKeep.init({ banner: document.getElementById('keepBanner'), knopf: document.getElementById('keepBtn'),

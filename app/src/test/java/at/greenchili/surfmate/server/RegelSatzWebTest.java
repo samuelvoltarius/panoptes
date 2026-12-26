@@ -49,7 +49,7 @@ public class RegelSatzWebTest {
         assertTrue("Satz ersetzt Wenn/Dann, die technische Form bleibt im Aufklapper", a.contains("'<div class=\"wd-satz\">'"));
         assertTrue(a.contains("automation.wd_erweitert"));
 
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject k = new JSONObject(lies("i18n/" + l + ".json")).getJSONObject("automation");
             for (String s : new String[] {"satz_um", "satz_werktags", "satz_wenn", "satz_klima_an", "satz_nach_sekunden",
                     "satz_sitz_stufe", "satz_draussen_lt", "satz_sonst"}) {

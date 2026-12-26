@@ -33,7 +33,7 @@ public class SystemOverviewAccessibilityTest {
 
     @Test
     public void systemAreaLabelsExistInEveryWebLanguage() throws Exception {
-        for (String lang : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject system = new JSONObject(read(
                     "app/src/main/assets/web/i18n/" + lang + ".json"))
                     .getJSONObject("system");

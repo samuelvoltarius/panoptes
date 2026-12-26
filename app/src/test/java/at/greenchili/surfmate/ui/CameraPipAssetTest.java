@@ -69,7 +69,7 @@ public class CameraPipAssetTest {
 
     @Test
     public void safetyMessagesExistInEveryWebLanguage() throws Exception {
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject root = new JSONObject(read(locate(
                     "app/src/main/assets/web/i18n/" + lang + ".json")));
             JSONObject pip = root.getJSONObject("pip");

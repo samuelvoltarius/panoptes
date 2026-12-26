@@ -55,7 +55,7 @@ public final class StartWarten {
 
     /**
      * Ersatz-Hauptseite, falls die Hülle ihre eigene Ansicht nicht zeigen kann: lesbar (hell auf dunkel), nie JSON.
-     * {@code titel}/{@code hinweis} kommen aus den App-Texten (de/en/fr/it/nl).
+     * {@code titel}/{@code hinweis} kommen aus den App-Texten (sieben Sprachen).
      */
     public static String startSeiteHtml(String titel, String hinweis) {
         return "<!doctype html><html><head><meta charset=\"utf-8\">"

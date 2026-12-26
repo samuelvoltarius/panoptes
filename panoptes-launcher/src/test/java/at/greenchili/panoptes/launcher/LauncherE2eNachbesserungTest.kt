@@ -107,7 +107,7 @@ class LauncherE2eNachbesserungTest {
     fun neueTexteInFuenfSprachen() {
         val namen = listOf("abdunkelung", "abdunkelung_auto", "abdunkelung_schwach", "abdunkelung_stark", "abdunkelung_hinweis",
             "design_cockpit", "design_cockpit_hinweis", "kachel_neue_seite")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = lies("src/main/res/$d/strings.xml")
             for (n in namen) assertTrue("$d/$n", s.contains("<string name=\"$n\">"))
         }

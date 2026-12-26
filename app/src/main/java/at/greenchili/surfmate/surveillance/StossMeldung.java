@@ -82,6 +82,19 @@ public final class StossMeldung {
         return new StossMeldung(stossMs, vorher);
     }
 
+    /**
+     * 0.1.43.55 Werkstattmodus: Stoß nur zählen (eigene Türen nicht) und dazu gar nichts melden. Die Aufnahme bleibt.
+     *
+     * @return true = es war ein Stoß und der Modus läuft
+     */
+    static boolean still(long stossMs, boolean tuerOffen) {
+        if (stossMs <= 0 || !at.greenchili.surfmate.server.Werkstatt.get().aktiv()) return false;
+        if (WarnungenKonfig.an(WarnungenKonfig.STOSS) && !vonTuer(stossMs, TuerMerker.letztesZu(), tuerOffen)) {
+            at.greenchili.surfmate.server.Werkstatt.get().schluckt(KATEGORIE);
+        }
+        return true;
+    }
+
     public String uhrzeit() {
         return Warnungen.uhrzeit(zeitMs);
     }
@@ -100,6 +113,7 @@ public final class StossMeldung {
 
     /** Wächter scharf, aber es ließ sich keine eigene Aufnahme starten: sofort ohne Video melden. */
     static void ohneAufnahme(long stossMs) {
+        if (still(stossMs, TuerMerker.offen())) return;
         StossMeldung m = pruefe(stossMs, TuerMerker.offen());
         if (m == null) return;
         try {

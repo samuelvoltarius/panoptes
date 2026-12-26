@@ -35,15 +35,15 @@ object ExternalNavigationNotificationParser {
 
     /** Valhalla-Zaehlung wie ueberall, siehe [at.greenchili.surfmate.navmap.nav.ManoeverPfeil]; Wenden im Rechtsverkehr = links herum. */
     private fun maneuver(normalized: String): Int? = when {
-        containsAny(normalized, "u-turn", "uturn", "wenden", "demi-tour", "inversione", "omkeren") -> 13
-        containsAny(normalized, "roundabout", "kreisverkehr", "rond-point", "rotatoria", "rotonda", "rotonde") -> 26
-        containsAny(normalized, "sharp right", "scharf rechts", "forte à droite", "net rechts", "destra stretta") -> 11
-        containsAny(normalized, "sharp left", "scharf links", "forte à gauche", "scherp links", "sinistra stretta") -> 14
-        containsAny(normalized, "slight right", "leicht rechts", "légèrement à droite", "flauw rechts", "leggermente a destra", "↗") -> 9
-        containsAny(normalized, "slight left", "leicht links", "légèrement à gauche", "flauw links", "leggermente a sinistra", "↖") -> 16
-        containsAny(normalized, "right", "rechts", "droite", "destra", "rechtsaf", "→", "↘") -> 10
-        containsAny(normalized, "left", "links", "gauche", "sinistra", "linksaf", "←", "↙") -> 15
-        containsAny(normalized, "continue", "straight", "geradeaus", "continuer", "tout droit", "prosegui", "dritto", "rechtdoor", "↑") -> 22
+        containsAny(normalized, "u-turn", "uturn", "wenden", "demi-tour", "inversione", "omkeren", "cambio de sentido", "inversão de marcha") -> 13
+        containsAny(normalized, "roundabout", "kreisverkehr", "rond-point", "rotatoria", "rotonda", "rotonde", "rotunda") -> 26
+        containsAny(normalized, "sharp right", "scharf rechts", "forte à droite", "net rechts", "destra stretta", "cerrado a la derecha", "cerrada a la derecha", "acentuada à direita") -> 11
+        containsAny(normalized, "sharp left", "scharf links", "forte à gauche", "scherp links", "sinistra stretta", "cerrado a la izquierda", "cerrada a la izquierda", "acentuada à esquerda") -> 14
+        containsAny(normalized, "slight right", "leicht rechts", "légèrement à droite", "flauw rechts", "leggermente a destra", "ligeramente a la derecha", "ligeiramente à direita", "↗") -> 9
+        containsAny(normalized, "slight left", "leicht links", "légèrement à gauche", "flauw links", "leggermente a sinistra", "ligeramente a la izquierda", "ligeiramente à esquerda", "↖") -> 16
+        containsAny(normalized, "right", "rechts", "droite", "destra", "rechtsaf", "derecha", "direita", "→", "↘") -> 10
+        containsAny(normalized, "left", "links", "gauche", "sinistra", "linksaf", "izquierda", "esquerda", "←", "↙") -> 15
+        containsAny(normalized, "continue", "straight", "geradeaus", "continuer", "tout droit", "prosegui", "dritto", "rechtdoor", "todo recto", "en frente", "continúa", "em frente", "↑") -> 22
         else -> null
     }
 
@@ -68,7 +68,7 @@ object ExternalNavigationNotificationParser {
     }
 
     private fun roundaboutExit(text: String): Int {
-        val match = Regex("(?:exit|ausfahrt|sortie|uscita|afslag)\\s*(?:no\\.?\\s*)?([1-9]|10)|(?:([1-9]|10)(?:\\.|st|nd|rd|th|e|er|ème|ª|a)?\\s*(?:exit|ausfahrt|sortie|uscita|afslag))")
+        val match = Regex("(?:exit|ausfahrt|sortie|uscita|afslag|salida|saída)\\s*(?:no\\.?\\s*)?([1-9]|10)|(?:([1-9]|10)(?:\\.ª|\\.|st|nd|rd|th|e|er|ème|ª|a)?\\s*(?:exit|ausfahrt|sortie|uscita|afslag|salida|saída))")
             .find(text) ?: return 0
         return (match.groupValues[1].ifEmpty { match.groupValues[2] }).toIntOrNull() ?: 0
     }
@@ -88,8 +88,8 @@ object ExternalNavigationNotificationParser {
     private val MINUTEN = Regex("(?i)\\b\\d+\\s*(?:min|h|std)\\b")
     private val ABBIEGE_WORT = Regex(
         "(?i)\\b(?:turn|keep|take|exit|continue|head|rechts|links|abbiegen|halten|ausfahrt|weiter|tournez|prenez|restez|" +
-            "svolta|svoltare|mantieni|prendi|sla|houd|neem|right|left|droite|gauche|destra|sinistra|rechtsaf|linksaf|" +
-            "roundabout|kreisverkehr|rond-point|rotatoria|rotonde|u-turn|wenden|arrive|ankunft|ziel|destination)\\b")
+            "svolta|svoltare|mantieni|prendi|sla|houd|neem|gira|girar|toma|sigue|continúa|salida|vira|virar|vire|sai|saída|derecha|izquierda|direita|esquerda|right|left|droite|gauche|destra|sinistra|rechtsaf|linksaf|" +
+            "roundabout|kreisverkehr|rond-point|rotatoria|rotonde|rotonda|rotunda|u-turn|wenden|arrive|ankunft|ziel|destination)\\b")
 
     /**
      * Strassenname aus der Benachrichtigung. Erst aus einem Abbiege-Satz („rechts abbiegen auf Hauptstrasse“), sonst aus

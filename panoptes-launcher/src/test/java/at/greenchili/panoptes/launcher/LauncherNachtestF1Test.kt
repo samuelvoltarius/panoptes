@@ -62,7 +62,7 @@ class LauncherNachtestF1Test {
         val k = block("internal fun MainActivity.medienKarte(", "internal fun MainActivity.ordnerKachel(")
         assertTrue(k.contains("quelle.addView(qName, ui.lp(0, -2, 1f))"))
         assertTrue(k.contains("qName.maxLines = if (daten) 2 else if (MusikKartePlatz.flach(e.h)) 2 else 4"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = lies("src/main/res/$d/strings.xml")
             val t = Regex("name=\"medien_zugriff_hinweis\">([^<]*)<").find(x)!!.groupValues[1]
             assertTrue("$d: kurz genug für 4 Zeilen", t.length in 20..110)

@@ -29,7 +29,7 @@ public class NaviLeichterTest {
         assertTrue("große Knöpfe nur am Display", n.contains("if (imAuto()) document.body.className += ' n-gross';"));
         // 0.1.38.14 Integration: P3 hebt kartenquelle.js auf v=6 (alle Seiten einheitlich), P4 fasst die Datei nicht an
         assertTrue("kartenquelle.js v=7 (Rundgang U-2)", n.contains("kartenquelle.js?v=7"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject navi = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             assertFalse(l, navi.optString("via_mehr").isEmpty() || navi.optString("karte_aus").isEmpty());
         }

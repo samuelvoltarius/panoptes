@@ -201,7 +201,7 @@ public class TachoKameraDiebstahlTest {
         assertTrue("Einschalten ausserhalb des Stands gesperrt", js.contains("c.disabled = !imStand && !c.checked;"));
         assertTrue(js.contains("body: JSON.stringify({ waechterHinweis: c.checked })"));
         String[] keys = {"mitte", "mitte_hilfe", "ehrlich", "nicht_im_stand", "waechter_titel", "waechter", "waechter_hilfe"};
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject web = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             for (String k : keys) {
                 assertTrue(l + "/" + k, web.getJSONObject("tacho_ansichten").optString(k, "").length() > 0);
@@ -213,7 +213,7 @@ public class TachoKameraDiebstahlTest {
             assertTrue(l, srv.getString("abschreckung_n").contains("{0}"));
         }
         // 0.1.43.30: Woerter im Bild stehen in der Sprachdatei (Abschnitt tacho_bild), nicht mehr im Renderer
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject w = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("tacho_bild");
             for (String k : new String[] {"waechter_n", "waechter_1", "waechter_weg", "waechter_abschr", "waechter", "waechter_zeile_n", "waechter_zeile_1"})
                 assertTrue(l + " " + k, w.optString(k, "").length() > 0);

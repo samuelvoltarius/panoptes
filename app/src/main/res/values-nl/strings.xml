@@ -241,6 +241,7 @@
     <string name="language_picker_subtitle_pending">Selecteer een taal</string>
     <string name="language_auto_title">Automatisch</string>
     <string name="language_auto_subtitle">Volgt het systeem · %1$s</string>
+    <string name="language_machine_translated">automatisch vertaald</string>
     <string name="language_label_auto_fmt">%1$s · Automatisch</string>
     <string name="webview_loading">Een ogenblik…</string>
     <string name="webview_camera_daemon_not_running">Cameradienst staat uit</string>

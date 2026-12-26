@@ -54,7 +54,7 @@ class LauncherEinfachTest {
             Regex("ACTION_(MANAGE_OVERLAY_PERMISSION|NOTIFICATION_LISTENER_SETTINGS)[^\\n]*\\n?[^\\n]*launch_failed").containsMatchIn(m))
         assertTrue("Zeile zeigt den Zugriff ehrlich", m.contains("schalter(R.string.medien_zugriff, MedienQuelle.zugriffErlaubt(this))"))
         assertTrue(quelle("Einrichtung.kt").contains("if (!PanoptesBedienhilfe.einstellungOeffnen(this)) hinweis(R.string.einstellung_fehlt)"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl"))
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"))
             assertTrue(d, wert(d, "einstellung_fehlt").isNotBlank())
     }
 
@@ -63,7 +63,7 @@ class LauncherEinfachTest {
     private fun lies(rel: String) = File(basis(), rel).readText().replace("\r\n", "\n")
     private val m by lazy { MainQuelle.text() }
     private fun block(von: String, bis: String) = m.substring(m.indexOf(von), m.indexOf(bis, m.indexOf(von)))
-    private val sprachen = listOf("values", "values-de", "values-fr", "values-it", "values-nl")
+    private val sprachen = listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")
 
     @Test
     fun ersterStartOhneFrage() {
@@ -178,7 +178,7 @@ class LauncherEinfachTest {
     @Test
     fun webHinweisStimmt() {
         val web = File(basis(), "../app/src/main/assets/web")
-        for (l in listOf("de", "en", "fr", "it", "nl")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
             val j = File(web, "i18n/$l.json").readText()
             val hint = Regex("\"lnc_home_hint\": \"([^\"]*)\"").find(j)!!.groupValues[1]
             assertFalse("$l: nicht mehr „nie Standard“", hint.contains("nie selbst") || hint.contains("never makes") ||

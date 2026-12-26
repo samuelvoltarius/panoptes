@@ -2,6 +2,7 @@ package at.greenchili.surfmate.sprache;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -15,6 +16,14 @@ public class SprachCloudTextTest {
         // Ohne Vosk-Modell, aber mit Cloud: auch Französisch, Italienisch, Niederländisch.
         assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("fr", "Allume la clim !"));
         assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("nl", "Airco uit"));
+        assertEquals(SprachBefehle.KLIMA_AN, SprachBefehle.befehlAusCloudText("es", "¡Enciende el clima!"));
+        assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("es", "Apaga el clima."));
+        assertEquals(SprachBefehle.NAVI_HEIM, SprachBefehle.befehlAusCloudText("pt", "Leva-me para casa."));
+        assertEquals(SprachBefehle.KLIMA_AUS, SprachBefehle.befehlAusCloudText("pt", "Apaga o clima."));
+        // „desliga“ ist nur eine Silbe von „liga“ entfernt: kein Befehl, statt das Gegenteil zu riskieren
+        assertNull(SprachBefehle.befehlAusCloudText("pt", "Desliga o clima."));
+        for (String sp : new String[] {"es", "pt"}) for (String b : SprachBefehle.FAHRZEUG)
+            assertTrue(sp + " " + b, SprachBefehle.brauchtRueckfrage(b));
         // Freie Sätze werden nie zu einem Befehl.
         assertNull(SprachBefehle.befehlAusCloudText("de", "Mach bitte die Klima an und öffne das Fenster"));
         assertNull(SprachBefehle.befehlAusCloudText("de", "Ladegrenze auf achtzig"));

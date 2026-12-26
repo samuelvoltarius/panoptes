@@ -241,6 +241,7 @@
     <string name="language_picker_subtitle_pending">Sélectionnez une langue</string>
     <string name="language_auto_title">Automatique</string>
     <string name="language_auto_subtitle">Suit le système · %1$s</string>
+    <string name="language_machine_translated">traduction automatique</string>
     <string name="language_label_auto_fmt">%1$s · Automatique</string>
     <string name="webview_loading">Un instant…</string>
     <string name="webview_camera_daemon_not_running">Le service caméra est arrêté</string>

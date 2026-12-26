@@ -45,7 +45,7 @@ public class EinrichtungHandyUnterwegsTest {
         // Einschalten nur über den Haken (nie vorausgewählt)
         assertTrue(h.contains("isChecked = false") && h.contains("setOnCheckedChangeListener { _, an -> knopf.isEnabled = an }"));
         assertTrue(h.contains("\"system.pair_nur_wlan\"") && h.contains("\"system.pair_kein_internet\"") && h.contains("\"system.pair_unterwegs\""));
-        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String x = lies("app/src/main/res/" + d + "/strings_einrichtung.xml");
             for (String k : new String[] {"einr_handy_unterwegs_frage", "einr_handy_unterwegs_text", "einr_handy_unterwegs_ja", "einr_handy_nur_wlan"}) {
                 assertTrue(d + " " + k, x.contains("name=\"" + k + "\""));

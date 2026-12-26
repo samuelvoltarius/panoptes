@@ -2,9 +2,9 @@
 <!-- Rundgang 08.12.2026: sicherer Import (D-1), Notansicht (D-2), Rückgängig (D-3), Hinweis ohne Daten (U-8) -->
 <resources>
     <string name="import_zu_gross">El archivo es demasiado grande para un diseño (256 kB como máximo).</string>
-    <string name="zurueckgesetzt">Diseño restablecido al estándar</string>
-    <string name="rueckgaengig_ok">Tu diseño anterior vuelve a estar aquí</string>
-    <string name="notfall_titel">Panoptes Launcher se ha bloqueado varias veces</string>
+    <string name="zurueckgesetzt">Diseño restablecido por defecto</string>
+    <string name="rueckgaengig_ok">Tu diseño anterior ha vuelto</string>
+    <string name="notfall_titel">Panoptes Launcher ha fallado varias veces</string>
     <string name="notfall_text">Para que el coche siga siendo manejable, se abre en su lugar esta vista sencilla. Elige cómo seguir.</string>
     <string name="notfall_byd">Volver a la pantalla de inicio de BYD</string>
     <string name="notfall_home_wahl">Elige la pantalla de inicio predeterminada</string>

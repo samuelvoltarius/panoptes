@@ -38,7 +38,7 @@ public class NeueKopplungMeldungTest {
         int melden = k.indexOf("NeueKopplungMeldung.melden(name, kid,");
         assertTrue("nach dem Erfolg, vor der Antwort", erfolg > 0 && melden > erfolg
                 && melden < k.indexOf("HttpResponse.sendJson(out, response.toString());", erfolg));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("notifications");
             assertTrue(l, n.getString("neue_kopplung_titel").contains("{0}"));
             // Band: höchstens ~35 Zeichen je Zeile, sonst schneidet das Display ab (Befund Kern 12)
@@ -84,7 +84,7 @@ public class NeueKopplungMeldungTest {
         assertTrue(bot.contains("case \"notifyNeueKopplung\""));
         assertTrue("Besitzer-Prüfung", bot.contains("EntfernenKnopf.lies(data);")
                 && bot.indexOf("KopplungsKnopf.berechtigt(userId, chatId, ownerChatId)", bot.indexOf("EntfernenKnopf.lies(data);")) > 0);
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject t = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json")).getJSONObject("telegram").getJSONObject("kopplung");
             for (String k : new String[] {"neu", "knopf_entfernen", "entfernt", "entfernen_abgelaufen"}) assertTrue(l + k, t.has(k));
         }

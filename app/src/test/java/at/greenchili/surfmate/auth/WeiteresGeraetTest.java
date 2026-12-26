@@ -142,7 +142,7 @@ public class WeiteresGeraetTest {
         assertTrue(h.contains("if (extern) a = fehler(403, \"nur_besitzer\");"));
         assertTrue("QR nur mit Brücke + Zustimmung", h.contains("Bruecke.get().ein() && at.greenchili.surfmate.bruecke.Zustimmung.get().erteilt()"));
         // Texte in allen Sprachen
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(WebHandyGuardTest.quelle("assets/server-i18n/" + l + ".json"));
             assertTrue(l, d.getJSONObject("telegram").getJSONObject("weiteres_geraet").getString("anfrage").contains("{1}"));
             assertTrue(l, d.getJSONObject("notifications").getString("weiteres_geraet_titel").contains("{0}"));

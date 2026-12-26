@@ -249,7 +249,8 @@ public final class ValetRegel {
                 && now - letzteBestaetigung <= HERZSCHLAG_MS;
     }
 
-    private static byte[] hash(byte[] salz, String pin) {
+    /** Auch für {@link WerkstattRegel}. */
+    static byte[] hash(byte[] salz, String pin) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] h = md.digest(concat(salz, pin.getBytes(StandardCharsets.UTF_8)));

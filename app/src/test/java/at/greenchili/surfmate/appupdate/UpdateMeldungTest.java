@@ -192,7 +192,7 @@ public class UpdateMeldungTest {
 
     @Test
     public void textInFuenfSprachenOhneFachwort() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(lies("app/src/main/assets/server-i18n/" + l + ".json"));
             for (String art : new String[] {UpdateMeldung.PANOPTES_INSTALLIERT, UpdateMeldung.LAUNCHER_VERFUEGBAR,
                     UpdateMeldung.LAUNCHER_INSTALLIERT}) {

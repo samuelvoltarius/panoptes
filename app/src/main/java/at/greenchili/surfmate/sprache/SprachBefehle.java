@@ -16,7 +16,7 @@ import java.util.Map;
  *
  * <ul>
  *   <li>Echte Erkennung nur in {@link #ERKENNUNG} (Deutsch und Englisch, Modelle {@code vosk-model-small-de-0.15} und
- *       {@code vosk-model-small-en-us-0.15}, beide Apache-2.0). Französisch, Italienisch und Niederländisch haben die
+ *       {@code vosk-model-small-en-us-0.15}, beide Apache-2.0). Die übrigen Sprachen haben die
  *       Sätze schon, sind aber ehrlich „noch nicht“ ({@link #erkennbar}).</li>
  *   <li>Fahrzeugbefehle (Klima) nur nach Rückfrage ({@link #brauchtRueckfrage}); der Kern verlangt dafür eine Marke
  *       ({@code SprachApiHandler}). Klima nur in Stufen: wärmer/kälter = eine Stufe, nie eine Gradzahl.</li>
@@ -32,8 +32,8 @@ public final class SprachBefehle {
     public static final String SCHALTER_WECKWORT = "sprache.weckwort";
     public static final String ABSCHNITT = "sprache";
 
-    /** Sprachen mit Sätzen (Oberfläche 5 Sprachen). */
-    public static final List<String> SPRACHEN = liste("de", "en", "fr", "it", "nl");
+    /** Sprachen mit Sätzen (Oberfläche 7 Sprachen). */
+    public static final List<String> SPRACHEN = liste("de", "en", "fr", "it", "nl", "es", "pt");
     /** Sprachen mit echter Erkennung (Modell mit Apache-2.0 belegt). */
     public static final List<String> ERKENNUNG = liste("de", "en");
     /** Modellordner je Sprache unter {@code getExternalFilesDir("sprache")}. */
@@ -185,11 +185,43 @@ public final class SprachBefehle {
         nl.put(NEIN, liste("nee", "annuleren"));
         nl.put(VERBOTEN, liste("toeter", "knipperlicht", "lichten", "alarm"));
         SAETZE.put("nl", nl);
+        Map<String, List<String>> es = new LinkedHashMap<>();
+        es.put(KLIMA_AN, liste("enciende el clima"));
+        es.put(KLIMA_AUS, liste("apaga el clima"));
+        es.put(WAERMER, liste("más calor"));
+        es.put(KAELTER, liste("más frío"));
+        es.put(NAVI_HEIM, liste("llévame a casa"));
+        es.put(MUSIK_WEITER, liste("siguiente canción"));
+        es.put(MUSIK_ZURUECK, liste("canción anterior"));
+        es.put(MUSIK_PAUSE, liste("pausa"));
+        es.put(WO_BIN_ICH, liste("dónde estoy"));
+        es.put(REICHWEITE, liste("autonomía"));
+        es.put(JA, liste("sí"));
+        es.put(NEIN, liste("no", "cancelar"));
+        es.put(VERBOTEN, liste("claxon", "intermitente", "luces", "alarma"));
+        SAETZE.put("es", es);
+        // „desliga o clima“ fehlt mit Absicht: verschluckt die Erkennung die erste Silbe, bleibt „liga o clima“ übrig,
+        // also das Gegenteil. Zum Ausschalten gilt nur das eindeutige „apaga“.
+        Map<String, List<String>> pt = new LinkedHashMap<>();
+        pt.put(KLIMA_AN, liste("liga o clima"));
+        pt.put(KLIMA_AUS, liste("apaga o clima"));
+        pt.put(WAERMER, liste("mais quente"));
+        pt.put(KAELTER, liste("mais fresco"));
+        pt.put(NAVI_HEIM, liste("leva-me para casa"));
+        pt.put(MUSIK_WEITER, liste("próxima música"));
+        pt.put(MUSIK_ZURUECK, liste("música anterior"));
+        pt.put(MUSIK_PAUSE, liste("pausa"));
+        pt.put(WO_BIN_ICH, liste("onde estou"));
+        pt.put(REICHWEITE, liste("autonomia"));
+        pt.put(JA, liste("sim"));
+        pt.put(NEIN, liste("não", "cancelar"));
+        pt.put(VERBOTEN, liste("buzina", "pisca", "luzes", "alarme"));
+        SAETZE.put("pt", pt);
     }
 
     private static List<String> liste(String... s) { return Collections.unmodifiableList(Arrays.asList(s)); }
 
-    /** Sprache auf eine der fünf abbilden; Unbekanntes = Englisch (wie die Oberfläche). */
+    /** Sprache auf eine der sieben abbilden; Unbekanntes = Englisch (wie die Oberfläche). */
     public static String sprache(String code) {
         String s = code == null ? "" : code.trim().toLowerCase(Locale.ROOT);
         if (s.length() > 2) s = s.substring(0, 2);
@@ -308,7 +340,7 @@ public final class SprachBefehle {
     }
 
     /**
-     * Cloud-Stufe: Befehl zu einem Text der Cloud-Erkennung. Dieselben festen Sätze wie offline, aber in allen fünf
+     * Cloud-Stufe: Befehl zu einem Text der Cloud-Erkennung. Dieselben festen Sätze wie offline, aber in allen sieben
      * Sprachen (die Cloud braucht kein Vosk-Modell). Freie Sätze werden nie zu einem Befehl; Satzzeichen und Groß-/
      * Kleinschreibung der Cloud stören nicht ({@link #norm}).
      */

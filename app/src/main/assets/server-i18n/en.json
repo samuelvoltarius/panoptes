@@ -403,6 +403,10 @@
         "label": "Display lock",
         "note": "Someone entered a wrong PIN several times at the locked display."
       },
+      "display_werkstatt": {
+        "label": "Workshop mode",
+        "note": "Start, end with a summary, and wrong PIN."
+      },
       "apps_apk": {
         "label": "Install apps",
         "note": "An app was sent to the car and waits for confirmation at the car screen, or an installation finished."
@@ -430,6 +434,10 @@
       "vehicle_security_foreign_drive": {
         "label": "Drive without your phone",
         "note": "The car is driving and none of your chosen phones is connected."
+      },
+      "vehicle_security_towed": {
+        "label": "Car is being towed",
+        "note": "The parked car is lifted or moved although it is switched off."
       },
       "pflege_faellig": {
         "label": "Service and wheels due",
@@ -460,6 +468,18 @@
     "offen_fenster": "window open",
     "fremdfahrt_titel": "Car is driving without your phone",
     "fremdfahrt_text": "Switched on at {0}. None of your chosen phones is connected in the car. If it is not you, check on the car.",
+    "abschlepp_titel": "Is your car being towed?",
+    "abschlepp_angehoben": "The parked car has been tilted since {0}, as if it had been lifted. Check on it if this is not you.",
+    "abschlepp_bewegt": "The parked car was moved at {0} although it is switched off. Check on it if this is not you.",
+    "abschlepp_weiter": "Your car is still being moved (as of {0}). There will be no further alert about this.",
+    "werkstatt_an_titel": "Workshop mode is on",
+    "werkstatt_an_text": "Until {0}. Until then the alerts for the parked car stay silent. You get a summary afterwards.",
+    "werkstatt_aus_titel": "Workshop mode has ended",
+    "werkstatt_aus_nichts": "There were no alerts during this time.",
+    "werkstatt_aus_text": "Since {0}:",
+    "werkstatt_aus_zeile": "{0}: {1} times, last at {2}",
+    "werkstatt_pin_titel": "Workshop mode: wrong PIN",
+    "werkstatt_pin_text": "A wrong PIN was entered {0} times on the car screen.",
     "ereignis_title": "Event at {0} saved",
     "pflege_titel": "Car care",
     "pflege_faellig": "{0}: due",
@@ -2653,6 +2673,10 @@
       "fremdfahrt": {
         "title": "Report when the car drives without your phone",
         "help": "One minute after switching on, Panoptes checks whether your phone is there via Bluetooth. Choose your phone below. While driving, Telegram only arrives right away if the bot runs all the time. Default: off."
+      },
+      "abschleppen": {
+        "title": "Report when the car is being towed",
+        "help": "Alerts you when the parked car is lifted or moved away. This only works while the guardian is armed and “Detect bumps” is on. When the car is asleep there is no alert, because Panoptes does not keep it awake for this. The first three minutes after parking do not count. There is a pause below for ferries, car trains or a car lift. Default: off."
       }
     },
     "webcam": {
@@ -3242,7 +3266,8 @@
     "valet_falsch_muster": "Wrong pattern.",
     "valet_abbrechen": "Cancel",
     "valet_fehlversuche_titel": "Display lock: wrong PIN",
-    "valet_fehlversuche_text": "Someone entered a wrong PIN {0} times at the display."
+    "valet_fehlversuche_text": "Someone entered a wrong PIN {0} times at the display.",
+    "werkstatt_gesperrt": "Locked in workshop mode. Please enter the PIN."
   },
   "aktionen": {
     "name": {

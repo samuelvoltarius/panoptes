@@ -179,7 +179,7 @@ class LauncherP4Test {
             "profil_name_1", "profil_name_2", "profil_hinweis", "profil_aktiv", "profil_wechseln", "profil_gewechselt", "profil_anlegen",
             "profil_entfernen", "profil_entfernen_erst", "profil_sitz", "profil_sitz_keine", "profil_sitz_waehlen", "profil_sitz_hinweis",
             "profil_auto", "profil_sitz_leer")
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val a = File("src/main/res/$o/strings.xml")
             val t = (if (a.isFile) a else File("panoptes-launcher/src/main/res/$o/strings.xml")).readText()
             for (k in keys) assertTrue("$o: $k", t.contains("name=\"$k\""))

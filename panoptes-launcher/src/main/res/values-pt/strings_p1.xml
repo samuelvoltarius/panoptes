@@ -5,7 +5,7 @@
     <string name="p1_steigung_bergauf">Subida</string>
     <string name="p1_steigung_bergab">Descida</string>
     <string name="p1_steigung_eben">Plano</string>
-    <string name="p1_steigung_kein_wert">Sem valor agora (o sensor só lê enquanto este bloco estiver visível)</string>
+    <string name="p1_steigung_kein_wert">Sem valor agora (o sensor só lê enquanto este mosaico estiver visível)</string>
     <string name="p1_wohin_titel">Para onde?</string>
     <string name="p1_wohin_zuhause">Casa</string>
     <string name="p1_wohin_arbeit">Trabalho</string>
@@ -20,16 +20,16 @@
     <string name="p1_zeichen_tueren">Portas</string>
     <string name="p1_zeichen_kofferraum">Bagageira</string>
     <string name="p1_zeichen_schloss">Fecho</string>
-    <string name="p1_zeichen_fenster">Janelas</string>
+    <string name="p1_zeichen_fenster">Vidros</string>
     <string name="p1_vorlage_studio">Estúdio</string>
     <string name="p1_vorlage_studio_text">Cena de estúdio clara, valores junto às rodas, cartões em vidro fosco e «Para onde?».</string>
     <string name="p1_groesse_genau">Tamanho exato …</string>
     <string name="p1_zustand_parken">Estacionado</string>
     <string name="p1_zustand_fahren">A conduzir</string>
-    <string name="p1_zustand_laden">A carregar</string>
-    <string name="p1_zustand_bearbeiten">Está a editar o ecrã inicial para: %1$s</string>
-    <string name="p1_zustand_loeschen_frage">Apagar o layout próprio para «%1$s»? Passa a valer o ecrã de estacionado.</string>
+    <string name="p1_zustand_laden">Carregamento</string>
+    <string name="p1_zustand_bearbeiten">Estás a editar o ecrã inicial para: %1$s</string>
+    <string name="p1_zustand_loeschen_frage">Apagar a disposição própria para «%1$s»? Aí volta a valer o ecrã inicial de estacionado.</string>
     <string name="p1_zustand_auto">Ecrã inicial por estado (estacionado/a conduzir/a carregar) automático</string>
     <string name="p1_split_titel">Terceira área no ecrã dividido</string>
-    <string name="p1_split_hinweis">O Android só divide o ecrã entre duas apps. A metade do launcher mostra então a coluna de estado e este bloco como terceira área.</string>
+    <string name="p1_split_hinweis">O Android só divide o ecrã entre duas apps. A metade do launcher mostra então a coluna de estado e este mosaico como terceira área.</string>
 </resources>

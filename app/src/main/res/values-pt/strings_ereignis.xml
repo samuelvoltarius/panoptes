@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ereignis_gesichert">Evento guardado</string>
+    <string name="ereignis_frage">Evento de %1$s guardado – manter?</string>
+    <string name="ereignis_behalten">Manter</string>
+    <string name="ereignis_nein">Não, obrigado</string>
+    <string name="ereignis_pflichttext_b">As gravações de eventos são apagadas automaticamente após %1$d dias. Com «Manter», esta gravação fica até a apagares tu. Mantém-na só se precisares dela por causa de um dano ou acidente.</string>
+    <string name="ereignis_gespeichert">Vai ser mantido.</string>
+    <string name="ereignis_fehler">Não resultou. Tenta outra vez.</string>
+</resources>

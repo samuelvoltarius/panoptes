@@ -25,7 +25,7 @@ import java.util.Locale;
  */
 public class AbschaltBerichtTest {
 
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
     private static final long MIN = 60_000L;
 
     /** Fahrt mit Start/Ziel in Wien – die Koordinaten dürfen nie im Bericht landen. */
@@ -325,7 +325,7 @@ public class AbschaltBerichtTest {
 
     @Test
     public void ohneSchlossFaelltZugesperrtWegInAllenSprachen() throws Exception {
-        String[] wort = {"Zugesperrt", "Locked", "Verrouill", "Chiusa", "Vergrendeld"};
+        String[] wort = {"Zugesperrt", "Locked", "Verrouill", "Chiusa", "Vergrendeld", "Bloquead", "Trancad"};
         for (int i = 0; i < SPRACHEN.length; i++) {
             AbschaltBericht.Daten d = voll();
             d.verriegelt = null;

@@ -46,7 +46,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class LocaleManager {
 
     /** All locales we ship translations for. en is the base. */
-    public static final List<String> SUPPORTED = Arrays.asList("en", "de", "fr", "it", "nl");
+    public static final List<String> SUPPORTED = Arrays.asList("en", "de", "fr", "it", "nl", "es", "pt");
+
+    /** Maschinell übersetzt und nur stichprobenweise gelesen; die Sprachauswahl schreibt das dazu. */
+    public static final List<String> MASCHINELL = Arrays.asList("es", "pt");
 
     private static final Set<String> SUPPORTED_SET = new HashSet<>(SUPPORTED);
     private static final String DEFAULT_LANG = "en";

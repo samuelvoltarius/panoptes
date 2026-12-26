@@ -36,7 +36,7 @@ public class AutomationKategorienLueckenTest {
         for (String f : new String[] {"web/shared/automations.js", "web/shared/key-mapping.js"}) {
             assertTrue(f, lies("app/src/main/assets/" + f).contains("'climate', 'charging', 'windows_body'"));
         }
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             assertTrue(lang, lies("app/src/main/assets/web/i18n/" + lang + ".json").contains("\"category_charging\""));
             assertTrue(lang, lies("app/src/main/assets/server-i18n/" + lang + ".json").contains("\"category_charging\""));
         }

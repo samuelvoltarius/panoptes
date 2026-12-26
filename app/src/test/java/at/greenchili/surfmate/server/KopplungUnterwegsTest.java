@@ -51,7 +51,7 @@ public class KopplungUnterwegsTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             org.json.JSONObject sys = new org.json.JSONObject(datei("i18n/" + l + ".json")).getJSONObject("system");
             for (String k : new String[]{"pair_nur_wlan", "pair_zur_bruecke", "pair_kein_internet", "pair_unterwegs",
                     "app_holen_titel", "app_holen_web", "app_holen_android", "app_holen_qr"}) {

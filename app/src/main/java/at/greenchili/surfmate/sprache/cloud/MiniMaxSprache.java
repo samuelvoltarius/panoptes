@@ -41,6 +41,8 @@ public final class MiniMaxSprache implements SttAnbieter, TtsAnbieter {
             case "fr": return "French";
             case "it": return "Italian";
             case "nl": return "Dutch";
+            case "es": return "Spanish";
+            case "pt": return "Portuguese";
             default: return "auto";
         }
     }

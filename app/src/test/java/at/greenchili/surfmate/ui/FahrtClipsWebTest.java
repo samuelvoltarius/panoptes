@@ -39,7 +39,7 @@ public class FahrtClipsWebTest {
         assertTrue(js.contains("FahrtClips.zeigen(trip"));
         assertTrue(js.contains("FahrtClips.leeren()"));
         String[] schluessel = {"titel", "laedt", "fehler", "keine", "eine", "anzahl", "fahrt", "waechter", "ereignis"};
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject t = new JSONObject(lies("i18n/" + l + ".json")).getJSONObject("trip").getJSONObject("fahrt_clips");
             for (String k : schluessel) assertTrue(l + "." + k, !t.optString(k, "").isEmpty());
             assertTrue(l, t.getString("anzahl").contains("{n}"));

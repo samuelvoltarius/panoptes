@@ -48,10 +48,13 @@ class FuehrungKernTest {
     }
 
     @Test
-    fun spracheAufFuenf() {
+    fun spracheDerAbbiegetexte() {
         assertEquals("nl", ValhallaRouteClient.sprache("nl-NL"))
         assertEquals("it", ValhallaRouteClient.sprache("it"))
         assertEquals("en", ValhallaRouteClient.sprache("zh-CN"))
+        // Seit 26.12.2026 kennt der Planer auch Spanisch und Portugiesisch
+        assertEquals("es", ValhallaRouteClient.sprache("es-ES"))
+        assertEquals("pt", ValhallaRouteClient.sprache("pt"))
         assertEquals("en", ValhallaRouteClient.sprache(null))
     }
 
@@ -188,7 +191,8 @@ class FuehrungKernTest {
         assertTrue(shell.contains("href: 'system.html',          label: 'Alle Einstellungen', i18n: 'shell.page_einstellungen_alle'"))
         val sys = quelle("assets/web/local/system.html")
         assertTrue(sys.contains("id=\"planerKarte\"") && sys.contains("data-i18n=\"system.planer_title\""))
-        val res = mapOf("de" to "values-de", "en" to "values", "fr" to "values-fr", "it" to "values-it", "nl" to "values-nl")
+        val res = mapOf("de" to "values-de", "en" to "values", "fr" to "values-fr", "it" to "values-it", "nl" to "values-nl",
+            "es" to "values-es", "pt" to "values-pt")
         for ((l, ordner) in res) {
             val t = JSONObject(quelle("assets/web/i18n/$l.json"))
             val weg = t.getJSONObject("shell").getString("sec_einstellungen") + " → " +
@@ -225,7 +229,7 @@ class FuehrungKernTest {
         assertEquals("nur die zwei gesperrten showSoftInput", 2, Regex("imm\\.showSoftInput\\(input").findAll(a).count())
         assertTrue(a.contains("input.showSoftInputOnFocus = !fahrsperre()"))
         assertTrue(a.contains("const val FAHRT_SPERRE_MPS = 1.5"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = quelle("res/$d/strings.xml")
             for (k in listOf("roadsense_map_fuehrung_keine_karte", "roadsense_map_fuehrung_kein_standort", "roadsense_map_suche_fahrt"))
                 assertTrue("$d $k", x.contains("<string name=\"$k\">"))

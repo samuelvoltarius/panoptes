@@ -63,7 +63,7 @@ public class TachoProfilZurueckTest {
         assertTrue("Vorgabe ist Automatisch, nicht 31", js.contains("bsClusterLayout: 0,"));
         String cp = lies("src/main/assets/web/shared/cluster-projection.js");
         assertTrue(cp.contains("var VALID = [0, 29, 30, 31];"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject vc = d.getJSONObject("vehicle_control"), rsj = d.getJSONObject("road_sense");
             String hinweis = vc.getString("cluster_tacho_profil_hinweis");

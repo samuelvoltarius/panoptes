@@ -372,7 +372,8 @@ public class NurWaechterTest {
         assertEquals(Boolean.FALSE, f.standard);
         assertTrue("Kopplungen ohne Besitzer nur lesen", f.nurLesendExtern);
         String[][] warnung = {{"de", "keinen Unfall-Clip"}, {"en", "no crash clip"}, {"fr", "pas non plus de clip d’accident"},
-                {"it", "nemmeno una clip d’incidente"}, {"nl", "geen ongevalsclip"}};
+                {"it", "nemmeno una clip d’incidente"}, {"nl", "geen ongevalsclip"},
+                {"es", "tampoco hay grabación de accidente"}, {"pt", "também não há gravação de acidente"}};
         for (String[] w : warnung) {
             JSONObject k = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + w[0] + ".json")));
             JSONObject s = k.getJSONObject("settings").getJSONObject("recording").getJSONObject("nurWaechter");

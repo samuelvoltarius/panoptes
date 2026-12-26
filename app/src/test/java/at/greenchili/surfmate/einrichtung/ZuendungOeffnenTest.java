@@ -75,7 +75,7 @@ public class ZuendungOeffnenTest {
         String daemon = lies("src/main/java/at/greenchili/surfmate/daemon/CameraDaemon.java");
         int a = daemon.indexOf("ParkingHooks.onAccOn(transitionGeneration);");
         assertTrue(daemon.indexOf("ZuendungOeffnen.beiAccAn(transitionGeneration)", a) > a);
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject s = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json"));
             JSONObject z = s.getJSONObject("settings").getJSONObject("autostart").getJSONObject("beiZuendung");
             assertFalse(l, z.optString("title").isEmpty());

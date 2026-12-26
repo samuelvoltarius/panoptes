@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn54"></script>
+    <script src="../shared/app-shell.js?v=pn55"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         .guard-page .main-content { padding: 0; }
@@ -163,6 +163,13 @@
                     <p class="sub" id="wnStatus" role="status" aria-live="polite"></p>
                     <div class="actions"><button class="gbtn" type="button" id="wnZeigen" data-i18n="guard.warn_handys_zeigen">Handys anzeigen</button></div>
                 </div>
+                <!-- 0.1.43.55 Abschleppalarm: Pause, nur wenn der Schalter an ist -->
+                <div id="apBox" hidden>
+                    <p class="sub"><strong data-i18n="guard.abschlepp_pause_title">Abschleppalarm pausieren</strong></p>
+                    <p class="sub" data-i18n="guard.abschlepp_pause_lead">Für Fähre, Autozug oder Hebebühne. Danach geht er von selbst weiter.</p>
+                    <p class="sub" id="apStatus" role="status" aria-live="polite"></p>
+                    <div class="actions" id="apKnoepfe"></div>
+                </div>
                 <p class="note"><a href="meldungen.html" style="color:var(--sm-aqua)" data-i18n="guard.warn_wohin">Handy oder Telegram einstellen</a></p>
             </article>
 
@@ -214,7 +221,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn8"></script>
+<script src="../shared/core.js?v=pn9"></script>
 <script src="../shared/guard-trigger.js?v=pn10"></script>
 <script src="../shared/waechter-zustand.js?v=3"></script>
 <script src="../shared/waechter-radar.js?v=2"></script>
@@ -523,7 +530,7 @@
             store.zeichne($('sBox'), { gruppe: 'waechter', abschnitt: 'stopp' });
             store.zeichne($('wBox'), { gruppe: 'waechter', abschnitt: 'webcam' });   // 0.1.43.30 USB-Webcam
             store.zeichne($('wnBox'), { gruppe: 'waechter', abschnitt: 'warnungen',   // 0.1.43.51 Warnungen
-                nachSpeichern: function (f) { if (f.key === FREMD) wnZustand(); } });
+                nachSpeichern: function (f) { if (f.key === FREMD || f.key === ABSCHLEPP) wnZustand(); } });
             store.beiAenderung(wnZustand);
             wnZustand();
             store.zeichne($('sAuto'), { gruppe: 'auto' });
@@ -538,6 +545,36 @@
         var an = store.wert(FREMD).wert === true;
         $('wnHandys').hidden = !an;
         if (an && !wnGeholt) { wnGeholt = true; wnHolen(); }
+        var ab = store.wert(ABSCHLEPP).wert === true;
+        $('apBox').hidden = !ab;
+        if (ab && !apGeholt) { apGeholt = true; apPause(null); }
+    }
+
+    // 0.1.43.55 Abschleppalarm pausieren (Fähre, Autozug, Hebebühne)
+    var ABSCHLEPP = 'warnungen.abschleppen', apGeholt = false;
+    function apPause(stunden) {
+        fetch('/api/surveillance/abschlepp-pause', stunden === null ? { cache: 'no-store' }
+            : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stunden: stunden }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (!j.ok) throw new Error('pause'); apMalen(j.bis || 0); })
+            .catch(function () {
+                $('apStatus').textContent = t('guard.abschlepp_pause_fehler', 'Hat nicht geklappt. Bitte noch einmal tippen.');
+                if (!$('apKnoepfe').firstChild) apGeholt = false;
+            });
+    }
+    function apMalen(bis) {
+        var box = $('apKnoepfe'), d = new Date(bis), zwei = function (n) { return ('0' + n).slice(-2); };
+        box.textContent = '';
+        $('apStatus').textContent = bis ? t('guard.abschlepp_pause_bis', 'Pause bis {zeit}', {
+            zeit: zwei(d.getDate()) + '.' + zwei(d.getMonth() + 1) + '. ' + zwei(d.getHours()) + ':' + zwei(d.getMinutes()) }) : '';
+        (bis ? [0] : [2, 12, 24, 48]).forEach(function (n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gbtn';
+            b.textContent = n ? t('guard.abschlepp_pause_stunden', '{n} Stunden', { n: n }) : t('guard.abschlepp_pause_ende', 'Pause beenden');
+            b.addEventListener('click', function () { apPause(n); });
+            box.appendChild(b);
+        });
     }
     function wnHolen() {
         $('wnStatus').textContent = '…';

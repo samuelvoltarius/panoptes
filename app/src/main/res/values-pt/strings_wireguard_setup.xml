@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wgsetup_title">Configurar WireGuard</string>
+    <string name="wgsetup_explainer">Liga o carro à tua rede de casa através de WireGuard. Os endereços de AllowedIPs, por exemplo o teu servidor Home Assistant, passam pela ligação. Tudo o resto segue o caminho normal. Usa o ficheiro de cliente (peer) do teu router, por exemplo do OPNsense, Fritz!Box ou wg-easy.</string>
+    <string name="wgsetup_status_loading">A verificar o estado...</string>
+    <string name="wgsetup_status_none">Ainda nada guardado</string>
+    <string name="wgsetup_status_stopped">Guardado, mas desligado. Liga-o em Serviços.</string>
+    <string name="wgsetup_status_connected">Conectado a %1$s</string>
+    <string name="wgsetup_status_connecting">A ligar a %1$s...</string>
+    <string name="wgsetup_status_reloading">A aplicar as novas definições...</string>
+    <string name="wgsetup_status_error">Erro: %1$s</string>
+    <string name="wgsetup_status_unavailable">Estado indisponível, o serviço não responde</string>
+    <string name="wgsetup_handshake_seconds">Último contacto há %1$d s</string>
+    <string name="wgsetup_handshake_minutes">Último contacto há %1$d min</string>
+    <string name="wgsetup_handshake_hours">Último contacto há %1$d h</string>
+    <string name="wgsetup_handshake_none">Ainda sem contacto</string>
+    <string name="wgsetup_detail_address">Endereço próprio: %1$s</string>
+    <string name="wgsetup_detail_routes">Passa pela ligação: %1$s</string>
+    <string name="wgsetup_expose">Panoptes acessível por WireGuard</string>
+    <string name="wgsetup_expose_warning">Qualquer pessoa que chegue ao endereço do carro através da ligação pode abrir a página de início de sessão. Restringe o acesso no servidor WireGuard.</string>
+    <string name="wgsetup_expose_url">Endereço: %1$s</string>
+    <string name="wgsetup_expose_failed">Não foi possível mudar a definição</string>
+    <string name="wgsetup_config_hint">Cola aqui o teu ficheiro WireGuard ([Interface] … [Peer] …)</string>
+    <string name="wgsetup_key_note">A chave privada fica no carro e nunca mais é mostrada. Um novo ficheiro substitui o antigo.</string>
+    <string name="wgsetup_paste">Colar</string>
+    <string name="wgsetup_import">Escolher ficheiro</string>
+    <string name="wgsetup_phone">Configurar com o telemóvel</string>
+    <string name="wgsetup_delete">Apagar ficheiro</string>
+    <string name="wgsetup_clipboard_empty">A área de transferência está vazia</string>
+    <string name="wgsetup_import_failed">Não foi possível ler o ficheiro</string>
+    <string name="wgsetup_import_too_large">O ficheiro é demasiado grande</string>
+    <string name="wgsetup_import_no_qr">Não há nenhum código QR na imagem</string>
+    <string name="wgsetup_imported">Carregado. Verifica o texto e toca em Guardar.</string>
+    <string name="wgsetup_phone_title">Continuar no telemóvel</string>
+    <string name="wgsetup_phone_steps">Lê o código e inicia sessão. Depois envia o ficheiro do teu router ou cola-o. O telemóvel tem de chegar ao carro: na mesma Wi-Fi, no hotspot do carro ou através de um túnel ativo.</string>
+    <string name="wgsetup_phone_lan_note">Faz isto apenas na tua própria Wi-Fi ou no hotspot do carro.</string>
+    <string name="wgsetup_phone_no_url">Ainda não há endereço. Liga primeiro o carro a uma Wi-Fi, liga o hotspot ou inicia um túnel.</string>
+    <string name="wgsetup_empty">Primeiro cola ou escolhe um ficheiro</string>
+    <string name="wgsetup_saved">Ficheiro WireGuard guardado</string>
+    <string name="wgsetup_delete_title">Apagar o ficheiro WireGuard?</string>
+    <string name="wgsetup_delete_message">O ficheiro guardado, incluindo a chave privada, é apagado e a ligação é desligada.</string>
+    <string name="wgsetup_deleted">Ficheiro WireGuard apagado</string>
+    <string name="wgsetup_delete_failed">Não foi possível apagar o ficheiro</string>
+</resources>

@@ -82,7 +82,7 @@ class LauncherGestaltungTest {
         assertTrue("Schalter unter Mehr", mehr.substring(mehr.indexOf("} else {")).contains("R.string.weniger_bewegung, Bewegung.weniger(this)"))
         assertTrue(quelle("Bausteine.kt").contains("LeerWert.ruhig(this, p.onSurface, leiseFarbe)"))
         assertTrue(LeerWert.leer("—") && LeerWert.leer(" ") && LeerWert.leer(null)); assertFalse(LeerWert.leer("42 %"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = File(basis(), "src/main/res/$d/strings.xml").readText()
             for (n in listOf("weniger_bewegung", "weniger_bewegung_hinweis")) {
                 val t = Regex("name=\"$n\">([^<]*)<").find(x)?.groupValues?.get(1)
@@ -198,7 +198,7 @@ class LauncherGestaltungTest {
         val f = quelle("FahrzeugKacheln.kt")
         assertTrue(f.contains("val lim = Tempolimit.anzeige(s?.tempolimit, online())"))
         assertTrue(f.contains("v.alpha = if (FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = File(basis(), "src/main/res/$d/strings.xml").readText()
             for (n in listOf("fs_tempolimit", "ansicht_fenster_offen")) assertTrue("$d $n", x.contains("name=\"$n\">"))
         }

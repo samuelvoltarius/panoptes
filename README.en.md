@@ -6,7 +6,7 @@ Panoptes is a free community app for BYD cars with DiLink 3, 4 and 5. It runs ri
 
 This is the source code. Ready-made versions are available under **[Releases](https://github.com/samuelvoltarius/panoptes/releases/latest)**. More about the project and the installation guide: **[byd.serveone.at/panoptes/](https://byd.serveone.at/panoptes/en/)**.
 
-This tree corresponds exactly to release **v0.1.43.54** (internal commit `5d73fb5`).
+This tree corresponds exactly to release **v0.1.43.55** (internal commit `f0f33dc`).
 
 <p>
   <img src="screenshots/start-display-dunkel.webp" alt="Home on the car screen" width="66%">
@@ -35,7 +35,7 @@ The app is available in English, German, French, Italian and Dutch. The screensh
 - **Honest connection status.** For MQTT / smart home you see whether the connection is up, is being re-established (with the approximate time to the next attempt) or is off.
 - **Navigation.** Under **Navigation & trips** (second place in the bar) you plan right in the car: search a destination, up to 5 stops with a stay and “Charge here”, order with ↑ and ↓. Panoptes adds the charging stops you need and shows every leg with the battery level on arrival. While driving you add stops only from favourites or “Chargers nearby”; searching only works while standing. On the car screen “Start” opens the Panoptes map with a preview, and Panoptes then guides you itself (new, its first trial in the car is just starting). “Open in car navigation” stays as a second button; the BYD navigation knows only one destination and gets the legs one after another. The Panoptes map only speaks if you turn on **Navigation: voice guidance** (off by default).
 - **Updates in the app.** If you like, Panoptes looks for new versions itself. It installs by itself only when the car has been off for at least 10 minutes. An update you start yourself also works with the ignition on, but only in P and never while driving.
-- **Five languages.** German, English, French, Italian and Dutch.
+- **Seven languages.** German, English, French, Italian, Dutch, Spanish and Portuguese (the last two machine translated).
 - **Log.** Under **Settings → All settings → Log** you can see which paired device did what and when. A paired phone sees its own entries.
 - **Home Assistant.** Home Assistant can be paired as a device of its own. You confirm it on the car's screen with a four-digit check number.
 - **Owner phone and permissions.** A paired phone can become the owner phone: it may change all Panoptes settings, pair new devices and switch the guard, but cannot reach remote access. If Panoptes picked an owner phone itself during an update, it asks once whether that is right. Actions that can be seen or heard outside the car (horn, lights, hazard lights, find my car) as well as locking and unlocking, climate and wallbox are off by default. You grant these permissions only directly on the car screen, never remotely. Removing them works anywhere.
@@ -90,7 +90,7 @@ All pictures show sample data, not real vehicle data.
 
 ## Updates
 
-> **If you have 0.1.14.1:** install the current version (0.1.43.54) **once by hand**, just like the first time (your data is kept). 0.1.14.1 cannot update itself to 0.1.15 because from 0.1.15 on Panoptes is signed with a new, permanent key (APK signature scheme v3 with proof of origin from the old key). From 0.1.15 on, updates come automatically from this repository.
+> **If you have 0.1.14.1:** install the current version (0.1.43.55) **once by hand**, just like the first time (your data is kept). 0.1.14.1 cannot update itself to 0.1.15 because from 0.1.15 on Panoptes is signed with a new, permanent key (APK signature scheme v3 with proof of origin from the old key). From 0.1.15 on, updates come automatically from this repository.
 
 - New versions appear under **[Releases](https://github.com/samuelvoltarius/panoptes/releases)**, with a short list of what's new.
 - Under **Settings → All settings → App updates** you can look for new versions and choose whether Panoptes only tells you or installs by itself.

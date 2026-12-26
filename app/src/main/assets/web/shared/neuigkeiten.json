@@ -2656,6 +2656,40 @@
         "Kaart: houd je vinger op een punt en je ziet nu het adres in plaats van alleen de coördinaten. Het komt van onze eigen server. Het venster gaat nu helemaal open, ook bij laadpalen en tankstations.",
         "Parkeerplaatsen en opnamen: staat de onlinedienst voor plaatsnamen aan, dan wordt eerst onze eigen server gevraagd."
       ]
+    },
+    {
+      "version": "0.1.43.55",
+      "versionCode": 139,
+      "de": [
+        "Abschleppalarm: Panoptes meldet, wenn dein geparktes Auto angehoben oder wegbewegt wird. Ab Werk aus. Er braucht den scharfen Wächter und „Erschütterung erkennen“. Schläft das Auto, kommt keine Meldung. Wie gut er am echten Auto anspricht, müssen wir noch herausfinden.",
+        "Werkstattmodus auf der Seite „Display“: Fahrten, Orte, Aufnahmen und Einstellungen gehen am Autobildschirm dann nur mit PIN. Warnungen am geparkten Auto sind still, danach bekommst du eine Zusammenfassung.",
+        "Aufnahmen: Du kannst mehrere Clips zu einem Video verbinden, solange das Auto steht. Deine Aufnahmen bleiben unverändert.",
+        "Neue Sprachen: Spanisch und Portugiesisch, beide maschinell übersetzt."
+      ],
+      "en": [
+        "Towing alert: Panoptes tells you when your parked car is lifted or moved away. Off by default. Guard must be armed and “Detect bumps” must be on. When the car is asleep there is no alert. We still have to find out how well it responds on a real car.",
+        "Workshop mode on the “Display” page: trips, places, clips and settings then need a PIN on the car screen. Alerts for the parked car stay silent, and you get a summary afterwards.",
+        "Recordings: you can join several clips into one video while the car is parked. Your clips stay unchanged.",
+        "New languages: Spanish and Portuguese, both machine translated."
+      ],
+      "fr": [
+        "Alerte remorquage : Panoptes vous prévient si votre voiture garée est soulevée ou déplacée. Désactivée par défaut. Le gardien doit être armé et « Détecter les chocs » activé. Si la voiture dort, il n’y a pas d’alerte. Il reste à voir comment elle réagit sur une vraie voiture.",
+        "Mode atelier, sur la page « Écran » : trajets, lieux, enregistrements et réglages demandent alors un code PIN sur l’écran de la voiture. Les alertes de la voiture garée restent silencieuses et vous recevez ensuite un résumé.",
+        "Enregistrements : vous pouvez réunir plusieurs clips en une seule vidéo quand la voiture est à l’arrêt. Vos enregistrements restent inchangés.",
+        "Nouvelles langues : espagnol et portugais, traduits automatiquement."
+      ],
+      "it": [
+        "Avviso di rimozione: Panoptes ti avvisa se l’auto parcheggiata viene sollevata o spostata. Disattivato per impostazione predefinita. Il guardiano deve essere in guardia e «Rileva urti» attivo. Se l’auto dorme, non arriva nessun avviso. Dobbiamo ancora capire quanto bene reagisce su un’auto vera.",
+        "Modalità officina, nella pagina «Display»: viaggi, luoghi, registrazioni e impostazioni richiedono allora un PIN sullo schermo dell’auto. Gli avvisi dell’auto parcheggiata restano silenziosi e poi ricevi un riepilogo.",
+        "Registrazioni: puoi unire più clip in un solo video quando l’auto è ferma. Le tue registrazioni restano invariate.",
+        "Nuove lingue: spagnolo e portoghese, tradotti automaticamente."
+      ],
+      "nl": [
+        "Wegsleepalarm: Panoptes meldt het als je geparkeerde auto wordt opgetild of verplaatst. Standaard uit. De bewaker moet scherp staan en ‘Schokken herkennen’ moet aan zijn. Slaapt de auto, dan komt er geen melding. Hoe goed het in een echte auto reageert, moeten we nog uitzoeken.",
+        "Werkplaatsmodus op de pagina ‘Scherm’: ritten, plaatsen, opnamen en instellingen vragen dan een pincode op het autoscherm. Meldingen van de geparkeerde auto blijven stil en daarna krijg je een samenvatting.",
+        "Opnamen: je kunt meerdere clips tot één video samenvoegen zolang de auto stilstaat. Je opnamen blijven ongewijzigd.",
+        "Nieuwe talen: Spaans en Portugees, beide automatisch vertaald."
+      ]
     }
   ]
 }

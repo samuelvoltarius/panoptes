@@ -402,7 +402,7 @@ public class AssistenzHinweisTest {
 
     @Test
     public void hinweisInFuenfSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject web = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json"));
             JSONObject a = web.getJSONObject("assistenz");
             for (String key : new String[]{"hinweis_titel", "hinweis_text", "hinweis_knopf", "hinweis_fehler",

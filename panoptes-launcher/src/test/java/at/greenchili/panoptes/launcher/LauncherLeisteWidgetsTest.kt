@@ -47,7 +47,7 @@ class LauncherLeisteWidgetsTest {
         assertEquals(Schnellleiste.OBEN, Schnellleiste.WAHL.last())
         val s = quelle("Schnellleiste.kt")
         assertFalse(s.contains("ui.dp(48)")); assertFalse(s.contains("ui.dp(52)"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val p = "src/main/res/$d/strings.xml"
             val x = listOf(File(p), File("panoptes-launcher/$p")).first { it.isFile }.readText()
             assertTrue(d, Regex("<string name=\"schnell_oben\">[^<]*\\(").containsMatchIn(x))
@@ -110,7 +110,7 @@ class LauncherLeisteWidgetsTest {
 
     @Test
     fun texteInFuenfSprachen() {
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val p = "src/main/res/$d/strings.xml"
             val x = listOf(File(p), File("panoptes-launcher/$p")).first { it.isFile }.readText()
             for (k in listOf("widget_geraet", "widget_geraet_hinzu", "widget_geraet_keine", "widget_geraet_fehlt", "schnell_titel",

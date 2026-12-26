@@ -40,6 +40,23 @@ class ExternalNavigationNotificationParserTest {
         assertEquals(805, frame.distanceMeters)
     }
 
+    /** 0.1.43.55: spanische und portugiesische Google-Maps-Sätze; „derecha“/„direita“ rechts, „izquierda“/„esquerda“ links. */
+    @Test fun parsesSpanishAndPortugueseTurns() {
+        val rechts = listOf("En 300 m, gira a la derecha", "Em 300 m, vira à direita")
+        val links = listOf("En 300 m, gira a la izquierda", "Em 300 m, vira à esquerda")
+        for (s in rechts) assertEquals(s, 10, parse("com.google.android.apps.maps", s)!!.maneuverType)
+        for (s in links) assertEquals(s, 15, parse("com.google.android.apps.maps", s)!!.maneuverType)
+        for (s in rechts + links) assertEquals(s, 300, parse("com.google.android.apps.maps", s)!!.distanceMeters)
+    }
+
+    @Test fun parsesSpanishAndPortugueseRoundaboutExit() {
+        for (s in listOf("En 300 m, en la rotonda toma la 2.ª salida", "Em 300 m, na rotunda, sai na 2.ª saída")) {
+            val frame = parse("com.google.android.apps.maps", s)
+            assertEquals(s, 26, frame!!.maneuverType)
+            assertEquals(s, 2, frame.roundaboutExit)
+        }
+    }
+
     private fun parse(packageName: String, text: String) =
         ExternalNavigationNotificationParser.parse(packageName, listOf(text))
 }

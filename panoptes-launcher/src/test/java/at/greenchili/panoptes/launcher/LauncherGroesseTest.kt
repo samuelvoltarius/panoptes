@@ -53,7 +53,7 @@ class LauncherGroesseTest {
             assertTrue("nichts fällt weg: $k unter Erweitert", selten.contains(k))
         }
         assertTrue(lies("src/main/java/at/greenchili/panoptes/launcher/Bausteine.kt").contains("ellipsize = android.text.TextUtils.TruncateAt.END"))
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = lies("src/main/res/$d/strings.xml")
             for (k in listOf("launcher_groesse", "groesse_auto", "groesse_kleiner", "groesse_groesser", "groesse_hinweis", "erweitert", "zurueck")) {
                 assertTrue("$d $k", s.contains("name=\"$k\""))

@@ -139,7 +139,7 @@ class ModusEinfachTest {
 
     @Test
     fun texteInFuenfSprachen() {
-        for (l in listOf("de", "en", "fr", "it", "nl")) {
+        for (l in listOf("de", "en", "fr", "it", "nl", "es", "pt")) {
             val w = JSONObject(lies("app/src/main/assets/web/i18n/$l.json"))
             val sh = w.getJSONObject("shell")
             for (k in listOf("alle_funktionen", "kurz_alle", "umfang_einfach", "umfang_titel", "umfang_hilfe", "umfang_fehler"))

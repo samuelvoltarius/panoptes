@@ -116,7 +116,7 @@ public class LuftbildTest {
         assertTrue(kt.contains("getBoolean(KEY_LUFTBILD, false)"));
         assertTrue(kt.contains("val moeglich = !clusterMode &&\n            kartenquelleStand == at.greenchili.surfmate.einstellungen.Kartenquelle.COMMUNITY"));
         assertTrue(kt.contains("prefs.getBoolean(KEY_LUFTBILD_ERKLAERT, false)"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject t = new JSONObject(lies("assets/web/i18n/" + l + ".json")).getJSONObject("luftbild");
             assertTrue(l, t.getString("text").contains("basemap.at") && t.getString("text").contains("IP"));
         }

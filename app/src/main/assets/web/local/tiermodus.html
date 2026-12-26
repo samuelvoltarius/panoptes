@@ -10,11 +10,11 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn54"></script>
+    <script src="../shared/app-shell.js?v=pn55"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         /* Tiermodus (03.11.2026). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator.
-           Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, fünf Sprachen. */
+           Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, sieben Sprachen. */
         .tm-kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
         .tm-kopf > * { margin: 4px 6px; }
         .tm-kopf h2 { font: 700 22px var(--family-display, sans-serif); margin: 0; color: var(--text-primary); }
@@ -42,6 +42,14 @@
         #tmGross .g-andere { position: absolute; left: 3vw; right: 3vw; bottom: 11vh; font-size: 2.6vh; line-height: 1.45; color: #cfe1d9; }
         #tmGross.pruefen .g-andere { color: #f3d6d6; }
         #tmGross .g-andere div { margin: 0.4vh 0; }
+        /* Hochkant (gedrehter Bildschirm): Größe nach der Breite, sonst laufen die sieben Sprachen ineinander */
+        @media (orientation: portrait) {
+            #tmGross .g-haupt { font-size: 8vw; }
+            #tmGross .g-klima { font-size: 6vw; }
+            #tmGross .g-zurueck { font-size: 5vw; }
+            #tmGross .g-innen { font-size: 4.5vw; }
+            #tmGross .g-andere { font-size: 2.8vw; }
+        }
         #tmGross .g-tipps { position: absolute; bottom: 2.5vh; left: 0; right: 0; }
         #tmGross .g-tipps button { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.35); color: #ffffff;
             border-radius: 999px; font-size: 2.6vh; min-height: 48px; padding: 1vh 4vw; margin: 0 1vw; }
@@ -111,7 +119,7 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn8"></script>
+    <script src="../shared/core.js?v=pn9"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
     <script src="../shared/einstellungen.js?v=pn10"></script>
     <script>
@@ -123,7 +131,7 @@
         // eine Innentemperatur nur, wenn das Auto sie wirklich misst (innenC), nie der Klima-Sollwert.
         var Tier = {
             s: null,
-            // Die große Karte spricht Leute am Fenster an: alle fünf Sprachen, die gewählte groß oben.
+            // Die große Karte spricht Leute am Fenster an: alle sieben Sprachen, die gewählte groß oben.
             KARTE: {
                 de: { okay: 'Mein Tier ist okay.', klima: 'Klima läuft: {t}', klimaOhne: 'Klima läuft.', zurueck: 'Ich bin gleich zurück.',
                       innen: 'Innen: {t}', pruefen: 'Klima aus.', informiert: 'Der Besitzer wurde benachrichtigt.' },
@@ -135,7 +143,11 @@
                 it: { okay: 'Il mio animale sta bene.', klima: 'Clima acceso: {t}', klimaOhne: 'Clima acceso.', zurueck: 'Torno subito.',
                       innen: 'Interno: {t}', pruefen: 'Clima spento.', informiert: 'Il proprietario è stato avvisato.' },
                 nl: { okay: 'Mijn dier is in orde.', klima: 'Airco staat aan: {t}', klimaOhne: 'Airco staat aan.', zurueck: 'Ik ben zo terug.',
-                      innen: 'Binnen: {t}', pruefen: 'Airco uit.', informiert: 'De eigenaar is gewaarschuwd.' }
+                      innen: 'Binnen: {t}', pruefen: 'Airco uit.', informiert: 'De eigenaar is gewaarschuwd.' },
+                es: { okay: 'Mi mascota está bien.', klima: 'Clima encendido: {t}', klimaOhne: 'Clima encendido.', zurueck: 'Vuelvo enseguida.',
+                      innen: 'Interior: {t}', pruefen: 'Clima apagado.', informiert: 'Se ha avisado al propietario.' },
+                pt: { okay: 'O meu animal está bem.', klima: 'Climatização ligada: {t}', klimaOhne: 'Climatização ligada.', zurueck: 'Volto já.',
+                      innen: 'Interior: {t}', pruefen: 'Climatização desligada.', informiert: 'O proprietário foi avisado.' }
             },
             t: function (k, f, v) { return window.PanoptesShell ? PanoptesShell.tr(k, f, v) : f; },
             lang: function () { try { var l = BYD.i18n.getLang(); return this.KARTE[l] ? l : 'de'; } catch (e) { return 'de'; } },
@@ -169,7 +181,7 @@
                     ? this.t('tiermodus.innen_nicht_verfuegbar', 'Innentemperatur: nicht verfügbar')
                     : this.ersetze(k.innen, innen === null ? this.t('tiermodus.innen_na', 'nicht messbar') : innen);
                 var h = '', self = this;
-                ['de', 'en', 'fr', 'it', 'nl'].forEach(function (x) {
+                ['de', 'en', 'fr', 'it', 'nl', 'es', 'pt'].forEach(function (x) {
                     if (x === l) return;
                     var a = self.KARTE[x];
                     // Stufen-Text gibt es nur in der gewählten Sprache; °C ist überall gleich

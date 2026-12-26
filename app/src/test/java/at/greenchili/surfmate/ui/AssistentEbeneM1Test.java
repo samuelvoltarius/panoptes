@@ -67,14 +67,14 @@ public class AssistentEbeneM1Test {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String x = lies("app/src/main/res/" + d + "/strings_einrichtung.xml");
             for (String k : new String[]{"einr_ebene_titel", "einr_ebene_titel_ohne", "einr_ebene_menue", "einr_unterbrechen",
                     "einr_unterbrochen"}) {
                 assertTrue(d + " " + k, x.contains("name=\"" + k + "\""));
             }
         }
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject j = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             assertFalse(l, j.getJSONObject("rueckmeldung").optString("auto_anzeige").isEmpty());
         }

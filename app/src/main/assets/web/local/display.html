@@ -6,7 +6,7 @@
     <title data-i18n="shell.page_display">Display</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn54"></script>
+    <script src="../shared/app-shell.js?v=pn55"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         /* 0.1.38 „Apps & Display → Display“: alles, was das Display im Auto betrifft, auf einer Seite (REGEL 50+). */
@@ -66,6 +66,7 @@
             <nav class="dp-sprung" aria-label="Display">
                 <a href="#tacho" data-i18n="display.sprung_tacho">Tacho</a>
                 <a href="#hintergrund" data-i18n="display.sprung_hintergrund">Hintergrund und Sperre</a>
+                <a href="#werkstatt" data-i18n="display.werkstatt_titel">Werkstattmodus</a>
                 <a href="#launcher" data-i18n="display.sprung_launcher">Launcher</a>
                 <a href="#anzeige" data-i18n="display.aussehen_titel">Aussehen</a>
             </nav>
@@ -223,6 +224,12 @@
                 <div class="card-body"><div id="displayWerkzeuge"></div></div>
             </div>
 
+            <!-- ===== 0.1.43.55 Werkstattmodus (werkstatt.js, /api/werkstatt) ===== -->
+            <div class="card" id="werkstatt">
+                <div class="card-header"><div class="card-title" data-i18n="display.werkstatt_titel">Werkstattmodus</div></div>
+                <div class="card-body"><div id="werkstattKarte"></div></div>
+            </div>
+
             <!-- ===== Panoptes Launcher (0.1.37 Stufe 4: /api/appupdate/launcher, launcher-karte.js) ===== -->
             <a id="launcher"></a>
             <!-- „Launcher einrichten“ (launcher.html, eigene Sitzung): Knopf erscheint erst, wenn die Seite im Auto da ist -->
@@ -266,7 +273,7 @@
 </div>
 <div id="toastContainer" class="toast-container"></div>
 <script src="../shared/auth.js"></script>
-<script src="../shared/core.js?v=pn8"></script>
+<script src="../shared/core.js?v=pn9"></script>
 <script src="../shared/tacho-sicht.js?v=2"></script>
 <script src="../shared/kartenquelle.js?v=7"></script>
 <script src="../shared/tacho-designs.js?v=19"></script>

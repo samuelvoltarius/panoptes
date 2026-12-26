@@ -351,7 +351,7 @@ public class BydCloudFernbefehlGastTest {
                 "app/src/main/java/at/greenchili/surfmate/server/HandyApiHandler.java"));
         assertTrue(handy.contains("BydKontoArt.istBefehlsGrund(r.grund)"));
         // Text in allen Sprachen vorhanden
-        for (String sprache : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String sprache : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject i18n = new JSONObject(at.greenchili.surfmate.testutil.Quelltext.lies(quelle(
                     "app/src/main/assets/server-i18n/" + sprache + ".json")));
             JSONObject vc = i18n.getJSONObject("vehicle_control");

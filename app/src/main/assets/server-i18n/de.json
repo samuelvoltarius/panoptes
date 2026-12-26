@@ -403,6 +403,10 @@
         "label": "Display-Sperre",
         "note": "Jemand hat am gesperrten Display mehrmals eine falsche PIN eingegeben."
       },
+      "display_werkstatt": {
+        "label": "Werkstattmodus",
+        "note": "Beginn, Ende mit Zusammenfassung und falsche PIN."
+      },
       "apps_apk": {
         "label": "Apps installieren",
         "note": "Eine App wurde ins Auto geschickt und wartet auf Bestätigung am Autobildschirm, oder eine Installation ist fertig."
@@ -430,6 +434,10 @@
       "vehicle_security_foreign_drive": {
         "label": "Fahrt ohne dein Handy",
         "note": "Das Auto fährt und keins deiner gewählten Handys ist verbunden."
+      },
+      "vehicle_security_towed": {
+        "label": "Auto wird abgeschleppt",
+        "note": "Das geparkte Auto wird angehoben oder wegbewegt, ohne dass es eingeschaltet ist."
       },
       "pflege_faellig": {
         "label": "Wartung und Räder fällig",
@@ -460,6 +468,18 @@
     "offen_fenster": "Fenster offen",
     "fremdfahrt_titel": "Auto fährt ohne dein Handy",
     "fremdfahrt_text": "Eingeschaltet um {0}. Keins deiner gewählten Handys ist im Auto verbunden. Bist du das nicht, schau nach dem Auto.",
+    "abschlepp_titel": "Wird dein Auto abgeschleppt?",
+    "abschlepp_angehoben": "Das geparkte Auto steht seit {0} schief, als wäre es angehoben. Schau nach, wenn du das nicht bist.",
+    "abschlepp_bewegt": "Das geparkte Auto wurde um {0} wegbewegt, obwohl es ausgeschaltet ist. Schau nach, wenn du das nicht bist.",
+    "abschlepp_weiter": "Dein Auto wird weiter bewegt (Stand {0}). Dazu kommt keine weitere Meldung.",
+    "werkstatt_an_titel": "Werkstattmodus ist an",
+    "werkstatt_an_text": "Bis {0}. Solange sind die Warnungen am geparkten Auto still. Danach kommt eine Zusammenfassung.",
+    "werkstatt_aus_titel": "Werkstattmodus ist zu Ende",
+    "werkstatt_aus_nichts": "In dieser Zeit gab es keine Warnung.",
+    "werkstatt_aus_text": "Seit {0} gab es:",
+    "werkstatt_aus_zeile": "{0}: {1} Mal, zuletzt {2}",
+    "werkstatt_pin_titel": "Werkstattmodus: falsche PIN",
+    "werkstatt_pin_text": "Am Autobildschirm wurde {0} Mal eine falsche PIN eingegeben.",
     "ereignis_title": "Ereignis um {0} gesichert",
     "pflege_titel": "Pflege",
     "pflege_faellig": "{0}: fällig",
@@ -2653,6 +2673,10 @@
       "fremdfahrt": {
         "title": "Melden, wenn das Auto ohne dein Handy fährt",
         "help": "Eine Minute nach dem Einschalten schaut Panoptes, ob dein Handy per Bluetooth da ist. Wähle dazu unten dein Handy aus. Telegram kommt beim Fahren nur sofort an, wenn der Bot dauernd läuft. Ab Werk: aus."
+      },
+      "abschleppen": {
+        "title": "Melden, wenn das Auto abgeschleppt wird",
+        "help": "Meldet, wenn das geparkte Auto angehoben oder wegbewegt wird. Das geht nur, solange der Wächter scharf ist und „Erschütterung erkennen“ an ist. Schläft das Auto, kommt keine Meldung, denn Panoptes hält es dafür nicht wach. In den ersten drei Minuten nach dem Abstellen zählt nichts. Für Fähre, Autozug oder Hebebühne gibt es unten eine Pause. Ab Werk: aus."
       }
     },
     "webcam": {
@@ -3242,7 +3266,8 @@
     "valet_falsch_muster": "Muster falsch.",
     "valet_abbrechen": "Abbrechen",
     "valet_fehlversuche_titel": "Display-Sperre: falsche PIN",
-    "valet_fehlversuche_text": "Am Display wurde {0} Mal eine falsche PIN eingegeben."
+    "valet_fehlversuche_text": "Am Display wurde {0} Mal eine falsche PIN eingegeben.",
+    "werkstatt_gesperrt": "Im Werkstattmodus gesperrt. Bitte die PIN eingeben."
   },
   "aktionen": {
     "name": {

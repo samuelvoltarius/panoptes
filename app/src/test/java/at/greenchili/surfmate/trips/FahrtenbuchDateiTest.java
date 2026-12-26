@@ -147,7 +147,7 @@ public class FahrtenbuchDateiTest {
         String html = new String(java.nio.file.Files.readAllBytes(new File(base, "web/local/trips.html").toPath()),
                 StandardCharsets.UTF_8);
         assertTrue(html.contains("/api/trips/datei?monat="));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject w = new JSONObject(new String(java.nio.file.Files.readAllBytes(
                     new File(base, "web/i18n/" + l + ".json").toPath()), StandardCharsets.UTF_8)).getJSONObject("fahrtenbuch_datei");
             for (String k : new String[] {"titel", "hinweis", "monat", "tabelle", "drucken"}) assertTrue(l + k, w.has(k));

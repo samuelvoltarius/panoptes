@@ -11569,6 +11569,9 @@ public class SurveillanceEngineGpu {
             // no-snapshot overloads read lastActors / thumbnailBuffer /
             // currentEventFile, all cleared above.
             if (!videoName.equals(lastFinalNotifiedEvent.getAndSet(videoName))) {
+              if (StossMeldung.still(stoppingStossMs, stoppingStossTuerOffen)) {
+                logger.info("Werkstattmodus: Stoß nur gezählt, Aufnahme bleibt");   // 0.1.43.55
+              } else {
                 final StossMeldung stoss = StossMeldung.pruefe(stoppingStossMs, stoppingStossTuerOffen);
                 try { publishMotionFinal(videoName, heroName, heroIsCloseUp,
                         stoppingNotifActors, stoppingSceneryIds, stoss); }
@@ -11577,6 +11580,7 @@ public class SurveillanceEngineGpu {
                         stoppingNotifActors, stoppingActors, stoppingSceneryIds, stoppingFile,
                         oemFinalizedClip, stoss); }
                 catch (Throwable t) { logger.debug("sendFinalTelegramNotification threw: " + t.getMessage()); }
+              }
             } else {
                 logger.debug("Final notification already sent for " + videoName + "; skipping duplicate");
             }

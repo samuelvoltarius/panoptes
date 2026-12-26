@@ -39,7 +39,9 @@ object LanguagePickerDialog {
         "de" to "Deutsch",
         "fr" to "Français",
         "it" to "Italiano",
-        "nl" to "Nederlands"
+        "nl" to "Nederlands",
+        "es" to "Español",
+        "pt" to "Português"
     )
 
     @JvmOverloads
@@ -161,10 +163,15 @@ object LanguagePickerDialog {
     private data class Row(
         val tag: String,         // "auto" | "en" | "zh-CN" | …
         val name: String,        // native script
-        val subtitle: String?,   // "Auto" for the auto row, null otherwise
+        val subtitle: String?,   // auto row and machine-translated languages, null otherwise
         val displayTag: String,  // shown on the right; empty for the auto row
         val isCurrent: Boolean
     )
+
+    /** „maschinell übersetzt“ unter dem Namen, null bei den übrigen Sprachen. Auch für die Einrichtung. */
+    @JvmStatic
+    fun hinweis(context: Context, tag: String): String? =
+        if (tag in LocaleManager.MASCHINELL) context.getString(R.string.language_machine_translated) else null
 
     private fun buildRows(context: Context, rawCurrent: String?, effective: String): List<Row> {
         val isAuto = rawCurrent == null || rawCurrent == LocaleManager.AUTO_TAG
@@ -183,7 +190,7 @@ object LanguagePickerDialog {
                 Row(
                     tag = tag,
                     name = NATIVE_NAMES[tag] ?: tag,
-                    subtitle = null,
+                    subtitle = hinweis(context, tag),
                     displayTag = tag,
                     isCurrent = !isAuto && tag == effective
                 )

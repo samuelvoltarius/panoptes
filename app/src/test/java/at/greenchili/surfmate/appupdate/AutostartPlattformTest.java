@@ -169,7 +169,7 @@ public class AutostartPlattformTest {
     public void hinweisTextInFuenfSprachen() throws Exception {
         File b = new File("src/main/assets/server-i18n");
         if (!b.isDirectory()) b = new File("app/src/main/assets/server-i18n");
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject u = new JSONObject(new String(Files.readAllBytes(new File(b, l + ".json").toPath()),
                     StandardCharsets.UTF_8)).getJSONObject("update_klein");
             String t = u.optString("autostart_pruefen");

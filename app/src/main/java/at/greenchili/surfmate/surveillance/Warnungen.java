@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 0.1.43.51 Warnungen rund ums geparkte Auto (Kamera-Daemon): aufgesperrt ({@link Aufgesperrt}), offen gelassen
- * ({@link OffenGelassen}), Fahrt ohne bekanntes Handy ({@link Fremdfahrt}). Hängt nur an vorhandenen Ereignissen
+ * ({@link OffenGelassen}), Fahrt ohne bekanntes Handy ({@link Fremdfahrt}), abgeschleppt ({@link Abschleppen}). Hängt nur an vorhandenen Ereignissen
  * (Zündung, Schlosswert des Wächters), hält das Auto nicht wach und löst nie etwas am Auto aus. Meldungen tragen die
  * Uhrzeit, nie einen Ort. Schalter: {@link WarnungenKonfig}.
  */
@@ -33,6 +33,7 @@ public final class Warnungen {
     static final String KAT_AUFGESPERRT = "vehicle.security.unlocked";
     static final String KAT_OFFEN = "vehicle.security.left_open";
     static final String KAT_FREMDFAHRT = "vehicle.security.foreign_drive";
+    static final String KAT_ABSCHLEPPEN = "vehicle.security.towed";
 
     private static final DaemonLogger logger = DaemonLogger.getInstance("Warnungen");
     private static final Object LOCK = new Object();
@@ -45,7 +46,8 @@ public final class Warnungen {
     private Warnungen() {}
 
     public static boolean istWarnung(String kategorie) {
-        return KAT_AUFGESPERRT.equals(kategorie) || KAT_OFFEN.equals(kategorie) || KAT_FREMDFAHRT.equals(kategorie);
+        return KAT_AUFGESPERRT.equals(kategorie) || KAT_OFFEN.equals(kategorie) || KAT_FREMDFAHRT.equals(kategorie)
+                || KAT_ABSCHLEPPEN.equals(kategorie);
     }
 
     static String uhrzeit(long ms) {
@@ -77,6 +79,7 @@ public final class Warnungen {
     public static void beiAccAus(long jetzt) {
         final long nr = ++halt;
         AUFGESPERRT.neuerHalt();
+        abschleppHalt(true);
         if (!anGesehen) return;
         planen(() -> offenPruefen(nr, jetzt, 0), OffenGelassen.WARTE_MS);
     }
@@ -85,6 +88,7 @@ public final class Warnungen {
         final long nr = ++halt;
         anGesehen = true;
         AUFGESPERRT.neuerHalt();
+        abschleppHalt(false);
         final Fremdfahrt f = new Fremdfahrt(android.os.SystemClock.elapsedRealtime());
         planen(() -> fremdfahrtTakt(nr, jetzt, f), Fremdfahrt.WARTE_MS);
     }
@@ -195,15 +199,93 @@ public final class Warnungen {
         planen(() -> fremdfahrtTakt(nr, anMs, f), Fremdfahrt.TAKT_MS);
     }
 
+    // ---------------- abgeschleppt (0.1.43.55) ----------------
+
+    private static final Abschleppen ABSCHLEPPEN = new Abschleppen();
+    private static final long SCHALTER_MS = 30_000L;
+    private static boolean abschleppBereit;
+    private static long abschleppGelesen;
+
+    private static void abschleppHalt(boolean aus) {
+        synchronized (ABSCHLEPPEN) {
+            abschleppGelesen = 0L;
+            ABSCHLEPPEN.halt(aus, android.os.SystemClock.elapsedRealtime());
+        }
+    }
+
+    /** Pause beendet, Werkstattmodus zu Ende: Lage und Ort ab jetzt neu merken. */
+    public static void abschleppNeu() {
+        synchronized (ABSCHLEPPEN) {
+            abschleppBereit = false;
+            abschleppGelesen = 0L;
+        }
+    }
+
+    /** Schalter an, keine Pause, Zündung sicher aus? Liest den Schalter höchstens alle 30 s. Nur mit Sperre rufen. */
+    private static boolean abschleppBereit(long er) {
+        if (abschleppGelesen == 0L || er - abschleppGelesen >= SCHALTER_MS) {
+            abschleppGelesen = er;
+            JSONObject root = UnifiedConfigManager.loadConfig();
+            boolean an = WarnungenKonfig.an(root, WarnungenKonfig.ABSCHLEPPEN)
+                    && WarnungenKonfig.abschleppPause(root, System.currentTimeMillis()) == 0L;
+            if (an && !abschleppBereit) ABSCHLEPPEN.halt(true, er);
+            abschleppBereit = an;
+        }
+        return abschleppBereit && at.greenchili.surfmate.monitor.AccMonitor.isAccStateAuthoritative()
+                && !at.greenchili.surfmate.monitor.AccMonitor.isAccOn();
+    }
+
+    /** Lage aus dem Beschleunigungssensor, der für die Stoßerkennung ohnehin läuft (etwa jede Sekunde). */
+    static void lage(double x, double y, double z, double streuung) {
+        long er = android.os.SystemClock.elapsedRealtime();
+        Abschleppen.Meldung m;
+        synchronized (ABSCHLEPPEN) {
+            if (!abschleppBereit(er)) return;
+            m = ABSCHLEPPEN.buendel(er, x, y, z, streuung);
+        }
+        abschleppMelden(m);
+    }
+
+    /** Standort, falls im Stand einer ankommt. Fragt nie selbst danach; der Ort wird weder gemeldet noch protokolliert. */
+    public static void standort(long fixMs, double breite, double laenge, double genau) {
+        if (at.greenchili.surfmate.monitor.AccMonitor.isAccOn()) return;
+        long er = android.os.SystemClock.elapsedRealtime();
+        Abschleppen.Meldung m;
+        synchronized (ABSCHLEPPEN) {
+            if (!abschleppBereit(er)) return;
+            m = ABSCHLEPPEN.standort(er, fixMs, breite, laenge, genau);
+        }
+        abschleppMelden(m);
+    }
+
+    private static void abschleppMelden(Abschleppen.Meldung m) {
+        if (m == Abschleppen.Meldung.KEINE) return;
+        final long jetzt = System.currentTimeMillis();
+        planen(() -> {
+            int gang = GearMonitor.gangFrisch();
+            boolean faehrt = gang != BydVehicleData.UNAVAILABLE && gang != GearMonitor.GEAR_P && gang != GearMonitor.GEAR_N;
+            if (faehrt || at.greenchili.surfmate.monitor.AccMonitor.isAccOn()) {
+                logger.info("Abschleppalarm: Auto wird gefahren, keine Meldung");
+                return;
+            }
+            String text = m == Abschleppen.Meldung.ANGEHOBEN ? "notifications.abschlepp_angehoben"
+                    : m == Abschleppen.Meldung.BEWEGT ? "notifications.abschlepp_bewegt" : "notifications.abschlepp_weiter";
+            melden(KAT_ABSCHLEPPEN, Messages.get("notifications.abschlepp_titel"),
+                    Messages.get(text, uhrzeit(jetzt)), "abgeschleppt");
+        }, 0);
+    }
+
     // ---------------- melden ----------------
 
     private static void melden(String kategorie, String titel, String text, String tag) {
+        if (at.greenchili.surfmate.server.Werkstatt.get().schluckt(kategorie)) return;   // 0.1.43.55 nur gezählt
         NotificationBus.get().publish(new NotificationEvent(kategorie, NotificationEvent.Severity.WARN,
                 titel, text, tag, null, null));
         if (KAT_FREMDFAHRT.equals(kategorie)) {
             TelegramNotifier.notifyFremdfahrt(titel, text);
         } else {
-            TelegramNotifier.sendMessage((KAT_OFFEN.equals(kategorie) ? "🚪 *" : "🔓 *") + titel + "*\n" + text,
+            TelegramNotifier.sendMessage((KAT_OFFEN.equals(kategorie) ? "🚪 *"
+                    : KAT_ABSCHLEPPEN.equals(kategorie) ? "🚨 *" : "🔓 *") + titel + "*\n" + text,
                     "SICHERHEIT");
         }
         logger.info("gemeldet: " + kategorie);

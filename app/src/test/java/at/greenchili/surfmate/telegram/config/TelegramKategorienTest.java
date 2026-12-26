@@ -118,7 +118,7 @@ public class TelegramKategorienTest {
     @Test
     public void textJederKategorieInFuenfSprachen() throws Exception {
         List<TelegramKategorien.Kat> k = TelegramKategorien.aus(asset("notifications-categories.json"));
-        for (String spr : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String spr : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(asset("server-i18n/" + spr + ".json")).getJSONObject("telegram")
                     .getJSONObject("kategorie");
             for (TelegramKategorien.Kat x : k) {

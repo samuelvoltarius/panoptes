@@ -228,7 +228,7 @@ public class LauncherFensterBefehlTest {
         assertEquals("0.1.43.4: Vorlage Fahrzeug mit gerenderter Stadt", "motiv-16", e.layout.getString("hintergrund"));
         String web = lies("src/main/assets/web/local/launcher.html");
         assertTrue(web.contains("KACHELN.push('fahrstatus', 'autoansicht');"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String j = lies("src/main/assets/web/i18n/" + l + ".json");
             assertTrue(l, j.contains("\"k_fahrstatus\"") && j.contains("\"k_autoansicht\""));
         }

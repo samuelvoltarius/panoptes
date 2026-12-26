@@ -365,6 +365,7 @@
     <!-- %1$s is the native-script name of the locale that "Auto" currently
          resolves to, e.g. "Auto · English". -->
     <string name="language_auto_subtitle">Follows the system · %1$s</string>
+    <string name="language_machine_translated">machine translated</string>
     <!-- Drawer footer subtitle when on Auto, e.g. "English · Auto". -->
     <string name="language_label_auto_fmt">%1$s · Automatic</string>
 

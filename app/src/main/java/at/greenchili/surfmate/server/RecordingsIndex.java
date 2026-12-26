@@ -105,6 +105,8 @@ public final class RecordingsIndex {
             Pattern.compile("replay_(\\d{8})_(\\d{6})(?:_\\d+)?\\.mp4");
     private static final Pattern EREIGNIS_PATTERN =
             Pattern.compile("ereignis_(\\d{8})_(\\d{6})(?:_\\d+)?\\.mp4");
+    private static final Pattern VERBUNDEN_PATTERN =
+            Pattern.compile("verbunden_(\\d{8})_(\\d{6})(?:_\\d+)?\\.mp4");
     private static final Pattern EVENT_PATTERN =
             Pattern.compile("event_(\\d{8})_(\\d{6})(?:_\\d+)?\\.mp4");
     private static final Pattern PROXIMITY_PATTERN =
@@ -2055,6 +2057,8 @@ public final class RecordingsIndex {
                             s.replayCount = c; s.replayBytes = b; s.replayToday = tc;
                         } else if ("ereignis".equals(t)) {
                             s.ereignisCount = c; s.ereignisBytes = b; s.ereignisToday = tc;
+                        } else if ("verbunden".equals(t)) {
+                            s.verbundenCount = c; s.verbundenBytes = b; s.verbundenToday = tc;
                         }
                     }
                 }
@@ -2305,6 +2309,7 @@ public final class RecordingsIndex {
         Matcher cam = CAM_PATTERN.matcher(name);
         Matcher replay = REPLAY_PATTERN.matcher(name);
         Matcher ereignis = EREIGNIS_PATTERN.matcher(name);
+        Matcher verbunden = VERBUNDEN_PATTERN.matcher(name);
         Matcher event = EVENT_PATTERN.matcher(name);
         Matcher prox = PROXIMITY_PATTERN.matcher(name);
         Matcher dvr = DVR_PATTERN.matcher(name);
@@ -2330,6 +2335,11 @@ public final class RecordingsIndex {
                 r.cameraId = 0;
                 r.tsMs = FMT_FILENAME.get().parse(
                         replay.group(1) + "_" + replay.group(2)).getTime();
+            } else if (verbunden.matches()) {
+                r.type = at.greenchili.surfmate.recording.VerbundAuftrag.TYP;
+                r.cameraId = 0;
+                r.tsMs = FMT_FILENAME.get().parse(
+                        verbunden.group(1) + "_" + verbunden.group(2)).getTime();
             } else if (dvr.matches()) {
                 r.type = "oemDashcam";
                 r.tsMs = FMT_FILENAME.get().parse(dvr.group(1) + "_" + dvr.group(2)).getTime();
@@ -2777,9 +2787,10 @@ public final class RecordingsIndex {
         public long proximityCount, proximityBytes, proximityToday;
         public long replayCount, replayBytes, replayToday;
         public long ereignisCount, ereignisBytes, ereignisToday;
-        public long totalCount() { return normalCount + sentryCount + proximityCount + replayCount + ereignisCount; }
-        public long totalBytes() { return normalBytes + sentryBytes + proximityBytes + replayBytes + ereignisBytes; }
-        public long totalToday() { return normalToday + sentryToday + proximityToday + replayToday + ereignisToday; }
+        public long verbundenCount, verbundenBytes, verbundenToday;
+        public long totalCount() { return normalCount + sentryCount + proximityCount + replayCount + ereignisCount + verbundenCount; }
+        public long totalBytes() { return normalBytes + sentryBytes + proximityBytes + replayBytes + ereignisBytes + verbundenBytes; }
+        public long totalToday() { return normalToday + sentryToday + proximityToday + replayToday + ereignisToday + verbundenToday; }
 
         /** Field-wise copy. The fields are public and mutable, so
          *  {@link RecordingsIndex#queryStats()} hands every caller its own copy
@@ -2795,6 +2806,7 @@ public final class RecordingsIndex {
             c.proximityToday = proximityToday;
             c.replayCount = replayCount; c.replayBytes = replayBytes; c.replayToday = replayToday;
             c.ereignisCount = ereignisCount; c.ereignisBytes = ereignisBytes; c.ereignisToday = ereignisToday;
+            c.verbundenCount = verbundenCount; c.verbundenBytes = verbundenBytes; c.verbundenToday = verbundenToday;
             return c;
         }
     }

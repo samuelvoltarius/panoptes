@@ -458,6 +458,10 @@
             var fv = document.createElement('script');
             fv.src = '../shared/fernvoll.js?v=3';
             document.head.appendChild(fv);
+            // 0.1.43.55 Werkstattmodus: Band und PIN-Feld auf jeder Seite, solange er läuft
+            var ws = document.createElement('script');
+            ws.src = '../shared/werkstatt.js?v=1';
+            document.head.appendChild(ws);
         }
     })();
 

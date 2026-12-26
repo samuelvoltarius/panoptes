@@ -90,7 +90,7 @@ class LauncherDockSymboleTest {
     @Test
     fun texteInFuenfSprachen() {
         val res = File(basis(), "src/main/res")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = File(res, "$d/strings.xml").readText()
             for (k in listOf("dock_byd", "dock_sitz", "dock_luft")) assertTrue("$d $k", x.contains("name=\"$k\""))
             assertTrue("$d dock_sitz_stufe mit Zahl", Regex("name=\"dock_sitz_stufe\">[^<]*%1\\\$d<").containsMatchIn(x))

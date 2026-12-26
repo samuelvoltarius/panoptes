@@ -130,7 +130,7 @@ public class ParkingHooksContractTest {
 
     @Test
     public void serverCatalogsCarryTheNotifierKeysInEveryShippedLanguage() throws Exception {
-        for (String lang : new String[] {"en", "de", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"en", "de", "fr", "it", "nl", "es", "pt"}) {
             JSONObject cat = new JSONObject(read("app/src/main/assets/server-i18n/" + lang + ".json"));
             JSONObject notify = cat.getJSONObject("parking").getJSONObject("notify");
             for (String k : new String[] {"started_title", "ended_title", "ended_body", "nothing_critical",
@@ -150,7 +150,7 @@ public class ParkingHooksContractTest {
             // Deutsch heißt der Befehl /wo, /where bleibt dort Alias (CommandRouter).
             assertTrue(lang, hilfe.contains("/where") || (lang.equals("de") && hilfe.contains("/wo")));
         }
-        for (String lang : new String[] {"en", "de", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"en", "de", "fr", "it", "nl", "es", "pt"}) {
             JSONObject web = new JSONObject(read("app/src/main/assets/web/i18n/" + lang + ".json"));
             assertTrue(web.getJSONObject("nav").has("parking"));
             assertTrue(web.getJSONObject("parking").has("settings_enabled"));

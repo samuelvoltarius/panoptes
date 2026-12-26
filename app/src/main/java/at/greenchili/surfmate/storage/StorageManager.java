@@ -1165,7 +1165,12 @@ public class StorageManager {
                         if (isProtectedTripFile(f)) {
                             continue;
                         }
-                        if (at.greenchili.surfmate.surveillance.AufnahmeRettung.istVideoRest(f.getName())) {
+                        // 0.1.43.55: Rest von „Clips verbinden“: nur eine Kopie, darum weg damit. Nicht der laufende
+                        // Auftrag; den kennt nur der Dienst.
+                        if (at.greenchili.surfmate.recording.VerbundAuftrag.istVerbunden(f.getName())) {
+                            if (!videoZustaendig
+                                    || at.greenchili.surfmate.recording.VerbundAuftrag.schreibt(f)) continue;
+                        } else if (at.greenchili.surfmate.surveillance.AufnahmeRettung.istVideoRest(f.getName())) {
                             videoReste.add(f);
                             continue;
                         }
@@ -6003,6 +6008,26 @@ public class StorageManager {
             effectiveReapLimitBytes(StorageType.INTERNAL, configuredMb));
     }
 
+    /**
+     * 0.1.43.55 „Clips verbinden“: wie viel des freien Platzes auf dem Datenträger der Aufnahmen den Aufnahmearten bis
+     * zu ihrer Speichergrenze noch zusteht, samt {@link #notreserve}. Ein verbundenes Video darf das nicht belegen,
+     * sonst löschte das Aufräumen dafür alte Aufnahmen. Misst die Ordner, also nur auf Knopfdruck aufrufen.
+     */
+    public long fuerAufnahmenVorgesehen(long totalBytes) {
+        StorageType ziel = activeTypeForCategory("recordings");
+        long summe = notreserve(totalBytes);
+        for (String c : BUDGETED_CATEGORIES) {
+            if (activeTypeForCategory(c) != ziel) continue;
+            summe += Math.max(0, scopedLimitBytesForCategory(c) - scopedSizeForCategory(c));
+        }
+        return summe;
+    }
+
+    /** Freier Rest, unter dem das Not-Aufräumen anfängt, plus Abstand. */
+    public static long notreserve(long totalBytes) {
+        return physicalFreeEmergencyFloorBytes(totalBytes) + VOLUME_HEADROOM_MB * 1024L * 1024L;
+    }
+
     /** The INTERNAL active dir for a category — the dir writes land on during a
      *  fallback. Used as the {@code activeDir} when the reaper is scoped to internal
      *  so its mkdir / log references the volume actually being written. */
@@ -9921,7 +9946,11 @@ public class StorageManager {
                 if (files == null) continue;
                 for (File f : files) {
                     String name = f.getName();
-                    if (namePrefix != null && !nameMatchesCategoryPrefix(name, namePrefix, auxPrefixes)) continue;
+                    // 0.1.43.55: verbundene Videos zählen nicht zur Speichergrenze, haben aber dieselbe Frist.
+                    boolean verbunden = "recordings".equals(category)
+                            && at.greenchili.surfmate.recording.VerbundAuftrag.istVerbunden(name);
+                    if (!verbunden && namePrefix != null
+                            && !nameMatchesCategoryPrefix(name, namePrefix, auxPrefixes)) continue;
                     if (f.isFile()) kandidaten.add(f);
                 }
             }
@@ -11182,7 +11211,9 @@ public class StorageManager {
         switch (category) {
             case "recordings":
                 wipeAuxPrefixes = new String[]{
-                    "dvr_", "replay_", "thumb_cam", "thumb_dvr_", "thumb_replay_"};
+                    "dvr_", "replay_", "thumb_cam", "thumb_dvr_", "thumb_replay_",
+                    at.greenchili.surfmate.recording.VerbundAuftrag.PRAEFIX};
+                at.greenchili.surfmate.recording.VerbundAuftrag.abbrechen();
                 break;
             case "surveillance":
                 // Composed, not the retention set's bare "thumb_": that would also

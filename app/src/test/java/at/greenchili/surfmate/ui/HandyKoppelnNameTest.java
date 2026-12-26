@@ -28,7 +28,8 @@ public class HandyKoppelnNameTest {
     public void eintragHeisstHandyKoppelnInFuenfSprachen() throws Exception {
         String[][] erwartet = {
                 {"de", "Handy koppeln"}, {"en", "Pair phone"}, {"fr", "Appairer le téléphone"},
-                {"it", "Abbina il telefono"}, {"nl", "Telefoon koppelen"}};
+                {"it", "Abbina il telefono"}, {"nl", "Telefoon koppelen"},
+                {"es", "Vincular móvil"}, {"pt", "Emparelhar telemóvel"}};
         for (String[] e : erwartet) {
             JSONObject d = new JSONObject(lies("src/main/assets/web/i18n/" + e[0] + ".json"));
             assertEquals(e[0], e[1], d.getJSONObject("system").getString("sprung_handy"));

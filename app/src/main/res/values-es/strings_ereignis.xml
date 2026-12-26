@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ereignis_gesichert">Evento guardado</string>
+    <string name="ereignis_frage">Evento de %1$s guardado: ¿conservar?</string>
+    <string name="ereignis_behalten">Conservar</string>
+    <string name="ereignis_nein">No, gracias</string>
+    <string name="ereignis_pflichttext_b">Las grabaciones de eventos se borran automáticamente a los %1$d días. Con «Conservar», esta grabación se queda hasta que la borres tú. Hazlo solo si la necesitas por un daño o un accidente.</string>
+    <string name="ereignis_gespeichert">Se conservará.</string>
+    <string name="ereignis_fehler">No ha funcionado. Inténtalo otra vez.</string>
+</resources>

@@ -134,7 +134,9 @@ public class TachoSpracheTest {
         assertEquals("de", TachoSprache.normal("de-AT"));
         assertEquals("en", TachoSprache.normal("en_GB"));
         assertEquals("nl", TachoSprache.normal("NL"));
-        assertEquals("en", TachoSprache.normal("es"));
+        assertEquals("es", TachoSprache.normal("es-MX"));
+        assertEquals("pt", TachoSprache.normal("pt-BR"));
+        assertEquals("en", TachoSprache.normal("tr"));
         assertEquals("en", TachoSprache.normal(null));
         String en = lies(WEB + "i18n/en.json"), fr = lies(WEB + "i18n/fr.json");
         JSONObject w = TachoSprache.worte(fr, en);

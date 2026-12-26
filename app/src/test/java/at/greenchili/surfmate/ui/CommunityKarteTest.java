@@ -70,7 +70,7 @@ public class CommunityKarteTest {
 
     @Test
     public void textInFuenfSprachenMitFremdDienstHinweis() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject c = new JSONObject(lesen("i18n/" + l + ".json")).getJSONObject("communityGruppe");
             for (String k : new String[]{"titel", "satz", "knopf", "qr_hinweis", "fremd", "qr_alt"}) {
                 assertTrue(l + "." + k, c.optString(k, "").length() > 3);

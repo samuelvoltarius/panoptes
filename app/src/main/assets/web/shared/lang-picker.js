@@ -20,7 +20,7 @@
         return;
     }
 
-    var SHORT_LABELS = { 'en': 'EN', 'de': 'DE', 'fr': 'FR', 'it': 'IT', 'nl': 'NL' };
+    var SHORT_LABELS = { 'en': 'EN', 'de': 'DE', 'fr': 'FR', 'it': 'IT', 'nl': 'NL', 'es': 'ES', 'pt': 'PT' };
 
     function shortLabel(lang) {
         return SHORT_LABELS[lang] || lang.slice(0, 2).toUpperCase();
@@ -157,7 +157,7 @@
             html += '<li class="lang-sheet-item' + (isCurrent ? ' active' : '') + '"' +
                 ' data-lang="' + esc(lang) + '" role="option" aria-selected="' + isCurrent + '" tabindex="0">' +
                 '<span class="lang-sheet-name">' + esc(name) + '</span>' +
-                '<span class="lang-sheet-meta">' + esc(lang) + '</span>' +
+                '<span class="lang-sheet-meta">' + (BYD.i18n.istMaschinell(lang) ? esc(BYD.i18n.t('common.machine_translated')) + ' · ' : '') + esc(lang) + '</span>' +
                 (isCurrent ?
                     '<svg class="lang-sheet-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
                     : '') +

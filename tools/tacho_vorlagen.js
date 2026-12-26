@@ -25,7 +25,7 @@ var vm = require('vm');
 var BASIS = path.join(__dirname, '..');
 var WEB = path.join(BASIS, 'app', 'src', 'main', 'assets', 'web');
 var ZIEL = path.join(BASIS, 'docs', 'tacho-vorlagen');
-var SPRACHEN = ['de', 'en', 'fr', 'it', 'nl'];
+var SPRACHEN = ['de', 'en', 'fr', 'it', 'nl', 'es', 'pt'];
 
 // Kurzbeschreibung für das Designer-Kit und die Galerie (die App zeigt nur den Namen und das Bild)
 var BESCHREIBUNG = {

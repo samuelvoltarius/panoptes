@@ -124,7 +124,7 @@ public class MenueEineQuelleTest {
         List<String[]> schluessel = new ArrayList<>();
         while (m.find()) schluessel.add(new String[] {m.group(1), m.group(2)});
         assertTrue(schluessel.size() > 40);
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject k = new JSONObject(lies("src/main/assets/web/i18n/" + lang + ".json"));
             for (String[] s : schluessel) {
                 assertTrue(lang + ": " + s[0] + "." + s[1],

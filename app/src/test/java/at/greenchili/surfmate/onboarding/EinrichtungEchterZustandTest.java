@@ -124,7 +124,7 @@ public class EinrichtungEchterZustandTest {
     /** Kein roher Schlüssel mehr unter „Noch offen“: jeder Schritt hat einen Titel in allen 5 Sprachen. */
     @Test
     public void jederSchrittHatEinenTitelInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject sch = new JSONObject(at.greenchili.surfmate.server.WebHandyGuardTest.quelle("assets/web/i18n/" + l + ".json"))
                     .getJSONObject("einr").getJSONObject("schritt");
             for (String id : EinrichtungApiHandler.SCHRITTE) {

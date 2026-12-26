@@ -112,7 +112,7 @@ class LauncherKombiSeitenblickTest {
             "kombi_freigeben", "kombi_nur_stand", "kombi_laeuft", "kombi_zurueck", "verstanden", "seitenblick_titel",
             "seitenblick_regel", "seitenblick_blinker_fehlt", "seitenblick_ist", "seitenblick_an", "seitenblick_aus",
             "seitenblick_ist_an", "seitenblick_ist_aus", "seitenblick_fehler", "seitenblick_nicht_erreichbar")
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = strings(o)
             for (k in schluessel) assertTrue("$o/$k", s.contains("name=\"$k\""))
         }

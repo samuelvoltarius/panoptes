@@ -236,7 +236,7 @@ public class FehlerMeldenTest {
         HashSet<String> keys = new HashSet<>();
         while (m.find()) keys.add(m.group(1));
         assertTrue(keys.size() > 25);
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject o = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json"))).getJSONObject("testf");
             for (String k : keys) assertTrue(l + " testf." + k, o.has(k));
         }
@@ -245,7 +245,7 @@ public class FehlerMeldenTest {
     @Test
     public void texteInAllenSprachen() throws Exception {
         JSONObject de = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/de.json"))).getJSONObject("rueckmeldung");
-        for (String l : new String[]{"en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject o = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/web/i18n/" + l + ".json"))).getJSONObject("rueckmeldung");
             assertEquals(l, de.length(), o.length());
             for (java.util.Iterator<String> it = de.keys(); it.hasNext(); ) {

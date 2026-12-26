@@ -159,7 +159,7 @@ class LauncherVorlagenTest {
         val keys = listOf("tagnacht", "tagnacht_hinweis", "vorlage", "vorlage_hinweis",
             "vorlage_einfach", "vorlage_einfach_text", "vorlage_standard", "vorlage_standard_text", "vorlage_cockpit",
             "vorlage_cockpit_text", "vorlage_ersetzen_frage", "vorlage_ersetzen", "vorlage_erst_sichern", "vorlage_ok")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = lies("src/main/res/$d/strings.xml")
             keys.forEach { assertTrue("$d: $it", x.contains("name=\"$it\"")) }
             assertTrue("$d: Platzhalter", Regex("name=\"vorlage_ok\">[^<]*%1\\\$s").containsMatchIn(x))

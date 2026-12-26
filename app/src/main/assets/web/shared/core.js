@@ -22,7 +22,9 @@ window.BYD = window.BYD || {};
  *   - One synchronous load before first paint avoids the flash-of-English.
  */
 BYD.i18n = (function () {
-    var SUPPORTED = ['en', 'de', 'fr', 'it', 'nl'];
+    var SUPPORTED = ['en', 'de', 'fr', 'it', 'nl', 'es', 'pt'];
+    // Maschinell übersetzt, nur stichprobenweise gelesen: die Sprachauswahl schreibt es dazu (wie LocaleManager.MASCHINELL).
+    var MASCHINELL = { 'es': true, 'pt': true };
     var DEFAULT_LANG = 'en';
     var STORAGE_KEY = 'surfmate_locale';
 
@@ -35,7 +37,9 @@ BYD.i18n = (function () {
         'de': 'Deutsch',
         'fr': 'Français',
         'it': 'Italiano',
-        'nl': 'Nederlands'
+        'nl': 'Nederlands',
+        'es': 'Español',
+        'pt': 'Português'
     };
 
     // CLDR plural rules condensed to two-form (one/other) and language-specific quirks.
@@ -88,7 +92,7 @@ BYD.i18n = (function () {
                 if (n === 2) return 'two';
                 return 'other';
             default:
-                // en, es, de, it, nb, nl
+                // en, es, de, it, nb, nl, pt (europäisch)
                 return n === 1 ? 'one' : 'other';
         }
     }
@@ -542,6 +546,7 @@ BYD.i18n = (function () {
         modelName: modelName,
         getDisplayName: function (lang) { return DISPLAY_NAMES[lang] || lang; },
         supported: function () { return SUPPORTED.slice(); },
+        istMaschinell: function (lang) { return MASCHINELL[lang] === true; },
         // True when the app's server-side locale should override the local
         // pick — i.e. inside the Android WebView. The /status poll uses
         // this to avoid clobbering a tunnel user's web-only choice.
@@ -1765,11 +1770,13 @@ BYD.fmt = (function () {
     function lang() {
         try { return (BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de'; } catch (e) { return 'de'; }
     }
+    // „pt“ allein heißt für den Browser Brasilien; Panoptes spricht europäisches Portugiesisch.
+    function ort() { var l = lang(); return l === 'pt' ? 'pt-PT' : l; }
     function num(v, d) {
         var n = Number(v);
         if (!isFinite(n)) return String(v);
         d = d == null ? 0 : d;
-        try { return n.toLocaleString(lang(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
+        try { return n.toLocaleString(ort(), { minimumFractionDigits: d, maximumFractionDigits: d }); }
         catch (e) { return n.toFixed(d); }
     }
     function money(v, d, cur) {
@@ -1788,11 +1795,11 @@ BYD.fmt = (function () {
     }
     function date(ts) {
         var d = toDate(ts); if (isNaN(d.getTime())) return '';
-        try { return d.toLocaleDateString(lang(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d.toDateString(); }
+        try { return d.toLocaleDateString(ort(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d.toDateString(); }
     }
     function time(ts) {
         var d = toDate(ts); if (isNaN(d.getTime())) return '';
-        try { return d.toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit', hour12: lang() === 'en' }); } catch (e) { return d.toTimeString().slice(0, 5); }
+        try { return d.toLocaleTimeString(ort(), { hour: '2-digit', minute: '2-digit', hour12: lang() === 'en' }); } catch (e) { return d.toTimeString().slice(0, 5); }
     }
     function dateTime(ts) {
         var a = date(ts), b = time(ts);

@@ -260,7 +260,7 @@ public class KopplungsAnfragenTest {
 
     @Test
     public void textsInAllLanguages() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + l + ".json")));
             JSONObject t = d.getJSONObject("telegram").getJSONObject("kopplung");
             for (String k : new String[] {"anfrage", "knopf_erlauben", "knopf_ablehnen", "erlaubt", "abgelehnt",

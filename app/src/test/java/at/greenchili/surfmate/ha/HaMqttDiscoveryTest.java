@@ -91,7 +91,7 @@ public class HaMqttDiscoveryTest {
     public void katalogUndTexteInFuenfSprachen() throws Exception {
         String k = lies("src/main/java/at/greenchili/surfmate/einstellungen/Katalog.java");
         assertTrue(k.contains("HaMqttDiscovery.SCHLUESSEL") && k.contains("HaMqttDiscovery.AUTOMATISCH;"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(lies("src/main/assets/server-i18n/" + l + ".json"));
             JSONObject f = d.getJSONObject("settings").getJSONObject("ha").getJSONObject("mqttDiscovery");
             for (String n : new String[] {"title", "help", "automatisch", "an", "aus"}) {

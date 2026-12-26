@@ -15,7 +15,7 @@
     <string name="p1_gruss_abend">Buenas tardes</string>
     <string name="p1_gruss_nacht">Buenas noches</string>
     <string name="p1_zustand_laedt">Cargando</string>
-    <string name="p1_zustand_versperrt">Cerrado</string>
+    <string name="p1_zustand_versperrt">Bloqueado</string>
     <string name="p1_zustand_offen">Abierto</string>
     <string name="p1_zeichen_tueren">Puertas</string>
     <string name="p1_zeichen_kofferraum">Maletero</string>
@@ -26,9 +26,9 @@
     <string name="p1_groesse_genau">Tamaño exacto …</string>
     <string name="p1_zustand_parken">Aparcado</string>
     <string name="p1_zustand_fahren">Conduciendo</string>
-    <string name="p1_zustand_laden">Cargando</string>
+    <string name="p1_zustand_laden">Carga</string>
     <string name="p1_zustand_bearbeiten">Estás editando la pantalla de inicio para: %1$s</string>
-    <string name="p1_zustand_loeschen_frage">¿Borrar el diseño propio para «%1$s»? Entonces vale la pantalla de aparcado.</string>
+    <string name="p1_zustand_loeschen_frage">¿Borrar el diseño propio para «%1$s»? Allí volverá a usarse la pantalla de inicio de aparcado.</string>
     <string name="p1_zustand_auto">Pantalla de inicio según estado (aparcado/conduciendo/cargando) automática</string>
     <string name="p1_split_titel">Tercera zona en pantalla dividida</string>
     <string name="p1_split_hinweis">Android solo divide la pantalla entre dos apps. La mitad del launcher muestra entonces la columna de estado y este mosaico como tercera zona.</string>

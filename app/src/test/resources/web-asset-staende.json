@@ -52,8 +52,8 @@
   "v": "pn14"
  },
  "app-shell.js": {
-  "sha256": "a3e1beeda2edf5654c2706701d2e0951f997373ac7ed8c6d554cfe29fa0defb2",
-  "v": "pn54"
+  "sha256": "8960fd95d366a2843071550fc7225942a626947895bc6fbc99d7860117e26dcd",
+  "v": "pn55"
  },
  "app-tabs.css": {
   "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
@@ -135,6 +135,10 @@
   "sha256": "59c1f7e5a3ea6853ee577f292462feb76e83b85bbb34b7452ccdc13c3f37a72b",
   "v": "pn9"
  },
+ "clips-verbinden.js": {
+  "sha256": "36b049c38ca951d8ee3f203dc030706e83f0b73ab29125c3e66b54b3c11598fa",
+  "v": "verb1"
+ },
  "cluster-projection.js": {
   "sha256": "039db4eaf846489d19afde6580c0b391eb3198d890daa5fd94c5441766e645b6",
   "v": "1"
@@ -164,8 +168,8 @@
   "v": "1"
  },
  "core.js": {
-  "sha256": "a152e6e1283eb9e51b3039c861162eac0c31488bd0ba0cdbbc4f3cee94b9b557",
-  "v": "pn8"
+  "sha256": "559b3e88755136d6067b6971f27609e25855fdc8a703d6e4c1aef562566d35a9",
+  "v": "pn9"
  },
  "design-tokens.css": {
   "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
@@ -192,8 +196,8 @@
   "v": "3"
  },
  "events.js": {
-  "sha256": "76f510338b7e49560c566a00bb0726db7e154164f5ffd9b5c995260dfb2cb67f",
-  "v": "zurueck14d1"
+  "sha256": "c352658de2119b70480ed53fd8a56461bd36c8dd612d224e90c6cd9e15d841dc",
+  "v": "zurueck14d2"
  },
  "fahrt-clips.js": {
   "sha256": "ec838d84e462b3d89d2ee1f57f581b700aee0c924eeb6e5a91563b89608179f1",
@@ -444,8 +448,8 @@
   "v": "survtoggle18"
  },
  "system-overview.js": {
-  "sha256": "6131dfa4e5a5edd6dee0aa94a809197cc4525304779afa6910021495d9fb0cb2",
-  "v": "15"
+  "sha256": "5cfdb3214666b4a8c1fb1fc2de0884cfc2f34616388c6af162b3cdf3990ddc6c",
+  "v": "16"
  },
  "system.js": {
   "sha256": "7bd7deae30a45e18d7c6f2b141749360cbabcafcaa29d50daff33cb2d0238260",
@@ -549,6 +553,10 @@
  },
  "webdav-karte.js": {
   "sha256": "c720cd0e95a0ddb3cf2a12d16cae3f92d7755306272538acb387616c9659a643",
+  "v": "1"
+ },
+ "werkstatt.js": {
+  "sha256": "735a0022d51206b07b7dedda5b106ef9b188e3f17d72640cfb83aae13ffcd9b2",
   "v": "1"
  },
  "wireguard.js": {

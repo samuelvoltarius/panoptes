@@ -409,6 +409,10 @@
         "label": "Schermvergrendeling",
         "note": "Iemand heeft op het vergrendelde scherm meerdere keren een verkeerde pincode ingevoerd."
       },
+      "display_werkstatt": {
+        "label": "Werkplaatsmodus",
+        "note": "Begin, einde met samenvatting en verkeerde pincode."
+      },
       "apps_apk": {
         "label": "Apps installeren",
         "note": "Er is een app naar de auto gestuurd die wacht op bevestiging op het autoscherm, of een installatie is klaar."
@@ -436,6 +440,10 @@
       "vehicle_security_foreign_drive": {
         "label": "Rit zonder jouw telefoon",
         "note": "De auto rijdt en geen van je gekozen telefoons is verbonden."
+      },
+      "vehicle_security_towed": {
+        "label": "Auto wordt weggesleept",
+        "note": "De geparkeerde auto wordt opgetild of verplaatst terwijl hij uit staat."
       },
       "pflege_faellig": {
         "label": "Onderhoud en wielen aan de beurt",
@@ -466,6 +474,18 @@
     "offen_fenster": "raam open",
     "fremdfahrt_titel": "Auto rijdt zonder jouw telefoon",
     "fremdfahrt_text": "Aangezet om {0}. Geen van je gekozen telefoons is in de auto verbonden. Ben jij dat niet, kijk dan bij de auto.",
+    "abschlepp_titel": "Wordt je auto weggesleept?",
+    "abschlepp_angehoben": "De geparkeerde auto staat sinds {0} scheef, alsof hij is opgetild. Ga kijken als jij dat niet bent.",
+    "abschlepp_bewegt": "De geparkeerde auto is om {0} verplaatst terwijl hij uit staat. Ga kijken als jij dat niet bent.",
+    "abschlepp_weiter": "Je auto wordt nog steeds verplaatst (stand {0}). Hierover komt geen melding meer.",
+    "werkstatt_an_titel": "Werkplaatsmodus staat aan",
+    "werkstatt_an_text": "Tot {0}. Tot dan blijven de waarschuwingen voor de geparkeerde auto stil. Daarna komt een samenvatting.",
+    "werkstatt_aus_titel": "Werkplaatsmodus is afgelopen",
+    "werkstatt_aus_nichts": "In deze tijd was er geen waarschuwing.",
+    "werkstatt_aus_text": "Sinds {0}:",
+    "werkstatt_aus_zeile": "{0}: {1} keer, laatst {2}",
+    "werkstatt_pin_titel": "Werkplaatsmodus: verkeerde pincode",
+    "werkstatt_pin_text": "Op het autoscherm is {0} keer een verkeerde pincode ingevoerd.",
     "ereignis_title": "Gebeurtenis om {0} opgeslagen",
     "pflege_titel": "Onderhoud",
     "pflege_faellig": "{0}: nu nodig",
@@ -2659,6 +2679,10 @@
       "fremdfahrt": {
         "title": "Melden als de auto zonder jouw telefoon rijdt",
         "help": "Een minuut na het aanzetten kijkt Panoptes of je telefoon er via Bluetooth is. Kies hieronder je telefoon. Tijdens het rijden komt Telegram alleen meteen aan als de bot altijd draait. Standaard: uit."
+      },
+      "abschleppen": {
+        "title": "Melden als de auto wordt weggesleept",
+        "help": "Meldt het als de geparkeerde auto wordt opgetild of weggehaald. Dat werkt alleen zolang de bewaker op scherp staat en “Schokken herkennen” aan is. Slaapt de auto, dan komt er geen melding, want Panoptes houdt hem daarvoor niet wakker. De eerste drie minuten na het parkeren tellen niet mee. Voor veerboot, autotrein of hefbrug is er hieronder een pauze. Standaard: uit."
       }
     },
     "webcam": {
@@ -3248,7 +3272,8 @@
     "valet_falsch_muster": "Patroon onjuist.",
     "valet_abbrechen": "Annuleren",
     "valet_fehlversuche_titel": "Schermvergrendeling: verkeerde pincode",
-    "valet_fehlversuche_text": "Op het scherm is {0} keer een verkeerde pincode ingevoerd."
+    "valet_fehlversuche_text": "Op het scherm is {0} keer een verkeerde pincode ingevoerd.",
+    "werkstatt_gesperrt": "Vergrendeld in werkplaatsmodus. Voer de pincode in."
   },
   "aktionen": {
     "name": {

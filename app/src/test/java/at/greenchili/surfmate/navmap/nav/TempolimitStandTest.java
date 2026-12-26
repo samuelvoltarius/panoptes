@@ -53,7 +53,7 @@ public class TempolimitStandTest {
         assertEquals(Boolean.FALSE, f.standard);
         assertTrue(f.nurLesendExtern);
         assertFalse(f.verborgen);
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject t = new JSONObject(Quelltext.lies(Quelltext.aufloesen(Paths.get("src/main/assets/server-i18n/" + sp + ".json"))))
                     .getJSONObject("settings").getJSONObject("launcher").getJSONObject("tempoWarnung");
             assertFalse(sp, t.getString("title").trim().isEmpty());

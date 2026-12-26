@@ -134,7 +134,7 @@ public class StartNachUpdateTest {
 
     @Test
     public void texteInFuenfSprachen() throws Exception {
-        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[]{"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String s = lies("src/main/res/" + d + "/strings.xml");
             for (String n : new String[]{"panoptes_startet", "panoptes_startet_hinweis", "panoptes_startet_zu_lange"}) {
                 assertTrue(d + " " + n, s.contains("<string name=\"" + n + "\">"));

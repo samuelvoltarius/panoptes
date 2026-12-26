@@ -15,6 +15,8 @@ import org.json.JSONObject
 class Texte(private val ctx: Context) {
     private val katalog: JSONObject by lazy { lade(sprache()) }
     private val deutsch: JSONObject by lazy { if (sprache() == "de") katalog else lade("de") }
+    /** Rückfall je Text wie in Web und Kern: fehlt er in der gewählten Sprache, kommt Englisch, erst dann Deutsch. */
+    private val englisch: JSONObject by lazy { if (sprache() == "de") JSONObject() else lade("en") }
     private val server: JSONObject by lazy { lade(sprache(), "server-i18n") }
 
     fun sprache(): String {
@@ -22,9 +24,9 @@ class Texte(private val ctx: Context) {
         return if (l in SPRACHEN) l else "de"
     }
 
-    /** Wert aus dem Web-Katalog (Punkt-Pfad), sonst Deutsch, sonst [rueckfall]. Platzhalter {name} → [werte]. */
+    /** Wert aus dem Web-Katalog (Punkt-Pfad), sonst Englisch, sonst Deutsch, sonst [rueckfall]. Platzhalter {name} → [werte]. */
     fun web(pfad: String, rueckfall: String = "", werte: Map<String, Any?> = emptyMap()): String {
-        val v = finde(katalog, pfad) ?: finde(server, pfad) ?: finde(deutsch, pfad) ?: rueckfall
+        val v = finde(katalog, pfad) ?: finde(server, pfad) ?: finde(englisch, pfad) ?: finde(deutsch, pfad) ?: rueckfall
         var s = v
         for ((k, w) in werte) s = s.replace("{$k}", w?.toString() ?: "")
         return s
@@ -50,6 +52,6 @@ class Texte(private val ctx: Context) {
     }
 
     companion object {
-        val SPRACHEN = listOf("de", "en", "fr", "it", "nl")
+        val SPRACHEN = listOf("de", "en", "fr", "it", "nl", "es", "pt")
     }
 }

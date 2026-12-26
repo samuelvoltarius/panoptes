@@ -409,6 +409,10 @@
         "label": "Blocco display",
         "note": "Qualcuno ha inserito più volte un PIN errato sul display bloccato."
       },
+      "display_werkstatt": {
+        "label": "Modalità officina",
+        "note": "Inizio, fine con riepilogo e PIN errato."
+      },
       "apps_apk": {
         "label": "Installa app",
         "note": "Un'app è stata inviata all'auto e attende conferma sullo schermo, oppure un'installazione è terminata."
@@ -436,6 +440,10 @@
       "vehicle_security_foreign_drive": {
         "label": "Viaggio senza il tuo telefono",
         "note": "L’auto è in marcia e nessuno dei telefoni scelti è collegato."
+      },
+      "vehicle_security_towed": {
+        "label": "Auto rimossa",
+        "note": "L’auto parcheggiata viene sollevata o spostata anche se è spenta."
       },
       "pflege_faellig": {
         "label": "Manutenzione e ruote in scadenza",
@@ -466,6 +474,18 @@
     "offen_fenster": "finestrino aperto",
     "fremdfahrt_titel": "L’auto viaggia senza il tuo telefono",
     "fremdfahrt_text": "Accesa alle {0}. Nessuno dei telefoni scelti è collegato in auto. Se non sei tu, controlla l’auto.",
+    "abschlepp_titel": "Stanno portando via la tua auto?",
+    "abschlepp_angehoben": "L’auto parcheggiata è inclinata dalle {0}, come se fosse stata sollevata. Controlla, se non sei tu.",
+    "abschlepp_bewegt": "L’auto parcheggiata è stata spostata alle {0} anche se è spenta. Controlla, se non sei tu.",
+    "abschlepp_weiter": "La tua auto viene ancora spostata (ore {0}). Non arriveranno altri avvisi.",
+    "werkstatt_an_titel": "Modalità officina attiva",
+    "werkstatt_an_text": "Fino al {0}. Fino ad allora gli avvisi per l’auto parcheggiata restano muti. Poi arriva un riepilogo.",
+    "werkstatt_aus_titel": "Modalità officina terminata",
+    "werkstatt_aus_nichts": "In questo periodo non ci sono stati avvisi.",
+    "werkstatt_aus_text": "Dal {0}:",
+    "werkstatt_aus_zeile": "{0}: {1} volte, l’ultima il {2}",
+    "werkstatt_pin_titel": "Modalità officina: PIN errato",
+    "werkstatt_pin_text": "Sullo schermo dell’auto è stato inserito {0} volte un PIN errato.",
     "ereignis_title": "Evento delle {0} salvato",
     "pflege_titel": "Cura dell’auto",
     "pflege_faellig": "{0}: scaduto",
@@ -2659,6 +2679,10 @@
       "fremdfahrt": {
         "title": "Segnala se l’auto viaggia senza il tuo telefono",
         "help": "Un minuto dopo l’accensione Panoptes controlla se il tuo telefono è presente via Bluetooth. Scegli il telefono qui sotto. In viaggio Telegram arriva subito solo se il bot è sempre attivo. Di serie: spento."
+      },
+      "abschleppen": {
+        "title": "Segnala se l’auto viene rimossa",
+        "help": "Ti avvisa se l’auto parcheggiata viene sollevata o portata via. Funziona solo mentre il Guardiano è inserito e “Rileva urti” è acceso. Quando l’auto dorme non arriva nessun avviso, perché Panoptes non la tiene sveglia per questo. I primi tre minuti dopo il parcheggio non contano. Per traghetto, treno navetta o ponte sollevatore c’è una pausa qui sotto. Di serie: spento."
       }
     },
     "webcam": {
@@ -3248,7 +3272,8 @@
     "valet_falsch_muster": "Sequenza errata.",
     "valet_abbrechen": "Annulla",
     "valet_fehlversuche_titel": "Blocco display: PIN errato",
-    "valet_fehlversuche_text": "Sul display è stato inserito {0} volte un PIN errato."
+    "valet_fehlversuche_text": "Sul display è stato inserito {0} volte un PIN errato.",
+    "werkstatt_gesperrt": "Bloccato in modalità officina. Inserisci il PIN."
   },
   "aktionen": {
     "name": {

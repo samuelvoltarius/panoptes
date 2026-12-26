@@ -161,7 +161,7 @@ class LauncherGestaltenTest {
         val neu = listOf("design", "design_auto", "design_kontrast", "design_nacht", "akzent", "akzent_weiss", "hg_eigen", "bild_waehlen",
             "bild_fehler", "keine_dateiwahl", "abstand", "abstand_weit", "spalte_titel", "spalte_uhr", "stufe_klein", "stufe_gross",
             "widget_schloss", "widget_laden", "widget_kamera", "schloss_frage", "in_panoptes", "laden_ziel")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = lies("src/main/res/$d/strings.xml")
             for (k in neu) assertTrue("$d $k", s.contains("name=\"$k\""))
         }

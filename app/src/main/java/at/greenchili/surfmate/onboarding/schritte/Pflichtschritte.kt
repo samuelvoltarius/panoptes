@@ -42,12 +42,13 @@ class SpracheSchritt(a: Assistent) : SchrittAnsicht("sprache", a) {
     // 0.1.38.3: beim „Noch einmal durchgehen“ überspringbar
     override val spaeterZeigen: Boolean get() = a.stand().wiederholung
     private val wahl = Wahl(a) { a.geaendert() }
-    private val namen = linkedMapOf("de" to "Deutsch", "en" to "English", "fr" to "Français", "it" to "Italiano", "nl" to "Nederlands")
+    private val namen = linkedMapOf("de" to "Deutsch", "en" to "English", "fr" to "Français", "it" to "Italiano", "nl" to "Nederlands",
+        "es" to "Español", "pt" to "Português")
 
     override fun ansicht(): View = spalte().apply {
         dazu(titel(t.res(R.string.einr_sprache_titel)), 0f)
         dazu(a.text(t.res(R.string.einr_sprache_text), leise = true))
-        namen.forEach { (tag, name) -> wahl.option(tag, name, null) }
+        namen.forEach { (tag, name) -> wahl.option(tag, name, at.greenchili.surfmate.ui.dialog.LanguagePickerDialog.hinweis(a.activity, tag)) }
         dazu(wahl.ansicht, 20f)
         // Standard = aktuelle bzw. Systemsprache, sonst Deutsch (neutrale Wahl, Vorauswahl erlaubt)
         val jetzt = try { LocaleManager.get() } catch (_: Throwable) { t.sprache() }

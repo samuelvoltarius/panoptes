@@ -80,7 +80,7 @@ public class FahrzeugFotoPanoptesTest {
     @Test
     public void bitteInFuenfSprachenDuForm() throws Exception {
         String[][] soll = {{"de", "Hast du ein 3D-Modell"}, {"en", "Do you have a 3D model"}, {"fr", "Tu as un modèle 3D"},
-                {"it", "Hai un modello 3D"}, {"nl", "Heb je een 3D-model"}};
+                {"it", "Hai un modello 3D"}, {"nl", "Heb je een 3D-model"}, {"es", "¿Tienes un modelo 3D"}, {"pt", "Tens um modelo 3D"}};
         for (String[] s : soll) {
             JSONObject j = new JSONObject(lies("app/src/main/assets/web/i18n/" + s[0] + ".json"));
             assertTrue(s[0], j.getJSONObject("fahrzeug_foto").getString("bitte").startsWith(s[1]));

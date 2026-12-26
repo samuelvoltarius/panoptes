@@ -62,7 +62,7 @@ public class DienstStartKnopfTest {
         assertTrue(layout.contains("android:id=\"@+id/btnDienstStarten\""));
         assertTrue(layout.contains("android:text=\"@string/webview_dienst_starten\""));
 
-        for (String ordner : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String ordner : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String s = lies("src/main/res/" + ordner + "/strings.xml");
             for (String k : new String[] {"webview_dienst_starten", "webview_dienst_bewusst_aus", "webview_dienst_update",
                     "webview_dienst_startet"}) {

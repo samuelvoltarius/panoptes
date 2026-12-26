@@ -693,6 +693,7 @@ public final class LauncherApiHandler {
         root.put("tempoWarnung", tempoWarnung());
         // 0.1.44 (P1): Live-Steigung nur frisch (SteigungLive), sonst null; keine Koordinaten
         root.put("steigung", at.greenchili.surfmate.byd.SteigungLive.stand(System.currentTimeMillis()));
+        WerkstattGuard.launcherKuerzen(root);
         HttpResponse.sendJson(out, root.toString());
     }
 

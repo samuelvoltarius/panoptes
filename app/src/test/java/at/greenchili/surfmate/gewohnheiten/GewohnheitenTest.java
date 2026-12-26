@@ -349,7 +349,7 @@ public class GewohnheitenTest {
         assertTrue(f != null);
         assertEquals("Regel 2: aus bis zur Antwort", false, f.standard);
         assertTrue("Kopplung darf nicht einschalten", f.nurLesendExtern);
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject s = new JSONObject(lies("app/src/main/assets/server-i18n/" + l + ".json")).getJSONObject("settings").getJSONObject("gewohnheiten");
             assertFalse(l, s.getJSONObject("an").optString("title").isEmpty());
             assertFalse(l, s.getJSONObject("vergessen").optString("loeschen").isEmpty());

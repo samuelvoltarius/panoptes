@@ -142,7 +142,7 @@ public class AcFanStepTest {
         assertTrue(keymap.contains("{ v: '1', i18n: 'keymap.fan_faster' }, { v: '-1', i18n: 'keymap.fan_slower' }"));
         assertTrue(keymap.contains("ac_fan_step: 'climate'"));
 
-        for (String lang : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             org.json.JSONObject web = new org.json.JSONObject(read("app/src/main/assets/web/i18n/" + lang + ".json"));
             org.json.JSONObject km = web.getJSONObject("keymap");
             for (String k : new String[]{"act_ac_fan_step", "fan_faster", "fan_slower"}) {
@@ -165,7 +165,7 @@ public class AcFanStepTest {
         String categories = read("app/src/main/java/at/greenchili/surfmate/automation/AutomationCategories.java");
         assertTrue(categories.contains("\"setAcFan\", \"stepAcFan\""));
 
-        for (String lang : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             org.json.JSONObject srv = new org.json.JSONObject(read("app/src/main/assets/server-i18n/" + lang + ".json"));
             org.json.JSONObject a = srv.getJSONObject("automation");
             for (String k : new String[]{"step_ac_fan", "step_ac_fan_description", "step_faster", "step_slower"}) {

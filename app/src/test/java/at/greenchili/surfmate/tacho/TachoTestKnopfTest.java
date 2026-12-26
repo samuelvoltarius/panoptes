@@ -47,7 +47,7 @@ public class TachoTestKnopfTest {
 
     @Test
     public void keineBetaUndKeineProbeMehr() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject i = new JSONObject(TachoFaehigkeitTest.lies("app/src/main/assets/web/i18n/" + l + ".json"));
             JSONObject t = i.getJSONObject("testf");
             for (String k : new String[] {"tacho_title", "navi_title", "navi_na"}) {

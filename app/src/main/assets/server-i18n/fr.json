@@ -409,6 +409,10 @@
         "label": "Verrouillage de l’écran",
         "note": "Quelqu’un a saisi plusieurs fois un PIN erroné sur l’écran verrouillé."
       },
+      "display_werkstatt": {
+        "label": "Mode atelier",
+        "note": "Début, fin avec résumé et code PIN erroné."
+      },
       "apps_apk": {
         "label": "Installer des apps",
         "note": "Une app a été envoyée à la voiture et attend une confirmation sur l'écran, ou une installation est terminée."
@@ -436,6 +440,10 @@
       "vehicle_security_foreign_drive": {
         "label": "Trajet sans votre téléphone",
         "note": "La voiture roule et aucun des téléphones choisis n’est connecté."
+      },
+      "vehicle_security_towed": {
+        "label": "Voiture remorquée",
+        "note": "La voiture garée est soulevée ou déplacée alors qu’elle est éteinte."
       },
       "pflege_faellig": {
         "label": "Entretien et roues à échéance",
@@ -466,6 +474,18 @@
     "offen_fenster": "vitre ouverte",
     "fremdfahrt_titel": "La voiture roule sans votre téléphone",
     "fremdfahrt_text": "Mise en marche à {0}. Aucun des téléphones choisis n’est connecté dans la voiture. Si ce n’est pas vous, vérifiez la voiture.",
+    "abschlepp_titel": "Votre voiture est-elle remorquée ?",
+    "abschlepp_angehoben": "La voiture garée est inclinée depuis {0}, comme si on l’avait soulevée. Allez voir si ce n’est pas vous.",
+    "abschlepp_bewegt": "La voiture garée a été déplacée à {0} alors qu’elle est éteinte. Allez voir si ce n’est pas vous.",
+    "abschlepp_weiter": "Votre voiture est toujours déplacée (à {0}). Il n’y aura plus d’alerte à ce sujet.",
+    "werkstatt_an_titel": "Mode atelier activé",
+    "werkstatt_an_text": "Jusqu’au {0}. D’ici là, les alertes de la voiture garée restent silencieuses. Vous recevrez ensuite un résumé.",
+    "werkstatt_aus_titel": "Mode atelier terminé",
+    "werkstatt_aus_nichts": "Aucune alerte pendant cette période.",
+    "werkstatt_aus_text": "Depuis le {0} :",
+    "werkstatt_aus_zeile": "{0} : {1} fois, la dernière le {2}",
+    "werkstatt_pin_titel": "Mode atelier : code PIN erroné",
+    "werkstatt_pin_text": "Un code PIN erroné a été saisi {0} fois sur l’écran de la voiture.",
     "ereignis_title": "Événement de {0} enregistré",
     "pflege_titel": "Entretien",
     "pflege_faellig": "{0} : à faire",
@@ -2659,6 +2679,10 @@
       "fremdfahrt": {
         "title": "Signaler si la voiture roule sans votre téléphone",
         "help": "Une minute après la mise en marche, Panoptes vérifie si votre téléphone est là en Bluetooth. Choisissez votre téléphone ci-dessous. En roulant, Telegram n’arrive tout de suite que si le bot tourne en permanence. Par défaut : désactivé."
+      },
+      "abschleppen": {
+        "title": "Signaler si la voiture est remorquée",
+        "help": "Vous alerte si la voiture garée est soulevée ou déplacée. Cela ne marche que si le Gardien est armé et que « Détecter les chocs » est activé. Quand la voiture dort, aucune alerte n’arrive, car Panoptes ne la garde pas éveillée pour cela. Les trois premières minutes après le stationnement ne comptent pas. Une pause est prévue ci-dessous pour le ferry, le train-auto ou le pont élévateur. Par défaut : désactivé."
       }
     },
     "webcam": {
@@ -3248,7 +3272,8 @@
     "valet_falsch_muster": "Schéma incorrect.",
     "valet_abbrechen": "Annuler",
     "valet_fehlversuche_titel": "Verrouillage de l’écran : PIN erroné",
-    "valet_fehlversuche_text": "Un PIN erroné a été saisi {0} fois sur l’écran."
+    "valet_fehlversuche_text": "Un PIN erroné a été saisi {0} fois sur l’écran.",
+    "werkstatt_gesperrt": "Verrouillé en mode atelier. Saisissez le code PIN."
   },
   "aktionen": {
     "name": {

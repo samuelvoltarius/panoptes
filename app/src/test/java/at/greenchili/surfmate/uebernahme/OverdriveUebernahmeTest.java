@@ -298,7 +298,7 @@ public class OverdriveUebernahmeTest {
 
     @Test
     public void titelInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             java.nio.file.Path p = java.nio.file.Paths.get("src/main/assets/server-i18n/" + l + ".json");
             if (!Files.exists(p)) p = java.nio.file.Paths.get("app").resolve(p);
             JSONObject u = new JSONObject(new String(Files.readAllBytes(p), StandardCharsets.UTF_8)).getJSONObject("uebernahme");

@@ -122,7 +122,7 @@ class LauncherCarplayTest {
         val kachelCode = m.substringAfter("internal fun MainActivity.projektionKachel(").substringBefore("internal fun MainActivity.uhrKachel(")
         assertFalse("kein Split für CarPlay/AA", kachelCode.contains("nebenOeffnen") || kachelCode.contains("nebenStarten"))
         assertFalse(m.contains("force_resizable_activities 1"))
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = res(o)
             for (k in listOf("widget_projektion", "projektion_carplay", "projektion_android_auto", "projektion_tipp"))
                 assertTrue("$o: $k", s.contains("name=\"$k\""))

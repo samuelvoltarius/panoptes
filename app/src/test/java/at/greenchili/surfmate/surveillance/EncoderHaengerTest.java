@@ -321,7 +321,7 @@ public class EncoderHaengerTest {
         assertTrue(api.contains("blocked.put(\"starting\", false);"));
         assertTrue(api.contains("\"encoder_blocked\""));
 
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String i18n = lies("app/src/main/assets/web/i18n/" + l + ".json");
             assertTrue(l, i18n.contains("\"encoder_blocked\":"));
         }

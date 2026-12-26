@@ -20,7 +20,7 @@ import java.nio.file.Paths;
 public class DienstHinweisTest {
 
     static final long T = 1_800_000_000_000L;
-    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl"};
+    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
 
     @Test
     public void anlaufNachStartUndKopplungKeinAlarm() {

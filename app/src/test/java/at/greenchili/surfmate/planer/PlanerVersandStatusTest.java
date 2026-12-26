@@ -50,7 +50,7 @@ public class PlanerVersandStatusTest {
         String s = lies("app/src/main/java/at/greenchili/surfmate/server/HttpServer.java");
         assertTrue("ExternGuard-Sperre gibt für Planer-Einwilligung JSON mit Grund",
                 s.contains("AutowerteWahl.nurAmAutoPfad(pathOnly)"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject k = new JSONObject(lies("app/src/main/assets/server-i18n/" + l + ".json"));
             assertTrue(l, k.getJSONObject("errors").getString("planer_nur_am_auto").length() > 10);
         }
@@ -64,7 +64,7 @@ public class PlanerVersandStatusTest {
         assertTrue("Fehler bleibt sichtbar stehen", s.contains("id=\"planerFehler\""));
         assertTrue(s.contains("nur_am_auto_oder_heimnetz"));
         assertTrue("Versandstatus klein in der Karte", s.contains("id=\"planerVersand\""));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject sys = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("system");
             for (String k : new String[] {"planer_aw_nur_auto", "planer_aw_nur_auto_fehler", "planer_versand_zustand",
                     "planer_versand_fahrt", "planer_versand_ok", "planer_versand_teile", "planer_versand_nichts",

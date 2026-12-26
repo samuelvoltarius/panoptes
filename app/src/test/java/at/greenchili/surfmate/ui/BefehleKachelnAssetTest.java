@@ -39,7 +39,7 @@ public class BefehleKachelnAssetTest {
 
     @Test
     public void texteInAllenSprachen() throws Exception {
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject vc = new JSONObject(lies("src/main/assets/web/i18n/" + lang + ".json"))
                     .getJSONObject("vehicle_control");
             for (String k : new String[] {"kacheln_favoriten", "kacheln_kategorien", "kacheln_fav_leer",

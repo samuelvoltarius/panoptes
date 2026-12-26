@@ -143,7 +143,7 @@ public class NaviZwischenstoppsTest {
                 "via_start", "via_ziel", "via_kein_ziel", "via_halt", "via_halt0", "via_halt_titel", "via_laden", "via_hoch",
                 "via_runter", "via_weg", "via_hilfe", "et_titel", "et_km", "et_an", "et_halt", "et_weiter", "et_ein_ziel",
                 "send_first", "send_first_display", "pr_explain_display", "fg_text2_display"};
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             for (String k : keys) assertFalse(l + " navi." + k, n.optString(k, "").isEmpty());
             assertTrue(l, n.getString("via_max").contains("{n}"));

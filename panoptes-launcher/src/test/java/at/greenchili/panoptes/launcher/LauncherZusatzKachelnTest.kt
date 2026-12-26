@@ -93,7 +93,7 @@ class LauncherZusatzKachelnTest {
     fun texteInFuenfSprachen() {
         val namen = listOf("widget_reifendruck", "widget_fahrt", "widget_tempo", "reifen_ok", "warn_leck_schnell", "warn_leck_langsam",
             "warn_unterdruck", "warn_ueberdruck", "warn_signal", "rad_vl", "rad_vr", "rad_hl", "rad_hr")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = lies("src/main/res/$d/strings.xml")
             for (n in namen) assertTrue("$d/$n", s.contains("<string name=\"$n\">"))
         }

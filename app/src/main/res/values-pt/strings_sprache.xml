@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sprache_titel">Comandos de voz</string>
+    <string name="sprache_hoere">Estou a ouvir …</string>
+    <string name="sprache_beispiel">Diz, por exemplo: «liga o clima», «mais quente», «leva-me para casa», «próxima música», «autonomia».</string>
+    <string name="sprache_nicht_verstanden">Não percebi</string>
+    <string name="sprache_verboten">A buzina, os piscas, as luzes e o alarme nunca funcionam por voz.</string>
+    <string name="sprache_navi_heim">A mostrar a rota para casa. Para arrancar, toca em «Iniciar» no mapa.</string>
+    <string name="sprache_kein_zuhause">Ainda não há nenhuma casa guardada. Define primeiro «Casa» na navegação.</string>
+    <string name="sprache_frage_klima_an">Ligar a climatização?</string>
+    <string name="sprache_frage_klima_aus">Desligar a climatização?</string>
+    <string name="sprache_frage_waermer">Um nível mais quente?</string>
+    <string name="sprache_frage_kaelter">Um nível mais frio?</string>
+    <string name="sprache_ja_nein">Diz «Sim» ou «Não» ou toca. Sem resposta, conta como Não.</string>
+    <string name="sprache_ja">Sim</string>
+    <string name="sprache_nein">Não</string>
+    <string name="sprache_abgebrochen">Cancelado. Nada foi alterado.</string>
+    <string name="sprache_schalter_aus">Os comandos de voz estão desligados. Liga em Definições → Todas as definições → Partilha de dados.</string>
+    <string name="sprache_grenze">A climatização já está no limite.</string>
+    <string name="sprache_stufe_unbekannt">Não é possível ler agora o nível da climatização. Nada foi alterado.</string>
+    <string name="sprache_fehler">Não resultou.</string>
+    <string name="sprache_reichweite_unbekannt">A autonomia não é conhecida de momento.</string>
+    <string name="sprache_ort_unbekannt">Sem rede, o local não é conhecido de momento.</string>
+    <string name="sprache_reichweite">Autonomia: %1$d km</string>
+    <string name="sprache_ort">Estás em %1$s</string>
+    <string name="sprache_musik_weiter">Próxima música</string>
+    <string name="sprache_musik_zurueck">Música anterior</string>
+    <string name="sprache_musik_pause">Pausa</string>
+    <string name="sprache_erledigt">Feito</string>
+    <string name="sprache_mikrofon_belegt">O Panoptes está a gravar som. O microfone fica fechado.</string>
+    <string name="sprache_weckwort_aus">A palavra de ativação está desligada. Liga em Definições → Todas as definições → Partilha de dados.</string>
+    <string name="sprache_noch_nicht">Neste idioma, o Panoptes ainda não reconhece comandos de voz (só alemão e inglês).</string>
+    <string name="sprache_kein_modell">Falta o modelo de voz offline neste carro. Nada é transferido automaticamente.</string>
+    <string name="sprache_kein_mikrofon">Sem permissão do microfone não há comandos de voz.</string>
+    <string name="sprache_keine_anzeige">A palavra de ativação precisa de permissão para mostrar em cima o indicador «Microfone à escuta».</string>
+    <string name="sprache_weckwort_start">Ouvir «%1$s»</string>
+    <string name="sprache_weckwort_stopp">Deixar de ouvir «%1$s»</string>
+    <string name="sprache_weckwort_anzeige">Microfone à escuta de «%1$s» – toca = desligar</string>
+    <string name="sprache_schliessen">Fechar</string>
+    <string name="sprachmodell_kanal">Modelo de voz</string>
+    <string name="sprachmodell_laedt">A transferir o modelo de voz …</string>
+</resources>

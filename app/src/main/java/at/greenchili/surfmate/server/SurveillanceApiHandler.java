@@ -45,6 +45,27 @@ public class SurveillanceApiHandler {
                     at.greenchili.surfmate.camera.dilink5.AutoArtErkennung.statusJetzt().toString());
             return true;
         }
+        // 0.1.43.55 Abschleppalarm pausieren (Fähre, Autozug, Hebebühne): {"stunden": 0..48}, 0 = weiter
+        if (cleanPath.equals("/api/surveillance/abschlepp-pause")) {
+            if (method.equals("POST")) {
+                int h = -1;
+                try {
+                    h = new JSONObject(body == null || body.isEmpty() ? "{}" : body).optInt("stunden", -1);
+                } catch (org.json.JSONException e) {
+                    // bleibt -1
+                }
+                boolean ok = at.greenchili.surfmate.surveillance.WarnungenKonfig.abschleppPausieren(h);
+                if (!ok) {
+                    HttpResponse.sendJson(out, h < 0 || h > at.greenchili.surfmate.surveillance.WarnungenKonfig
+                            .ABSCHLEPP_PAUSE_MAX_H ? 400 : 500, "{\"ok\":false}");
+                    return true;
+                }
+                at.greenchili.surfmate.surveillance.Warnungen.abschleppNeu();
+            }
+            HttpResponse.sendJson(out, new JSONObject().put("ok", true).put("bis",
+                    at.greenchili.surfmate.surveillance.WarnungenKonfig.abschleppPause()).toString());
+            return true;
+        }
         if (cleanPath.equals("/api/surveillance/status")) {
             sendStatus(out);
             return true;

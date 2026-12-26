@@ -137,7 +137,7 @@ public class BlitzerWarnerTest {
         String d = Quelltext.lies(Paths.get("src/main/java/at/greenchili/surfmate/blitzer/BlitzerDienst.java"));
         assertTrue("Ton nur mit Schalter", d.contains("if (TON_ANSAGE.equals(ton))"));
         assertFalse("keine Position an den Server", d.contains("lat=") || d.contains("?lat"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + l + ".json")))
                     .getJSONObject("notifications");
             assertTrue(l, n.getString("blitzer_titel").contains("{0}"));

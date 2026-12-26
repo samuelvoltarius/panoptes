@@ -155,7 +155,7 @@ public class HandyWallboxRouteTest {
         assertTrue(sys.contains("'kamera', 'wallbox', 'laden', 'route'"));
         assertTrue("Rückfrage beim Einschalten", sys.contains("system.handy_wallbox_confirm"));
         assertTrue("Häkchen beim Koppeln, Standard aus", sys.contains("<input type=\"checkbox\" data-wb=") && !sys.contains("data-wb=\"' + self.esc(a.ref) + '\" checked"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(WebHandyGuardTest.quelle("assets/server-i18n/" + l + ".json"));
             assertTrue(l, d.getJSONObject("telegram").getJSONObject("handy").getString("wallbox").contains("{1}"));
         }

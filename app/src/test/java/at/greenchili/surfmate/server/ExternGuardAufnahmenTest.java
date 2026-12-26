@@ -29,6 +29,9 @@ public class ExternGuardAufnahmenTest {
     public void nichtsSchreibenKeinStreamKeinCamview() {
         assertFalse(ExternGuard.erlaubt("DELETE", "/api/recordings/id/" + ID));
         assertFalse(ExternGuard.erlaubt("POST", "/api/recordings/batch-delete"));
+        assertFalse(ExternGuard.erlaubt("GET", "/api/recordings/verbinden"));
+        assertFalse(ExternGuard.erlaubt("POST", "/api/recordings/verbinden"));
+        assertFalse(ExternGuard.erlaubt("POST", "/api/recordings/verbinden/abbrechen"));
         assertFalse(ExternGuard.erlaubt("GET", "/api/recordings/inflight/x.mp4"));
         assertFalse(ExternGuard.erlaubt("GET", "/api/recordings/places"));
         assertFalse(ExternGuard.erlaubt("GET", "/video/legacy_name.mp4"));

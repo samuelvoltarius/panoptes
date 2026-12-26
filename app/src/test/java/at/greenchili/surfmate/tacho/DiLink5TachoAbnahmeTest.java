@@ -98,7 +98,7 @@ public class DiLink5TachoAbnahmeTest {
 
     @Test
     public void visibleBlockReasonExistsInAllFiveLanguages() throws Exception {
-        for (String language : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String language : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String json = TachoFaehigkeitTest.lies(
                     "app/src/main/assets/web/i18n/" + language + ".json");
             JSONObject root = new JSONObject(json);

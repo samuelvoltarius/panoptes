@@ -135,7 +135,7 @@ public class TachoFreiV3VertragTest {
     /** Feste Woerter: jedes Wort und jeder Modus hat in allen fuenf Sprachen einen Text (0.1.43.30: in der Sprachdatei). */
     @Test
     public void woerterInAllenSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             org.json.JSONObject w = new org.json.JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("tacho_bild");
             for (String x : TachoFrei.WOERTER) assertTrue(l + ": " + x, w.optString("w_" + x, "").length() > 0);
             for (String x : TachoFrei.MODI) assertTrue(l + ": " + x, w.optString("m_" + x, "").length() > 0);

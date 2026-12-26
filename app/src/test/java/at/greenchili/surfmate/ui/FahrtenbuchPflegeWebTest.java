@@ -26,7 +26,7 @@ public class FahrtenbuchPflegeWebTest {
         int n = 0;
         while (m.find()) {
             n++;
-            for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+            for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
                 Object o = new JSONObject(lies("i18n/" + l + ".json")).getJSONObject(gruppe);
                 for (String k : m.group(1).split("\\.")) o = ((JSONObject) o).opt(k);
                 assertTrue(l + ": " + gruppe + "." + m.group(1), o instanceof String && !((String) o).isEmpty());
@@ -39,7 +39,7 @@ public class FahrtenbuchPflegeWebTest {
     public void jahresrueckblickImBericht() throws Exception {
         String html = lies("local/bericht.html");
         assertTrue(html.contains("id=\"mbArtJahr\"") && html.contains("/api/bericht/jahr"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject r = new JSONObject(lies("i18n/" + l + ".json")).getJSONObject("report");
             for (String k : new String[]{"month", "year", "year_title", "year_so_far", "longest_trip", "longest_day",
                     "not_recorded", "last_year", "per_month"}) {
@@ -71,7 +71,7 @@ public class FahrtenbuchPflegeWebTest {
         String js = lies("shared/trips.js");
         assertTrue(js.contains("FahrtenbuchZweck.zeigen(trip") && js.contains("FahrtenbuchZweck.leeren()"));
         // kein Versprechen, das Panoptes nicht halten kann
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             for (String d : new String[]{"i18n/", "../server-i18n/"}) {
                 assertFalse(l, lies(d + l + ".json").toLowerCase(java.util.Locale.ROOT).contains("finanzamtssicher"));
             }

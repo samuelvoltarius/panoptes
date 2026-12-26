@@ -26,7 +26,7 @@ public class WaechterZustandSeiteTest {
     }
 
     static final String WEB = "src/main/assets/web/";
-    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl"};
+    static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
 
     @Test
     public void eineStelleFuerDieZeile() throws Exception {

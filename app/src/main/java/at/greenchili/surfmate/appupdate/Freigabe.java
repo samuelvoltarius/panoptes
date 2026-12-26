@@ -186,7 +186,7 @@ public final class Freigabe {
     private static JSONObject zeilen(JSONObject n) {
         JSONObject r = new JSONObject();
         if (n == null) return r;
-        for (String sprache : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String sprache : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONArray a = n.optJSONArray(sprache);
             if (a == null) continue;
             JSONArray sauber = new JSONArray();

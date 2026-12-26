@@ -20,11 +20,15 @@ public final class WarnungenKonfig {
     public static final String HANDYS = "fremdfahrtHandys";
     /** Nach „Das bin ich“: bis dahin keine Fremdfahrt-Meldung. */
     public static final String RUHE_BIS = "fremdfahrtRuheBis";
+    /** 0.1.43.55 Abschleppalarm, ab Werk aus, und seine Pause (Fähre, Autozug, Hebebühne). */
+    public static final String ABSCHLEPPEN = "abschleppen";
+    public static final String ABSCHLEPP_PAUSE_BIS = "abschleppPauseBis";
+    public static final int ABSCHLEPP_PAUSE_MAX_H = 48;
     static final int MAX_HANDYS = 8;
 
     private WarnungenKonfig() {}
 
-    /** Werkseinstellung: Stoß und „offen gelassen“ an, Aufgesperrt und Fremdfahrt aus. */
+    /** Werkseinstellung: Stoß und „offen gelassen“ an, alles andere aus. */
     public static boolean standard(String schluessel) {
         return STOSS.equals(schluessel) || OFFEN_GELASSEN.equals(schluessel);
     }
@@ -77,10 +81,31 @@ public final class WarnungenKonfig {
     }
 
     static boolean ruhe(JSONObject root, long jetzt, long hoechstensMs) {
+        return laeuft(root, RUHE_BIS, jetzt, hoechstensMs) > 0;
+    }
+
+    /** @return Ende der Pause des Abschleppalarms oder 0 = keine Pause. */
+    static long abschleppPause(JSONObject root, long jetzt) {
+        return laeuft(root, ABSCHLEPP_PAUSE_BIS, jetzt, ABSCHLEPP_PAUSE_MAX_H * 3_600_000L);
+    }
+
+    public static long abschleppPause() {
+        return abschleppPause(UnifiedConfigManager.loadConfig(), System.currentTimeMillis());
+    }
+
+    /** @param stunden 0 = Pause beenden, sonst 1 bis {@link #ABSCHLEPP_PAUSE_MAX_H} */
+    public static boolean abschleppPausieren(int stunden) {
+        if (stunden < 0 || stunden > ABSCHLEPP_PAUSE_MAX_H) return false;
+        Map<String, Object> werte = new LinkedHashMap<>();
+        werte.put(ABSCHLEPP_PAUSE_BIS, stunden == 0 ? 0L : System.currentTimeMillis() + stunden * 3_600_000L);
+        return UnifiedConfigManager.updateValues(ABSCHNITT, werte);
+    }
+
+    private static long laeuft(JSONObject root, String schluessel, long jetzt, long hoechstensMs) {
         JSONObject s = root == null ? null : root.optJSONObject(ABSCHNITT);
-        long bis = s == null ? 0L : s.optLong(RUHE_BIS, 0L);
+        long bis = s == null ? 0L : s.optLong(schluessel, 0L);
         // Ein Wert weit in der Zukunft stammt von einer falsch gehenden Uhr und zählt nicht.
-        return jetzt < bis && bis - jetzt <= hoechstensMs;
+        return jetzt < bis && bis - jetzt <= hoechstensMs ? bis : 0L;
     }
 
     public static boolean ruheSetzen(long bis) {

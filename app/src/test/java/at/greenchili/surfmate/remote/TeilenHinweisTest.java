@@ -66,8 +66,9 @@ public class TeilenHinweisTest {
     @Test
     public void textInAllenFuenfSprachen() throws Exception {
         String[] erwartet = {"Bildschirm wird geteilt", "Screen is being shared", "Écran en cours de partage",
-                "Schermo condiviso", "Scherm wordt gedeeld"};
-        String[] sprachen = {"de", "en", "fr", "it", "nl"};
+                "Schermo condiviso", "Scherm wordt gedeeld",
+                "Se está compartiendo la pantalla", "O ecrã está a ser partilhado"};
+        String[] sprachen = {"de", "en", "fr", "it", "nl", "es", "pt"};
         for (int i = 0; i < sprachen.length; i++) {
             JSONObject k = new JSONObject(lies("src/main/assets/server-i18n/" + sprachen[i] + ".json"));
             JSONObject d = k.optJSONObject("display");

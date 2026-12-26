@@ -76,7 +76,7 @@ public class EinrichtungKamerasNachholbarTest {
         assertTrue(w.contains("id=\"kamerasEinrichten\"") && w.contains("id=\"kamerasKnopf\""));
         assertTrue(w.contains("window.AndroidBridge.openCameraMapping()"));
         assertTrue("Klartext außerhalb des Autos", w.contains("guard.kameras_nur_auto"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String k = lies("app/src/main/assets/web/i18n/" + l + ".json");
             assertTrue(l, k.contains("\"kameras_nur_auto\"") && k.contains("\"kameras_fehler\"") && k.contains("\"kameras_knopf\""));
         }
@@ -85,7 +85,7 @@ public class EinrichtungKamerasNachholbarTest {
         String block = ma.substring(i, ma.indexOf("showCameraMappingDialog(state)", i));
         assertTrue(block.contains("R.string.camera_mapping_unreachable"));
         assertFalse("nicht mehr „Speichern hat nicht geklappt“", block.contains("toast_failed_to_save_short"));
-        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             assertTrue(d, lies("app/src/main/res/" + d + "/strings.xml").contains("name=\"camera_mapping_unreachable\""));
         }
     }

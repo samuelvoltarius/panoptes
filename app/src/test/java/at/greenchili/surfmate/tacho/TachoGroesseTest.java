@@ -105,7 +105,7 @@ public class TachoGroesseTest {
         assertTrue(js.contains("fetch('/api/tacho/groesse', { method: 'PUT'"));
         String code = js.replaceAll("(?s)/\\*.*?\\*/", "");   // ohne Kommentare (die ES5-Regeln nennen ?. und ??)
         assertFalse("ES5", code.contains("=>") || code.contains("?.") || code.contains("??"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject vc = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("vehicle_control");
             for (String k : new String[] {"tacho_groesse_titel", "tacho_groesse_lead", "tacho_groesse_auto", "tacho_groesse_klein",
                     "tacho_groesse_mittel", "tacho_groesse_gross", "tacho_groesse_frage", "tacho_groesse_ok", "tacho_groesse_zurueck",

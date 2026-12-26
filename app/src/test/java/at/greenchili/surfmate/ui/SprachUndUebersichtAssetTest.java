@@ -64,7 +64,7 @@ public class SprachUndUebersichtAssetTest {
         assertTrue(script.contains("vehicle.model_load_failed"));
         assertTrue(script.contains("vehicle.download_failed"));
 
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject vehicle = new JSONObject(lies(
                     "app/src/main/assets/web/i18n/" + lang + ".json"))
                     .getJSONObject("vehicle");
@@ -88,7 +88,7 @@ public class SprachUndUebersichtAssetTest {
         assertTrue(shell.contains("href: 'system.html',          label: 'Alle Einstellungen'"));
         assertTrue(shell.contains("i18n: 'shell.page_einstellungen_alle'"));
 
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject labels = new JSONObject(lies(
                     "app/src/main/assets/web/i18n/" + lang + ".json"))
                     .getJSONObject("shell");
@@ -102,7 +102,7 @@ public class SprachUndUebersichtAssetTest {
 
     @Test
     public void neueWebSchluesselSindInAllenSprachenVorhanden() throws Exception {
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject root = new JSONObject(lies(
                     "app/src/main/assets/web/i18n/" + lang + ".json"));
             JSONObject performance = root.getJSONObject("performance");

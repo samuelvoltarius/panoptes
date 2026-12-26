@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 public class WallboxTeilenTexteTest {
 
     private static final String WEB = "src/main/assets/web/";
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
 
     @Test
     public void wallboxTexteNennenCockpitUndHaVersionen() throws Exception {

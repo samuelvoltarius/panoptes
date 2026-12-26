@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sprache_titel">Órdenes de voz</string>
+    <string name="sprache_hoere">Te escucho …</string>
+    <string name="sprache_beispiel">Di, por ejemplo: «enciende el clima», «más calor», «llévame a casa», «siguiente canción», «autonomía».</string>
+    <string name="sprache_nicht_verstanden">No te he entendido</string>
+    <string name="sprache_verboten">El claxon, los intermitentes, las luces y la alarma nunca se manejan por voz.</string>
+    <string name="sprache_navi_heim">Se muestra la ruta a casa. Para salir, toca «Iniciar» en el mapa.</string>
+    <string name="sprache_kein_zuhause">Aún no hay ninguna Casa guardada. Define primero «Casa» en la navegación.</string>
+    <string name="sprache_frage_klima_an">¿Encender la climatización?</string>
+    <string name="sprache_frage_klima_aus">¿Apagar la climatización?</string>
+    <string name="sprache_frage_waermer">¿Un nivel más de calor?</string>
+    <string name="sprache_frage_kaelter">¿Un nivel más de frío?</string>
+    <string name="sprache_ja_nein">Di «Sí» o «No», o toca. Si no respondes, cuenta como No.</string>
+    <string name="sprache_ja">Sí</string>
+    <string name="sprache_nein">No</string>
+    <string name="sprache_abgebrochen">Cancelado. No se ha cambiado nada.</string>
+    <string name="sprache_schalter_aus">Las órdenes de voz están desactivadas. Actívalas en Ajustes → Todos los ajustes → Datos compartidos.</string>
+    <string name="sprache_grenze">La climatización ya está en el límite.</string>
+    <string name="sprache_stufe_unbekannt">Ahora no se puede leer el nivel de climatización. No se ha cambiado nada.</string>
+    <string name="sprache_fehler">No ha funcionado.</string>
+    <string name="sprache_reichweite_unbekannt">Ahora no se sabe la autonomía.</string>
+    <string name="sprache_ort_unbekannt">Sin red, ahora no se sabe el lugar.</string>
+    <string name="sprache_reichweite">Autonomía: %1$d km</string>
+    <string name="sprache_ort">Estás en %1$s</string>
+    <string name="sprache_musik_weiter">Siguiente canción</string>
+    <string name="sprache_musik_zurueck">Canción anterior</string>
+    <string name="sprache_musik_pause">Pausa</string>
+    <string name="sprache_erledigt">Hecho</string>
+    <string name="sprache_mikrofon_belegt">Panoptes está grabando sonido. El micrófono sigue cerrado.</string>
+    <string name="sprache_weckwort_aus">La palabra de activación está desactivada. Actívala en Ajustes → Todos los ajustes → Datos compartidos.</string>
+    <string name="sprache_noch_nicht">Panoptes aún no reconoce órdenes de voz en este idioma (solo alemán e inglés).</string>
+    <string name="sprache_kein_modell">Falta en este coche el modelo de voz sin conexión. No se descarga nada automáticamente.</string>
+    <string name="sprache_kein_mikrofon">Sin permiso para el micrófono no hay órdenes de voz.</string>
+    <string name="sprache_keine_anzeige">La palabra de activación necesita permiso para mostrar arriba el indicador «Micrófono escuchando».</string>
+    <string name="sprache_weckwort_start">Escuchar «%1$s»</string>
+    <string name="sprache_weckwort_stopp">Dejar de escuchar «%1$s»</string>
+    <string name="sprache_weckwort_anzeige">El micrófono escucha «%1$s». Toca para apagar</string>
+    <string name="sprache_schliessen">Cerrar</string>
+    <string name="sprachmodell_kanal">Modelo de voz</string>
+    <string name="sprachmodell_laedt">Cargando el modelo de voz …</string>
+</resources>

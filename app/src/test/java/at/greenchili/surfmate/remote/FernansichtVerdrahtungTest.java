@@ -72,7 +72,7 @@ public class FernansichtVerdrahtungTest {
         String[] web = {"titel", "starten", "beenden", "recht_wort", "recht_info", "recht_confirm", "dauer_confirm"};
         String[] server = {"frage_text", "band_text", "band_beenden", "frage_erlauben", "frage_ablehnen", "fahrt",
                 "recht_fehlt", "unverschluesselt", "hinweis_fehlt"};
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject w = new JSONObject(lies(MAIN.resolve("assets/web/i18n/" + l + ".json"))).getJSONObject("fernansicht");
             for (String k : web) assertTrue(l + " web " + k, !w.optString(k).isEmpty());
             assertTrue(l, !new JSONObject(lies(MAIN.resolve("assets/web/i18n/" + l + ".json"))).getJSONObject("shell")

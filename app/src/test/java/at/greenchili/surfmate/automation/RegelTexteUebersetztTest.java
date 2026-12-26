@@ -66,7 +66,7 @@ public class RegelTexteUebersetztTest {
     public void jederRegelTextInAllenSprachen() throws Exception {
         TreeSet<String> k = schluessel();
         assertTrue(k.size() > 300);
-        for (String lang : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String lang : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject kat = new JSONObject(new String(Files.readAllBytes(
                     wurzel().resolve("assets/server-i18n/" + lang + ".json")), StandardCharsets.UTF_8));
             List<String> fehlt = new ArrayList<>();

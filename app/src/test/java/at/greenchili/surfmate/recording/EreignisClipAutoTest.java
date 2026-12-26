@@ -137,7 +137,7 @@ public class EreignisClipAutoTest {
         assertTrue(js.contains("t('events.keep_ereignis_kept')"));
         assertTrue(js.contains("t('guardLegal.keep.body_ereignis', { tage: this.ereignisTage })"));
         assertTrue(asset("web/local/events.html").contains("clip-keep.js?v=pn9"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             org.json.JSONObject j = new org.json.JSONObject(asset("web/i18n/" + l + ".json"));
             org.json.JSONObject ev = j.getJSONObject("events");
             for (String k : new String[] {"keep_ereignis_rest", "keep_ereignis_kept", "keep_released_ereignis"}) {
@@ -148,7 +148,7 @@ public class EreignisClipAutoTest {
             String body = j.getJSONObject("guardLegal").getJSONObject("keep").getString("body_ereignis");
             assertTrue(l, body.contains("{tage}"));
         }
-        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String x = new String(Files.readAllBytes(Paths.get("src/main/res/" + d + "/strings_ereignis.xml")),
                     StandardCharsets.UTF_8);
             int i = x.indexOf("name=\"ereignis_pflichttext_b\"");
@@ -160,7 +160,7 @@ public class EreignisClipAutoTest {
 
     @Test
     public void meldungFragtNichtMehr() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String j = asset("server-i18n/" + l + ".json");
             int i = j.indexOf("\"ereignis_body\"");
             String body = j.substring(i, j.indexOf('\n', i));

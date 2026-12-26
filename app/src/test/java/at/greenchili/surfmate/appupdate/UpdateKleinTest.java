@@ -357,7 +357,7 @@ public class UpdateKleinTest {
         assertEquals("Kleine Korrektur-Updates kommen ab jetzt von selbst (nur im Stand, nie während der Fahrt). "
                 + "Große Updates meldet Panoptes weiter vorher. Ändern: Einstellungen → Updates.",
                 de.getJSONObject("update_klein").getString("text"));
-        for (String sp : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String sp : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject j = new JSONObject(UpdateHinweisTest.lies("src/main/assets/server-i18n/" + sp + ".json"));
             assertFalse(sp, j.getJSONObject("update_klein").getString("text").isEmpty());
             assertFalse(sp, j.getJSONObject("update_klein").getString("titel").isEmpty());

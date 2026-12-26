@@ -86,7 +86,8 @@ class LauncherVorlagenE2eTest {
         assertTrue(block("internal fun MainActivity.vorlageSetzen(", "internal fun MainActivity.tagNachtUmschalten(").contains("LauncherGroesse.speichern(this, g); recreate()"))
         // der Hinweis unter Erweitert sagt es (nichts still umstellen), in 5 Sprachen
         for ((d, wort) in listOf("values" to "Automatic", "values-de" to "Automatisch", "values-fr" to "Automatique",
-                "values-it" to "Automatica", "values-nl" to "Automatisch")) {
+                "values-it" to "Automatica", "values-nl" to "Automatisch",
+                "values-es" to "Automático", "values-pt" to "Automático")) {
             val x = lies("src/main/res/$d/strings.xml")
             val hinweis = Regex("name=\"vorlage_hinweis\">([^<]*)<").find(x)!!.groupValues[1]
             assertTrue("$d: $hinweis", hinweis.contains(wort))

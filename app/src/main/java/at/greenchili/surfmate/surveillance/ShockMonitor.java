@@ -51,6 +51,11 @@ public final class ShockMonitor {
             } catch (Throwable t) {
                 logger.warn("tick failed: " + t.getMessage());
             }
+            try {
+                at.greenchili.surfmate.server.Werkstatt.get().takt();   // 0.1.43.55 Ende des Werkstattmodus
+            } catch (Throwable t) {
+                logger.warn("Werkstattmodus: " + t.getClass().getSimpleName());
+            }
         }, TICK_MS, TICK_MS, TimeUnit.MILLISECONDS);
         instance = m;
     }
@@ -167,7 +172,29 @@ public final class ShockMonitor {
                         at.greenchili.surfmate.recording.ZweiSensoren.BESCHL_ANTEIL * w[0], det.abgewiesen() - vorher));
             }
         }
+        lage(d.getAccel());
         if (spitze >= 0) ausloesen(spitze);
+    }
+
+    /** 0.1.43.55 Abschleppalarm: Mittel und Streuung dieses Bündels (Schalter und Regel in {@link Warnungen}). */
+    private static void lage(java.util.List<at.greenchili.surfmate.roadsense.detect.ImuAccelSample> l) {
+        int n = l.size();
+        if (n < 5) return;
+        double x = 0, y = 0, z = 0, q = 0;
+        for (at.greenchili.surfmate.roadsense.detect.ImuAccelSample s : l) {
+            x += s.getAx() / n;
+            y += s.getAy() / n;
+            z += s.getAz() / n;
+        }
+        for (at.greenchili.surfmate.roadsense.detect.ImuAccelSample s : l) {
+            double dx = s.getAx() - x, dy = s.getAy() - y, dz = s.getAz() - z;
+            q += (dx * dx + dy * dy + dz * dz) / n;
+        }
+        try {
+            Warnungen.lage(x, y, z, Math.sqrt(q));
+        } catch (Throwable t) {
+            logger.warn("Abschleppalarm: " + t.getClass().getSimpleName());
+        }
     }
 
     private static void ausloesen(double spitze) {

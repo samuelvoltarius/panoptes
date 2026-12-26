@@ -125,7 +125,7 @@ public class LauncherHausSitzTest {
         // Web-Editor darf die neuen Kacheln beim Speichern nicht verlieren; Namen in fünf Sprachen
         String web = new String(Files.readAllBytes(webDatei("local/launcher.html").toPath()), StandardCharsets.UTF_8);
         assertTrue(web.contains("KACHELN.push('haus', 'profil')"));
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String j = new String(Files.readAllBytes(webDatei("i18n/" + l + ".json").toPath()), StandardCharsets.UTF_8);
             assertTrue(l, j.contains("\"k_haus\"") && j.contains("\"k_profil\""));
         }

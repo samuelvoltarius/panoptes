@@ -59,9 +59,9 @@ public class SprachBefehleTest {
     }
 
     @Test
-    public void frItNlEhrlichNochNicht() {
+    public void frItNlEsPtEhrlichNochNicht() {
         assertEquals(java.util.Arrays.asList("de", "en"), SprachBefehle.ERKENNUNG);
-        for (String l : new String[] {"fr", "it", "nl"}) {
+        for (String l : new String[] {"fr", "it", "nl", "es", "pt"}) {
             assertFalse(l, SprachBefehle.erkennbar(l));
             assertNull(l, SprachBefehle.befehl(l, SprachBefehle.saetze(l, SprachBefehle.KLIMA_AN).get(0)));
             assertFalse(SprachBefehle.MODELL.containsKey(l));
@@ -199,11 +199,11 @@ public class SprachBefehleTest {
             while (m.find()) keys.add(m.group(1));
         }
         assertTrue(keys.size() > 30);
-        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl"}) {
+        for (String d : new String[] {"values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt"}) {
             String x = lies("app/src/main/res/" + d + "/strings_sprache.xml");
             for (String k : keys) assertTrue(d + ": " + k, x.contains("name=\"" + k + "\""));
         }
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             String s = lies("app/src/main/assets/server-i18n/" + l + ".json");
             assertTrue(l, s.contains("\"befehle\": {") && s.contains("\"weckwort\": {"));
         }

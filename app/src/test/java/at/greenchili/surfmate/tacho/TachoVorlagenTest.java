@@ -32,7 +32,7 @@ public class TachoVorlagenTest {
 
     private static final String VOR = "app/src/main/assets/web/shared/tacho-vorlagen.js";
     private static final String ORDNER = "docs/tacho-vorlagen/";
-    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl"};
+    private static final String[] SPRACHEN = {"de", "en", "fr", "it", "nl", "es", "pt"};
 
     private static Path pfad(String r) {
         Path p = Paths.get(r);

@@ -116,8 +116,10 @@ public final class AgentWerkzeuge {
         Map<String, String> an = new LinkedHashMap<>(), aus = new LinkedHashMap<>();
         an.put("de", "Klima einschalten?"); an.put("en", "Turn on the climate control?"); an.put("fr", "Allumer la climatisation ?");
         an.put("it", "Accendere il climatizzatore?"); an.put("nl", "Klimaatregeling aanzetten?");
+        an.put("es", "¿Encender la climatización?"); an.put("pt", "Ligar a climatização?");
         aus.put("de", "Klima ausschalten?"); aus.put("en", "Turn off the climate control?"); aus.put("fr", "Éteindre la climatisation ?");
         aus.put("it", "Spegnere il climatizzatore?"); aus.put("nl", "Klimaatregeling uitzetten?");
+        aus.put("es", "¿Apagar la climatización?"); aus.put("pt", "Desligar a climatização?");
         FRAGEN.put("klima_an", Collections.unmodifiableMap(an));
         FRAGEN.put("klima_aus", Collections.unmodifiableMap(aus));
     }

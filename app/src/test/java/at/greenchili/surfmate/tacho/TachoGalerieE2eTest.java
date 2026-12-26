@@ -23,7 +23,7 @@ public class TachoGalerieE2eTest {
         assertTrue(aus.contains("if (!e.waehlbar && e.grund) info.push(grundText(e.grund, true));"));
         assertTrue(aus.contains("return karte ? keinTacho : t('vehicle_control.tacho_auswahl_fehlgeschlagen', 'Das hat nicht geklappt.');"));
         assertTrue(lies("app/src/main/assets/web/local/display.html").contains("tacho-auswahl.js?v=3"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject vc = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("vehicle_control");
             String kein = vc.optString("tacho_auswahl_kein_tacho", "");
             assertTrue(l, kein.contains("Panoptes"));

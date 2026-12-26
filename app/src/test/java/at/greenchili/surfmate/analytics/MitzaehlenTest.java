@@ -342,7 +342,7 @@ public class MitzaehlenTest {
 
     @Test
     public void einwilligungstextNenntModellUndDilinkInAllenSprachen() throws Exception {
-        for (String l : new String[]{"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[]{"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + l + ".json")));
             String text = d.getJSONObject("planer").getJSONObject("zaehlenEinwilligung").getString("text");
             assertTrue(l, text.contains("DiLink") && text.contains("Seal") && text.contains("byd.serveone.at"));

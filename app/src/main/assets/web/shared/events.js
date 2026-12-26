@@ -511,7 +511,7 @@ BYD.events = {
     async init() {
         const urlParams = new URLSearchParams(window.location.search);
         const filterParam = urlParams.get('filter');
-        if (filterParam && ['all', 'sentry', 'normal', 'proximity', 'replay', 'ereignis'].includes(filterParam)) {
+        if (filterParam && ['all', 'sentry', 'normal', 'proximity', 'replay', 'ereignis', 'verbunden'].includes(filterParam)) {
             this.currentFilter = filterParam;
             document.querySelectorAll('.filter-tab').forEach(tab => {
                 tab.classList.toggle('active', tab.dataset.filter === filterParam);
@@ -1145,6 +1145,7 @@ BYD.events = {
         else if (this.currentFilter === 'proximity') suffixKey = 'events.title_proximity';
         else if (this.currentFilter === 'replay') suffixKey = 'events.title_replay';
         else if (this.currentFilter === 'ereignis') suffixKey = 'events.title_ereignis';
+        else if (this.currentFilter === 'verbunden') suffixKey = 'events.title_verbunden';
         else suffixKey = 'events.title_recordings';
         title.textContent = BYD.i18n.t(suffixKey, {prefix: prefix});
     },
@@ -1646,7 +1647,7 @@ BYD.events = {
         list.innerHTML = inflightHtml + visible.map(rec => {
             const recordingKey = this.recordingKey(rec);
             const thumbId = this._thumbDomId(recordingKey);
-            const badge = rec.type === 'sentry' ? BYD.i18n.t('events.badge_sentry') : rec.type === 'proximity' ? BYD.i18n.t('events.badge_proximity') : rec.type === 'replay' ? BYD.i18n.t('events.badge_replay') : rec.type === 'ereignis' ? BYD.i18n.t('events.badge_ereignis') : BYD.i18n.t('events.badge_normal');
+            const badge = rec.type === 'sentry' ? BYD.i18n.t('events.badge_sentry') : rec.type === 'proximity' ? BYD.i18n.t('events.badge_proximity') : rec.type === 'replay' ? BYD.i18n.t('events.badge_replay') : rec.type === 'ereignis' ? BYD.i18n.t('events.badge_ereignis') : rec.type === 'verbunden' ? BYD.i18n.t('events.badge_verbunden') : BYD.i18n.t('events.badge_normal');
             const fname = rec.filename.length > 28 ? rec.filename.substring(0, 25) + '...' : rec.filename;
             const isSelected = this.selectedFiles.has(recordingKey);
             

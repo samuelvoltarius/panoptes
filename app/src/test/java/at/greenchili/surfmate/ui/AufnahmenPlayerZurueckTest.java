@@ -41,7 +41,7 @@ public class AufnahmenPlayerZurueckTest {
         assertTrue(e.contains("player.onerror = function () { if (player.getAttribute('src')) selfErr.aufnahmeFehlt(); };"));
         assertTrue("id unbekannt", e.contains("else this.aufnahmeFehlt();"));
         assertTrue("file weder fertig noch in Arbeit", e.contains("if (ausLink && await this.dateiFehlt(filename)) this.aufnahmeFehlt();"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject ev = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("events");
             assertFalse(l, ev.optString("aufnahme_fehlt").isEmpty());
         }
@@ -85,7 +85,7 @@ public class AufnahmenPlayerZurueckTest {
         String html = lies("src/main/assets/web/local/events.html");
         assertTrue(html.contains(".aufnahme-fehlt-hinweis {") && html.contains(".aufnahme-fehlt {"));
         assertTrue(html.contains("events.js?v=zurueck14d"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject ev = new JSONObject(lies("src/main/assets/web/i18n/" + l + ".json")).getJSONObject("events");
             assertFalse(l, ev.optString("aufnahme_fehlt").trim().isEmpty());
         }

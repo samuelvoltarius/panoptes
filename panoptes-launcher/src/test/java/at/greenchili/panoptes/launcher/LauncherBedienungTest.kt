@@ -120,7 +120,7 @@ class LauncherBedienungTest {
             "einr_testen", "einr_s4_titel", "einr_s4_text", "einr_haus_ok", "einr_haus_fehl", "einr_zurueck_ok", "einr_zurueck_fehl",
             "einr_test_seite", "einr_alles_byd", "einr_alles_byd_frage", "einr_alles_byd_ok", "einr_alles_byd_lokal",
             "einr_fehler_kern", "einr_fertig", "einr_nochmal")
-        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val x = datei("src/main/res/$d/strings.xml")
             for (k in keys) assertTrue("$d/$k", Regex("<string name=\"$k\">[^<]+</string>").containsMatchIn(x))
         }

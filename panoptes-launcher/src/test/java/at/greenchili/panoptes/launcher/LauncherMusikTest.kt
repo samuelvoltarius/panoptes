@@ -96,7 +96,7 @@ class LauncherMusikTest {
         // nie selbst erteilen
         for (f in listOf(m, med, quelle("MusikStart.kt")))
             assertFalse(f.contains("enabled_notification_listeners\",") || f.contains("cmd notification") || f.contains("allow_listener"))
-        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl")) {
+        for (o in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt")) {
             val s = File(basis(), "src/main/res/$o/strings.xml").readText()
             for (k in listOf("medien_zugriff_hinweis", "medien_zugriff_erlauben", "musik_weiterspielen"))
                 assertTrue("$o: $k", s.contains("name=\"$k\""))

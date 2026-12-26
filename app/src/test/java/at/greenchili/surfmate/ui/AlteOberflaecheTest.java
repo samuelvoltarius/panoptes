@@ -111,7 +111,7 @@ public class AlteOberflaecheTest {
         assertTrue(s.contains("arr[i].nameEu || arr[i].name"));
         assertFalse("keine eigene Namensliste", s.contains("'BYD Seal'") || s.contains("'BYD Dolphin Surf'"));
         assertTrue(s.contains("tr('shell.no_model'"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject i = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json"));
             assertFalse(l, i.getJSONObject("shell").optString("no_model").isEmpty());
         }

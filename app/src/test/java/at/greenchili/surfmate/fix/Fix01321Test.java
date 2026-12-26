@@ -155,7 +155,7 @@ public class Fix01321Test {
 
     @Test
     public void campingTextUndWahlInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject c = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("camping");
             for (String k : new String[] {"weg_titel", "weg_probelauf", "weg_auto_an", "weg_cloud", "weg_cloud_frage"}) {
                 assertTrue(l + " " + k, !c.optString(k).isEmpty());

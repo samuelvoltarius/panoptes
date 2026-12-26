@@ -192,7 +192,7 @@ public class LadekurveTest {
         assertTrue(feld.contains("kurve.bestaetigung = \"planer.ladekurveEinwilligung\""));
         String dienst = lies("app/src/main/java/at/greenchili/surfmate/ladekurve/LadekurveDienst.java");
         assertFalse("anonym: kein Planer-Schlüssel", dienst.contains("X-Member-Token") || dienst.contains("PlanerSchluessel"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject d = new JSONObject(lies("app/src/main/assets/server-i18n/" + l + ".json"));
             assertFalse(l, d.getJSONObject("settings").getJSONObject("ladekurve").getJSONObject("teilen").optString("title").isEmpty());
             assertFalse(l, d.getJSONObject("planer").getJSONObject("ladekurveEinwilligung").optString("text").isEmpty());

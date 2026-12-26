@@ -1309,153 +1309,14 @@ open class RoadSenseMapActivity : AppCompatActivity() {
     /**
      * Resolve a Material-3 color ROLE (e.g. "surface", "outline_variant",
      * "secondary_container") to the themed `md_sys_color_<role>_(light|dark)` value
-     * for the CURRENT basemap theme. Single source of truth for both the basemap
-     * recolor and the overlay colors, so the whole map (basemap + route + puck) flips
-     * day/night coherently off [isNightTheme]. Falls back to a neutral grey if a role
+     * for the CURRENT basemap theme. Single source of truth for the overlay
+     * colors (route, pins, puck), so they flip day/night off [isNightTheme]. Falls back to a neutral grey if a role
      * name is mistyped (defensive — a missing R.color would otherwise crash the walk).
      */
     private fun m3(role: String): Int {
         val name = "md_sys_color_${role}_" + if (isNightTheme()) "dark" else "light"
         val id = resources.getIdentifier(name, "color", packageName)
         return if (id != 0) ContextCompat.getColor(this, id) else 0xFF808080.toInt()
-    }
-
-    /** Hex string form of [m3], for paint properties set via a color string. */
-    private fun m3Hex(role: String): String = colorToHex(m3(role))
-
-    /** "#AARRGGBB" for a packed ARGB int (MapLibre accepts rgba()/hex strings). */
-    private fun colorToHex(color: Int): String = String.format("#%08X", color)
-
-    /**
-     * Recolor the bundled basemap to the SurfMate Material-3 palette at runtime, so
-     * the map matches the app shell (day + night) instead of rendering the stock
-     * OpenFreeMap colors. This walks the loaded style's layers ONCE (mirroring
-     * [localizeMapLabels]) and rewrites each layer's flat paint color onto an M3 role.
-     *
-     * <p>Cost: a single layer pass at style-load / theme-switch — NOT per frame. The
-     * GPU renders a recolored flat fill identically to the original, so there is zero
-     * added render cost (no new layers, no blur, no extrusion).
-     *
-     * <p>Safety: wrapped in try/catch like [localizeMapLabels] so basemap schema
-     * variance can never break the map — a failed recolor just leaves the stock colors.
-     * Roles are chosen to stay clear of the OVERLAY colors (route/puck = primary,
-     * hazard pins = fixed saturated hues) so those stay legible on the recolored map.
-     *
-     * <p>Expression-valued paints (zoom-interpolated road/landuse colors, the
-     * natural_earth relief raster-opacity) are intentionally LEFT ALONE — overwriting
-     * them with a flat color would drop their zoom ramp. We only rewrite layers whose
-     * id matches a bucket below, and {@link #setLayerColor} additionally skips a
-     * property that currently holds an Expression.
-     *
-     * <p>The set of paint properties recolored here was derived by inspecting OUR OWN
-     * former bundled OpenFreeMap style assets: they carry
-     * background-color, fill-color, fill-outline-color, line-color, fill-extrusion-color,
-     * text-color and text-halo-color — the standard MapLibre GL spec-v8 color paints.
-     * The text-halo is recolored to the surface (background) tone so labels keep the
-     * same "outlined in the background colour" legibility they have in the stock style.
-     */
-    private fun recolorBasemapForTheme(style: Style) {
-        try {
-            // Resolve every role once for this pass (cheap; avoids re-resolving per layer).
-            val land = m3("surface")
-            val water = m3("secondary_container")
-            val parks = m3("surface_container_high")
-            val roadFill = m3(if (isNightTheme()) "surface_container_high" else "surface_container_lowest")
-            val roadCasing = m3("outline_variant")
-            val building = m3("surface_container")
-            val outlineSoft = m3("outline_variant")
-            val boundary = m3("outline")
-            val label = m3("on_surface_variant")
-            val labelHalo = m3("surface")
-            val poiAccent = m3("tertiary")
-
-            for (layer in style.layers) {
-                val id = layer.id
-                // NEVER recolor our own overlay layers — they're added to the style
-                // before this pass and own their (theme-aware) colors. All of ours are
-                // "roadsense-…"; skipping the prefix also protects the 3D extrusion
-                // (roadsense-building-3d) so it keeps MAP_3D_COLOR_*.
-                if (id.startsWith("roadsense-")) continue
-                when {
-                    // Background / land.
-                    id == "background" -> setLayerColor(layer, land)
-
-                    // Water bodies + waterways (fill + line).
-                    id == "water" || id.startsWith("water") -> setLayerColor(layer, water)
-                    id.startsWith("waterway") -> setLayerColor(layer, water)
-
-                    // Parks / landcover / landuse fills.
-                    id == "park" -> setLayerColor(layer, parks)
-                    id == "park_outline" -> setLayerColor(layer, outlineSoft)
-                    id.startsWith("landcover") || id.startsWith("landuse") ||
-                        id.startsWith("aeroway_fill") -> setLayerColor(layer, parks)
-
-                    // Road casings (drawn under the fills) — soft outline tone.
-                    id.contains("_casing") -> setLayerColor(layer, roadCasing)
-
-                    // Road fills (incl. tunnels/bridges/links) — brighter than land.
-                    id.startsWith("road_") || id.startsWith("tunnel_") ||
-                        id.startsWith("bridge_") || id.startsWith("aeroway_runway") ||
-                        id.startsWith("aeroway_taxiway") -> setLayerColor(layer, roadFill)
-
-                    // Buildings (2D fill only; 3D extrusion keeps MAP_3D_COLOR_*).
-                    id == "building" -> setLayerColor(layer, building)
-
-                    // Administrative boundaries.
-                    id.startsWith("boundary") -> setLayerColor(layer, boundary)
-
-                    // Labels: transit/airport get a subtle tertiary accent; the rest the
-                    // neutral on-surface-variant. Halo is the base land tone for contrast.
-                    layer is SymbolLayer -> {
-                        val text = if (id == "poi_transit" || id == "airport") poiAccent else label
-                        layer.setProperties(
-                            PropertyFactory.textColor(colorToHex(text)),
-                            PropertyFactory.textHaloColor(colorToHex(labelHalo))
-                        )
-                    }
-                }
-            }
-        } catch (_: Throwable) {
-            // Schema variance across basemaps — never break the map over a recolor.
-        }
-    }
-
-    /**
-     * Set the appropriate COLOR paint property for [layer] by its type, but ONLY when
-     * that property currently holds a flat color (skips Expression-valued paints so
-     * their zoom ramp survives). Fills also get their outline recolored to match.
-     */
-    private fun setLayerColor(layer: org.maplibre.android.style.layers.Layer, color: Int) {
-        val hex = colorToHex(color)
-        when (layer) {
-            is org.maplibre.android.style.layers.BackgroundLayer ->
-                layer.setProperties(PropertyFactory.backgroundColor(hex))
-            is org.maplibre.android.style.layers.FillLayer -> {
-                if (!layer.fillColor.isExpression) {
-                    layer.setProperties(PropertyFactory.fillColor(hex))
-                }
-                // Fill outline only when it's a flat color present (building's is an
-                // Expression; many fills have no outline at all).
-                if (!layer.fillOutlineColor.isExpression && layer.fillOutlineColor.value != null) {
-                    layer.setProperties(PropertyFactory.fillOutlineColor(hex))
-                }
-            }
-            is LineLayer -> {
-                if (!layer.lineColor.isExpression) {
-                    layer.setProperties(PropertyFactory.lineColor(hex))
-                }
-            }
-            is org.maplibre.android.style.layers.FillExtrusionLayer -> {
-                if (!layer.fillExtrusionColor.isExpression) {
-                    layer.setProperties(PropertyFactory.fillExtrusionColor(hex))
-                }
-            }
-            is CircleLayer -> {
-                if (!layer.circleColor.isExpression) {
-                    layer.setProperties(PropertyFactory.circleColor(hex))
-                }
-            }
-        }
     }
 
     private fun onStyleLoaded(style: Style) {
@@ -1720,12 +1581,11 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         //     local/default name. So "München"/"慕尼黑" etc. render to match the app.
         localizeMapLabels(style)
 
-        // 5f) Recolor the basemap to the SurfMate M3 palette (day/night) so the map
-        //     matches the app shell instead of the stock OpenFreeMap colors. One layer
-        //     pass, no per-frame cost; re-runs here on every theme switch (setStyle →
-        //     onStyleLoaded). Done AFTER localizeMapLabels (same kind of one-time walk)
-        //     and BEFORE the overlay layers below so it never touches our route/puck.
-        recolorBasemapForTheme(style)
+        // 5f) Kein Umfärben der Grundkarte (0.1.43.55). Der frühere Durchgang war für die alte OpenFreeMap-Karte
+        //     gebaut und übergab Farben als #AARRGGBB, die MapLibre ablehnt; er hat nie gewirkt. Auf der eigenen,
+        //     immer dunklen Community-Karte träfe er nur Wasser, Wald, Wohngebiet und Schriften: Hell gäbe das weiße
+        //     Flecken auf dunklem Land, dunkel gingen die Farben von Ladesäulen und Blitzern verloren.
+        //     Messwerte: KartenFarbenTest.
 
         // 5g) Luftbild (0.1.43.53): gemerkter Stand, nur Community-Karte, nie auf dem Tacho.
         luftbildNachStil(style)
@@ -6055,6 +5915,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // 0.1.43.55 Werkstattmodus: nur diese Karte, nicht ihr Spiegel im Tacho (eigene Unterklasse)
+        if (javaClass == RoadSenseMapActivity::class.java) at.greenchili.surfmate.ui.util.WerkstattSperre.schliesseWennGesperrt(this)
         if (!::mapView.isInitialized) return
         mapView.onResume()
         // 0.1.38.14 (P3): Kartenquelle im Hintergrund nachlesen (Wechsel sperrt den Prefetch kurz).

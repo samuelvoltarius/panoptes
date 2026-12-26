@@ -229,7 +229,7 @@ public class GewohnheitenKarteTest {
         String index = lies("app/src/main/assets/web/local/index.html");
         assertTrue(index.contains("shared/gewohnheit-karte.js") && index.contains("PanoptesGewohnheit.init()"));
         JSONObject de = new JSONObject(lies("app/src/main/assets/web/i18n/de.json")).getJSONObject("gewohnheit");
-        for (String l : new String[] {"en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject x = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("gewohnheit");
             for (java.util.Iterator<String> it = de.keys(); it.hasNext(); ) {
                 String k = it.next();

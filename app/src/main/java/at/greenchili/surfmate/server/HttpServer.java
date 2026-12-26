@@ -635,6 +635,11 @@ public class HttpServer {
                     client.close();
                     return;
                 }
+                if (WerkstattGuard.sperrt("GET", wsPathOnly, client.getRemoteSocketAddress(), client.getLocalAddress(),
+                        hasTunnelHeaders, false, out)) {
+                    client.close();
+                    return;
+                }
                 if (wsPathOnly.equals(RemoteDevViewWebSocketStream.PATH)) {
                     String devViewSession = RemoteDevViewWebSocketStream
                         .sessionFromProtocols(websocketProtocolHeader);
@@ -801,6 +806,13 @@ public class HttpServer {
                     client.close();
                     return;
                 }
+            }
+            // 0.1.43.55 Werkstattmodus: private Angaben am Autobildschirm nur mit PIN; aus der Ferne nie betroffen
+            if (WerkstattGuard.sperrt(method, pathOnly, client.getRemoteSocketAddress(), client.getLocalAddress(),
+                    hasTunnelHeaders, AuthMiddleware.isExternRequest(), out)) {
+                BefehlsLog.grund("werkstatt");
+                client.close();
+                return;
             }
             // 07.12.2026 Fern-Vollzugriff: wie Zugangscode, außer Geräteschlüssel/Sicherung, Bestätigungsweg Telegram,
             // weitere Anmeldungen erlauben und Roh-Schreiben heikler Abschnitte (FernVollGuard)
@@ -1680,6 +1692,7 @@ public class HttpServer {
         }
         // 0.1.43.51 Behaltene Aufnahmen auf den eigenen Speicher kopieren (ab Werk aus; nur Display oder Login)
         if (path.equals(WebdavApiHandler.PFAD) && WebdavApiHandler.handle(method, body, out)) return true;
+        if (path.startsWith("/api/werkstatt") && WerkstattApiHandler.handle(method, path, body, out)) return true;
         if (path.startsWith("/api/einrichtung") && EinrichtungApiHandler.handle(method, path, body, out)) return true;
         // 0.1.30 Kern Tacho: Fähigkeitstest (nur lesend) + Navi-App am Tacho (Schalter, Standard aus)
         if (path.startsWith("/api/tacho/") && TachoApiHandler.handle(method, path, body, out)) return true;
@@ -1953,7 +1966,7 @@ public class HttpServer {
             at.greenchili.surfmate.surveillance.SafeLocationManager.getInstance();
         status.put("safeZoneSuppressed", CameraDaemon.isSafeZoneSuppressed());
         status.put("inSafeZone", safeMgr.isInSafeZone());
-        if (safeMgr.getCurrentZoneName() != null) {
+        if (safeMgr.getCurrentZoneName() != null && !WerkstattGuard.versteckt()) {
             status.put("safeZoneName", safeMgr.getCurrentZoneName());
         }
         

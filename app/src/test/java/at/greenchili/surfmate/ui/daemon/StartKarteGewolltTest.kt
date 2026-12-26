@@ -86,7 +86,8 @@ class StartKarteGewolltTest {
         assertTrue(lies("src/main/assets/web/shared/system-overview.js").contains("shell.seiteAus ? shell.seiteAus(p) : p.hidden"))
         // Alltagssprache (REGEL DAU, MenueEineQuelleTest: kein „Fernansicht“ im Menü): was man sieht
         val erwartet = mapOf("de" to "Nur Panoptes ansehen", "en" to "View Panoptes only", "fr" to "Voir seulement Panoptes",
-            "it" to "Vedi solo Panoptes", "nl" to "Alleen Panoptes bekijken")
+            "it" to "Vedi solo Panoptes", "nl" to "Alleen Panoptes bekijken",
+            "es" to "Ver solo Panoptes", "pt" to "Ver apenas o Panoptes")
         for ((l, v) in erwartet) {
             val j = org.json.JSONObject(lies("src/main/assets/web/i18n/$l.json"))
             assertEquals(l, v, j.getJSONObject("shell").getString("page_bildschirm"))

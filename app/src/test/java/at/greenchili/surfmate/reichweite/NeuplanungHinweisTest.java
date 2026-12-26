@@ -70,7 +70,7 @@ public class NeuplanungHinweisTest {
                 && navi.contains("var via = PE.viaBody(this.via);") && navi.contains("if (via.length) body.via = via;"));
         String dienst = lies("app/src/main/java/at/greenchili/surfmate/reichweite/RangeWatchDienst.java");
         assertTrue(dienst.contains("bandZeigen(now, planner, l, Neuplanung.fuersBand(vs));"));
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject n = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("navi");
             for (String k : new String[] {"uw_neu", "uw_neu_btn", "uw_neu_weg"}) assertFalse(l + " " + k, n.optString(k).isEmpty());
         }

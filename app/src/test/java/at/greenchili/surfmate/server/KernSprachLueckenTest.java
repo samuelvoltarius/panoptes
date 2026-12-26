@@ -21,7 +21,7 @@ import java.util.List;
  */
 public class KernSprachLueckenTest {
 
-    static final List<String> SPRACHEN = Arrays.asList("de", "en", "fr", "it", "nl");
+    static final List<String> SPRACHEN = Arrays.asList("de", "en", "fr", "it", "nl", "es", "pt");
 
     static JSONObject katalog(String sprache) throws Exception {
         return new JSONObject(Quelltext.lies(Paths.get("src/main/assets/server-i18n/" + sprache + ".json")));

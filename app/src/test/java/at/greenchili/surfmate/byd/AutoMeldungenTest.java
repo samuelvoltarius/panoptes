@@ -64,7 +64,7 @@ public class AutoMeldungenTest {
 
     @Test
     public void textInFuenfSprachen() throws Exception {
-        for (String l : new String[] {"de", "en", "fr", "it", "nl"}) {
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt"}) {
             JSONObject g = new JSONObject(new String(Files.readAllBytes(new File(basis(), "assets/web/i18n/" + l + ".json").toPath()),
                     StandardCharsets.UTF_8)).getJSONObject("auto_meldungen");
             for (String s : new String[] {"titel", "keine", "eine", "anzahl", "hinweis", "typ_unbekannt"}) assertTrue(l + s, g.has(s));

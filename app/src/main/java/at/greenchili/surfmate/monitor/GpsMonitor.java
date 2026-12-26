@@ -197,6 +197,12 @@ public class GpsMonitor {
         } catch (Exception e) {
             // Don't let geofence errors break GPS flow
         }
+        // 0.1.43.55 Abschleppalarm: nur mitlesen, was im Stand ohnehin ankommt
+        try {
+            at.greenchili.surfmate.surveillance.Warnungen.standort(fixElapsedMs, lat, lng, accuracy);
+        } catch (Throwable t) {
+            CameraDaemon.log(TAG + ": Abschleppalarm: " + t.getClass().getSimpleName());
+        }
 
         // Log periodically — once every LOG_INTERVAL_MS at most.
         // The previous `currentTimeMillis() % 10000 < 2000` trick fired

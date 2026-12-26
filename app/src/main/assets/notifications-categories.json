@@ -112,6 +112,15 @@
       "note": "Someone entered a wrong PIN several times at the locked display."
     },
     {
+      "id": "display.werkstatt",
+      "label": "Workshop mode",
+      "group": "Display",
+      "defaultEnabled": true,
+      "severity": "info",
+      "defaultClickUrl": "/local/display.html#werkstatt",
+      "note": "Start, end with a summary, and wrong PIN."
+    },
+    {
       "id": "apps.apk",
       "label": "Install apps",
       "group": "Display",
@@ -203,6 +212,16 @@
       "defaultClickUrl": "/local/waechter.html",
       "bypassQuietHours": true,
       "note": "The car is driving and none of the chosen phones is connected. Main switch on the guard page, off by default."
+    },
+    {
+      "id": "vehicle.security.towed",
+      "label": "Car is being towed",
+      "group": "Security",
+      "defaultEnabled": true,
+      "severity": "warn",
+      "defaultClickUrl": "/local/waechter.html",
+      "bypassQuietHours": true,
+      "note": "The parked car is lifted or moved although it is switched off. Main switch on the guard page, off by default."
     },
     {
       "id": "vehicle.charging.started",
@@ -538,7 +557,8 @@
       "push": [
         "vehicle.security.unlocked",
         "vehicle.security.left_open",
-        "vehicle.security.foreign_drive"
+        "vehicle.security.foreign_drive",
+        "vehicle.security.towed"
       ],
       "telegram": [
         "sicherheitAlerts"
