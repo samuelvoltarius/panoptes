@@ -3363,6 +3363,8 @@
   },
   "websitzung": {
     "nie_web": "Dit kan alleen op het autoscherm of met inloggen, niet in de webinterface van de app.",
+    "regel_nie": "Dit start iets dat vanaf de telefoon geblokkeerd is (bijvoorbeeld ramen, kofferbak, claxon, buitenverlichting of shell). Opslaan en inschakelen kan alleen op het autoscherm of met inloggen. Je hoofdtelefoon mag dit als volledige bediening vanaf telefoon en pc in de auto aan staat (pagina „Systeem”).",
+    "nur_im_stand": "Vanaf de telefoon kan dit alleen als de auto stilstaat.",
     "passkey_noetig": "De webinterface opent de kofferbak alleen met het recht „Ontgrendelen” en een verse bevestiging met vingerafdruk of Face ID.",
     "rueckfrage": "Dit is buiten de auto te zien of te horen. Nu uitvoeren?",
     "recht_fehlt": "Deze telefoon mist het recht „{0}”. Zet het aan in de auto onder Gekoppelde apparaten.",
@@ -3373,7 +3375,10 @@
       "signal": "Claxon & licht",
       "laden": "Laden in de auto",
       "tacho": "Dashboard",
-      "route": "Route"
+      "route": "Route",
+      "einstellungen": "Instellingen",
+      "wallbox": "Wallbox",
+      "besitzer": "Eigenaar"
     }
   },
   "byd_cloud": {

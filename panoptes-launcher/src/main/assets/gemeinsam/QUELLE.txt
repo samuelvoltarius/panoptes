@@ -1,7 +1,7 @@
-Quelle: Repo panoptes-gemeinsam, Commit c59e53c (auf f7bd61d: Glossar Wächter scharf/aus entschieden, „vom Besitzer bestätigt“, Beispiele doorOpen/windowOpen, HA f1, LF fest; Stand 08.12.2026).
+Quelle: Repo panoptes-gemeinsam, Commit c59e53c (auf f7bd61d: Glossar Wächter scharf/aus entschieden, „vom Besitzer bestätigt“, Beispiele doorOpen/windowOpen, HA f1, LF fest; Stand 08.12.2026); fahrzeuge.json aus Commit 78ff87c (13 neue Modelle, Stand 26.12.2026).
 Nur kopiert, nie hier ändern: Änderungen zuerst im Quell-Repo, dann neu kopieren und diese Liste nachziehen.
 Zeilenenden LF wie im Commit (.gitattributes: -text). Prüfung: GemeinsamQuelleTest.
 
-sha256 863d6dc1a8a4227aa896c3decdcdffa20b89ce2618dfaf4708c63ff772e5ce7a  fahrzeuge.json
+sha256 8b6a115a2f7b393092bfb315079b736c56666eebfe32f2c3132cb6fa542e1fd0  fahrzeuge.json
 sha256 1512ac6ddd6c0013b2a9ce2f674d1ee870d53a9a3197f9ad7697acc1992bd0db  glossar.json
 sha256 497512438852f293db9f79fc0f0fbed371a792433919e354ce66bb9adae281cd  farben.json

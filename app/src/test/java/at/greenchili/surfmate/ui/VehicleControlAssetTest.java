@@ -483,7 +483,7 @@ public class VehicleControlAssetTest {
         // meldet der Server per Kopfzeile, die Seite zeigt dann die kleine Karte „Noch kein Fahrzeugbild“ mit Modellwahl.
         assertFalse(script.contains("apply('', '');"));
         assertTrue(script.contains("resp.headers.get('X-Panoptes-Platzhalter') === '1'"));
-        assertTrue(script.contains("VC.zeigeOhneBild(platzhalter);"));
+        assertTrue(script.contains("VC.zeigeOhneBild(platzhalter, id);"));
         assertTrue(html.contains("id=\"vcLiteLeer\"") && html.contains("id=\"vcLiteModellKnopf\""));
         assertTrue(css.contains(".vc-lite-hero.ohne-bild img { display: none !important; }"));
         assertTrue(api.contains("if (drawableId == at.greenchili.surfmate.R.drawable.vehicle_fallback) {"));
@@ -658,7 +658,7 @@ public class VehicleControlAssetTest {
                 + count(html, "data-state=\"4\" disabled")
                 + count(html, "data-state=\"5\" disabled"));
         // Rundgang 08.12.2026: Karte „Noch kein Fahrzeugbild“ (U-7)
-        assertTrue(html.contains("vehicle-control.js?v=vclite46"));
+        assertTrue(html.contains("vehicle-control.js?v=vclite47"));
         assertTrue(script.contains("fetch('/api/vehicle/ac-charge-current-limit')"));
         assertTrue(script.contains("self.apiPost('/api/vehicle/ac-charge-current-limit'"));
         assertTrue(script.contains("startAcChargeCurrentSync: function()"));

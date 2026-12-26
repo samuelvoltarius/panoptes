@@ -99,6 +99,12 @@ public final class WebHandyGuard {
      */
     public static java.util.List<String> gesperrteFelder(java.util.List<at.greenchili.surfmate.einstellungen.Feld> felder,
                                                          org.json.JSONObject req) {
+        return gesperrteFelder(felder, req, false);
+    }
+
+    /** Wie oben; das Haupt-Handy schaltet zusätzlich {@link #HAUPT_ABSCHNITTE}. */
+    public static java.util.List<String> gesperrteFelder(java.util.List<at.greenchili.surfmate.einstellungen.Feld> felder,
+                                                         org.json.JSONObject req, boolean haupt) {
         java.util.List<String> r = new java.util.ArrayList<>();
         org.json.JSONObject werte = req == null ? null : req.optJSONObject("werte");
         if (werte == null) return r;
@@ -109,7 +115,7 @@ public final class WebHandyGuard {
             boolean geheim = f != null && f.typ == at.greenchili.surfmate.einstellungen.Feld.Typ.GEHEIM;
             String abschnitt = key.contains(".") ? key.substring(0, key.indexOf('.')) : key;
             boolean sicher = false;
-            for (String g : GEHEIME_ABSCHNITTE) if (g.equals(abschnitt)) sicher = true;
+            for (String g : GEHEIME_ABSCHNITTE) if (g.equals(abschnitt)) sicher = !(haupt && HAUPT_ABSCHNITTE.contains(g));
             if (geheim || sicher) {
                 werte.remove(key);
                 r.add(key);
@@ -277,6 +283,34 @@ public final class WebHandyGuard {
         if (p.length() > 1 && p.endsWith("/")) p = p.substring(0, p.length() - 1);
         if (p.contains("..") || p.contains("//")) return true;
         return !PC_WEB_SCHREIBEN.contains(p);
+    }
+
+    /** Abschnitte, die das Haupt-Handy trotz {@link #GEHEIME_ABSCHNITTE} schreibt: Shell-Schalter, Hupe/Licht-Schalter. */
+    static final Set<String> HAUPT_ABSCHNITTE = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "automation", "fahrzeugAktionen")));
+
+    /**
+     * 0.1.43.56 Haupt-Handy ({@code Kopplungen.istHauptHandy}): Probelauf und Start von Regeln, Gruppen, Tasten und
+     * Schnellknöpfen sowie {@link #HAUPT_ABSCHNITTE}. Aufsperren, Zugangsdaten, Netz, Kopplungen und Sicherung bleiben zu.
+     */
+    public static boolean hauptErlaubt(String method, String pathOnly, String body, boolean haupt) {
+        if (!haupt || !"POST".equals(method) || pathOnly == null) return false;
+        String p = WebSitzungRechte.reinerPfad(pathOnly);
+        if (p.contains("..") || p.contains("//")) return false;
+        if ("/api/settings/unified".equals(p)) {
+            try {
+                return HAUPT_ABSCHNITTE.contains(new org.json.JSONObject(body).optString("section", ""));
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        return startetRegel(p);
+    }
+
+    /** Startet eine Regel, Gruppe, Taste oder einen Schnellknopf sofort. */
+    static boolean startetRegel(String p) {
+        return p.equals("/api/keymap/fire") || p.startsWith("/api/quick-controls/fire/") || p.startsWith("/api/automations/test/")
+                || (p.startsWith("/api/action-groups/") && p.endsWith("/run"));
     }
 
     static boolean aussenAusloeser(String p) {

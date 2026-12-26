@@ -903,9 +903,14 @@ public abstract class BydDataCollectorSammeln extends BydDataCollectorFastPoll {
         return chosen;
     }
 
+    /** Höchster glaubhafter Restinhalt: 120 kWh wie bisher, nur bei einem eingetragenen größeren Akku 150 (0.1.43.56). */
+    static double maxRestKwh(double nominalKwh) {
+        return nominalKwh > 120.0 ? 150.0 : 120.0;
+    }
+
     static boolean isPlausibleBevRemainKwh(double remainKwh, double socPercent,
                                             double nominalKwh) {
-        if (!Double.isFinite(remainKwh) || remainKwh <= 1.0 || remainKwh >= 120.0) {
+        if (!Double.isFinite(remainKwh) || remainKwh <= 1.0 || remainKwh >= maxRestKwh(nominalKwh)) {
             return false;
         }
         if (!Double.isFinite(socPercent) || socPercent <= 5.0) return true;

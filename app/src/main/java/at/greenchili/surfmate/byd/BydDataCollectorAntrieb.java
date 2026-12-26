@@ -246,7 +246,7 @@ public abstract class BydDataCollectorAntrieb extends BydDataCollectorSammeln {
                     Object rawPower = BydDeviceHelper.callGetter(statisticDevice, "getRemainingBatteryPower");
                     if (rawPower instanceof Number) {
                         int rawVal = ((Number) rawPower).intValue();
-                        if (rawVal > 10 && rawVal < 1200) {  // 1-120 kWh in 0.1 units
+                        if (rawVal > 10 && rawVal < maxRestKwh(bevNominalKwh) * 10) {  // 1-120 kWh in 0.1 units, größerer Akku bis 150
                             double kwhRaw = rawVal / 10.0;
                             // Frame-resolve on PHEV (raw may be half OR already gross).
                             // BEV unchanged. NaN = ambiguous → skipped by the impliedCap

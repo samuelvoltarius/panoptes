@@ -66,15 +66,15 @@ public class FahrzeugFotoPanoptesTest {
         assertTrue(f.contains("' · bearbeitet'") && f.contains("fahrzeug_foto.bitte") && f.contains("rel = 'noopener'"));
         // Seitenleiste/Launcher-Seite (ev-card-3d.js): Foto statt GLB; Fahrzeugseite (vehicle-control.js): Foto statt Laden
         String ev = lies("app/src/main/assets/web/shared/ev-card-3d.js");
-        assertTrue(ev.contains("if (modelEntry && modelEntry.photo && modelEntry.top !== true) {"));
+        assertTrue(ev.contains("if (modelEntry && modelEntry.top !== true") && ev.contains("(modelEntry.photo || (modelEntry.verfuegbar === false && modelEntry.waehlbar === true))"));
         assertTrue(ev.indexOf("F.zeige(self.canvas.parentNode, e, manifest)") > 0);
         String vc = lies("app/src/main/assets/web/shared/vehicle-control.js");
         int foto = vc.indexOf("window.PanoptesFahrzeugFoto.eintrag(this.manifest, modelId)");
         assertTrue(foto > 0 && foto < vc.indexOf("this.ModelStore.ensureLoaded(modelId, this.manifest"));
-        assertTrue(lies("app/src/main/assets/web/local/vehicle-control.html").contains("chain.push('../shared/fahrzeug-foto.js?v=3');"));   // Rundgang 08.12.2026: Zähler 3 (Schrift 14 px)
-        assertTrue(lies("app/src/main/assets/web/local/launcher-fahrzeug.html").contains("../shared/fahrzeug-foto.js?v=3"));
+        assertTrue(lies("app/src/main/assets/web/local/vehicle-control.html").contains("chain.push('../shared/fahrzeug-foto.js?v=4');"));   // Rundgang 08.12.2026: Zähler 3 (Schrift 14 px)
+        assertTrue(lies("app/src/main/assets/web/local/launcher-fahrzeug.html").contains("../shared/fahrzeug-foto.js?v=4"));
         String sw = lies("app/src/main/assets/web/local/sw.js");
-        assertTrue(sw.contains("'surfmate-3d-v8'") && sw.contains("'/shared/fahrzeug-foto.js'"));
+        assertTrue(sw.contains("'surfmate-3d-v9'") && sw.contains("'/shared/fahrzeug-foto.js'"));
     }
 
     @Test

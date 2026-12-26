@@ -43,6 +43,21 @@ public final class AutoAngaben {
         m.put("m6", "M6");
         m.put("seagull", "Dolphin Surf");
         m.put("destroyer", "Destroyer 05");
+        m.put("atto2-dmi", "Atto 2 DM-i");
+        m.put("seal6-dmi", "Seal 6 DM-i");
+        m.put("dolphin-g-dmi", "Dolphin G DM-i");
+        m.put("sealion5-dmi", "Sealion 5 DM-i");
+        m.put("atto8-ev", "Atto 8 EV");
+        m.put("atto8-dmp", "Atto 8 DM-p");
+        m.put("song-pro-dmi", "Song Pro DM-i");
+        m.put("m9", "M9");
+        m.put("ti7", "Ti7");
+        m.put("denza-z9gt-ev", "Denza Z9GT EV");
+        m.put("denza-z9gt-dm", "Denza Z9GT DM");
+        m.put("denza-d9-dmi", "Denza D9 DM-i");
+        m.put("denza-b5", "Denza B5");
+        m.put("denza-b8", "Denza B8");
+        m.put("denza-bao3", "Denza Bao 3");
         NAMEN = Collections.unmodifiableMap(m);
     }
 

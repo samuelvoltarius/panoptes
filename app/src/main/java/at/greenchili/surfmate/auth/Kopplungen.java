@@ -871,7 +871,34 @@ public final class Kopplungen {
         JSONArray r = rechteVon(g);
         for (int i = 0; i < r.length(); i++) if (recht.equals(r.optString(i))) return true;
         // 0.1.38.8: der Besitzer hat alle Lese-/Einstellungsrechte, nie Fahrzeug-Aktionen
-        return ART_HANDY.equals(g.optString("art")) && enthaelt(r, RECHT_BESITZER) && BESITZER_BUENDEL.contains(recht);
+        if (ART_HANDY.equals(g.optString("art")) && enthaelt(r, RECHT_BESITZER) && BESITZER_BUENDEL.contains(recht)) return true;
+        return HAUPT_RECHTE.contains(recht) && istHauptHandy(id);
+    }
+
+    /**
+     * 0.1.43.56 (26.12.2026: „ich will, dass das Haupt-Handy das alles kann“): Rechte, die das Haupt-Handy ohne
+     * einzelnes Häkchen hat. Nicht dabei: {@code aufsperren} (braucht weiter den Geräteschlüssel mit Fingerabdruck oder
+     * Face ID) und die Rechte aus {@link #BESITZER_SELBST} (schaltet der Besitzer selbst ein).
+     */
+    static final java.util.List<String> HAUPT_RECHTE = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+            RECHT_KLIMA, RECHT_ZUSPERREN, RECHT_LADEN, RECHT_WALLBOX, RECHT_SIGNAL, RECHT_FENSTER));
+
+    /** Schalter „Vom Handy und PC aus komplett steuern“ (ab Werk aus, einschalten nur am Autobildschirm); Test ersetzt. */
+    static volatile java.util.function.BooleanSupplier hauptSchalter = () -> FernVollzugriff.get().schalter();
+
+    /**
+     * Haupt-Handy: am Auto als Besitzer festgelegtes Handy, solange der Schalter an ist. Ein beim Update nur automatisch
+     * gesetzter, noch nicht bestätigter Besitzer zählt nicht. Fehler = nein.
+     */
+    public synchronized boolean istHauptHandy(String id) {
+        JSONObject g = finde(id);
+        if (g == null || !ART_HANDY.equals(g.optString("art")) || g.optBoolean("besitzerAusMigration", false)
+                || !enthaelt(rechteVon(g), RECHT_BESITZER)) return false;
+        try {
+            return hauptSchalter.getAsBoolean();
+        } catch (Throwable e) {
+            return false;
+        }
     }
 
     /** 0.1.38.8 Überführung der Fahrzeug-Aktionen: trägt irgendeine Kopplung dieses Recht? */

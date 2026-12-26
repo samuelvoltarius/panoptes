@@ -330,6 +330,101 @@ public class WebSitzungRechteTest {
         assertTrue("Handy: ohne imKreis", o.contains("a.put(handy ? Orte.ohneKoordinaten(o, null, null)"));
     }
 
+    /** 0.1.43.56: Wächter schalten, seine Einstellungen und die Umwege dorthin nur mit „einstellungen“ oder als Besitzer. */
+    @Test
+    public void waechterNurMitEinstellungsrecht() throws Exception {
+        String ohne = handy(Kopplungen.RECHT_WEB, Kopplungen.RECHT_KAMERA, Kopplungen.RECHT_AUFSPERREN);
+        String mit = handy(Kopplungen.RECHT_WEB, Kopplungen.RECHT_EINSTELLUNGEN);
+        String besitzer = handy(Kopplungen.RECHT_WEB, Kopplungen.RECHT_BESITZER);
+        String[][] wege = {{"POST", "/api/surveillance/disable"}, {"GET", "/api/surveillance/disable"}, {"HEAD", "/api/surveillance/enable"},
+                {"POST", "/api/surveillance/abschlepp-pause"}, {"POST", "/api/surveillance/config"}, {"DELETE", "/api/surveillance/safe-locations?id=1"},
+                {"POST", "/api/surveillance/safe-locations/toggle"}, {"POST", "/api/surveillance/screen-deterrent/test"},
+                {"POST", "/api/surveillance/neu"}, {"POST", "/api/recording/mode"}, {"GET", "/api/stopall"}, {"GET", "/api/stop/1"},
+                {"POST", "/api/settings/unified"}, {"POST", "/api/automations/automation"}, {"POST", "/api/automations/disable/x"},
+                {"PUT", "/api/action-groups/x"}, {"POST", "/api/keymap/config"}, {"POST", "/api/quick-controls"}, {"POST", "/api/oem-dashcam/config"}};
+        for (String[] w : wege) {
+            JSONObject a = WebSitzungRechte.pruefe(w[0], w[1], "{}", ohne, k, 1L);
+            assertNotNull(w[0] + " " + w[1], a);
+            assertEquals(w[1], "recht_fehlt", a.getString("grund"));
+            assertEquals(w[1], "einstellungen", a.getString("recht"));
+            assertNull(w[1], WebSitzungRechte.pruefe(w[0], w[1], "{}", mit, k, 1L));
+            assertNull(w[1], WebSitzungRechte.pruefe(w[0], w[1], "{}", besitzer, k, 1L));
+            assertNotNull("ohne Kopplung", WebSitzungRechte.pruefe(w[0], w[1], "{}", null, k, 1L));
+        }
+        // Lesen bleibt frei, sonst zeigt die Seite nichts an
+        for (String p : new String[]{"/api/surveillance/status", "/api/surveillance/config", "/api/surveillance/abschlepp-pause",
+                "/api/settings/unified", "/api/automations/list", "/api/recording/mode", "/api/start/status"}) {
+            assertNull(p, WebSitzungRechte.pruefe("GET", p, "", ohne, k, 1L));
+        }
+        assertEquals("nie_web", WebSitzungRechte.pruefe("POST", "/api/surveillance/prepare-restart", "{}", besitzer, k, 1L).getString("grund"));
+        Set<String> zu = menge(WebSitzungRechte.stand(true, ohne, k).getJSONArray("gesperrt"));
+        assertTrue(zu.contains("/api/surveillance/enable") && zu.contains("/api/surveillance/abschlepp-pause"));
+        assertFalse(menge(WebSitzungRechte.stand(true, mit, k).getJSONArray("gesperrt")).contains("/api/surveillance/enable"));
+    }
+
+    /** Dieselbe Regel wie {@code /api/einstellungen}: Bestand vor 0.1.38.8 und angemeldete Browser behalten es, ein PC nie. */
+    @Test
+    public void waechterRechtFuerBestandBrowserUndPc() throws Exception {
+        String alt = handy(Kopplungen.RECHT_WEB);
+        for (int i = 0; i < gespeichert[0].length(); i++) {
+            JSONObject g = gespeichert[0].getJSONObject(i);
+            if (alt.equals(g.getString("id"))) g.put("einstellungenBestand", true);
+        }
+        auf();   // Liste neu laden wie nach einem Neustart
+        assertTrue(k.einstellungenSchreiben(alt));
+        assertNull(WebSitzungRechte.pruefe("POST", "/api/surveillance/disable", "{}", alt, k, 1L));
+        PcZugang.quelle = new PcZugang.Quelle() {
+            public boolean an() { return true; }
+            public int tagesMb() { return PcZugang.TAGES_MB; }
+        };
+        String pc = k.anlegenGebunden("PC", Kopplungen.ART_PC,
+                Arrays.asList(Kopplungen.RECHT_WEB, Kopplungen.RECHT_EINSTELLUNGEN), 1L, 0L);
+        assertTrue(k.einstellungenSchreiben(pc));
+        for (String p : new String[]{"/api/surveillance/disable", "/api/stopall"}) {
+            assertFalse("GET kommt an der PC-Liste vorbei", WebHandyGuard.pcBlocks("GET", p));
+            assertEquals("nie_web", WebSitzungRechte.pruefe("GET", p, "", pc, k, 1L).getString("grund"));
+        }
+        assertNull("Lesen bleibt", WebSitzungRechte.pruefe("GET", "/api/surveillance/status", "", pc, k, 1L));
+    }
+
+    /** 0.1.43.56 Handy-App 0.6.5: Werkstattmodus nur Besitzer, Alarm-Pause wie Einstellungen; Texte nennen das Recht. */
+    @Test
+    public void ruheKachelnDerHandyApp() throws Exception {
+        String ohne = handy(Kopplungen.RECHT_WEB, Kopplungen.RECHT_KAMERA);
+        String mit = handy(Kopplungen.RECHT_EINSTELLUNGEN);
+        String besitzer = handy(Kopplungen.RECHT_BESITZER);
+        String pause = "/api/surveillance/abschlepp-pause";
+        for (String m : new String[]{"GET", "POST"}) {
+            assertFalse(ExternGuard.blocks(m, pause, "handy"));
+            for (String art : new String[]{"cockpit", "homeassistant", "dienst", "pc", null}) {
+                if ("GET".equals(m) || !"pc".equals(art)) assertTrue(art, ExternGuard.blocks(m, pause, art));
+            }
+        }
+        assertTrue(ExternGuard.blocks("DELETE", pause, "handy"));
+        assertTrue("schalten bleibt zu", ExternGuard.blocks("POST", "/api/surveillance/disable", "handy"));
+        Object[][] f = {{pause, ohne, false}, {pause, mit, true}, {pause, besitzer, true}, {"/api/werkstatt", ohne, false},
+                {"/api/werkstatt/an", mit, false}, {"/api/werkstatt/aus", besitzer, true}, {"/api/werkstatt", besitzer, true}};
+        for (Object[] x : f) {
+            assertEquals(x[0] + " " + x[2], x[2], ExternGuard.rechtReicht(ExternGuard.noetigesRecht((String) x[0]),
+                    r -> WebSitzungRechte.hat(k, (String) x[1], r)));
+        }
+        assertTrue(WerkstattApiHandler.darf(k, besitzer));
+        assertFalse(WerkstattApiHandler.darf(k, mit));
+        assertFalse(WerkstattApiHandler.darf(k, null));
+        for (String r : new String[]{"einstellungen", "besitzer"}) {
+            JSONObject a = ExternGuard.rechtFehltAntwort(r);
+            assertEquals("nicht_erlaubt", a.getString("grund"));
+            assertEquals(r, a.getString("recht"));
+            assertFalse("nicht der Kamera-Satz", a.getString("text").contains("Kamera"));
+        }
+        // Alarm aus: keine Kachel am Handy; am Auto und in der Weboberfläche bleibt die Antwort wie in 0.1.43.55
+        assertFalse(SurveillanceApiHandler.abschleppStand(true, false, 0).getBoolean("ok"));
+        assertTrue(SurveillanceApiHandler.abschleppStand(true, true, 0).getBoolean("ok"));
+        assertTrue("laufende Pause lässt sich beenden", SurveillanceApiHandler.abschleppStand(true, false, 5).getBoolean("ok"));
+        assertTrue(SurveillanceApiHandler.abschleppStand(false, false, 0).getBoolean("ok"));
+        assertTrue(quelle("server/HttpServer.java").contains("r -> WebSitzungRechte.hat("));
+    }
+
     static Set<String> menge(JSONArray a) {
         Set<String> s = new LinkedHashSet<>();
         for (int i = 0; i < a.length(); i++) s.add(a.optString(i));
@@ -376,5 +471,99 @@ public class WebSitzungRechteTest {
         String h = quelle("server/HandyApiHandler.java");
         assertTrue(h.contains("WebSitzungRechte.fuerHandyAktion(aktion)"));
         assertFalse("keine zweite Zuordnung", h.contains("recht = Kopplungen.RECHT_KLIMA;"));
+    }
+
+    // ------------------------------------------------------------------ 0.1.43.56 Haupt-Handy
+
+    /** Haupt-Handy ohne ein einziges Häkchen; Schalter am Auto an bzw. aus. */
+    private String haupt(boolean schalter, boolean steht) throws Exception {
+        hauptSchalterSetzen(() -> schalter);
+        WebSitzungRechte.imStand = () -> steht;
+        String id = k.anlegen("Haupt", Kopplungen.ART_HANDY, 1_000L, true);
+        assertTrue(k.istBesitzer(id));
+        return id;
+    }
+
+    private static void hauptSchalterSetzen(java.util.function.BooleanSupplier s) throws Exception {
+        java.lang.reflect.Field f = Kopplungen.class.getDeclaredField("hauptSchalter");
+        f.setAccessible(true);
+        f.set(null, s);
+    }
+
+    private JSONObject frag(String p, String body, String kid) {
+        return WebSitzungRechte.pruefe("POST", p, body, kid, k, 5_000L);
+    }
+
+    @Test
+    public void hauptHandyDarfAlles() throws Exception {
+        java.util.function.BooleanSupplier stand = WebSitzungRechte.imStand;
+        try {
+            String id = haupt(true, true);
+            for (String p : new String[]{"/api/vehicle/setting", "/api/vehicle/adas", "/api/vehicle/system",
+                    "/api/system/ivi-reboot", "/api/vehicle/lock", "/api/vehicle/climate", "/api/surveillance/disable"}) {
+                assertNull(p, frag(p, "{}", id));
+            }
+            // Öffnen und außen Sicht-/Hörbares: Rückfrage, dann frei; Schließen ohne
+            for (String p : new String[]{"/api/vehicle/trunk", "/api/vehicle/lights", "/api/vehicle/window"}) {
+                assertEquals(p, "aktion_bestaetigen", frag(p, "{}", id).getString("grund"));
+                assertNull(p, frag(p, "{\"bestaetigt\":true}", id));
+            }
+            assertNull(frag("/api/vehicle/window", "{\"area\":0,\"command\":2}", id));
+            assertNull(frag("/api/vehicle/window", "{\"area\":5,\"targetPercent\":0}", id));
+            assertNotNull(frag("/api/vehicle/window", "{\"action\":\"vent\"}", id));
+            // Regeln mit Fenster, Fahrmodus, Shell
+            assertNull(frag("/api/automations/automation",
+                    "{\"actions\":[{\"type\":\"shell\"},{\"type\":\"driveMode\"},{\"type\":\"window\"}]}", id));
+            assertNull(frag("/api/automations/test/a1", "{}", id));
+            for (String r : new String[]{"signal", "fenster", "klima", "laden", "wallbox", "zusperren"}) assertTrue(r, k.hatRecht(id, r));
+            // was nur die App am Auto meldet, bleibt zu; Aufsperren braucht weiter den Geräteschlüssel, Kamera das Häkchen
+            assertEquals("nie_web", frag("/api/automations/event", "{}", id).getString("grund"));
+            assertFalse(k.hatRecht(id, Kopplungen.RECHT_AUFSPERREN));
+            assertFalse(WebSitzungRechte.hat(k, id, Kopplungen.RECHT_KAMERA));
+            JSONObject st = WebSitzungRechte.stand(true, id, k);
+            assertTrue(st.getBoolean("haupt"));
+            assertFalse(st.getJSONArray("gesperrt").toString().contains("vehicle"));
+        } finally {
+            WebSitzungRechte.imStand = stand;
+            hauptSchalterSetzen(() -> false);
+        }
+    }
+
+    @Test
+    public void hauptHandyNurMitSchalterUndImStand() throws Exception {
+        java.util.function.BooleanSupplier stand = WebSitzungRechte.imStand;
+        try {
+            String id = haupt(false, true);
+            assertEquals("Schalter aus", "nie_web", frag("/api/vehicle/window", "{}", id).getString("grund"));
+            assertFalse(k.hatRecht(id, Kopplungen.RECHT_SIGNAL));
+            hauptSchalterSetzen(() -> true);
+            String fremd = handy(Kopplungen.RECHT_WEB, Kopplungen.RECHT_EINSTELLUNGEN);
+            assertEquals("anderes Handy", "nie_web", frag("/api/vehicle/window", "{}", fremd).getString("grund"));
+            assertEquals("nie_web", frag("/api/automations/automation", "{\"actions\":[{\"type\":\"shell\"}]}", fremd).getString("grund"));
+            WebSitzungRechte.imStand = () -> false;
+            for (String p : new String[]{"/api/vehicle/window", "/api/vehicle/trunk", "/api/vehicle/adas",
+                    "/api/vehicle/setting", "/api/automations/test/a1", "/api/keymap/fire", "/api/action-groups/g/run"}) {
+                assertEquals(p, "nicht_im_stand", frag(p, "{\"bestaetigt\":true}", id).getString("grund"));
+            }
+            assertNull("Klima auch während der Fahrt", frag("/api/vehicle/climate", "{}", id));
+        } finally {
+            WebSitzungRechte.imStand = stand;
+            hauptSchalterSetzen(() -> false);
+        }
+    }
+
+    @Test
+    public void hauptHandyWegeImGuard() {
+        String shell = "{\"section\":\"automation\",\"data\":{\"allowShell\":true}}";
+        assertTrue(WebHandyGuard.hauptErlaubt("POST", "/api/settings/unified", shell, true));
+        assertFalse(WebHandyGuard.hauptErlaubt("POST", "/api/settings/unified", shell, false));
+        for (String a : new String[]{"auth", "kopplungen", "telegram", "fernvoll", "tailscale", ""}) {
+            assertFalse(a, WebHandyGuard.hauptErlaubt("POST", "/api/settings/unified", "{\"section\":\"" + a + "\"}", true));
+        }
+        assertTrue(WebHandyGuard.hauptErlaubt("POST", "/api/automations/test/x", "{}", true));
+        for (String p : new String[]{"/api/vehicle/unlock", "/api/kopplungen", "/api/backup/export", "/api/fernvoll/schalter",
+                "/api/automations/test/../../backup/export"}) {
+            assertFalse(p, WebHandyGuard.hauptErlaubt("POST", p, "{}", true));
+        }
     }
 }

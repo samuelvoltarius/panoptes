@@ -3363,6 +3363,8 @@
   },
   "websitzung": {
     "nie_web": "Possible uniquement sur l’écran de la voiture ou avec connexion, pas dans l’interface web de l’appli.",
+    "regel_nie": "Cela déclenche une action bloquée depuis le téléphone (par exemple vitres, coffre, klaxon, feux extérieurs ou shell). L’enregistrer et l’activer n’est possible que sur l’écran de la voiture ou avec connexion. Votre téléphone principal peut le faire si le pilotage complet depuis le téléphone et le PC est activé dans la voiture (page « Système »).",
+    "nur_im_stand": "Depuis le téléphone, cela ne fonctionne que lorsque la voiture est à l'arrêt.",
     "passkey_noetig": "L’interface web n’ouvre le coffre qu’avec l’autorisation « Déverrouiller » et une confirmation récente par empreinte ou Face ID.",
     "rueckfrage": "Cela se voit ou s’entend à l’extérieur de la voiture. Déclencher maintenant ?",
     "recht_fehlt": "Ce téléphone n’a pas l’autorisation « {0} ». À activer dans la voiture sous Appareils associés.",
@@ -3373,7 +3375,10 @@
       "signal": "Klaxon et feux",
       "laden": "Recharge dans la voiture",
       "tacho": "Tableau de bord",
-      "route": "Itinéraire"
+      "route": "Itinéraire",
+      "einstellungen": "Réglages",
+      "wallbox": "Wallbox",
+      "besitzer": "Propriétaire"
     }
   },
   "byd_cloud": {

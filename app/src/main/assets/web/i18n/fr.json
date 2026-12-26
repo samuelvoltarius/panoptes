@@ -5370,7 +5370,7 @@
     "manual_vehicle_live": "En direct de la voiture",
     "manual_vehicle_saved": "Enregistré manuellement",
     "manual_vehicle_new": "Pas encore ajouté",
-    "manual_vehicle_invalid": "Saisissez un nom, 5–120 kWh et une charge de 0–100 %.",
+    "manual_vehicle_invalid": "Saisissez un nom, 5–150 kWh et une charge de 0–100 %.",
     "manual_vehicle_saved_toast": "Véhicule enregistré.",
     "group_privacy": "Application et données",
     "group_privacy_hint": "Autorisations, énergie et mises à jour",
@@ -8309,6 +8309,7 @@
     "nicht_unterstuetzt": "Il n’y a pas de liste pour ce fournisseur."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Nous n'avons pas encore d'image de cette voiture.",
     "bitte": "Tu as un modèle 3D de cette voiture à nous donner ? Nous t'en serions reconnaissants."
   },
   "webdav": {
@@ -8690,7 +8691,7 @@
     "abmelden": "Se déconnecter",
     "band": "Accès complet à distance",
     "nicht_verfuegbar": "Uniquement sur l'écran de la voiture.",
-    "erklaerung": "Vous pilotez ainsi entièrement votre voiture depuis votre téléphone ou votre PC : via l'application Panoptes ou avec une confirmation dans Telegram. Toujours impossible : la sauvegarde, la configuration de Telegram et tout ce qui ne fonctionne que sur l'écran de la voiture.",
+    "erklaerung": "Vous pilotez ainsi entièrement votre voiture depuis votre téléphone ou votre PC : via l'application Panoptes ou avec une confirmation dans Telegram. Toujours impossible : la sauvegarde, la configuration de Telegram et tout ce qui ne fonctionne que sur l'écran de la voiture. Votre téléphone principal peut alors aussi utiliser les vitres, le coffre, le klaxon, les feux, les modes de conduite et les commandes shell sans autre confirmation.",
     "schalter": "Piloter entièrement depuis le téléphone et le PC",
     "aus_frage": "Désactiver déconnecte tous les appareils, y compris celui-ci. Continuer ?",
     "nur_am_auto": "L'activation ne fonctionne que sur l'écran de la voiture.",
@@ -8712,7 +8713,7 @@
     "telegram_genug": "Plus de message Telegram aujourd'hui. Touchez « Ouvrir dans le navigateur » dans l'application Panoptes.",
     "nochmal": "Réessayer",
     "frage_titel": "Aussi depuis le téléphone et le PC ?",
-    "frage_text": "Voulez-vous aussi piloter entièrement votre voiture depuis votre téléphone et votre PC ? Cela passe alors par l'application Panoptes ou par une confirmation dans Telegram. Vous pouvez le désactiver à tout moment (page « Système »).",
+    "frage_text": "Voulez-vous aussi piloter entièrement votre voiture depuis votre téléphone et votre PC ? Cela passe alors par l'application Panoptes ou par une confirmation dans Telegram. Vous pouvez le désactiver à tout moment (page « Système »). Votre téléphone principal peut alors aussi utiliser les vitres, le coffre, le klaxon, les feux, les modes de conduite et les commandes shell sans autre confirmation.",
     "frage_spaeter": "Non, plus tard",
     "frage_ja": "Oui",
     "frage_fertig": "C'est fait. Touchez « Ouvrir dans le navigateur » dans l'application Panoptes – ou connectez-vous via Telegram dans le navigateur."

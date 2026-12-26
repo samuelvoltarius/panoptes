@@ -153,6 +153,7 @@
                         o2.body = JSON.stringify(b);
                         return echt.call(window, url, o2);
                     }
+                    if (r.status === 409 && d && d.text && d.grund === 'nicht_im_stand') hinweis(d.text);
                     if (r.status === 403 && d && d.text && (d.grund === 'recht_fehlt' || d.grund === 'nie_web' || d.grund === 'passkey_noetig')) hinweis(d.text);
                     return r;
                 }, function () { return r; });
@@ -178,6 +179,11 @@
                 for (var j = 0; j < zu.length; j++) {
                     if (oc.indexOf("'" + zu[j] + "'") >= 0 || oc.indexOf('"' + zu[j] + '"') >= 0) { b[i].setAttribute('data-recht-fehlt', '1'); n++; break; }
                 }
+            }
+            // Knöpfe ohne onclick-Befehl nennen ihren Pfad selbst (0.1.43.56)
+            var bp = w.querySelectorAll ? w.querySelectorAll('[data-braucht-pfad]') : [];
+            for (var q = 0; q < bp.length; q++) {
+                if (zu.indexOf(bp[q].getAttribute('data-braucht-pfad')) >= 0 && !bp[q].hasAttribute('data-recht-fehlt')) { bp[q].setAttribute('data-recht-fehlt', '1'); n++; }
             }
             Object.keys(REITER).forEach(function (id) {
                 var alle = REITER[id].every(function (p) { return zu.indexOf(pfad(p)) >= 0; });

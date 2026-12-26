@@ -457,7 +457,7 @@ public final class AutomationApiHandler {
 
         // Web-Feinschliff 07.12.2026 (Befund B6): „Shell-Befehle erlauben“ ist ein Sicherheitsschalter. Die
         // eingeschränkte Web-Sitzung (handyweb) und gekoppelte Geräte schalten ihn nie, nur das Display oder der volle Login.
-        if (allowShell != null && shellSchalterGesperrt(AuthMiddleware.isHandyWebRequest(), AuthMiddleware.isExternRequest())) {
+        if (allowShell != null && shellSchalterGesperrt(AuthMiddleware.isHandyWebRequest() && !AuthMiddleware.isHauptHandyWeb(), AuthMiddleware.isExternRequest())) {
             WebHandyGuard.sendeGesperrt(out, "/api/automations/settings");
             return true;
         }

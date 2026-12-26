@@ -64,6 +64,7 @@ public class GemeinsamFahrzeugeTest {
     public void kopieUnveraendertLautQuelle() throws Exception {
         String quelle = lies(gemeinsam("QUELLE.txt"));
         assertTrue(quelle.contains("d3dcfa8"));   // 0.1.43.44: meine-route mit saeule_id/plan_id
+        assertTrue(quelle.contains("78ff87c"));   // 0.1.43.56: 13 neue Modelle
         Matcher m = Pattern.compile("(?m)^sha256 ([0-9a-f]{64})  (\\S+)$").matcher(quelle);
         Set<String> dateien = new HashSet<>();
         while (m.find()) {

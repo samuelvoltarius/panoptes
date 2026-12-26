@@ -5370,7 +5370,7 @@
     "manual_vehicle_live": "Live vom Auto",
     "manual_vehicle_saved": "Manuell gespeichert",
     "manual_vehicle_new": "Noch nicht angelegt",
-    "manual_vehicle_invalid": "Bitte Namen, 5–120 kWh und einen Akkuwert von 0–100 % eingeben.",
+    "manual_vehicle_invalid": "Bitte Namen, 5–150 kWh und einen Akkuwert von 0–100 % eingeben.",
     "manual_vehicle_saved_toast": "Fahrzeug wurde gespeichert.",
     "group_privacy": "App & Daten",
     "group_privacy_hint": "Freigaben, Energie und Updates",
@@ -8309,6 +8309,7 @@
     "nicht_unterstuetzt": "Für diesen Anbieter gibt es keine Liste."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Von diesem Auto haben wir noch kein Bild.",
     "bitte": "Hast du ein 3D-Modell von diesem Auto, das du uns geben kannst? Wir wären dankbar."
   },
   "webdav": {
@@ -8690,7 +8691,7 @@
     "abmelden": "Abmelden",
     "band": "Voller Zugriff aus der Ferne",
     "nicht_verfuegbar": "Nur am Autobildschirm.",
-    "erklaerung": "Damit steuerst du dein Auto vom Handy oder PC aus komplett: über die Panoptes-App oder mit einer Bestätigung in Telegram. Auch dann nicht möglich: Sicherung, Telegram einrichten und alles, was nur am Autobildschirm geht.",
+    "erklaerung": "Damit steuerst du dein Auto vom Handy oder PC aus komplett: über die Panoptes-App oder mit einer Bestätigung in Telegram. Auch dann nicht möglich: Sicherung, Telegram einrichten und alles, was nur am Autobildschirm geht. Dein Haupt-Handy darf dann ohne weitere Bestätigung auch Fenster, Kofferraum, Hupe, Licht, Fahrmodi und Shell-Befehle.",
     "schalter": "Vom Handy und PC aus komplett steuern",
     "aus_frage": "Ausschalten meldet alle Geräte ab, auch dieses. Weiter?",
     "nur_am_auto": "Einschalten geht nur am Autobildschirm.",
@@ -8712,7 +8713,7 @@
     "telegram_genug": "Für heute keine weitere Telegram-Nachricht. Tippe in der Panoptes-App auf „Im Browser öffnen“.",
     "nochmal": "Noch einmal",
     "frage_titel": "Auch vom Handy und PC aus?",
-    "frage_text": "Willst du dein Auto auch vom Handy und PC aus komplett steuern? Das geht dann über die Panoptes-App oder mit einer Bestätigung in Telegram. Du kannst es jederzeit wieder ausschalten (Seite „System“).",
+    "frage_text": "Willst du dein Auto auch vom Handy und PC aus komplett steuern? Das geht dann über die Panoptes-App oder mit einer Bestätigung in Telegram. Du kannst es jederzeit wieder ausschalten (Seite „System“). Dein Haupt-Handy darf dann ohne weitere Bestätigung auch Fenster, Kofferraum, Hupe, Licht, Fahrmodi und Shell-Befehle.",
     "frage_spaeter": "Nein, später",
     "frage_ja": "Ja",
     "frage_fertig": "Erledigt. Tippe in der Panoptes-App auf „Im Browser öffnen“ – oder melde dich im Browser über Telegram an."

@@ -1537,6 +1537,9 @@ public class BydDataCollectorChargingPublicationTest {
 
     @Test
     public void bevRemainEnergyRejectsCapturedOscillatingFrames() {
+        // 0.1.43.56 Denza Z9GT EV (122,49 kWh): über 120 kWh nur mit eingetragenem großem Akku
+        assertTrue(BydDataCollector.isPlausibleBevRemainKwh(122.4, 100.0, 122.49));
+        assertFalse(BydDataCollector.isPlausibleBevRemainKwh(122.4, 100.0, 0.0));
         assertFalse(BydDataCollector.isPlausibleBevRemainKwh(
                 4.6, 24.0, 82.5));
         assertFalse(BydDataCollector.isPlausibleBevRemainKwh(

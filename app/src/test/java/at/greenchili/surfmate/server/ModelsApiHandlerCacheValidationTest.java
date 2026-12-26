@@ -66,19 +66,19 @@ public class ModelsApiHandlerCacheValidationTest {
     }
 
     @Test
-    public void manifestV19InvalidatesSealUFromV14AndContainsDmi() throws Exception {
+    public void manifestV20InvalidatesSealUFromV14AndContainsDmi() throws Exception {
         Path manifestPath = repositoryPath(
                 "app/src/main/assets/web/shared/models/manifest.json");
         JSONObject manifest = new JSONObject(new String(
                 Files.readAllBytes(manifestPath), StandardCharsets.UTF_8));
-        assertEquals(19, manifest.getInt("version"));
+        assertEquals(20, manifest.getInt("version"));
 
         JSONObject sealU = model(manifest, "seal-u");
         assertEquals(931668L, sealU.getLong("sizeBytes"));
         assertEquals("368b0f4d46b2dd3db5252f555005d0b70ae05890a0441b0f2e461dfb3a92b2b6",
                 sealU.getString("sha256"));
 
-        // Simulates the same-named v14 cache file. The v19 metadata must force
+        // Simulates the same-named v14 cache file. The v20 metadata must force
         // a new download before the server reports it as ready.
         Path oldCache = Files.createTempFile("seal-u-v14", ".glb");
         try {

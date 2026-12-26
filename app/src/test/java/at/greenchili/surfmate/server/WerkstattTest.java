@@ -306,7 +306,16 @@ public class WerkstattTest {
         int auto = s.indexOf("boolean isAutomationAllowed(");
         assertTrue(auto > 0);
         assertFalse("keine Automation", s.substring(auto, s.indexOf("\n    }", auto)).contains("werkstatt"));
-        assertTrue("Kopplung", ExternGuard.blocks("GET", "/api/werkstatt", "handy"));
+        // 0.1.43.56: das Handy (Recht prüft der nächste Schritt), sonst keine Kopplung; Bildschirm auf/zu nur am Auto
+        for (String[] w : new String[][]{{"GET", ""}, {"POST", "/an"}, {"POST", "/aus"}}) {
+            assertFalse(w[1], ExternGuard.blocks(w[0], "/api/werkstatt" + w[1], "handy"));
+            for (String art : new String[]{"cockpit", "homeassistant", "dienst", null}) {
+                assertTrue(art + w[1], ExternGuard.blocks(w[0], "/api/werkstatt" + w[1], art));
+            }
+        }
+        for (String p : new String[]{"/entsperren", "/sperren", "/neu", "/an/x"}) {
+            assertTrue(p, ExternGuard.blocks("POST", "/api/werkstatt" + p, "handy"));
+        }
         assertTrue("PC schreibt nicht", WebHandyGuard.pcBlocks("POST", "/api/werkstatt/aus"));
         assertTrue(lies(J + "surveillance/ShockMonitor.java").contains("Werkstatt.get().takt()"));
         assertTrue(lies(J + "surveillance/Warnungen.java").contains("Werkstatt.get().schluckt(kategorie)"));

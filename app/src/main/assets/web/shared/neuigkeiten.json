@@ -2690,6 +2690,40 @@
         "Opnamen: je kunt meerdere clips tot één video samenvoegen zolang de auto stilstaat. Je opnamen blijven ongewijzigd.",
         "Nieuwe talen: Spaans en Portugees, beide automatisch vertaald."
       ]
+    },
+    {
+      "version": "0.1.43.56",
+      "versionCode": 140,
+      "de": [
+        "Dein Haupt-Handy darf jetzt in der Weboberfläche alles steuern: auch Fenster, Kofferraum, Hupe, Licht, Fahrmodi und Shell-Befehle. Dafür muss am Auto auf der Seite „System“ „Vom Handy und PC aus komplett steuern“ an sein. Öffnen und Probeläufe gehen nur im Stand. Aufsperren braucht weiter Fingerabdruck oder Face ID.",
+        "Andere Handys: Wächter, Automationen, Tasten und Einstellungen gehen nur noch mit dem passenden Recht. Eine Automation vom Handy kann nichts mehr auslösen, was dieses Handy selbst nicht darf.",
+        "Neue Automodelle: BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 und Ti7, dazu Denza Z9GT, D9, B5, B8 und Bao 3. Auch Shark und Seal 6 kannst du jetzt auswählen. Für die neuen Modelle gibt es noch kein Bild.",
+        "Akkugrößen bis 150 kWh lassen sich eintragen."
+      ],
+      "en": [
+        "Your main phone can now control everything in the web interface: windows, boot, horn, lights, drive modes and shell commands too. For this, full control from phone and PC must be switched on in the car (page “System”). Opening and test runs only work while parked. Unlocking still needs fingerprint or Face ID.",
+        "Other phones: Guard, automations, buttons and settings now need the matching permission. An automation created on a phone can no longer trigger anything that phone may not do itself.",
+        "New car models: BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 and Ti7, plus Denza Z9GT, D9, B5, B8 and Bao 3. You can now also select Shark and Seal 6. There is no picture for the new models yet.",
+        "Battery sizes up to 150 kWh can be entered."
+      ],
+      "fr": [
+        "Votre téléphone principal peut maintenant tout commander dans l’interface web : aussi les vitres, le coffre, le klaxon, les feux, les modes de conduite et les commandes shell. Pour cela, le pilotage complet depuis le téléphone et le PC doit être activé dans la voiture (page « Système »). L’ouverture et les essais ne fonctionnent qu’à l’arrêt. Le déverrouillage demande toujours l’empreinte ou Face ID.",
+        "Autres téléphones : le gardien, les automatisations, les touches et les réglages demandent maintenant l’autorisation correspondante. Une automatisation créée sur un téléphone ne peut plus déclencher ce que ce téléphone n’a pas le droit de faire.",
+        "Nouveaux modèles : BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 et Ti7, ainsi que Denza Z9GT, D9, B5, B8 et Bao 3. Vous pouvez aussi choisir Shark et Seal 6. Il n’y a pas encore d’image pour les nouveaux modèles.",
+        "Vous pouvez saisir des batteries jusqu’à 150 kWh."
+      ],
+      "it": [
+        "Il tuo telefono principale ora può controllare tutto nell’interfaccia web: anche finestrini, bagagliaio, clacson, luci, modalità di guida e comandi shell. Per questo nell’auto deve essere attivo il controllo completo da telefono e PC (pagina «Sistema»). Apertura e prove funzionano solo ad auto ferma. Per sbloccare servono ancora impronta o Face ID.",
+        "Altri telefoni: guardiano, automazioni, tasti e impostazioni richiedono ora il permesso corrispondente. Un’automazione creata da un telefono non può più attivare ciò che quel telefono non può fare.",
+        "Nuovi modelli: BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 e Ti7, più Denza Z9GT, D9, B5, B8 e Bao 3. Ora puoi scegliere anche Shark e Seal 6. Per i nuovi modelli non c’è ancora un’immagine.",
+        "Si possono inserire batterie fino a 150 kWh."
+      ],
+      "nl": [
+        "Je hoofdtelefoon kan nu alles bedienen in de webinterface: ook ramen, kofferbak, claxon, verlichting, rijmodi en shell-opdrachten. Daarvoor moet volledige bediening vanaf telefoon en pc in de auto aan staan (pagina ‘Systeem’). Openen en automatiseringen testen kan alleen als de auto stilstaat. Ontgrendelen vraagt nog steeds om vingerafdruk of Face ID.",
+        "Andere telefoons: bewaker, automatiseringen, toetsen en instellingen vragen nu om het juiste recht. Een automatisering vanaf een telefoon kan niets meer starten wat die telefoon zelf niet mag.",
+        "Nieuwe automodellen: BYD Dolphin G, Sealion 5, Atto 8, Song Pro, M9 en Ti7, plus Denza Z9GT, D9, B5, B8 en Bao 3. Ook Shark en Seal 6 kun je nu kiezen. Voor de nieuwe modellen is er nog geen afbeelding.",
+        "Accu’s tot 150 kWh kun je invoeren."
+      ]
     }
   ]
 }

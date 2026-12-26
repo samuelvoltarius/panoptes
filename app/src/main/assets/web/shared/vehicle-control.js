@@ -252,7 +252,7 @@ var VC = {
             // Server has already validated modelId against the manifest, so trust the response.
             var chosenId = (selected && selected.modelId) || self.manifest['default'] || 'seagull';
             var chosenEntry = self.ModelStore.findEntry(self.manifest, chosenId);
-            if (!chosenEntry || chosenEntry.verfuegbar === false) {
+            if (!chosenEntry || !self.modellWaehlbar(chosenEntry)) {
                 chosenId = self.manifest['default'] || 'seagull';
             }
             var sel = document.getElementById('modelPicker');
@@ -326,7 +326,7 @@ var VC = {
                     img.src = img._artUrl;
                     img.setAttribute('data-art-id', key);
                     hero.classList.add('has-art');
-                    VC.zeigeOhneBild(platzhalter);
+                    VC.zeigeOhneBild(platzhalter, id);
                     if (nennungEl) {
                         nennungEl.textContent = nennung;
                         nennungEl.style.display = nennung ? '' : 'none';
@@ -361,7 +361,7 @@ var VC = {
      * Rundgang U-7 (08.12.2026): Karte „Noch kein Fahrzeugbild“ zeigen oder verbergen. Ohne Bild bleibt die Bedienung
      * frei sichtbar; die Karte bietet die Modellwahl direkt an (im einfachen Modus ist die 3D-Modellwahl versteckt).
      */
-    zeigeOhneBild: function(ohne) {
+    zeigeOhneBild: function(ohne, id) {
         var hero = document.getElementById('vcLiteHero');
         var leer = document.getElementById('vcLiteLeer');
         if (!hero || !leer) return;
@@ -369,6 +369,13 @@ var VC = {
             hero.classList.add('ohne-bild');
             hero.setAttribute('aria-hidden', 'false');
             leer.style.display = '';
+            // 0.1.43.56: Modell gewählt, aber noch ohne Bild → nicht zur Wahl auffordern
+            var satz = leer.querySelector('[data-i18n]');
+            if (satz) {
+                var schluessel = id ? 'fahrzeug_foto.kein_bild' : 'vehicle.ohne_bild';
+                satz.setAttribute('data-i18n', schluessel);
+                satz.textContent = BYD.i18n.t(schluessel);
+            }
             var nennung = document.getElementById('vcLiteHeroNennung');
             if (nennung) nennung.style.display = 'none';
         } else {
@@ -408,7 +415,7 @@ var VC = {
         var n = 0;
         for (var i = 0; i < models.length; i++) {
             var m = models[i];
-            if (!m || !m.id || m.verfuegbar === false) continue;
+            if (!m || !m.id || !this.modellWaehlbar(m)) continue;
             n++;
             (function(id, name) {
                 var b = document.createElement('button');
@@ -2228,6 +2235,11 @@ var VC = {
         }
     },
 
+    /** 0.1.43.56: in der Auswahl steht, was ein 3D-Modell hat oder ausdrücklich ohne wählbar ist (manifest waehlbar). */
+    modellWaehlbar: function(m) {
+        return m.verfuegbar !== false || m.waehlbar === true;
+    },
+
     initModelPicker: function() {
         var self = this;
         var sel = document.getElementById('modelPicker');
@@ -2238,7 +2250,7 @@ var VC = {
         sel.innerHTML = '';
         for (var i = 0; i < this.manifest.models.length; i++) {
             var m = this.manifest.models[i];
-            if (m.verfuegbar === false) continue;
+            if (!this.modellWaehlbar(m)) continue;
             var opt = document.createElement('option');
             opt.value = m.id;
             opt.textContent = BYD.i18n.modelName(m.id, m.name);

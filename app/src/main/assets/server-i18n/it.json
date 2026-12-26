@@ -3363,6 +3363,8 @@
   },
   "websitzung": {
     "nie_web": "Funziona solo sullo schermo dell’auto o con accesso, non nell’interfaccia web dell’app.",
+    "regel_nie": "Questo avvia qualcosa che dal telefono è bloccato (per esempio finestrini, bagagliaio, clacson, luci esterne o shell). Salvare e attivare è possibile solo sullo schermo dell’auto o con accesso. Il tuo telefono principale può farlo se nell'auto è attivo il controllo completo da telefono e PC (pagina «Sistema»).",
+    "nur_im_stand": "Dal telefono funziona solo quando l'auto è ferma.",
     "passkey_noetig": "L’interfaccia web apre il bagagliaio solo con il permesso «Aprire» e una conferma recente con impronta o Face ID.",
     "rueckfrage": "Si vede o si sente fuori dall’auto. Attivare ora?",
     "recht_fehlt": "A questo telefono manca il permesso «{0}». Attivalo in auto in Dispositivi collegati.",
@@ -3373,7 +3375,10 @@
       "signal": "Clacson e luci",
       "laden": "Ricarica in auto",
       "tacho": "Quadro",
-      "route": "Percorso"
+      "route": "Percorso",
+      "einstellungen": "Impostazioni",
+      "wallbox": "Wallbox",
+      "besitzer": "Proprietario"
     }
   },
   "byd_cloud": {

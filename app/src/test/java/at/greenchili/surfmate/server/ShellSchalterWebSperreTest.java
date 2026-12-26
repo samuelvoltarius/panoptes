@@ -30,7 +30,7 @@ public class ShellSchalterWebSperreTest {
     @Test
     public void verdrahtung() throws Exception {
         String h = WebHandyGuardTest.quelle("java/at/greenchili/surfmate/server/AutomationApiHandler.java");
-        int sperre = h.indexOf("shellSchalterGesperrt(AuthMiddleware.isHandyWebRequest(), AuthMiddleware.isExternRequest())");
+        int sperre = h.indexOf("shellSchalterGesperrt(AuthMiddleware.isHandyWebRequest() && !AuthMiddleware.isHauptHandyWeb(), AuthMiddleware.isExternRequest())");
         int schreiben = h.indexOf(".setAutomationShellAllowed(allowShell.booleanValue())");
         assertTrue("Sperre vor dem Schreiben", sperre > 0 && schreiben > sperre);
     }

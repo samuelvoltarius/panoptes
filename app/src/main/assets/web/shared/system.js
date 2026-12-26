@@ -46,7 +46,7 @@ const SystemPage = {
         const error = document.getElementById('manualVehicleError');
         const button = document.getElementById('manualVehicleSave');
         error.style.display = 'none';
-        if (!name || name.length > 40 || !isFinite(battery) || battery < 5 || battery > 120
+        if (!name || name.length > 40 || !isFinite(battery) || battery < 5 || battery > 150
                 || !isFinite(soc) || soc < 0 || soc > 100) {
             error.textContent = BYD.i18n.t('system.manual_vehicle_invalid');
             error.style.display = '';

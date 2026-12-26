@@ -92,6 +92,12 @@ public class AuthMiddleware {
         return at.greenchili.surfmate.auth.WebSitzung.SCOPE.equals(REQUEST_SCOPE.get());
     }
 
+    /** 0.1.43.56: Web-Sitzung des Haupt-Handys ({@code Kopplungen.istHauptHandy}). */
+    public static boolean isHauptHandyWeb() {
+        String kid = requestWebKopplungsId();
+        return kid != null && at.greenchili.surfmate.auth.Kopplungen.get().istHauptHandy(kid);
+    }
+
     /**
      * Fern-Vollzugriff (07.12.2026): true, wenn die laufende Anfrage aus einer bestätigten Vollzugriff-Sitzung kommt
      * (scope {@code fernvoll}). Sie gilt wie der Login mit Zugangscode, aber nie als „direkt am Auto“.

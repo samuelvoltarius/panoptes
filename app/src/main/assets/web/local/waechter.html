@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn55"></script>
+    <script src="../shared/app-shell.js?v=pn56"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
     <style>
         .guard-page .main-content { padding: 0; }
@@ -64,7 +64,7 @@
                 <h2 data-i18n="guard.standard_titel">Soll der Wächter dein Auto bewachen?</h2>
                 <p class="lead" data-i18n="guard.standard_text">Neu: Der Wächter ist jetzt standardmäßig an und nimmt nur bei Erschütterung auf.</p>
                 <div class="actions">
-                    <button class="gbtn lime" type="button" id="sAn" style="font-size:1.25em;padding:14px 28px" data-i18n="guard.standard_knopf">Verstanden – Wächter einschalten</button>
+                    <button class="gbtn lime" type="button" id="sAn" data-braucht-pfad="/api/surveillance/standard-an" style="font-size:1.25em;padding:14px 28px" data-i18n="guard.standard_knopf">Verstanden – Wächter einschalten</button>
                 </div>
                 <p class="note" id="sHinweis" hidden></p>
             </article>
@@ -84,7 +84,7 @@
                 <div class="state"><i class="pn-dot" id="gDot"></i><span class="big" id="gState">…</span></div>
                 <div class="sub warn" id="gStop" hidden></div>
                 <div class="sub warn" id="gHealth" hidden></div>
-                <button class="gschalter" type="button" id="gSchalter" aria-pressed="false" disabled>…</button>
+                <button class="gschalter" type="button" id="gSchalter" data-braucht-pfad="/api/surveillance/enable" aria-pressed="false" disabled>…</button>
                 <div class="sub" id="gSub">&nbsp;</div>
             </article>
 
@@ -168,7 +168,7 @@
                     <p class="sub"><strong data-i18n="guard.abschlepp_pause_title">Abschleppalarm pausieren</strong></p>
                     <p class="sub" data-i18n="guard.abschlepp_pause_lead">Für Fähre, Autozug oder Hebebühne. Danach geht er von selbst weiter.</p>
                     <p class="sub" id="apStatus" role="status" aria-live="polite"></p>
-                    <div class="actions" id="apKnoepfe"></div>
+                    <div class="actions" id="apKnoepfe" data-braucht-pfad="/api/surveillance/abschlepp-pause"></div>
                 </div>
                 <p class="note"><a href="meldungen.html" style="color:var(--sm-aqua)" data-i18n="guard.warn_wohin">Handy oder Telegram einstellen</a></p>
             </article>

@@ -23,6 +23,8 @@ public final class BesitzerMeldung {
     public static Einstellungen.Stufe stufe(boolean extern, String kid, boolean webSitzung, String webKid, Kopplungen k) {
         String id = extern ? kid : webSitzung ? webKid : null;
         if (id == null) return extern || webSitzung ? Einstellungen.Stufe.KEIN_RECHT : Einstellungen.Stufe.LOGIN;
+        // 0.1.43.56 Haupt-Handy in der Weboberfläche: auch „nur am Auto“-Felder; Geheimes filtert weiter WebHandyGuard
+        if (webSitzung && !extern && k.istHauptHandy(id)) return Einstellungen.Stufe.LOGIN;
         // Browser, den der Telegram-Besitzer angemeldet hat (Art web), steht dem Besitzer gleich
         if (k.istBesitzer(id) || Kopplungen.ART_WEB.equals(k.art(id))) return Einstellungen.Stufe.BESITZER;
         if (!k.einstellungenSchreiben(id)) return Einstellungen.Stufe.KEIN_RECHT;

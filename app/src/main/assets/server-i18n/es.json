@@ -3363,6 +3363,8 @@
   },
   "websitzung": {
     "nie_web": "Solo se puede en la pantalla del coche o con inicio de sesión, no en la interfaz web de la app.",
+    "regel_nie": "Esto activa algo que está bloqueado desde el móvil (por ejemplo ventanillas, maletero, claxon, luces exteriores o shell). Solo se puede guardar y activar en la pantalla del coche o con inicio de sesión. Tu móvil principal puede hacerlo si en el coche está activado el control completo desde el móvil y el PC (página «Sistema»).",
+    "nur_im_stand": "Desde el móvil esto solo funciona con el coche parado.",
     "passkey_noetig": "La interfaz web solo abre el maletero con el permiso «Desbloquear» y una confirmación reciente con huella o Face ID.",
     "rueckfrage": "Esto se ve o se oye fuera del coche. ¿Activarlo ahora?",
     "recht_fehlt": "A este móvil le falta el permiso «{0}» para esto. Actívalo en el coche en «Dispositivos vinculados».",
@@ -3373,7 +3375,10 @@
       "signal": "Claxon y luces",
       "laden": "Carga en el coche",
       "tacho": "Cuadro",
-      "route": "Ruta"
+      "route": "Ruta",
+      "einstellungen": "Ajustes",
+      "wallbox": "Wallbox",
+      "besitzer": "Propietario"
     }
   },
   "byd_cloud": {

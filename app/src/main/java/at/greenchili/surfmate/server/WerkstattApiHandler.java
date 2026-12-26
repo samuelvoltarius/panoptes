@@ -19,7 +19,8 @@ import java.io.OutputStream;
  *   <li>{@code POST /api/werkstatt/aus} {@code {pin}} — am Autobildschirm nur mit PIN. Aus der Ferne ohne PIN, das ist
  *       der Ausweg bei vergessener PIN: voller Login oder Vollzugriff, aus der Handy-App nur der Besitzer.</li>
  * </ul>
- * Kopplungen erreichen den Weg nicht ({@link ExternGuard} ist eine Erlaubnisliste), Automationen und die KI auch nicht.
+ * Ab 0.1.43.56 erreicht das gekoppelte Handy des Besitzers Lesen, {@code an} und {@code aus} ({@link ExternGuard}). Andere
+ * Kopplungen, Automationen und die KI erreichen den Weg nicht.
  */
 public final class WerkstattApiHandler {
 
@@ -32,8 +33,14 @@ public final class WerkstattApiHandler {
         boolean darf();
     }
 
-    static volatile Recht recht = () -> !AuthMiddleware.isExternRequest() && (!AuthMiddleware.isHandyWebRequest()
-            || Kopplungen.get().hatRecht(AuthMiddleware.requestWebKopplungsId(), Kopplungen.RECHT_BESITZER));
+    static volatile Recht recht = () -> AuthMiddleware.isExternRequest()
+            ? darf(Kopplungen.get(), AuthMiddleware.requestKopplungsId())
+            : !AuthMiddleware.isHandyWebRequest() || darf(Kopplungen.get(), AuthMiddleware.requestWebKopplungsId());
+
+    /** Kopplung (direkt oder hinter einer Web-Sitzung): nur der Besitzer. */
+    static boolean darf(Kopplungen k, String kid) {
+        return kid != null && k.hatRecht(kid, Kopplungen.RECHT_BESITZER);
+    }
 
     public static boolean handle(String method, String path, String body, OutputStream out) throws Exception {
         String p = WebSitzungRechte.reinerPfad(path);

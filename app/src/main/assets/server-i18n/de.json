@@ -3357,6 +3357,8 @@
   },
   "websitzung": {
     "nie_web": "Das geht nur am Autobildschirm oder mit Login, nicht in der Weboberfläche der App.",
+    "regel_nie": "Das löst etwas aus, das vom Handy aus gesperrt ist (zum Beispiel Fenster, Kofferraum, Hupe, Licht außen oder Shell). Speichern und Einschalten geht nur am Autobildschirm oder mit Login. Dein Haupt-Handy darf das, wenn am Auto auf der Seite „System“ „Vom Handy und PC aus komplett steuern“ an ist.",
+    "nur_im_stand": "Das geht vom Handy aus nur, wenn das Auto steht.",
     "passkey_noetig": "Den Kofferraum öffnet die Weboberfläche nur mit dem Recht „Aufsperren“ und einer frischen Bestätigung mit Fingerabdruck oder Face ID.",
     "rueckfrage": "Das ist außen am Auto zu sehen oder zu hören. Jetzt auslösen?",
     "recht_fehlt": "Dafür fehlt diesem Handy das Recht „{0}“. Einschalten: am Auto unter Gekoppelte Geräte.",
@@ -3367,7 +3369,10 @@
       "signal": "Hupe & Licht",
       "laden": "Laden im Auto",
       "tacho": "Tacho",
-      "route": "Route"
+      "route": "Route",
+      "einstellungen": "Einstellungen",
+      "wallbox": "Wallbox",
+      "besitzer": "Besitzer"
     }
   },
   "byd_cloud": {

@@ -1,7 +1,7 @@
 {
   "$schema": "./fahrzeuge.schema.json",
   "schema_version": "1.0.0",
-  "stand": "2026-12-08",
+  "stand": "2026-12-26",
   "standard_modell": "seagull",
   "einheiten": {
     "akku": "kWh",
@@ -215,6 +215,47 @@
             }
           ],
           "hinweis": "Cockpit nennt „Comfort/Design“ – eine Ausstattung „Design“ gibt es beim Dolphin Surf laut Folder nicht."
+        },
+        {
+          "id": "seagull/gs-br",
+          "name": "Dolphin Mini GS (Brasilien)",
+          "akku_brutto_kwh": 38.88,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 40,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD Dolphin Mini: 38,88 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinMini_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD Dolphin Mini: AC 6,6 kW / DC 40 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinMini_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Dolphin Mini GS",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
         }
       ],
       "belege": [
@@ -414,6 +455,95 @@
               ]
             }
           ]
+        },
+        {
+          "id": "dolphin/special-edition-br",
+          "name": "Special Edition (Brasilien)",
+          "akku_brutto_kwh": 45.12,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 80,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Dolphin Special Edition: 45,12 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinSE_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Dolphin Special Edition: AC 6,6 kW / DC 80 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinSE_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Dolphin Special Edition",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dolphin/plus-br",
+          "name": "Dolphin Plus (Brasilien)",
+          "akku_brutto_kwh": 60.48,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 80,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Dolphin Plus: 60,48 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinPlus_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Dolphin Plus: AC 11 kW / DC 80 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_DolphinPlus_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Dolphin Plus",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            },
+            {
+              "name": "BYD Dolphin Plus",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
         }
       ],
       "belege": [
@@ -552,7 +682,158 @@
           ]
         }
       ],
-      "varianten": [],
+      "varianten": [
+        {
+          "id": "atto2-dmi/active",
+          "name": "Active",
+          "akku_brutto_kwh": 7.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD ATTO 2 DM-i: 7,8 kWh, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD ATTO 2 DM-i: AC 3,3 kW, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Die Tabelle nennt diesen Wert, eine Fußnote derselben Broschüre „bis zu 11 kW AC“; genommen ist die Tabelle."
+        },
+        {
+          "id": "atto2-dmi/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD ATTO 2 DM-i: 18,3 kWh, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD ATTO 2 DM-i: AC 6,6 kW, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Die Tabelle nennt diesen Wert, eine Fußnote derselben Broschüre „bis zu 11 kW AC“; genommen ist die Tabelle. Der Pressetext nennt 18,0 kWh."
+        },
+        {
+          "id": "atto2-dmi/gl-br",
+          "name": "GL (Brasilien)",
+          "akku_brutto_kwh": 7.85,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Atto 2 DM-i: 7,85 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Atto 2 DM-i: AC 3,3 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Atto 2 DM-i GL",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "atto2-dmi/gs-br",
+          "name": "GS (Brasilien)",
+          "akku_brutto_kwh": 18.03,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Atto 2 DM-i: 18,03 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Atto 2 DM-i: AC 6,6 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Atto 2 DM-i GS",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "belege": [],
       "hinweis": "Nur in der Community-Auswahl; keine Werte in irgendeiner Liste."
     },
@@ -748,6 +1029,54 @@
               ]
             }
           ]
+        },
+        {
+          "id": "atto3-evo/yuan-plus-awd-br",
+          "name": "Yuan Plus AWD (Brasilien)",
+          "akku_brutto_kwh": 74.88,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 205,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Yuan Plus AWD: 74,88 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_YuanPlusAWD_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Yuan Plus AWD: AC 11 kW / DC 205 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_YuanPlusAWD_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Yuan Plus AWD",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            },
+            {
+              "name": "BYD Yuan Plus AWD",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
         }
       ],
       "belege": [
@@ -870,6 +1199,47 @@
               "name": "BYD Seal (Excellence/AWD)",
               "teile": [
                 "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seal/comfort-rwd",
+          "name": "Comfort RWD (61,4 kWh)",
+          "akku_brutto_kwh": 61.4,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 110,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL: 61,4 kWh, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL: AC 11 kW / DC 110 kW, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "BYD Seal 61,4 kWh Comfort RWD",
+              "teile": [
+                "auto",
+                "launcher"
               ]
             }
           ]
@@ -1013,6 +1383,54 @@
               "name": "BYD Seal U EV (Design)",
               "teile": [
                 "cockpit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seal-u/song-plus-ev-co",
+          "name": "Song Plus EV (Kolumbien)",
+          "akku_brutto_kwh": 71.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 5.6,
+          "ladeleistung_dc_kw": 115,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (CO), Song Plus EV: 71,8 kWh, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/co/product-detail/song-plus-ev/BYS-SONG-PLUS-EV-CO.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (CO), Song Plus EV: AC 5,6 kW / DC 115 kW, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/co/product-detail/song-plus-ev/BYS-SONG-PLUS-EV-CO.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Song Plus EV",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            },
+            {
+              "name": "BYD Song Plus EV",
+              "teile": [
+                "auto",
+                "launcher"
               ]
             }
           ]
@@ -1163,6 +1581,161 @@
           },
           "planer_profil": null,
           "aliase": []
+        },
+        {
+          "id": "seal-u-dmi/comfort-2027",
+          "name": "Comfort (Modelljahr 2027)",
+          "akku_brutto_kwh": 26.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 55,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL U DM-i: 26,6 kWh, Seite 2",
+              "url": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL U DM-i: AC 11 kW / DC 55 kW, Seite 2",
+              "url": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "seal-u-dmi/design-2027",
+          "name": "Design AWD (Modelljahr 2027)",
+          "akku_brutto_kwh": 26.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 55,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL U DM-i: 26,6 kWh, Seite 2",
+              "url": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD SEAL U DM-i: AC 11 kW / DC 55 kW, Seite 2",
+              "url": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "seal-u-dmi/song-plus-15t-br",
+          "name": "Song Plus 1.5T DM-i (Brasilien)",
+          "akku_brutto_kwh": 26.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 18,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Song Plus 1.5T DM-i: 26,6 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_SongPlus1.5T_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Song Plus 1.5T DM-i: AC 6,6 kW / DC 18 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_SongPlus1.5T_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Song Plus 1.5T DM-i",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seal-u-dmi/song-premium-br",
+          "name": "Song Premium DM-i (Brasilien)",
+          "akku_brutto_kwh": 26.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 18,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Song Premium DM-i: 26,6 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_SongPremium_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Song Premium DM-i: AC 6,6 kW / DC 18 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_SongPremium_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Song Premium DM-i",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            },
+            {
+              "name": "BYD Song Premium",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
         }
       ],
       "belege": [
@@ -1517,7 +2090,7 @@
           "akku_brutto_kwh": 32.2,
           "akku_netto_kwh": null,
           "ladeleistung_ac_kw": null,
-          "ladeleistung_dc_kw": null,
+          "ladeleistung_dc_kw": 55.0,
           "quelle": {
             "akku_brutto": {
               "art": "hersteller",
@@ -1534,10 +2107,52 @@
               "beleg": null
             },
             "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (EU), SHARK DMO: DC 55 kW",
+              "url": "https://media.byd.com/byd-launches-atto-8-flagship-suv-with-flash-charging-at-paris-motor-show/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "Shark DMO",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ],
+          "hinweis": "AC: Die Quelle nennt 11 kW nur für die Ladestation, daher null."
+        },
+        {
+          "id": "shark/br",
+          "name": "Shark (Brasilien)",
+          "akku_brutto_kwh": 29.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 55,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD Shark: 29,6 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Shark_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
               "art": "fehlt",
-              "text": "in keiner der sechs Listen und in keinem Planer-Profil",
+              "text": "BYD nennt keinen Nettowert",
               "url": null,
               "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD Shark: AC 6,6 kW / DC 55 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Shark_V2.pdf",
+              "geprueft_am": "2026-12-26",
               "beleg": null
             }
           },
@@ -1628,7 +2243,74 @@
           ]
         }
       ],
-      "varianten": [],
+      "varianten": [
+        {
+          "id": "seal6-dmi/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 10.08,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU (Artikel FR)), SEAL 6 DM-i / TOURING: 10,08 kWh",
+              "url": "https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "seal6-dmi/comfort",
+          "name": "Comfort / Comfort Lite",
+          "akku_brutto_kwh": 19,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU (Artikel FR)), SEAL 6 DM-i / TOURING: 19 kWh",
+              "url": "https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
       "belege": [],
       "hinweis": "Nur in der Community-Auswahl (Limousine); keine Werte in irgendeiner Liste."
     },
@@ -1761,6 +2443,34 @@
           "teile": [
             "auto"
           ]
+        },
+        {
+          "name": "King DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "BYD King DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "BYD King",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "BYD Seal 5 DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
         }
       ],
       "varianten": [
@@ -1796,10 +2506,1133 @@
           },
           "planer_profil": null,
           "aliase": []
+        },
+        {
+          "id": "destroyer/king-gl-br",
+          "name": "King DM-i GL (Brasilien)",
+          "akku_brutto_kwh": 8.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD King DM-i: 8,3 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-02-07-2026/BYD_King_FichaTecnica_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD King DM-i: AC 3,3 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-02-07-2026/BYD_King_FichaTecnica_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "King DM-i GL",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destroyer/king-gs-br",
+          "name": "King DM-i GS (Brasilien)",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD King DM-i: 18,3 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-02-07-2026/BYD_King_FichaTecnica_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD King DM-i: AC 6,6 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-02-07-2026/BYD_King_FichaTecnica_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [
+            {
+              "name": "King DM-i GS",
+              "teile": [
+                "auto",
+                "launcher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destroyer/seal5-ar",
+          "name": "Seal 5 DM-i (Argentinien)",
+          "akku_brutto_kwh": 7.68,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (AR), BYD SEAL 5 DM-i: 7,68 kWh, Seite 2",
+              "url": "https://www.byd.com/material/__CN/byd-site/ar/flyers_argentina/Ficha_Tecnica-SEAL_5_DM-i%20ARG.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (AR), BYD SEAL 5 DM-i: AC 3,3 kW, Seite 2",
+              "url": "https://www.byd.com/material/__CN/byd-site/ar/flyers_argentina/Ficha_Tecnica-SEAL_5_DM-i%20ARG.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
         }
       ],
       "belege": [
         "auto:app/src/main/assets/web/shared/models/manifest.json:736"
+      ]
+    },
+    {
+      "id": "dolphin-g-dmi",
+      "name": "BYD Dolphin G DM-i",
+      "antrieb": "phev",
+      "form": "kompakt",
+      "aliase": [
+        {
+          "name": "Dolphin G DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "Dolphin G",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "dolphin-g-dmi/active",
+          "name": "Active",
+          "akku_brutto_kwh": 7.4,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: 7,4 kWh, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: AC 3,3 kW, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "dolphin-g-dmi/boost",
+          "name": "Boost",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 39,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: 18,3 kWh, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: AC 6,6 kW / DC 39 kW, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "dolphin-g-dmi/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 39,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: 18,3 kWh, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: AC 6,6 kW / DC 39 kW, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "dolphin-g-dmi/sport",
+          "name": "Sport",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 39,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: 18,3 kWh, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (DE), BYD Dolphin G DM-i: AC 6,6 kW / DC 39 kW, Seite 7",
+              "url": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "sealion5-dmi",
+      "name": "BYD Sealion 5 DM-i",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Sealion 5 DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "Sealion 5",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "sealion5-dmi/comfort",
+          "name": "Comfort",
+          "akku_brutto_kwh": 12.96,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU (Artikel FR)), SEALION 5 DM-i: 12,96 kWh",
+              "url": "https://media.byd.com/byd-launches-sealion-5-dm-i-the-family-suv-with-super-hybrid-real-world-flexibility/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Pressetext schreibt „3.3kW CC“ – unklar, daher keine Ladeleistung."
+        },
+        {
+          "id": "sealion5-dmi/design",
+          "name": "Design",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 3.3,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (PL), BYD SEALION 5 DM-i: 18,3 kWh, Seite 7",
+              "url": "https://www.byd.com/material/__EU/byd-site/pl/news-details/broszury_06_2026/01_07/SEALION%205_1906_2026_BPS_PL_V4%20web.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (PL), BYD SEALION 5 DM-i: AC 3,3 kW, Seite 7",
+              "url": "https://www.byd.com/material/__EU/byd-site/pl/news-details/broszury_06_2026/01_07/SEALION%205_1906_2026_BPS_PL_V4%20web.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "atto8-ev",
+      "name": "BYD Atto 8 EV",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 8 EV",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "atto8-ev/design-rwd",
+          "name": "Design RWD",
+          "akku_brutto_kwh": 115,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU (ab Q1 2027)), ATTO 8: 115 kWh",
+              "url": "https://media.byd.com/byd-launches-atto-8-flagship-suv-with-flash-charging-at-paris-motor-show/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle nennt „FLASH Charging“ ohne kW-Wert des Autos, daher DC null."
+        },
+        {
+          "id": "atto8-ev/excellence-awd",
+          "name": "Excellence AWD",
+          "akku_brutto_kwh": 115,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU (ab Q1 2027)), ATTO 8: 115 kWh",
+              "url": "https://media.byd.com/byd-launches-atto-8-flagship-suv-with-flash-charging-at-paris-motor-show/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle nennt „FLASH Charging“ ohne kW-Wert des Autos, daher DC null."
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ],
+      "hinweis": "Laut BYD in Europa ab dem 1. Quartal 2027. „Atto 8“ allein ist mehrdeutig (elektrisch oder DM-p) und wird nicht zugeordnet."
+    },
+    {
+      "id": "atto8-dmp",
+      "name": "BYD Atto 8 DM-p",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Atto 8 DM-p",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "atto8-dmp/basis",
+          "name": "DM-p",
+          "akku_brutto_kwh": 35.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 72,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD ATTO 8 DM-p: 35,6 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto8_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), BYD ATTO 8 DM-p: AC 6,6 kW / DC 72 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto8_V2.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "song-pro-dmi",
+      "name": "BYD Song Pro DM-i",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Song Pro DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "Song Pro",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "BYD Song Pro",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "song-pro-dmi/gl-br",
+          "name": "GL (Brasilien)",
+          "akku_brutto_kwh": 13.1,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Song Pro (DM-i Flex): 13,1 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Song Pro (DM-i Flex): AC 6,6 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "song-pro-dmi/gs-br",
+          "name": "GS (Brasilien)",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Song Pro (DM-i Flex): 18,3 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Novo Song Pro (DM-i Flex): AC 6,6 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "song-pro-dmi/gl-cl",
+          "name": "GL (Chile)",
+          "akku_brutto_kwh": 12.9,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (CL), BYD Song Pro: 12,9 kWh, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/cl/product-detail/BYD-SONG-PRO-CHILE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (CL), BYD Song Pro: AC 6,6 kW, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/cl/product-detail/BYD-SONG-PRO-CHILE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "song-pro-dmi/gs-cl",
+          "name": "GS (Chile)",
+          "akku_brutto_kwh": 18.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (CL), BYD Song Pro: 18,3 kWh, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/cl/product-detail/BYD-SONG-PRO-CHILE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (CL), BYD Song Pro: AC 6,6 kW, Seite 2",
+              "url": "https://www.byd.com/material/byd-site/cl/product-detail/BYD-SONG-PRO-CHILE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "m9",
+      "name": "BYD M9",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "M9 DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "m9/basis",
+          "name": "M9",
+          "akku_brutto_kwh": 20.39,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": null,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (MX), BYD M9: 20,39 kWh, Seite 2",
+              "url": "https://www.byd.com/material/__CN/byd-site/mx/flyers/september/Flyer%20BYD%20M9-ES-MX-20260911.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "fehlt",
+              "text": "Quelle nennt keine Ladeleistung des Autos in kW",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ],
+      "hinweis": "Van; ohne eigene Grundform, SUV ist am nächsten."
+    },
+    {
+      "id": "ti7",
+      "name": "BYD Ti7",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "BYD Ti 7",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        },
+        {
+          "name": "Ti 7",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "ti7/basis",
+          "name": "Ti 7",
+          "akku_brutto_kwh": 26.6,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 54,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (PE), BYD Ti 7: 26,6 kWh, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/pe/ti7/FICHA-TECNICA-BYD-TI-7-PE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (PE), BYD Ti 7: AC 6,6 kW / DC 54 kW, Seite 3",
+              "url": "https://www.byd.com/material/__CN/byd-site/pe/ti7/FICHA-TECNICA-BYD-TI-7-PE.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "denza-z9gt-ev",
+      "name": "Denza Z9GT EV",
+      "antrieb": "bev",
+      "form": "limousine",
+      "aliase": [],
+      "varianten": [
+        {
+          "id": "denza-z9gt-ev/awd",
+          "name": "EV AWD",
+          "akku_brutto_kwh": 122.49,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU), DENZA Z9GT: 122,49 kWh",
+              "url": "https://media.byd.com/denza-z9gt-arrives-in-europe-to-inspire-through-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (EU), DENZA Z9GT: AC 11 kW",
+              "url": "https://media.byd.com/denza-z9gt-arrives-in-europe-to-inspire-through-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle nennt „FLASH Charging“ ohne kW-Wert des Autos, daher DC null."
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ],
+      "hinweis": "„Denza Z9GT“ allein ist mehrdeutig (EV oder DM) und wird nicht zugeordnet."
+    },
+    {
+      "id": "denza-z9gt-dm",
+      "name": "Denza Z9GT DM",
+      "antrieb": "phev",
+      "form": "limousine",
+      "aliase": [
+        {
+          "name": "Denza Z9GT DM-i",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "denza-z9gt-dm/basis",
+          "name": "DM",
+          "akku_brutto_kwh": 63.82,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU), DENZA Z9GT DM: 63,82 kWh",
+              "url": "https://media.byd.com/denza-z9gt-arrives-in-europe-to-inspire-through-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (EU), DENZA Z9GT DM: AC 11 kW",
+              "url": "https://media.byd.com/denza-z9gt-arrives-in-europe-to-inspire-through-technology/?lang=eng",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle nennt „FLASH Charging“ ohne kW-Wert des Autos, daher DC null."
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "denza-d9-dmi",
+      "name": "Denza D9 DM-i",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Denza D9",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "denza-d9-dmi/basis",
+          "name": "DM-i",
+          "akku_brutto_kwh": 58.5,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 559,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (EU/GB), DENZA D9 DM-i: 58,5 kWh",
+              "url": "https://media.byd.com/denza-brings-super-hybrid-tech-to-mpv-segment-with-d9-dm-i/",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (EU/GB), DENZA D9 DM-i: AC 11 kW / DC 559 kW",
+              "url": "https://media.byd.com/denza-brings-super-hybrid-tech-to-mpv-segment-with-d9-dm-i/",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ],
+      "hinweis": "Van; ohne eigene Grundform, SUV ist am nächsten."
+    },
+    {
+      "id": "denza-b5",
+      "name": "Denza B5",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [],
+      "varianten": [
+        {
+          "id": "denza-b5/gl",
+          "name": "GL",
+          "akku_brutto_kwh": 31.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 100,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Denza B5: 31,8 kWh, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/b5compress/Catalogo_b5.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Denza B5: AC 11 kW / DC 100 kW, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/b5compress/Catalogo_b5.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        },
+        {
+          "id": "denza-b5/gs",
+          "name": "GS",
+          "akku_brutto_kwh": 31.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": 100,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), Denza B5: 31,8 kWh, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/b5compress/Catalogo_b5.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), Denza B5: AC 11 kW / DC 100 kW, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/b5compress/Catalogo_b5.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": []
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "denza-b8",
+      "name": "Denza B8",
+      "antrieb": "phev",
+      "form": "suv",
+      "aliase": [],
+      "varianten": [
+        {
+          "id": "denza-b8/basis",
+          "name": "B8",
+          "akku_brutto_kwh": 36.8,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 6.6,
+          "ladeleistung_dc_kw": 115,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (MX), Denza B8: 36,8 kWh, Seite 2",
+              "url": "https://www.denza.com/material/__CN/denza-site/mx/flyers/Flyer%20Denza%20B8-ES-MX-20250205.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (MX), Denza B8: AC 6,6 kW / DC 115 kW, Seite 2",
+              "url": "https://www.denza.com/material/__CN/denza-site/mx/flyers/Flyer%20Denza%20B8-ES-MX-20250205.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle beschriftet die Akkuzeile mit „(kW)“ statt kWh."
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
+      ]
+    },
+    {
+      "id": "denza-bao3",
+      "name": "Denza Bao 3",
+      "antrieb": "bev",
+      "form": "suv",
+      "aliase": [
+        {
+          "name": "Bao 3",
+          "teile": [
+            "auto",
+            "launcher"
+          ]
+        }
+      ],
+      "varianten": [
+        {
+          "id": "denza-bao3/basis",
+          "name": "RWD",
+          "akku_brutto_kwh": 86.3,
+          "akku_netto_kwh": null,
+          "ladeleistung_ac_kw": 11,
+          "ladeleistung_dc_kw": null,
+          "quelle": {
+            "akku_brutto": {
+              "art": "hersteller",
+              "text": "BYD (BR), DENZA BAO 3: 86,3 kWh, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/bao3/BAO%203%20-%20Cat%C3%A1logo%20T%C3%A9cnico.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            },
+            "akku_netto": {
+              "art": "fehlt",
+              "text": "BYD nennt keinen Nettowert",
+              "url": null,
+              "geprueft_am": null,
+              "beleg": null
+            },
+            "ladeleistung": {
+              "art": "hersteller",
+              "text": "BYD (BR), DENZA BAO 3: AC 11 kW, Seite 11",
+              "url": "https://www.denza.com/material/__CN/denza-site/denza-brazil/bao3/BAO%203%20-%20Cat%C3%A1logo%20T%C3%A9cnico.pdf",
+              "geprueft_am": "2026-12-26",
+              "beleg": null
+            }
+          },
+          "planer_profil": null,
+          "aliase": [],
+          "hinweis": "Quelle nennt „FLASH Charging“ ohne kW-Wert des Autos, daher DC null."
+        }
+      ],
+      "belege": [
+        "Hersteller-Quellen je Variante, geprüft 2026-12-26 (Panoptes 0.1.43.56)"
       ]
     },
     {

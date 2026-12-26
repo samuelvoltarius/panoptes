@@ -3363,6 +3363,8 @@
   },
   "websitzung": {
     "nie_web": "Isso só é possível no ecrã do carro ou com início de sessão, não na interface web da app.",
+    "regel_nie": "Isto aciona algo que está bloqueado a partir do telemóvel (por exemplo vidros, bagageira, buzina, luzes exteriores ou shell). Só é possível guardar e ativar no ecrã do carro ou com início de sessão. O teu telemóvel principal pode fazê-lo se o controlo completo pelo telemóvel e PC estiver ligado no carro (página «Sistema»).",
+    "nur_im_stand": "Pelo telemóvel, isto só funciona com o carro parado.",
     "passkey_noetig": "A interface web só abre a bagageira com a permissão «Destrancar» e uma nova confirmação com impressão digital ou Face ID.",
     "rueckfrage": "Isto vê-se ou ouve-se no exterior do carro. Acionar agora?",
     "recht_fehlt": "Falta a este telemóvel a permissão «{0}». Para ligar: no carro, em «Dispositivos emparelhados».",
@@ -3373,7 +3375,10 @@
       "signal": "Buzina e luzes",
       "laden": "Carregar no carro",
       "tacho": "Painel",
-      "route": "Rota"
+      "route": "Rota",
+      "einstellungen": "Definições",
+      "wallbox": "Wallbox",
+      "besitzer": "Proprietário"
     }
   },
   "byd_cloud": {

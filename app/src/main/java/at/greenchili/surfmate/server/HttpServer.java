@@ -800,7 +800,7 @@ public class HttpServer {
                 String noetig = ExternGuard.noetigesRecht(pathOnly);
                 final String kid = AuthMiddleware.requestKopplungsId();
                 if (!ExternGuard.rechtReicht(noetig,
-                        r -> at.greenchili.surfmate.auth.Kopplungen.get().hatRecht(kid, r))) {
+                        r -> WebSitzungRechte.hat(at.greenchili.surfmate.auth.Kopplungen.get(), kid, r))) {
                     BefehlsLog.grund("recht_fehlt");
                     HttpResponse.sendJson(out, 403, ExternGuard.rechtFehltAntwort(noetig).toString());
                     client.close();
@@ -839,6 +839,9 @@ public class HttpServer {
                     // 0.1.38.8 Paket B: Auto finden/Lichthupe/Warnblinker nur mit Recht „signal“ (Rest prüft FahrzeugAktionen)
                     && !WebHandyGuard.signalErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_SIGNAL))
+                    // 0.1.43.56 Haupt-Handy: Regeln, Gruppen, Tasten starten; Shell- und Hupe/Licht-Schalter
+                    && !WebHandyGuard.hauptErlaubt(method, pathOnly, body, at.greenchili.surfmate.auth.Kopplungen.get()
+                            .istHauptHandy(AuthMiddleware.requestWebKopplungsId()))
                     // 0.1.43.30 USB-Webcam: Stand und Bild lesen nur mit Recht „kamera“, Einspeisen nie
                     && !WebHandyGuard.webcamErlaubt(method, pathOnly, at.greenchili.surfmate.auth.Kopplungen.get()
                             .hatRecht(AuthMiddleware.requestWebKopplungsId(), at.greenchili.surfmate.auth.Kopplungen.RECHT_KAMERA))) {

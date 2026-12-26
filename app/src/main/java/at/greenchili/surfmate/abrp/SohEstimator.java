@@ -227,7 +227,8 @@ public class SohEstimator {
     // live telemetry or the selected manifest model confirms a PHEV.
     private static final double MIN_PLAUSIBLE_KWH = 15.0;
     private static final double MIN_PLAUSIBLE_KWH_PHEV = 5.0;
-    private static final double MAX_PLAUSIBLE_KWH = 120.0;
+    // 0.1.43.56: 150 statt 120, denn der Denza Z9GT EV hat 122,49 kWh
+    public static final double MAX_PLAUSIBLE_KWH = 150.0;
 
     // PHEV-only peak-charge frame anchor. Tracks max remainKwh observed at
     // SOC≥99% across N samples. peakRemainKwhAtFull / nominalCapacityKwh × 100

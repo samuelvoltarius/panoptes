@@ -38,7 +38,7 @@ public class ManualVehicleProfileContractTest {
     public void backendKeepsManualSocOutOfVehicleMonitorAndLabelsFallback() throws Exception {
         String api = read("src/main/java/at/greenchili/surfmate/server/SystemApiHandler.java");
         String status = read("src/main/java/at/greenchili/surfmate/server/HttpServer.java");
-        assertTrue(api.contains("batteryKwh must be between 5 and 120"));
+        assertTrue(api.contains("batteryKwh must be between 5 and 150"));
         assertTrue(api.contains("soc must be between 0 and 100"));
         assertTrue(api.contains("vehicle.put(\"manualSoc\""));
         assertTrue(status.contains("SystemApiHandler.manualSocFallback()"));

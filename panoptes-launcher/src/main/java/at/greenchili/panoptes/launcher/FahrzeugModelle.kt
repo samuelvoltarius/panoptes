@@ -37,12 +37,21 @@ object FahrzeugModelle {
         // Limousine / flach
         "seal" to FahrzeugStart.Form.LIMOUSINE, "han" to FahrzeugStart.Form.LIMOUSINE, "seal6gt" to FahrzeugStart.Form.LIMOUSINE,
         "seal6dmitouring" to FahrzeugStart.Form.LIMOUSINE, "seal6" to FahrzeugStart.Form.LIMOUSINE,
-        "destroyer" to FahrzeugStart.Form.LIMOUSINE, "destroyer05" to FahrzeugStart.Form.LIMOUSINE, "qin" to FahrzeugStart.Form.LIMOUSINE
+        "destroyer" to FahrzeugStart.Form.LIMOUSINE, "destroyer05" to FahrzeugStart.Form.LIMOUSINE, "qin" to FahrzeugStart.Form.LIMOUSINE,
+        // 0.1.43.56: weitere Modelle der gemeinsamen Liste
+        "atto2dmi" to FahrzeugStart.Form.SUV, "seal6dmi" to FahrzeugStart.Form.LIMOUSINE, "dolphingdmi" to FahrzeugStart.Form.KOMPAKT,
+        "sealion5dmi" to FahrzeugStart.Form.SUV, "atto8ev" to FahrzeugStart.Form.SUV, "atto8dmp" to FahrzeugStart.Form.SUV,
+        "songprodmi" to FahrzeugStart.Form.SUV, "m9" to FahrzeugStart.Form.SUV, "ti7" to FahrzeugStart.Form.SUV,
+        "denzaz9gtev" to FahrzeugStart.Form.LIMOUSINE, "denzaz9gtdm" to FahrzeugStart.Form.LIMOUSINE, "denzad9dmi" to FahrzeugStart.Form.SUV,
+        "denzab5" to FahrzeugStart.Form.SUV, "denzab8" to FahrzeugStart.Form.SUV, "denzabao3" to FahrzeugStart.Form.SUV
     )
 
     /** Katalog-Modelle (manifest.json, Stand 0.1.44), für Tests und Bericht. */
     val KATALOG = listOf("seal", "sealion7", "shark", "seal-u", "seal-u-dmi", "dolphin", "atto3", "atto3-evo", "atto2", "han",
-        "tang", "m6", "seagull", "seal6-gt", "seal6-dmi-touring", "destroyer")
+        "tang", "m6", "seagull", "seal6-gt", "seal6-dmi-touring", "destroyer",
+        "atto2-dmi", "seal6-dmi", "dolphin-g-dmi", "sealion5-dmi", "atto8-ev", "atto8-dmp",
+        "song-pro-dmi", "m9", "ti7", "denza-z9gt-ev", "denza-z9gt-dm", "denza-d9-dmi",
+        "denza-b5", "denza-b8", "denza-bao3")
 
     /**
      * Rundgang 08.12. (V-3): die gemeinsame Fahrzeugliste (`assets/gemeinsam/fahrzeuge.json`, gleiche sha256 wie in der

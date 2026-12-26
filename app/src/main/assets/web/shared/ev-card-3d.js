@@ -152,7 +152,7 @@
     function fotoModul(cb) {
         if (root.PanoptesFahrzeugFoto) { cb(root.PanoptesFahrzeugFoto); return; }
         var s = document.createElement('script');
-        s.src = '../shared/fahrzeug-foto.js?v=3';
+        s.src = '../shared/fahrzeug-foto.js?v=4';
         s.onload = function () { cb(root.PanoptesFahrzeugFoto || null); };
         s.onerror = function () { cb(null); };
         document.head.appendChild(s);
@@ -687,7 +687,9 @@
                 }
             }
             // 0.1.43.4: Modell ohne gutes 3D, aber mit Foto im Manifest → Foto statt 3D (fahrzeug-foto.js)
-            if (modelEntry && modelEntry.photo && modelEntry.top !== true) {
+            // 0.1.43.56: dasselbe für wählbare Modelle ohne Bild (neutrale Silhouette)
+            if (modelEntry && modelEntry.top !== true
+                    && (modelEntry.photo || (modelEntry.verfuegbar === false && modelEntry.waehlbar === true))) {
                 fotoModul(function (F) {
                     if (gen !== self._loadGen) return;
                     var e = F ? F.eintrag(manifest, modelId) : null;

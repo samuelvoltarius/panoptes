@@ -86,7 +86,7 @@ public final class EinstellungenApiHandler {
             Katalog.Kontext k = kontext(root);
             // 0.1.20 Web-Sitzung der Handy-App (Stufe B): Geheimnisse und Updates nur am Auto oder mit PIN
             java.util.List<String> gesperrt = AuthMiddleware.isHandyWebRequest()
-                    ? WebHandyGuard.gesperrteFelder(Katalog.felder(k), req) : java.util.Collections.<String>emptyList();
+                    ? WebHandyGuard.gesperrteFelder(Katalog.felder(k), req, AuthMiddleware.isHauptHandyWeb()) : java.util.Collections.<String>emptyList();
             // 0.1.38.8 Besitzer-Handy: Besitzer auch nurLesendExtern (nie Feld.nieExtern), andere Kopplungen nur mit
             // Recht „einstellungen“ oder Bestandsschutz
             Einstellungen.Stufe stufe = BesitzerMeldung.stufe(AuthMiddleware.isExternRequest(),

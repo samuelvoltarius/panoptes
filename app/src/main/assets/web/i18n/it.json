@@ -5370,7 +5370,7 @@
     "manual_vehicle_live": "In diretta dall’auto",
     "manual_vehicle_saved": "Salvato manualmente",
     "manual_vehicle_new": "Non ancora aggiunto",
-    "manual_vehicle_invalid": "Inserisci un nome, 5–120 kWh e una carica da 0–100%.",
+    "manual_vehicle_invalid": "Inserisci un nome, 5–150 kWh e una carica da 0–100%.",
     "manual_vehicle_saved_toast": "Veicolo salvato.",
     "group_privacy": "App e dati",
     "group_privacy_hint": "Autorizzazioni, energia e aggiornamenti",
@@ -8309,6 +8309,7 @@
     "nicht_unterstuetzt": "Per questo fornitore non c’è un elenco."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Non abbiamo ancora un'immagine di questa auto.",
     "bitte": "Hai un modello 3D di quest'auto da darci? Te ne saremmo grati."
   },
   "webdav": {
@@ -8690,7 +8691,7 @@
     "abmelden": "Esci",
     "band": "Accesso completo da remoto",
     "nicht_verfuegbar": "Solo sullo schermo dell'auto.",
-    "erklaerung": "Così controlli completamente la tua auto da telefono o PC: tramite l'app Panoptes o con una conferma in Telegram. Comunque non possibile: backup, configurare Telegram e tutto ciò che funziona solo sullo schermo dell'auto.",
+    "erklaerung": "Così controlli completamente la tua auto da telefono o PC: tramite l'app Panoptes o con una conferma in Telegram. Comunque non possibile: backup, configurare Telegram e tutto ciò che funziona solo sullo schermo dell'auto. Il tuo telefono principale può allora usare anche finestrini, bagagliaio, clacson, luci, modalità di guida e comandi shell senza ulteriore conferma.",
     "schalter": "Controllare completamente da telefono e PC",
     "aus_frage": "Disattivando, tutti i dispositivi vengono disconnessi, anche questo. Continuare?",
     "nur_am_auto": "Si attiva solo sullo schermo dell'auto.",
@@ -8712,7 +8713,7 @@
     "telegram_genug": "Per oggi niente più messaggi Telegram. Tocca «Apri nel browser» nell'app Panoptes.",
     "nochmal": "Riprova",
     "frage_titel": "Anche da telefono e PC?",
-    "frage_text": "Vuoi controllare completamente la tua auto anche da telefono e PC? Funziona poi tramite l'app Panoptes o con una conferma in Telegram. Puoi disattivarlo in qualsiasi momento (pagina «Sistema»).",
+    "frage_text": "Vuoi controllare completamente la tua auto anche da telefono e PC? Funziona poi tramite l'app Panoptes o con una conferma in Telegram. Puoi disattivarlo in qualsiasi momento (pagina «Sistema»). Il tuo telefono principale può allora usare anche finestrini, bagagliaio, clacson, luci, modalità di guida e comandi shell senza ulteriore conferma.",
     "frage_spaeter": "No, più tardi",
     "frage_ja": "Sì",
     "frage_fertig": "Fatto. Tocca «Apri nel browser» nell'app Panoptes – oppure accedi nel browser tramite Telegram."

@@ -289,6 +289,21 @@ public final class ExternGuard {
                 && "GET".equals(method) && "/api/wallbox/einrichtung".equals(normal(pathOnly));
     }
 
+    /**
+     * 0.1.43.56 Handy-App: Werkstattmodus (Recht {@code besitzer}) und Pause des Abschleppalarms (wie Einstellungen
+     * schreiben), nur Art {@code handy}. Den Autobildschirm entsperren oder sperren geht weiter nur dort.
+     */
+    static final String ABSCHLEPP_PAUSE = "/api/surveillance/abschlepp-pause";
+
+    static boolean ruheErlaubt(String method, String pathOnly, String kopplungsArt) {
+        if (!"handy".equals(kopplungsArt)) return false;
+        String p = normal(pathOnly);
+        if (p == null || method == null) return false;
+        if ("GET".equals(method)) return p.equals(WerkstattApiHandler.PFAD) || p.equals(ABSCHLEPP_PAUSE);
+        return "POST".equals(method) && (p.equals(WerkstattApiHandler.PFAD + "/an")
+                || p.equals(WerkstattApiHandler.PFAD + "/aus") || p.equals(ABSCHLEPP_PAUSE));
+    }
+
     /** true, wenn die Anfrage eines gekoppelten Geräts abgelehnt werden muss. */
     public static boolean blocks(String method, String pathOnly) {
         return !erlaubt(method, pathOnly);
@@ -313,6 +328,7 @@ public final class ExternGuard {
         if (updateErlaubt(method, pathOnly, kopplungsArt)) return false;
         if (haGeraeteErlaubt(method, pathOnly, kopplungsArt)) return false;
         if (wallboxEinrichtungErlaubt(method, pathOnly, kopplungsArt)) return false;
+        if (ruheErlaubt(method, pathOnly, kopplungsArt)) return false;
         return !handyErlaubt(method, pathOnly, kopplungsArt);
     }
 
@@ -363,6 +379,10 @@ public final class ExternGuard {
         if (p.equals(UNTERWEGS_ABLEHNEN) || p.equals(ORTE) || p.equals(NAVI_UMKREIS)) {
             return at.greenchili.surfmate.auth.Kopplungen.RECHT_ROUTE;
         }
+        if (p.equals(ABSCHLEPP_PAUSE)) return at.greenchili.surfmate.auth.Kopplungen.RECHT_EINSTELLUNGEN;
+        if (p.equals(WerkstattApiHandler.PFAD) || p.startsWith(WerkstattApiHandler.PFAD + "/")) {
+            return at.greenchili.surfmate.auth.Kopplungen.RECHT_BESITZER;
+        }
         if (p.equals(HA_GERAETE_PFAD)) return at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE;
         if (p.equals(HA_GERAETE_ECHO_PFAD)) return at.greenchili.surfmate.auth.Kopplungen.RECHT_GERAETE_STEUERN;
         if (p.equals(LAUNCHER_LAYOUT_PFAD) || p.startsWith(LAUNCHER_LAYOUT_PFAD + "/") || p.equals(LAUNCHER_STAND_PFAD)) {
@@ -402,6 +422,12 @@ public final class ExternGuard {
             if (at.greenchili.surfmate.auth.Kopplungen.RECHT_APPS_INSTALLIEREN.equals(recht)) {
                 o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht).put("text", Messages.text(
                         "apk.recht_fehlt", "App installing permission missing – only the car screen can switch it on (Paired devices)."));
+                return o;
+            }
+            if (at.greenchili.surfmate.auth.Kopplungen.RECHT_EINSTELLUNGEN.equals(recht)
+                    || at.greenchili.surfmate.auth.Kopplungen.RECHT_BESITZER.equals(recht)) {
+                o.put("ok", false).put("grund", "nicht_erlaubt").put("recht", recht)
+                        .put("text", WebSitzungRechte.rechtFehlt(recht).getString("text"));
                 return o;
             }
             if (at.greenchili.surfmate.auth.Kopplungen.RECHT_SUPPORT.equals(recht)) {

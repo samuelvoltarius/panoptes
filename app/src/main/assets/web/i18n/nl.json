@@ -5370,7 +5370,7 @@
     "manual_vehicle_live": "Live uit de auto",
     "manual_vehicle_saved": "Handmatig opgeslagen",
     "manual_vehicle_new": "Nog niet toegevoegd",
-    "manual_vehicle_invalid": "Voer een naam, 5–120 kWh en een laadstatus van 0–100% in.",
+    "manual_vehicle_invalid": "Voer een naam, 5–150 kWh en een laadstatus van 0–100% in.",
     "manual_vehicle_saved_toast": "Voertuig opgeslagen.",
     "group_privacy": "App en gegevens",
     "group_privacy_hint": "Toestemmingen, energie en updates",
@@ -8309,6 +8309,7 @@
     "nicht_unterstuetzt": "Voor deze aanbieder is er geen lijst."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Van deze auto hebben we nog geen afbeelding.",
     "bitte": "Heb je een 3D-model van deze auto dat je ons kunt geven? We zouden je dankbaar zijn."
   },
   "webdav": {
@@ -8690,7 +8691,7 @@
     "abmelden": "Afmelden",
     "band": "Volledige toegang op afstand",
     "nicht_verfuegbar": "Alleen op het autoscherm.",
-    "erklaerung": "Hiermee bedien je je auto volledig vanaf je telefoon of pc: via de Panoptes-app of met een bevestiging in Telegram. Ook dan niet mogelijk: back-up, Telegram instellen en alles wat alleen op het autoscherm kan.",
+    "erklaerung": "Hiermee bedien je je auto volledig vanaf je telefoon of pc: via de Panoptes-app of met een bevestiging in Telegram. Ook dan niet mogelijk: back-up, Telegram instellen en alles wat alleen op het autoscherm kan. Je hoofdtelefoon mag dan zonder verdere bevestiging ook ramen, kofferbak, claxon, verlichting, rijmodi en shell-opdrachten gebruiken.",
     "schalter": "Volledig bedienen vanaf telefoon en pc",
     "aus_frage": "Uitzetten meldt alle apparaten af, ook dit. Doorgaan?",
     "nur_am_auto": "Aanzetten kan alleen op het autoscherm.",
@@ -8712,7 +8713,7 @@
     "telegram_genug": "Vandaag geen Telegram-berichten meer. Tik in de Panoptes-app op „Openen in browser”.",
     "nochmal": "Opnieuw",
     "frage_titel": "Ook vanaf telefoon en pc?",
-    "frage_text": "Wil je je auto ook vanaf je telefoon en pc volledig bedienen? Dat gaat dan via de Panoptes-app of met een bevestiging in Telegram. Je kunt het altijd weer uitzetten (pagina „Systeem”).",
+    "frage_text": "Wil je je auto ook vanaf je telefoon en pc volledig bedienen? Dat gaat dan via de Panoptes-app of met een bevestiging in Telegram. Je kunt het altijd weer uitzetten (pagina „Systeem”). Je hoofdtelefoon mag dan zonder verdere bevestiging ook ramen, kofferbak, claxon, verlichting, rijmodi en shell-opdrachten gebruiken.",
     "frage_spaeter": "Nee, later",
     "frage_ja": "Ja",
     "frage_fertig": "Klaar. Tik in de Panoptes-app op „Openen in browser” – of meld je in de browser aan via Telegram."

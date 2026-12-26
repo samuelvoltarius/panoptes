@@ -1,5 +1,5 @@
 {
- "version": 19,
+  "version": 20,
   "default": "seagull",
   "baseUrl": "https://byd.serveone.at/tiles/models/",
   "modellBitteUrl": "https://byd.serveone.at/panoptes/#installieren",
@@ -98,11 +98,43 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/e-fahrzeuge/seal",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "varianten": [
+        {
+          "id": "design_rwd",
+          "label": "Design RWD / Excellence AWD",
+          "nominalKwh": 82.5,
+          "quelle": "BYD Austria, Preisliste Seal MY26, S. 5-6 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        },
+        {
+          "id": "comfort_rwd",
+          "label": "Comfort RWD (61,4 kWh)",
+          "nominalKwh": 61.4,
+          "quelle": "BYD (DE), BYD SEAL: 61,4 kWh, Seite 7 – https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf",
+          "datum": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "sealion7",
-      "photo": {"file": "sealion7_japan_front.jpg", "sha256": "f8f3a8bb37c7a52d649a2ed21f9df8370dc78e8b12f679371f948911e3671a90", "author": "Kazyakuruma", "license": "CC0-1.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/BYD_Sealion_7%2C_RWD%2C_Japan%2C_2025%2C_front.jpg", "verdecken": [], "weg": [[0.43, 0.0, 0.55, 0.133]]},
+      "photo": {
+        "file": "sealion7_japan_front.jpg",
+        "sha256": "f8f3a8bb37c7a52d649a2ed21f9df8370dc78e8b12f679371f948911e3671a90",
+        "author": "Kazyakuruma",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/BYD_Sealion_7%2C_RWD%2C_Japan%2C_2025%2C_front.jpg",
+        "verdecken": [],
+        "weg": [
+          [
+            0.43,
+            0.0,
+            0.55,
+            0.133
+          ]
+        ]
+      },
       "name": "BYD Sealion 7",
       "file": "sealion7.glb",
       "sizeBytes": 98468,
@@ -151,11 +183,48 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/e-fahrzeuge/sealion-7",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "varianten": [
+        {
+          "id": "comfort_rwd",
+          "label": "Comfort RWD",
+          "nominalKwh": 82.5,
+          "quelle": "BYD Austria, Preisliste Sealion 7, S. 5-6 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        },
+        {
+          "id": "excellence_awd",
+          "label": "Excellence AWD",
+          "nominalKwh": 91.3,
+          "quelle": "BYD: UK Excellence AWD 91.3 kWh – https://www.byd.com/uk/electric-cars/sealion-7",
+          "datum": "2026-09-01"
+        }
+      ]
     },
     {
       "id": "shark",
-      "photo": {"file": "shark6_aurora-white.jpg", "sha256": "e74116075299c978dd31faaa994ed60fdf92956c72bda6c8e61206fabd8d3837", "author": "Ethan Llamas", "license": "CC-BY-SA-4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/BYD_Shark_6_DMO_Premium_Aurora_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "verdecken": [[0.465, 0.15, 0.51, 0.19], [0.855, 0.505, 0.94, 0.575]]},
+      "photo": {
+        "file": "shark6_aurora-white.jpg",
+        "sha256": "e74116075299c978dd31faaa994ed60fdf92956c72bda6c8e61206fabd8d3837",
+        "author": "Ethan Llamas",
+        "license": "CC-BY-SA-4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/BYD_Shark_6_DMO_Premium_Aurora_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "verdecken": [
+          [
+            0.465,
+            0.15,
+            0.51,
+            0.19
+          ],
+          [
+            0.855,
+            0.505,
+            0.94,
+            0.575
+          ]
+        ]
+      },
       "name": "BYD Shark",
       "file": "shark.glb",
       "sizeBytes": 99252,
@@ -211,7 +280,24 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/hybrid-fahrzeuge/shark",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "varianten": [
+        {
+          "id": "basis",
+          "label": "Basis",
+          "nominalKwh": 32.2,
+          "quelle": "BYD: SHARK DMO Super Hybrid Off-road Platform 32.2 kWh Blade Battery – https://media.byd.com/section/byd-shark/?lang=eng",
+          "datum": "2026-11-01"
+        },
+        {
+          "id": "br",
+          "label": "Shark (Brasilien)",
+          "nominalKwh": 29.6,
+          "quelle": "BYD (BR), BYD Shark: 29,6 kWh, Seite 3 – https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Shark_V2.pdf",
+          "datum": "2026-12-26"
+        }
+      ],
+      "waehlbar": true
     },
     {
       "id": "seal-u",
@@ -239,11 +325,42 @@
       "authorUrl": "https://sketchfab.com/NazhDesign",
       "source": "https://sketchfab.com/3d-models/2023-byd-song-plus-46546075cf4a40d4b75f010685168b9f",
       "title": "2023 BYD Song Plus",
-      "attribution": "„2023 BYD Song Plus“ von Nazh Design (https://sketchfab.com/3d-models/2023-byd-song-plus-46546075cf4a40d4b75f010685168b9f), Lizenz CC BY 4.0; verändert für Panoptes."
+      "attribution": "„2023 BYD Song Plus“ von Nazh Design (https://sketchfab.com/3d-models/2023-byd-song-plus-46546075cf4a40d4b75f010685168b9f), Lizenz CC BY 4.0; verändert für Panoptes.",
+      "varianten": [
+        {
+          "id": "comfort",
+          "label": "Comfort / Song Plus EV (Kolumbien)",
+          "nominalKwh": 71.8,
+          "quelle": "BYD Austria, Preisliste Seal U MY27, S. 5-6 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "nominalKwh": 87.0,
+          "quelle": "BYD Austria, Preisliste Seal U MY27, S. 5-6 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        }
+      ]
     },
     {
       "id": "seal-u-dmi",
-      "photo": {"file": "seal-u-dm-i_front.jpg", "sha256": "f815a4091fbae0b8e389dd9058e8fff0aeefd3bbd9f5c8d247f11101c2f74264", "author": "Alexander Migl", "license": "CC-BY-SA-4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9308.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "verdecken": [[0.075, 0.595, 0.205, 0.685]]},
+      "photo": {
+        "file": "seal-u-dm-i_front.jpg",
+        "sha256": "f815a4091fbae0b8e389dd9058e8fff0aeefd3bbd9f5c8d247f11101c2f74264",
+        "author": "Alexander Migl",
+        "license": "CC-BY-SA-4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9308.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "verdecken": [
+          [
+            0.075,
+            0.595,
+            0.205,
+            0.685
+          ]
+        ]
+      },
       "name": "BYD Seal U DM-i",
       "aliases": [
         "Seal U DM-i",
@@ -306,7 +423,23 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/hybrid-fahrzeuge/seal-u-dm-i",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "varianten": [
+        {
+          "id": "boost",
+          "label": "Boost / Design",
+          "nominalKwh": 18.3,
+          "quelle": "BYD: European Boost and Design 18.3 kWh – https://www.byd.com/material/byd-site/si/pdfs/2026-04/Seal_U_Dmi-0226-BPS-SLO.pdf",
+          "datum": "2026-08-02"
+        },
+        {
+          "id": "comfort_2027",
+          "label": "Comfort (Modelljahr 2027) / Design AWD (Modelljahr 2027) / Song Plus 1.5T DM-i (Brasilien) / Song Premium DM-i (Brasilien)",
+          "nominalKwh": 26.6,
+          "quelle": "BYD (DE), BYD SEAL U DM-i: 26,6 kWh, Seite 2 – https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
+          "datum": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "dolphin",
@@ -358,7 +491,23 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/e-fahrzeuge/dolphin",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "varianten": [
+        {
+          "id": "active",
+          "label": "Active / Boost / Special Edition (Brasilien)",
+          "nominalKwh": 44.9,
+          "quelle": "BYD: European Active and Boost 44.9 kWh – https://www.byd.com/content/dam/byd-site/pl/pdfs/dolphin/Dolphin-0524-BPS-PL-V1-web.pdf",
+          "datum": "2026-08-02"
+        },
+        {
+          "id": "comfort",
+          "label": "Comfort / Design / Dolphin Plus (Brasilien)",
+          "nominalKwh": 60.4,
+          "quelle": "BYD Austria, Preisliste Dolphin MY2025, S. 4-5 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        }
+      ]
     },
     {
       "id": "atto3",
@@ -452,7 +601,22 @@
     },
     {
       "id": "atto2",
-      "photo": {"file": "atto2_front.jpg", "sha256": "91930b92a01b040b7ea45ee2bf25afa6adb0fb4290a708098c89611bffb66d39", "author": "Alexander Migl", "license": "CC-BY-SA-4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8763.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/BYD_Atto_2_DSC_8763.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "verdecken": [[0.105, 0.61, 0.265, 0.71]]},
+      "photo": {
+        "file": "atto2_front.jpg",
+        "sha256": "91930b92a01b040b7ea45ee2bf25afa6adb0fb4290a708098c89611bffb66d39",
+        "author": "Alexander Migl",
+        "license": "CC-BY-SA-4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8763.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/BYD_Atto_2_DSC_8763.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "verdecken": [
+          [
+            0.105,
+            0.61,
+            0.265,
+            0.71
+          ]
+        ]
+      },
       "name": "BYD Atto 2",
       "file": "atto2.glb",
       "sizeBytes": 101724,
@@ -477,7 +641,23 @@
       "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
       "title": "BYD Atto 2 (Panoptes-Eigenbau)",
       "attribution": "„BYD Atto 2 (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
-      "stil": "eigenbau-stilisiert"
+      "stil": "eigenbau-stilisiert",
+      "varianten": [
+        {
+          "id": "basis",
+          "label": "Basis (45,1 kWh)",
+          "nominalKwh": 45.1,
+          "quelle": "BYD: European 45.1 kWh Blade Battery – https://www.byd.com/es-es/vehiculos-electricos/atto-2.html",
+          "datum": "2026-09-04"
+        },
+        {
+          "id": "comfort",
+          "label": "Comfort",
+          "nominalKwh": 64.8,
+          "quelle": "BYD Austria, Preisliste Atto 2, S. 5-6 (abgerufen 20.10.2026)",
+          "datum": "2026-10-20"
+        }
+      ]
     },
     {
       "id": "han",
@@ -509,7 +689,22 @@
     },
     {
       "id": "tang",
-      "photo": {"file": "tang-ev_snowy-white_01.jpg", "sha256": "c93dda5bc181accc781cdeddaf831e38def29c21114469e22ef0f03a5a3ca65c", "author": "Ethan Llamas", "license": "CC-BY-SA-4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/BYD_Tang_EV_Snowy_White_01.jpg", "verdecken": [[0.84, 0.565, 0.935, 0.645]]},
+      "photo": {
+        "file": "tang-ev_snowy-white_01.jpg",
+        "sha256": "c93dda5bc181accc781cdeddaf831e38def29c21114469e22ef0f03a5a3ca65c",
+        "author": "Ethan Llamas",
+        "license": "CC-BY-SA-4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/BYD_Tang_EV_Snowy_White_01.jpg",
+        "verdecken": [
+          [
+            0.84,
+            0.565,
+            0.935,
+            0.645
+          ]
+        ]
+      },
       "name": "BYD Tang",
       "file": "tang.glb",
       "sizeBytes": 100620,
@@ -557,8 +752,66 @@
     },
     {
       "id": "m6",
-      "photo": {"file": "m6_airport.jpg", "sha256": "ff4ac03fc2cf70e0c1d873c86509281fdfdfd5ce6a191993a8e3c6ebf4d94818", "author": "Bahnfrend", "license": "CC-BY-SA-4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_M6,_Soekarno-Hatta_International_Airport,_2025_(01).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/BYD_M6%2C_Soekarno-Hatta_International_Airport%2C_2025_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "verdecken": [[0.77, 0.38, 0.89, 0.56]],
-        "weg": [[0.0, 0.0, 1.0, 0.32], [0.858, 0.0, 1.0, 1.0], [0.765, 0.32, 0.8, 0.49], [0.8, 0.32, 0.82, 0.505], [0.82, 0.32, 0.835, 0.52], [0.835, 0.32, 0.85, 0.54], [0.85, 0.32, 0.86, 0.56]]},
+      "photo": {
+        "file": "m6_airport.jpg",
+        "sha256": "ff4ac03fc2cf70e0c1d873c86509281fdfdfd5ce6a191993a8e3c6ebf4d94818",
+        "author": "Bahnfrend",
+        "license": "CC-BY-SA-4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_M6,_Soekarno-Hatta_International_Airport,_2025_(01).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/BYD_M6%2C_Soekarno-Hatta_International_Airport%2C_2025_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "verdecken": [
+          [
+            0.77,
+            0.38,
+            0.89,
+            0.56
+          ]
+        ],
+        "weg": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.32
+          ],
+          [
+            0.858,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.765,
+            0.32,
+            0.8,
+            0.49
+          ],
+          [
+            0.8,
+            0.32,
+            0.82,
+            0.505
+          ],
+          [
+            0.82,
+            0.32,
+            0.835,
+            0.52
+          ],
+          [
+            0.835,
+            0.32,
+            0.85,
+            0.54
+          ],
+          [
+            0.85,
+            0.32,
+            0.86,
+            0.56
+          ]
+        ]
+      },
       "name": "BYD M6",
       "file": "m6.glb",
       "sizeBytes": 95144,
@@ -588,7 +841,10 @@
     {
       "id": "seagull",
       "top": true,
-      "aliases": ["dolphin-surf", "dolphin surf"],
+      "aliases": [
+        "dolphin-surf",
+        "dolphin surf"
+      ],
       "name": "BYD Seagull",
       "file": "seagull.glb",
       "sizeBytes": 922532,
@@ -658,7 +914,22 @@
     },
     {
       "id": "seal6-gt",
-      "photo": {"file": "seal6-gt_003.jpg", "sha256": "281a1a778aedebd24a7415a925660873420850915302f10cad7df4a2b3085552", "author": "Quzhouliulian", "license": "CC0-1.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/BYD_Seal_06_GT_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "verdecken": [[0.265, 0.4, 0.36, 0.46]]},
+      "photo": {
+        "file": "seal6-gt_003.jpg",
+        "sha256": "281a1a778aedebd24a7415a925660873420850915302f10cad7df4a2b3085552",
+        "author": "Quzhouliulian",
+        "license": "CC0-1.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/BYD_Seal_06_GT_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "verdecken": [
+          [
+            0.265,
+            0.4,
+            0.36,
+            0.46
+          ]
+        ]
+      },
       "name": "BYD Seal 6 GT",
       "file": "seal6-gt.glb",
       "sizeBytes": 96176,
@@ -684,7 +955,8 @@
       "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
       "title": "BYD Seal 6 GT (Panoptes-Eigenbau)",
       "attribution": "„BYD Seal 6 GT (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
-      "stil": "eigenbau-stilisiert"
+      "stil": "eigenbau-stilisiert",
+      "waehlbar": true
     },
     {
       "id": "seal6-dmi-touring",
@@ -730,7 +1002,8 @@
           "quelle": "BYD SEAL 6 DM-i Touring specification",
           "datum": "2026-11-01"
         }
-      ]
+      ],
+      "waehlbar": true
     },
     {
       "id": "destroyer",
@@ -759,9 +1032,279 @@
       "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
       "title": "BYD Seal 5 DM-i (Panoptes-Eigenbau)",
       "attribution": "„BYD Seal 5 DM-i (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
-      "stil": "eigenbau-stilisiert"
+      "stil": "eigenbau-stilisiert",
+      "varianten": [
+        {
+          "id": "basis",
+          "label": "Basis / King DM-i GS (Brasilien)",
+          "nominalKwh": 18.3,
+          "quelle": "BYD: SEAL 5 DM-i / Destroyer 05 export configuration 18.3 kWh – https://media.byd.com/byd-launches-seal-5-dm-i-offering-long-range-super-dm-hybrid-tech-and-low-running-costs/?lang=eng",
+          "datum": "2026-08-02"
+        },
+        {
+          "id": "king_gl_br",
+          "label": "King DM-i GL (Brasilien)",
+          "nominalKwh": 8.3,
+          "quelle": "BYD (BR), BYD King DM-i: 8,3 kWh, Seite 3 – https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-02-07-2026/BYD_King_FichaTecnica_2026.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "seal5_ar",
+          "label": "Seal 5 DM-i (Argentinien)",
+          "nominalKwh": 7.68,
+          "quelle": "BYD (AR), BYD SEAL 5 DM-i: 7,68 kWh, Seite 2 – https://www.byd.com/material/__CN/byd-site/ar/flyers_argentina/Ficha_Tecnica-SEAL_5_DM-i%20ARG.pdf",
+          "datum": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "atto2-dmi",
+      "name": "BYD Atto 2 DM-i",
+      "aliases": [
+        "Atto 2 DM-i"
+      ],
+      "phev": true,
+      "varianten": [
+        {
+          "id": "active",
+          "label": "Active / GL (Brasilien)",
+          "nominalKwh": 7.8,
+          "quelle": "BYD (DE), BYD ATTO 2 DM-i: 7,8 kWh, Seite 2 – https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "boost",
+          "label": "Boost",
+          "nominalKwh": 18.3,
+          "quelle": "BYD (DE), BYD ATTO 2 DM-i: 18,3 kWh, Seite 2 – https://www.byd.com/material/byd-site/de/pdfs/atto-2-dm-i/BYD_Broschure_Atto_2_DMi-v1_2026-b.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "gs_br",
+          "label": "GS (Brasilien)",
+          "nominalKwh": 18.03,
+          "quelle": "BYD (BR), Atto 2 DM-i: 18,03 kWh, Seite 3 – https://www.byd.com/material/__CN/byd-site/br/fichas-tecnicas-2026/update-13-07-2026/07-13-2026---ficha-txiunica/BYD_Atto2_V2.pdf",
+          "datum": "2026-12-26"
+        }
+      ],
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "seal6-dmi",
+      "name": "BYD Seal 6 DM-i",
+      "aliases": [
+        "Seal 6 DM-i"
+      ],
+      "phev": true,
+      "varianten": [
+        {
+          "id": "boost",
+          "label": "Boost",
+          "nominalKwh": 10.08,
+          "quelle": "BYD (EU (Artikel FR)), SEAL 6 DM-i / TOURING: 10,08 kWh – https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "comfort",
+          "label": "Comfort / Comfort Lite",
+          "nominalKwh": 19,
+          "quelle": "BYD (EU (Artikel FR)), SEAL 6 DM-i / TOURING: 19 kWh – https://media.byd.com/byd-launches-seal-6-dm-i-sedan-and-wagon-bringing-the-freedom-of-super-hybrid-technology/?lang=eng",
+          "datum": "2026-12-26"
+        }
+      ],
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "dolphin-g-dmi",
+      "name": "BYD Dolphin G DM-i",
+      "aliases": [
+        "Dolphin G DM-i",
+        "Dolphin G"
+      ],
+      "phev": true,
+      "varianten": [
+        {
+          "id": "active",
+          "label": "Active",
+          "nominalKwh": 7.4,
+          "quelle": "BYD (DE), BYD Dolphin G DM-i: 7,4 kWh, Seite 7 – https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "boost",
+          "label": "Boost / Comfort / Sport",
+          "nominalKwh": 18.3,
+          "quelle": "BYD (DE), BYD Dolphin G DM-i: 18,3 kWh, Seite 7 – https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf",
+          "datum": "2026-12-26"
+        }
+      ],
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "sealion5-dmi",
+      "name": "BYD Sealion 5 DM-i",
+      "aliases": [
+        "Sealion 5 DM-i",
+        "Sealion 5"
+      ],
+      "phev": true,
+      "varianten": [
+        {
+          "id": "comfort",
+          "label": "Comfort",
+          "nominalKwh": 12.96,
+          "quelle": "BYD (EU (Artikel FR)), SEALION 5 DM-i: 12,96 kWh – https://media.byd.com/byd-launches-sealion-5-dm-i-the-family-suv-with-super-hybrid-real-world-flexibility/?lang=eng",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "nominalKwh": 18.3,
+          "quelle": "BYD (PL), BYD SEALION 5 DM-i: 18,3 kWh, Seite 7 – https://www.byd.com/material/__EU/byd-site/pl/news-details/broszury_06_2026/01_07/SEALION%205_1906_2026_BPS_PL_V4%20web.pdf",
+          "datum": "2026-12-26"
+        }
+      ],
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "atto8-ev",
+      "name": "BYD Atto 8 EV",
+      "aliases": [
+        "Atto 8 EV"
+      ],
+      "nominalKwh": 115,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "atto8-dmp",
+      "name": "BYD Atto 8 DM-p",
+      "aliases": [
+        "Atto 8 DM-p"
+      ],
+      "phev": true,
+      "nominalKwh": 35.6,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "song-pro-dmi",
+      "name": "BYD Song Pro DM-i",
+      "aliases": [
+        "Song Pro DM-i",
+        "Song Pro",
+        "BYD Song Pro"
+      ],
+      "phev": true,
+      "varianten": [
+        {
+          "id": "gl_br",
+          "label": "GL (Brasilien)",
+          "nominalKwh": 13.1,
+          "quelle": "BYD (BR), Novo Song Pro (DM-i Flex): 13,1 kWh, Seite 3 – https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "gs_br",
+          "label": "GS (Brasilien) / GS (Chile)",
+          "nominalKwh": 18.3,
+          "quelle": "BYD (BR), Novo Song Pro (DM-i Flex): 18,3 kWh, Seite 3 – https://www.byd.com/material/__CN/byd-site/br/product/songpro-flex/BYD_SongProFlex_Rev3_05_08_2026.pdf",
+          "datum": "2026-12-26"
+        },
+        {
+          "id": "gl_cl",
+          "label": "GL (Chile)",
+          "nominalKwh": 12.9,
+          "quelle": "BYD (CL), BYD Song Pro: 12,9 kWh, Seite 2 – https://www.byd.com/material/byd-site/cl/product-detail/BYD-SONG-PRO-CHILE.pdf",
+          "datum": "2026-12-26"
+        }
+      ],
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "m9",
+      "name": "BYD M9",
+      "aliases": [
+        "M9 DM-i"
+      ],
+      "phev": true,
+      "nominalKwh": 20.39,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "ti7",
+      "name": "BYD Ti7",
+      "aliases": [
+        "BYD Ti 7",
+        "Ti 7"
+      ],
+      "phev": true,
+      "nominalKwh": 26.6,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-z9gt-ev",
+      "name": "Denza Z9GT EV",
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-z9gt-dm",
+      "name": "Denza Z9GT DM",
+      "aliases": [
+        "Denza Z9GT DM-i"
+      ],
+      "phev": true,
+      "nominalKwh": 63.82,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-d9-dmi",
+      "name": "Denza D9 DM-i",
+      "aliases": [
+        "Denza D9"
+      ],
+      "phev": true,
+      "nominalKwh": 58.5,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-b5",
+      "name": "Denza B5",
+      "phev": true,
+      "nominalKwh": 31.8,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-b8",
+      "name": "Denza B8",
+      "phev": true,
+      "nominalKwh": 36.8,
+      "verfuegbar": false,
+      "waehlbar": true
+    },
+    {
+      "id": "denza-bao3",
+      "name": "Denza Bao 3",
+      "aliases": [
+        "Bao 3"
+      ],
+      "nominalKwh": 86.3,
+      "verfuegbar": false,
+      "waehlbar": true
     }
   ],
   "hinweis": "Gemeinsames Modell-Manifest für Panoptes und EV-Cockpit (byd.serveone.at/tiles/models/). Lizenzen je Modell in license/author/source; Namensnennung in der App unter „Über / Lizenzen“.",
-  "paintsHinweis": "paints je Modell: offizielle Lacknamen laut byd.com/de (Modellseite bzw. offizielle Broschüre; Stand paintsStand, Quelle paintsQuelle). hex ist eine Näherung („Farbton ähnlich“), null = nicht verlässlich bestimmbar. Modelle ohne bzw. nur teilweise belegte Liste haben kein paints; dort gelten paintPresets nur als Beispiel. Abgleich mit LACKE_BYD.json (Koordination)."
+  "paintsHinweis": "paints je Modell: offizielle Lacknamen laut byd.com/de (Modellseite bzw. offizielle Broschüre; Stand paintsStand, Quelle paintsQuelle). hex ist eine Näherung („Farbton ähnlich“), null = nicht verlässlich bestimmbar. Modelle ohne bzw. nur teilweise belegte Liste haben kein paints; dort gelten paintPresets nur als Beispiel. Abgleich mit LACKE_BYD.json (Koordination).",
+  "waehlbarHinweis": "waehlbar true bei verfuegbar false: Modell lässt sich auswählen, hat aber noch kein freigegebenes 3D-Modell; gezeigt wird das Foto oder die neutrale Silhouette, nie ein fremdes Auto. Werte aus gemeinsam/fahrzeuge.json."
 }

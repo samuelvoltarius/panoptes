@@ -977,7 +977,7 @@ public class PerformanceApiHandler {
      * POST /api/performance/soh/nominal — set or clear the user-set nominal kWh.
      * Body: {"nominalKwh": 82.5}  → sets user override
      *       {"nominalKwh": null}  → clears override, re-runs auto-detect
-     * Validates the outer 5-120 kWh range; SohEstimator enforces the
+     * Validates the outer 5-150 kWh range; SohEstimator enforces the
      * drivetrain-specific 5 kWh PHEV / 15 kWh BEV floor.
      */
     private static boolean handleSohSetNominal(String body, OutputStream out) throws Exception {
@@ -1007,10 +1007,10 @@ public class PerformanceApiHandler {
                 // SohEstimator does the strict
                 // per-drivetrain validation; we just gate the API range so
                 // an obviously implausible value bounces with a clear error.
-                if (!Double.isFinite(kwh) || kwh < 5.0 || kwh > 120.0) {
+                if (!Double.isFinite(kwh) || kwh < 5.0 || kwh > at.greenchili.surfmate.abrp.SohEstimator.MAX_PLAUSIBLE_KWH) {
                     JSONObject err = new JSONObject();
                     err.put("success", false);
-                    err.put("error", "nominalKwh must be between 5 and 120");
+                    err.put("error", "nominalKwh must be between 5 and 150");
                     HttpResponse.sendJson(out, err.toString());
                     return true;
                 }

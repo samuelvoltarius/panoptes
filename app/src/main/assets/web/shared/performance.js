@@ -3343,6 +3343,7 @@ BYD.performance = {
         // Cache so the change handler can look up nominalKwh by id without
         // re-parsing the manifest each time the user moves the dropdown.
         this._modelNominalById = {};
+        var groessen = {};   // 0.1.43.56: mehrere Akkus je Modell → nur als Vorschlag im leeren Feld
         for (var i = 0; i < models.length; i++) {
             var m = models[i];
             var opt = document.createElement('option');
@@ -3360,6 +3361,7 @@ BYD.performance = {
             if (m.id && typeof m.nominalKwh === 'number' && m.nominalKwh > 0) {
                 this._modelNominalById[m.id] = m.nominalKwh;
             }
+            groessen[m.id] = (m.varianten || []).map(function(v) { return v.nominalKwh; }).join(' / ');
         }
         // Auto-fill the kWh input when the user changes model so the
         // displayed capacity reflects the new pack rather than the old
@@ -3370,8 +3372,11 @@ BYD.performance = {
             var input = document.getElementById('sohCapacityModalInput');
             if (!input) return;
             var kwh = self._modelNominalById[modelSel.value];
+            input.placeholder = groessen[modelSel.value] || '';
             if (typeof kwh === 'number' && kwh > 0) {
                 input.value = kwh.toFixed(1);
+            } else if (modelSel.value) {
+                input.value = '';   // Größe des vorigen Modells nicht stehen lassen
             }
         };
     },
@@ -3387,8 +3392,8 @@ BYD.performance = {
         var modelSel = document.getElementById('sohCapacityModalModel');
         var saveButton = document.getElementById('sohCapacityModalSave');
         var kwh = input ? parseFloat(input.value) : NaN;
-        if (isNaN(kwh) || kwh < 5 || kwh > 120) {
-            alert(BYD.i18n.t('soh.modal_capacity_label') + ': 5 - 120');
+        if (isNaN(kwh) || kwh < 5 || kwh > 150) {
+            alert(BYD.i18n.t('soh.modal_capacity_label') + ': 5 - 150');
             return;
         }
         var modelId = modelSel ? modelSel.value : '';

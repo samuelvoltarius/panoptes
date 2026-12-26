@@ -3357,6 +3357,8 @@
   },
   "websitzung": {
     "nie_web": "This only works on the car screen or with a login, not in the web interface of the app.",
+    "regel_nie": "This triggers something that is locked from the phone (for example windows, tailgate, horn, exterior lights or shell). Saving and enabling it only works on the car screen or with a login. Your main phone may do this when full control from phone and PC is switched on in the car (page “System”).",
+    "nur_im_stand": "From the phone this only works while the car is parked.",
     "passkey_noetig": "The web interface only opens the boot with the “Unlock” permission and a fresh fingerprint or Face ID confirmation.",
     "rueckfrage": "This can be seen or heard outside the car. Trigger it now?",
     "recht_fehlt": "This phone lacks the permission “{0}”. Switch it on in the car under Paired devices.",
@@ -3367,7 +3369,10 @@
       "signal": "Horn & lights",
       "laden": "Charging in the car",
       "tacho": "Cluster",
-      "route": "Route"
+      "route": "Route",
+      "einstellungen": "Settings",
+      "wallbox": "Wallbox",
+      "besitzer": "Owner"
     }
   },
   "byd_cloud": {

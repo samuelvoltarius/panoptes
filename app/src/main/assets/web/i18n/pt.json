@@ -5376,7 +5376,7 @@
     "manual_vehicle_live": "Em direto do carro",
     "manual_vehicle_saved": "Guardado manualmente",
     "manual_vehicle_new": "Ainda não criado",
-    "manual_vehicle_invalid": "Introduz um nome, 5–120 kWh e um valor de bateria de 0–100 %.",
+    "manual_vehicle_invalid": "Introduz um nome, 5–150 kWh e um valor de bateria de 0–100 %.",
     "manual_vehicle_saved_toast": "O veículo foi guardado.",
     "group_privacy": "App e dados",
     "group_privacy_hint": "Permissões, energia e atualizações",
@@ -8320,6 +8320,7 @@
     "nicht_unterstuetzt": "Não há lista para este fornecedor."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Ainda não temos uma imagem deste carro.",
     "bitte": "Tens um modelo 3D deste carro que nos possas dar? Ficaríamos gratos."
   },
   "webdav": {
@@ -8701,7 +8702,7 @@
     "abmelden": "Terminar sessão",
     "band": "Acesso total à distância",
     "nicht_verfuegbar": "Só no ecrã do carro.",
-    "erklaerung": "Assim controlas o teu carro por completo pelo telemóvel ou PC: pela app Panoptes ou com uma confirmação no Telegram. Mesmo assim, não é possível: cópia de segurança, configurar o Telegram e tudo o que só funciona no ecrã do carro.",
+    "erklaerung": "Assim controlas o teu carro por completo pelo telemóvel ou PC: pela app Panoptes ou com uma confirmação no Telegram. Mesmo assim, não é possível: cópia de segurança, configurar o Telegram e tudo o que só funciona no ecrã do carro. O teu telemóvel principal pode então usar também janelas, bagageira, buzina, luzes, modos de condução e comandos shell sem mais confirmação.",
     "schalter": "Controlar tudo pelo telemóvel e PC",
     "aus_frage": "Desligar termina a sessão em todos os dispositivos, incluindo este. Continuar?",
     "nur_am_auto": "Só se pode ligar no ecrã do carro.",
@@ -8723,7 +8724,7 @@
     "telegram_genug": "Hoje não há mais mensagens do Telegram. Na app Panoptes, toca em «Abrir no navegador».",
     "nochmal": "Outra vez",
     "frage_titel": "Também pelo telemóvel e PC?",
-    "frage_text": "Queres controlar o teu carro por completo também pelo telemóvel e PC? Funciona pela app Panoptes ou com uma confirmação no Telegram. Podes desligar a qualquer momento (página «Sistema»).",
+    "frage_text": "Queres controlar o teu carro por completo também pelo telemóvel e PC? Funciona pela app Panoptes ou com uma confirmação no Telegram. Podes desligar a qualquer momento (página «Sistema»). O teu telemóvel principal pode então usar também janelas, bagageira, buzina, luzes, modos de condução e comandos shell sem mais confirmação.",
     "frage_spaeter": "Não, mais tarde",
     "frage_ja": "Sim",
     "frage_fertig": "Feito. Na app Panoptes, toca em «Abrir no navegador» – ou inicia sessão no navegador pelo Telegram."

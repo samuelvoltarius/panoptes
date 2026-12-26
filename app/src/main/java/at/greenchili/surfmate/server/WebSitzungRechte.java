@@ -27,6 +27,8 @@ import java.util.Set;
  *   <li>Außen Sicht- oder Hörbares ({@link #AUSSEN}) zusätzlich nur mit Rückfrage ({@code bestaetigt:true}) und
  *       Eintrag im Befehls-Log (REGEL A+); Ausschalten geht ohne.</li>
  *   <li>Kofferraum nur mit {@code aufsperren} und frischer Passkey-Bestätigung ({@link #PASSKEY}).</li>
+ *   <li>0.1.43.56 Haupt-Handy ({@link Kopplungen#istHauptHandy}): alles davon, dazu {@link #HAUPT} und jede Regel-Aktion.
+ *       Fenster, Kofferraum, Assistenz und Probeläufe nur im Stand, Öffnen und außen Sicht-/Hörbares mit Rückfrage.</li>
  * </ul>
  * Ein PC bleibt strenger bei {@link WebHandyGuard#PC_WEB_SCHREIBEN}.
  */
@@ -43,7 +45,24 @@ public final class WebSitzungRechte {
     static final String[] BEREICHE = {
             "/api/vehicle", "/api/camping", "/api/navi",
             "/api/system/ivi-reboot", "/api/system/background-access",
-            "/api/audio/engine-sound", "/api/audio/avas-tone"};
+            "/api/audio/engine-sound", "/api/audio/avas-tone",
+            // 0.1.43.56: Wächter, seine Einstellungen und die Wege, hinter denen er sich ebenfalls schalten lässt
+            "/api/surveillance", "/api/recording/mode", "/api/stop", "/api/stopall", "/api/settings/unified",
+            "/api/automations", "/api/action-groups", "/api/keymap", "/api/quick-controls", "/api/oem-dashcam",
+            // hier legt bzw. löst auch der KI-Assistent Regeln und Aktionen aus (Inhalt prüft RegelRechte)
+            RegelRechte.KI_REGEL, RegelRechte.KI_AKTION};
+
+    /**
+     * 0.1.43.56: In diesen Bereichen gilt für jeden nicht einzeln eingeordneten Schreibpfad das Recht
+     * {@code einstellungen}, dasselbe wie für {@code /api/einstellungen} ({@link Kopplungen#einstellungenSchreiben}).
+     */
+    static final String[] NUR_EINSTELLUNGEN = {
+            "/api/surveillance", "/api/recording/mode", "/api/stop", "/api/stopall", "/api/settings/unified",
+            "/api/automations", "/api/action-groups", "/api/keymap", "/api/quick-controls", "/api/oem-dashcam"};
+
+    /** Diese Wege schalten mit jeder Methode, auch mit GET: hier zählt Lesen nicht als harmlos. */
+    static final String[] SCHALTET_IMMER = {
+            "/api/surveillance/enable", "/api/surveillance/disable", "/api/stop", "/api/stopall"};
 
     /** Schreibender Pfad → nötiges Recht, {@link #NIE} oder {@link #FREI}. */
     static final Map<String, String> PFADE;
@@ -86,6 +105,19 @@ public final class WebSitzungRechte {
         // 0.1.43.39 (V-5): „Ankunft teilen“ nur am Display oder mit Login; den Stand meldet nur die App am Auto
         m.put("/api/navi/ankunft", NIE);
         m.put("/api/navi/ankunft/stand", NIE);
+        // 0.1.43.56 Wächter: ein Handy ohne das Recht „Einstellungen“ schaltet ihn auch im Browser nicht und pausiert nichts
+        for (String p : new String[]{"enable", "disable", "standard-an", "config", "abschlepp-pause", "safe-locations"}) {
+            m.put("/api/surveillance/" + p, Kopplungen.RECHT_EINSTELLUNGEN);
+        }
+        // Neustart der Kamera vorbereiten: nur Panoptes selbst (Updater, Telegram)
+        m.put("/api/surveillance/prepare-restart", NIE);
+        m.put("/api/surveillance/abort-restart", NIE);
+        m.put("/api/settings/unified", Kopplungen.RECHT_EINSTELLUNGEN);
+        // 0.1.43.56 Regeln und Tasten: Ereignisse und Tastendrücke meldet nur die App am Auto selbst
+        m.put("/api/automations/event", NIE);
+        m.put("/api/keymap/inject", NIE);
+        m.put(RegelRechte.KI_REGEL, Kopplungen.RECHT_EINSTELLUNGEN);
+        m.put(RegelRechte.KI_AKTION, FREI);   // das Recht je Aktion verlangt RegelRechte
         PFADE = Collections.unmodifiableMap(m);
     }
 
@@ -95,6 +127,26 @@ public final class WebSitzungRechte {
 
     /** Nur mit frischer Passkey-Bestätigung (wie das Web-Aufsperren 0.1.33). */
     static final Set<String> PASSKEY = Collections.singleton("/api/vehicle/trunk");
+
+    /** Sonst {@link #NIE}, für das Haupt-Handy offen. Der Rest von NIE meldet nur die App am Auto selbst. */
+    static final Set<String> HAUPT = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "/api/vehicle/window", "/api/vehicle/setting", "/api/vehicle/adas", "/api/vehicle/system",
+            "/api/system/ivi-reboot")));
+
+    /** Vom Haupt-Handy nur im Stand (nie aus der Ferne ins Fahren eingreifen). */
+    static final Set<String> HAUPT_IM_STAND = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "/api/vehicle/window", "/api/vehicle/trunk", "/api/vehicle/setting", "/api/vehicle/adas")));
+
+    /** Steht das Auto? Wie beim Fenster-Knopf der Handy-App; im Test ersetzbar. Fehler = nein. */
+    static volatile java.util.function.BooleanSupplier imStand = () -> HandyApiHandler.umgebung.imStand();
+
+    private static boolean steht() {
+        try {
+            return imStand.getAsBoolean();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
 
     /** Handy-App ({@code /api/handy/v1/aktion}): Aktion → nötiges Recht; unbekannt = null. */
     static final Map<String, String> HANDY_AKTIONEN;
@@ -143,11 +195,19 @@ public final class WebSitzungRechte {
     /** Regelt diese Tabelle den Pfad? */
     public static boolean geregelt(String pathOnly) {
         String p = reinerPfad(pathOnly);
-        if (p == null) return false;
-        for (String b : BEREICHE) {
-            if (b.endsWith("/") ? p.startsWith(b) : (p.equals(b) || p.startsWith(b + "/"))) return true;
-        }
+        return p != null && in(BEREICHE, p);
+    }
+
+    private static boolean in(String[] bereiche, String p) {
+        for (String b : bereiche) if (p.equals(b) || p.startsWith(b + "/")) return true;
         return false;
+    }
+
+    /** Trägt die Kopplung dieses Recht? {@code einstellungen} mit derselben Regel wie {@code /api/einstellungen}. */
+    static boolean hat(Kopplungen k, String kid, String recht) {
+        if (kid == null) return false;
+        if (!Kopplungen.RECHT_EINSTELLUNGEN.equals(recht)) return k.hatRecht(kid, recht);
+        return Kopplungen.ART_WEB.equals(k.art(kid)) || k.einstellungenSchreiben(kid);
     }
 
     /**
@@ -155,11 +215,13 @@ public final class WebSitzungRechte {
      * Bereich), sonst ein Recht, {@link #NIE} oder {@link #FREI}. Nicht eingeordnete Pfade im Bereich: {@link #NIE}.
      */
     public static String noetig(String method, String pathOnly) {
-        if (lesend(method) || !geregelt(pathOnly)) return null;
+        if (!geregelt(pathOnly)) return null;
         String p = reinerPfad(pathOnly);
+        if (lesend(method) && !in(SCHALTET_IMMER, p)) return null;
         if (p.contains("..") || p.contains("//")) return NIE;
         String r = PFADE.get(p);
-        return r == null ? NIE : r;
+        if (r != null) return r;
+        return in(NUR_EINSTELLUNGEN, p) ? Kopplungen.RECHT_EINSTELLUNGEN : NIE;
     }
 
     /** Prüf-Umgebung (Kofferraum-Passkey); im Test ersetzbar. */
@@ -185,22 +247,37 @@ public final class WebSitzungRechte {
      */
     public static JSONObject pruefe(String method, String pathOnly, String body, String kid, Kopplungen k, long jetzt) {
         String noetig = noetig(method, pathOnly);
-        if (noetig == null || FREI.equals(noetig)) return null;
+        boolean haupt = kid != null && k.istHauptHandy(kid);
         String p = reinerPfad(pathOnly);
         try {
-            if (NIE.equals(noetig)) {
+            if (haupt && !lesend(method) && (HAUPT_IM_STAND.contains(p) || WebHandyGuard.startetRegel(p)) && !steht()) {
+                return new JSONObject().put("status", 409).put("ok", false).put("grund", "nicht_im_stand")
+                        .put("text", Messages.text("websitzung.nur_im_stand", "Das geht vom Handy aus nur, wenn das Auto steht."));
+            }
+            if (noetig == null) return null;
+            if (haupt && HAUPT.contains(p)) noetig = FREI;
+            // Ein PC schaltet den Wächter nie (WebHandyGuard.PC_WEB_SCHREIBEN), auch nicht über einen GET-Weg
+            if (NIE.equals(noetig) || (kid != null && k.istPc(kid) && WebHandyGuard.pcBlocks("POST", p))) {
                 return new JSONObject().put("status", 403).put("ok", false).put("grund", "nie_web")
                         .put("text", Messages.text("websitzung.nie_web",
                                 "Das geht nur am Autobildschirm oder mit Login, nicht in der Weboberfläche der App."));
             }
-            if (kid == null || !k.hatRecht(kid, noetig)) return rechtFehlt(noetig);
+            if (!haupt && !FREI.equals(noetig) && !hat(k, kid, noetig)) return rechtFehlt(noetig);
             JSONObject req = null;
             try {
                 req = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
             } catch (Exception ignored) {
                 req = new JSONObject();
             }
-            if (PASSKEY.contains(p)) {
+            // 0.1.43.56: eine gespeicherte oder scharf geschaltete Regel, Gruppe oder Taste darf nicht mehr als das Handy selbst
+            RegelRechte.Bedarf bedarf = haupt ? new RegelRechte.Bedarf() : RegelRechte.bedarf(method, p, req);
+            if (bedarf.nie) {
+                return new JSONObject().put("status", 403).put("ok", false).put("grund", "nie_web")
+                        .put("text", Messages.text("websitzung.regel_nie",
+                                "Das löst etwas aus, das vom Handy aus gesperrt ist (zum Beispiel Fenster, Kofferraum, Hupe, Licht außen oder Shell). Speichern und Einschalten geht nur am Autobildschirm oder mit Login."));
+            }
+            for (String recht : bedarf.rechte) if (!hat(k, kid, recht)) return rechtFehlt(recht);
+            if (PASSKEY.contains(p) && !haupt) {
                 JSONObject w = req.optJSONObject("webauthn");
                 String g = w == null ? "passkey_noetig" : passkey.pruefe(k, kid, w, jetzt);
                 if (g != null) {
@@ -210,7 +287,8 @@ public final class WebSitzungRechte {
                 }
                 BefehlsLog.ereignis("kofferraum_passkey", null, null, null);   // Protokoll: mit Passkey bestätigt
             }
-            if (AUSSEN.contains(p) && !aus(p, req)) {
+            boolean oeffnet = haupt && (PASSKEY.contains(p) || "/api/vehicle/window".equals(p));
+            if ((AUSSEN.contains(p) || oeffnet) && !aus(p, req)) {
                 if (!req.optBoolean("bestaetigt", false)) {
                     return new JSONObject().put("status", 409).put("ok", false).put("grund", "aktion_bestaetigen")
                             .put("frage", Messages.text("websitzung.rueckfrage",
@@ -227,6 +305,12 @@ public final class WebSitzungRechte {
     /** Ausschalten braucht keine Rückfrage (Stoppen ist sicher). */
     static boolean aus(String p, JSONObject req) {
         if ("/api/audio/avas-tone".equals(p)) return req.optBoolean("stop", false);
+        if ("/api/vehicle/window".equals(p)) {   // schließen oder anhalten
+            if (req.has("action")) return false;
+            if (req.has("targetPercent")) return req.optInt("targetPercent", 100) == 0;
+            int c = req.optInt("command", 1);
+            return c == 2 || c == 3;
+        }
         if ("/api/vehicle/lights".equals(p)) {
             return "dayTimeLight".equals(req.optString("target")) && req.has("enable") && !req.optBoolean("enable", true);
         }
@@ -256,19 +340,20 @@ public final class WebSitzungRechte {
     public static JSONObject stand(boolean web, String kid, Kopplungen k) throws Exception {
         JSONObject o = new JSONObject().put("ok", true).put("web", web);
         if (!web) return o;
-        boolean pc = kid != null && k.istPc(kid);
+        boolean pc = kid != null && k.istPc(kid), haupt = kid != null && k.istHauptHandy(kid);
         List<String> rechte = kid == null ? Collections.<String>emptyList() : k.rechte(kid);
         JSONArray gesperrt = new JSONArray();
         for (Map.Entry<String, String> e : PFADE.entrySet()) {
             String r = e.getValue();
-            boolean zu = pc ? WebHandyGuard.pcBlocks("POST", e.getKey())
-                    : NIE.equals(r) || (!FREI.equals(r) && (kid == null || !k.hatRecht(kid, r)))
+            boolean zu = haupt ? NIE.equals(r) && !HAUPT.contains(e.getKey())
+                    : pc ? WebHandyGuard.pcBlocks("POST", e.getKey())
+                    : NIE.equals(r) || (!FREI.equals(r) && !hat(k, kid, r))
                     // Kofferraum: die Oberfläche kann den Passkey noch nicht liefern, also Knopf weg (Kern prüft trotzdem)
                     || PASSKEY.contains(e.getKey());
             if (zu) gesperrt.put(e.getKey());
         }
         return o.put("art", kid == null ? JSONObject.NULL : (Object) (k.art(kid) == null ? "" : k.art(kid)))
-                .put("rechte", new JSONArray(rechte)).put("gesperrt", gesperrt)
+                .put("rechte", new JSONArray(rechte)).put("gesperrt", gesperrt).put("haupt", haupt)
                 .put("rueckfrage", new JSONArray(AUSSEN)).put("passkey", new JSONArray(PASSKEY));
     }
 }

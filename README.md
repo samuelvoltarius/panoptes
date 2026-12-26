@@ -6,7 +6,7 @@ Panoptes ist eine kostenlose Community-App für BYD-Autos mit DiLink 3, 4 und 5.
 
 Hier liegt der Quellcode. Fertige Versionen zum Herunterladen gibt es unter **[Releases](https://github.com/samuelvoltarius/panoptes/releases/latest)**. Mehr zum Projekt und die Installationsanleitung: **[byd.serveone.at/panoptes/](https://byd.serveone.at/panoptes/)**.
 
-Dieser Stand entspricht genau dem Release **v0.1.43.55** (interner Commit `f0f33dc`).
+Dieser Stand entspricht genau dem Release **v0.1.43.56** (interner Commit `d4e46dc`).
 
 <p>
   <img src="screenshots/start-display-dunkel.webp" alt="Startseite am Bildschirm im Auto" width="66%">
@@ -36,7 +36,7 @@ Dieser Stand entspricht genau dem Release **v0.1.43.55** (interner Commit `f0f33
 - **Sieben Sprachen.** Deutsch, Englisch, Französisch, Italienisch, Niederländisch, Spanisch und Portugiesisch (die letzten beiden maschinell übersetzt).
 - **Protokoll.** Unter **Einstellungen → Alle Einstellungen → Protokoll** steht, welches gekoppelte Gerät wann was gemacht hat. Ein gekoppeltes Handy sieht seine eigenen Einträge.
 - **Home Assistant.** Home Assistant lässt sich als eigenes Gerät koppeln. Du bestätigst es am Bildschirm im Auto mit einer vierstelligen Prüfzahl.
-- **Besitzer-Handy und Rechte.** Ein gekoppeltes Handy kann Besitzer-Handy werden: Es darf Panoptes ganz einstellen, neue Geräte koppeln und den Wächter schalten, aber nicht an den Fernzugang. Hat Panoptes beim Update selbst ein Besitzer-Handy gewählt, fragt es einmal nach, ob das stimmt. Aktionen, die man außen am Auto sieht oder hört (Hupe, Licht, Warnblinker, Auto finden), sowie Auf- und Zusperren, Klima und Wallbox sind standardmäßig aus. Diese Rechte vergibst du nur direkt am Bildschirm im Auto, nie aus der Ferne. Wegnehmen geht überall.
+- **Besitzer-Handy und Rechte.** Ein gekoppeltes Handy kann Besitzer-Handy werden: Es darf Panoptes ganz einstellen, neue Geräte koppeln und den Wächter schalten, aber nicht an den Fernzugang. Hat Panoptes beim Update selbst ein Besitzer-Handy gewählt, fragt es einmal nach, ob das stimmt. Aktionen, die man außen am Auto sieht oder hört (Hupe, Licht, Warnblinker, Auto finden), sowie Auf- und Zusperren, Klima und Wallbox sind standardmäßig aus. Diese Rechte vergibst du nur direkt am Bildschirm im Auto, nie aus der Ferne. Wegnehmen geht überall. Ist am Auto „Vom Handy und PC aus komplett steuern“ eingeschaltet (ab Werk aus), darf das Besitzer-Handy in der Weboberfläche auch Fenster, Kofferraum, Hupe, Licht, Fahrmodi und Shell-Befehle; geöffnet wird nur im Stand, und Aufsperren braucht weiter Fingerabdruck oder Face ID.
 
 ## Screenshots
 
@@ -88,7 +88,7 @@ Alle Bilder zeigen Musterdaten, keine echten Fahrzeugdaten.
 
 ## Updates
 
-> **Wer 0.1.14.1 hat:** Installiere die aktuelle Version (0.1.43.55) **einmal von Hand**, genau wie beim ersten Mal (deine Daten bleiben erhalten). 0.1.14.1 kann sich nicht selbst auf 0.1.15 bringen, weil Panoptes ab 0.1.15 mit einem neuen, dauerhaften Schlüssel signiert ist (APK-Signaturschema v3 mit Herkunftsnachweis vom alten Schlüssel). Ab 0.1.15 kommen Updates automatisch aus diesem Repository.
+> **Wer 0.1.14.1 hat:** Installiere die aktuelle Version (0.1.43.56) **einmal von Hand**, genau wie beim ersten Mal (deine Daten bleiben erhalten). 0.1.14.1 kann sich nicht selbst auf 0.1.15 bringen, weil Panoptes ab 0.1.15 mit einem neuen, dauerhaften Schlüssel signiert ist (APK-Signaturschema v3 mit Herkunftsnachweis vom alten Schlüssel). Ab 0.1.15 kommen Updates automatisch aus diesem Repository.
 
 - Neue Versionen erscheinen unter **[Releases](https://github.com/samuelvoltarius/panoptes/releases)**, mit einer kurzen Liste, was neu ist.
 - Unter **Einstellungen → Alle Einstellungen → App-Updates** kannst du direkt nach neuen Versionen suchen und wählen, ob Panoptes nur meldet oder selbst installiert.

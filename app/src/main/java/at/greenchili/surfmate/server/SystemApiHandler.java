@@ -592,8 +592,8 @@ public class SystemApiHandler {
             HttpResponse.sendJson(out, 400, error("batteryKwh and soc must be numbers").toString());
             return;
         }
-        if (!Double.isFinite(kwh) || kwh < 5 || kwh > 120) {
-            HttpResponse.sendJson(out, 400, error("batteryKwh must be between 5 and 120").toString());
+        if (!Double.isFinite(kwh) || kwh < 5 || kwh > at.greenchili.surfmate.abrp.SohEstimator.MAX_PLAUSIBLE_KWH) {
+            HttpResponse.sendJson(out, 400, error("batteryKwh must be between 5 and 150").toString());
             return;
         }
         if (!Double.isFinite(soc) || soc < 0 || soc > 100) {

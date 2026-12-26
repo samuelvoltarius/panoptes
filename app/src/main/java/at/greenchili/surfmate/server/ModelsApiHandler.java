@@ -565,9 +565,9 @@ public class ModelsApiHandler {
             double floor = selectedModelPhev ? 5.0 : 15.0;
             if (!Double.isFinite(requestedNominalKwh)
                     || requestedNominalKwh < floor
-                    || requestedNominalKwh > 120.0) {
+                    || requestedNominalKwh > at.greenchili.surfmate.abrp.SohEstimator.MAX_PLAUSIBLE_KWH) {
                 HttpResponse.sendJsonError(
-                    out, "nominalKwh must be between " + (int) floor + " and 120");
+                    out, "nominalKwh must be between " + (int) floor + " and 150");
                 return;
             }
             patch.put("nominalKwh", requestedNominalKwh);

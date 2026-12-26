@@ -5376,7 +5376,7 @@
     "manual_vehicle_live": "En directo del coche",
     "manual_vehicle_saved": "Guardado a mano",
     "manual_vehicle_new": "Aún no creado",
-    "manual_vehicle_invalid": "Introduce un nombre, 5–120 kWh y un valor de batería de 0–100 %.",
+    "manual_vehicle_invalid": "Introduce un nombre, 5–150 kWh y un valor de batería de 0–100 %.",
     "manual_vehicle_saved_toast": "Vehículo guardado.",
     "group_privacy": "App y datos",
     "group_privacy_hint": "Permisos, energía y actualizaciones",
@@ -8320,6 +8320,7 @@
     "nicht_unterstuetzt": "Para este proveedor no hay lista."
   },
   "fahrzeug_foto": {
+    "kein_bild": "Todavía no tenemos una imagen de este coche.",
     "bitte": "¿Tienes un modelo 3D de este coche que puedas darnos? Te lo agradeceríamos."
   },
   "webdav": {
@@ -8701,7 +8702,7 @@
     "abmelden": "Cerrar sesión",
     "band": "Acceso completo a distancia",
     "nicht_verfuegbar": "Solo en la pantalla del coche.",
-    "erklaerung": "Con esto controlas tu coche por completo desde el móvil o el PC: con la app Panoptes o con una confirmación en Telegram. Ni así es posible: la copia de seguridad, configurar Telegram y todo lo que solo se puede hacer en la pantalla del coche.",
+    "erklaerung": "Con esto controlas tu coche por completo desde el móvil o el PC: con la app Panoptes o con una confirmación en Telegram. Ni así es posible: la copia de seguridad, configurar Telegram y todo lo que solo se puede hacer en la pantalla del coche. Tu móvil principal podrá usar entonces también ventanillas, maletero, claxon, luces, modos de conducción y comandos de shell sin más confirmación.",
     "schalter": "Control total desde el móvil y el PC",
     "aus_frage": "Al desactivarlo se cierra la sesión en todos los dispositivos, también en este. ¿Seguir?",
     "nur_am_auto": "Solo se puede activar en la pantalla del coche.",
@@ -8723,7 +8724,7 @@
     "telegram_genug": "Por hoy no habrá más mensajes de Telegram. En la app Panoptes, toca «Abrir en el navegador».",
     "nochmal": "Otra vez",
     "frage_titel": "¿También desde el móvil y el PC?",
-    "frage_text": "¿Quieres controlar tu coche por completo también desde el móvil y el PC? Se hace con la app Panoptes o con una confirmación en Telegram. Puedes volver a desactivarlo cuando quieras (página «Sistema»).",
+    "frage_text": "¿Quieres controlar tu coche por completo también desde el móvil y el PC? Se hace con la app Panoptes o con una confirmación en Telegram. Puedes volver a desactivarlo cuando quieras (página «Sistema»). Tu móvil principal podrá usar entonces también ventanillas, maletero, claxon, luces, modos de conducción y comandos de shell sin más confirmación.",
     "frage_spaeter": "No, más tarde",
     "frage_ja": "Sí",
     "frage_fertig": "Hecho. En la app Panoptes, toca «Abrir en el navegador», o inicia sesión en el navegador con Telegram."

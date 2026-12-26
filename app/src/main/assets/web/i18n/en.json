@@ -5370,7 +5370,7 @@
     "manual_vehicle_live": "Live from car",
     "manual_vehicle_saved": "Saved manually",
     "manual_vehicle_new": "Not added yet",
-    "manual_vehicle_invalid": "Enter a name, 5–120 kWh, and a charge level from 0–100%.",
+    "manual_vehicle_invalid": "Enter a name, 5–150 kWh, and a charge level from 0–100%.",
     "manual_vehicle_saved_toast": "Vehicle saved.",
     "group_privacy": "App & data",
     "group_privacy_hint": "Permissions, energy and updates",
@@ -8309,6 +8309,7 @@
     "nicht_unterstuetzt": "There is no list for this provider."
   },
   "fahrzeug_foto": {
+    "kein_bild": "We don't have a picture of this car yet.",
     "bitte": "Do you have a 3D model of this car you could give us? We'd be grateful."
   },
   "webdav": {
@@ -8690,7 +8691,7 @@
     "abmelden": "Sign out",
     "band": "Full remote access",
     "nicht_verfuegbar": "Only on the car screen.",
-    "erklaerung": "This lets you fully control your car from your phone or PC: through the Panoptes app or with a confirmation in Telegram. Still not possible: backup, setting up Telegram and anything that only works on the car screen.",
+    "erklaerung": "This lets you fully control your car from your phone or PC: through the Panoptes app or with a confirmation in Telegram. Still not possible: backup, setting up Telegram and anything that only works on the car screen. Your main phone may then also use windows, boot, horn, lights, drive modes and shell commands without further confirmation.",
     "schalter": "Fully control from phone and PC",
     "aus_frage": "Switching off signs out all devices, including this one. Continue?",
     "nur_am_auto": "Switching on only works on the car screen.",
@@ -8712,7 +8713,7 @@
     "telegram_genug": "No more Telegram messages today. Tap “Open in browser” in the Panoptes app.",
     "nochmal": "Try again",
     "frage_titel": "From your phone and PC too?",
-    "frage_text": "Do you want to fully control your car from your phone and PC too? This then works through the Panoptes app or with a confirmation in Telegram. You can switch it off again at any time (page “System”).",
+    "frage_text": "Do you want to fully control your car from your phone and PC too? This then works through the Panoptes app or with a confirmation in Telegram. You can switch it off again at any time (page “System”). Your main phone may then also use windows, boot, horn, lights, drive modes and shell commands without further confirmation.",
     "frage_spaeter": "No, later",
     "frage_ja": "Yes",
     "frage_fertig": "Done. Tap “Open in browser” in the Panoptes app – or sign in through Telegram in the browser."

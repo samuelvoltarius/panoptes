@@ -62,7 +62,9 @@ public class SurveillanceApiHandler {
                 }
                 at.greenchili.surfmate.surveillance.Warnungen.abschleppNeu();
             }
-            HttpResponse.sendJson(out, new JSONObject().put("ok", true).put("bis",
+            HttpResponse.sendJson(out, abschleppStand(AuthMiddleware.isExternRequest(),
+                    at.greenchili.surfmate.surveillance.WarnungenKonfig.an(
+                            at.greenchili.surfmate.surveillance.WarnungenKonfig.ABSCHLEPPEN),
                     at.greenchili.surfmate.surveillance.WarnungenKonfig.abschleppPause()).toString());
             return true;
         }
@@ -150,6 +152,13 @@ public class SurveillanceApiHandler {
             return true;
         }
         return false;
+    }
+
+    /** 0.1.43.56: Ist der Alarm aus und keine Pause aktiv, bietet die Handy-App nichts an ({@code ok:false, grund:aus}). */
+    static JSONObject abschleppStand(boolean kopplung, boolean an, long bis) throws org.json.JSONException {
+        boolean ok = !kopplung || an || bis > 0;
+        JSONObject o = new JSONObject().put("ok", ok).put("an", an).put("bis", bis);
+        return ok ? o : o.put("grund", "aus");
     }
 
     /**
