@@ -20,7 +20,8 @@ public final class PlaceResult {
         SAFEZONE,         // SafeLocation overrode the geocode
         CACHE,            // Disk cache hit
         ANDROID_GEOCODER, // OS Geocoder (offline, framework-provided)
-        NOMINATIM         // Online OpenStreetMap reverse-geocode
+        NOMINATIM,        // Online OpenStreetMap reverse-geocode
+        PLANER            // 0.1.43.54: Ortssuche des eigenen Planers
     }
 
     /** Long-form address ("Bandar Tun Razak, Cheras, Kuala Lumpur, Malaysia"). */

@@ -2547,7 +2547,7 @@
     "karte": {
       "sucheInternet": {
         "title": "Mappa: ricerca su Internet",
-        "help": "Quando cerchi sulla mappa, solo il testo della ricerca va al pianificatore di percorsi Panoptes (il nostro server), senza la tua posizione e senza identificativo. Spento: non viene inviato nulla, trovi solo luoghi salvati e coordinate."
+        "help": "Quando cerchi sulla mappa, solo il testo della ricerca va al pianificatore di percorsi Panoptes (il nostro server); se scegli un punto sulla mappa, solo quel punto, per trovare l’indirizzo. Entrambi senza la tua posizione e senza identificativo. Spento: non viene inviato nulla, trovi solo luoghi salvati e coordinate."
       },
       "quelle": {
         "help": "Da dove Panoptes carica le immagini della mappa. La fonte scelta vede il tuo indirizzo IP e l’area della mappa, quindi più o meno dove si trova la tua auto. «Nessuna»: non viene caricata alcuna mappa. Impostazione di fabbrica: Nessuna. Panoptes non passa mai da solo a un’altra fonte."

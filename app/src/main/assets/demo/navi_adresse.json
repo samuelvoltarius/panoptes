@@ -1,0 +1,11 @@
+{
+  "adresse": {
+    "name": "Stephansplatz, 1010 Wien, Österreich",
+    "kurz": "Stephansplatz",
+    "strasse": "Stephansplatz",
+    "ortsteil": "Innere Stadt",
+    "ort": "Wien",
+    "land": "Österreich",
+    "land_code": "AT"
+  }
+}

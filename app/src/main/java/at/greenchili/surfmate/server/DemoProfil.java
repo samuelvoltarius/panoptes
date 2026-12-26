@@ -161,6 +161,7 @@ public final class DemoProfil {
         l.put("/api/navi/umkreis", "navi_umkreis.json");
         l.put("/api/navi/plan", "navi_plan.json");     // feste Muster-Antwort plan-ergebnis/1, kein Planer-Aufruf
         l.put("/api/navi/orte", "navi_orte.json");
+        l.put("/api/navi/adresse", "navi_adresse.json");
         LESE_POSTS = Collections.unmodifiableMap(l);
 
         Map<String, String> g = new LinkedHashMap<>();

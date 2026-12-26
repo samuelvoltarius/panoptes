@@ -2541,7 +2541,7 @@
     "karte": {
       "sucheInternet": {
         "title": "Karte: Suche im Internet",
-        "help": "Beim Suchen in der Karte geht nur dein Suchtext an den Panoptes-Routenplaner (unser Server), ohne deinen Ort und ohne Kennung. Aus: Es wird nichts gesendet, du findest nur gespeicherte Orte und Koordinaten."
+        "help": "Beim Suchen in der Karte geht nur dein Suchtext an den Panoptes-Routenplaner (unser Server), bei einem gewählten Kartenpunkt nur dieser Punkt, um die Adresse zu finden. Beides ohne deinen eigenen Ort und ohne Kennung. Aus: Es wird nichts gesendet, du findest nur gespeicherte Orte und Koordinaten."
       },
       "quelle": {
         "help": "Woher Panoptes die Kartenbilder lädt. Die gewählte Quelle sieht deine IP-Adresse und den Kartenausschnitt, also ungefähr, wo dein Auto steht. „Keine“: Es werden keine Karten geladen. Ab Werk: Keine. Panoptes wechselt nie von selbst auf eine andere Quelle."

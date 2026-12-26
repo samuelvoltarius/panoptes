@@ -160,6 +160,19 @@ class FuehrungKernTest {
             assertEquals("offline, nichts gesendet", 1, ForwardGeocoder.search("48.2, 16.37", 3).size)
             assertTrue(ForwardGeocoder.autocomplete("Gr", 6).isEmpty())   // < 3 Zeichen: nicht fragen
             assertTrue(gesendet.isEmpty())
+            // 0.1.43.54: Adresse zum gewählten Punkt vom eigenen Planer, der Punkt bleibt der gewählte
+            ForwardGeocoder.senden = { pfad, body ->
+                gesendet.add(pfad to body)
+                200 to "{\"adresse\":{\"name\":\"Hauptplatz 1, 4020 Linz, Österreich\"}}"
+            }
+            val r = ForwardGeocoder.reverse(48.2, 16.37)!!
+            assertEquals("Hauptplatz 1, 4020 Linz, Österreich", r.label)
+            assertEquals(48.2, r.lat, 0.0)
+            assertEquals("/api/navi/adresse", gesendet.single().first)
+            assertEquals(setOf("lat", "lon", "sprache"), JSONObject(gesendet.single().second).keySet())
+            ForwardGeocoder.senden = { _, _ -> 200 to "{\"adresse\":null}" }
+            assertNull(ForwardGeocoder.reverse(48.2, 16.37))
+            ForwardGeocoder.senden = { _, _ -> 503 to "{\"fehler\":\"x\"}" }
             assertNull(ForwardGeocoder.reverse(48.2, 16.37))
         } finally {
             ForwardGeocoder.senden = alt

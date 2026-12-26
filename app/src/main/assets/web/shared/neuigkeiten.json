@@ -2627,6 +2627,35 @@
         "Kaart: in Oostenrijk kun je nu een luchtfoto inschakelen (knop met de lagen, alleen met de communitykaart). De beelden komen rechtstreeks van basemap.at en staan standaard uit.",
         "Rustzones: de rand van de cirkels op de kaart is weer zichtbaar."
       ]
+    },
+    {
+      "version": "0.1.43.54",
+      "versionCode": 138,
+      "de": [
+        "Karte: Der Knopf „3D“ schaltet die Gebäude jetzt auch auf der Community-Karte wirklich ein und aus.",
+        "Karte: Hältst du den Finger auf einen Punkt, steht dort jetzt die Adresse statt nur der Koordinaten. Sie kommt von unserem eigenen Server. Das Fenster dazu geht jetzt ganz auf, auch bei Ladesäulen und Tankstellen.",
+        "Parkplätze und Aufnahmen: Ist der Online-Dienst für Ortsnamen eingeschaltet, wird zuerst unser eigener Server gefragt."
+      ],
+      "en": [
+        "Map: the “3D” button now really turns the buildings on and off on the community map too.",
+        "Map: hold your finger on a point and you now see the address instead of only the coordinates. It comes from our own server. The panel now opens fully, also for chargers and fuel stations.",
+        "Parking and recordings: if the online service for place names is on, our own server is asked first."
+      ],
+      "fr": [
+        "Carte : le bouton « 3D » affiche et masque maintenant vraiment les bâtiments, aussi sur la carte de la communauté.",
+        "Carte : en gardant le doigt sur un point, vous voyez maintenant l’adresse et plus seulement les coordonnées. Elle vient de notre propre serveur. La fenêtre s’ouvre maintenant entièrement, aussi pour les bornes et les stations-service.",
+        "Stationnements et enregistrements : si le service en ligne pour les noms de lieux est activé, notre propre serveur est interrogé en premier."
+      ],
+      "it": [
+        "Mappa: il pulsante «3D» ora mostra e nasconde davvero gli edifici anche sulla mappa della community.",
+        "Mappa: tenendo il dito su un punto ora vedi l’indirizzo e non solo le coordinate. Arriva dal nostro server. La finestra ora si apre del tutto, anche per colonnine e distributori.",
+        "Parcheggi e registrazioni: se il servizio online per i nomi dei luoghi è attivo, viene interpellato prima il nostro server."
+      ],
+      "nl": [
+        "Kaart: de knop ‘3D’ zet de gebouwen nu ook op de communitykaart echt aan en uit.",
+        "Kaart: houd je vinger op een punt en je ziet nu het adres in plaats van alleen de coördinaten. Het komt van onze eigen server. Het venster gaat nu helemaal open, ook bij laadpalen en tankstations.",
+        "Parkeerplaatsen en opnamen: staat de onlinedienst voor plaatsnamen aan, dan wordt eerst onze eigen server gevraagd."
+      ]
     }
   ]
 }

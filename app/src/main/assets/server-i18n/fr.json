@@ -2547,7 +2547,7 @@
     "karte": {
       "sucheInternet": {
         "title": "Carte : recherche sur Internet",
-        "help": "Quand tu cherches sur la carte, seul ton texte va au planificateur d’itinéraire Panoptes (notre serveur), sans ton lieu et sans identifiant. Désactivé : rien n’est envoyé, tu trouves seulement les lieux enregistrés et les coordonnées."
+        "help": "Quand tu cherches sur la carte, seul ton texte va au planificateur d’itinéraire Panoptes (notre serveur) ; quand tu choisis un point sur la carte, seulement ce point, pour trouver l’adresse. Les deux sans ton propre lieu et sans identifiant. Désactivé : rien n’est envoyé, tu trouves seulement les lieux enregistrés et les coordonnées."
       },
       "quelle": {
         "help": "D’où Panoptes charge les images de carte. La source choisie voit votre adresse IP et la zone de carte, donc à peu près où se trouve votre voiture. « Aucune » : aucune carte n’est chargée. Réglage d’usine : Aucune. Panoptes ne passe jamais de lui-même à une autre source."

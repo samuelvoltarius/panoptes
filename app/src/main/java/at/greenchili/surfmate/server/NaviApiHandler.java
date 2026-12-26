@@ -23,6 +23,8 @@ import java.nio.charset.StandardCharsets;
  *
  * <ul>
  *   <li>{@code POST /api/navi/orte}    — {@code {"q":"Salzburg","limit":6}}</li>
+ *   <li>{@code POST /api/navi/adresse} — {@code {"lat":…,"lon":…,"sprache":"de"}} (0.1.43.54): Adresse zu einem Punkt,
+ *       nur aus der Ortssuche des eigenen Planers</li>
  *   <li>{@code POST /api/navi/plan}    — {@code {"start":[lat,lon],"ziel":[lat,lon],"soc_start":50,…}}</li>
  *   <li>{@code POST /api/navi/umkreis} — {@code {"lat":…,"lon":…,"radius":10,"kwh":20}}</li>
  *   <li>{@code POST /api/navi/fuehrung} — {@code {"start":[lat,lon],"ziel":[lat,lon],"via":[…],"sprache":"de",…}}
@@ -167,6 +169,7 @@ public class NaviApiHandler {
         }
         String op;
         if (path.equals("/api/navi/orte")) op = "orte";
+        else if (path.equals("/api/navi/adresse")) op = "adresse";
         else if (path.equals("/api/navi/plan")) op = "plan";
         else if (path.equals("/api/navi/umkreis")) op = "umkreis";
         else if (path.equals("/api/navi/fuehrung")) op = "fuehrung";
@@ -490,6 +493,30 @@ public class NaviApiHandler {
         return c;
     }
 
+    /**
+     * 0.1.43.54: Adresse zu einem Punkt vom eigenen Planer (für Parkplätze und Aufnahmen). Der Punkt steht nur im Body
+     * und wird nicht protokolliert. {@code null} = nichts bekannt oder nicht erreichbar.
+     */
+    public static JSONObject adresse(double lat, double lon, String sprache) {
+        HttpURLConnection c = null;
+        try {
+            c = verbinde("adresse", adresseBody(lat, lon, sprache), null);
+            if (c.getResponseCode() != 200) return null;
+            return new JSONObject(readLimited(c.getInputStream())).optJSONObject("adresse");
+        } catch (Exception e) {
+            logger.info("Adresse vom Planer nicht verfügbar: " + e.getClass().getSimpleName());
+            return null;
+        } finally {
+            if (c != null) c.disconnect();
+        }
+    }
+
+    /** Fünf Nachkommastellen (rund 1 m) reichen für die Hausnummer; keine Kennung. */
+    static String adresseBody(double lat, double lon, String sprache) throws org.json.JSONException {
+        return new JSONObject().put("lat", Math.round(lat * 1e5) / 1e5).put("lon", Math.round(lon * 1e5) / 1e5)
+                .put("sprache", sprache == null || sprache.length() < 2 ? "de" : sprache.substring(0, 2)).toString();
+    }
+
     /** Lesezeit je Abfrage: Plan und Führung mit Laden wie der Planer (> 1 min), Führung ohne Laden 40 s. */
     static int lesezeitMs(String op, String body) {
         if ("plan".equals(op)) return 150_000;
@@ -500,7 +527,7 @@ public class NaviApiHandler {
                 return 40_000;
             }
         }
-        return 20_000;
+        return "adresse".equals(op) ? 6_000 : 20_000;
     }
 
     /** 0.1.25 Handy-Route: dieselbe Aufbereitung des Plan-Bodys wie beim Planen im Auto (Vorlieben). */

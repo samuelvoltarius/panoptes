@@ -343,8 +343,16 @@ public final class GeocodingResolver {
             return os;
         }
 
-        // 4. Nominatim (online, gated).
+        // 4. Online (gated). 0.1.43.54: zuerst der eigene Planer, öffentliches Nominatim nur, wenn der nichts weiß.
+        // Wer eine eigene Nominatim-Adresse eingetragen hat, bleibt dort.
         if (isOnlineAllowed(flow)) {
+            if (NOMINATIM_DEFAULT.equals(nominatimBaseUrl())) {
+                PlaceResult p = ausPlaner(at.greenchili.surfmate.server.NaviApiHandler.adresse(lat, lng, locale), locale);
+                if (p != null) {
+                    GeoCache.getInstance().put(lat, lng, p);
+                    return p;
+                }
+            }
             PlaceResult n = resolveNominatim(lat, lng, locale, reachedNominatim);
             if (n != null) {
                 GeoCache.getInstance().put(lat, lng, n);
@@ -428,6 +436,16 @@ public final class GeocodingResolver {
             logger.info("Android Geocoder unavailable on this ROM: " + t.getMessage());
             return null;
         }
+    }
+
+    /** Antwort {@code POST /api/adresse} des Planers; {@code null}, wenn sie keinen Ort nennt. */
+    static PlaceResult ausPlaner(JSONObject a, String locale) {
+        if (a == null) return null;
+        String ort = a.optString("ort", ""), teil = a.optString("ortsteil", "");
+        if (ort.isEmpty() && teil.isEmpty()) return null;
+        // Das kurze Schild zeigt wie bisher den Ortsteil bzw. den Ort, die volle Adresse steht im langen Namen.
+        return new PlaceResult(a.optString("name", ""), teil.isEmpty() ? ort : teil, ort, a.optString("land", ""),
+                a.optString("land_code", ""), locale, PlaceResult.Source.PLANER, System.currentTimeMillis());
     }
 
     // ---- Tier C: Nominatim ------------------------------------------------

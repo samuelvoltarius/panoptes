@@ -14,7 +14,8 @@ import java.util.concurrent.TimeUnit
  *
  * <p>G3 (NAVI_ABGLEICH_0139 6b): Gesucht wird nur noch ueber den eigenen Kern - `POST 127.0.0.1:8180/api/navi/orte`
  * (Planer-Ortssuche mit Cache) und fuer Kurzlinks `POST /api/navi/link`. Stadia, Photon und Nominatim werden aus dem
- * Auto nicht mehr gefragt; die Position geht bei der Suche gar nicht mehr hinaus (nur der Suchtext).
+ * Auto nicht mehr gefragt; die Position geht bei der Suche gar nicht mehr hinaus (nur der Suchtext). Seit 0.1.43.54
+ * fragt [reverse] den eigenen Planer nach der Adresse zu einem angetippten Punkt.
  *
  * <ol>
  *   <li><b>Offline</b> - [CoordinateInputParser]: Koordinate, Plus Code, Karten-Link mit Koordinaten.</li>
@@ -107,11 +108,23 @@ object ForwardGeocoder {
     }
 
     /**
-     * Ortsname zu einem Kartenpunkt: Es gibt keinen eigenen Rueckwaerts-Dienst, und fremde Dienste fragt das Auto
-     * nicht mehr (G3). Die Karte zeigt dann die Koordinate wie bisher bei einem Fehler.
+     * Adresse zu einem angetippten Kartenpunkt (0.1.43.54): Kern `/api/navi/adresse` -> eigener Planer. Nur der Punkt
+     * und die Sprache gehen hinaus; ohne Antwort zeigt die Karte die Koordinate wie bisher.
      */
-    @Suppress("UNUSED_PARAMETER")
-    fun reverse(lat: Double, lng: Double): SearchResult? = null
+    fun reverse(lat: Double, lng: Double): SearchResult? {
+        if (!KartenSuchePrivat.erlaubt()) return null
+        val body = JSONObject().put("lat", lat).put("lon", lng).put("sprache", MapNetworking.lang)
+        val (code, text) = abfrage("/api/navi/adresse", body) ?: return null
+        return if (code == 200) parseAdresse(text, lat, lng) else null
+    }
+
+    /** Planer-Antwort `{adresse:{name}|null}`; der Punkt bleibt der angetippte, nicht der des Hauses. */
+    internal fun parseAdresse(json: String, lat: Double, lng: Double): SearchResult? = try {
+        JSONObject(json).optJSONObject("adresse")?.optString("name", "")?.trim()?.takeIf { it.isNotEmpty() }
+            ?.let { SearchResult(it, lat, lng) }
+    } catch (_: Throwable) {
+        null
+    }
 
     /** Kurz-Links, die ihre Koordinaten hinter einer Weiterleitung verstecken. */
     internal fun looksLikeShortLink(s: String): Boolean {

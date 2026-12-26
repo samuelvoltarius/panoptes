@@ -2547,7 +2547,7 @@
     "karte": {
       "sucheInternet": {
         "title": "Kaart: zoeken op internet",
-        "help": "Als je op de kaart zoekt, gaat alleen je zoektekst naar de Panoptes-routeplanner (onze server), zonder je locatie en zonder kenmerk. Uit: er wordt niets verzonden, je vindt alleen opgeslagen plaatsen en coördinaten."
+        "help": "Als je op de kaart zoekt, gaat alleen je zoektekst naar de Panoptes-routeplanner (onze server); kies je een punt op de kaart, dan alleen dat punt, om het adres te vinden. Beide zonder je eigen locatie en zonder kenmerk. Uit: er wordt niets verzonden, je vindt alleen opgeslagen plaatsen en coördinaten."
       },
       "quelle": {
         "help": "Waar Panoptes de kaartbeelden vandaan haalt. De gekozen bron ziet je IP-adres en het kaartgebied, dus ongeveer waar je auto staat. „Geen”: er worden geen kaarten geladen. Fabrieksinstelling: Geen. Panoptes schakelt nooit uit zichzelf over naar een andere bron."

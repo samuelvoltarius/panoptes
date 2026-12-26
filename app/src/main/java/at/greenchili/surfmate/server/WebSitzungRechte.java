@@ -74,7 +74,7 @@ public final class WebSitzungRechte {
         m.put("/api/audio/engine-sound", Kopplungen.RECHT_SIGNAL);
         m.put("/api/audio/avas-tone", Kopplungen.RECHT_SIGNAL);
         for (String p : new String[]{"", "/plan", "/weiter", "/rueckmeldung"}) m.put("/api/camping" + p, Kopplungen.RECHT_KLIMA);
-        for (String p : new String[]{"unterwegs/ablehnen", "planer-route/annehmen", "planer-route/ablehnen", "link", "orte",
+        for (String p : new String[]{"unterwegs/ablehnen", "planer-route/annehmen", "planer-route/ablehnen", "link", "orte", "adresse",
                 "plan", "umkreis"}) {
             m.put("/api/navi/" + p, Kopplungen.RECHT_ROUTE);
         }

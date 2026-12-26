@@ -2283,12 +2283,14 @@ open class RoadSenseMapActivity : AppCompatActivity() {
      * toggle is authoritative on every theme.
      */
     private fun setup3dBuildings(style: Style) {
-        map3dEnabled = getSharedPreferences(PREFS_NAVMAP, MODE_PRIVATE)
-            .getBoolean(KEY_MAP_3D, false)
+        // 0.1.43.54: Die Community-Karte bringt ihre 3D-Gebäude selbst mit und zeigte sie immer. Ohne eigene Wahl
+        // bleibt das so; der Knopf schaltet sie jetzt wirklich aus.
+        val community = style.getLayer(COMMUNITY_3D_LAYER_ID) != null
+        map3dEnabled = getSharedPreferences(PREFS_NAVMAP, MODE_PRIVATE).getBoolean(KEY_MAP_3D, community)
         // Only ADD our own extrusion layer when the style doesn't already provide
         // one (i.e. dark). If a native building-3d exists (liberty), we just toggle
         // ITS visibility — no second layer needed. Idempotent across style reloads.
-        val hasNative = style.getLayer(LIBERTY_3D_LAYER_ID) != null
+        val hasNative = community || style.getLayer(LIBERTY_3D_LAYER_ID) != null
         if (!hasNative && style.getLayer(MAP_3D_LAYER_ID) == null) {
             val color = if (isNightTheme()) MAP_3D_COLOR_DARK else MAP_3D_COLOR_LIGHT
             val ext = FillExtrusionLayer(MAP_3D_LAYER_ID, MAP_3D_SOURCE).apply {
@@ -2556,6 +2558,11 @@ open class RoadSenseMapActivity : AppCompatActivity() {
     private fun applyMap3dVisibility(style: Style) {
         val vis = if (map3dEnabled) Property.VISIBLE else Property.NONE
         style.getLayer(LIBERTY_3D_LAYER_ID)?.setProperties(PropertyFactory.visibility(vis))
+        style.getLayer(COMMUNITY_3D_LAYER_ID)?.let { drei ->
+            drei.setProperties(PropertyFactory.visibility(vis))
+            // Die flachen Umrisse enden sonst dort, wo die 3D-Gebäude beginnen: ohne 3D bis ganz nah zeigen.
+            style.getLayer(COMMUNITY_FLACH_LAYER_ID)?.setMaxZoom(if (map3dEnabled) drei.minZoom else 24f)
+        }
         style.getLayer(MAP_3D_LAYER_ID)?.setProperties(PropertyFactory.visibility(vis))
     }
 
@@ -2956,6 +2963,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         val sheet = com.google.android.material.bottomsheet.BottomSheetDialog(
             this, R.style.Theme_SurfMate_M3_BottomSheet
         )
+        sheet.behavior.skipCollapsed = true
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         val view = layoutInflater.inflate(R.layout.sheet_poi_action, null)
         view.findViewById<TextView>(R.id.tvPoiName).text = title
         view.findViewById<TextView>(R.id.tvPoiKind).setText(
@@ -3162,6 +3171,9 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         openPlaceSheetAlive?.set(false)
         openPlaceSheet?.let { try { it.setOnDismissListener(null); it.dismiss() } catch (_: Throwable) {} }
         val sheet = BottomSheetDialog(this, R.style.Theme_SurfMate_M3_BottomSheet)
+        // 0.1.43.54: sonst ragt am 720 px hohen Bildschirm nur ein Spalt herein, Adresse und Knöpfe fehlen
+        sheet.behavior.skipCollapsed = true
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         openPlaceSheet = sheet
         val view = layoutInflater.inflate(R.layout.sheet_place_action, null)
         val nameView = view.findViewById<TextView>(R.id.tvPlaceName)
@@ -6620,6 +6632,9 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // The liberty (light) basemap ships its OWN fill-extrusion layer with this
         // id — we toggle ITS visibility for 2D/3D rather than adding a duplicate.
         const val LIBERTY_3D_LAYER_ID = "building-3d"
+        // Kartenstil des Community-Servers (surfmate-dark.json, Quelle „pm“)
+        const val COMMUNITY_3D_LAYER_ID = "buildings-3d"
+        const val COMMUNITY_FLACH_LAYER_ID = "buildings-flat"
         const val MAP_3D_SOURCE = "openmaptiles"
         const val MAP_3D_SOURCE_LAYER = "building"
         const val MAP_3D_MIN_ZOOM = 14f

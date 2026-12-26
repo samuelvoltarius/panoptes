@@ -2541,7 +2541,7 @@
     "karte": {
       "sucheInternet": {
         "title": "Map: search on the internet",
-        "help": "When you search on the map, only your search text goes to the Panoptes route planner (our server), without your location and without any ID. Off: nothing is sent, you only find saved places and coordinates."
+        "help": "When you search on the map, only your search text goes to the Panoptes route planner (our server); when you pick a point on the map, only that point, to find its address. Both without your own location and without any ID. Off: nothing is sent, you only find saved places and coordinates."
       },
       "quelle": {
         "help": "Where Panoptes loads map images from. The chosen source sees your IP address and the map area, so roughly where your car is. “None”: no maps are loaded. Factory default: None. Panoptes never switches to another source by itself."
