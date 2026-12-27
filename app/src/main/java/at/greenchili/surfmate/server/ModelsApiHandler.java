@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Models API Handler — manages 3D vehicle models for the vehicle-control page.
  *
- * The default model (seagull.glb, CC BY 4.0 Nazh Design) ships inside the APK. Other BYD models are
+ * The default model (seagull.glb = Dolphin Surf, eigenes Modell) ships inside the APK. Other BYD models are
  * downloaded on demand from a public GitHub release and persisted to
  * {@link #MODELS_DIR} so subsequent loads are offline.
  *
@@ -58,7 +58,7 @@ public class ModelsApiHandler {
     private static final String MANIFEST_REMOTE_CACHE = at.greenchili.surfmate.util.DaemonStorage.rebase("/data/user_de/0/com.android.shell/surfmate/surfmate/models/manifest.json");
     // GitHub release manifest URL — same baseUrl convention as the GLBs themselves.
     private static final String MANIFEST_REMOTE_URL =
-            "https://byd.serveone.at/tiles/models/manifest.json"; // CC BY 4.0 (Nazh) und CC0-Eigenbau, Details in assets/licenses/MODELLE_LIZENZEN.md
+            "https://byd.serveone.at/tiles/models/manifest.json"; // eigene Modelle, Details in assets/licenses/MODELLE_LIZENZEN.md
 
     // Two concurrent downloads is plenty — the BYD AVN's storage and LTE both serialize anyway.
     private static final ExecutorService downloadExec = Executors.newFixedThreadPool(2);
@@ -351,8 +351,8 @@ public class ModelsApiHandler {
     }
 
     /**
-     * Stream the vehicle render for {@code id} as image/webp. VehicleArt maps
-     * every id it doesn't recognise (including null) onto a generic drawable,
+     * Stream the vehicle render for {@code id} as image/webp. Ids without their
+     * own picture (including null) get the generic drawable vehicle_fallback,
      * so this only 404s when our resource table can't be reached at all.
      */
     /** Kopfzeile mit der Namensnennung des gelieferten Bildes (URL-kodiert, UTF-8); leer = keine nötig. */
@@ -367,24 +367,58 @@ public class ModelsApiHandler {
     private static byte[] artBytes;
 
     /**
-     * 0.1.43.5 (Paket A): dasselbe Bild wie der Launcher ({@link FahrzeugArt}): Rendering der fünf CC-BY-Modelle in der
+     * 0.1.43.5 (Paket A): dasselbe Bild wie der Launcher ({@link FahrzeugArt}): Rendering des eigenen Modells in der
      * Lackfarbe (Parameter {@code farbe}, sonst die gespeicherte Fahrzeugfarbe) bzw. das freigestellte Foto, mit der
      * Namensnennung in {@link #NENNUNG_KOPF}. false = kein eigenes Bild (dann wie bisher das Kern-Bild).
      */
     private static boolean eigenesBildSenden(OutputStream out, String id, String farbeParam) {
+        Object[] b = eigenesBild(id, farbeParam);
+        if (b == null) return false;
+        try {
+            String nennung = b[1] == null ? "" : java.net.URLEncoder.encode((String) b[1], "UTF-8").replace("+", "%20");
+            HttpResponse.sendImageBytes(out, (byte[]) b[0], "image/webp", "no-cache",
+                    NENNUNG_KOPF + ": " + nennung + "\r\nAccess-Control-Expose-Headers: " + NENNUNG_KOPF + "\r\n");
+            return true;
+        } catch (Throwable t) {
+            logger.warn(TAG + ": eigenes Fahrzeugbild für " + id + " nicht gesendet: " + t.getMessage());
+            return false;
+        }
+    }
+
+    /** 0.1.43.60: Kennung des vom Nutzer gewählten Autos, wenn es ein eigenes Bild hat; sonst null. */
+    static String gewaehltesMitBild() {
+        try {
+            JSONObject v = UnifiedConfigManager.getVehicle();
+            String roh = v.optString("modelId", "");
+            String id = VehicleModelSelection.resolvedModelId(roh, VehicleModelSelection.normalizeSource(v.optString("modelSource", ""), roh));
+            FahrzeugArt.Wahl w = id == null ? null : FahrzeugArt.waehle(readManifest(), id);
+            if (w == null) return null;
+            File ordner = new File(new File(MANIFEST_BUNDLED_PATH).getParentFile(), "bilder");
+            return new File(ordner, w.id + "_grund.webp").isFile() && new File(ordner, w.id + "_lack.webp").isFile() ? w.id : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** {Bytes (WebP), Namensnennung oder null} des eigenen Bildes in der Lackfarbe; null = kein eigenes Bild. */
+    static Object[] eigenesBild(String id, String farbeParam) {
         try {
             FahrzeugArt.Wahl w = FahrzeugArt.waehle(readManifest(), id);
-            if (w == null) return false;
+            if (w == null) {   // alter gespeicherter Name: über die gemeinsame Fahrzeugliste (V-3)
+                at.greenchili.surfmate.planer.FahrzeugKatalog k = at.greenchili.surfmate.planer.FahrzeugKatalog.standard();
+                w = k == null ? null : FahrzeugArt.waehle(readManifest(), k.modellId(id));
+            }
+            if (w == null) return null;
             File ordner = new File(MANIFEST_BUNDLED_PATH).getParentFile();
             byte[] bytes;
             if (FahrzeugArt.FOTO.equals(w.art)) {
                 File f = new File(ordner, "fotos/" + w.id + ".webp");
-                if (!f.isFile()) return false;
+                if (!f.isFile()) return null;
                 bytes = java.nio.file.Files.readAllBytes(f.toPath());
             } else {
                 File g = new File(ordner, "bilder/" + w.id + "_grund.webp");
                 File l = new File(ordner, "bilder/" + w.id + "_lack.webp");
-                if (!g.isFile() || !l.isFile()) return false;
+                if (!g.isFile() || !l.isFile()) return null;
                 Integer farbe = FahrzeugArt.hex(farbeParam);
                 if (farbe == null) farbe = FahrzeugArt.hex(UnifiedConfigManager.getVehicle().optString("color", ""));
                 if (farbe == null) farbe = LACK_OHNE_WAHL;
@@ -394,19 +428,16 @@ public class ModelsApiHandler {
                         bytes = artBytes;
                     } else {
                         bytes = rendering(g, l, farbe);
-                        if (bytes == null) return false;
+                        if (bytes == null) return null;
                         artSchluessel = schluessel;
                         artBytes = bytes;
                     }
                 }
             }
-            String nennung = w.nennung == null ? "" : java.net.URLEncoder.encode(w.nennung, "UTF-8").replace("+", "%20");
-            HttpResponse.sendImageBytes(out, bytes, "image/webp", "no-cache",
-                    NENNUNG_KOPF + ": " + nennung + "\r\nAccess-Control-Expose-Headers: " + NENNUNG_KOPF + "\r\n");
-            return true;
+            return new Object[] {bytes, w.nennung};
         } catch (Throwable t) {
             logger.warn(TAG + ": eigenes Fahrzeugbild für " + id + " nicht möglich: " + t.getMessage());
-            return false;
+            return null;
         }
     }
 
@@ -439,7 +470,7 @@ public class ModelsApiHandler {
             HttpResponse.sendError(out, 503, "App resources unavailable");
             return;
         }
-        int drawableId = at.greenchili.surfmate.ui.vehicle.VehicleArt.INSTANCE.drawableFor(id);
+        int drawableId = at.greenchili.surfmate.R.drawable.vehicle_fallback;   // 0.1.43.60: alle eigenen Bilder liegen in models/bilder
         java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
         try (InputStream in = res.openRawResource(drawableId)) {
             byte[] chunk = new byte[8192];

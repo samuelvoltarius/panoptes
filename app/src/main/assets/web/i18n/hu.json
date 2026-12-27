@@ -3723,7 +3723,7 @@
     "licenses_title": "Licencek",
     "licenses_sub": "A Panoptes MIT-licences szoftverre épül, és további nyílt forráskódú könyvtárakat használ. A teljes licencszövegek az autóban az appban: Beállítások → Névjegy → Licenc, és a mellékelt LICENSES.txt fájlban.",
     "licenses_models_title": "3D autómodellek",
-    "licenses_models_text": "Nazh Design (sketchfab.com/NazhDesign), CC BY 4.0, módosítva (logók eltávolítva, egyszerűsítve).",
+    "licenses_models_text": "A Panoptes saját modelljei, a Wikimedia Commons fotói alapján kimérve (a fotók nincsenek benne). A márkanevek a tulajdonosaikéi.",
     "licenses_models_link": "Minden modell és licenc",
     "panoptes_version": "Panoptes-verzió"
   },

@@ -49,7 +49,7 @@ class LauncherGemeinsamTest {
         // Heute ohne Liste (Unit-Test ohne APK): Tabelle; das Ergebnis je bekanntem Namen bleibt mit Liste gleich
         FahrzeugModelle.setzeGemeinsam(null)
         val ohne = FahrzeugModelle.FORM.keys.associateWith { FahrzeugModelle.form(it) }
-        val bildOhne = listOf("Dolphin Surf", "dolphinsurf", "sealu", "seal-u-dmi", "Seal U", "seagull", "han").associateWith { FahrzeugModelle.hatBild(it) }
+        val bildOhne = listOf("Dolphin Surf", "dolphinsurf", "sealu", "seal-u-dmi", "Seal U", "seagull", "xyz").associateWith { FahrzeugModelle.hatBild(it) }
         FahrzeugModelle.setzeGemeinsam(g)
         for ((k, f) in ohne) assertEquals("unverändert: $k", f, FahrzeugModelle.form(k))
         for ((k, b) in bildOhne) assertEquals("unverändert: $k", b, FahrzeugModelle.hatBild(k))
@@ -76,7 +76,7 @@ class LauncherGemeinsamTest {
         assertEquals("seal-u", FahrzeugModelle.kennung("sealu"))
         assertTrue(FahrzeugModelle.hatBild("BYD Dolphin Surf"))
         assertTrue(FahrzeugModelle.hatBild("Dolphin Mini"))
-        assertFalse("nie ein fremdes Bild", FahrzeugModelle.hatBild("Sealion 7"))
+        assertTrue(FahrzeugModelle.hatBild("Sealion 7")); assertFalse("nie ein fremdes Bild", FahrzeugModelle.hatBild("Sealion 99"))
         assertNull(FahrzeugModelle.kennung("xyz"))
         // Katalog-Modelle (manifest.json) stehen alle in der Liste
         for (id in FahrzeugModelle.KATALOG) assertEquals(id, id, g.kennung(id))

@@ -6,7 +6,7 @@ Panoptes ist eine kostenlose Community-App für BYD-Autos mit DiLink 3, 4 und 5.
 
 Hier liegt der Quellcode. Fertige Versionen zum Herunterladen gibt es unter **[Releases](https://github.com/samuelvoltarius/panoptes/releases/latest)**. Mehr zum Projekt und die Installationsanleitung: **[byd.serveone.at/panoptes/](https://byd.serveone.at/panoptes/)**.
 
-Dieser Stand entspricht genau dem Release **v0.1.43.59** (interner Commit `a6f2c21`).
+Dieser Stand entspricht genau dem Release **v0.1.43.60** (interner Commit `d0cc52a`).
 
 <p>
   <img src="screenshots/start-display-dunkel.webp" alt="Startseite am Bildschirm im Auto" width="66%">
@@ -88,7 +88,7 @@ Alle Bilder zeigen Musterdaten, keine echten Fahrzeugdaten.
 
 ## Updates
 
-> **Wer 0.1.14.1 hat:** Installiere die aktuelle Version (0.1.43.59) **einmal von Hand**, genau wie beim ersten Mal (deine Daten bleiben erhalten). 0.1.14.1 kann sich nicht selbst auf 0.1.15 bringen, weil Panoptes ab 0.1.15 mit einem neuen, dauerhaften Schlüssel signiert ist (APK-Signaturschema v3 mit Herkunftsnachweis vom alten Schlüssel). Ab 0.1.15 kommen Updates automatisch aus diesem Repository.
+> **Wer 0.1.14.1 hat:** Installiere die aktuelle Version (0.1.43.60) **einmal von Hand**, genau wie beim ersten Mal (deine Daten bleiben erhalten). 0.1.14.1 kann sich nicht selbst auf 0.1.15 bringen, weil Panoptes ab 0.1.15 mit einem neuen, dauerhaften Schlüssel signiert ist (APK-Signaturschema v3 mit Herkunftsnachweis vom alten Schlüssel). Ab 0.1.15 kommen Updates automatisch aus diesem Repository.
 
 - Neue Versionen erscheinen unter **[Releases](https://github.com/samuelvoltarius/panoptes/releases)**, mit einer kurzen Liste, was neu ist.
 - Unter **Einstellungen → Alle Einstellungen → App-Updates** kannst du direkt nach neuen Versionen suchen und wählen, ob Panoptes nur meldet oder selbst installiert.
@@ -165,7 +165,7 @@ Die nativen Bausteine (Tailscale, WireGuard-Proxy) liegen fertig gebaut unter `a
 - Die App enthält Bestandteile anderer Projekte, die unter ihren eigenen Lizenzen stehen, zum Beispiel Tailscale (BSD-3-Clause), OpenCV und TensorFlow Lite (Apache-2.0), OpenH264 (BSD-2-Clause), FAST_CAM_CAPTURE (GPL-3.0) sowie die Erkennungsmodelle YOLO11n/YOLO26n (AGPL-3.0). Die vollständige Liste steht in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Versionen bis 0.1.7.x enthielten außerdem sing-box (GPL-3.0), cloudflared und zrok (Apache-2.0). Ab 0.1.8 sind sie entfernt.
 - **Kartendaten** © OpenStreetMap-Mitwirkende, [ODbL](https://opendatacommons.org/licenses/odbl/).
-- **3D-Automodelle:** teils von Nazh unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), teils selbst erstellt (CC0). Details: [byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md](https://byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md).
+- **3D-Automodelle:** alle selbst in Blender gebaut, vermessen an frei lizenzierten Fotos von Wikimedia Commons ([Fotonachweise](https://byd.serveone.at/tiles/models/FOTONACHWEISE.md)). Details: [byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md](https://byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md).
 - **Ladesäulen-Daten:** Die jeweilige Quelle und Lizenz steht in der App direkt unter der Karte.
 
 ## Links

@@ -36,7 +36,7 @@ public final class KlimaStufe {
 
     /**
      * Modelle, bei denen die Stufen-Skala belegt ist (Foto 23.10.): Dolphin Surf, Modell-ID {@code seagull} bzw.
-     * {@code dolphinsurf} (siehe VehicleArt). Weitere kommen erst nach einer Community-Meldung mit Foto dazu – in
+     * {@code dolphinsurf} (siehe FahrzeugKatalog). Weitere kommen erst nach einer Community-Meldung mit Foto dazu – in
      * der Konfiguration unter {@code klima.stufenModelle} (Liste von Modell-IDs) ergänzbar, ohne neue Version.
      * Alle anderen Modelle zeigen den Wert wie bisher in °C, und ihre Cloud-Umrechnung bleibt pyBYD (°C − 14).
      */

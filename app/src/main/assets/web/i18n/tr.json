@@ -3723,7 +3723,7 @@
     "licenses_title": "Lisanslar",
     "licenses_sub": "Panoptes, MIT lisanslı yazılıma dayanır ve başka açık kaynak kütüphaneler kullanır. Lisans metinlerinin tamamı araçtaki uygulamada Ayarlar → Hakkında → Lisans altında ve birlikte gelen LICENSES.txt dosyasındadır.",
     "licenses_models_title": "3D araç modelleri",
-    "licenses_models_text": "Nazh Design (sketchfab.com/NazhDesign), CC BY 4.0, değiştirildi (logolar kaldırıldı, sadeleştirildi).",
+    "licenses_models_text": "Panoptes’in kendi modelleri, Wikimedia Commons fotoğraflarından ölçüldü (fotoğraflar dahil değildir). Marka adları sahiplerine aittir.",
     "licenses_models_link": "Tüm modeller ve lisansları",
     "panoptes_version": "Panoptes sürümü"
   },

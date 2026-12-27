@@ -13,15 +13,12 @@ import java.util.Locale
  * - **Sonst** die gezeichnete Grundform (Kompakt/SUV/Limousine) in der echten Lackfarbe. Nie ein fremdes Modell:
  *   ein Seal bekommt nie das Dolphin-Bild.
  *
- * Die Renderbilder stammen aus CC-BY-4.0-Modellen von Nazh Design (Sketchfab), verändert für Panoptes; die
+ * Die Renderbilder stammen aus eigenen 3D-Modellen; die
  * Namensnennung steht sichtbar unter dem Bild. Alles rein, im Unit-Test für jedes bekannte Modell belegt.
  */
 object FahrzeugModelle {
     /** Faltet Schreibweisen: „seal-u“, „Seal U“, „seal_u“ → „sealu“. */
     fun norm(id: String?): String = id?.lowercase(Locale.ROOT)?.filter(Char::isLetterOrDigit) ?: ""
-
-    /** Modelle mit eigenem Renderbild im Kern (wie `VehicleArt.drawableFor`, ohne den neutralen Rückfall). */
-    val MIT_BILD = setOf("seal", "sealu", "sealudmi", "dolphin", "atto3", "seagull", "dolphinsurf")
 
     /** Rückfall ohne gemeinsame Fahrzeugliste: Modelle des Panoptes-Katalogs (manifest.json) und bekannte Namen mit Grundform. */
     val FORM: Map<String, FahrzeugStart.Form> = mapOf(
@@ -52,6 +49,9 @@ object FahrzeugModelle {
         "atto2-dmi", "seal6-dmi", "dolphin-g-dmi", "sealion5-dmi", "atto8-ev", "atto8-dmp",
         "song-pro-dmi", "m9", "ti7", "denza-z9gt-ev", "denza-z9gt-dm", "denza-d9-dmi",
         "denza-b5", "denza-b8", "denza-bao3")
+
+    /** Modelle mit eigenem Renderbild im Kern: seit 0.1.43.60 alle aus dem Katalog. */
+    val MIT_BILD: Set<String> = KATALOG.map { norm(it) }.toSet() + "dolphinsurf"
 
     /**
      * Rundgang 08.12. (V-3): die gemeinsame Fahrzeugliste (`assets/gemeinsam/fahrzeuge.json`, gleiche sha256 wie in der
@@ -126,6 +126,6 @@ object FahrzeugModelle {
         }
     }
 
-    /** Namensnennung für das Renderbild (CC BY 4.0), null ohne Bild. */
-    fun namensnennung(id: String?): String? = if (hatBild(id)) "3D: Nazh Design · CC BY 4.0 · verändert" else null
+    /** Namensnennung für das Renderbild, null ohne Bild. */
+    fun namensnennung(id: String?): String? = if (hatBild(id)) KernModelle.EIGEN else null
 }

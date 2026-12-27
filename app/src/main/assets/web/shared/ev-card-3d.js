@@ -173,7 +173,8 @@
         if (entry.verfuegbar === false) { cb(null, 'model unavailable: ' + modelId); return; }
 
         // Bundled GLBs always resolve through the relative path.
-        if (entry.bundled) { cb('../shared/models/' + entry.file); return; }
+        // 0.1.43.60: Prüfsumme in der Adresse, sonst zeigt der Browser nach einem Update noch einen Tag das alte Auto.
+        if (entry.bundled) { cb('../shared/models/' + entry.file + (entry.sha256 ? '?v=' + entry.sha256.slice(0, 8) : '')); return; }
 
         // Only the daemon's resolver: it fetches, checks SHA-256 and caches.
         // Without it (error, timeout, preview server) no model is loaded and

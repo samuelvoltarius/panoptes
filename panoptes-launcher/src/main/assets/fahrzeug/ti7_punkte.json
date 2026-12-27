@@ -1,0 +1,94 @@
+{
+ "modell": "ti7",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.6035,
+   "y": 0.5076,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7061,
+   "y": 0.4544,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3324,
+   "y": 0.4339,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4459,
+   "y": 0.394,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5974,
+   "y": 0.3356,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.7028,
+   "y": 0.2991,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3457,
+   "y": 0.2896,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4616,
+   "y": 0.2617,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.528,
+   "y": 0.1373,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.278,
+   "y": 0.4305,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7134,
+   "y": 0.2849,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4878,
+   "y": 0.7493,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7796,
+   "y": 0.5502,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2117,
+   "y": 0.6322,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5326,
+   "y": 0.4836,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5151,
+   "y": 0.4167,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.125,
+  "x1": 0.8042,
+  "y0": 0.1155,
+  "y1": 0.92
+ }
+}

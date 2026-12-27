@@ -24,12 +24,34 @@ public class HaFahrzeugBildTest {
 
     @Test
     public void block_zeigtAufDenHaPfad_nurWennEinBildDaIst() throws Exception {
-        JSONObject mit = HaApiHandler.bildPfadFuerHa(new JSONObject().put("fahrzeugBild", "/api/vehicle/fahrzeugbild"));
+        JSONObject mit = HaApiHandler.bildPfadFuerHa(new JSONObject().put("fahrzeugBild", "/api/vehicle/fahrzeugbild"), false);
         assertEquals("/api/ha/v1/fahrzeugbild", mit.getString("fahrzeugBild"));
 
-        JSONObject ohne = HaApiHandler.bildPfadFuerHa(new JSONObject().put("fahrzeugBild", JSONObject.NULL));
+        JSONObject ohne = HaApiHandler.bildPfadFuerHa(new JSONObject().put("fahrzeugBild", JSONObject.NULL), false);
         assertTrue(ohne.isNull("fahrzeugBild"));
-        JSONObject leer = HaApiHandler.bildPfadFuerHa(new JSONObject());
+        // 0.1.43.60: eigenes Bild des gewählten Autos, auch ohne Bild aus dem BYD-Konto
+        assertEquals("/api/ha/v1/fahrzeugbild", HaApiHandler.bildPfadFuerHa(new JSONObject().put("fahrzeugBild", JSONObject.NULL), true)
+                .getString("fahrzeugBild"));
+        JSONObject leer = HaApiHandler.bildPfadFuerHa(new JSONObject(), false);
         assertFalse(leer.has("fahrzeugBild"));
+    }
+
+    /** 0.1.43.60 (27.12.): Startseite und Launcher-Seite zeigen das eigene Auto, das BYD-Bild nur als Ersatz. */
+    @Test
+    public void seitenZeigenZuerstDasEigeneBild() throws Exception {
+        String web = "app/src/main/assets/web/";
+        String kern = lies(web + "shared/core.js");
+        assertTrue(kern.contains("window.PanoptesAutoBild = function (img, id, farbe, byd, zeige)"));
+        assertTrue(kern.indexOf("fetch('/api/models/art?id='") > kern.indexOf("if (!id) { ersatz(); return; }"));
+        for (String s : new String[] {"local/index.html", "local/launcher.html"}) {
+            String h = lies(web + s);
+            assertTrue(s, h.contains("PanoptesAutoBild(img, ") && h.contains("core.js?v=pn11"));
+            assertFalse(s, h.contains("img.src = '/api/vehicle/fahrzeugbild'") || h.contains("img.src = pfad"));
+        }
+    }
+
+    private static String lies(String rel) throws Exception {
+        java.nio.file.Path p = at.greenchili.surfmate.testutil.RepoWurzel.hoch(java.nio.file.Paths.get("").toAbsolutePath()).resolve(rel);
+        return new String(java.nio.file.Files.readAllBytes(p), java.nio.charset.StandardCharsets.UTF_8);
     }
 }

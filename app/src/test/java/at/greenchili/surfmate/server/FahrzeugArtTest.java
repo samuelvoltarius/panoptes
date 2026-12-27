@@ -18,7 +18,7 @@ import at.greenchili.surfmate.testutil.RepoWurzel;
 
 /**
  * 0.1.43.5 (Paket A, 14.11.): /api/models/art und die Panoptes-Fahrzeugseite zeigen dieselben Bilder wie der
- * Launcher – Rendering der fünf CC-BY-Modelle in der Lackfarbe bzw. das freigestellte Foto – mit derselben
+ * Launcher – Rendering des eigenen Modells in der Lackfarbe – mit derselben
  * Namensnennung.
  */
 public class FahrzeugArtTest {
@@ -73,9 +73,9 @@ public class FahrzeugArtTest {
                 assertNull(id + ": kein eigenes Bild → altes Kern-Bild", w);
             }
         }
-        assertEquals(5, render);
-        assertEquals(7, foto);
-        assertEquals("nur die Ebenen der fünf Modelle", 10,
+        assertEquals("jedes Auto hat ein eigenes Bild", liste.length(), render);
+        assertEquals(0, foto);
+        assertEquals("nur die Ebenen dieser Autos", 2 * render,
                 wurzel().resolve("app/src/main/assets/web/shared/models/bilder").toFile().listFiles().length);
     }
 

@@ -54,7 +54,8 @@
 // v7 (Panoptes 0.1.43.4): Foto statt 3D für Modelle ohne gutes 3D-Modell (fahrzeug-foto.js, ev-card-3d.js).
 // v8 (Panoptes 0.1.43.5): freigestellte Fotos (fahrzeug-foto.js, Zähler damals 2).
 // v9 (Panoptes 0.1.43.56): wählbare Modelle ohne 3D-Modell und ohne Foto.
-const CACHE_VERSION = 'surfmate-3d-v9';
+// v10 (Panoptes 0.1.43.60): alle Autos aus eigenen 3D-Modellen, neues seagull.glb.
+const CACHE_VERSION = 'surfmate-3d-v10';
 
 // Static, APK-bundled assets that the EV card needs on every page.
 // Same-origin only — the daemon serves these with public, max-age=86400,

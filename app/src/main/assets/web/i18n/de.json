@@ -3723,7 +3723,7 @@
     "licenses_title": "Lizenzen",
     "licenses_sub": "Panoptes baut auf MIT-lizenzierter Software auf und nutzt weitere Open-Source-Bibliotheken. Die vollständigen Lizenztexte findest du in der App am Auto unter Einstellungen → Über → Lizenz und in der mitgelieferten LICENSES.txt.",
     "licenses_models_title": "3D-Automodelle",
-    "licenses_models_text": "Nazh Design (sketchfab.com/NazhDesign), CC BY 4.0, verändert (Logos entfernt, vereinfacht).",
+    "licenses_models_text": "Eigene Modelle von Panoptes, an Fotos von Wikimedia Commons vermessen (Fotos nicht enthalten). Markennamen gehören ihren Inhabern.",
     "licenses_models_link": "Alle Modelle und ihre Lizenzen",
     "panoptes_version": "Panoptes-Version"
   },

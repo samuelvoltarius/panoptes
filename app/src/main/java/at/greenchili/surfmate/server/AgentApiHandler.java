@@ -1,5 +1,6 @@
 package at.greenchili.surfmate.server;
 
+import at.greenchili.surfmate.genai.AgentAntwort;
 import at.greenchili.surfmate.genai.AgentWerkzeuge;
 
 import org.json.JSONArray;
@@ -103,8 +104,9 @@ public final class AgentApiHandler {
 
         JSONObject ki;
         try {
-            ki = new JSONObject(k.fragen(nachrichten, k.kontext(), AgentWerkzeuge.anweisung(aktionen), sprache,
-                    AgentWerkzeuge.schema(aktionen)));
+            JSONObject kontext = k.kontext(), schema = AgentWerkzeuge.schema(aktionen);
+            ki = AgentAntwort.holen(n -> k.fragen(n, kontext, AgentWerkzeuge.anweisung(aktionen), sprache, schema),
+                    nachrichten, schema);
         } catch (Exception e) {
             BefehlsLog.ereignis("agent.frage", "anbieter", null, null);
             return new Object[]{502, fehler("anbieter")};

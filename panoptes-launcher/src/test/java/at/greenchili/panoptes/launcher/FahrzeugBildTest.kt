@@ -20,11 +20,10 @@ class FahrzeugBildTest {
     private val katalog by lazy { FahrzeugBild.katalogLesen(lies("src/main/assets/fahrzeug/katalog.json")) }
     private val alle get() = katalog.asset.values.toSet()
     private fun bild(modell: String) = katalog.asset[FahrzeugModelle.norm(modell)]
-    private val NAZH = "3D: Nazh Design · CC BY 4.0 · verändert"
 
     @Test
     fun jedesModellHatGrundLackUndPunkteInDerGroesse() {
-        assertEquals("nur die fünf guten Modelle (13.11.)", setOf("seagull", "seal", "seal-u", "dolphin", "atto3"), alle)
+        assertEquals("jedes Auto des Katalogs hat ein eigenes Bild", FahrzeugModelle.KATALOG.toSet(), alle)
         var summe = 0L
         for (a in alle) {
             val g = datei("src/main/assets/fahrzeug/${a}_grund.webp")
@@ -38,7 +37,7 @@ class FahrzeugBildTest {
             val k = g.readBytes().copyOfRange(0, 16)
             assertEquals("RIFF", String(k, 0, 4)); assertEquals("WEBP", String(k, 8, 4))
         }
-        assertTrue("alle Fahrzeugbilder zusammen höchstens 500 KB", summe <= 500L * 1024)
+        assertTrue("alle Fahrzeugbilder zusammen höchstens 3,5 MB", summe <= 3_500L * 1024)
         // Nur erwartete Dateien im Ordner (keine fremden Bilder)
         val erlaubt = alle.flatMap { listOf("${it}_grund.webp", "${it}_lack.webp", "${it}_punkte.json") }.toSet() + "QUELLEN.md" + FahrzeugBild.KATALOG +
             katalog.foto.values.map { "${it}_foto.webp" }
@@ -87,14 +86,12 @@ class FahrzeugBildTest {
 
     @Test
     fun namensnennungNurFuerCcByUndZustandAnDenAnkern() {
-        for (a in alle) assertEquals(a, if (a == "seagull") KernModelle.EIGEN else NAZH, katalog.nennung[a])
+        for (a in alle) assertEquals(a, KernModelle.EIGEN, katalog.nennung[a])
         assertEquals("seagull", bild("Dolphin Surf")); assertEquals("seagull", bild("dolphin-surf"))
-        assertNull(bild("shark"))
+        assertEquals("shark", bild("shark"))
         assertEquals("seal-u", bild("Seal U"))
-        // Nur die fünf guten Modelle haben ein Bild; alle Eigenbauten fallen auf die bisherige Darstellung zurück
-        for (k in listOf("Dolphin Surf", "seagull", "seal", "Seal U", "dolphin", "atto3")) assertTrue(k, bild(k) != null)
-        for (k in listOf("seal_u_dmi", "sealion7", "atto3-evo", "atto2", "han", "tang", "m6", "destroyer"))
-            assertNull(k, bild(k))
+        assertEquals("seal-u-dmi", bild("seal_u_dmi")); assertEquals("sealion7", bild("Sealion 7"))
+        assertNull("nie ein fremdes Auto", bild("Sealion 99"))
         // Kaputter oder fehlender Katalog → kein Bild (bisherige Darstellung), nie ein Absturz
         assertTrue(FahrzeugBild.katalogLesen("kaputt").asset.isEmpty())
         assertTrue(FahrzeugBild.katalogLesen("{}").asset.isEmpty())
@@ -160,8 +157,7 @@ class FahrzeugBildTest {
             assertEquals("$id: eigenes Bild nur mit Eintrag", eigene.has(id), k !== e)
             assertEquals("$id: dieselbe GLB wie Panoptes", m.getString("sha256"), k.getString("sha256"))
             assertEquals(id, m.getString("license"), k.getString("lizenz"))
-            assertEquals(id, m.getString("license").startsWith("CC-BY"), !k.isNull("namensnennung"))
-            assertTrue("$id: Datei im Katalog", m.getString("file") == "$id.glb")
+            assertEquals(id, KernModelle.EIGEN, k.getString("namensnennung"))
         }
         assertEquals("katalog.json = Manifest-Einträge mit top", top, alle)
         // Fotos: genau die Einträge mit "photo" ohne top, gleiche SHA-256; Link für die Bitte aus dem Manifest
@@ -188,16 +184,17 @@ class FahrzeugBildTest {
         assertEquals(eigen.getString("sha256"), e.getString("sha256"))
         val fotos = eigen.getJSONArray("fotovorlagen")
         assertEquals(7, fotos.length())
-        val listen = listOf(lies("src/main/assets/fahrzeug/QUELLEN.md"), File(basis(), "../app/src/main/assets/licenses/MODELLE_LIZENZEN.md").readText())
+        val listen = listOf(File(basis(), "../app/src/main/assets/licenses/FOTONACHWEISE.md").readText())
         for (i in 0 until fotos.length()) for (l in listen) {
             val f = fotos.getJSONObject(i)
-            assertTrue(f.getString("datei"), l.contains(f.getString("quelle")) && l.contains("von " + f.getString("urheber")))
+            assertTrue(f.getString("datei"), l.contains(f.getString("quelle")) && l.contains(f.getString("urheber")))
         }
         // 3D-Seite: Stand beim Bau, dann die Liste des laufenden Kerns; andere Modelle wie das Bild
-        assertEquals(mapOf("seagull" to NAZH), katalog.kern)
-        assertEquals(NAZH, FahrzeugBild.nennung3d(katalog, "seagull", null))
+        assertEquals(alle.associateWith { KernModelle.EIGEN }, katalog.kern)
+        assertEquals(KernModelle.EIGEN, FahrzeugBild.nennung3d(katalog, "seagull", null))
         assertEquals(KernModelle.EIGEN, FahrzeugBild.nennung3d(katalog, "seagull", KernModelle.EIGEN))
-        assertEquals(NAZH, FahrzeugBild.nennung3d(katalog, "seal", null))
+        // älterer Kern mit fremdem Modell: sein Urheber steht weiter da
+        assertEquals("3D: X · CC BY 4.0 · verändert", FahrzeugBild.nennung3d(katalog, "seal", "3D: X · CC BY 4.0 · verändert"))
         assertNull("CC0 braucht keine", FahrzeugBild.nennung3d(katalog, "seagull", ""))
         val manifest = File(basis(), "../app/src/main/assets/web/shared/models/manifest.json").readText()
         assertEquals("gleiche Nennung wie das Werkzeug", katalog.kern["seagull"], KernModelle.lesen(manifest)!!["seagull"])
@@ -222,7 +219,7 @@ class FahrzeugBildTest {
     @Test
     fun fotoStattZeichnungPlatzhalter() {
         val k = FahrzeugBild.katalogLesen("""{
-            "modelle": {"seal": {"namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert"}},
+            "modelle": {"seal": {"namensnennung": "3D: X · CC BY 4.0 · verändert"}},
             "fotos": {"han": {"namensnennung": "Foto: Max Muster · CC BY-SA 4.0"},
                       "seal": {"namensnennung": "Foto: X · CC BY 4.0"},
                       "tang": {"namensnennung": null}},
@@ -259,37 +256,11 @@ class FahrzeugBildTest {
         assertTrue(w.contains("CC-(BY|BY-SA)-") && w.contains("ohne Urheber oder Quelle") && w.contains("SHA-256 des Fotos"))
     }
 
-    /** Die gelieferten Fotos (Commons, 13.11.): Lizenz erlaubt, Namensnennung, unkenntlich gemacht, in beiden Listen. */
+    /** 0.1.43.60: jedes Auto hat ein eigenes Bild, deshalb kein Foto mehr. */
     @Test
-    fun gelieferteFotosMitLizenzUndNennung() {
-        assertEquals(setOf("sealion7", "shark", "seal-u-dmi", "atto2", "tang", "m6", "seal6-gt"), katalog.foto.values.toSet())
-        val q = lies("src/main/assets/fahrzeug/QUELLEN.md")
-        val lizenz = File(basis(), "../app/src/main/assets/licenses/MODELLE_LIZENZEN.md").readText()
-        val roh = org.json.JSONObject(lies("src/main/assets/fahrzeug/katalog.json")).getJSONObject("fotos")
-        var summe = 0L
-        for (id in katalog.foto.values.toSet()) {
-            val f = datei("src/main/assets/fahrzeug/${id}_foto.webp")
-            assertTrue(id, f.isFile); summe += f.length()
-            val k = f.readBytes().copyOfRange(0, 16)
-            assertEquals("RIFF", String(k, 0, 4)); assertEquals("WEBP", String(k, 8, 4))
-            val e = roh.getJSONObject(id)
-            assertTrue(id, e.getString("lizenz") in setOf("CC-BY-SA-4.0", "CC0-1.0"))
-            val n = katalog.fotoNennung[id]!!
-            assertTrue(n, n.startsWith("Foto: " + e.getString("urheber") + " · "))
-            if (e.getString("lizenz").startsWith("CC-BY")) assertTrue("$id: bearbeitet vermerkt", n.endsWith("· bearbeitet"))
-            assertTrue("$id in QUELLEN.md", q.contains("`${id}_foto.webp`") && q.contains(e.getString("quelle")))
-            assertTrue("$id in MODELLE_LIZENZEN.md", lizenz.contains("`${id}_foto.webp`"))
-        }
-        assertTrue("Fotos zusammen höchstens 1,2 MB", summe <= 1_200L * 1024)
-        // Kennzeichen/Schilder unkenntlich: im Manifest je Foto vermerkt
-        val manifest = org.json.JSONObject(File(basis(), "../app/src/main/assets/web/shared/models/manifest.json").readText())
-        val liste = manifest.getJSONArray("models")
-        for (i in 0 until liste.length()) {
-            val m = liste.getJSONObject(i); val p = m.optJSONObject("photo") ?: continue
-            if (m.getString("id") in setOf("seal-u-dmi", "atto2", "seal6-gt", "shark", "tang", "m6"))
-                assertTrue(m.getString("id"), p.getJSONArray("verdecken").length() > 0)
-        }
-        assertTrue(q.contains("ebenfalls unter CC BY-SA 4.0"))
+    fun keineFotosMehr() {
+        assertTrue(katalog.foto.isEmpty())
+        assertTrue(datei("src/main/assets/fahrzeug").list()!!.none { it.endsWith("_foto.webp") })
     }
 
     /**
@@ -324,9 +295,9 @@ class FahrzeugBildTest {
     @Test
     fun quellenUndWerkzeugBelegt() {
         val q = lies("src/main/assets/fahrzeug/QUELLEN.md")
-        assertTrue(q.contains("CC BY 4.0") && q.contains("Nur diese fünf Modelle") && q.contains("keine KI"))
+        assertTrue(q.contains("eigenen 3D-Modellen") && q.contains("Keine KI-Bilder") && !q.contains("Nazh"))
         val lizenz = File(basis(), "../app/src/main/assets/licenses/MODELLE_LIZENZEN.md").readText()
-        assertTrue(lizenz.contains("Launcher-Fahrzeugbild (0.1.43.4)"))
+        assertTrue(lizenz.contains("## Eigene Modelle (Panoptes)"))
         for (t in listOf("tools/render_launcher_fahrzeug.py", "tools/render_launcher_szenen.py", "tools/launcher_bilder_bauen.py",
                 "tools/launcher_fahrzeugbilder.py"))
             assertTrue(t, File(basis(), "../$t").isFile)

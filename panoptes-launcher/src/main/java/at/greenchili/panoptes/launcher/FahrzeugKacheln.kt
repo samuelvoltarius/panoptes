@@ -177,7 +177,7 @@ class FahrzeugKacheln(
         c.addView(buehne, ui.lp(-1, 0, 1f))
         tippen.zonen = { w, h -> tippZonen(w, h, bild.hatBild()) }
         tippen.getippt = { teil -> teilGetippt(teil) }
-        // 0.1.44 (D1b): Namensnennung der Renderbilder (CC BY 4.0) sichtbar unter dem Auto
+        // 0.1.44 (D1b): Namensnennung der Renderbilder sichtbar unter dem Auto
         // 0.1.43.7 (Paket E): alle Hinweiszeilen unter dem Fahrzeugbild einheitlich auf eigenem Feld (Lesbar.zeile)
         val nennung = ui.leise("", 11f).apply { gravity = Gravity.END; visibility = View.GONE }
         Lesbar.zeile(c, nennung, ui, Gravity.END)
@@ -209,7 +209,7 @@ class FahrzeugKacheln(
             // 0.1.44 (D1b): echtes Renderbild aus Panoptes, wenn es für dieses Modell eines gibt; sonst bleibt die Form.
             // Eine eigene Formwahl in den Einstellungen geht vor (dann gezeichnet).
             val m = modell()
-            // 0.1.43.4 (Rang 1): zuerst die Dreiviertel-Ansicht aus dem Launcher (5 CC-BY-Modelle, echte Lackfarbe, Ankerpunkte),
+            // 0.1.43.4 (Rang 1): zuerst die Dreiviertel-Ansicht aus dem Launcher (eigene Modelle, echte Lackfarbe, Ankerpunkte),
             // sonst wie bisher das Renderbild aus Panoptes, sonst die gezeichnete Form.
             if (FahrzeugStart.formWahl(ctx) == FahrzeugStart.AUTO && FahrzeugBild.hat(ctx, m)) {
                 FahrzeugBild.holen(ctx, m!!, FahrzeugStart.lack(lack(), ui.p)) { bmp ->

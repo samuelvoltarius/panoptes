@@ -1,0 +1,94 @@
+{
+ "modell": "seal6-dmi-touring",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.5971,
+   "y": 0.5091,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7006,
+   "y": 0.4556,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3368,
+   "y": 0.4379,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4508,
+   "y": 0.3973,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5913,
+   "y": 0.3652,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.6975,
+   "y": 0.3257,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.35,
+   "y": 0.3172,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4663,
+   "y": 0.2866,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.528,
+   "y": 0.1906,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2767,
+   "y": 0.4529,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7142,
+   "y": 0.2994,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4803,
+   "y": 0.7212,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7753,
+   "y": 0.5286,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2146,
+   "y": 0.6123,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5377,
+   "y": 0.4669,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5152,
+   "y": 0.4239,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1333,
+  "x1": 0.8,
+  "y0": 0.1689,
+  "y1": 0.8726
+ }
+}

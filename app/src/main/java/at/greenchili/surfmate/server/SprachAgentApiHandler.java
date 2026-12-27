@@ -1,5 +1,6 @@
 package at.greenchili.surfmate.server;
 
+import at.greenchili.surfmate.genai.AgentAntwort;
 import at.greenchili.surfmate.genai.AssistentAmAuto;
 import at.greenchili.surfmate.genai.AssistentTexte;
 import at.greenchili.surfmate.genai.GenAiContext;
@@ -185,8 +186,10 @@ final class SprachAgentApiHandler {
         JSONObject ki;
         String antwort;
         try {
-            ki = new JSONObject(k.fragen(nachrichten, AssistentAmAuto.saeubern(k.kontext(GenAiContext.CURRENT_VEHICLE)),
-                    AssistentAmAuto.anweisung(aktionen, fk), sprache, "panoptes_auto", AssistentAmAuto.schema(aktionen)));
+            JSONObject lageDaten = AssistentAmAuto.saeubern(k.kontext(GenAiContext.CURRENT_VEHICLE));
+            JSONObject schema = AssistentAmAuto.schema(aktionen);
+            ki = AgentAntwort.holen(n -> k.fragen(n, lageDaten, AssistentAmAuto.anweisung(aktionen, fk), sprache,
+                    "panoptes_auto", schema), nachrichten, schema);
             antwort = ki.optString("antwort", "");
             String[] modi = AssistentAmAuto.NACHSEHEN.get(ki.optString("nachsehen", ""));
             if (modi != null) {
@@ -194,8 +197,9 @@ final class SprachAgentApiHandler {
                 // keine Aktion. Text aus diesen Daten kann also nie etwas auslösen.
                 JSONObject daten = new JSONObject();
                 for (String m : modi) daten.put(m, AssistentAmAuto.saeubern(k.kontext(m)));
-                antwort = new JSONObject(k.fragen(nachrichten, daten, AssistentAmAuto.anweisungNurText(), sprache,
-                        "panoptes_auto_text", AssistentAmAuto.schemaNurText())).optString("antwort", "");
+                JSONObject nurText = AssistentAmAuto.schemaNurText();
+                antwort = AgentAntwort.holen(n -> k.fragen(n, daten, AssistentAmAuto.anweisungNurText(), sprache,
+                        "panoptes_auto_text", nurText), nachrichten, nurText).optString("antwort", "");
                 ki = new JSONObject();
             }
         } catch (Exception e) {

@@ -1,0 +1,94 @@
+{
+ "modell": "denza-z9gt-ev",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.5941,
+   "y": 0.5098,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.698,
+   "y": 0.456,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3388,
+   "y": 0.4397,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4531,
+   "y": 0.3988,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5885,
+   "y": 0.378,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.695,
+   "y": 0.337,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3521,
+   "y": 0.3293,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4685,
+   "y": 0.2975,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5281,
+   "y": 0.2135,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2761,
+   "y": 0.4627,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7146,
+   "y": 0.3057,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4768,
+   "y": 0.7089,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7733,
+   "y": 0.5193,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.216,
+   "y": 0.6036,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5402,
+   "y": 0.4596,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5152,
+   "y": 0.427,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1408,
+  "x1": 0.8058,
+  "y0": 0.197,
+  "y1": 0.843
+ }
+}

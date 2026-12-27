@@ -152,7 +152,7 @@ Audio never leaves the device and is not stored; only numbers are kept.
 
 - **Map data** © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/). Protomaps basemap, terrain © Mapterhorn. The attribution is shown on every map.
 - **Speed cameras** from OpenStreetMap (ODbL), served via the project's own server.
-- **3D vehicle models:** models by [Nazh Design](https://sketchfab.com/NazhDesign) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (logos removed, mesh reduced, Draco-compressed), plus models built for Panoptes under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Full list: `app/src/main/assets/licenses/MODELLE_LIZENZEN.md`.
+- **3D vehicle models and vehicle pictures** (Panoptes and Launcher, since 0.1.43.60): Panoptes' own models, built in Blender; no third-party geometry, textures or photos inside. The shapes were measured from freely licensed photos on Wikimedia Commons; the photos are not included, their authors are credited in `app/src/main/assets/licenses/FOTONACHWEISE.md`. All vehicle pictures (`web/shared/models/bilder/`, `panoptes-launcher/src/main/assets/fahrzeug/`, `vehicle_fallback.webp`) are rendered from these models with `tools/launcher_fahrzeugbilder.py`. Brand names belong to their owners. Details: `app/src/main/assets/licenses/MODELLE_LIZENZEN.md`. Versions up to 0.1.43.59 used models by Nazh Design (CC BY 4.0) and photos from Wikimedia Commons; they are no longer included.
 - **Charger data:** source and license of the live data are shown in the app below the map (for example EnBW, CC BY 4.0).
 
 ## Modifications (Apache-2.0 §4(b) notice of changes)

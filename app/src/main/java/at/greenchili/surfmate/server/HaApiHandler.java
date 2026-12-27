@@ -221,17 +221,19 @@ public final class HaApiHandler {
         JSONObject h = new JSONObject();
         h.put("energie", Messages.get("byd_cloud.energie_hinweis"));
         h.put("roh", Messages.get("byd_cloud.roh_hinweis"));
-        h.put("bild", Messages.get("byd_cloud.bild_hinweis"));
+        boolean eigen = ModelsApiHandler.gewaehltesMitBild() != null;
+        h.put("bild", eigen ? "3D: eigenes Modell" : Messages.get("byd_cloud.bild_hinweis"));
         o.put("hinweise", h);
-        return bildPfadFuerHa(o);
+        return bildPfadFuerHa(o, eigen);
     }
 
     /**
      * 0.1.43.28: Home Assistant ruft nach Regel A nie Fahrzeug-Pfade auf. Ist ein Bild da, zeigt der Block
-     * deshalb auf den HA-eigenen Pfad mit denselben Daten; ohne Bild bleibt {@code null}.
+     * deshalb auf den HA-eigenen Pfad; ohne Bild bleibt {@code null}. 0.1.43.60: Hat das gewählte Auto ein eigenes
+     * Bild ({@code eigen}), gibt es immer eins – auch ohne Bild von BYD.
      */
-    static JSONObject bildPfadFuerHa(JSONObject o) throws Exception {
-        if (o != null && !o.optString("fahrzeugBild", "").isEmpty() && !o.isNull("fahrzeugBild")) {
+    static JSONObject bildPfadFuerHa(JSONObject o, boolean eigen) throws Exception {
+        if (o != null && (eigen || !o.optString("fahrzeugBild", "").isEmpty() && !o.isNull("fahrzeugBild"))) {
             o.put("fahrzeugBild", FAHRZEUGBILD_PFAD);
         }
         return o;
@@ -241,6 +243,13 @@ public final class HaApiHandler {
     static final String FAHRZEUGBILD_PFAD = "/api/ha/v1/fahrzeugbild";
 
     private static void fahrzeugBild(OutputStream out) throws Exception {
+        // 0.1.43.60: zuerst das eigene Bild des gewählten Autos in der Lackfarbe, sonst das BYD-Bild aus dem Speicher
+        String id = ModelsApiHandler.gewaehltesMitBild();
+        Object[] eigen = id == null ? null : ModelsApiHandler.eigenesBild(id, null);
+        if (eigen != null) {
+            HttpResponse.sendImageBytes(out, (byte[]) eigen[0], "image/webp", "private, no-cache", null);
+            return;
+        }
         Object[] bild = at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().bild();
         if (bild == null) {
             HttpResponse.sendJson(out, 404, "{\"ok\":false,\"grund\":\"kein_bild\"}");

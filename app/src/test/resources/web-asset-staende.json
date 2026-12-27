@@ -176,8 +176,8 @@
   "v": "1"
  },
  "core.js": {
-  "sha256": "7956db94f4c72c2e93cb234f3a9346631587f678ee294319b19a01cd57bab9a4",
-  "v": "pn10"
+  "sha256": "dc1466071aa9d3706bac1ab0759af6fe92a4bf06945adf6c0ccfe438c9c500e1",
+  "v": "pn11"
  },
  "design-tokens.css": {
   "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
@@ -204,8 +204,8 @@
   "v": "3"
  },
  "ev-card-3d.js": {
-  "sha256": "ca4d83acac7eebe90fe0806d5c6bd124566b0821ee2d39eb6b9204cb4b75bcd9",
-  "v": "4"
+  "sha256": "2c32df0caed0321079de78e94a360ac0bbc966592897527dcbd4033c76948513",
+  "v": "5"
  },
  "events.js": {
   "sha256": "c352658de2119b70480ed53fd8a56461bd36c8dd612d224e90c6cd9e15d841dc",
@@ -548,7 +548,7 @@
   "v": "53"
  },
  "vehicle-control.js": {
-  "sha256": "75b0775b258f694f095e0ba9036ffe981ec89e8aa88b30ca86f0afbc1175e928",
+  "sha256": "84d72d2b1a0555ef364987be46510002192f7f24ea1c382dd1ba110c4eba28ce",
   "v": "vclite48"
  },
  "waechter-radar.js": {

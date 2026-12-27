@@ -33,29 +33,13 @@ public class FahrzeugFotoPanoptesTest {
         return new String(Files.readAllBytes(wurzel().resolve(rel)), StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
 
+    /** 0.1.43.60: jedes Auto hat ein eigenes 3D-Modell, deshalb liegt kein Foto mehr in der App. */
     @Test
-    public void fotosAusDerEinenQuelleUndGleicheDateiWieImLauncher() throws Exception {
-        JSONObject m = new JSONObject(lies("app/src/main/assets/web/shared/models/manifest.json"));
-        JSONArray liste = m.getJSONArray("models");
-        Set<String> mitFoto = new HashSet<>();
-        for (int i = 0; i < liste.length(); i++) {
-            JSONObject e = liste.getJSONObject(i);
-            JSONObject f = e.optJSONObject("photo");
-            if (f == null || e.optBoolean("top", false)) continue;
-            String id = e.getString("id");
-            mitFoto.add(id);
-            assertTrue(id, f.getString("license").equals("CC-BY-SA-4.0") || f.getString("license").equals("CC0-1.0")
-                    || f.getString("license").equals("CC-BY-4.0"));
-            assertFalse(id, f.getString("author").isEmpty());
-            assertTrue(id, f.getString("sourceUrl").startsWith("https://commons.wikimedia.org/"));
-            byte[] app = Files.readAllBytes(wurzel().resolve("app/src/main/assets/web/shared/models/fotos/" + id + ".webp"));
-            byte[] launcher = Files.readAllBytes(wurzel().resolve("panoptes-launcher/src/main/assets/fahrzeug/" + id + "_foto.webp"));
-            assertTrue(id + ": dasselbe Foto in Panoptes und Launcher", java.util.Arrays.equals(app, launcher));
-        }
-        assertEquals(7, mitFoto.size());
-        java.io.File[] dateien = wurzel().resolve("app/src/main/assets/web/shared/models/fotos").toFile().listFiles();
-        assertEquals("nur Fotos aus dem Manifest", mitFoto.size(), dateien.length);
-        assertTrue(m.getString("modellBitteUrl").startsWith("https://"));
+    public void keineFotosMehr() throws Exception {
+        JSONArray liste = new JSONObject(lies("app/src/main/assets/web/shared/models/manifest.json")).getJSONArray("models");
+        for (int i = 0; i < liste.length(); i++) assertFalse(liste.getJSONObject(i).getString("id"), liste.getJSONObject(i).has("photo"));
+        String[] rest = wurzel().resolve("app/src/main/assets/web/shared/models/fotos").toFile().list();
+        assertTrue(rest == null || rest.length == 0);
     }
 
     @Test
@@ -74,7 +58,7 @@ public class FahrzeugFotoPanoptesTest {
         assertTrue(lies("app/src/main/assets/web/local/vehicle-control.html").contains("chain.push('../shared/fahrzeug-foto.js?v=4');"));   // Rundgang 08.12.2026: Zähler 3 (Schrift 14 px)
         assertTrue(lies("app/src/main/assets/web/local/launcher-fahrzeug.html").contains("../shared/fahrzeug-foto.js?v=4"));
         String sw = lies("app/src/main/assets/web/local/sw.js");
-        assertTrue(sw.contains("'surfmate-3d-v9'") && sw.contains("'/shared/fahrzeug-foto.js'"));
+        assertTrue(sw.contains("'surfmate-3d-v10'") && sw.contains("'/shared/fahrzeug-foto.js'"));
     }
 
     @Test

@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 21,
   "default": "seagull",
   "baseUrl": "https://byd.serveone.at/tiles/models/",
   "modellBitteUrl": "https://byd.serveone.at/panoptes/#installieren",
@@ -40,12 +40,7 @@
   "models": [
     {
       "id": "seal",
-      "top": true,
       "name": "BYD Seal",
-      "file": "seal.glb",
-      "sizeBytes": 934208,
-      "sha256": "0ad562a83141a2112a88e75db049bf6680dd57de5523a2c534c32841ed3aaf88",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -56,15 +51,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 82.5,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": true,
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "author": "Nazh Design",
-      "authorUrl": "https://sketchfab.com/NazhDesign",
-      "source": "https://sketchfab.com/3d-models/2024-byd-seal-performance-awd-96ec5c34852f4c3090a755d4445f5e98",
-      "title": "2024 BYD Seal Performance AWD",
-      "attribution": "„2024 BYD Seal Performance AWD“ von Nazh Design (https://sketchfab.com/3d-models/2024-byd-seal-performance-awd-96ec5c34852f4c3090a755d4445f5e98), Lizenz CC BY 4.0; verändert für Panoptes.",
       "paints": [
         {
           "id": "atlantis-grey",
@@ -114,33 +100,24 @@
           "quelle": "BYD (DE), BYD SEAL: 61,4 kWh, Seite 7 – https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf",
           "datum": "2026-12-26"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-seal.glb",
+      "sizeBytes": 227392,
+      "sha256": "cfd11d70bdcce0a0166fbe1cc78198cc0c68370f48e92e0cd6902b01389e1b75",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "sealion7",
-      "photo": {
-        "file": "sealion7_japan_front.jpg",
-        "sha256": "f8f3a8bb37c7a52d649a2ed21f9df8370dc78e8b12f679371f948911e3671a90",
-        "author": "Kazyakuruma",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/BYD_Sealion_7%2C_RWD%2C_Japan%2C_2025%2C_front.jpg",
-        "verdecken": [],
-        "weg": [
-          [
-            0.43,
-            0.0,
-            0.55,
-            0.133
-          ]
-        ]
-      },
       "name": "BYD Sealion 7",
-      "file": "sealion7.glb",
-      "sizeBytes": 98468,
-      "sha256": "c161717e2e9dbd4b35b3c0bdad84b9159696059e2cc555b012bfe9914fc15b7b",
-      "bundled": false,
-      "paintMeshHint": "bodypaint",
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -151,14 +128,6 @@
         "verifiedOn": "2026-09-01"
       },
       "nominalKwh": 91.3,
-      "verfuegbar": true,
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Sealion 7 (Panoptes-Eigenbau)",
-      "attribution": "„BYD Sealion 7 (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "paints": [
         {
@@ -199,37 +168,24 @@
           "quelle": "BYD: UK Excellence AWD 91.3 kWh – https://www.byd.com/uk/electric-cars/sealion-7",
           "datum": "2026-09-01"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-sealion7.glb",
+      "sizeBytes": 273732,
+      "sha256": "25809ebc58b54c44bfb29fe952c9a467ed6782a2adce29ef43bdf457371833f4",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Sealion 7",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "shark",
-      "photo": {
-        "file": "shark6_aurora-white.jpg",
-        "sha256": "e74116075299c978dd31faaa994ed60fdf92956c72bda6c8e61206fabd8d3837",
-        "author": "Ethan Llamas",
-        "license": "CC-BY-SA-4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/BYD_Shark_6_DMO_Premium_Aurora_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "verdecken": [
-          [
-            0.465,
-            0.15,
-            0.51,
-            0.19
-          ],
-          [
-            0.855,
-            0.505,
-            0.94,
-            0.575
-          ]
-        ]
-      },
       "name": "BYD Shark",
-      "file": "shark.glb",
-      "sizeBytes": 99252,
-      "sha256": "eaa093ae9e7b057f434bb4ee65b626f51915a10e5ccbc37bbbed676827275317",
-      "bundled": false,
       "phev": true,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
@@ -241,16 +197,7 @@
         "verifiedOn": "2026-11-01"
       },
       "nominalKwh": 32.2,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": false,
       "hinweis": "Eigener Shark-Kandidat vorhanden, aber visuell verworfen; Veröffentlichung wartet auf vollständige Ersatzgeometrie und neue Vier-Ansichten-Qualitätsfreigabe.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Shark (Panoptes-Eigenbau)",
-      "attribution": "„BYD Shark (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "paints": [
         {
@@ -297,16 +244,23 @@
           "datum": "2026-12-26"
         }
       ],
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-shark.glb",
+      "sizeBytes": 295624,
+      "sha256": "28e3d51e3f3a57d497ea2337d51401c1caf6b3a9e59e06c4f671e2ede482ac4f",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Shark",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seal-u",
-      "top": true,
       "name": "BYD Seal U",
-      "file": "seal-u.glb",
-      "sizeBytes": 931668,
-      "sha256": "368b0f4d46b2dd3db5252f555005d0b70ae05890a0441b0f2e461dfb3a92b2b6",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -317,15 +271,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 71.8,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": true,
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "author": "Nazh Design",
-      "authorUrl": "https://sketchfab.com/NazhDesign",
-      "source": "https://sketchfab.com/3d-models/2023-byd-song-plus-46546075cf4a40d4b75f010685168b9f",
-      "title": "2023 BYD Song Plus",
-      "attribution": "„2023 BYD Song Plus“ von Nazh Design (https://sketchfab.com/3d-models/2023-byd-song-plus-46546075cf4a40d4b75f010685168b9f), Lizenz CC BY 4.0; verändert für Panoptes.",
       "varianten": [
         {
           "id": "comfort",
@@ -341,26 +286,23 @@
           "quelle": "BYD Austria, Preisliste Seal U MY27, S. 5-6 (abgerufen 20.10.2026)",
           "datum": "2026-10-20"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-seal-u.glb",
+      "sizeBytes": 263856,
+      "sha256": "64a1db47b23ade126e27f68d99a75fc7e09d21028c5d3022ac836faa52cde654",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal U",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seal-u-dmi",
-      "photo": {
-        "file": "seal-u-dm-i_front.jpg",
-        "sha256": "f815a4091fbae0b8e389dd9058e8fff0aeefd3bbd9f5c8d247f11101c2f74264",
-        "author": "Alexander Migl",
-        "license": "CC-BY-SA-4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9308.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "verdecken": [
-          [
-            0.075,
-            0.595,
-            0.205,
-            0.685
-          ]
-        ]
-      },
       "name": "BYD Seal U DM-i",
       "aliases": [
         "Seal U DM-i",
@@ -370,10 +312,6 @@
         "Song Plus DM-i",
         "BYD Song Plus DM-i"
       ],
-      "file": "seal-u-dmi.glb",
-      "sizeBytes": 100688,
-      "sha256": "166252c69ecd77060c15addae7eea29b9a63d6b0b781eab0d285e283f0868793",
-      "bundled": false,
       "phev": true,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
@@ -385,15 +323,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 18.3,
-      "verfuegbar": true,
-      "paintMeshHint": "bodypaint",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Seal U DM-i (Panoptes-Eigenbau)",
-      "attribution": "„BYD Seal U DM-i (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "paints": [
         {
@@ -439,17 +368,24 @@
           "quelle": "BYD (DE), BYD SEAL U DM-i: 26,6 kWh, Seite 2 – https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf",
           "datum": "2026-12-26"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-seal-u-dmi.glb",
+      "sizeBytes": 270284,
+      "sha256": "d12d3f6dd6f65e72615de885f6bf0c1a6a959febe13326bc1a9877ea52ce8b7b",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal U DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "dolphin",
-      "top": true,
       "name": "BYD Dolphin",
-      "file": "dolphin.glb",
-      "sizeBytes": 938636,
-      "sha256": "778e5795c32c5c768f629aba4f4ba3315f9fac79a3f033875fcf24151779a4cc",
-      "bundled": false,
-      "paintMeshHint": "bodypaint_a",
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -460,14 +396,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 44.9,
-      "verfuegbar": true,
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "author": "Nazh Design",
-      "authorUrl": "https://sketchfab.com/NazhDesign",
-      "source": "https://sketchfab.com/3d-models/2024-byd-dolphin-premium-long-range-8d30880667524cf3abb9e3e66c5299b5",
-      "title": "2024 BYD Dolphin Premium Long Range",
-      "attribution": "„2024 BYD Dolphin Premium Long Range“ von Nazh Design (https://sketchfab.com/3d-models/2024-byd-dolphin-premium-long-range-8d30880667524cf3abb9e3e66c5299b5), Lizenz CC BY 4.0; verändert für Panoptes.",
       "paints": [
         {
           "id": "skiing-white",
@@ -507,16 +435,24 @@
           "quelle": "BYD Austria, Preisliste Dolphin MY2025, S. 4-5 (abgerufen 20.10.2026)",
           "datum": "2026-10-20"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-dolphin.glb",
+      "sizeBytes": 270348,
+      "sha256": "1c51c3b83b61935647d688df2a06b4b6eeca0affd79ac8dffd7722a3f816c755",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Dolphin",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto3",
-      "top": true,
       "name": "BYD Atto 3",
-      "file": "atto3.glb",
-      "sizeBytes": 932496,
-      "sha256": "ce2eb2f3953902fda3a6f961c340c675a1f45f65713068da10220330aa6f89a0",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -527,24 +463,23 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 60.48,
-      "paintMeshHint": "bodypaint",
+      "top": true,
+      "file": "eigen-atto3.glb",
+      "sizeBytes": 306520,
+      "sha256": "ee23c9559f64c569b6eb061ba3a01127468b9e15879ec9c676d802fcb8a60e84",
+      "bundled": false,
       "verfuegbar": true,
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "author": "Nazh Design",
-      "authorUrl": "https://sketchfab.com/NazhDesign",
-      "source": "https://sketchfab.com/3d-models/2024-byd-atto-3-superior-extended-range-692058cf280d49408c2fb0a10157343e",
-      "title": "2024 BYD Atto 3 Superior Extended Range",
-      "attribution": "„2024 BYD Atto 3 Superior Extended Range“ von Nazh Design (https://sketchfab.com/3d-models/2024-byd-atto-3-superior-extended-range-692058cf280d49408c2fb0a10157343e), Lizenz CC BY 4.0; verändert für Panoptes."
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 3",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto3-evo",
       "name": "BYD Atto 3 Evo",
-      "file": "atto3-evo.glb",
-      "sizeBytes": 100648,
-      "sha256": "0e85c1f971e45e19ac2b585a2abe626b394fc825b2f36bdd6c409d4dcdc7f353",
-      "bundled": false,
-      "paintMeshHint": "body",
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -555,14 +490,6 @@
         "verifiedOn": "2026-09-15"
       },
       "nominalKwh": 74.8,
-      "verfuegbar": true,
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Atto 3 Evo (Panoptes-Eigenbau)",
-      "attribution": "„BYD Atto 3 Evo (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "paints": [
         {
@@ -597,32 +524,24 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/e-fahrzeuge/atto-3-evo",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "top": true,
+      "file": "eigen-atto3-evo.glb",
+      "sizeBytes": 269960,
+      "sha256": "244d94795828d9cac6e1cb73529f9f63732c4d1742366809cc6c52b7402d60fa",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 3 Evo",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto2",
-      "photo": {
-        "file": "atto2_front.jpg",
-        "sha256": "91930b92a01b040b7ea45ee2bf25afa6adb0fb4290a708098c89611bffb66d39",
-        "author": "Alexander Migl",
-        "license": "CC-BY-SA-4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8763.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/BYD_Atto_2_DSC_8763.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "verdecken": [
-          [
-            0.105,
-            0.61,
-            0.265,
-            0.71
-          ]
-        ]
-      },
       "name": "BYD Atto 2",
-      "file": "atto2.glb",
-      "sizeBytes": 101724,
-      "sha256": "ffca3b8fe3bedafce909f201459e2f577a5f31159b17cad98413dd3e805f0274",
-      "bundled": false,
-      "paintMeshHint": "mk_body",
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -633,14 +552,6 @@
         "verifiedOn": "2026-09-04"
       },
       "nominalKwh": 45.1,
-      "verfuegbar": true,
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Atto 2 (Panoptes-Eigenbau)",
-      "attribution": "„BYD Atto 2 (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "varianten": [
         {
@@ -657,15 +568,24 @@
           "quelle": "BYD Austria, Preisliste Atto 2, S. 5-6 (abgerufen 20.10.2026)",
           "datum": "2026-10-20"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-atto2.glb",
+      "sizeBytes": 288328,
+      "sha256": "b7e1801e7ca4663ab4c6cdccf5a90e7fe996330424516b711df4c2163370a13e",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 2",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "han",
       "name": "BYD Han",
-      "file": "han.glb",
-      "sizeBytes": 96240,
-      "sha256": "e35ee70b714d7fa8be7437b6f0a567782dcd35a4255e379575a2ced23afe7d3f",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -676,40 +596,24 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 85.4,
+      "stil": "eigenbau-stilisiert",
+      "top": true,
+      "file": "eigen-han.glb",
+      "sizeBytes": 278416,
+      "sha256": "f0e7aed2c2e6d31dc7c57ba34977ca7d9fbae950e1a3c1b5e1530b71e7821d2d",
+      "bundled": false,
       "verfuegbar": true,
       "paintMeshHint": "bodypaint",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Han (Panoptes-Eigenbau)",
-      "attribution": "„BYD Han (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
-      "stil": "eigenbau-stilisiert"
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Han",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "tang",
-      "photo": {
-        "file": "tang-ev_snowy-white_01.jpg",
-        "sha256": "c93dda5bc181accc781cdeddaf831e38def29c21114469e22ef0f03a5a3ca65c",
-        "author": "Ethan Llamas",
-        "license": "CC-BY-SA-4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/BYD_Tang_EV_Snowy_White_01.jpg",
-        "verdecken": [
-          [
-            0.84,
-            0.565,
-            0.935,
-            0.645
-          ]
-        ]
-      },
       "name": "BYD Tang",
-      "file": "tang.glb",
-      "sizeBytes": 100620,
-      "sha256": "57651e2b1a3919c63469b6d7f862c8085d7a73ae75c918101023e8f197c43907",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -720,15 +624,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 108.8,
-      "verfuegbar": true,
-      "paintMeshHint": "bodypaint",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Tang (Panoptes-Eigenbau)",
-      "attribution": "„BYD Tang (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "paints": [
         {
@@ -748,76 +643,24 @@
         }
       ],
       "paintsQuelle": "https://www.byd.com/de/material/byd-site/de/preview/TANG_Brochure_DE.pdf",
-      "paintsStand": "2026-10"
+      "paintsStand": "2026-10",
+      "top": true,
+      "file": "eigen-tang.glb",
+      "sizeBytes": 321368,
+      "sha256": "bb246374063fd403e8cb1dd532711c8b69ffcf3b293ffd1d90c9e6611d5370eb",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Tang",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "m6",
-      "photo": {
-        "file": "m6_airport.jpg",
-        "sha256": "ff4ac03fc2cf70e0c1d873c86509281fdfdfd5ce6a191993a8e3c6ebf4d94818",
-        "author": "Bahnfrend",
-        "license": "CC-BY-SA-4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_M6,_Soekarno-Hatta_International_Airport,_2025_(01).jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/BYD_M6%2C_Soekarno-Hatta_International_Airport%2C_2025_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "verdecken": [
-          [
-            0.77,
-            0.38,
-            0.89,
-            0.56
-          ]
-        ],
-        "weg": [
-          [
-            0.0,
-            0.0,
-            1.0,
-            0.32
-          ],
-          [
-            0.858,
-            0.0,
-            1.0,
-            1.0
-          ],
-          [
-            0.765,
-            0.32,
-            0.8,
-            0.49
-          ],
-          [
-            0.8,
-            0.32,
-            0.82,
-            0.505
-          ],
-          [
-            0.82,
-            0.32,
-            0.835,
-            0.52
-          ],
-          [
-            0.835,
-            0.32,
-            0.85,
-            0.54
-          ],
-          [
-            0.85,
-            0.32,
-            0.86,
-            0.56
-          ]
-        ]
-      },
       "name": "BYD M6",
-      "file": "m6.glb",
-      "sizeBytes": 95144,
-      "sha256": "b61c41c19dad72224a14853477ce28e6f988b1b789f23dc53e19f0b86226314c",
-      "bundled": false,
-      "paintMeshHint": "carpaint",
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -828,28 +671,28 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 71.8,
+      "stil": "eigenbau-stilisiert",
+      "top": true,
+      "file": "eigen-m6.glb",
+      "sizeBytes": 259704,
+      "sha256": "816d0f705739d87ecae642a053f9d435e847e27e4b485289562103e62e676fa6",
+      "bundled": false,
       "verfuegbar": true,
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD M6 (Panoptes-Eigenbau)",
-      "attribution": "„BYD M6 (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
-      "stil": "eigenbau-stilisiert"
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD M6",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seagull",
-      "top": true,
       "aliases": [
         "dolphin-surf",
         "dolphin surf"
       ],
       "name": "BYD Seagull",
-      "file": "seagull.glb",
-      "sizeBytes": 922532,
-      "sha256": "a01ee0700e071f4ddd04941d1e7db006be1698ea2043b0a83e0e8d3637ef3e86",
-      "bundled": true,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -860,15 +703,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 30.08,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": true,
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "author": "Nazh Design",
-      "authorUrl": "https://sketchfab.com/NazhDesign",
-      "source": "https://sketchfab.com/3d-models/2023-byd-seagull-33660cc157df4e2485ae37e8235041b7",
-      "title": "2023 BYD Seagull",
-      "attribution": "„2023 BYD Seagull“ von Nazh Design (https://sketchfab.com/3d-models/2023-byd-seagull-33660cc157df4e2485ae37e8235041b7), Lizenz CC BY 4.0; verändert für Panoptes.",
       "varianten": [
         {
           "id": "active",
@@ -910,31 +744,24 @@
       "paintsQuelle": "https://www.byd.com/de/e-fahrzeuge/dolphin-surf",
       "paintsStand": "2026-10",
       "nameEu": "BYD Dolphin Surf",
-      "nameEuQuelle": "https://www.byd.com/de/e-fahrzeuge/dolphin-surf"
+      "nameEuQuelle": "https://www.byd.com/de/e-fahrzeuge/dolphin-surf",
+      "top": true,
+      "file": "seagull.glb",
+      "sizeBytes": 280364,
+      "sha256": "d07592692d79fe1bfb9ce6fe97da0b908708e361ea3f4996908dc367bbb340eb",
+      "bundled": true,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Dolphin Surf",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seal6-gt",
-      "photo": {
-        "file": "seal6-gt_003.jpg",
-        "sha256": "281a1a778aedebd24a7415a925660873420850915302f10cad7df4a2b3085552",
-        "author": "Quzhouliulian",
-        "license": "CC0-1.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/BYD_Seal_06_GT_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-        "verdecken": [
-          [
-            0.265,
-            0.4,
-            0.36,
-            0.46
-          ]
-        ]
-      },
       "name": "BYD Seal 6 GT",
-      "file": "seal6-gt.glb",
-      "sizeBytes": 96176,
-      "sha256": "6bf85d70ef1d729e816ee9eb8cbb0df260f82a02a5e336f82e0976a568665ad5",
-      "bundled": false,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
         "authority": "BYD",
@@ -945,26 +772,25 @@
         "verifiedOn": "2026-11-01"
       },
       "nominalKwh": 59.52,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": false,
       "hinweis": "Noch nicht freigegeben: Die Modell-Silhouette muss vor der Veröffentlichung fahrzeugspezifisch überarbeitet werden.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Seal 6 GT (Panoptes-Eigenbau)",
-      "attribution": "„BYD Seal 6 GT (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-seal6-gt.glb",
+      "sizeBytes": 222804,
+      "sha256": "14883981ca78456fe27bd6fbab39d3a32c0bcfb826cff82919c5c1a3202723a7",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal 6 GT",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seal6-dmi-touring",
       "name": "BYD Seal 6 DM-i Touring",
-      "file": "seal6-dmi-touring.glb",
-      "sizeBytes": 96676,
-      "sha256": "e3739ec653e4b8ed05fedb20afa01ea6ba91542adac48da1b7b31f0a9c8f7634",
-      "bundled": false,
       "phev": true,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
@@ -976,16 +802,7 @@
         "verifiedOn": "2026-11-01"
       },
       "nominalKwh": 19.0,
-      "paintMeshHint": "bodypaint",
-      "verfuegbar": false,
       "hinweis": "Noch nicht freigegeben: Die Kombi-Silhouette muss vor der Veröffentlichung fahrzeugspezifisch überarbeitet werden.",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Seal 6 DM-i Touring (Panoptes-Eigenbau)",
-      "attribution": "„BYD Seal 6 DM-i Touring (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "varianten": [
         {
@@ -1003,15 +820,23 @@
           "datum": "2026-11-01"
         }
       ],
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-seal6-touring.glb",
+      "sizeBytes": 258900,
+      "sha256": "3de34f05fc12874613b89473ba722bb890f59a202b8fa36a77b3214d2ea4f6e8",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal 6 DM-i Touring",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "destroyer",
       "name": "BYD Destroyer 05",
-      "file": "destroyer.glb",
-      "sizeBytes": 95336,
-      "sha256": "7290910b73d437ecb03ba39d4b4d7bcb7858c4f1c2a742fbab5b011dd7e22437",
-      "bundled": false,
       "phev": true,
       "batteryChemistry": "lfp",
       "batteryChemistryEvidence": {
@@ -1023,15 +848,6 @@
         "verifiedOn": "2026-08-02"
       },
       "nominalKwh": 18.3,
-      "verfuegbar": true,
-      "paintMeshHint": "bodypaint",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "author": "Panoptes-Projekt (ServeOne, Alfred)",
-      "authorUrl": "https://byd.serveone.at/",
-      "source": "https://byd.serveone.at/tiles/models/ (Bauskript build_blender.py, Panoptes-Projekt)",
-      "title": "BYD Seal 5 DM-i (Panoptes-Eigenbau)",
-      "attribution": "„BYD Seal 5 DM-i (Panoptes-Eigenbau)“ – Panoptes-Projekt, CC0 1.0 (keine Namensnennung nötig).",
       "stil": "eigenbau-stilisiert",
       "varianten": [
         {
@@ -1055,7 +871,20 @@
           "quelle": "BYD (AR), BYD SEAL 5 DM-i: 7,68 kWh, Seite 2 – https://www.byd.com/material/__CN/byd-site/ar/flyers_argentina/Ficha_Tecnica-SEAL_5_DM-i%20ARG.pdf",
           "datum": "2026-12-26"
         }
-      ]
+      ],
+      "top": true,
+      "file": "eigen-destroyer.glb",
+      "sizeBytes": 294228,
+      "sha256": "355fe8f37243d3660e324e739e1e8e8c22408ca3a64ae8fc45ac0f312afd3707",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Destroyer 05",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto2-dmi",
@@ -1087,8 +916,19 @@
           "datum": "2026-12-26"
         }
       ],
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-atto2-dmi.glb",
+      "sizeBytes": 287660,
+      "sha256": "3fb04235d21e41524e44ed1401c5d922cde7830f1bfc217cb07e6bb1cfdce78b",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 2 DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "seal6-dmi",
@@ -1113,8 +953,19 @@
           "datum": "2026-12-26"
         }
       ],
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-seal6-dmi.glb",
+      "sizeBytes": 252768,
+      "sha256": "43f1e704005abc49eb1392214fe115e1eabacf6e10356f6a302891d93e56183f",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Seal 6 DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "dolphin-g-dmi",
@@ -1140,8 +991,19 @@
           "datum": "2026-12-26"
         }
       ],
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-dolphin-g.glb",
+      "sizeBytes": 219680,
+      "sha256": "70c528f9d72becc0eb5fbe4155a634f508ccf0251c3bdf91eccd9ae20903d1e6",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Dolphin G DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "sealion5-dmi",
@@ -1167,8 +1029,19 @@
           "datum": "2026-12-26"
         }
       ],
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-song-pro.glb",
+      "sizeBytes": 351620,
+      "sha256": "402268aecbb5c81a87fdbe0e851c5ef0d9a643f840ac695255bce28cd4cadfe1",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Sealion 5 DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto8-ev",
@@ -1177,8 +1050,19 @@
         "Atto 8 EV"
       ],
       "nominalKwh": 115,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-atto8.glb",
+      "sizeBytes": 218096,
+      "sha256": "2401586454bd00fd41000f14c19eda4cc0f79c6edb2bdd6ab529baa76846186d",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 8 EV",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "atto8-dmp",
@@ -1188,8 +1072,19 @@
       ],
       "phev": true,
       "nominalKwh": 35.6,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-atto8.glb",
+      "sizeBytes": 218096,
+      "sha256": "2401586454bd00fd41000f14c19eda4cc0f79c6edb2bdd6ab529baa76846186d",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Atto 8 DM-p",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "song-pro-dmi",
@@ -1223,8 +1118,19 @@
           "datum": "2026-12-26"
         }
       ],
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-song-pro.glb",
+      "sizeBytes": 351620,
+      "sha256": "402268aecbb5c81a87fdbe0e851c5ef0d9a643f840ac695255bce28cd4cadfe1",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Song Pro DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "m9",
@@ -1234,8 +1140,19 @@
       ],
       "phev": true,
       "nominalKwh": 20.39,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-m9.glb",
+      "sizeBytes": 252500,
+      "sha256": "25016dda9eebe16227c6b7801edb6b2c10e3ac20d38faf7c3b068bef5f993fc5",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD M9",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "ti7",
@@ -1246,14 +1163,36 @@
       ],
       "phev": true,
       "nominalKwh": 26.6,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-ti7.glb",
+      "sizeBytes": 254124,
+      "sha256": "015907e7974ff0eb8f95a7245c25abe8438a0e46bf56d1d170ba1f955ee66f06",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "BYD Ti7",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-z9gt-ev",
       "name": "Denza Z9GT EV",
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-z9gt.glb",
+      "sizeBytes": 258520,
+      "sha256": "64c93014236655c3eb13e52cc7a5b7dbc749d9ced16be1527ee52c84f4377774",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza Z9GT EV",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-z9gt-dm",
@@ -1263,8 +1202,19 @@
       ],
       "phev": true,
       "nominalKwh": 63.82,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-z9gt.glb",
+      "sizeBytes": 258520,
+      "sha256": "64c93014236655c3eb13e52cc7a5b7dbc749d9ced16be1527ee52c84f4377774",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza Z9GT DM",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-d9-dmi",
@@ -1274,24 +1224,57 @@
       ],
       "phev": true,
       "nominalKwh": 58.5,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-d9.glb",
+      "sizeBytes": 262460,
+      "sha256": "aa6ee0e563783adeac726a644ad6c637e51452ce817d9bc46548cbe4f7a72c17",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza D9 DM-i",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-b5",
       "name": "Denza B5",
       "phev": true,
       "nominalKwh": 31.8,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-b5.glb",
+      "sizeBytes": 313860,
+      "sha256": "c74661399aea3243f63f0b22467390678de7a0b3699d8fe067760cd6e5e1e661",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza B5",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-b8",
       "name": "Denza B8",
       "phev": true,
       "nominalKwh": 36.8,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-b8.glb",
+      "sizeBytes": 256772,
+      "sha256": "ff0537588fa4d1618230b54ba85072b092e99d6a29608d6db4aa58271a20fab4",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza B8",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     },
     {
       "id": "denza-bao3",
@@ -1300,8 +1283,19 @@
         "Bao 3"
       ],
       "nominalKwh": 86.3,
-      "verfuegbar": false,
-      "waehlbar": true
+      "top": true,
+      "file": "eigen-denza-bao3.glb",
+      "sizeBytes": 234860,
+      "sha256": "dbd0b1fe561e12740e418d363858f1728933dbc8b58651361210bb819eca7b59",
+      "bundled": false,
+      "verfuegbar": true,
+      "paintMeshHint": "bodypaint",
+      "license": "eigenes Modell",
+      "licenseUrl": null,
+      "author": "Panoptes (Eigenbau)",
+      "source": "Eigenbau, an Fotos vermessen",
+      "title": "Denza Bao 3",
+      "attribution": "Eigenes 3D-Modell für Panoptes, an Fotos von Wikimedia Commons vermessen. Fotos nicht enthalten. Marken gehören ihren Inhabern."
     }
   ],
   "hinweis": "Gemeinsames Modell-Manifest für Panoptes und EV-Cockpit (byd.serveone.at/tiles/models/). Lizenzen je Modell in license/author/source; Namensnennung in der App unter „Über / Lizenzen“.",

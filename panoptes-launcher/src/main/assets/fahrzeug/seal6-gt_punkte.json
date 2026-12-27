@@ -1,0 +1,94 @@
+{
+ "modell": "seal6-gt",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.6025,
+   "y": 0.5101,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7052,
+   "y": 0.4565,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3332,
+   "y": 0.4365,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4467,
+   "y": 0.3963,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5963,
+   "y": 0.3627,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.7017,
+   "y": 0.3234,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3466,
+   "y": 0.3135,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4624,
+   "y": 0.2834,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5279,
+   "y": 0.1847,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2781,
+   "y": 0.45,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7134,
+   "y": 0.298,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4866,
+   "y": 0.7257,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7793,
+   "y": 0.5324,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2118,
+   "y": 0.6127,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5334,
+   "y": 0.4683,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5151,
+   "y": 0.4231,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1325,
+  "x1": 0.8067,
+  "y0": 0.1718,
+  "y1": 0.88
+ }
+}

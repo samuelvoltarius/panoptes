@@ -12,9 +12,8 @@ import java.util.concurrent.Executors
 /**
  * 0.1.43.4 (Rang 1, Koordination 13.11.: „Fahrzeugbild und Szenen“): Dreiviertel-Ansicht des eigenen Autos als
  * vorgerendertes Bild aus den Modellen des Panoptes-Katalogs (Blender, `tools/render_launcher_fahrzeug.py`).
- * Nur fünf Modelle (13.11.: „nur die 5 guten Modelle“): Dolphin Surf aus dem eigenen Modell, Seal, Seal U,
- * Dolphin und Atto 3 aus den CC-BY-Vorlagen von Nazh Design. Quelle in `MODELLE_LIZENZEN.md`; keine KI-Bilder, keine Fremdbilder. Die Eigenbau-Modelle haben
- * kein Bild hier und fallen auf das Kern-Renderbild bzw. die gezeichnete Form zurück.
+ * Seit 0.1.43.60 alle Autos des Katalogs, alle aus eigenen 3D-Modellen. Quelle in `MODELLE_LIZENZEN.md`; keine KI-Bilder,
+ * keine Fremdbilder.
  *
  * Eine Modellquelle: Welche Modelle ein Bild haben, steht nicht hier im Code, sondern in `assets/fahrzeug/katalog.json`.
  * Das schreibt `tools/launcher_fahrzeugbilder.py` aus dem Panoptes-Modellkatalog (`web/shared/models/manifest.json`,

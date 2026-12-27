@@ -1,4 +1,610 @@
 {
+  "seal": {
+    "file": "seal.glb",
+    "sha256": "e88f1aa6d2ca4ff8a2a74757a8f2e7927137f061245eb4fff4280490bacb2b6a",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_SEAL_WHITE_side_view_BRAZIL_20240313_150240.jpg",
+        "urheber": "Mateusmatsuda",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_(side_view),_BRAZIL_20240313_150240.jpg"
+      },
+      {
+        "datei": "BYD_SEAL_WHITE_BRAZIL_front_right_view_20240313_150525.jpg",
+        "urheber": "Mateusmatsuda",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE,_BRAZIL_(front_right_view)_20240313_150525.jpg"
+      },
+      {
+        "datei": "BYD_SEAL_WHITE_right_rear_BRAZIL_20240313_150257.jpg",
+        "urheber": "Mateusmatsuda",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_(right_rear),_BRAZIL_20240313_150257.jpg"
+      },
+      {
+        "datei": "BYD_Seal_085240152.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_085240152.jpg"
+      },
+      {
+        "datei": "BYD_SEAL_WHITE_REAR_20240313_150754.jpg",
+        "urheber": "Mateusmatsuda",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_REAR_20240313_150754.jpg"
+      },
+      {
+        "datei": "BYD_Seal_2024_54724779276.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_(2024)_(54724779276).jpg"
+      }
+    ]
+  },
+  "sealion7": {
+    "file": "sealion7.glb",
+    "sha256": "790550c90afbe66dcf15a4e39f1efded660709f8d7e4d89b0bb1dbdf27a096c7",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Sealion_7_RWD_Japan_2025_rear.jpg",
+        "urheber": "Kazyakuruma",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_rear.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_7_RWD_Japan_2025_front.jpg",
+        "urheber": "Kazyakuruma",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg"
+      },
+      {
+        "datei": "2025_BYD_Sealion_7_in_Leiden_The_Netherlands.jpg",
+        "urheber": "Rutger van der Maar",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Sealion_7_in_Leiden,_The_Netherlands.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_7_Piaseczno.jpg",
+        "urheber": "Raf24~commonswiki",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_Piaseczno.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_7_164411.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7_164411.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Sealion_7_SJJ2722G_2025-01-11.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Sealion_7_SJJ2722G_2025-01-11.jpg"
+      }
+    ]
+  },
+  "shark": {
+    "file": "shark.glb",
+    "sha256": "80bc3c9535bc49c9b85f303160b4e613f06a6b74a580111727b82cd236eb76e7",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_DMO_AWD_Deep_Sea_Blue_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_AWD_Deep_Sea_Blue_02.jpg"
+      },
+      {
+        "datei": "2025_BYD_Shark_6_front.jpg",
+        "urheber": "LuvsMG481",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_front.jpg"
+      },
+      {
+        "datei": "2025_BYD_Shark_6_rear.jpg",
+        "urheber": "LuvsMG481",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_rear.jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_DMO_Premium_Cosmos_Black_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Cosmos_Black_02.jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_Auto_Zuerich_2026_IMG_9291.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_Auto_Zuerich_2026_IMG_9291.jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_DMO_AWD_Premium_Aurora_White_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_AWD_Premium_Aurora_White_01.jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_DMO_Premium_2025_5.jpg",
+        "urheber": "Captainmorlypogi1959",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_2025_(5).jpg"
+      },
+      {
+        "datei": "BYD_Shark_6_side_view_in_West_Gosford_New_South_Wales.jpg",
+        "urheber": "JaredMcKenzie",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_side_view_in_West_Gosford,_New_South_Wales.jpg"
+      }
+    ]
+  },
+  "seal-u": {
+    "file": "seal-u.glb",
+    "sha256": "6c72b4034c9b4b1cbe9a31c24aa5872c32c150631250f39f31d289940810c80c",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Seal_U_DM-i_2025_54857666881.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54857666881).jpg"
+      },
+      {
+        "datei": "BYD_Sealion_6_DM-i.jpg",
+        "urheber": "TTTNIS",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_6_DM-i_rear.jpg",
+        "urheber": "TTTNIS",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i_rear.jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_160104666.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_160104666.jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_DM-i_2025_54719728109.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54719728109).jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_164723.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_164723.jpg"
+      },
+      {
+        "datei": "BYD_SEAL_U_Warsaw_front.jpg",
+        "urheber": "Raf24~commonswiki",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_U,_Warsaw_(front).jpg"
+      }
+    ]
+  },
+  "seal-u-dmi": {
+    "file": "seal-u-dmi.glb",
+    "sha256": "430103eafc2967f578fd6cb87582147ce5d06ca2b9523884726063092fdfd029",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Seal_U_DM-i_2025_54857666881.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54857666881).jpg"
+      },
+      {
+        "datei": "BYD_Sealion_6_DM-i.jpg",
+        "urheber": "TTTNIS",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_6_DM-i_rear.jpg",
+        "urheber": "TTTNIS",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i_rear.jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_160104666.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_160104666.jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_DM-i_2025_54719728109.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54719728109).jpg"
+      },
+      {
+        "datei": "BYD_Seal_U_164723.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_164723.jpg"
+      }
+    ]
+  },
+  "dolphin": {
+    "file": "dolphin.glb",
+    "sha256": "02f2a17d68fcecc559faa464d3c73be9e76015b7bdf58e6d5da4cf068b22e854",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Dolphin_152105.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_152105.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_2023_Japan_front.jpg",
+        "urheber": "Kazyakuruma",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin,_2023,_Japan,_front.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_2023_Japan_rear.jpg",
+        "urheber": "Kazyakuruma",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin,_2023,_Japan,_rear.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_152140.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_152140.jpg"
+      },
+      {
+        "datei": "2024_BYD_Dolphin_Premium_Standard_Range_in_Coral_Pink_02.jpg",
+        "urheber": "MoCars",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Dolphin_Premium_Standard_Range_in_Coral_Pink_02.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Dolphin_No-plate_2025-01-11.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Dolphin_No-plate_2025-01-11.jpg"
+      }
+    ]
+  },
+  "atto3": {
+    "file": "atto3.glb",
+    "sha256": "eac415e195da0484f4d244ba8c0c7c4d1125af043df150315663f98e383a1fc7",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Atto_3_left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_front-left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_front-left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_rear-left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_rear-left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_115824.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_115824.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_2024_54832850264.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_(2024)_(54832850264).jpg"
+      },
+      {
+        "datei": "2023_BYD_Atto_3_Comfort_-_60kWh_203PS_Electric_-_Parkour_Red_-_02-2024_Front.jpg",
+        "urheber": "Harvey Bold",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2023_BYD_Atto_3_Comfort_-_60kWh_(203PS)_Electric_-_Parkour_Red_-_02-2024,_Front.jpg"
+      }
+    ]
+  },
+  "atto3-evo": {
+    "file": "atto3-evo.glb",
+    "sha256": "3b1a24960a7432ecd6ade1d914f036faadcbd45e319ce87bacb5e3b815a238bf",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Atto_3_left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_front-left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_front-left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_rear-left.jpg",
+        "urheber": "Hubert Berberich (HubiB)",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_rear-left.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_115824.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_115824.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_2024_54832850264.jpg",
+        "urheber": "Charles from Port Chester, New York",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_(2024)_(54832850264).jpg"
+      },
+      {
+        "datei": "2023_BYD_Atto_3_Comfort_-_60kWh_203PS_Electric_-_Parkour_Red_-_02-2024_Front.jpg",
+        "urheber": "Harvey Bold",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2023_BYD_Atto_3_Comfort_-_60kWh_(203PS)_Electric_-_Parkour_Red_-_02-2024,_Front.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_Evo_IMG_7455.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_7455.jpg"
+      },
+      {
+        "datei": "BYD_Atto_3_Evo_142121677.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_142121677.jpg"
+      }
+    ]
+  },
+  "atto2": {
+    "file": "atto2.glb",
+    "sha256": "d4e4aa5d6824fb2f95a7d7e96e5b61284658b14084efe45b98cbd7227d90cec6",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2026_BYD_Atto_2_with_South_Australia_license_plate_55531691944.jpg",
+        "urheber": "Peugeot 206",
+        "lizenz": "Public domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Atto_2_with_South_Australia_license_plate_(55531691944).jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg"
+      },
+      {
+        "datei": "BYD_Atto_2_PIA.jpg",
+        "urheber": "Raf24~commonswiki",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2,_PIA.jpg"
+      },
+      {
+        "datei": "BYD_Yuan_Up_003.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_003.jpg"
+      },
+      {
+        "datei": "BYD_Yuan_Up_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_006.jpg"
+      }
+    ]
+  },
+  "han": {
+    "file": "han.glb",
+    "sha256": "8c156a01bd01102e8af85a958d981043796621e29d5e37656b553663a9436e27",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Han_IAA_2023_1X7A0500.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_IAA_2023_1X7A0500.jpg"
+      },
+      {
+        "datei": "BYD_Han_EV_IAA_2023_1X7A0645.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_IAA_2023_1X7A0645.jpg"
+      },
+      {
+        "datei": "BYD_Han_EV_IAA_2023_1X7A0642.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_IAA_2023_1X7A0642.jpg"
+      },
+      {
+        "datei": "BYD_Han_IAA_2023_1X7A0381.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_IAA_2023_1X7A0381.jpg"
+      },
+      {
+        "datei": "Moscow_BYD_Han_EV_blue_Sept_2025_01.jpg",
+        "urheber": "Retired electrician",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Moscow,_BYD_Han_EV_blue,_Sept_2025_01.jpg"
+      },
+      {
+        "datei": "BYD_Han_EV_DSC_8759.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_DSC_8759.jpg"
+      },
+      {
+        "datei": "Moscow_BYD_Han_EV_sedan_black_Sept_2025_01.jpg",
+        "urheber": "Retired electrician",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Moscow,_BYD_Han_EV_sedan_black,_Sept_2025_01.jpg"
+      }
+    ]
+  },
+  "tang": {
+    "file": "tang.glb",
+    "sha256": "d5ff2cb32f7edddc69a58eaafff12c3ae5f25a6832dd9cadcc1a021186a3df2c",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2258.jpg"
+      },
+      {
+        "datei": "2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2342.jpg"
+      },
+      {
+        "datei": "BYD_Tang_EV_Snowy_White_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg"
+      },
+      {
+        "datei": "BYD_Tang_EV_Snowy_White_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_02.jpg"
+      },
+      {
+        "datei": "2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2306.jpg"
+      },
+      {
+        "datei": "BYD_Tang_EV_Silver_Sand_Black_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Silver_Sand_Black_02.jpg"
+      }
+    ]
+  },
+  "m6": {
+    "file": "m6.glb",
+    "sha256": "2f57e103bbd45a168dddd6565fe17fc808cf5486b0ab71a2866e3a5d5b9d1785",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_eMAX_7_Superior_Captain_Harbour_Grey_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Harbour_Grey_01.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Private_BYD_M6_SLS7777M_2024-12-30.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_M6_SLS7777M_2024-12-30.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Private_BYD_M6_SCF3278F_2025-08-24.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_M6_SCF3278F_2025-08-24.jpg"
+      },
+      {
+        "datei": "BYD_eMAX_7_Superior_Captain_Harbour_Grey_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Harbour_Grey_02.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_M6_No-plate_rear_2024-10-24.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_M6_No-plate_rear_2024-10-24.jpg"
+      },
+      {
+        "datei": "BYD_eMAX_7_Superior_Captain_Quartz_Blue_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Quartz_Blue_01.jpg"
+      },
+      {
+        "datei": "2024_BYD_M6_rear_Citraland_West_Surabaya.jpg",
+        "urheber": "Alex Neman",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_M6_(rear),_Citraland,_West_Surabaya.jpg"
+      },
+      {
+        "datei": "BYD_eMAX_7_Superior_Captain_Quartz_Blue_04.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Quartz_Blue_04.jpg"
+      }
+    ]
+  },
   "seagull": {
     "file": "dolphin-surf-fein.glb",
     "sha256": "97ccc02637382f8dfc0857e05a1e9d898bb336d978d909dfa1eb0fb7d1991ea6",
@@ -48,6 +654,996 @@
         "urheber": "Quzhouliulian",
         "lizenz": "CC0-1.0",
         "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seagull_009.jpg"
+      }
+    ]
+  },
+  "seal6-gt": {
+    "file": "seal6-gt.glb",
+    "sha256": "0ddb0956c1c45e975687361554772812e0d986fca557e379dec26aa59e36d1db",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Seal_06_GT_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_006.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_003.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_001_cropped.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_001_(cropped).jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_007.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_004.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_004.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_008.jpg",
+        "urheber": "KitsuneDP",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_008.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_009.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_009.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_GT_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_002.jpg"
+      }
+    ]
+  },
+  "seal6-dmi-touring": {
+    "file": "seal6-touring.glb",
+    "sha256": "3fc5bf556578985c7bad2136774531edb6a3f9cda35ce1c07adc4663cfc8b1be",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Seal_06_DM-i_004.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_004.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_006.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_Touring_No-plate_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_Touring_No-plate_2026-01-09.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_wagon_001.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_001.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_wagon_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_002.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_wagon_003.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_003.jpg"
+      },
+      {
+        "datei": "BYD_Seal_6_DM-i_Touring_120858590.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_6_DM-i_Touring_120858590.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_007.jpg"
+      }
+    ]
+  },
+  "destroyer": {
+    "file": "destroyer.glb",
+    "sha256": "736e72a70907db27f6c85ba2983cdf8c4d39f7814468007527fa3ffce348bcd2",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Destroyer_05_003_cropped.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_003_(cropped).jpg"
+      },
+      {
+        "datei": "BYD_Seal_5_DM-i_Dynamic_Arctic_White_-_front.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Arctic_White_-_front.jpg"
+      },
+      {
+        "datei": "BYD_Seal_5_DM-i_Dynamic_Quartz_Blue.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Quartz_Blue.jpg"
+      },
+      {
+        "datei": "BYD_Seal_5_DM-i_Dynamic_Harbour_Grey_-_rear.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Harbour_Grey_-_rear.jpg"
+      },
+      {
+        "datei": "2022_BYD_Destroyer_05_rear.jpg",
+        "urheber": "User3204",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2022_BYD_Destroyer_05_rear.jpg"
+      },
+      {
+        "datei": "BYD_Destroyer05_photo2.jpg",
+        "urheber": "Nico Huet",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer05_photo2.jpg"
+      },
+      {
+        "datei": "BYD_Seal_5_DM-i_Premium_Harbour_Grey_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Premium_Harbour_Grey_02.jpg"
+      },
+      {
+        "datei": "BYD_Destroyer_Chazor.jpg",
+        "urheber": "Mrshaxas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_(Chazor).jpg"
+      },
+      {
+        "datei": "BYD_Destroyer_05_in_the_park.jpg",
+        "urheber": "GZrex",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_in_the_park.jpg"
+      },
+      {
+        "datei": "BYD_Destroyer05_photo4.jpg",
+        "urheber": "Nico Huet",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer05_photo4.jpg"
+      }
+    ]
+  },
+  "atto2-dmi": {
+    "file": "atto2-dmi.glb",
+    "sha256": "a3ba35f7b9a78e27eba38e1a2f22f07da2b591cbb3bbf3f0b4a288869d02e8de",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2026_BYD_Atto_2_with_South_Australia_license_plate_55531691944.jpg",
+        "urheber": "Peugeot 206",
+        "lizenz": "Public domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Atto_2_with_South_Australia_license_plate_(55531691944).jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg"
+      },
+      {
+        "datei": "BYD_Atto_2_PIA.jpg",
+        "urheber": "Raf24~commonswiki",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2,_PIA.jpg"
+      },
+      {
+        "datei": "BYD_Yuan_Up_003.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_003.jpg"
+      },
+      {
+        "datei": "BYD_Yuan_Up_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_006.jpg"
+      },
+      {
+        "datei": "BYD_Atto_2_DM-i_IMG_7855.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_IMG_7855.jpg"
+      },
+      {
+        "datei": "BYD_Atto_2_DM-i_IMG_6075.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_IMG_6075.jpg"
+      }
+    ]
+  },
+  "seal6-dmi": {
+    "file": "seal6-dmi.glb",
+    "sha256": "2b0fcb9faae5dc9088988c5695ef5a645fb2ce3eb36341be0426758cd96d2655",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Seal_06_DM-i_004.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_004.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_005.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_005.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_006.jpg"
+      },
+      {
+        "datei": "BYD_Seal_06_DM-i_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_007.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg"
+      },
+      {
+        "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_rear_2026-01-09.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_rear_2026-01-09.jpg"
+      }
+    ]
+  },
+  "dolphin-g-dmi": {
+    "file": "dolphin-g.glb",
+    "sha256": "722fa205cf6b9dc8f5fecf2797e96258ed229c974f8475f9993a7bae510104d7",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_04.png",
+        "urheber": "AutoMotoVlog",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_04.png"
+      },
+      {
+        "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_03.png",
+        "urheber": "AutoMotoVlog",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_03.png"
+      },
+      {
+        "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_rear_view.png",
+        "urheber": "AutoMotoVlog",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_rear_view.png"
+      },
+      {
+        "datei": "BYD_Dolphin_G_IMG_7427.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7427.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_G_IMG_7442.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7442.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_G_IMG_7419.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7419.jpg"
+      },
+      {
+        "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_05.png",
+        "urheber": "AutoMotoVlog",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_05.png"
+      },
+      {
+        "datei": "BYD_Dolphin_G_IMG_7424.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7424.jpg"
+      },
+      {
+        "datei": "Auto_2026_Zurich_20261104-P1109900.jpg",
+        "urheber": "Matti Blume",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Auto_2026,_Zurich_(20261104-P1109900).jpg"
+      }
+    ]
+  },
+  "sealion5-dmi": {
+    "file": "song-pro.glb",
+    "sha256": "b0cf97132b82f66dcc19dd81c9a8aa7e42941ab04d67933ebd64e9e6e3b43bc5",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_004.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_004.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_005.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_005.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_002.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_007.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_008.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_008.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_5_DM-i_2025_3.jpg",
+        "urheber": "Captainmorlypogi1959",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_5_DM-i_2025_(3).jpg"
+      }
+    ]
+  },
+  "atto8-ev": {
+    "file": "atto8.glb",
+    "sha256": "e0811c952d9f5da1ff5389e60e7dae8d956b7f4dce31104361de2e75d9a74e49",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_EV_001.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_001.jpg"
+      },
+      {
+        "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_003.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_003.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_002.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_EV_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_002.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_IMG_6348.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_IMG_6348.jpg"
+      }
+    ]
+  },
+  "atto8-dmp": {
+    "file": "atto8.glb",
+    "sha256": "e0811c952d9f5da1ff5389e60e7dae8d956b7f4dce31104361de2e75d9a74e49",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_EV_001.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_001.jpg"
+      },
+      {
+        "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_003.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_003.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_002.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_EV_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_002.jpg"
+      },
+      {
+        "datei": "BYD_Tang_L_IMG_6348.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_IMG_6348.jpg"
+      }
+    ]
+  },
+  "song-pro-dmi": {
+    "file": "song-pro.glb",
+    "sha256": "b0cf97132b82f66dcc19dd81c9a8aa7e42941ab04d67933ebd64e9e6e3b43bc5",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_004.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_004.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_005.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_005.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_002.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_007.jpg"
+      },
+      {
+        "datei": "BYD_Song_Pro_DM-i_facelift_008.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_008.jpg"
+      },
+      {
+        "datei": "BYD_Sealion_5_DM-i_2025_3.jpg",
+        "urheber": "Captainmorlypogi1959",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_5_DM-i_2025_(3).jpg"
+      }
+    ]
+  },
+  "m9": {
+    "file": "m9.glb",
+    "sha256": "55e77ec0a9f78c6a7f6e13e0e9662631f0ebf1e1079b09bbac443fc82c00fbf8",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Xia_001.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_001.jpg"
+      },
+      {
+        "datei": "BYD_Xia_008.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_008.jpg"
+      },
+      {
+        "datei": "BYD_Xia_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_002.jpg"
+      },
+      {
+        "datei": "BYD_Xia_007.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_007.jpg"
+      },
+      {
+        "datei": "BYD_Xia_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_006.jpg"
+      },
+      {
+        "datei": "CHN-Shanghai_Showcar_BYD_Xia_No-plate_rear_2024-12-12.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "Attribution",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Showcar_BYD_Xia_No-plate_rear_2024-12-12.jpg"
+      },
+      {
+        "datei": "CHN-Shanghai_Showcar_BYD_Xia_No-plate_2024-12-12.jpg",
+        "urheber": "S5A-0043",
+        "lizenz": "Attribution",
+        "quelle": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Showcar_BYD_Xia_No-plate_2024-12-12.jpg"
+      }
+    ]
+  },
+  "ti7": {
+    "file": "ti7.glb",
+    "sha256": "71330f32c26922efe8b06cabb89d195e7162f1977cd56d9222985937779a90d7",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "Fangchengbao_Ti7_front_view_01.png",
+        "urheber": "AutoLab",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_front_view_01.png"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_front_view_02.png",
+        "urheber": "AutoLab",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_front_view_02.png"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_rear_view.png",
+        "urheber": "AutoLab",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_rear_view.png"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_side_view.png",
+        "urheber": "AutoLab",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_side_view.png"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_008.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_008.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_009.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_009.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Ti7_005.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_005.jpg"
+      }
+    ]
+  },
+  "denza-z9gt-ev": {
+    "file": "denza-z9gt.glb",
+    "sha256": "12ca741a385acfa9b0359388d5f743c3c27e5c4044e89e50748b155368daafc8",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2024_Denza_Z9_GT_front.jpg",
+        "urheber": "User3204",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(front).jpg"
+      },
+      {
+        "datei": "2024_Denza_Z9_GT_rear.jpg",
+        "urheber": "User3204",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(rear).jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_1.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_1.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_4.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_4.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_6.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_6.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_7.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_7.jpg"
+      }
+    ]
+  },
+  "denza-z9gt-dm": {
+    "file": "denza-z9gt.glb",
+    "sha256": "12ca741a385acfa9b0359388d5f743c3c27e5c4044e89e50748b155368daafc8",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "2024_Denza_Z9_GT_front.jpg",
+        "urheber": "User3204",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(front).jpg"
+      },
+      {
+        "datei": "2024_Denza_Z9_GT_rear.jpg",
+        "urheber": "User3204",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(rear).jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_1.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_1.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_4.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_4.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_6.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_6.jpg"
+      },
+      {
+        "datei": "2025_Denza_Z9_GT_7.jpg",
+        "urheber": "Calreyn88",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_7.jpg"
+      }
+    ]
+  },
+  "denza-d9-dmi": {
+    "file": "d9.glb",
+    "sha256": "05a7b7a19798b341450e8c8de9408ed864f049fa45021ece554d9bea559a600b",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "Denza_D9_DM-i_IAA_2025_DSC_2042.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2042.jpg"
+      },
+      {
+        "datei": "Denza_D9_DM-i_IAA_2025_DSC_2040.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2040.jpg"
+      },
+      {
+        "datei": "Denza_D9_DM-i_IMG_6374.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IMG_6374.jpg"
+      },
+      {
+        "datei": "Denza_D9_2022MY_Songjiang_Shanghai_IMG003.jpg",
+        "urheber": "Viaitaliawoodfire",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_2022MY_Songjiang,_Shanghai_IMG003.jpg"
+      },
+      {
+        "datei": "Denza_D9_2022MY_Songjiang_Shanghai_IMG002.jpg",
+        "urheber": "Viaitaliawoodfire",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_2022MY_Songjiang,_Shanghai_IMG002.jpg"
+      },
+      {
+        "datei": "Denza_D9_DM-i_IMG_6357.jpg",
+        "urheber": "Alexander Migl",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IMG_6357.jpg"
+      },
+      {
+        "datei": "Denza_D9_001.jpg",
+        "urheber": "Elizbeth smith",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_001.jpg"
+      }
+    ]
+  },
+  "denza-b5": {
+    "file": "b5.glb",
+    "sha256": "70cfa6b938983fc88c833d5271df42cfc764d64582dcadc1ec508bebbcba6985",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_03.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_03.jpg"
+      },
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_05.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_05.jpg"
+      },
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_01.jpg"
+      },
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_02.jpg"
+      },
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_04.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_04.jpg"
+      },
+      {
+        "datei": "Denza_B5_DMO_Granite_Gray_06.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_06.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Bao_5_image04.jpg",
+        "urheber": "Wenson Wei",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_5_image04.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Bao_5_image03.jpg",
+        "urheber": "Wenson Wei",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_5_image03.jpg"
+      }
+    ]
+  },
+  "denza-b8": {
+    "file": "b8.glb",
+    "sha256": "7770955b3711baf3438954a091dc95cbdd986571110d34b8a6524a888cf60fc6",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "Denza_B8_DMO_Nebula_Silver_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Nebula_Silver_01.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_Dawn_Gold_03.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_03.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_Dawn_Gold_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_01.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_Dawn_Gold_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_02.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_AWD_Nebula_Silver_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_AWD_Nebula_Silver_02.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_Nebula_Silver_02.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Nebula_Silver_02.jpg"
+      },
+      {
+        "datei": "Denza_B8_DMO_AWD_Nebula_Silver_01.jpg",
+        "urheber": "Ethan Llamas",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_AWD_Nebula_Silver_01.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Bao_8_006.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_8_006.jpg"
+      }
+    ]
+  },
+  "denza-bao3": {
+    "file": "bao3.glb",
+    "sha256": "45b821e84319afb22c9759c7ed7c08f237fabad9e2d1e39f24a1c8ccfcfcc075",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "Tai3_N84_02.jpg",
+        "urheber": "Navigator84",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_02_China_2025-03-31.jpg"
+      },
+      {
+        "datei": "Tai3_N84_01.jpg",
+        "urheber": "Navigator84",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_01_China_2025-03-31.jpg"
+      },
+      {
+        "datei": "Tai3_N84_03.jpg",
+        "urheber": "Navigator84",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_03_China_2025-03-31.jpg"
+      },
+      {
+        "datei": "Tai3_N84_04.jpg",
+        "urheber": "Navigator84",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_04_China_2025-03-31.jpg"
+      },
+      {
+        "datei": "Tai3_N84_05.jpg",
+        "urheber": "Navigator84",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_05_China_2025-03-31.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Ti3_001.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti3_001.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Ti3_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti3_002.jpg"
+      },
+      {
+        "datei": "Fangchengbao_Tai_3_002.jpg",
+        "urheber": "JustAnotherCarDesigner",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_002.jpg"
       }
     ]
   }

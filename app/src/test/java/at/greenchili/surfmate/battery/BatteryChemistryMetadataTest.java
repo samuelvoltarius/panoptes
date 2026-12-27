@@ -46,14 +46,14 @@ public class BatteryChemistryMetadataTest {
     @Test
     public void everySupportedConfigurationHasManufacturerEvidenceAndResolvesLfp() throws Exception {
         JSONObject manifest = manifest();
-        assertEquals(20, manifest.getInt("version"));
+        assertEquals(21, manifest.getInt("version"));
 
         JSONArray models = manifest.getJSONArray("models");
         Set<String> actual = new HashSet<>();
         for (int i = 0; i < models.length(); i++) {
             JSONObject model = models.getJSONObject(i);
             if (!model.has("batteryChemistry")) {   // 0.1.43.56: ohne Beleg zur Zellchemie nie LFP behaupten
-                assertTrue(model.getString("id"), model.getBoolean("waehlbar"));
+                assertTrue(model.getString("id"), !EXPECTED_MODELS.contains(model.getString("id")));
                 assertEquals("unknown", BatteryChemistryMetadata.resolve(manifest, model));
                 continue;
             }

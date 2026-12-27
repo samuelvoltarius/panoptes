@@ -1,7 +1,6 @@
 """0.1.43.4 (Rang 1): Fahrzeugbild für den Panoptes Launcher aus den Modellen des Katalogs rendern.
 
-Im Launcher nur fünf Modelle (13.11.): seagull aus dem eigenen Modell, seal, seal-u, dolphin und atto3 aus den
-CC-BY-Vorlagen; Quelle in MODELLE_LIZENZEN.md. Keine KI-Bilder.
+Alle Autos aus eigenen Modellen; Quelle in MODELLE_LIZENZEN.md. Keine KI-Bilder.
 
 Normal über tools/launcher_fahrzeugbilder.py (eine Modellquelle: manifest.json, "top": true). Aufruf je Modell:
   blender -b --factory-startup -P tools/render_launcher_fahrzeug.py -- <modell.glb> <ausgabe-ordner> <id> <lack-hinweis>

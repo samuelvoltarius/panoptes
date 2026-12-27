@@ -129,10 +129,20 @@ public class AgentApiHandlerTest {
 
     @Test
     public void kaputteKiAntwortOhneInhalt() throws Exception {
-        kiAntwort = "kein json";
+        kiAntwort = "{kaputt";
         Object[] r = AgentApiHandler.fragen("h1", new JSONObject().put("text", "x"), 0);
         assertEquals(502, r[0]);
         assertEquals("anbieter", j(r).getString("grund"));
+    }
+
+    /** 0.1.43.60: Antwortet die KI nur mit Text, ist das die Antwort – ohne Vorschlag fürs Auto. */
+    @Test
+    public void nurTextIstAntwortOhneAktion() throws Exception {
+        kiAntwort = "Rund 180 km.";
+        Object[] r = AgentApiHandler.fragen("h1", new JSONObject().put("text", "Wie weit komme ich noch?"), 0);
+        assertEquals(200, r[0]);
+        assertTrue(j(r).toString(), j(r).toString().contains("Rund 180 km."));
+        assertTrue("kein Vorschlag", j(r).isNull("vorschlag"));
     }
 
     @Test

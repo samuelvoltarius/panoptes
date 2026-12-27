@@ -2841,6 +2841,40 @@
         "Om te proberen: bij het op afstand starten van de airco kun je de ventilator zelf kiezen. Nog niet op een echte auto getest.",
         "Updates komen niet meer vanzelf midden in de nacht. De Launcher komt nu vanzelf mee als hij geïnstalleerd is."
       ]
+    },
+    {
+      "version": "0.1.43.60",
+      "versionCode": 144,
+      "de": [
+        "Alle 31 Autos in Panoptes und im Launcher sind jetzt unsere eigenen 3D-Modelle, auch zum Drehen auf der Fahrzeugseite.",
+        "Die Startseite zeigt dein Auto als eigenes Bild in deiner Lackfarbe. Das Bild von BYD kommt nur noch, wenn wir dein Auto nicht kennen.",
+        "Der KI-Assistent antwortet jetzt auch bei der zweiten und dritten Frage zuverlässiger.",
+        "Die Angaben zu Lizenzen und Bildquellen sind auf dem neuen Stand."
+      ],
+      "en": [
+        "All 31 cars in Panoptes and the Launcher are now our own 3D models, including the one you can turn on the vehicle page.",
+        "The home page shows your car as our own picture in your paint colour. BYD’s picture only appears if we do not know your car.",
+        "The AI assistant now also answers the second and third question more reliably.",
+        "The details on licences and picture sources are up to date."
+      ],
+      "fr": [
+        "Les 31 voitures de Panoptes et du Launcher sont désormais nos propres modèles 3D, y compris celui que vous pouvez faire tourner sur la page du véhicule.",
+        "La page d’accueil montre votre voiture avec notre propre image, dans votre couleur. L’image de BYD n’apparaît que si nous ne connaissons pas votre voiture.",
+        "L’assistant IA répond maintenant de façon plus fiable aussi à la deuxième et à la troisième question.",
+        "Les informations sur les licences et les sources des images sont à jour."
+      ],
+      "it": [
+        "Tutte le 31 auto in Panoptes e nel Launcher sono ora nostri modelli 3D, compreso quello che puoi ruotare nella pagina del veicolo.",
+        "La pagina iniziale mostra la tua auto con una nostra immagine nel tuo colore. L’immagine di BYD compare solo se non conosciamo la tua auto.",
+        "L’assistente IA ora risponde in modo più affidabile anche alla seconda e alla terza domanda.",
+        "Le informazioni su licenze e fonti delle immagini sono aggiornate."
+      ],
+      "nl": [
+        "Alle 31 auto’s in Panoptes en de Launcher zijn nu onze eigen 3D-modellen, ook het model dat je op de voertuigpagina kunt draaien.",
+        "De startpagina toont je auto met ons eigen beeld in jouw lakkleur. Het beeld van BYD verschijnt alleen als we je auto niet kennen.",
+        "De AI-assistent antwoordt nu ook bij de tweede en derde vraag betrouwbaarder.",
+        "De gegevens over licenties en beeldbronnen zijn bijgewerkt."
+      ]
     }
   ]
 }

@@ -17,18 +17,6 @@ import java.nio.file.Paths;
 public class VehiclePaintHintAssetTest {
 
     @Test
-    public void dolphinHintTargetsBodyShellAndExcludesWheelAccent() throws Exception {
-        JSONObject dolphin = model("dolphin");
-        String hint = dolphin.getString("paintMeshHint");
-
-        assertEquals("bodypaint_a", hint);
-        assertTrue("bodypaint_A_CarPaint_1_0 CarPaint_1"
-                .toLowerCase(java.util.Locale.ROOT).contains(hint));
-        assertFalse("bodypaint_rim_RIM_Color_0 RIM_Color"
-                .toLowerCase(java.util.Locale.ROOT).contains(hint));
-    }
-
-    @Test
     public void bothThreeJsRenderersHonorManifestPaintHints() throws Exception {
         String vehicleControl = read(
                 "app/src/main/assets/web/shared/vehicle-control.js");
@@ -47,15 +35,16 @@ public class VehiclePaintHintAssetTest {
                 "paintName.indexOf(paintMeshHint) < 0"));
 
         assertTrue(serviceWorker.contains(
-                "const CACHE_VERSION = 'surfmate-3d-v9';"));
+                "const CACHE_VERSION = 'surfmate-3d-v10';"));
     }
 
+    /** 0.1.43.60: die eigenen Modelle haben genau ein Lack-Material „bodypaint“. */
     @Test
-    public void otherKnownDarkOrScopedModelsDeclarePaintHints() throws Exception {
-        assertEquals("bodypaint", model("sealion7").getString("paintMeshHint"));
-        assertEquals("mk_body", model("atto2").getString("paintMeshHint"));
-        assertEquals("carpaint", model("m6").getString("paintMeshHint"));
-        assertEquals("body", model("atto3-evo").getString("paintMeshHint"));
+    public void jedesModellNenntSeinenLack() throws Exception {
+        JSONArray models = new JSONObject(read("app/src/main/assets/web/shared/models/manifest.json")).getJSONArray("models");
+        for (int i = 0; i < models.length(); i++) {
+            assertEquals(models.getJSONObject(i).getString("id"), "bodypaint", models.getJSONObject(i).getString("paintMeshHint"));
+        }
     }
 
     private static JSONObject model(String id) throws Exception {

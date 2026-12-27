@@ -2116,7 +2116,8 @@ var VC = {
                 onDone(null, BYD.i18n.t('vehicle.model_file_not_found'));
                 return;
             }
-            var url = this.modelUrl(entry.file);
+            // 0.1.43.60: Prüfsumme in der Adresse (Browser hält Dateien einen Tag)
+            var url = this.modelUrl(entry.file) + (entry.sha256 ? '?v=' + entry.sha256.slice(0, 8) : '');
 
             // Skip the API roundtrip for the bundled default — it's always on disk.
             if (entry.bundled) {

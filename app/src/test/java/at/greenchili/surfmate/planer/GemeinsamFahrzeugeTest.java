@@ -5,7 +5,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import at.greenchili.surfmate.ui.vehicle.VehicleArt;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -119,26 +118,24 @@ public class GemeinsamFahrzeugeTest {
         assertNull(k.modellId(null));
     }
 
-    /** Heute gespeicherte Namen behalten ihr Bild; mit Liste kommen nur neue Treffer dazu. */
+    /** Gespeicherte Namen finden ihr eigenes Bild, direkt oder über die gemeinsame Liste; Unbekanntes nie ein fremdes. */
     @Test
-    public void vehicleArtBleibtFuerGespeicherteNamenGleich() throws Exception {
-        List<String> namen = Arrays.asList("Dolphin Surf", "dolphinsurf", "dolphin-surf", "seagull", "sealu", "seal-u",
-                "Seal U", "seal-u-dmi", "sealudmi", "seal", "Seal", "dolphin",
-                "atto3", "Atto 3", "atto3-evo", "sealion7", "shark", "han", "__unknown_vehicle__", "", null);
-        Map<String, Integer> ohne = new HashMap<>();
-        FahrzeugKatalog.setzeStandardFuerTest(null);
-        for (String n : namen) ohne.put(n, VehicleArt.INSTANCE.drawableFor(n));
-        FahrzeugKatalog.setzeStandardFuerTest(katalog());
-        for (String n : namen) assertEquals("unverändert: " + n, ohne.get(n), (Integer) VehicleArt.INSTANCE.drawableFor(n));
-        int fallback = VehicleArt.INSTANCE.drawableFor("__unknown_vehicle__");
-        // neu erkannt über die gemeinsamen Aliase
-        assertEquals(VehicleArt.INSTANCE.drawableFor("seagull"), VehicleArt.INSTANCE.drawableFor("BYD Dolphin Surf"));
-        assertEquals(VehicleArt.INSTANCE.drawableFor("seagull"), VehicleArt.INSTANCE.drawableFor("Dolphin Mini"));
-        assertEquals(VehicleArt.INSTANCE.drawableFor("seal-u"), VehicleArt.INSTANCE.drawableFor("Song Plus"));
-        assertEquals(VehicleArt.INSTANCE.drawableFor("seal-u-dmi"), VehicleArt.INSTANCE.drawableFor("BYD Seal U DM-i"));
-        assertEquals(VehicleArt.INSTANCE.drawableFor("seal-u-dmi"), VehicleArt.INSTANCE.drawableFor("Song Plus DM-i"));
-        assertEquals("nie ein fremdes Bild", fallback, VehicleArt.INSTANCE.drawableFor("Sealion 7"));
-        assertEquals(fallback, VehicleArt.INSTANCE.drawableFor("Atto 3 EVO"));
+    public void gespeicherteNamenFindenIhrBild() throws Exception {
+        JSONObject manifest = new JSONObject(lies(new File(wurzel(), "app/src/main/assets/web/shared/models/manifest.json")));
+        FahrzeugKatalog k = katalog();
+        String[][] soll = {{"Dolphin Surf", "seagull"}, {"dolphinsurf", "seagull"}, {"BYD Dolphin Surf", "seagull"},
+                {"Dolphin Mini", "seagull"}, {"sealu", "seal-u"}, {"Seal U", "seal-u"}, {"Song Plus", "seal-u"},
+                {"BYD Seal U DM-i", "seal-u-dmi"}, {"Song Plus DM-i", "seal-u-dmi"}, {"Sealion 7", "sealion7"},
+                {"Atto 3 EVO", "atto3-evo"}, {"Atto 3", "atto3"}, {"shark", "shark"}, {"han", "han"}};
+        for (String[] s : soll) {
+            at.greenchili.surfmate.server.FahrzeugArt.Wahl w = at.greenchili.surfmate.server.FahrzeugArt.waehle(manifest, s[0]);
+            if (w == null) w = at.greenchili.surfmate.server.FahrzeugArt.waehle(manifest, k.modellId(s[0]));
+            assertEquals(s[0], s[1], w.id);
+        }
+        for (String n : new String[] {"__unknown_vehicle__", "", null}) {
+            assertNull(at.greenchili.surfmate.server.FahrzeugArt.waehle(manifest, n));
+            assertNull(k.modellId(n));
+        }
     }
 
     @Test

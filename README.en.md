@@ -6,7 +6,7 @@ Panoptes is a free community app for BYD cars with DiLink 3, 4 and 5. It runs ri
 
 This is the source code. Ready-made versions are available under **[Releases](https://github.com/samuelvoltarius/panoptes/releases/latest)**. More about the project and the installation guide: **[byd.serveone.at/panoptes/](https://byd.serveone.at/panoptes/en/)**.
 
-This tree corresponds exactly to release **v0.1.43.59** (internal commit `a6f2c21`).
+This tree corresponds exactly to release **v0.1.43.60** (internal commit `d0cc52a`).
 
 <p>
   <img src="screenshots/start-display-dunkel.webp" alt="Home on the car screen" width="66%">
@@ -90,7 +90,7 @@ All pictures show sample data, not real vehicle data.
 
 ## Updates
 
-> **If you have 0.1.14.1:** install the current version (0.1.43.59) **once by hand**, just like the first time (your data is kept). 0.1.14.1 cannot update itself to 0.1.15 because from 0.1.15 on Panoptes is signed with a new, permanent key (APK signature scheme v3 with proof of origin from the old key). From 0.1.15 on, updates come automatically from this repository.
+> **If you have 0.1.14.1:** install the current version (0.1.43.60) **once by hand**, just like the first time (your data is kept). 0.1.14.1 cannot update itself to 0.1.15 because from 0.1.15 on Panoptes is signed with a new, permanent key (APK signature scheme v3 with proof of origin from the old key). From 0.1.15 on, updates come automatically from this repository.
 
 - New versions appear under **[Releases](https://github.com/samuelvoltarius/panoptes/releases)**, with a short list of what's new.
 - Under **Settings → All settings → App updates** you can look for new versions and choose whether Panoptes only tells you or installs by itself.
@@ -168,7 +168,7 @@ The native components (Tailscale, WireGuard proxy) are included prebuilt in `app
 - The app contains parts of other projects under their own licenses, for example Tailscale (BSD-3-Clause), OpenCV and TensorFlow Lite (Apache-2.0), OpenH264 (BSD-2-Clause), FAST_CAM_CAPTURE (GPL-3.0) and the YOLO11n/YOLO26n detection models (AGPL-3.0). The full list is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Versions up to 0.1.7.x also contained sing-box (GPL-3.0), cloudflared and zrok (Apache-2.0). They were removed in 0.1.8.
 - **Map data** © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/).
-- **3D car models:** partly by Nazh under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), partly made by the project (CC0). Details: [byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md](https://byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md).
+- **3D car models:** all built by the project in Blender, measured from freely licensed photos on Wikimedia Commons ([photo credits](https://byd.serveone.at/tiles/models/FOTONACHWEISE.md)). Details: [byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md](https://byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md).
 - **Charger data:** the source and license are shown in the app directly below the map.
 
 ## Links

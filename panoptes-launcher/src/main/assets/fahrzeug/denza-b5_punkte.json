@@ -1,0 +1,94 @@
+{
+ "modell": "denza-b5",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.605,
+   "y": 0.5074,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7073,
+   "y": 0.4542,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3315,
+   "y": 0.4331,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4448,
+   "y": 0.3934,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5988,
+   "y": 0.3298,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.704,
+   "y": 0.294,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3447,
+   "y": 0.2842,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4606,
+   "y": 0.2569,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.528,
+   "y": 0.1268,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2783,
+   "y": 0.4261,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7132,
+   "y": 0.2821,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4896,
+   "y": 0.7548,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7806,
+   "y": 0.5545,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.211,
+   "y": 0.6359,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5314,
+   "y": 0.4868,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5151,
+   "y": 0.4154,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1267,
+  "x1": 0.7983,
+  "y0": 0.1097,
+  "y1": 0.926
+ }
+}

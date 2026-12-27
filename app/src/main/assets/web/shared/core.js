@@ -2122,3 +2122,30 @@ BYD.utils.promptDialog = function (opts) {
     s.setAttribute('data-byd-lang-picker', '1');
     (document.head || document.documentElement).appendChild(s);
 })();
+
+/**
+ * 0.1.43.60: Bild des Autos in ein <img>. Zuerst das eigene Bild in der Lackfarbe (/api/models/art), nur ohne eigenes
+ * Bild (Kopfzeile X-Panoptes-Platzhalter) das der BYD-Cloud. zeige(true|false) sagt, ob ein Bild da ist.
+ */
+window.PanoptesAutoBild = function (img, id, farbe, byd, zeige) {
+    var key = (id || '') + '|' + (farbe || '') + '|' + (byd || '');
+    if (img.getAttribute('data-auto') === key) return;
+    img.setAttribute('data-auto', key);
+    function aktuell() { return img.getAttribute('data-auto') === key; }
+    function setze(src) {
+        if (!aktuell()) return;
+        img.onload = function () { zeige(true); };
+        img.onerror = function () { zeige(false); };
+        if (img._autoUrl) { URL.revokeObjectURL(img._autoUrl); img._autoUrl = null; }
+        img.src = src;
+    }
+    function ersatz() { if (byd) setze(byd); else if (aktuell()) zeige(false); }
+    if (!id) { ersatz(); return; }
+    fetch('/api/models/art?id=' + encodeURIComponent(id) + (farbe ? '&farbe=' + encodeURIComponent(farbe) : '') + '&pv=3')
+        .then(function (r) {
+            if (!r.ok || r.headers.get('X-Panoptes-Platzhalter') === '1') throw new Error('kein eigenes Bild');
+            return r.blob();
+        })
+        .then(function (b) { var u = URL.createObjectURL(b); setze(u); if (aktuell()) img._autoUrl = u; })
+        .catch(ersatz);
+};

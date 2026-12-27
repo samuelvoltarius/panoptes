@@ -106,7 +106,7 @@
         </div>
     </main>
 </div>
-<script src="../shared/core.js?v=pn10"></script>
+<script src="../shared/core.js?v=pn11"></script>
 <script>
 (function () {
     'use strict';
@@ -124,9 +124,10 @@
     (function () {
         var img = document.getElementById('llBild'), karte = document.getElementById('llBildKarte');
         if (!img || !karte) return;
-        img.onload = function () { karte.hidden = false; };
-        img.onerror = function () { karte.hidden = true; };
-        img.src = '/api/vehicle/fahrzeugbild';
+        var zeige = function (da) { karte.hidden = !da; };
+        fetch('/api/models/selected').then(function (r) { return r.json(); }).then(function (m) {
+            PanoptesAutoBild(img, m && m.modellGewaehlt ? m.modelId : '', m && m.color, '/api/vehicle/fahrzeugbild', zeige);
+        }).catch(function () { PanoptesAutoBild(img, '', '', '/api/vehicle/fahrzeugbild', zeige); });
     })();
 
     var stand = null, basis = 0, apps = [], namen = {}, seite = 0, gewaehlt = null, timer = null, laeuft = false, wieder = false, stufe = 0;

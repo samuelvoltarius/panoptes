@@ -1,0 +1,94 @@
+{
+ "modell": "denza-d9-dmi",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.5911,
+   "y": 0.5053,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.6955,
+   "y": 0.4518,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3408,
+   "y": 0.437,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4553,
+   "y": 0.3962,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.586,
+   "y": 0.3394,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.6932,
+   "y": 0.3023,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3536,
+   "y": 0.2962,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4706,
+   "y": 0.2673,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5283,
+   "y": 0.1471,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2749,
+   "y": 0.4356,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7154,
+   "y": 0.287,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4734,
+   "y": 0.7407,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7706,
+   "y": 0.5427,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2182,
+   "y": 0.6329,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5425,
+   "y": 0.4818,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5153,
+   "y": 0.418,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1317,
+  "x1": 0.8108,
+  "y0": 0.126,
+  "y1": 0.9111
+ }
+}

@@ -42,17 +42,13 @@ class LauncherD1bTest {
 
     @Test
     fun echtesBildNurWoEsEinesGibt() {
-        // gleiche Liste wie VehicleArt im Kern, ohne dessen neutralen Rückfall
-        val art = app("src/main/java/at/greenchili/surfmate/ui/vehicle/VehicleArt.kt").readText()
-        val zeilen = Regex("^\\s*((?:\"[a-z0-9]+\",?\\s*)+)->\\s*R\\.drawable\\.vehicle_(\\w+)", RegexOption.MULTILINE).findAll(art)
-        val mitBild = zeilen.filter { it.groupValues[2] != "fallback" }.flatMap { Regex("\"([a-z0-9]+)\"").findAll(it.groupValues[1]).map { m -> m.groupValues[1] } }.toSet()
-        assertEquals(mitBild, FahrzeugModelle.MIT_BILD)
-        for (id in listOf("seal", "seal-u", "seal-u-dmi", "dolphin", "atto3", "seagull", "Dolphin Surf")) assertTrue(id, FahrzeugModelle.hatBild(id))
-        // nie ein fremdes Modell: ohne eigenes Bild gezeichnete Form
-        for (id in listOf("sealion7", "shark", "atto3-evo", "atto2", "han", "tang", "m6", "seal6-gt", "seal6-dmi-touring", "destroyer"))
-            assertFalse(id, FahrzeugModelle.hatBild(id))
-        assertEquals("3D: Nazh Design · CC BY 4.0 · verändert", FahrzeugModelle.namensnennung("seal"))
-        assertNull(FahrzeugModelle.namensnennung("han"))
+        // 0.1.43.60: alle Autos des Katalogs haben ein eigenes Bild; die Liste ist die des Manifests
+        val liste = org.json.JSONObject(app("src/main/assets/web/shared/models/manifest.json").readText()).getJSONArray("models")
+        val ids = (0 until liste.length()).map { liste.getJSONObject(it).getString("id") }.toSet()
+        assertEquals(ids, FahrzeugModelle.KATALOG.toSet())
+        for (id in ids + "Dolphin Surf") assertTrue(id, FahrzeugModelle.hatBild(id))
+        assertEquals(KernModelle.EIGEN, FahrzeugModelle.namensnennung("seal"))
+        assertNull(FahrzeugModelle.namensnennung("xyz"))
         // Unbekanntes: kein Absturz, neutrale Form, kein Bild
         for (id in listOf(null, "", "xyz", "ÄÖÜ-123", "  ")) {
             assertFalse(FahrzeugModelle.hatBild(id))
@@ -86,7 +82,7 @@ class LauncherD1bTest {
     fun vorschau() {
         val ordner = File(basis(), "build/d1b-vorschau").apply { mkdirs() }
         val p = PanoptesStil.DUNKEL
-        fun bild(n: String) = "data:image/webp;base64," + Base64.getEncoder().encodeToString(app("src/main/res/drawable-nodpi/vehicle_$n.webp").readBytes())
+        fun bild(n: String) = "data:image/webp;base64," + Base64.getEncoder().encodeToString(app("src/main/assets/web/shared/models/bilder/${n}_grund.webp").readBytes())
         fun seite(name: String, szene: Int, titel: String, inhalt: (SvgLeinwand) -> Unit) {
             val l = SvgLeinwand(1920, 720)
             Szenen.zeichne(szene, l, 1920f, 720f, p)

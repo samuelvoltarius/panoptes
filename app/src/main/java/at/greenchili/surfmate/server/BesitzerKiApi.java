@@ -174,8 +174,9 @@ final class BesitzerKiApi {
         try {
             JSONObject kontext = k.kontext();
             if (!regeln.isEmpty()) kontext.put("regeln", BesitzerKi.regelListe(regeln));
-            ki = new JSONObject(k.fragen(nachrichten, kontext, BesitzerKi.anweisung(aktionen, g.browser), sprache,
-                    BesitzerKi.schema(aktionen)));
+            JSONObject schema = BesitzerKi.schema(aktionen);
+            ki = at.greenchili.surfmate.genai.AgentAntwort.holen(n -> k.fragen(n, kontext,
+                    BesitzerKi.anweisung(aktionen, g.browser), sprache, schema), nachrichten, schema);
         } catch (Exception e) {
             BefehlsLog.ereignis("agent2.frage", "anbieter", null, null);
             return ab(502, "anbieter");

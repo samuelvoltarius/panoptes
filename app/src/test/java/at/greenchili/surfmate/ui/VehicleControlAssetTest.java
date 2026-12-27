@@ -465,7 +465,7 @@ public class VehicleControlAssetTest {
     }
 
     /**
-     * Lite mode paints the same VehicleArt render the Dashboard uses, including
+     * Lite mode paints the server render, including
      * vehicle_fallback for an unset id.
      */
     @Test
@@ -492,7 +492,7 @@ public class VehicleControlAssetTest {
         assertTrue(script.contains("if (selected.modelSource === 'unset') return '';"));
         assertFalse(script.contains("apply((selected && selected.modelId) || '');"));
         assertTrue(script.contains("fetch('/api/models/art?id='"));
-        assertTrue(api.contains("VehicleArt.INSTANCE.drawableFor(id)"));
+        assertTrue(api.contains("int drawableId = at.greenchili.surfmate.R.drawable.vehicle_fallback;"));
 
         // Under uid 2000 the shared context resolves com.android.shell, so its
         // Resources cannot open our raw drawables. Art comes from an
@@ -504,9 +504,6 @@ public class VehicleControlAssetTest {
         assertTrue(readRepositoryFile(
                 "app/src/main/java/at/greenchili/surfmate/daemon/CameraDaemon.java")
                 .contains("public static android.content.res.AssetManager getApkAssets()"));
-        assertTrue(readRepositoryFile(
-                "app/src/main/java/at/greenchili/surfmate/ui/vehicle/VehicleArt.kt")
-                .contains("else -> R.drawable.vehicle_fallback"));
     }
 
     @Test

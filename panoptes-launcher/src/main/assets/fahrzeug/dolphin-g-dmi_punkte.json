@@ -1,0 +1,94 @@
+{
+ "modell": "dolphin-g-dmi",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.6156,
+   "y": 0.5111,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7163,
+   "y": 0.4578,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3246,
+   "y": 0.432,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4369,
+   "y": 0.393,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.6085,
+   "y": 0.3438,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.712,
+   "y": 0.3067,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3383,
+   "y": 0.2935,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.453,
+   "y": 0.2657,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5276,
+   "y": 0.1484,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2815,
+   "y": 0.4339,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7112,
+   "y": 0.2887,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.5021,
+   "y": 0.7474,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7885,
+   "y": 0.5499,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2055,
+   "y": 0.6229,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5229,
+   "y": 0.4786,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5149,
+   "y": 0.4183,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1367,
+  "x1": 0.825,
+  "y0": 0.1274,
+  "y1": 0.9097
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "modell": "sealion5-dmi",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.5973,
+   "y": 0.5073,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7008,
+   "y": 0.4539,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3366,
+   "y": 0.4362,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4506,
+   "y": 0.3957,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5917,
+   "y": 0.3458,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.6979,
+   "y": 0.3082,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3497,
+   "y": 0.3002,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4661,
+   "y": 0.2711,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5281,
+   "y": 0.1567,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2765,
+   "y": 0.439,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7144,
+   "y": 0.29,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4806,
+   "y": 0.7379,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7752,
+   "y": 0.5411,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2148,
+   "y": 0.6265,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5375,
+   "y": 0.478,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5152,
+   "y": 0.4193,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.14,
+  "x1": 0.8017,
+  "y0": 0.1437,
+  "y1": 0.8978
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "modell": "tang",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.6044,
+   "y": 0.5089,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7068,
+   "y": 0.4556,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3319,
+   "y": 0.4347,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4453,
+   "y": 0.3948,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5982,
+   "y": 0.3465,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.7034,
+   "y": 0.3089,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3453,
+   "y": 0.2988,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.461,
+   "y": 0.2701,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5279,
+   "y": 0.1559,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2784,
+   "y": 0.4381,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7132,
+   "y": 0.2901,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4889,
+   "y": 0.7404,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7804,
+   "y": 0.5436,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.211,
+   "y": 0.624,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5319,
+   "y": 0.4774,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5151,
+   "y": 0.4193,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1358,
+  "x1": 0.8083,
+  "y0": 0.1378,
+  "y1": 0.9007
+ }
+}

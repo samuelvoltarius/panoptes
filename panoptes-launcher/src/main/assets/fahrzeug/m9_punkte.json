@@ -1,0 +1,94 @@
+{
+ "modell": "m9",
+ "breite": 1200,
+ "hoehe": 675,
+ "kamera": "dreiviertel_vorn_links",
+ "punkte": {
+  "tuer_vl": {
+   "x": 0.5972,
+   "y": 0.5074,
+   "sichtbar": true
+  },
+  "tuer_hl": {
+   "x": 0.7007,
+   "y": 0.454,
+   "sichtbar": true
+  },
+  "tuer_vr": {
+   "x": 0.3367,
+   "y": 0.4363,
+   "sichtbar": false
+  },
+  "tuer_hr": {
+   "x": 0.4507,
+   "y": 0.3958,
+   "sichtbar": false
+  },
+  "fenster_vl": {
+   "x": 0.5915,
+   "y": 0.347,
+   "sichtbar": true
+  },
+  "fenster_hl": {
+   "x": 0.6978,
+   "y": 0.3092,
+   "sichtbar": true
+  },
+  "fenster_vr": {
+   "x": 0.3498,
+   "y": 0.3012,
+   "sichtbar": false
+  },
+  "fenster_hr": {
+   "x": 0.4662,
+   "y": 0.272,
+   "sichtbar": false
+  },
+  "dach": {
+   "x": 0.5281,
+   "y": 0.1587,
+   "sichtbar": true
+  },
+  "haube": {
+   "x": 0.2765,
+   "y": 0.4399,
+   "sichtbar": true
+  },
+  "kofferraum": {
+   "x": 0.7144,
+   "y": 0.2906,
+   "sichtbar": false
+  },
+  "rad_vl": {
+   "x": 0.4804,
+   "y": 0.7369,
+   "sichtbar": true
+  },
+  "rad_hl": {
+   "x": 0.7751,
+   "y": 0.5404,
+   "sichtbar": true
+  },
+  "rad_vr": {
+   "x": 0.2148,
+   "y": 0.6256,
+   "sichtbar": false
+  },
+  "rad_hr": {
+   "x": 0.5376,
+   "y": 0.4773,
+   "sichtbar": false
+  },
+  "mitte": {
+   "x": 0.5152,
+   "y": 0.4196,
+   "sichtbar": true
+  }
+ },
+ "rahmen": {
+  "x0": 0.1308,
+  "x1": 0.8133,
+  "y0": 0.1363,
+  "y1": 0.9037
+ }
+}

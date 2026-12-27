@@ -8,14 +8,14 @@ import java.util.Locale;
 /**
  * 0.1.43.5 (Paket A, 14.11.): Welches Fahrzeugbild {@code /api/models/art} liefert – dasselbe wie der Launcher.
  *
- * <p>Eine Quelle: {@code web/shared/models/manifest.json}. Ein Eintrag mit {@code "top": true} (die fünf CC-BY-Modelle)
+ * <p>Eine Quelle: {@code web/shared/models/manifest.json}. Ein Eintrag mit {@code "top": true} (seit 0.1.43.60 alle Autos)
  * bekommt das Rendering aus {@code models/bilder/<id>_grund.webp} + {@code <id>_lack.webp}, in die die Lackfarbe linear
  * eingerechnet wird (wie {@code FahrzeugBild.mische} im Launcher). Ein Eintrag ohne {@code top}, aber mit erlaubtem
  * {@code "photo"} bekommt das freigestellte Foto {@code models/fotos/<id>.webp}. Beides erzeugt
  * {@code tools/launcher_fahrzeugbilder.py}. Alles andere bleibt beim bisherigen Kern-Bild bzw. der Silhouette.
  *
- * <p>Die Namensnennung ist dieselbe wie im Launcher ({@code katalog.json}): „3D: … · CC BY 4.0 · verändert“ bzw.
- * „Foto: … · CC BY-SA 4.0 · bearbeitet“ (CC0 ohne „bearbeitet“), beim eigenen Modell „3D: eigenes Modell“. Rein und ohne Android, im Test belegt.
+ * <p>Die Namensnennung ist dieselbe wie im Launcher ({@code katalog.json}): „3D: eigenes Modell“ bzw. „Foto: … · CC BY-SA 4.0 ·
+ * bearbeitet“ (CC0 ohne „bearbeitet“). Rein und ohne Android, im Test belegt.
  */
 public final class FahrzeugArt {
     private FahrzeugArt() {}
@@ -23,14 +23,10 @@ public final class FahrzeugArt {
     public static final String RENDER = "render";
     public static final String FOTO = "foto";
 
-    /**
-     * 0.1.43.59: Renderings aus einem eigenen 3D-Modell. Hängt am mitgelieferten Bild, nicht am Manifest: Dessen Lizenz
-     * gilt der GLB-Datei (beim Dolphin Surf weiter die von Nazh Design) und kann vom Server kommen.
-     */
-    private static final java.util.Set<String> EIGENES_BILD = java.util.Collections.singleton("seagull");
+    /** 0.1.43.60: Alle mitgelieferten Renderings stammen aus eigenen Modellen, egal was ein Server-Manifest zur GLB sagt. */
     static final String NENNUNG_EIGEN = "3D: eigenes Modell";
 
-    /** Gewähltes Bild: Art ({@link #RENDER}/{@link #FOTO}), Manifest-ID (= Dateiname) und Namensnennung (null bei CC0-3D). */
+    /** Gewähltes Bild: Art ({@link #RENDER}/{@link #FOTO}), Manifest-ID (= Dateiname) und Namensnennung. */
     public static final class Wahl {
         public final String art;
         public final String id;
@@ -89,12 +85,7 @@ public final class FahrzeugArt {
         if (e == null) return null;
         String id = e.optString("id");
         if (e.optBoolean("top", false) && e.optBoolean("verfuegbar", true)) {
-            if (EIGENES_BILD.contains(id)) return new Wahl(RENDER, id, NENNUNG_EIGEN);
-            String lizenz = e.optString("license", "");
-            String nennung = lizenz.startsWith("CC-BY")
-                    ? "3D: " + e.optString("author", "?") + " · CC BY " + lizenz.substring(lizenz.lastIndexOf('-') + 1) + " · verändert"
-                    : null;
-            return new Wahl(RENDER, id, nennung);
+            return new Wahl(RENDER, id, NENNUNG_EIGEN);
         }
         JSONObject f = e.optJSONObject("photo");
         if (f == null) return null;

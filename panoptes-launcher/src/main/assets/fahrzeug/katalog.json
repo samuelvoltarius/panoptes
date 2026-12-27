@@ -1,91 +1,1074 @@
 {
   "alias": {
+    "atto2dmi": "atto2-dmi",
+    "atto8dmp": "atto8-dmp",
+    "atto8ev": "atto8-ev",
+    "bao3": "denza-bao3",
     "bydatto2": "atto2",
+    "bydatto2dmi": "atto2-dmi",
     "bydatto3": "atto3",
+    "bydatto3evo": "atto3-evo",
+    "bydatto8dmp": "atto8-dmp",
+    "bydatto8ev": "atto8-ev",
+    "byddestroyer05": "destroyer",
     "byddolphin": "dolphin",
+    "byddolphingdmi": "dolphin-g-dmi",
     "byddolphinsurf": "seagull",
+    "bydhan": "han",
+    "bydking": "destroyer",
+    "bydkingdmi": "destroyer",
     "bydm6": "m6",
+    "bydm9": "m9",
     "bydseagull": "seagull",
     "bydseal": "seal",
+    "bydseal5dmi": "destroyer",
+    "bydseal6dmi": "seal6-dmi",
+    "bydseal6dmitouring": "seal6-dmi-touring",
     "bydseal6gt": "seal6-gt",
+    "bydsealion5dmi": "sealion5-dmi",
     "bydsealion7": "sealion7",
     "bydsealu": "seal-u",
     "bydsealudmi": "seal-u-dmi",
     "bydshark": "shark",
     "bydsongplusdmi": "seal-u-dmi",
+    "bydsongpro": "song-pro-dmi",
+    "bydsongprodmi": "song-pro-dmi",
     "bydtang": "tang",
+    "bydti7": "ti7",
+    "denzad9": "denza-d9-dmi",
+    "denzaz9gtdmi": "denza-z9gt-dm",
+    "destroyer05": "destroyer",
+    "dolphing": "dolphin-g-dmi",
+    "dolphingdmi": "dolphin-g-dmi",
     "dolphinmini": "seagull",
     "dolphinsurf": "seagull",
+    "kingdmi": "destroyer",
+    "m9dmi": "m9",
     "seal06gt": "seal6-gt",
+    "seal5dmi": "destroyer",
+    "seal6dmi": "seal6-dmi",
+    "sealion5": "sealion5-dmi",
+    "sealion5dmi": "sealion5-dmi",
     "sealudmi": "seal-u-dmi",
     "songplus": "seal-u",
     "songplusdmi": "seal-u-dmi",
+    "songpro": "song-pro-dmi",
+    "songprodmi": "song-pro-dmi",
+    "ti7": "ti7",
     "yuanplus": "atto3",
     "yuanup": "atto2"
   },
   "bitteUrl": "https://byd.serveone.at/panoptes/#installieren",
-  "fotos": {
-    "atto2": {
-      "lizenz": "CC-BY-SA-4.0",
-      "namensnennung": "Foto: Alexander Migl · CC BY-SA 4.0 · bearbeitet",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8763.jpg",
-      "sha256": "91930b92a01b040b7ea45ee2bf25afa6adb0fb4290a708098c89611bffb66d39",
-      "urheber": "Alexander Migl"
-    },
-    "m6": {
-      "lizenz": "CC-BY-SA-4.0",
-      "namensnennung": "Foto: Bahnfrend · CC BY-SA 4.0 · bearbeitet",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_M6,_Soekarno-Hatta_International_Airport,_2025_(01).jpg",
-      "sha256": "ff4ac03fc2cf70e0c1d873c86509281fdfdfd5ce6a191993a8e3c6ebf4d94818",
-      "urheber": "Bahnfrend"
-    },
-    "seal-u-dmi": {
-      "lizenz": "CC-BY-SA-4.0",
-      "namensnennung": "Foto: Alexander Migl · CC BY-SA 4.0 · bearbeitet",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9308.jpg",
-      "sha256": "f815a4091fbae0b8e389dd9058e8fff0aeefd3bbd9f5c8d247f11101c2f74264",
-      "urheber": "Alexander Migl"
-    },
-    "seal6-gt": {
-      "lizenz": "CC0-1.0",
-      "namensnennung": "Foto: Quzhouliulian · CC0",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg",
-      "sha256": "281a1a778aedebd24a7415a925660873420850915302f10cad7df4a2b3085552",
-      "urheber": "Quzhouliulian"
-    },
-    "sealion7": {
-      "lizenz": "CC0-1.0",
-      "namensnennung": "Foto: Kazyakuruma · CC0",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg",
-      "sha256": "f8f3a8bb37c7a52d649a2ed21f9df8370dc78e8b12f679371f948911e3671a90",
-      "urheber": "Kazyakuruma"
-    },
-    "shark": {
-      "lizenz": "CC-BY-SA-4.0",
-      "namensnennung": "Foto: Ethan Llamas · CC BY-SA 4.0 · bearbeitet",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
-      "sha256": "e74116075299c978dd31faaa994ed60fdf92956c72bda6c8e61206fabd8d3837",
-      "urheber": "Ethan Llamas"
-    },
-    "tang": {
-      "lizenz": "CC-BY-SA-4.0",
-      "namensnennung": "Foto: Ethan Llamas · CC BY-SA 4.0 · bearbeitet",
-      "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg",
-      "sha256": "c93dda5bc181accc781cdeddaf831e38def29c21114469e22ef0f03a5a3ca65c",
-      "urheber": "Ethan Llamas"
-    }
-  },
-  "manifestVersion": 20,
+  "fotos": {},
+  "manifestVersion": 21,
   "modelle": {
+    "atto2": {
+      "fotovorlagen": [
+        {
+          "datei": "2026_BYD_Atto_2_with_South_Australia_license_plate_55531691944.jpg",
+          "lizenz": "Public domain",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Atto_2_with_South_Australia_license_plate_(55531691944).jpg",
+          "urheber": "Peugeot 206"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "BYD_Atto_2_PIA.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2,_PIA.jpg",
+          "urheber": "Raf24~commonswiki"
+        },
+        {
+          "datei": "BYD_Yuan_Up_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_003.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Yuan_Up_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "b7e1801e7ca4663ab4c6cdccf5a90e7fe996330424516b711df4c2163370a13e"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "d4e4aa5d6824fb2f95a7d7e96e5b61284658b14084efe45b98cbd7227d90cec6"
+    },
+    "atto2-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "2026_BYD_Atto_2_with_South_Australia_license_plate_55531691944.jpg",
+          "lizenz": "Public domain",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Atto_2_with_South_Australia_license_plate_(55531691944).jpg",
+          "urheber": "Peugeot 206"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Atto_2_No-plate_rear_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "BYD_Atto_2_PIA.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2,_PIA.jpg",
+          "urheber": "Raf24~commonswiki"
+        },
+        {
+          "datei": "BYD_Yuan_Up_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_003.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Yuan_Up_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Yuan_Up_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Atto_2_DM-i_IMG_7855.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_IMG_7855.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Atto_2_DM-i_IMG_6075.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_IMG_6075.jpg",
+          "urheber": "Alexander Migl"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "3fb04235d21e41524e44ed1401c5d922cde7830f1bfc217cb07e6bb1cfdce78b"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "a3ba35f7b9a78e27eba38e1a2f22f07da2b591cbb3bbf3f0b4a288869d02e8de"
+    },
     "atto3": {
-      "lizenz": "CC-BY-4.0",
-      "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-      "sha256": "ce2eb2f3953902fda3a6f961c340c675a1f45f65713068da10220330aa6f89a0"
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Atto_3_left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_front-left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_front-left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_rear-left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_rear-left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_115824.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_115824.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Atto_3_2024_54832850264.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_(2024)_(54832850264).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "2023_BYD_Atto_3_Comfort_-_60kWh_203PS_Electric_-_Parkour_Red_-_02-2024_Front.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2023_BYD_Atto_3_Comfort_-_60kWh_(203PS)_Electric_-_Parkour_Red_-_02-2024,_Front.jpg",
+          "urheber": "Harvey Bold"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "ee23c9559f64c569b6eb061ba3a01127468b9e15879ec9c676d802fcb8a60e84"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "eac415e195da0484f4d244ba8c0c7c4d1125af043df150315663f98e383a1fc7"
+    },
+    "atto3-evo": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Atto_3_left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_front-left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_front-left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_rear-left.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_rear-left.jpg",
+          "urheber": "Hubert Berberich (HubiB)"
+        },
+        {
+          "datei": "BYD_Atto_3_115824.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_115824.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Atto_3_2024_54832850264.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_(2024)_(54832850264).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "2023_BYD_Atto_3_Comfort_-_60kWh_203PS_Electric_-_Parkour_Red_-_02-2024_Front.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2023_BYD_Atto_3_Comfort_-_60kWh_(203PS)_Electric_-_Parkour_Red_-_02-2024,_Front.jpg",
+          "urheber": "Harvey Bold"
+        },
+        {
+          "datei": "BYD_Atto_3_Evo_IMG_7455.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_7455.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Atto_3_Evo_142121677.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_142121677.jpg",
+          "urheber": "Trop86"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "244d94795828d9cac6e1cb73529f9f63732c4d1742366809cc6c52b7402d60fa"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "3b1a24960a7432ecd6ade1d914f036faadcbd45e319ce87bacb5e3b815a238bf"
+    },
+    "atto8-dmp": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Tang_L_EV_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_001.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Tang_L_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_003.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_EV_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_IMG_6348.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_IMG_6348.jpg",
+          "urheber": "Alexander Migl"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "2401586454bd00fd41000f14c19eda4cc0f79c6edb2bdd6ab529baa76846186d"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "e0811c952d9f5da1ff5389e60e7dae8d956b7f4dce31104361de2e75d9a74e49"
+    },
+    "atto8-ev": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Tang_L_EV_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_001.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Tang_L_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_003.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_EV_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_EV_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Tang_L_IMG_6348.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_IMG_6348.jpg",
+          "urheber": "Alexander Migl"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "2401586454bd00fd41000f14c19eda4cc0f79c6edb2bdd6ab529baa76846186d"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "e0811c952d9f5da1ff5389e60e7dae8d956b7f4dce31104361de2e75d9a74e49"
+    },
+    "denza-b5": {
+      "fotovorlagen": [
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_03.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_03.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_05.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_05.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_04.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_04.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B5_DMO_Granite_Gray_06.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B5_DMO_Granite_Gray_06.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Fangchengbao_Bao_5_image04.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_5_image04.jpg",
+          "urheber": "Wenson Wei"
+        },
+        {
+          "datei": "Fangchengbao_Bao_5_image03.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_5_image03.jpg",
+          "urheber": "Wenson Wei"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "c74661399aea3243f63f0b22467390678de7a0b3699d8fe067760cd6e5e1e661"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "70cfa6b938983fc88c833d5271df42cfc764d64582dcadc1ec508bebbcba6985"
+    },
+    "denza-b8": {
+      "fotovorlagen": [
+        {
+          "datei": "Denza_B8_DMO_Nebula_Silver_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Nebula_Silver_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_Dawn_Gold_03.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_03.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_Dawn_Gold_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_Dawn_Gold_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Dawn_Gold_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_AWD_Nebula_Silver_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_AWD_Nebula_Silver_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_Nebula_Silver_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_Nebula_Silver_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Denza_B8_DMO_AWD_Nebula_Silver_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_B8_DMO_AWD_Nebula_Silver_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "Fangchengbao_Bao_8_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Bao_8_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "ff0537588fa4d1618230b54ba85072b092e99d6a29608d6db4aa58271a20fab4"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "7770955b3711baf3438954a091dc95cbdd986571110d34b8a6524a888cf60fc6"
+    },
+    "denza-bao3": {
+      "fotovorlagen": [
+        {
+          "datei": "Tai3_N84_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_02_China_2025-03-31.jpg",
+          "urheber": "Navigator84"
+        },
+        {
+          "datei": "Tai3_N84_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_01_China_2025-03-31.jpg",
+          "urheber": "Navigator84"
+        },
+        {
+          "datei": "Tai3_N84_03.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_03_China_2025-03-31.jpg",
+          "urheber": "Navigator84"
+        },
+        {
+          "datei": "Tai3_N84_04.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_04_China_2025-03-31.jpg",
+          "urheber": "Navigator84"
+        },
+        {
+          "datei": "Tai3_N84_05.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_(%E9%92%9B3)_05_China_2025-03-31.jpg",
+          "urheber": "Navigator84"
+        },
+        {
+          "datei": "Fangchengbao_Ti3_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti3_001.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "Fangchengbao_Ti3_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti3_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "Fangchengbao_Tai_3_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Tai_3_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "dbd0b1fe561e12740e418d363858f1728933dbc8b58651361210bb819eca7b59"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "45b821e84319afb22c9759c7ed7c08f237fabad9e2d1e39f24a1c8ccfcfcc075"
+    },
+    "denza-d9-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "Denza_D9_DM-i_IAA_2025_DSC_2042.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2042.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Denza_D9_DM-i_IAA_2025_DSC_2040.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IAA_2025_DSC_2040.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Denza_D9_DM-i_IMG_6374.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IMG_6374.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Denza_D9_2022MY_Songjiang_Shanghai_IMG003.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_2022MY_Songjiang,_Shanghai_IMG003.jpg",
+          "urheber": "Viaitaliawoodfire"
+        },
+        {
+          "datei": "Denza_D9_2022MY_Songjiang_Shanghai_IMG002.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_2022MY_Songjiang,_Shanghai_IMG002.jpg",
+          "urheber": "Viaitaliawoodfire"
+        },
+        {
+          "datei": "Denza_D9_DM-i_IMG_6357.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_DM-i_IMG_6357.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Denza_D9_001.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Denza_D9_001.jpg",
+          "urheber": "Elizbeth smith"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "aa6ee0e563783adeac726a644ad6c637e51452ce817d9bc46548cbe4f7a72c17"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "05a7b7a19798b341450e8c8de9408ed864f049fa45021ece554d9bea559a600b"
+    },
+    "denza-z9gt-dm": {
+      "fotovorlagen": [
+        {
+          "datei": "2024_Denza_Z9_GT_front.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(front).jpg",
+          "urheber": "User3204"
+        },
+        {
+          "datei": "2024_Denza_Z9_GT_rear.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(rear).jpg",
+          "urheber": "User3204"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_1.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_1.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_4.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_4.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_6.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_6.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_7.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_7.jpg",
+          "urheber": "Calreyn88"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "64c93014236655c3eb13e52cc7a5b7dbc749d9ced16be1527ee52c84f4377774"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "12ca741a385acfa9b0359388d5f743c3c27e5c4044e89e50748b155368daafc8"
+    },
+    "denza-z9gt-ev": {
+      "fotovorlagen": [
+        {
+          "datei": "2024_Denza_Z9_GT_front.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(front).jpg",
+          "urheber": "User3204"
+        },
+        {
+          "datei": "2024_Denza_Z9_GT_rear.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_Denza_Z9_GT_(rear).jpg",
+          "urheber": "User3204"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_1.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_1.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_4.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_4.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_6.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_6.jpg",
+          "urheber": "Calreyn88"
+        },
+        {
+          "datei": "2025_Denza_Z9_GT_7.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_Denza_Z9_GT_7.jpg",
+          "urheber": "Calreyn88"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "64c93014236655c3eb13e52cc7a5b7dbc749d9ced16be1527ee52c84f4377774"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "12ca741a385acfa9b0359388d5f743c3c27e5c4044e89e50748b155368daafc8"
+    },
+    "destroyer": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Destroyer_05_003_cropped.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_003_(cropped).jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_5_DM-i_Dynamic_Arctic_White_-_front.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Arctic_White_-_front.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Seal_5_DM-i_Dynamic_Quartz_Blue.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Quartz_Blue.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Seal_5_DM-i_Dynamic_Harbour_Grey_-_rear.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Dynamic_Harbour_Grey_-_rear.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "2022_BYD_Destroyer_05_rear.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2022_BYD_Destroyer_05_rear.jpg",
+          "urheber": "User3204"
+        },
+        {
+          "datei": "BYD_Destroyer05_photo2.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer05_photo2.jpg",
+          "urheber": "Nico Huet"
+        },
+        {
+          "datei": "BYD_Seal_5_DM-i_Premium_Harbour_Grey_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_5_DM-i_Premium_Harbour_Grey_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Destroyer_Chazor.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_(Chazor).jpg",
+          "urheber": "Mrshaxas"
+        },
+        {
+          "datei": "BYD_Destroyer_05_in_the_park.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer_05_in_the_park.jpg",
+          "urheber": "GZrex"
+        },
+        {
+          "datei": "BYD_Destroyer05_photo4.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Destroyer05_photo4.jpg",
+          "urheber": "Nico Huet"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "355fe8f37243d3660e324e739e1e8e8c22408ca3a64ae8fc45ac0f312afd3707"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "736e72a70907db27f6c85ba2983cdf8c4d39f7814468007527fa3ffce348bcd2"
     },
     "dolphin": {
-      "lizenz": "CC-BY-4.0",
-      "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-      "sha256": "778e5795c32c5c768f629aba4f4ba3315f9fac79a3f033875fcf24151779a4cc"
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Dolphin_152105.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_152105.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Dolphin_2023_Japan_front.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin,_2023,_Japan,_front.jpg",
+          "urheber": "Kazyakuruma"
+        },
+        {
+          "datei": "BYD_Dolphin_2023_Japan_rear.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin,_2023,_Japan,_rear.jpg",
+          "urheber": "Kazyakuruma"
+        },
+        {
+          "datei": "BYD_Dolphin_152140.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_152140.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "2024_BYD_Dolphin_Premium_Standard_Range_in_Coral_Pink_02.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Dolphin_Premium_Standard_Range_in_Coral_Pink_02.jpg",
+          "urheber": "MoCars"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Dolphin_No-plate_2025-01-11.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Dolphin_No-plate_2025-01-11.jpg",
+          "urheber": "S5A-0043"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "1c51c3b83b61935647d688df2a06b4b6eeca0affd79ac8dffd7722a3f816c755"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "02f2a17d68fcecc559faa464d3c73be9e76015b7bdf58e6d5da4cf068b22e854"
+    },
+    "dolphin-g-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_04.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_04.png",
+          "urheber": "AutoMotoVlog"
+        },
+        {
+          "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_03.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_03.png",
+          "urheber": "AutoMotoVlog"
+        },
+        {
+          "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_rear_view.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_rear_view.png",
+          "urheber": "AutoMotoVlog"
+        },
+        {
+          "datei": "BYD_Dolphin_G_IMG_7427.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7427.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Dolphin_G_IMG_7442.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7442.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Dolphin_G_IMG_7419.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7419.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "2026_BYD_Dolphin_G_DM-i_Comfort_front_view_05.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2026_BYD_Dolphin_G_DM-i_Comfort_front_view_05.png",
+          "urheber": "AutoMotoVlog"
+        },
+        {
+          "datei": "BYD_Dolphin_G_IMG_7424.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7424.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Auto_2026_Zurich_20261104-P1109900.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Auto_2026,_Zurich_(20261104-P1109900).jpg",
+          "urheber": "Matti Blume"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "70c528f9d72becc0eb5fbe4155a634f508ccf0251c3bdf91eccd9ae20903d1e6"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "722fa205cf6b9dc8f5fecf2797e96258ed229c974f8475f9993a7bae510104d7"
+    },
+    "han": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Han_IAA_2023_1X7A0500.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_IAA_2023_1X7A0500.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Han_EV_IAA_2023_1X7A0645.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_IAA_2023_1X7A0645.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Han_EV_IAA_2023_1X7A0642.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_IAA_2023_1X7A0642.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Han_IAA_2023_1X7A0381.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_IAA_2023_1X7A0381.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "Moscow_BYD_Han_EV_blue_Sept_2025_01.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Moscow,_BYD_Han_EV_blue,_Sept_2025_01.jpg",
+          "urheber": "Retired electrician"
+        },
+        {
+          "datei": "BYD_Han_EV_DSC_8759.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Han_EV_DSC_8759.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "Moscow_BYD_Han_EV_sedan_black_Sept_2025_01.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Moscow,_BYD_Han_EV_sedan_black,_Sept_2025_01.jpg",
+          "urheber": "Retired electrician"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "f0e7aed2c2e6d31dc7c57ba34977ca7d9fbae950e1a3c1b5e1530b71e7821d2d"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "8c156a01bd01102e8af85a958d981043796621e29d5e37656b553663a9436e27"
+    },
+    "m6": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_eMAX_7_Superior_Captain_Harbour_Grey_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Harbour_Grey_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "SGP-Singapore_Private_BYD_M6_SLS7777M_2024-12-30.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_M6_SLS7777M_2024-12-30.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "SGP-Singapore_Private_BYD_M6_SCF3278F_2025-08-24.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_BYD_M6_SCF3278F_2025-08-24.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "BYD_eMAX_7_Superior_Captain_Harbour_Grey_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Harbour_Grey_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_M6_No-plate_rear_2024-10-24.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_M6_No-plate_rear_2024-10-24.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "BYD_eMAX_7_Superior_Captain_Quartz_Blue_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Quartz_Blue_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "2024_BYD_M6_rear_Citraland_West_Surabaya.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_M6_(rear),_Citraland,_West_Surabaya.jpg",
+          "urheber": "Alex Neman"
+        },
+        {
+          "datei": "BYD_eMAX_7_Superior_Captain_Quartz_Blue_04.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_eMAX_7_Superior_Captain_Quartz_Blue_04.jpg",
+          "urheber": "Ethan Llamas"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "816d0f705739d87ecae642a053f9d435e847e27e4b485289562103e62e676fa6"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "2f57e103bbd45a168dddd6565fe17fc808cf5486b0ab71a2866e3a5d5b9d1785"
+    },
+    "m9": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Xia_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_001.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Xia_008.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_008.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Xia_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Xia_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Xia_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Xia_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "CHN-Shanghai_Showcar_BYD_Xia_No-plate_rear_2024-12-12.jpg",
+          "lizenz": "Attribution",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Showcar_BYD_Xia_No-plate_rear_2024-12-12.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "CHN-Shanghai_Showcar_BYD_Xia_No-plate_2024-12-12.jpg",
+          "lizenz": "Attribution",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(CHN-Shanghai)_Showcar_BYD_Xia_No-plate_2024-12-12.jpg",
+          "urheber": "S5A-0043"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "25016dda9eebe16227c6b7801edb6b2c10e3ac20d38faf7c3b068bef5f993fc5"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "55e77ec0a9f78c6a7f6e13e0e9662631f0ebf1e1079b09bbac443fc82c00fbf8"
     },
     "seagull": {
       "fotovorlagen": [
@@ -133,23 +1116,661 @@
         }
       ],
       "kern": {
-        "lizenz": "CC-BY-4.0",
-        "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-        "sha256": "a01ee0700e071f4ddd04941d1e7db006be1698ea2043b0a83e0e8d3637ef3e86"
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "d07592692d79fe1bfb9ce6fe97da0b908708e361ea3f4996908dc367bbb340eb"
       },
       "lizenz": "eigenes Modell",
       "namensnennung": "3D: eigenes Modell",
       "sha256": "97ccc02637382f8dfc0857e05a1e9d898bb336d978d909dfa1eb0fb7d1991ea6"
     },
     "seal": {
-      "lizenz": "CC-BY-4.0",
-      "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-      "sha256": "0ad562a83141a2112a88e75db049bf6680dd57de5523a2c534c32841ed3aaf88"
+      "fotovorlagen": [
+        {
+          "datei": "BYD_SEAL_WHITE_side_view_BRAZIL_20240313_150240.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_(side_view),_BRAZIL_20240313_150240.jpg",
+          "urheber": "Mateusmatsuda"
+        },
+        {
+          "datei": "BYD_SEAL_WHITE_BRAZIL_front_right_view_20240313_150525.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE,_BRAZIL_(front_right_view)_20240313_150525.jpg",
+          "urheber": "Mateusmatsuda"
+        },
+        {
+          "datei": "BYD_SEAL_WHITE_right_rear_BRAZIL_20240313_150257.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_(right_rear),_BRAZIL_20240313_150257.jpg",
+          "urheber": "Mateusmatsuda"
+        },
+        {
+          "datei": "BYD_Seal_085240152.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_085240152.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_SEAL_WHITE_REAR_20240313_150754.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_WHITE_REAR_20240313_150754.jpg",
+          "urheber": "Mateusmatsuda"
+        },
+        {
+          "datei": "BYD_Seal_2024_54724779276.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_(2024)_(54724779276).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "cfd11d70bdcce0a0166fbe1cc78198cc0c68370f48e92e0cd6902b01389e1b75"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "e88f1aa6d2ca4ff8a2a74757a8f2e7927137f061245eb4fff4280490bacb2b6a"
     },
     "seal-u": {
-      "lizenz": "CC-BY-4.0",
-      "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-      "sha256": "368b0f4d46b2dd3db5252f555005d0b70ae05890a0441b0f2e461dfb3a92b2b6"
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Seal_U_DM-i_2025_54857666881.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54857666881).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "BYD_Sealion_6_DM-i.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i.jpg",
+          "urheber": "TTTNIS"
+        },
+        {
+          "datei": "BYD_Sealion_6_DM-i_rear.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i_rear.jpg",
+          "urheber": "TTTNIS"
+        },
+        {
+          "datei": "BYD_Seal_U_160104666.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_160104666.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Seal_U_DM-i_2025_54719728109.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54719728109).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "BYD_Seal_U_164723.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_164723.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_SEAL_U_Warsaw_front.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_SEAL_U,_Warsaw_(front).jpg",
+          "urheber": "Raf24~commonswiki"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "64a1db47b23ade126e27f68d99a75fc7e09d21028c5d3022ac836faa52cde654"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "6c72b4034c9b4b1cbe9a31c24aa5872c32c150631250f39f31d289940810c80c"
+    },
+    "seal-u-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Seal_U_DM-i_2025_54857666881.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54857666881).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "BYD_Sealion_6_DM-i.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i.jpg",
+          "urheber": "TTTNIS"
+        },
+        {
+          "datei": "BYD_Sealion_6_DM-i_rear.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_6_DM-i_rear.jpg",
+          "urheber": "TTTNIS"
+        },
+        {
+          "datei": "BYD_Seal_U_160104666.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_160104666.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Seal_U_DM-i_2025_54719728109.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_(2025)_(54719728109).jpg",
+          "urheber": "Charles from Port Chester, New York"
+        },
+        {
+          "datei": "BYD_Seal_U_164723.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_164723.jpg",
+          "urheber": "Trop86"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "d12d3f6dd6f65e72615de885f6bf0c1a6a959febe13326bc1a9877ea52ce8b7b"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "430103eafc2967f578fd6cb87582147ce5d06ca2b9523884726063092fdfd029"
+    },
+    "seal6-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Seal_06_DM-i_004.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_004.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_005.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_005.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_rear_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_rear_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "43f1e704005abc49eb1392214fe115e1eabacf6e10356f6a302891d93e56183f"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "2b0fcb9faae5dc9088988c5695ef5a645fb2ce3eb36341be0426758cd96d2655"
+    },
+    "seal6-dmi-touring": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Seal_06_DM-i_004.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_004.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_No-plate_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Seal_6_DM-i_Touring_No-plate_2026-01-09.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Seal_6_DM-i_Touring_No-plate_2026-01-09.jpg",
+          "urheber": "S5A-0043"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_wagon_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_001.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_wagon_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_wagon_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_wagon_003.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_6_DM-i_Touring_120858590.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_6_DM-i_Touring_120858590.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Seal_06_DM-i_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_DM-i_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "3de34f05fc12874613b89473ba722bb890f59a202b8fa36a77b3214d2ea4f6e8"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "3fc5bf556578985c7bad2136774531edb6a3f9cda35ce1c07adc4663cfc8b1be"
+    },
+    "seal6-gt": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Seal_06_GT_006.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_006.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_003.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_003.jpg",
+          "urheber": "Quzhouliulian"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_001_cropped.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_001_(cropped).jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_004.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_004.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_008.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_008.jpg",
+          "urheber": "KitsuneDP"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_009.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_009.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Seal_06_GT_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seal_06_GT_002.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "14883981ca78456fe27bd6fbab39d3a32c0bcfb826cff82919c5c1a3202723a7"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "0ddb0956c1c45e975687361554772812e0d986fca557e379dec26aa59e36d1db"
+    },
+    "sealion5-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+          "urheber": "Quzhouliulian"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_004.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_004.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_005.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_005.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+          "urheber": "Quzhouliulian"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_008.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_008.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Sealion_5_DM-i_2025_3.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_5_DM-i_2025_(3).jpg",
+          "urheber": "Captainmorlypogi1959"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "402268aecbb5c81a87fdbe0e851c5ef0d9a643f840ac695255bce28cd4cadfe1"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "b0cf97132b82f66dcc19dd81c9a8aa7e42941ab04d67933ebd64e9e6e3b43bc5"
+    },
+    "sealion7": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Sealion_7_RWD_Japan_2025_rear.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_rear.jpg",
+          "urheber": "Kazyakuruma"
+        },
+        {
+          "datei": "BYD_Sealion_7_RWD_Japan_2025_front.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_RWD,_Japan,_2025,_front.jpg",
+          "urheber": "Kazyakuruma"
+        },
+        {
+          "datei": "2025_BYD_Sealion_7_in_Leiden_The_Netherlands.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Sealion_7_in_Leiden,_The_Netherlands.jpg",
+          "urheber": "Rutger van der Maar"
+        },
+        {
+          "datei": "BYD_Sealion_7_Piaseczno.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7,_Piaseczno.jpg",
+          "urheber": "Raf24~commonswiki"
+        },
+        {
+          "datei": "BYD_Sealion_7_164411.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7_164411.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "SGP-Singapore_Showcar_BYD_Sealion_7_SJJ2722G_2025-01-11.jpg",
+          "lizenz": "CC BY 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Showcar_BYD_Sealion_7_SJJ2722G_2025-01-11.jpg",
+          "urheber": "S5A-0043"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "25809ebc58b54c44bfb29fe952c9a467ed6782a2adce29ef43bdf457371833f4"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "790550c90afbe66dcf15a4e39f1efded660709f8d7e4d89b0bb1dbdf27a096c7"
+    },
+    "shark": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Aurora_White.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Shark_6_DMO_AWD_Deep_Sea_Blue_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_AWD_Deep_Sea_Blue_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "2025_BYD_Shark_6_front.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_front.jpg",
+          "urheber": "LuvsMG481"
+        },
+        {
+          "datei": "2025_BYD_Shark_6_rear.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_rear.jpg",
+          "urheber": "LuvsMG481"
+        },
+        {
+          "datei": "BYD_Shark_6_DMO_Premium_Cosmos_Black_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_Cosmos_Black_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Shark_6_Auto_Zuerich_2026_IMG_9291.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_Auto_Zuerich_2026_IMG_9291.jpg",
+          "urheber": "Alexander Migl"
+        },
+        {
+          "datei": "BYD_Shark_6_DMO_AWD_Premium_Aurora_White_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_AWD_Premium_Aurora_White_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Shark_6_DMO_Premium_2025_5.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_DMO_Premium_2025_(5).jpg",
+          "urheber": "Captainmorlypogi1959"
+        },
+        {
+          "datei": "BYD_Shark_6_side_view_in_West_Gosford_New_South_Wales.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Shark_6_side_view_in_West_Gosford,_New_South_Wales.jpg",
+          "urheber": "JaredMcKenzie"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "28e3d51e3f3a57d497ea2337d51401c1caf6b3a9e59e06c4f671e2ede482ac4f"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "80bc3c9535bc49c9b85f303160b4e613f06a6b74a580111727b82cd236eb76e7"
+    },
+    "song-pro-dmi": {
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_001.jpg",
+          "urheber": "Quzhouliulian"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_004.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_004.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_005.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_005.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_2023_facelift_002.jpg",
+          "urheber": "Quzhouliulian"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_007.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_007.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Song_Pro_DM-i_facelift_008.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Song_Pro_DM-i_facelift_008.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "BYD_Sealion_5_DM-i_2025_3.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_5_DM-i_2025_(3).jpg",
+          "urheber": "Captainmorlypogi1959"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "402268aecbb5c81a87fdbe0e851c5ef0d9a643f840ac695255bce28cd4cadfe1"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "b0cf97132b82f66dcc19dd81c9a8aa7e42941ab04d67933ebd64e9e6e3b43bc5"
+    },
+    "tang": {
+      "fotovorlagen": [
+        {
+          "datei": "2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Tang_EV_Snowy_White_01.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_01.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "BYD_Tang_EV_Snowy_White_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Snowy_White_02.jpg",
+          "urheber": "Ethan Llamas"
+        },
+        {
+          "datei": "2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Tang_EV_Silver_Sand_Black_02.jpg",
+          "lizenz": "CC BY-SA 4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Tang_EV_Silver_Sand_Black_02.jpg",
+          "urheber": "Ethan Llamas"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "bb246374063fd403e8cb1dd532711c8b69ffcf3b293ffd1d90c9e6611d5370eb"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "d5ff2cb32f7edddc69a58eaafff12c3ae5f25a6832dd9cadcc1a021186a3df2c"
+    },
+    "ti7": {
+      "fotovorlagen": [
+        {
+          "datei": "Fangchengbao_Ti7_front_view_01.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_front_view_01.png",
+          "urheber": "AutoLab"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_front_view_02.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_front_view_02.png",
+          "urheber": "AutoLab"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_rear_view.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_rear_view.png",
+          "urheber": "AutoLab"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_side_view.png",
+          "lizenz": "CC BY 3.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_side_view.png",
+          "urheber": "AutoLab"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_008.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_008.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_009.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_009.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        },
+        {
+          "datei": "Fangchengbao_Ti7_005.jpg",
+          "lizenz": "CC0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:Fangchengbao_Ti7_005.jpg",
+          "urheber": "JustAnotherCarDesigner"
+        }
+      ],
+      "kern": {
+        "lizenz": "eigenes Modell",
+        "namensnennung": "3D: eigenes Modell",
+        "sha256": "015907e7974ff0eb8f95a7245c25abe8438a0e46bf56d1d170ba1f955ee66f06"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "71330f32c26922efe8b06cabb89d195e7162f1977cd56d9222985937779a90d7"
     }
   },
   "quelle": "app/src/main/assets/web/shared/models/manifest.json",

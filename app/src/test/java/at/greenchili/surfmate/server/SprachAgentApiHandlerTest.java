@@ -376,7 +376,7 @@ public class SprachAgentApiHandlerTest {
 
     @Test
     public void ausfallDerKiIstVerstaendlich() throws Exception {
-        Object[] r = frage("kein json");
+        Object[] r = frage("{kaputt");
         assertEquals(502, r[0]);
         assertEquals("anbieter", j(r).getString("grund"));
         assertTrue(j(r).has("text"));
