@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* Tiermodus (03.11.2026). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator.
            Die große Karte ist für Leute draußen am Fenster: sehr groß, hoher Kontrast, zehn Sprachen. */
@@ -119,9 +119,9 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
-    <script src="../shared/einstellungen.js?v=pn10"></script>
+    <script src="../shared/einstellungen.js?v=pn11"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
@@ -267,6 +267,7 @@
                 // Beenden aus der großen Anzeige: erst klein, dort ist der Knopf (kein versehentliches Beenden)
                 document.getElementById('gKlein').onclick = function (ev) { ev.stopPropagation(); self.gross(false); };
                 if (window.PanoptesEinstellungen) PanoptesEinstellungen.laden().then(function (store) {
+                    if (!store) return;
                     store.zeichne(document.getElementById('tmFelder'), { gruppe: 'tiermodus' });
                 });
                 document.addEventListener('panoptes:klima-anzeige', function () { if (self.s) self.zeichne(self.s); });

@@ -379,15 +379,25 @@ public final class Kopplungen {
      * Fahrzeug-Aktionen, nie andere Kopplungen). Andere Rechte bleiben unverändert.
      */
     public synchronized int besitzerSelbstRechte(String id, java.util.Collection<String> an) {
-        if (!istBesitzer(id)) return BESITZER_NICHT_ERLAUBT;
-        if (an != null) for (String x : an) if (!BESITZER_SELBST.contains(x)) return BESITZER_UNBEKANNT;
+        return besitzerSelbstRechte(id, an, false);
+    }
+
+    /**
+     * 0.1.43.62 (27.12.2026: alles am Handy einstellen, nicht im Auto): {@code voll} = die Liste enthält auch die
+     * Nur-Display-Rechte. Nur fürs Haupt-Handy; ohne {@code voll} bleiben diese Rechte unberührt (ältere Apps).
+     */
+    public synchronized int besitzerSelbstRechte(String id, java.util.Collection<String> an, boolean voll) {
+        if (!istBesitzer(id) || (voll && !istHauptHandy(id))) return BESITZER_NICHT_ERLAUBT;
+        java.util.List<String> selbst = new java.util.ArrayList<>(BESITZER_SELBST);
+        if (voll) for (String x : NUR_DISPLAY_RECHTE) if (RECHTE.contains(x)) selbst.add(x);
+        if (an != null) for (String x : an) if (!selbst.contains(x)) return BESITZER_UNBEKANNT;
         JSONObject g = finde(id);
         JSONArray alt = g.optJSONArray("rechte");
         JSONArray neu = new JSONArray();
         for (int i = 0; alt != null && i < alt.length(); i++) {
-            if (!BESITZER_SELBST.contains(alt.optString(i))) neu.put(alt.optString(i));
+            if (!selbst.contains(alt.optString(i))) neu.put(alt.optString(i));
         }
-        for (String x : BESITZER_SELBST) if (an != null && an.contains(x)) neu.put(x);
+        for (String x : selbst) if (an != null && an.contains(x)) neu.put(x);
         try { g.put("rechte", neu); } catch (Exception e) { return BESITZER_FEHLER; }
         boolean ok = speichernSofort();
         StringBuilder s = new StringBuilder();
@@ -407,7 +417,8 @@ public final class Kopplungen {
         if (!istBesitzer(von) || ziel == null || ziel.equals(von)) return BESITZER_NICHT_ERLAUBT;
         JSONObject g = finde(ziel);
         if (g == null) return BESITZER_UNBEKANNT;
-        if (istBesitzer(ziel) || nowMs - g.optLong("angelegt", 0) > JUNG_MS) return BESITZER_NICHT_ERLAUBT;
+        // 0.1.43.62: das Haupt-Handy räumt auch alte Kopplungen auf, nie die eines anderen Besitzers
+        if (istBesitzer(ziel) || (!istHauptHandy(von) && nowMs - g.optLong("angelegt", 0) > JUNG_MS)) return BESITZER_NICHT_ERLAUBT;
         return widerrufen(ziel) == UNBEKANNT ? BESITZER_UNBEKANNT : BESITZER_OK;
     }
 
@@ -958,7 +969,8 @@ public final class Kopplungen {
                 if (!neu.contains(x)) neu.add(x);
             }
         }
-        if (!neueDisplayRechte(ziel, neu).isEmpty()) return GERAET_NUR_DISPLAY;
+        // 0.1.43.62: das Haupt-Handy vergibt auch Nur-Display-Rechte (mit Signatur, prüft BesitzerApiHandler)
+        if (!istHauptHandy(von) && !neueDisplayRechte(ziel, neu).isEmpty()) return GERAET_NUR_DISPLAY;
         boolean ok = rechteSetzen(ziel, neu);
         // Auslöser (Besitzer) steht als „wer“ in derselben Zeile des Befehls-Logs, Ziel als „ziel“
         at.greenchili.surfmate.server.BefehlsLog.ereignis("besitzer.geraeterechte", ok ? "gesetzt" : "fehler",

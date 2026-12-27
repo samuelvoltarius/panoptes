@@ -2914,6 +2914,50 @@
         "‘Accu verwarmen’ is nu een knop op de startpagina. Of de auto de opdracht aanneemt, is nog niet op een echte auto bevestigd.",
         "De afbeelding van je auto staat op de startpagina weer in het midden."
       ]
+    },
+    {
+      "version": "0.1.43.62",
+      "versionCode": 146,
+      "de": [
+        "Dein Haupt-Handy kann jetzt viel mehr einstellen, ohne dass du ins Auto musst: Rechte für sich und andere Geräte, alte Geräte entfernen, Aufsperren beim Annähern, Display, Launcher und den Assistenten. Jede Änderung bestätigst du mit Face ID oder Fingerabdruck. Netz, Zugangsdaten, Sicherung, Update-Quelle und die Freigabe für den Tiermodus gehen vom Handy aus weiter nicht. Dafür brauchst du die Handy-App oder Web-App 0.6.9.",
+        "Aufsperren mit Face ID kannst du auch am PC einrichten, wenn du dort mit Vollzugriff angemeldet bist: Einstellungen → Gekoppelte Geräte.",
+        "„Steuerung“ zeigt gleich große Kacheln. Mit „Auto zeigen“ kommst du zum Bild deines Autos.",
+        "Aufgeräumt: Bei den Aufnahmen siehst du sofort die Videos. Am Handy ist nichts mehr abgeschnitten, und Namen sind überall gleich.",
+        "Hell und Dunkel schaltest du jetzt unter Apps & Display → Display um. Der schwebende Knopf ist weg. Hell ist jetzt wirklich hell: Auch Startseite, Navigation und Karten wechseln mit, und Links und Knöpfe sind gut lesbar.",
+        "Launcher: Neben dem Akkustand steht jetzt „Akku-Gesundheit“ dabei, und das Plus heißt „App dazu“."
+      ],
+      "en": [
+        "Your main phone can now set much more without going to the car: permissions for itself and other devices, removing old devices, unlocking on approach, display, launcher and the assistant. You confirm every change with Face ID or fingerprint. Network, credentials, backup, the update source and the pet mode approval still cannot be changed from the phone. You need the phone app or web app 0.6.9.",
+        "You can also set up unlocking with Face ID on your PC if you are signed in there with full access: Settings → Paired devices.",
+        "“Controls” now opens with large tiles. “Show car” takes you to the picture of your car.",
+        "Tidied up: recordings show the videos right away. Nothing is cut off on the phone any more, and names are the same everywhere.",
+        "You now switch between light and dark under Apps & display → Display. The floating button is gone. Light is now really light: the start page, navigation and maps switch too, and links and buttons are easy to read.",
+        "Launcher: the battery level now also says “Battery health”, and the plus is labelled for adding an app."
+      ],
+      "fr": [
+        "Votre téléphone principal peut maintenant régler bien plus de choses, sans aller à la voiture : droits pour lui et les autres appareils, suppression d’anciens appareils, déverrouillage à l’approche, écran, launcher et assistant. Vous confirmez chaque changement avec Face ID ou votre empreinte. Le réseau, les identifiants, la sauvegarde, la source des mises à jour et l’autorisation du mode animal ne se règlent toujours pas depuis le téléphone. Il faut l’app ou la web-app 0.6.9.",
+        "Vous pouvez aussi configurer le déverrouillage par Face ID sur le PC si vous y êtes connecté avec l’accès complet : Réglages → Appareils associés.",
+        "« Commandes » s’ouvre maintenant avec de grandes tuiles. Un bouton vous mène à l’image de votre voiture.",
+        "Plus clair : les enregistrements montrent tout de suite les vidéos. Plus rien n’est coupé sur le téléphone et les noms sont partout les mêmes.",
+        "Le mode clair ou sombre se change maintenant dans les réglages de l’écran. Le bouton flottant a disparu. Le mode clair est maintenant vraiment clair : l’accueil, la navigation et les cartes changent aussi, et les liens et boutons sont bien lisibles.",
+        "Launcher : la santé de la batterie est maintenant indiquée en toutes lettres, et le plus précise qu’il ajoute une app."
+      ],
+      "it": [
+        "Il tuo telefono principale ora può impostare molto di più, senza andare all’auto: permessi per sé e per altri dispositivi, rimozione dei vecchi dispositivi, sblocco all’avvicinamento, display, launcher e assistente. Confermi ogni modifica con Face ID o impronta. Rete, credenziali, backup, fonte degli aggiornamenti e autorizzazione della modalità animali non si possono ancora cambiare dal telefono. Serve l’app o la web app 0.6.9.",
+        "Puoi configurare lo sblocco con Face ID anche dal PC, se lì hai effettuato l’accesso completo: Impostazioni → Dispositivi associati.",
+        "I comandi si aprono ora con riquadri grandi. Un pulsante ti porta all’immagine della tua auto.",
+        "Più ordine: nelle registrazioni vedi subito i video. Sul telefono non è più tagliato nulla e i nomi sono uguali ovunque.",
+        "Il tema chiaro o scuro si cambia ora nelle impostazioni del display. Il pulsante fluttuante non c’è più. Il tema chiaro ora è davvero chiaro: cambiano anche pagina iniziale, navigazione e mappe, e link e pulsanti si leggono bene.",
+        "Launcher: accanto alla batteria c’è ora scritto che si tratta della sua salute, e il più indica che aggiunge un’app."
+      ],
+      "nl": [
+        "Je hoofdtelefoon kan nu veel meer instellen, zonder dat je naar de auto hoeft: rechten voor zichzelf en andere apparaten, oude apparaten verwijderen, ontgrendelen bij nadering, display, launcher en de assistent. Je bevestigt elke wijziging met Face ID of vingerafdruk. Netwerk, inloggegevens, back-up, updatebron en de goedkeuring voor de dierenmodus kun je nog steeds niet vanaf de telefoon wijzigen. Je hebt de telefoon-app of web-app 0.6.9 nodig.",
+        "Ontgrendelen met Face ID kun je ook op de pc instellen als je daar met volledige toegang bent aangemeld: Instellingen → Gekoppelde apparaten.",
+        "De bediening opent nu met grote tegels. Met een knop ga je naar de afbeelding van je auto.",
+        "Opgeruimd: bij de opnamen zie je meteen de video’s. Op de telefoon wordt niets meer afgesneden en namen zijn overal gelijk.",
+        "Licht en donker wissel je nu bij de scherminstellingen. De zwevende knop is weg. Licht is nu echt licht: ook de startpagina, navigatie en kaarten wisselen mee, en links en knoppen zijn goed leesbaar.",
+        "Launcher: bij de accu staat nu dat het om de accugezondheid gaat, en bij het plusteken staat dat je een app toevoegt."
+      ]
     }
   ]
 }

@@ -10,10 +10,10 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
     <meta name="robots" content="noindex">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .or { padding: 0 28px 60px; max-width: 980px; box-sizing: border-box; }
         .tc { background: var(--sm-card); border: 1px solid var(--sm-line); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
@@ -41,9 +41,12 @@
         .reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
         .tbtn { border: 1px solid var(--sm-line); background: rgba(255,255,255,.075); color: var(--on-surface); border-radius: 12px;
                 padding: 11px 16px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; }
-        .tbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .tbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .tbtn.rot { color: var(--status-danger); }
         .tbtn:disabled { opacity: .5; cursor: default; }
+        :root[data-theme="light"] #orMap { background: #EAF1F3; }
+        :root[data-theme="light"] .chip.privat { color: #6D3FD1; border-color: #6D3FD1; } :root[data-theme="light"] .chip.ruhezone { color: #047857; border-color: #047857; }
+        :root[data-theme="light"] .chip.tarif { color: #9A5B00; border-color: #9A5B00; } :root[data-theme="light"] .chip.favorit { color: #BE185D; border-color: #BE185D; }
         .meld { margin-top: 10px; font-size: 14px; color: var(--status-warning); }
         @media (max-width: 720px) { .or { padding: 0 16px 24px; } .tarif { grid-template-columns: 1fr; margin-left: 0; } }
     </style>
@@ -101,9 +104,9 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script src="../shared/luftbild.js?v=1"></script>
-<script src="../shared/panoptes-map.js?v=15"></script>
+<script src="../shared/panoptes-map.js?v=16"></script>
 <script>
 // ES5 (WebView 74). ORTE_VERTRAG v1 (Kern 7): GET/POST /api/orte, PUT/DELETE /api/orte/{id}. Orte verlassen das Auto nie.
 (function () {

@@ -639,9 +639,9 @@ class MainActivity : AppCompatActivity() {
         layout.schnell.forEach { p ->
             z.addView(appKnopf(p, mitName = true, gross = 44) { lange -> if (lange) leistenMenue(p, schnell = true) else starteApp(p) }, ui.lp(ui.dp(96), -1, rechts = 4))
         }
-        // U-8 (Rundgang 08.12.): „Hinzufügen“ steht schon im Dock; hier nur das Plus (Ansage „App für die Leiste wählen“)
-        z.addView(ui.act(R.drawable.ic_pn_plus, null) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { contentDescription = getString(R.string.waehle_schnell) },
-            ui.lp(ui.bd(Mass.TIPPFLAECHE + 8), ui.bd(80)))
+        // U-8 (Rundgang 08.12.): „Hinzufügen“ steht schon im Dock; hier das Plus mit „App dazu“ (Ansage „App für die Leiste wählen“)
+        z.addView(ui.act(R.drawable.ic_pn_plus, getString(R.string.leiste_app)) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { contentDescription = getString(R.string.waehle_schnell) },
+            ui.lp(-2, ui.bd(80)))
         return z
     }
 
@@ -1230,7 +1230,7 @@ class MainActivity : AppCompatActivity() {
         akkuBox.addView(ui.icon(R.drawable.ic_pn_battery, ui.p.aqua, 34))
         val soc = ui.zahl("—", 34f); akkuBox.addView(soc, LinearLayout.LayoutParams(-2, -2))   // WRAP_CONTENT, sonst zeigt die Zahl nur die erste Ziffer
         // 0.1.38.8: Akku-Gesundheit wie die Web-Akku-Karte, „Auto x · Schätzung y“
-        val gesundStart = ui.text("", 16f, 600, ui.p.onSurfaceVariant).apply { maxLines = 1 }
+        val gesundStart = ui.text("", 16f, 600, ui.p.onSurfaceVariant).apply { maxLines = 2; gravity = Gravity.CENTER }
         akkuBox.addView(gesundStart, LinearLayout.LayoutParams(-2, -2))
         unten.addView(akkuBox)
         // U-8 (Rundgang 08.12.): ohne Daten ein Satz statt drei Striche
@@ -1255,7 +1255,8 @@ class MainActivity : AppCompatActivity() {
             tempo.text = s?.speedKmh?.let { nf.format(it) } ?: "—"
             Tempolimit.setze(tempoSchild, tempo, s, online, ui.p.onSurface, ui.p.warning)
             soc.text = s?.socPct?.let { "${nf.format(it)}%" } ?: "—"
-            gesundStart.text = gesundheitWerte(s) ?: ""
+            // Zahl nie ohne Namen: „Akku-Gesundheit“ darüber (sonst steht nur „98 %“ unter dem Akkustand)
+            gesundStart.text = gesundheitWerte(s)?.let { getString(R.string.akku_gesundheit_titel) + "\n" + it } ?: ""
             gesundStart.visibility = if (gesundStart.text.isEmpty()) View.GONE else View.VISIBLE
             reifenBox.visibility = if (DatenHinweis.reifenZeigen(r)) View.VISIBLE else View.GONE
             val grund = DatenHinweis.grund(s, online, KernVerbindung.ohnePanoptes())

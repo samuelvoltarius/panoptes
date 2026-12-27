@@ -87,7 +87,7 @@
         box.appendChild(lab);
         var msg = el('div', 'color:var(--status-warning,#f5b942);font-size:14px;min-height:18px;margin:0 0 8px;');
         box.appendChild(msg);
-        var btn = el('button', 'border:0;border-radius:12px;padding:12px 22px;font:700 15px var(--family-body,sans-serif);background:var(--sm-lime,#c6f432);color:#1d2a00;cursor:pointer;', t('disclaimer.setup.continue'));
+        var btn = el('button', 'border:0;border-radius:12px;padding:12px 22px;font:700 15px var(--family-body,sans-serif);background:var(--sm-lime,#c6f432);color:var(--sm-auf-lime, #1d2a00);cursor:pointer;', t('disclaimer.setup.continue'));
         btn.type = 'button';
         btn.onclick = function () {
             if (!cb.checked) { msg.textContent = t('disclaimer.setup.required'); return; }

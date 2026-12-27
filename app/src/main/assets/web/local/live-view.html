@@ -11,10 +11,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
     <script src="../shared/skeleton.js?v=4"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <script>
         if (typeof window.AndroidBridge !== 'undefined') {
             document.documentElement.classList.add('is-app-webview');
@@ -23,9 +23,9 @@
     <style>
         html.is-app-webview .cabin-listen-btn { display: none !important; }
     </style>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <script src="../shared/luftbild.js?v=1"></script>
-    <script src="../shared/panoptes-map.js?v=15"></script>
+    <script src="../shared/panoptes-map.js?v=16"></script>
     <script src="../shared/vendor/jmuxer-2.0.4.min.js"></script>
     <script src="../shared/SotaPlayer.js?v=13"></script>
     <script src="../shared/Decoder.js"></script>
@@ -1492,15 +1492,30 @@
                 margin-left: 0;
             }
         }
+        /* Handy hochkant: Kamera-Wahl, Standort und Webcam untereinander statt nebeneinander */
+        @media (max-width: 480px) and (orientation: portrait) {
+            #panelCameras .seamless-camera-view { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+            #panelCameras .camera-stage { flex: 0 0 auto; height: 52vh; min-height: 300px; }
+            #panelCameras .live-utility-rail {
+                flex: 0 0 auto; flex-direction: column; min-height: 0; overflow: visible; padding: 8px 8px 12px;
+            }
+            #panelCameras .live-utility-rail > section {
+                flex: 0 0 auto; width: 100%; box-sizing: border-box; margin: 0 0 10px; border-radius: var(--radius-md);
+            }
+            #panelCameras .camera-selector-card .car-image-container { width: 76px; height: 160px; margin: 14px auto 28px; }
+            #panelCameras .location-map-frame { height: 160px; min-height: 160px; flex: none; }
+            #panelCameras .location-expand-button { min-height: 48px; }
+            #panelCameras.map-expanded .camera-stage { display: none; }
+        }
     </style>
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/cabin-audio.js?v=3"></script>
     <script src="../shared/stream.js?v=index6"></script>
     <script src="../shared/map.js?v=10"></script>
-    <script src="../shared/surveillance.js?v=survtoggle19"></script>
+    <script src="../shared/surveillance.js?v=survtoggle20"></script>
     <script src="../shared/webcam-live.js?v=1"></script>
     <script>
         // 0.1.43.30 USB-Webcam: Karte nur, wenn webcam.aktiv an ist und eine Webcam steckt

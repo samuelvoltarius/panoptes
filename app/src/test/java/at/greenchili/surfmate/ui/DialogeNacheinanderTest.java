@@ -19,7 +19,7 @@ public class DialogeNacheinanderTest {
                 neu.contains("(document.getElementById('pnHinweise') || document.querySelector('.modal-backdrop')) && versuche++ < 120"));
         String lade = lies("src/main/assets/web/shared/ladeverlust-hinweis.js");
         assertTrue("Ladekosten wartet auf Neu in", lade.contains("document.getElementById('pnNeu')"));
-        assertTrue(lies("src/main/assets/web/shared/app-shell.js").contains("neuigkeiten.js?v=4"));
+        assertTrue(lies("src/main/assets/web/shared/app-shell.js").contains("neuigkeiten.js?v=5"));
         assertTrue(lies("src/main/assets/web/local/index.html").contains("ladeverlust-hinweis.js?v=2"));
         assertTrue(lies("src/main/assets/web/local/charging.html").contains("ladeverlust-hinweis.js?v=2"));
     }

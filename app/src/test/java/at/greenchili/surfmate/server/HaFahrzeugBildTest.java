@@ -45,7 +45,7 @@ public class HaFahrzeugBildTest {
         assertTrue(kern.indexOf("fetch('/api/models/art?id='") > kern.indexOf("if (!id) { ersatz(); return; }"));
         for (String s : new String[] {"local/index.html", "local/launcher.html"}) {
             String h = lies(web + s);
-            assertTrue(s, h.contains("PanoptesAutoBild(img, ") && h.contains("core.js?v=pn11"));
+            assertTrue(s, h.contains("PanoptesAutoBild(img, ") && h.contains("core.js?v=pn12"));
             assertFalse(s, h.contains("img.src = '/api/vehicle/fahrzeugbild'") || h.contains("img.src = pfad"));
         }
     }

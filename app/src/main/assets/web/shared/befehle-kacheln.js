@@ -5,6 +5,8 @@
  * Symbol, Namen und den Punkt „gerade aktiv“ aus den vorhandenen Reitern (.vc-tab) und öffnen beim Tippen genau
  * deren Bedienfeld unten (VC.togglePanel über den Reiter). Befehle, Rechte und Rückfragen bleiben also dieselben.
  * Favoriten (Stern) und die gewählte Ansicht merkt sich nur dieser Browser.
+ * Am Auto-Bildschirm und am schmalen Handy startet die Seite mit den Kacheln. Ein geöffnetes Bedienfeld steht dann
+ * statt der Kacheln da (mit Zurück-Knopf), die Reiterleiste unten fällt weg: nichts liegt übereinander.
  *
  * ES5 für alte BYD-WebViews.
  */
@@ -70,10 +72,9 @@
         if (!tab) return;
         // offenes Feld nicht durch einen zweiten Tipp wieder zuklappen
         if (!(global.VC && VC._activePanel === id)) tab.click();
-        // nur scrollen, wenn das Bedienfeld unten nicht zu sehen ist
-        var dock = document.getElementById('vcDock') || tab;
-        var r = dock.getBoundingClientRect ? dock.getBoundingClientRect() : null;
-        if (r && r.bottom > (global.innerHeight || 0) && dock.scrollIntoView) dock.scrollIntoView(false);
+        detail();
+        // die Detail-Ansicht steht oben an der Stelle der Kacheln: gescrollte Seite zurücksetzen
+        if (ansicht() === 'kacheln' && global.scrollTo) global.scrollTo(0, 0);
     }
 
     function umschalten(id) {
@@ -106,6 +107,36 @@
         box.querySelector('.pn-bk-titel-fav').textContent = t('vehicle_control.kacheln_favoriten', 'Favoriten');
         box.querySelector('.pn-bk-titel-alle').textContent = t('vehicle_control.kacheln_kategorien', 'Kategorien');
         umschalterText();
+        detail();
+    }
+
+    // Ab Werk: am Auto-Bildschirm und am schmalen Handy die Kacheln, sonst das Auto
+    function abWerk() {
+        var schmal = global.matchMedia && global.matchMedia('(max-width: 720px)').matches;
+        return schmal || document.documentElement.getAttribute('data-anzeige') === 'auto' ? 'kacheln' : 'auto';
+    }
+
+    function gewaehlt() {
+        var g = lies(ANSICHT_KEY);
+        return g === 'kacheln' || g === 'auto' ? g : abWerk();
+    }
+
+    // Offenes Bedienfeld (vc-dock.is-open) → Detail-Ansicht mit Namen und Zurück-Knopf
+    function detail() {
+        var box = document.getElementById('pnBefehleKacheln');
+        var dock = document.getElementById('vcDock');
+        if (!box || !dock) return;
+        var offen = dock.classList.contains('is-open');
+        var tab = offen ? document.querySelector('.vc-tabs .vc-tab.active') : null;
+        var name = tab ? tab.querySelector('span[data-i18n]') : null;
+        document.documentElement.setAttribute('data-befehl-offen', offen ? '1' : '0');
+        box.querySelector('.pn-bk-detail-name').textContent = name ? name.textContent : '';
+        box.querySelector('.pn-bk-zurueck').textContent = '‹ ' + t('vehicle_control.kacheln_zurueck', 'Zurück');
+    }
+
+    function zurueck() {
+        var tab = document.querySelector('.vc-tabs .vc-tab.active');
+        if (tab) tab.click();
     }
 
     function ansicht() { return document.documentElement.getAttribute('data-befehle') || 'auto'; }
@@ -132,9 +163,12 @@
         var box = document.createElement('section');
         box.id = 'pnBefehleKacheln';
         box.className = 'pn-bk';
-        box.innerHTML = '<h2 class="pn-bk-titel pn-bk-titel-fav"></h2><div class="pn-bk-raster pn-bk-fav"></div>'
+        box.innerHTML = '<div class="pn-bk-kopf"><button type="button" class="pn-bk-zurueck"></button>'
+            + '<h2 class="pn-bk-detail-name"></h2></div>'
+            + '<h2 class="pn-bk-titel pn-bk-titel-fav"></h2><div class="pn-bk-raster pn-bk-fav"></div>'
             + '<h2 class="pn-bk-titel pn-bk-titel-alle"></h2><div class="pn-bk-raster pn-bk-alle"></div>';
         viewport.appendChild(box);
+        box.querySelector('.pn-bk-zurueck').onclick = zurueck;
 
         var u = document.createElement('button');
         u.type = 'button';
@@ -151,11 +185,15 @@
         };
         viewport.appendChild(u);
 
-        // Ab Werk: am schmalen Handy die Kacheln (dort füllt das Auto sonst den ganzen Bildschirm), sonst das Auto
-        var gemerkt = lies(ANSICHT_KEY);
-        var schmal = global.matchMedia && global.matchMedia('(max-width: 720px)').matches;
-        setzeAnsicht(gemerkt === 'kacheln' || gemerkt === 'auto' ? gemerkt : (schmal ? 'kacheln' : 'auto'), false);
+        setzeAnsicht(gewaehlt(), false);
         zeichnen();
+        if (global.MutationObserver) {
+            var dock = document.getElementById('vcDock');
+            if (dock) new MutationObserver(detail).observe(dock, { attributes: true, attributeFilter: ['class'] });
+            // Die App-Hülle kann den Auto-Bildschirm erst nach dem Aufbau melden
+            new MutationObserver(function () { setzeAnsicht(gewaehlt(), false); })
+                .observe(document.documentElement, { attributes: true, attributeFilter: ['data-anzeige'] });
+        }
 
         // Punkt „aktiv“ (z. B. verriegelt, Klima an) folgt den Reitern
         if (global.MutationObserver) {
@@ -179,10 +217,7 @@
             var w = e && e.detail ? e.detail.wert : null;
             if (!document.getElementById('pnBefehleKacheln')) return;
             if (w === 'auto' || w === 'kacheln') setzeAnsicht(w, false);
-            else if (w === 'automatisch') {
-                var schmal = global.matchMedia && global.matchMedia('(max-width: 720px)').matches;
-                setzeAnsicht(schmal ? 'kacheln' : 'auto', false);
-            }
+            else if (w === 'automatisch') setzeAnsicht(abWerk(), false);
         });
     } catch (e) {}
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', einbauen);

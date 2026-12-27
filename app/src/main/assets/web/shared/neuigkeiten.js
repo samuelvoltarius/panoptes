@@ -124,7 +124,7 @@
                 : t('whatsnew.fw_body_short', { neu: s.firmware.neu })));
             box.appendChild(fwb);
         }
-        var btn = el('button', 'margin-top:18px;border:0;border-radius:12px;padding:12px 26px;min-height:48px;font:700 16px var(--family-body,sans-serif);background:var(--sm-lime,#c6f432);color:#1d2a00;cursor:pointer;', t('whatsnew.ok'));
+        var btn = el('button', 'margin-top:18px;border:0;border-radius:12px;padding:12px 26px;min-height:48px;font:700 16px var(--family-body,sans-serif);background:var(--sm-lime,#c6f432);color:var(--sm-auf-lime, #1d2a00);cursor:pointer;', t('whatsnew.ok'));
         btn.type = 'button';
         btn.onclick = function () {
             btn.disabled = true;

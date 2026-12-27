@@ -98,14 +98,14 @@
     "key_mapping_title": "Boutons – Panoptes",
     "network_title": "Point d'accès & Wi-Fi – Panoptes",
     "communicate_title": "Annonce – Panoptes",
-    "assistant_title": "Demandez à Panoptes – Panoptes",
+    "assistant_title": "Assistant",
     "parking_title": "Journal de stationnement – Panoptes"
   },
   "nav": {
     "dashboard": "Accueil",
-    "assistant": "Demandez à Panoptes",
+    "assistant": "Assistant",
     "live_view": "Caméras en temps réel",
-    "events": "Enregistrements du Gardien",
+    "events": "Enregistrements",
     "surveillance": "Gardien",
     "recordings": "Enregistrements",
     "performance": "Performances",
@@ -2154,6 +2154,7 @@
     "dauer_hinweis": "Remarque : filmer en continu est juridiquement délicat en Allemagne, en Autriche et en Suisse. Conseillé : laisser l’enregistrement sur « Désactivé » et activer « Sauvegarder les événements automatiquement » dans les réglages du gardien. Panoptes ne sauvegarde alors qu’en cas de freinage d’urgence ou de choc."
   },
   "events": {
+    "filter_knopf": "Filtre",
     "aufnahme_fehlt": "Cet enregistrement n’existe plus.",
     "select_date": "Choisir une date",
     "all": "Tout",
@@ -2823,6 +2824,8 @@
     "status_aus": "Désactivé"
   },
   "abrp": {
+    "akku_temp": "batterie",
+    "aussen": "extérieur",
     "connected": "En ligne",
     "disconnected": "Hors ligne",
     "never": "Pas encore",
@@ -2904,6 +2907,8 @@
     "observed_value_failed": "Impossible de modifier la taille de la batterie ({error})."
   },
   "vehicle_control": {
+    "aufsperren_hinweis": "On ne peut pas déverrouiller ici. Fais-le dans l’appli Panoptes du téléphone, sous « Serrure ».",
+    "kacheln_zurueck": "Retour",
     "tacho_groesse_vorschlag": "Suggestion pour votre voiture :",
     "tacho_groesse_fehler": "Cela n’a pas fonctionné.",
     "tacho_groesse_nur_stand": "La taille ne peut être modifiée qu’à l’arrêt.",
@@ -3368,13 +3373,13 @@
     "all_windows": "Toutes les vitres",
     "sunroof": "Toit vitré",
     "sunshade": "Store pare-soleil",
-    "tab_security": "Verrouillage",
+    "tab_security": "Serrure",
     "tab_trunk": "Coffre",
     "tab_climate": "Climatisation",
     "tab_seats": "Sièges",
     "tab_windows": "Vitres",
     "tab_lights": "Éclairage",
-    "tab_adas": "Assistances",
+    "tab_adas": "Aides à la conduite",
     "tab_sound": "Son",
     "avas_ding_dong": "Ding-dong",
     "avas_triple_beep": "Trois bips",
@@ -4446,7 +4451,7 @@
     "tab_limits": "Limites"
   },
   "genai": {
-    "page_title": "Demandez à Panoptes",
+    "page_title": "Assistant",
     "tab_assistant": "Discussion",
     "tab_provider": "Fournisseur",
     "tab_privacy": "Vos données",
@@ -5012,7 +5017,7 @@
     "kurz_automationen": "Règles",
     "kurz_apps": "Apps",
     "kurz_einstellungen": "Réglages",
-    "page_ask": "Demander à Panoptes",
+    "page_ask": "Assistant",
     "page_befehle": "Commandes",
     "page_durchsage": "Annonce",
     "page_recording_quality": "Qualité d'enregistrement",
@@ -5213,6 +5218,7 @@
     "fg_weg_frage": "Retirer l’autorisation ? Panoptes n’interrogera à nouveau le planificateur qu’après ton accord."
   },
   "guard": {
+    "today_one": "1 enregistrement aujourd'hui",
     "warn_title": "Avertissements pour la voiture garée",
     "warn_lead": "Panoptes vous prévient sur le téléphone ou par Telegram.",
     "warn_wohin": "Régler téléphone ou Telegram",
@@ -5724,7 +5730,7 @@
     "fremd_wort_geraete_steuern": "Commander portail et serrure",
     "fremd_recht_geraete_steuern": "Home Assistant peut commander les portails et serrures que vous autorisez un par un ci-dessous. Jamais les alarmes ni les sirènes.",
     "fremd_geraete_steuern_confirm": "Home Assistant pourra alors ouvrir les portails et déverrouiller les serrures autorisés. Chaque action est signalée et journalisée. Activer ?",
-    "fremd_wort_klima": "Préchauffage + dégivrage",
+    "fremd_wort_klima": "Préchauffer + dégivrer",
     "fremd_recht_klima": "Home Assistant peut lancer et arrêter « Préchauffage + dégivrage ». Aucune autre commande à la voiture. Activable uniquement ici, sur l’écran de la voiture.",
     "fremd_klima_confirm": "Home Assistant pourra alors lancer et arrêter « Préchauffage + dégivrage », aussi par des automatisations. Chaque lancement est noté dans le journal des commandes. Activer ?",
     "ha_steuern_freigabe": "Commander",
@@ -7790,6 +7796,8 @@
     "zeit_frage": "Quand le problème est-il survenu ?"
   },
   "dateien": {
+    "nichts_gewaehlt": "Aucun fichier choisi",
+    "waehlen": "Choisir un fichier",
     "titel": "Fichiers",
     "hochladen_titel": "Déposer un fichier dans la voiture",
     "lead": "Les fichiers sont rangés dans le dossier propre à Panoptes dans la voiture. 200 Mo maximum par fichier. Les applications (APK) sont refusées, rien n’est exécuté.",
@@ -7837,7 +7845,7 @@
   },
   "display": {
     "befehle_titel": "Vue des commandes",
-    "befehle_hilfe": "Sur la page Commandes : Automatique suit la largeur de l'écran. Voiture montre la voiture, Tuiles montre de grandes tuiles.",
+    "befehle_hilfe": "Sur la page Commandes : Automatique montre des tuiles sur l’écran de la voiture et sur téléphone, sinon la voiture.",
     "befehle_automatisch": "Automatique",
     "befehle_auto": "Montrer la voiture",
     "befehle_kacheln": "Tuiles",
@@ -8410,15 +8418,15 @@
     "fehler_schutz": "La clé n’a pas pu être protégée sur cet appareil. Elle n’a pas été enregistrée.",
     "fehler": "L’enregistrement a échoué.",
     "nur_am_auto": "Cela ne fonctionne qu’ici, sur l’écran de la voiture.",
-    "freigabe_minimax_hilfe": "Jusqu’ici, seuls les textes de « Demande à Panoptes » allaient à MiniMax. Avec cette autorisation, ta voix y va aussi quand tu parles. Sans la case cochée, rien ne change.",
-    "frag_panoptes_schluessel": "Utiliser la clé de « Demande à Panoptes »",
-    "frag_panoptes_schluessel_hilfe": "Ta clé MiniMax de « Demande à Panoptes » est réutilisée. Elle reste chiffrée dans la voiture. Une clé séparée ci-dessous ne sert que de secours.",
+    "freigabe_minimax_hilfe": "Jusqu’ici, seuls les textes de « Assistant » allaient à MiniMax. Avec cette autorisation, ta voix y va aussi quand tu parles. Sans la case cochée, rien ne change.",
+    "frag_panoptes_schluessel": "Utiliser la clé de « Assistant »",
+    "frag_panoptes_schluessel_hilfe": "Ta clé MiniMax de « Assistant » est réutilisée. Elle reste chiffrée dans la voiture. Une clé séparée ci-dessous ne sert que de secours.",
     "modelle_laden": "Charger les modèles",
     "stimmen": "Voix",
     "endet": "prend fin le {datum}",
     "liste_stand": "Liste issue de la documentation, état au {datum}",
-    "verstehen": "Compréhension (Demande à Panoptes)",
-    "verstehen_aus": "« Demande à Panoptes » n’est pas configuré.",
+    "verstehen": "Compréhension (Assistant)",
+    "verstehen_aus": "« Assistant » n’est pas configuré.",
     "modell_aktuell": "Actuel : {modell}",
     "fehler_netz": "Liste non chargée (Internet ?). Ton choix actuel reste.",
     "fehler_schluessel": "Le fournisseur refuse la clé. Ton choix actuel reste.",

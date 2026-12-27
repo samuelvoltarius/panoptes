@@ -98,14 +98,14 @@
     "key_mapping_title": "Buttons – Panoptes",
     "network_title": "Hotspot & Wi-Fi – Panoptes",
     "communicate_title": "Speak out – Panoptes",
-    "assistant_title": "Ask Panoptes",
+    "assistant_title": "Assistant",
     "parking_title": "Parking log – Panoptes"
   },
   "nav": {
     "dashboard": "Home",
-    "assistant": "Ask Panoptes",
+    "assistant": "Assistant",
     "live_view": "Live cameras",
-    "events": "Guardian clips",
+    "events": "Clips",
     "surveillance": "Guardian",
     "recordings": "Clips",
     "performance": "Performance",
@@ -2154,6 +2154,7 @@
     "dauer_hinweis": "Note: Filming all the time is legally risky in Germany, Austria and Switzerland. Recommended: leave recording “Off” and turn on “Save events automatically” in the guard settings. Then Panoptes only saves a clip after hard braking or a bump."
   },
   "events": {
+    "filter_knopf": "Filter",
     "aufnahme_fehlt": "This recording no longer exists.",
     "select_date": "Pick a date",
     "all": "Everything",
@@ -2823,6 +2824,8 @@
     "status_aus": "Off"
   },
   "abrp": {
+    "akku_temp": "battery",
+    "aussen": "outside",
     "connected": "Online",
     "disconnected": "Offline",
     "never": "Not yet",
@@ -2904,6 +2907,8 @@
     "observed_value_failed": "Couldn't change the battery size ({error})."
   },
   "vehicle_control": {
+    "aufsperren_hinweis": "You cannot unlock here. Do that in the Panoptes app on your phone under “Lock”.",
+    "kacheln_zurueck": "Back",
     "tacho_groesse_vorschlag": "Suggestion for your car:",
     "tacho_groesse_fehler": "That did not work.",
     "tacho_groesse_nur_stand": "The size can only be changed when parked.",
@@ -3368,13 +3373,13 @@
     "all_windows": "All windows",
     "sunroof": "Roof glass",
     "sunshade": "Sun blind",
-    "tab_security": "Locks",
+    "tab_security": "Lock",
     "tab_trunk": "Boot",
     "tab_climate": "Climate",
     "tab_seats": "Seats",
     "tab_windows": "Windows",
     "tab_lights": "Lights",
-    "tab_adas": "Assist",
+    "tab_adas": "Driver assist",
     "tab_sound": "Sound",
     "avas_ding_dong": "Ding-dong",
     "avas_triple_beep": "Three beeps",
@@ -4446,7 +4451,7 @@
     "tab_limits": "Limits"
   },
   "genai": {
-    "page_title": "Ask Panoptes",
+    "page_title": "Assistant",
     "tab_assistant": "Chat",
     "tab_provider": "Service",
     "tab_privacy": "Your data",
@@ -5012,7 +5017,7 @@
     "kurz_automationen": "Rules",
     "kurz_apps": "Apps",
     "kurz_einstellungen": "Settings",
-    "page_ask": "Ask Panoptes",
+    "page_ask": "Assistant",
     "page_befehle": "Controls",
     "page_durchsage": "Announcement",
     "page_recording_quality": "Recording quality",
@@ -5213,6 +5218,7 @@
     "fg_weg_frage": "Withdraw permission? Panoptes will only ask the route planner again once you allow it."
   },
   "guard": {
+    "today_one": "1 clip today",
     "warn_title": "Warnings for the parked car",
     "warn_lead": "Panoptes tells you on your phone or via Telegram.",
     "warn_wohin": "Set phone or Telegram",
@@ -7790,6 +7796,8 @@
     "zeit_frage": "When did the problem happen?"
   },
   "dateien": {
+    "nichts_gewaehlt": "No file chosen",
+    "waehlen": "Choose a file",
     "titel": "Files",
     "hochladen_titel": "Put a file in the car",
     "lead": "Files are kept in Panoptes’ own folder in the car. At most 200 MB per file. Apps (APK) are not accepted, nothing is run.",
@@ -7837,7 +7845,7 @@
   },
   "display": {
     "befehle_titel": "Commands view",
-    "befehle_hilfe": "On the Controls page: Automatic follows the screen width. Car shows the car, Tiles shows large tiles.",
+    "befehle_hilfe": "On the Controls page: Automatic shows tiles on the car screen and on phones, otherwise the car.",
     "befehle_automatisch": "Automatic",
     "befehle_auto": "Show car",
     "befehle_kacheln": "Tiles",
@@ -8410,15 +8418,15 @@
     "fehler_schutz": "The key could not be protected on this device. It was not saved.",
     "fehler": "Saving did not work.",
     "nur_am_auto": "This only works here on the car screen.",
-    "freigabe_minimax_hilfe": "Until now only the texts of “Ask Panoptes” went to MiniMax. With this permission your voice goes there too when you speak. Without the tick nothing changes.",
-    "frag_panoptes_schluessel": "Use the key from “Ask Panoptes”",
-    "frag_panoptes_schluessel_hilfe": "Your MiniMax key from “Ask Panoptes” is reused. It stays encrypted in the car. A separate key below is only a fallback.",
+    "freigabe_minimax_hilfe": "Until now only the texts of “Assistant” went to MiniMax. With this permission your voice goes there too when you speak. Without the tick nothing changes.",
+    "frag_panoptes_schluessel": "Use the key from “Assistant”",
+    "frag_panoptes_schluessel_hilfe": "Your MiniMax key from “Assistant” is reused. It stays encrypted in the car. A separate key below is only a fallback.",
     "modelle_laden": "Load models",
     "stimmen": "Voices",
     "endet": "ends {datum}",
     "liste_stand": "List from the documentation, as of {datum}",
-    "verstehen": "Understanding (Ask Panoptes)",
-    "verstehen_aus": "“Ask Panoptes” is not set up.",
+    "verstehen": "Understanding (Assistant)",
+    "verstehen_aus": "“Assistant” is not set up.",
     "modell_aktuell": "Current: {modell}",
     "fehler_netz": "List not loaded (internet?). Your current choice stays.",
     "fehler_schluessel": "The provider rejects the key. Your current choice stays.",
@@ -8839,7 +8847,7 @@
     "reiter": "Speak",
     "diktat_hinweis": "Tap the microphone and speak. The answer appears as text.",
     "titel": "Speak freely",
-    "nur_am_auto": "You set this up on the screen in the car: Ask Panoptes → Speak.",
+    "nur_am_auto": "You set this up on the screen in the car: Assistant → Speak.",
     "lead": "Tap “Speak” and just ask. An AI answers. If you like, the answer is read aloud.",
     "befehle": "Allow speaking",
     "befehle_hilfe": "The microphone only listens when you tap “Speak”.",
@@ -8900,7 +8908,7 @@
     "f_allgemein": "That did not work.",
     "b_titel": "Control the car with the AI",
     "b_hilfe": "Write what should happen. The AI suggests it, and only your “Yes” carries it out.",
-    "b_aus": "Turn it on in the car under Ask Panoptes → Speak.",
+    "b_aus": "Turn it on in the car under Assistant → Speak.",
     "b_platz": "For example: Turn on the climate control",
     "b_los": "Ask",
     "b_nein": "Cancelled. Nothing was changed.",

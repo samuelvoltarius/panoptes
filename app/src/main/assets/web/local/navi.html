@@ -9,10 +9,10 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .navi-page .main-content { padding: 0; }
         .navi { position: relative; margin: 0 28px 28px; height: calc(100vh - 190px); min-height: 460px;
@@ -22,9 +22,7 @@
                    background: rgba(7, 26, 43, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
                    border: 1px solid var(--sm-line); border-radius: 18px; padding: 16px; box-sizing: border-box; z-index: 5;
                    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
-                   /* Das Feld ist immer dunkel (liegt auf der dunklen Karte): Textfarben fest dunkel-Design,
-                      sonst sind sie im hellen Design kaum lesbar. */
-                   --on-surface: #e6f1f4; --on-surface-variant: #a9c7ce; --outline: #6f8f99; color: var(--on-surface); }
+                   color: var(--on-surface); }
         /* Chromium 74 (WebView am Auto) ohne backdrop-filter: dichter statt Glas */
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .n-panel { background: rgba(7, 26, 43, .97); } }
         .n-search { display: flex; align-items: center; background: rgba(255, 255, 255, .07); border: 1px solid var(--sm-line);
@@ -60,7 +58,7 @@
         .nbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
                 padding: 11px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; }
         .nbtn svg { width: 16px; height: 16px; margin-right: 8px; }
-        .nbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .nbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .nbtn:disabled { opacity: .5; cursor: default; }
         /* 0.1.38.14 (P4, Navi leichter): am Auto-Display große Knöpfe; Hinweis „Karte aus“; Zwischenstopps hinter „Mehr“ */
         .n-gross .nbtn { min-height: 56px; font-size: 16px; padding: 14px 18px; }
@@ -70,7 +68,7 @@
         .n-mehr { background: transparent; border: 0; color: var(--sm-aqua); font: 600 14px var(--family-body, sans-serif); padding: 8px 0; cursor: pointer; }
         .n-stops { list-style: none; margin: 10px 0 0; padding: 0; }
         .n-stops li { display: flex; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--sm-line); font-size: 14px; color: var(--on-surface); }
-        .n-stops .no { width: 24px; height: 24px; border-radius: 50%; background: var(--sm-lime); color: #1d2a00; flex: none;
+        .n-stops .no { width: 24px; height: 24px; border-radius: 50%; background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); flex: none;
                        display: flex; align-items: center; justify-content: center; font: 700 14px var(--family-display); margin-right: 10px; }
         .n-stops small { display: block; color: var(--outline); font-size: 14px; margin-top: 2px; }
         .n-stops small.n-occ.ok { color: var(--sm-lime); }
@@ -85,7 +83,7 @@
         .n-via li.fest { color: var(--on-surface-variant); }
         .n-via .zeile { display: flex; align-items: center; }
         .n-via .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .n-via .no, .n-etappen .no.z { width: 26px; height: 24px; border-radius: 12px; background: var(--sm-aqua); color: #04101b; flex: none;
+        .n-via .no, .n-etappen .no.z { width: 26px; height: 24px; border-radius: 12px; background: var(--sm-aqua); color: var(--sm-auf-aqua, #04101b); flex: none;
                        display: flex; align-items: center; justify-content: center; font: 700 14px var(--family-display); margin-right: 10px; }
         .n-via li.fest .no { background: rgba(255, 255, 255, .12); color: var(--on-surface); }
         .n-via .ctl { display: flex; flex-wrap: wrap; align-items: center; margin: 6px 0 0 36px; }
@@ -93,19 +91,19 @@
         .n-via .zeile .mini { margin-left: 6px; }
         .n-via .mini { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .06); color: var(--on-surface); border-radius: 10px;
                        min-width: 40px; height: 40px; padding: 0 10px; font: 700 14px var(--family-body, sans-serif); cursor: pointer; }
-        .n-via .mini.on { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .n-via .mini.on { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .n-via .mini:disabled { opacity: .35; cursor: default; }
         .n-via-hint { margin-top: 6px; font-size: 14px; color: var(--sm-aqua); }
         .n-via-hilfe { margin-top: 6px; font-size: 14px; color: var(--outline); line-height: 1.4; }
         .n-et-kopf { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--on-surface-variant); }
         .n-etappen .no.ziel { background: #FF8A6B; }
         .n-etappen small.warn { color: var(--status-warning); }
-        .pn-marker-via { border-color: var(--sm-aqua); color: #04101b; background: var(--sm-aqua); border-radius: 50%; }
+        .pn-marker-via { border-color: var(--sm-aqua); color: var(--sm-auf-aqua, #04101b); background: var(--sm-aqua); border-radius: 50%; }
         .n-nah { margin-top: 10px; }
         .n-tabs { display: flex; gap: 6px; }
         .n-tabs button { border: 1px solid var(--sm-line); background: rgba(255,255,255,.06); color: var(--on-surface); border-radius: 999px;
                          padding: 5px 12px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; }
-        .n-tabs button.on { background: var(--sm-aqua); color: #04101b; border-color: var(--sm-aqua); }
+        .n-tabs button.on { background: var(--sm-aqua); color: var(--sm-auf-aqua, #04101b); border-color: var(--sm-aqua); }
         .n-nah li { cursor: pointer; }
         .n-nah .basis { color: var(--outline); font-size: 14px; margin-top: 6px; }
         details.n-turns { margin-top: 10px; font-size: 14px; color: var(--on-surface-variant); }
@@ -119,14 +117,14 @@
                   border-radius: 50%; animation: n-spin .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
         @keyframes n-spin { to { transform: rotate(360deg); } }
         .pn-marker-dest { border-color: #FF8A6B; color: #FF8A6B; border-radius: 50%; }
-        .pn-marker-stop { border-color: var(--sm-lime); color: #1d2a00; background: var(--sm-lime); border-radius: 50%; }
+        .pn-marker-stop { border-color: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); background: var(--sm-lime); border-radius: 50%; }
         .pn-marker-free { border-color: var(--sm-lime); color: var(--sm-lime); }
         .pn-marker-busy { border-color: var(--status-warning); color: var(--status-warning); }
         .n-uw { background: rgba(4, 16, 27, .55); border: 1px solid var(--sm-line); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
         .n-uw .hd { display: flex; align-items: center; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--outline); }
         .n-uw .hd .grow { flex: 1; }
         .n-uw .chip { border-radius: 999px; padding: 3px 10px; font: 700 14px var(--family-body, sans-serif); letter-spacing: 0; text-transform: none; }
-        .n-uw .chip.passt { background: var(--sm-lime); color: #1d2a00; }
+        .n-uw .chip.passt { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); }
         .n-uw .chip.knapp { background: var(--status-warning); color: #2a1a00; }
         .n-uw .chip.reicht_nicht { background: var(--status-danger); color: #fff; }
         .n-uw .big { font-family: var(--family-display); font-size: 20px; font-weight: 700; color: var(--on-surface); margin-top: 8px; }
@@ -148,6 +146,17 @@
         .n-fg-weg a { color: var(--sm-aqua); cursor: pointer; }
         /* Rundgang U-1: Der Kartenquelle-Hinweis liegt in der Karte; das Suchfeld links darf ihn nicht verdecken. */
         #nMap .pn-kq-box { padding-left: 388px; }
+        /* 0.1.43.62 Hell: Karte und Feld sind beide hell */
+        :root[data-theme="light"] #nMap { background: #EAF1F3; }
+        :root[data-theme="light"] .n-panel { background: rgba(249, 252, 253, .97); box-shadow: 0 10px 26px rgba(10, 34, 56, .18); }
+        :root[data-theme="light"] .n-tile, :root[data-theme="light"] .n-uw, :root[data-theme="light"] .n-fg { background: #EAF3F6; }
+        :root[data-theme="light"] .n-search, :root[data-theme="light"] .n-fav button, :root[data-theme="light"] .n-row select, :root[data-theme="light"] .n-tabs button, :root[data-theme="light"] .n-via .mini, :root[data-theme="light"] .nbtn { background: #FFFFFF; border-color: rgba(10, 34, 56, .18); }
+        :root[data-theme="light"] .nbtn.lime, :root[data-theme="light"] .n-via .mini.on { background: var(--sm-lime); }
+        :root[data-theme="light"] .n-tabs button.on { background: var(--sm-aqua); }
+        :root[data-theme="light"] .n-uw .bar, :root[data-theme="light"] .n-via li.fest .no { background: rgba(10, 34, 56, .12); }
+        :root[data-theme="light"] .n-stops small.n-occ.warn { color: var(--status-warning); }
+        :root[data-theme="light"] .n-uw .chip.knapp { color: #FFFFFF; }
+        :root[data-theme="light"] .pn-marker-dest { border-color: var(--status-danger); color: var(--status-danger); }
         @media (max-width: 720px) {
             #nMap .pn-kq-box { padding-left: 12px; padding-bottom: calc(55% + 16px); }
             .navi { margin: 0 0 0; border-radius: 0; border-left: 0; border-right: 0; height: calc(100vh - 230px); min-height: 520px; }
@@ -199,15 +208,15 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script src="../shared/belegung.js?v=2"></script>
 <script src="../shared/econtrol.js?v=1"></script>
 <script src="../shared/navi-etappen.js?v=1"></script>
 <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="../shared/ankunft-teilen.js?v=2"></script>
 <script src="../shared/luftbild.js?v=1"></script>
-<script src="../shared/panoptes-map.js?v=15"></script>
-<script src="../shared/einstellungen.js?v=pn10"></script>
+<script src="../shared/panoptes-map.js?v=16"></script>
+<script src="../shared/einstellungen.js?v=pn11"></script>
 <script>
 (function () {
     'use strict';

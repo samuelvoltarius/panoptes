@@ -773,3 +773,13 @@
         height: 56px;
     }
 }
+
+/* Handy: Sprechen/Text und Not-Aus untereinander, die Seite scrollt */
+@media (max-width: 700px) {
+    html .communicate-page, .communicate-page .app-layout { height: auto; min-height: 100vh; overflow: visible; }
+    .communicate-page .main-content { height: auto; min-height: 0; overflow: visible; }
+    .communicate-page .communicate-body { -webkit-flex-direction: column; flex-direction: column; overflow: visible; }
+    .communicate-page .communicate-grid { height: auto; -webkit-flex: none; flex: none; }
+    .communicate-page .communicate-tool { height: auto; }
+    .communicate-page .communicate-body > .card { -webkit-flex: none; flex: none; width: 100%; box-sizing: border-box; }
+}

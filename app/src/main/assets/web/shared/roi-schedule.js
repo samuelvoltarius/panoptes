@@ -337,7 +337,7 @@ var ScheduleEditor = (function() {
         var cb = document.getElementById('scheduleEnabled'), en = cb ? cb.checked : false;
         if (!en) { el.textContent = BYD.i18n.t('roi.schedule_off'); el.style.color = 'var(--text-muted)'; return; }
         if (rules.length === 0) { el.textContent = BYD.i18n.t('roi.add_time_window'); el.style.color = 'var(--text-muted)'; return; }
-        if (hasErr()) { el.textContent = BYD.i18n.t('roi.fix_errors'); el.style.color = '#f59e0b'; return; }
+        if (hasErr()) { el.textContent = BYD.i18n.t('roi.fix_errors'); el.style.color = 'var(--status-warning, #f59e0b)'; return; }
         var parts = [];
         for (var i = 0; i < rules.length; i++) {
             var r = rules[i], ds = [];
@@ -346,7 +346,7 @@ var ScheduleEditor = (function() {
             if (r.startHour>r.endHour||(r.startHour===r.endHour&&r.startMin>r.endMin)) ts += ' ' + BYD.i18n.t('roi.next_day_paren');
             parts.push(ds.join(',')+' '+ts);
         }
-        el.textContent = parts.join(' | '); el.style.color = '#22c55e';
+        el.textContent = parts.join(' | '); el.style.color = 'var(--text-gruen, #22c55e)';
     }
     function save() {
         var cb = document.getElementById('scheduleEnabled'), en = cb ? cb.checked : false;

@@ -47,6 +47,7 @@ public final class BesitzerSignatur {
             case BesitzerApiHandler.ABGEBEN:
             case BesitzerApiHandler.SELBST:
             case BesitzerApiHandler.GERAET_RECHTE:
+            case BesitzerApiHandler.EINSTELLUNG:
                 return true;
             case BesitzerApiHandler.ENTSCHEIDEN:
                 return req.optBoolean("erlauben", false);
@@ -94,12 +95,21 @@ public final class BesitzerSignatur {
             case BesitzerApiHandler.SELBST:
                 kurz = "rechte";
                 teile.add(feld("rechte", liste(req.optJSONArray("rechte"))));
+                // „voll“ nur, wenn gesetzt: ältere Apps signieren ohne
+                if (req.optBoolean("voll", false)) teile.add(feld("voll", "1"));
                 break;
             case BesitzerApiHandler.GERAET_RECHTE:
                 // 0.1.43.28: Ziel und volle Rechte-Liste im Zweck (die Brücke kann beides nicht tauschen)
                 kurz = "geraeterechte";
                 teile.add(feld("id", req.optString("id", "")));
                 teile.add(feld("rechte", liste(req.optJSONArray("rechte"))));
+                break;
+            case BesitzerApiHandler.EINSTELLUNG:
+                // 0.1.43.62: der Wert steckt als SHA-256 des mitgeschickten JSON-Texts drin, nie im Klartext
+                kurz = "einstellung";
+                teile.add(feld("bestaetigtFeld", req.optBoolean("bestaetigtFeld", false) ? "1" : "0"));
+                teile.add(feld("key", req.optString("key", "")));
+                teile.add(feld("wert", sha256(req.optString("wertJson", ""))));
                 break;
             case BesitzerApiHandler.WAECHTER:
                 kurz = "waechter";
@@ -119,6 +129,18 @@ public final class BesitzerSignatur {
     private static String feld(String name, String wert) {
         if (wert == null || !sauber(wert)) return null;
         return name + "=" + wert;
+    }
+
+    static String sha256(String s) {
+        try {
+            StringBuilder b = new StringBuilder();
+            for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(s.getBytes("UTF-8"))) {
+                b.append(Character.forDigit((x >> 4) & 15, 16)).append(Character.forDigit(x & 15, 16));
+            }
+            return b.toString();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private static boolean sauber(String w) {

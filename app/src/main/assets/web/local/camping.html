@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* Camping (0.1.16, CAMPING_PLAN.md). Chromium 74: kein flex-gap, kein Optional-Chaining, kein Nullish-Operator */
         .cp-kopf { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -74,7 +74,7 @@
                             <button class="btn btn-primary cp-schalter" id="cpSchalter" type="button" data-i18n="camping.switch_on">Einschalten</button>
                         </div>
                         <label class="cp-sub" style="display:block;margin:10px 0;"><span data-i18n="camping.weg_titel">Wie soll Panoptes heizen?</span>
-                            <select id="cpWeg" style="display:block;width:100%;min-height:48px;margin-top:4px;font-size:16px;">
+                            <select id="cpWeg" style="display:block;width:100%;min-height:48px;margin-top:4px;padding:0 10px;font-size:16px;border-radius:10px;color:var(--text-primary);background:var(--bg-elevated);border:1px solid var(--border-default);">
                                 <option value="probelauf" data-i18n="camping.weg_probelauf">Probelauf: nichts schalten, nur zeigen</option>
                                 <option value="auto_an" data-i18n="camping.weg_auto_an">Heizen, wenn das Auto an ist</option>
                                 <option value="auto_an_und_cloud" data-i18n="camping.weg_cloud">Heizen, auch wenn das Auto aus ist (BYD-Cloud)</option>
@@ -120,9 +120,9 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
-    <script src="../shared/einstellungen.js?v=pn10"></script>
+    <script src="../shared/einstellungen.js?v=pn11"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
@@ -296,6 +296,7 @@
                     document.addEventListener(e, function () { self.letzteBeruehrung = Date.now(); }, true);
                 });
                 if (window.PanoptesEinstellungen) PanoptesEinstellungen.laden().then(function (store) {
+                    if (!store) return;
                     store.zeichne(document.getElementById('cpFelder'), { gruppe: 'camping' });
                     var nachtLesen = function () {
                         try {

@@ -2585,7 +2585,7 @@ BYD.performance = {
         const statusEl = document.getElementById('thermalStatus');
         if (statusEl) {
             statusEl.textContent = status;
-            statusEl.style.color = status === 'CRITICAL' ? '#ef4444' : status === 'WARNING' ? '#fbbf24' : status === 'NORMAL' ? '#22c55e' : 'var(--text-muted)';
+            statusEl.style.color = status === 'CRITICAL' ? 'var(--status-danger, #ef4444)' : status === 'WARNING' ? 'var(--status-warning, #fbbf24)' : status === 'NORMAL' ? 'var(--text-gruen, #22c55e)' : 'var(--text-muted)';
         }
     },
 

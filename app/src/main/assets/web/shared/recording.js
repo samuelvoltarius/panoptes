@@ -973,10 +973,10 @@ BYD.recording = {
                     monEl.style.color = '';
                 } else if (this.cdrInfo.monitoringActive) {
                     monEl.textContent = BYD.i18n.t('common.running');
-                    monEl.style.color = '#22c55e';
+                    monEl.style.color = 'var(--text-gruen, #22c55e)';
                 } else {
                     monEl.textContent = BYD.i18n.t('common.idle');
-                    monEl.style.color = '#94a3b8';
+                    monEl.style.color = 'var(--on-surface-variant, #94a3b8)';
                 }
             }
 

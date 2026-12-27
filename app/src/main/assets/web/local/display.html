@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
     <title data-i18n="shell.page_display">Display</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* 0.1.38 „Apps & Display → Display“: alles, was das Display im Auto betrifft, auf einer Seite (REGEL 50+). */
         .dp-sprung { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
@@ -35,7 +35,7 @@
         .dp-themen { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
         .dp-thema { display:flex; flex-direction:column; align-items:center; gap:8px; padding:10px; min-height:120px; border-radius:14px;
             border:3px solid var(--border-default); background:var(--bg-elevated); color:var(--text-primary); font-size:16px; font-weight:700; cursor:pointer; }
-        .dp-thema[aria-pressed="true"] { border-color:#B5F23D; }
+        .dp-thema[aria-pressed="true"] { border-color:var(--sm-lime); }
         .dp-vorschau { display:flex; flex-direction:column; gap:5px; width:100%; height:64px; padding:8px; border-radius:10px; box-sizing:border-box; }
         .dp-vorschau i { display:block; height:10px; border-radius:5px; }
         .dp-v-dunkel { background:#0A2238; } .dp-v-dunkel i { background:#1E4A6A; }
@@ -273,7 +273,7 @@
 </div>
 <div id="toastContainer" class="toast-container"></div>
 <script src="../shared/auth.js"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script src="../shared/tacho-sicht.js?v=2"></script>
 <script src="../shared/kartenquelle.js?v=7"></script>
 <script src="../shared/tacho-designs.js?v=19"></script>
@@ -292,7 +292,7 @@
 <script src="../shared/tacho-ansichten.js?v=2"></script>
 <script src="../shared/display-werkzeuge.js?v=3"></script>
 <script src="../shared/launcher-karte.js?v=5"></script>
-<script src="../shared/einstellungen.js?v=pn10"></script>
+<script src="../shared/einstellungen.js?v=pn11"></script>
 <script src="../shared/home-layout.js?v=2"></script>
 <script src="../shared/reinigung.js?v=1"></script>
 <script>

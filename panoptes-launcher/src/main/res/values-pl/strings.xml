@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Uzbrojony</string>
     <string name="waehle_dock">Wybierz aplikację do doku</string>
     <string name="waehle_schnell">Wybierz aplikację do paska</string>
+    <string name="leiste_app">Dodaj apkę</string>
     <string name="widget_akku">Bateria</string>
     <string name="widget_fahrzeug">Pojazd</string>
     <string name="widget_musik">Muzyka</string>

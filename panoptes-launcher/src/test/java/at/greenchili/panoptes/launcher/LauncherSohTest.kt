@@ -40,7 +40,7 @@ class LauncherSohTest {
     @Test fun kachelInfoUndStartseiteNutzenDieselbenTexte() {
         val main = MainQuelle.roh()
         assertTrue("Kachel", main.contains("gesund.text = gesundheitWerte(s) ?: \"\""))
-        assertTrue("Startseite neben der Akku-Zahl", main.contains("gesundStart.text = gesundheitWerte(s) ?: \"\""))
+        assertTrue("Startseite neben der Akku-Zahl", main.contains("gesundStart.text = gesundheitWerte(s)?.let { getString(R.string.akku_gesundheit_titel)"))
         assertTrue("Akku-Info mit Erklärung", main.contains("*gesundheitZeilen(s).toTypedArray())"))
         assertTrue(main.contains("getString(R.string.akku_gesundheit_erklaerung)"))
         assertTrue("fehlt = nicht verfügbar", main.contains("?: getString(R.string.nicht_verfuegbar)"))

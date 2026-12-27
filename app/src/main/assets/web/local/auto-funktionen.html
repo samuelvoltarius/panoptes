@@ -10,9 +10,9 @@
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <title data-i18n="rueckmeldung.af_titel">Was geht bei meinem Auto</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <link rel="manifest" href="/manifest.json">
     <style>
         .af-body { max-width: 720px; margin: 0 auto; }
@@ -23,7 +23,7 @@
         .af-zeile:last-of-type { border-bottom: 0; }
         .af-zeile span:first-child { color: var(--text-secondary); }
         .af-knopf { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; font-size: 18px; font-weight: 700;
-                    text-decoration: none; color: #06202f; background: var(--brand-primary); margin-top: 12px; }
+                    text-decoration: none; color: var(--on-primary, #06202f); background: var(--brand-primary); margin-top: 12px; }
     </style>
 </head>
 <body>
@@ -70,7 +70,7 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

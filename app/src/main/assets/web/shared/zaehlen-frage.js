@@ -29,7 +29,7 @@
         b.type = 'button';
         b.textContent = text;
         b.style.cssText = 'flex:1 1 220px;min-height:64px;border:0;border-radius:12px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;'
-            + (haupt ? 'color:#06202f;background:var(--brand-primary);' : 'color:var(--text-primary);background:var(--bg-hover);');
+            + (haupt ? 'color:var(--on-primary,#06202f);background:var(--brand-primary);' : 'color:var(--text-primary);background:var(--bg-hover);');
         return b;
     }
 

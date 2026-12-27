@@ -1558,10 +1558,10 @@ const TRIPS = {
                     monEl.style.color = '';
                 } else if (data.monitoringActive) {
                     monEl.textContent = BYD.i18n.t('common.running');
-                    monEl.style.color = '#22c55e';
+                    monEl.style.color = 'var(--text-gruen, #22c55e)';
                 } else {
                     monEl.textContent = BYD.i18n.t('common.idle');
-                    monEl.style.color = '#94a3b8';
+                    monEl.style.color = 'var(--on-surface-variant, #94a3b8)';
                 }
             }
 
@@ -2411,7 +2411,7 @@ const TRIPS = {
                 socCapsule +
                 odoCapsule +
                 fuelStr +
-                (elevStr ? '<span class="trip-capsule" style="color:#0EA5E9;">' + elevStr + '</span>' : '') +
+                (elevStr ? '<span class="trip-capsule" style="color:var(--status-info);">' + elevStr + '</span>' : '') +
                 (!recovered && costStr ? '<span class="trip-capsule trip-capsule-cost" style="color:var(--warning);"' + (costTitle ? ' title="' + this.esc(costTitle) + '"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> ' + costStr +
                     (breakdownStr ? '<span class="trip-cost-split">' + breakdownStr + '</span>' : '') + '</span>' : '') +
                 (trip.dateiFehlt ? '<span class="trip-capsule" style="color:var(--text-muted);" title="' + this.esc(this._dateiFehltText(trip, false)) + '">⚠ ' + this.esc(this._dateiFehltText(trip, true)) + '</span>' : '') +
@@ -2937,8 +2937,8 @@ const TRIPS = {
                         const tempLabels = { cold: BYD.i18n.t('trip.temp_label.cold'), mild: BYD.i18n.t('trip.temp_label.mild'), hot: BYD.i18n.t('trip.temp_label.hot') };
                         const styleLabels = { low: BYD.i18n.t('trip.style_label.low'), mid: BYD.i18n.t('trip.style_label.mid'), high: BYD.i18n.t('trip.style_label.high') };
                         const speedColors = { city: 'rgba(99,102,241,0.15);color:#6366F1', suburban: 'rgba(95,214,230,0.15);color:var(--brand-primary)', highway: 'rgba(245,158,11,0.15);color:var(--warning)' };
-                        const tempColors = { cold: 'rgba(14,165,233,0.15);color:#0EA5E9', mild: 'rgba(34,197,94,0.15);color:#22C55E', hot: 'rgba(239,68,68,0.15);color:var(--danger)' };
-                        const styleColors = { low: 'rgba(34,197,94,0.15);color:#22C55E', mid: 'rgba(245,158,11,0.15);color:var(--warning)', high: 'rgba(239,68,68,0.15);color:var(--danger)' };
+                        const tempColors = { cold: 'rgba(14,165,233,0.15);color:var(--status-info)', mild: 'rgba(34,197,94,0.15);color:var(--status-success)', hot: 'rgba(239,68,68,0.15);color:var(--danger)' };
+                        const styleColors = { low: 'rgba(34,197,94,0.15);color:var(--status-success)', mid: 'rgba(245,158,11,0.15);color:var(--warning)', high: 'rgba(239,68,68,0.15);color:var(--danger)' };
                         const neutralPill = 'rgba(148,163,184,0.18);color:var(--text-muted)';
 
                         // Pull the speed/temp/style tokens out of the cleaned key. The
@@ -3451,7 +3451,7 @@ const TRIPS = {
             const gradEl = document.getElementById('detailGradientPill');
             if (gradEl && gradProfile) {
                 const gradLabels = { FLAT: BYD.i18n.t('trip.grad_profile.flat'), HILLY: BYD.i18n.t('trip.grad_profile.hilly'), MOUNTAIN_CLIMB: BYD.i18n.t('trip.grad_profile.climb'), MOUNTAIN_DESCENT: BYD.i18n.t('trip.grad_profile.descent') };
-                const gradColors = { FLAT: 'rgba(34,197,94,0.15);color:#22C55E', HILLY: 'rgba(245,158,11,0.15);color:#F59E0B', MOUNTAIN_CLIMB: 'rgba(239,68,68,0.15);color:#EF4444', MOUNTAIN_DESCENT: 'rgba(14,165,233,0.15);color:#0EA5E9' };
+                const gradColors = { FLAT: 'rgba(34,197,94,0.15);color:var(--status-success)', HILLY: 'rgba(245,158,11,0.15);color:var(--status-warning)', MOUNTAIN_CLIMB: 'rgba(239,68,68,0.15);color:var(--status-danger)', MOUNTAIN_DESCENT: 'rgba(14,165,233,0.15);color:var(--status-info)' };
                 gradEl.innerHTML = gradLabels[gradProfile] || gradProfile;
                 gradEl.style.cssText = 'display:inline-flex;padding:3px 10px;border-radius:20px;font-size:14px;font-weight:600;background:' + (gradColors[gradProfile] || gradColors.FLAT);
             } else if (gradEl) {
@@ -3822,7 +3822,7 @@ const TRIPS = {
             if (avgEnergy > 0 && tripEnergy > 0) {
                 if (isBetter) {
                     html += '<div style="padding:12px 14px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;margin-bottom:12px;">';
-                    html += '<div style="font-size:14px;font-weight:600;color:#22C55E;">🎉 Used ' + energyPct + '% less energy than usual</div>';
+                    html += '<div style="font-size:14px;font-weight:600;color: var(--text-gruen, #22C55E);">🎉 Used ' + energyPct + '% less energy than usual</div>';
                     html += '<div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">#' + rank + ' of ' + totalOnRoute + ' trips on this route</div>';
                     html += '</div>';
                 } else {
@@ -4360,7 +4360,7 @@ const TRIPS = {
         const starEl = document.getElementById('scoreStar');
         const labelEl = document.getElementById('scoreHeroLabel');
         if (numberEl) numberEl.textContent = score;
-        if (starEl) starEl.style.color = color;
+        if (starEl) starEl.style.color = score >= 80 ? 'var(--text-gruen)' : score >= 60 ? 'var(--sm-aqua)' : score >= 40 ? 'var(--status-warning)' : 'var(--status-danger)';
 
         let label, cls, tierKey;
         if (score >= 80) { tierKey = 'excellent'; cls = 'excellent'; }

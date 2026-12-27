@@ -36,7 +36,7 @@ public class AutomationManualModeAssetTest {
         assertTrue(css.contains(".automation-mode-select"));
         assertTrue(english.contains("\"mode_manual\": \"Only on tap\""));
         assertTrue(api.contains("/api/automations/mode/"));
-        assertTrue(html.contains("automations.css?v=av57"));
+        assertTrue(html.contains("automations.css?v=av58"));
         // Rundgang 08.12.2026: Zähler für den Regel-Satz (regel-satz.js)
         assertTrue(html.contains("automations.js?v=av80"));
     }

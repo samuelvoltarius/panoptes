@@ -98,14 +98,14 @@
     "key_mapping_title": "Botones – Panoptes",
     "network_title": "Punto de acceso y wifi – Panoptes",
     "communicate_title": "Megafonía – Panoptes",
-    "assistant_title": "Pregunta a Panoptes",
+    "assistant_title": "Asistente",
     "parking_title": "Registro de aparcamiento – Panoptes"
   },
   "nav": {
     "dashboard": "Inicio",
-    "assistant": "Pregunta a Panoptes",
+    "assistant": "Asistente",
     "live_view": "Cámaras en directo",
-    "events": "Grabaciones del Vigilante",
+    "events": "Grabaciones",
     "surveillance": "Vigilante",
     "recordings": "Grabaciones",
     "performance": "Rendimiento",
@@ -2154,6 +2154,7 @@
     "dauer_hinweis": "Aviso: grabar continuamente es legalmente delicado en Alemania, Austria y Suiza. Recomendado: deja la grabación en «Desactivado» y activa «Guardar eventos automáticamente» en los ajustes del Vigilante. Así Panoptes solo guarda si hay un frenazo a fondo o un golpe."
   },
   "events": {
+    "filter_knopf": "Filtro",
     "aufnahme_fehlt": "Esta grabación ya no existe.",
     "select_date": "Elegir día",
     "all": "Todas",
@@ -2823,6 +2824,8 @@
     "status_aus": "Desactivado"
   },
   "abrp": {
+    "akku_temp": "batería",
+    "aussen": "exterior",
     "connected": "Conectado",
     "disconnected": "Desconectado",
     "never": "Nunca",
@@ -2904,6 +2907,8 @@
     "observed_value_failed": "No se ha podido cambiar el tamaño de la batería ({error})."
   },
   "vehicle_control": {
+    "aufsperren_hinweis": "Aquí no se puede abrir. Hazlo en la app Panoptes del móvil, en «Cerradura».",
+    "kacheln_zurueck": "Atrás",
     "tacho_groesse_vorschlag": "Sugerencia para tu coche:",
     "tacho_groesse_fehler": "No ha funcionado.",
     "tacho_groesse_nur_stand": "El tamaño solo se puede cambiar con el coche parado.",
@@ -3368,13 +3373,13 @@
     "all_windows": "Ventanillas",
     "sunroof": "Techo solar",
     "sunshade": "Cortinilla",
-    "tab_security": "Seguridad",
+    "tab_security": "Cerradura",
     "tab_trunk": "Maletero",
     "tab_climate": "Clima",
     "tab_seats": "Asientos",
     "tab_windows": "Ventanillas",
     "tab_lights": "Luces",
-    "tab_adas": "Asistentes",
+    "tab_adas": "Ayudas de conducción",
     "tab_sound": "Sonido",
     "avas_ding_dong": "Ding-dong",
     "avas_triple_beep": "Tres pitidos",
@@ -4446,7 +4451,7 @@
     "tab_limits": "Límites"
   },
   "genai": {
-    "page_title": "Pregunta a Panoptes",
+    "page_title": "Asistente",
     "tab_assistant": "Chat",
     "tab_provider": "Proveedor",
     "tab_privacy": "Tus datos",
@@ -5012,7 +5017,7 @@
     "kurz_automationen": "Reglas",
     "kurz_apps": "Apps",
     "kurz_einstellungen": "Ajustes",
-    "page_ask": "Pregunta a Panoptes",
+    "page_ask": "Asistente",
     "page_befehle": "Mandos",
     "page_durchsage": "Megafonía",
     "page_recording_quality": "Calidad de grabación",
@@ -5213,6 +5218,7 @@
     "fg_weg_frage": "¿Retirar el permiso? Después Panoptes no volverá a consultar al planificador de rutas hasta que lo permitas."
   },
   "guard": {
+    "today_one": "Hoy 1 grabación",
     "warn_title": "Avisos con el coche aparcado",
     "warn_lead": "Panoptes te avisa en el móvil o por Telegram.",
     "warn_wohin": "Configurar móvil o Telegram",
@@ -7790,6 +7796,8 @@
     "zeit_frage": "¿Cuándo ocurrió el fallo?"
   },
   "dateien": {
+    "nichts_gewaehlt": "Ningún archivo elegido",
+    "waehlen": "Elegir archivo",
     "titel": "Archivos",
     "hochladen_titel": "Meter un archivo en el coche",
     "lead": "Los archivos están en la carpeta propia de Panoptes en el coche. Máximo 200 MB por archivo. No se admiten apps (APK) y no se ejecuta nada.",
@@ -7837,7 +7845,7 @@
   },
   "display": {
     "befehle_titel": "Vista de Mandos",
-    "befehle_hilfe": "En la página Mandos: Automático se adapta al ancho de la pantalla. Coche muestra el coche; Mosaicos muestra mosaicos grandes.",
+    "befehle_hilfe": "En la página Mandos: Automático muestra mosaicos en la pantalla del coche y en el móvil; si no, el coche.",
     "befehle_automatisch": "Automático",
     "befehle_auto": "Mostrar coche",
     "befehle_kacheln": "Mosaicos",
@@ -8410,15 +8418,15 @@
     "fehler_schutz": "No se ha podido proteger la clave en este dispositivo. No se ha guardado.",
     "fehler": "No se ha podido guardar.",
     "nur_am_auto": "Esto solo se puede hacer aquí, en la pantalla del coche.",
-    "freigabe_minimax_hilfe": "Hasta ahora a MiniMax solo llegaban los textos de «Pregunta a Panoptes». Con este permiso también va allí tu voz cuando hablas. Sin marcar la casilla, todo sigue como hasta ahora.",
-    "frag_panoptes_schluessel": "Usar la clave de «Pregunta a Panoptes»",
-    "frag_panoptes_schluessel_hilfe": "Se usa también tu clave de MiniMax de «Pregunta a Panoptes». Sigue cifrada en el coche. Una clave propia abajo es solo la alternativa.",
+    "freigabe_minimax_hilfe": "Hasta ahora a MiniMax solo llegaban los textos de «Asistente». Con este permiso también va allí tu voz cuando hablas. Sin marcar la casilla, todo sigue como hasta ahora.",
+    "frag_panoptes_schluessel": "Usar la clave de «Asistente»",
+    "frag_panoptes_schluessel_hilfe": "Se usa también tu clave de MiniMax de «Asistente». Sigue cifrada en el coche. Una clave propia abajo es solo la alternativa.",
     "modelle_laden": "Cargar modelos",
     "stimmen": "Voces",
     "endet": "termina el {datum}",
     "liste_stand": "Lista de la documentación, a fecha de {datum}",
-    "verstehen": "Comprensión (Pregunta a Panoptes)",
-    "verstehen_aus": "«Pregunta a Panoptes» no está configurado.",
+    "verstehen": "Comprensión (Asistente)",
+    "verstehen_aus": "«Asistente» no está configurado.",
     "modell_aktuell": "Actual: {modell}",
     "fehler_netz": "No se ha cargado la lista (¿internet?). Se mantiene la elección anterior.",
     "fehler_schluessel": "El proveedor rechaza la clave. Se mantiene la elección anterior.",
@@ -8839,7 +8847,7 @@
     "reiter": "Hablar",
     "diktat_hinweis": "Toca el micrófono y habla. La respuesta aparece como texto.",
     "titel": "Hablar con libertad",
-    "nur_am_auto": "Esto se configura en la pantalla del coche: Pregunta a Panoptes → Hablar.",
+    "nur_am_auto": "Esto se configura en la pantalla del coche: Asistente → Hablar.",
     "lead": "Toca «Hablar» y pregunta. Responde una IA. Si quieres, la respuesta se lee en voz alta.",
     "befehle": "Permitir hablar",
     "befehle_hilfe": "El micrófono solo escucha cuando tocas «Hablar».",
@@ -8900,7 +8908,7 @@
     "f_allgemein": "No ha funcionado.",
     "b_titel": "Controlar el coche con la IA",
     "b_hilfe": "Escribe lo que debe pasar. La IA lo propone y solo tu «Sí» lo ejecuta.",
-    "b_aus": "Actívalo en el coche en Pregunta a Panoptes → Hablar.",
+    "b_aus": "Actívalo en el coche en Asistente → Hablar.",
     "b_platz": "Por ejemplo: Enciende la climatización",
     "b_los": "Preguntar",
     "b_nein": "Cancelado. No se ha cambiado nada.",

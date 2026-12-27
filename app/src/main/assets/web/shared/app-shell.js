@@ -485,7 +485,7 @@
         var ac = document.createElement('link');
         ac.id = 'pnAnzeigeCss';
         ac.rel = 'stylesheet';
-        ac.href = '../shared/anzeige.css?v=6';
+        ac.href = '../shared/anzeige.css?v=7';
         document.head.appendChild(ac);
     }
     var anzeigeJs = false;
@@ -497,7 +497,7 @@
         document.documentElement.setAttribute('data-anzeige', 'auto');
         anzeigeCss();
         var sa = document.createElement('script');
-        sa.src = '../shared/anzeige.js?v=6';
+        sa.src = '../shared/anzeige.js?v=7';
         document.head.appendChild(sa);
         // Display spät erkannt: Darstellung (Standard leicht) und Kern-Wert nachziehen
         dstAnwenden();
@@ -1049,7 +1049,7 @@
     var SECTIONS = [
         { id: 'start', label: 'Start', i18n: 'shell.sec_start', kurz: 'shell.kurz_start', icon: 'home', pages: [
             { href: 'index.html',           label: 'Übersicht',          i18n: 'shell.page_overview', stufe: 'a' },
-            { href: 'assistant.html',       label: 'Frag Panoptes',      i18n: 'shell.page_ask', stufe: 'b' }
+            { href: 'assistant.html',       label: 'Assistent',          i18n: 'shell.page_ask', stufe: 'b' }
         ] },
         { id: 'drive', label: 'Navi & Fahrten', i18n: 'shell.sec_fahrten', kurz: 'shell.kurz_fahrten', icon: 'route', pages: [
             // 0.1.38.10: Navigation zuerst – ein Tipp auf den Bereich öffnet sie (Wunsch Alfred am Auto-Display, 04.11.)
@@ -1097,7 +1097,7 @@
             // dieselbe Seite, ob jemand zusieht, mit „Beenden“ und der Dauer-Erlaubnis (ab Werk aus)
             { href: 'fernansicht.html',     label: 'Auto-Bildschirm am Handy', i18n: 'shell.page_fernansicht', stufe: 'b' },
             // 0.1.38: alles fürs Display im Auto auf einer Seite (Tacho, Hintergrund, Display-Sperre, Launcher)
-            { href: 'display.html',         label: 'Display',            i18n: 'shell.page_display', stufe: 'b' },
+            { href: 'display.html',         label: 'Display',            i18n: 'shell.page_display', stufe: 'a' },   // Hell/Dunkel nur hier
             // 0.1.38: Startbildschirm-App (Panoptes Launcher) einrichten, Recht „launcher“
             { href: 'launcher.html',        label: 'Launcher einrichten', i18n: 'shell.page_launcher', stufe: 'a' }
         ] },
@@ -1676,14 +1676,14 @@
     }
     function spaeteBausteine() {
         var laden = function () {
-            if (!sitzungMerker('pn.hinweise.ok')) baustein('../shared/hinweise.js?v=pn11', function () {
+            if (!sitzungMerker('pn.hinweise.ok')) baustein('../shared/hinweise.js?v=pn12', function () {
                 if (window.PanoptesHinweise) window.PanoptesHinweise.pruefen();
             });
-            if (!sitzungMerker('pn.neu.ok')) baustein('../shared/neuigkeiten.js?v=4', function () {
+            if (!sitzungMerker('pn.neu.ok')) baustein('../shared/neuigkeiten.js?v=5', function () {
                 if (window.PanoptesNeu) window.PanoptesNeu.pruefen();
             });
             // 0.1.31 Regel 2: einmalige Frage zu Modell und DiLink, nur im Stand
-            if (!sitzungMerker('pn.zaehlfrage.ok')) baustein('../shared/zaehlen-frage.js?v=1', function () {
+            if (!sitzungMerker('pn.zaehlfrage.ok')) baustein('../shared/zaehlen-frage.js?v=2', function () {
                 if (window.PanoptesZaehlFrage) window.PanoptesZaehlFrage.pruefen();
             });
         };

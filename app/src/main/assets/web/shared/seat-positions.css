@@ -570,5 +570,13 @@
     }
     [dir="rtl"] .sp-now-actions { margin-right: 0; }
     .sp-now-actions > .btn { width: 100%; }
+    .sp-now-main { -webkit-flex: 1 1 60%; flex: 1 1 60%; }
     .sp-axis-group { -webkit-flex-basis: 100%; flex-basis: 100%; margin-bottom: 2px; }
+}
+
+/* „Beim Einstellen“: eingerückt wie der Rest der Karte, Auswahlfeld in den Farben der App */
+.sp-teile { padding: 0 16px 8px; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.sp-teile select {
+    min-height: 48px; max-width: 100%; color: var(--on-surface, #e6f1f4); background: var(--surface-container, #12293a);
+    border: 1px solid var(--sm-line, rgba(160, 230, 240, .25));
 }

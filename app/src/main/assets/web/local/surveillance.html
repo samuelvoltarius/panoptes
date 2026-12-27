@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <!--
       Per-page bottom-tab manifest. Five tabs grouped by user task:
         General   — mode toggle + schedule + deterrent (when/how surveillance runs)
@@ -34,8 +34,8 @@
             { id: 'storage',   label: 'Storage',   i18n: 'surveillance.tab_storage',   svg: '<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' }
         ];
     </script>
-    <script src="../shared/app-tabs.js?v=3"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-tabs.js?v=4"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* Per-camera detection toggles — 2-column on tablets, single column on
            narrow phones so the toggle never runs out of room next to the label. */
@@ -59,7 +59,7 @@
     <script src="../shared/vendor/jmuxer-2.0.4.min.js"></script>
     <!-- 0.1.10: Ruhezonen-Karte mit MapLibre (panoptes-map.js), kein Leaflet mehr -->
     <script src="../shared/luftbild.js?v=1"></script>
-    <script src="../shared/panoptes-map.js?v=15"></script>
+    <script src="../shared/panoptes-map.js?v=16"></script>
     <script src="../shared/SotaPlayer.js?v=13"></script>
     <script src="../shared/Decoder.js"></script>
     <script src="../shared/YUVCanvas.js"></script>
@@ -311,8 +311,8 @@
                     </div>
                 </div>
 
-                <!-- Safe Locations -->
-                <div class="card" data-tab="detection">
+                <!-- Safe Locations (Sprungmarke #safe-zones: Link „Ruhezonen festlegen“ auf der Seite Wächter) -->
+                <div class="card" id="safe-zones" data-tab="detection">
                     <div class="card-header">
                         <div class="card-title">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1422,9 +1422,9 @@
 
         <!-- Fixed Footer Bar -->
         <div class="footer-bar" id="footerBar">
-            <button class="btn btn-primary" id="btnApply" disabled onclick="SurvSettings.applySettings()">
+            <button class="btn btn-primary" id="btnApply" disabled onclick="SurvSettings.applySettings()" aria-label="Änderungen übernehmen" data-i18n-attr="aria-label:common.apply_changes">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="common.apply_changes">Änderungen übernehmen</span>
+                <span data-i18n="common.apply_changes">Änderungen übernehmen</span><span class="apply-kurz" aria-hidden="true">OK</span>
             </button>
         </div>
     </div>
@@ -1434,14 +1434,14 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/pip.js?v=4"></script>
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/waechter-zustand.js?v=3"></script>
-    <script src="../shared/surveillance.js?v=survtoggle19"></script>
+    <script src="../shared/surveillance.js?v=survtoggle20"></script>
     <script src="../shared/safe-locations.js?v=ml5"></script>
-    <script src="../shared/roi-schedule.js?v=4"></script>
+    <script src="../shared/roi-schedule.js?v=5"></script>
     <script src="../shared/parking-settings.js?v=4"></script>
     <script>
         function toggleSidebar() {

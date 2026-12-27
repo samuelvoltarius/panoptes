@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Kuruldu</string>
     <string name="waehle_dock">Dock için uygulama seç</string>
     <string name="waehle_schnell">Çubuk için uygulama seç</string>
+    <string name="leiste_app">App ekle</string>
     <string name="widget_akku">Batarya</string>
     <string name="widget_fahrzeug">Araç</string>
     <string name="widget_musik">Müzik</string>

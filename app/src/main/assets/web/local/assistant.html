@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="app.assistant_title">Frag Panoptes</title>
+    <title data-i18n="app.assistant_title">Assistent</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <script>
         window.OT_TABS = [
             { id: 'assistant', label: 'Assistant', i18n: 'genai.tab_assistant', svg: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>' },
@@ -19,8 +19,8 @@
             if (button) button.click();
         };
     </script>
-    <script src="../shared/app-tabs.js?v=3"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-tabs.js?v=4"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .ai-state {
             display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
@@ -316,30 +316,6 @@
             .ai-composer { margin-top: 0; gap: 7px; }
             .ai-voice-note { margin: 7px 2px 0; line-height: 1.35; }
 
-            /* The web-only theme FAB uses the empty right side of the mobile
-               header instead of covering the composer/send control. */
-            .assistant-page #bydThemePicker {
-                top: calc(12px + env(safe-area-inset-top, 0px)) !important;
-                right: 16px !important; bottom: auto !important;
-                left: auto !important; transform: none !important;
-            }
-            /* English sits in the empty side of the mobile header (physical right).
-               Hebrew mirrors that slot to the physical left, same top and size. */
-            html[dir="rtl"] .assistant-page #bydThemePicker {
-                right: auto !important;
-                left: 16px !important;
-            }
-            .assistant-page #bydThemePicker .byd-theme-fab {
-                width: 40px; height: 40px;
-            }
-            .assistant-page #bydThemePicker .byd-theme-popup {
-                top: 48px !important; right: 0 !important;
-                bottom: auto !important; left: auto !important;
-            }
-            html[dir="rtl"] .assistant-page #bydThemePicker .byd-theme-popup {
-                right: auto !important;
-                left: 0 !important;
-            }
         }
         @media (max-width: 480px) {
             .ai-runtime-grid { grid-template-columns: 1fr; }
@@ -359,12 +335,12 @@
                 <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menü aufklappen" data-i18n-attr="aria-label:genai.aria_open_menu">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
                 </button>
-                <span style="font-weight:600;" data-i18n="nav.assistant">Frag Panoptes</span>
+                <span style="font-weight:600;" data-i18n="nav.assistant">Assistent</span>
                 <div style="width:40px;"></div>
             </div>
 
             <header class="page-header">
-                <h1 class="page-title" data-i18n="genai.page_title">Frag Panoptes</h1>
+                <h1 class="page-title" data-i18n="genai.page_title">Assistent</h1>
                 <div class="header-actions">
                     <span class="status-badge inactive" id="genAiBadge" data-i18n="genai.off">AUS</span>
                 </div>
@@ -738,10 +714,10 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
     <script src="../shared/genai.js?v=15"></script>
-    <script src="../shared/assistent-sprechen.js?v=1"></script>
+    <script src="../shared/assistent-sprechen.js?v=2"></script>
     <script>
         // Datenschutz (0.1.8): an der Schlüssel-Eingabe klar sagen, wohin die Anfragen gehen.
         (function () {

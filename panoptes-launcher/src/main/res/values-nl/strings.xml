@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Scherp</string>
     <string name="waehle_dock">App voor het dock kiezen</string>
     <string name="waehle_schnell">App voor de balk kiezen</string>
+    <string name="leiste_app">App erbij</string>
     <string name="widget_akku">Accu</string>
     <string name="widget_fahrzeug">Voertuig</string>
     <string name="widget_musik">Muziek</string>

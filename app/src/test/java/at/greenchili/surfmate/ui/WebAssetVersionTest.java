@@ -81,9 +81,9 @@ public class WebAssetVersionTest {
     public void festgehalteneZaehlerDerRunde01437() throws Exception {
         JSONObject stand = new JSONObject(new String(Files.readAllBytes(
                 new File(basis(), "src/test/resources/web-asset-staende.json").toPath()), StandardCharsets.UTF_8));
-        assertEquals("0.1.43.56: pn56 Hinweis nur im Stand; 0.1.43.55: pn55 lädt werkstatt.js; 0.1.43.52: pn54 verborgene Seite launcher-fahrt.html; 0.1.43.49: pn53 Testseite 3D entfernt; 0.1.43.47: pn52 Menünamen Wächter / Was gemeldet wird", "pn56", stand.getJSONObject("app-shell.js").getString("v"));
-        assertEquals("0.1.43.8 Paket H3: app-shell.css (aus styles.css per @import) steht in der Liste (0.1.43.53: Luftbild-Knopf, vorher pn13)", "pn14", stand.getJSONObject("app-shell.css").getString("v"));
-        assertEquals("0.1.43.49: theme.js 16 lädt stil-launcher.css v3 (vorher 15)", "16", stand.getJSONObject("theme.js").getString("v"));
+        assertEquals("0.1.43.62 Hell-Modus: pn58; UI-Rundgang: pn57 Reiter Assistent; 0.1.43.56: pn56 Hinweis nur im Stand; 0.1.43.55: pn55 lädt werkstatt.js; 0.1.43.52: pn54 verborgene Seite launcher-fahrt.html; 0.1.43.49: pn53 Testseite 3D entfernt; 0.1.43.47: pn52 Menünamen Wächter / Was gemeldet wird", "pn58", stand.getJSONObject("app-shell.js").getString("v"));
+        assertEquals("0.1.43.8 Paket H3: app-shell.css (aus styles.css per @import) steht in der Liste (0.1.43.53: Luftbild-Knopf, vorher pn13)", "pn16", stand.getJSONObject("app-shell.css").getString("v"));
+        assertEquals("0.1.43.62: theme.js 18 eigene Wahl bleibt; UI-Rundgang: theme.js 17 ohne schwebenden Knopf (vorher 16)", "18", stand.getJSONObject("theme.js").getString("v"));
         assertNotNull(stand.optJSONObject("stil-launcher.css"));
         String theme = new String(Files.readAllBytes(new File(basis(), "src/main/assets/web/shared/theme.js").toPath()), StandardCharsets.UTF_8);
         assertTrue("stil-launcher.css wird aus theme.js mit Zähler geladen", theme.contains("var STIL_CSS = 'stil-launcher.css?v=3';"));

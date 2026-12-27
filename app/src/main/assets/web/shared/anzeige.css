@@ -72,7 +72,7 @@ html[data-anzeige="auto"] .pn-zurueck { display: inline-flex; }
 .pn-band {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 10000;
     max-width: 92vw; width: 760px; box-sizing: border-box; padding: 14px 20px; border-radius: 16px;
-    font: 600 16px/1.4 var(--family-body, sans-serif); color: #1d2a00; background: var(--sm-lime, #c6f432);
+    font: 600 16px/1.4 var(--family-body, sans-serif); color: var(--sm-auf-lime, #1d2a00); background: var(--sm-lime, #c6f432);
     box-shadow: 0 8px 30px rgba(0,0,0,.35); display: none;
 }
 .pn-band.warn { background: var(--status-warning, #f5b942); color: #2a1d00; }
@@ -97,7 +97,7 @@ html[data-fahrt="1"] .pn-fahrt-sperre.aktiv { display: flex; }
 .pn-fahrt-sperre a {
     display: inline-flex; align-items: center; justify-content: center; min-height: 64px; min-width: 200px;
     margin: 6px; padding: 0 24px; border-radius: 16px; font: 700 18px var(--family-body, sans-serif);
-    background: var(--sm-lime, #c6f432); color: #1d2a00; text-decoration: none;
+    background: var(--sm-lime, #c6f432); color: var(--sm-auf-lime, #1d2a00); text-decoration: none;
 }
 .pn-fahrt-sperre a.zwei { background: var(--bg-elevated, rgba(255,255,255,.08)); color: var(--text-primary, #fff); }
 

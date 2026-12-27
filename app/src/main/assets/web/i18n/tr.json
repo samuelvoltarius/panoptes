@@ -98,14 +98,14 @@
     "key_mapping_title": "Tuşlar – Panoptes",
     "network_title": "Hotspot ve Wi-Fi – Panoptes",
     "communicate_title": "Anons – Panoptes",
-    "assistant_title": "Panoptes’e sor",
+    "assistant_title": "Asistan",
     "parking_title": "Park günlüğü – Panoptes"
   },
   "nav": {
     "dashboard": "Ana sayfa",
-    "assistant": "Panoptes’e sor",
+    "assistant": "Asistan",
     "live_view": "Canlı kameralar",
-    "events": "Bekçi kayıtları",
+    "events": "Kayıtlar",
     "surveillance": "Bekçi",
     "recordings": "Kayıtlar",
     "performance": "Performans",
@@ -2154,6 +2154,7 @@
     "dauer_hinweis": "Not: Sürekli çekim Almanya, Avusturya ve İsviçre’de hukuken risklidir. Önerilen: kaydı “Kapalı” bırak ve Bekçi ayarlarında “Olayları otomatik kaydet” seçeneğini aç. O zaman Panoptes yalnızca ani fren veya darbeden sonra klip kaydeder."
   },
   "events": {
+    "filter_knopf": "Filtre",
     "aufnahme_fehlt": "Bu kayıt artık yok.",
     "select_date": "Tarih seç",
     "all": "Tümü",
@@ -2823,6 +2824,8 @@
     "status_aus": "Kapalı"
   },
   "abrp": {
+    "akku_temp": "batarya",
+    "aussen": "dışarıda",
     "connected": "Bağlı",
     "disconnected": "Bağlantı kesik",
     "never": "Henüz hiç",
@@ -2904,6 +2907,8 @@
     "observed_value_failed": "Batarya kapasitesi değiştirilemedi ({error})."
   },
   "vehicle_control": {
+    "aufsperren_hinweis": "Buradan kilit açılmaz. Bunu telefondaki Panoptes uygulamasında “Kilit” bölümünden yaparsın.",
+    "kacheln_zurueck": "Geri",
     "tacho_groesse_vorschlag": "Aracın için öneri:",
     "tacho_groesse_fehler": "Olmadı.",
     "tacho_groesse_nur_stand": "Boyut yalnızca park halindeyken değiştirilebilir.",
@@ -3368,13 +3373,13 @@
     "all_windows": "Tüm camlar",
     "sunroof": "Sunroof",
     "sunshade": "Güneşlik",
-    "tab_security": "Güvenlik",
+    "tab_security": "Kilit",
     "tab_trunk": "Bagaj",
     "tab_climate": "Klima",
     "tab_seats": "Koltuklar",
     "tab_windows": "Camlar",
     "tab_lights": "Işıklar",
-    "tab_adas": "Asistanlar",
+    "tab_adas": "Sürüş desteği",
     "tab_sound": "Ses",
     "avas_ding_dong": "Ding-dong",
     "avas_triple_beep": "Üç bip",
@@ -4446,7 +4451,7 @@
     "tab_limits": "Sınırlar"
   },
   "genai": {
-    "page_title": "Panoptes’e sor",
+    "page_title": "Asistan",
     "tab_assistant": "Sohbet",
     "tab_provider": "Sağlayıcı",
     "tab_privacy": "Verilerin",
@@ -5012,7 +5017,7 @@
     "kurz_automationen": "Kurallar",
     "kurz_apps": "Uygulamalar",
     "kurz_einstellungen": "Ayarlar",
-    "page_ask": "Panoptes’e sor",
+    "page_ask": "Asistan",
     "page_befehle": "Kumanda",
     "page_durchsage": "Anons",
     "page_recording_quality": "Kayıt kalitesi",
@@ -5213,6 +5218,7 @@
     "fg_weg_frage": "İzin geri alınsın mı? Panoptes rota planlayıcıya yalnızca sen yeniden izin verince sorar."
   },
   "guard": {
+    "today_one": "Bugün 1 kayıt",
     "warn_title": "Park halindeki araç için uyarılar",
     "warn_lead": "Panoptes sana telefondan veya Telegram’dan haber verir.",
     "warn_wohin": "Telefonu veya Telegram’ı ayarla",
@@ -7790,6 +7796,8 @@
     "zeit_frage": "Hata ne zaman oldu?"
   },
   "dateien": {
+    "nichts_gewaehlt": "Dosya seçilmedi",
+    "waehlen": "Dosya seç",
     "titel": "Dosyalar",
     "hochladen_titel": "Araca dosya koy",
     "lead": "Dosyalar araçtaki Panoptes klasöründe durur. Dosya başına en çok 200 MB. Uygulamalar (APK) kabul edilmez, hiçbir şey çalıştırılmaz.",
@@ -7837,7 +7845,7 @@
   },
   "display": {
     "befehle_titel": "Kumanda görünümü",
-    "befehle_hilfe": "Kumanda sayfasında: Otomatik ekran genişliğine göre seçer. Araç aracı, Kutucuklar büyük kutucukları gösterir.",
+    "befehle_hilfe": "Kumanda sayfasında: Otomatik, araç ekranında ve telefonda kutucukları, diğer durumda aracı gösterir.",
     "befehle_automatisch": "Otomatik",
     "befehle_auto": "Aracı göster",
     "befehle_kacheln": "Kutucuklar",
@@ -8410,15 +8418,15 @@
     "fehler_schutz": "Anahtar bu cihazda korunamadı. Kaydedilmedi.",
     "fehler": "Kaydedilemedi.",
     "nur_am_auto": "Bu yalnızca araç ekranında yapılır.",
-    "freigabe_minimax_hilfe": "Şimdiye kadar yalnızca “Panoptes’e sor” metinleri MiniMax’a gidiyordu. Bu izinle konuştuğunda sesin de oraya gider. İşaretlemezsen her şey eskisi gibi kalır.",
-    "frag_panoptes_schluessel": "“Panoptes’e sor” anahtarını kullan",
-    "frag_panoptes_schluessel_hilfe": "“Panoptes’e sor” için girdiğin MiniMax anahtarı burada da kullanılır. Araçta şifreli kalır. Aşağıdaki ayrı anahtar yalnızca yedektir.",
+    "freigabe_minimax_hilfe": "Şimdiye kadar yalnızca “Asistan” metinleri MiniMax’a gidiyordu. Bu izinle konuştuğunda sesin de oraya gider. İşaretlemezsen her şey eskisi gibi kalır.",
+    "frag_panoptes_schluessel": "“Asistan” anahtarını kullan",
+    "frag_panoptes_schluessel_hilfe": "“Asistan” için girdiğin MiniMax anahtarı burada da kullanılır. Araçta şifreli kalır. Aşağıdaki ayrı anahtar yalnızca yedektir.",
     "modelle_laden": "Modelleri yükle",
     "stimmen": "Sesler",
     "endet": "bitiş: {datum}",
     "liste_stand": "Liste belgelerden, tarih: {datum}",
-    "verstehen": "Anlama (Panoptes’e sor)",
-    "verstehen_aus": "“Panoptes’e sor” kurulu değil.",
+    "verstehen": "Anlama (Asistan)",
+    "verstehen_aus": "“Asistan” kurulu değil.",
     "modell_aktuell": "Güncel: {modell}",
     "fehler_netz": "Liste yüklenemedi (internet?). Önceki seçim kalır.",
     "fehler_schluessel": "Sağlayıcı anahtarı reddediyor. Önceki seçim kalır.",
@@ -8839,7 +8847,7 @@
     "reiter": "Konuşma",
     "diktat_hinweis": "Mikrofona dokun ve konuş. Yanıt yazı olarak görünür.",
     "titel": "Serbestçe konuş",
-    "nur_am_auto": "Bunu araçtaki ekranda ayarlarsın: Panoptes’e sor → Konuşma.",
+    "nur_am_auto": "Bunu araçtaki ekranda ayarlarsın: Asistan → Konuşma.",
     "lead": "“Konuş”a dokun ve sor. Bir yapay zekâ yanıtlar. İstersen yanıt sesli okunur.",
     "befehle": "Konuşmaya izin ver",
     "befehle_hilfe": "Mikrofon yalnızca “Konuş”a dokunduğunda dinler.",
@@ -8900,7 +8908,7 @@
     "f_allgemein": "Bu işe yaramadı.",
     "b_titel": "Aracı yapay zekâ ile kumanda et",
     "b_hilfe": "Ne olması gerektiğini yaz. Yapay zekâ önerir, yalnızca senin “Evet”in uygular.",
-    "b_aus": "Araçta Panoptes’e sor → Konuşma bölümünden aç.",
+    "b_aus": "Araçta Asistan → Konuşma bölümünden aç.",
     "b_platz": "Örneğin: Klimayı aç",
     "b_los": "Sor",
     "b_nein": "İptal edildi. Hiçbir şey değişmedi.",

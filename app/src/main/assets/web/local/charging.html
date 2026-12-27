@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#3F7A00">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <!--
       Bottom-tab manifest for Charging. Tabs apply to the LIST VIEW only;
       the DETAIL VIEW (#chargingDetail) is a sequential drill-in and ignores
@@ -28,8 +28,8 @@
             { id: 'settings', label: 'Settings', i18n: 'charge.tab_settings', svg: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' }
         ];
     </script>
-    <script src="../shared/app-tabs.js?v=3"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-tabs.js?v=4"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* ===== OLD WEBVIEW COMPAT (Chrome <88, Android 7.x) ===== */
         /* Flexbox gap is Grid-only on old Chrome — fall back to margin via > * + *. */
@@ -530,7 +530,7 @@
         .ch-danger-btn {
             padding: 10px 16px; border-radius: var(--radius-md);
             border: 1px solid rgba(231,76,60,0.4); background: rgba(231,76,60,0.08);
-            color: #e74c3c; font-weight: 600; cursor: pointer;
+            color: var(--status-danger); font-weight: 600; cursor: pointer;
         }
 
         /* Full charging presentation from PR #225. */
@@ -833,13 +833,13 @@
         .calibration-badge {
             display: inline-flex; align-items: center; margin-top: 10px; padding: 4px 9px;
             border-radius: var(--radius-full); border: 1px solid rgba(95,214,230,.4);
-            background: rgba(95,214,230,.12); color: #5FD6E6; font-size: 14px; font-weight: 700;
+            background: rgba(95,214,230,.12); color: var(--sm-aqua); font-size: 14px; font-weight: 700;
         }
         .quality-warning {
             display: flex; align-items: center; margin: 10px 0 14px;
             padding: 10px 12px; border-radius: var(--radius-md);
             border: 1px solid rgba(245,158,11,.35); background: rgba(245,158,11,.10);
-            color: #F59E0B; font-size: 14px; line-height: 1.45;
+            color: var(--status-warning); font-size: 14px; line-height: 1.45;
         }
         .quality-warning-text { flex: 1; min-width: 0; }
         .quality-info-button {
@@ -847,7 +847,7 @@
             flex: 0 0 auto; width: 28px; height: 28px; margin-left: 10px;
             padding: 0; border-radius: var(--radius-full);
             border: 1px solid rgba(245,158,11,.45);
-            background: rgba(245,158,11,.10); color: #F59E0B; cursor: pointer;
+            background: rgba(245,158,11,.10); color: var(--status-warning); cursor: pointer;
         }
         .quality-info-button:hover {
             background: rgba(245,158,11,.20); outline: none;
@@ -1393,13 +1393,13 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div id="toastContainer" class="toast-container"></div>
 
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/econtrol.js?v=1"></script>
     <script src="../shared/ladesaeule.js?v=2"></script>
     <script src="../shared/charging.js?v=55"></script>
     <script src="../shared/plan-ist.js?v=1"></script>
 <script src="../shared/ladeverlust-hinweis.js?v=2"></script>
-    <script src="../shared/einstellungen.js?v=pn10"></script>
+    <script src="../shared/einstellungen.js?v=pn11"></script>
     <script src="../shared/laden-vorlieben.js?v=3"></script>
     <script src="../shared/laden-nachfrage.js?v=2"></script>
     <script src="../shared/nachbepreisung.js?v=2"></script>

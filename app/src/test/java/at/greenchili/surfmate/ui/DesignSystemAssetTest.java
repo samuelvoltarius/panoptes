@@ -101,7 +101,9 @@ public class DesignSystemAssetTest {
         assertTrue(tabs.contains("html[data-android-embed=\"1\"] .bottom-tabs"));
         assertTrue(tabs.contains("html[data-app-shell=\"1\"] .bottom-tabs"));
         assertFalse(tabs.contains("78px + var(--safe-bottom"));
-        assertTrue(themePicker.contains("'   width: 48px; height: 48px; border-radius: 50%;'"));
+        // kein schwebender Hell/Dunkel-Knopf mehr: Umschalten unter Apps & Display → Display
+        assertFalse(themePicker.contains("bydThemePicker"));
+        assertTrue(readRepositoryFile("app/src/main/assets/web/local/display.html").contains("BYD.theme.set("));
         assertTrue(styles.contains(":root[data-reduced-motion=\"true\"]"));
         assertTrue(styles.contains("@media (prefers-reduced-motion: reduce)"));
     }

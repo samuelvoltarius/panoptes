@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
     <title data-i18n="dateien.titel">Dateien</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .df-liste { list-style:none; margin:0; padding:0; }
         .df-zeile { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px 0; border-top:1px solid var(--border-default); align-items:center; }
@@ -22,6 +22,14 @@
         .df-balken i { display:block; height:100%; width:0; background:var(--status-success); transition:width .2s; }
         @media (max-width:520px) { .df-zeile { grid-template-columns:1fr; } .df-knoepfe { grid-column:1; grid-row:auto; justify-content:flex-start; } }
     </style>
+<style>
+    /* Auswahlfeld des Browsers unsichtbar (bleibt per Tastatur bedienbar), Knopf im Panoptes-Stil */
+    .df-wahl { display: flex; align-items: center; flex-wrap: wrap; position: relative; }
+    .df-wahl-feld { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .df-wahl-knopf { min-height: 48px; display: inline-flex; align-items: center; margin: 0 12px 6px 0; cursor: pointer; }
+    .df-wahl-feld:focus + .df-wahl-knopf { outline: 2px solid var(--sm-aqua, #5FD6E6); }
+    .df-wahl-name { margin-bottom: 6px; color: var(--text-secondary); word-break: break-all; }
+</style>
 </head>
 <body>
 <div class="app-layout">
@@ -34,7 +42,11 @@
                 <div class="card-header"><div class="card-title" data-i18n="dateien.hochladen_titel">Datei ins Auto legen</div></div>
                 <div class="card-body">
                     <p class="setting-desc" data-i18n="dateien.lead">Dateien liegen im eigenen Panoptes-Ordner im Auto. Höchstens 200 MB je Datei. Apps (APK) werden nicht angenommen, nichts wird ausgeführt.</p>
-                    <input type="file" id="dfWahl">
+                    <div class="df-wahl">
+                        <input type="file" id="dfWahl" class="df-wahl-feld">
+                        <label for="dfWahl" class="btn df-wahl-knopf" data-i18n="dateien.waehlen">Datei auswählen</label>
+                        <span class="df-wahl-name" id="dfName" data-i18n="dateien.nichts_gewaehlt">Keine Datei gewählt</span>
+                    </div>
                     <div class="sys-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
                         <button class="btn" id="dfAbbrechen" type="button" hidden data-i18n="dateien.abbrechen">Abbrechen</button>
                         <button class="btn btn-primary" id="dfHoch" type="button" disabled data-i18n="dateien.hochladen">Hochladen</button>
@@ -59,7 +71,7 @@
         </div>
     </main>
 </div>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script src="../shared/display-werkzeuge.js?v=3"></script>
 <script>
 (function () {
@@ -74,6 +86,12 @@
         try { v = BYD.i18n.t(key); } catch (e) {}
         var s = v && v !== key ? v : fallback;
         return String(s).replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? vars[n] : m; });
+    }
+    // Name der gewählten Datei neben dem Knopf (der Knopf des Browsers ist unsichtbar)
+    function nameZeigen() {
+        var e = document.getElementById('dfName'), d = wahl.files && wahl.files[0];
+        if (d) { e.removeAttribute('data-i18n'); e.textContent = d.name; }
+        else { e.setAttribute('data-i18n', 'dateien.nichts_gewaehlt'); e.textContent = t('dateien.nichts_gewaehlt', 'Keine Datei gewählt'); }
     }
     function zeige(text, art) { status.textContent = text; status.className = 'df-status' + (art ? ' ' + art : ''); }
     function mb(b) { return (b / 1048576).toLocaleString((window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de', { maximumFractionDigits: b < 10485760 ? 1 : 0 }) + ' MB'; }
@@ -183,7 +201,7 @@
         }).then(function (d) {
             if (!d.ok) throw d;
             zeige(t('dateien.fertig', 'Liegt im Auto: {name}', { name: d.name }), 'success');
-            wahl.value = '';
+            wahl.value = ''; nameZeigen();
             laden();
         }).catch(function (d) {
             if (laufend && laufend.id) post('/api/dateien/abbrechen', { id: laufend.id });
@@ -192,7 +210,7 @@
             laufend = null; abbr.hidden = true; balken.hidden = true; hoch.disabled = !(wahl.files && wahl.files[0]);
         });
     }
-    wahl.onchange = function () { hoch.disabled = !(wahl.files && wahl.files[0]) || !!laufend; zeige('', ''); };
+    wahl.onchange = function () { nameZeigen(); hoch.disabled = !(wahl.files && wahl.files[0]) || !!laufend; zeige('', ''); };
     hoch.onclick = hochladen;
     abbr.onclick = function () { if (laufend) laufend.stopp = true; };
     BYD.i18n.init().then(laden, laden);

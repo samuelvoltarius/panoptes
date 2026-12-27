@@ -77,6 +77,12 @@
         for (var i = 0; i < tabs.length; i++) {
             if (tabs[i].id === hash) return hash;
         }
+        // Sprungmarke auf eine Karte (z. B. surveillance.html#safe-zones): ihr Reiter öffnet sich
+        var ziel = document.getElementById(hash);
+        var karte = ziel ? ziel.getAttribute('data-tab') : null;
+        for (var j = 0; j < tabs.length; j++) {
+            if (tabs[j].id === karte) return karte;
+        }
         return null;
     }
 
@@ -361,6 +367,14 @@
         }
 
         applyActive(tabs, active, main);
+        // zur Karte der Sprungmarke rollen; ein zweites Mal, weil Inhalte darüber erst nachladen
+        var marke = (window.location.hash || '').replace(/^#/, '');
+        var karte = marke ? document.getElementById(marke) : null;
+        if (karte && karte.getAttribute('data-tab')) {
+            var hin = function () { karte.scrollIntoView(); };
+            setTimeout(hin, 100);
+            setTimeout(hin, 1200);
+        }
         var refreshApply = relocateApplyButton(nav, tabs);
         if (oben) {
             // „Übernehmen“/eigene Aktion: schwebend unten rechts, damit sie beim Scrollen erreichbar bleibt

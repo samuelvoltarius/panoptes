@@ -290,13 +290,28 @@ public final class WebHandyGuard {
             "automation", "fahrzeugAktionen")));
 
     /**
+     * 0.1.43.62 (27.12.: „nicht für alles ins Auto laufen“): das richtet das Haupt-Handy auch ein, schreibend nur im
+     * Stand. Weiter zu: die Pflichtfrage „Warnleuchten sichtbar?“ und „auch beim Fahren“ (dafür muss man davor sitzen).
+     */
+    static final String[] HAUPT_BEREICHE = {
+            "/api/display", "/api/apps/verwaltung", "/api/launcher/v1/layout", "/api/ha/geraete", "/api/ble/handys",
+            "/api/tacho/groesse", "/api/tacho/eigen", "/api/tacho/abschnitte", "/api/tacho/optionen", "/api/tacho/seite",
+            "/api/tacho/hud", "/api/tacho/auswahl"};
+
+    /**
      * 0.1.43.56 Haupt-Handy ({@code Kopplungen.istHauptHandy}): Probelauf und Start von Regeln, Gruppen, Tasten und
      * Schnellknöpfen sowie {@link #HAUPT_ABSCHNITTE}. Aufsperren, Zugangsdaten, Netz, Kopplungen und Sicherung bleiben zu.
      */
     public static boolean hauptErlaubt(String method, String pathOnly, String body, boolean haupt) {
-        if (!haupt || !"POST".equals(method) || pathOnly == null) return false;
+        if (!haupt || pathOnly == null) return false;
         String p = WebSitzungRechte.reinerPfad(pathOnly);
         if (p.contains("..") || p.contains("//")) return false;
+        for (String b : HAUPT_BEREICHE) {
+            if (!p.equals(b) && !p.startsWith(b + "/")) continue;
+            // Fahrerdisplay und Bildschirm nie während der Fahrt aus der Ferne ändern; lesen geht immer
+            return WebSitzungRechte.lesend(method) || WebSitzungRechte.steht();
+        }
+        if (!"POST".equals(method)) return false;
         if ("/api/settings/unified".equals(p)) {
             try {
                 return HAUPT_ABSCHNITTE.contains(new org.json.JSONObject(body).optString("section", ""));

@@ -15,16 +15,16 @@ public class WebSettingsToggleReliabilityContractTest {
 
     @Test
     public void immediateSavePagesLockUntilHydratedAndSerializeWrites() throws IOException {
-        assertPageLock("recording.html", "recording.js?v=budget20");
+        assertPageLock("recording.html", "recording.js?v=budget21");
         assertPageLock("road-sense.html", "road-sense.js?v=zugriff1");
-        assertPageLock("trips.html", "trips.js?v=panoptes14");
-        assertPageLock("abrp.html", "abrp.js?v=apikey2");
-        assertPageLock("surveillance.html", "surveillance.js?v=survtoggle19");
-        assertPageLock("byd-cloud.html", "surveillance.js?v=survtoggle19");
+        assertPageLock("trips.html", "trips.js?v=panoptes15");
+        assertPageLock("abrp.html", "abrp.js?v=apikey3");
+        assertPageLock("surveillance.html", "surveillance.js?v=survtoggle20");
+        assertPageLock("byd-cloud.html", "surveillance.js?v=survtoggle20");
         assertTrue(read("app/src/main/assets/web/local/live-view.html").contains(
-                "surveillance.js?v=survtoggle19"));
+                "surveillance.js?v=survtoggle20"));
         assertTrue(read("app/src/main/assets/web/local/notifications.html").contains(
-                "surveillance.js?v=survtoggle19"));
+                "surveillance.js?v=survtoggle20"));
 
         String hydration = read("app/src/main/assets/web/shared/settings-hydration.js");
         assertTrue(hydration.contains("event.stopImmediatePropagation();"));

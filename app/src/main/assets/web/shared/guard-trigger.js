@@ -88,7 +88,7 @@
             '.pn-trig .row{display:flex;flex-wrap:wrap;align-items:center;margin-top:6px}',
             '.pn-trig .row>*{margin:0 10px 8px 0}',
             '.pn-trig button{border:1px solid var(--sm-line);background:rgba(255,255,255,.075);color:var(--on-surface);border-radius:12px;padding:10px 14px;font:600 13.5px var(--family-body,sans-serif);cursor:pointer}',
-            '.pn-trig button.lime{background:var(--sm-lime);color:#1d2a00;border-color:transparent}',
+            '.pn-trig button.lime{background:var(--sm-lime);color:var(--sm-auf-lime, #1d2a00);border-color:transparent}',
             '.pn-trig button:disabled{opacity:.5;cursor:default}',
             '.pn-trig .msg{font-size:14px;color:var(--on-surface-variant)}'
         ].join('\n');

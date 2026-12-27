@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .guard-page .main-content { padding: 0; }
         .gw { padding: 0 28px 60px; max-width: 1100px; box-sizing: border-box; }
@@ -28,7 +28,7 @@
         .sub.warn { color: var(--status-warning); }
         .gbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
                 padding: 10px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; text-decoration: none; display: inline-flex; }
-        .gbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .gbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .gbtn.small { padding: 6px 10px; font-size: 14px; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 14px; }
         .actions > * { margin: 0 10px 8px 0; }
@@ -36,7 +36,7 @@
         .note.warn { color: var(--status-warning); }
         .gschalter { display: block; width: 100%; margin: 16px 0 6px; min-height: 64px; border-radius: 16px; border: 2px solid var(--sm-line);
                      background: rgba(255, 255, 255, .075); color: var(--on-surface); font: 700 20px var(--family-body, sans-serif); cursor: pointer; }
-        .gschalter[aria-pressed="false"] { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .gschalter[aria-pressed="false"] { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .gzahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 12px; text-align: center; }
         .gzahl b { display: block; font-family: var(--family-display); font-size: 30px; color: var(--on-surface); }
         .gzahl span { font-size: 14px; color: var(--on-surface-variant); }
@@ -221,11 +221,11 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
-<script src="../shared/guard-trigger.js?v=pn10"></script>
+<script src="../shared/core.js?v=pn12"></script>
+<script src="../shared/guard-trigger.js?v=pn11"></script>
 <script src="../shared/waechter-zustand.js?v=3"></script>
 <script src="../shared/waechter-radar.js?v=2"></script>
-<script src="../shared/einstellungen.js?v=pn10"></script>
+<script src="../shared/einstellungen.js?v=pn11"></script>
 <script src="../shared/webdav-karte.js?v=1"></script>
 <script>
 (function () {
@@ -248,7 +248,7 @@
             rechtshinweis = s.rechtshinweis || '';
             $('sFrage').hidden = !s.standardFrage;
             if (s.totalEventsToday != null) $('zHeute').textContent = s.totalEventsToday;
-            $('gSub').textContent = s.totalEventsToday != null ? t('guard.today', 'Heute {n} Aufnahmen', { n: s.totalEventsToday }) : '';
+            $('gSub').textContent = s.totalEventsToday != null ? (Number(s.totalEventsToday) === 1 ? t('guard.today_one', 'Heute 1 Aufnahme') : t('guard.today', 'Heute {n} Aufnahmen', { n: s.totalEventsToday })) : '';
             // 0.1.9.1: ohne gespeicherte Wahl nimmt der Wächter nur bei Erschütterung auf (Kern status.waechterAusloeser)
             if (s.waechterAusloeser === 'nicht_gewaehlt') $('gSub').textContent += ($('gSub').textContent ? ' · ' : '')
                 + t('guard.trigger_unset', 'Noch nicht gewählt, wann er aufnehmen soll – bis dahin nur bei Erschütterung.');

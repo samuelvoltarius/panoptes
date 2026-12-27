@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Scharf</string>
     <string name="waehle_dock">App für das Dock wählen</string>
     <string name="waehle_schnell">App für die Leiste wählen</string>
+    <string name="leiste_app">App dazu</string>
     <string name="widget_akku">Akku</string>
     <string name="widget_fahrzeug">Fahrzeug</string>
     <string name="widget_musik">Musik</string>
@@ -124,7 +125,7 @@
     <string name="klima_an_aus">Klima an/aus</string>
     <string name="klima_nicht_erlaubt">Klima bedienen geht nur mit dem Panoptes Launcher derselben Signatur wie Panoptes.</string>
     <string name="klima_gesperrt">Klima ist gerade gesperrt.</string>
-    <string name="klima_keine_wirkung">Die Klima hat nicht reagiert.</string>
+    <string name="klima_keine_wirkung">Die Klimaanlage hat nicht reagiert.</string>
     <string name="klima_stufe_unbekannt">Gebläsestufe unbekannt. Erst Klima einschalten.</string>
     <string name="update_titel">Update verfügbar</string>
     <string name="update_panoptes">Panoptes %1$s</string>

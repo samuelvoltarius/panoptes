@@ -140,7 +140,7 @@ public final class WebSitzungRechte {
     /** Steht das Auto? Wie beim Fenster-Knopf der Handy-App; im Test ersetzbar. Fehler = nein. */
     static volatile java.util.function.BooleanSupplier imStand = () -> HandyApiHandler.umgebung.imStand();
 
-    private static boolean steht() {
+    static boolean steht() {
         try {
             return imStand.getAsBoolean();
         } catch (Throwable t) {

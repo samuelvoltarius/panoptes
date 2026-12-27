@@ -27,8 +27,11 @@ import java.util.List;
  *       nie sich selbst, nie einen anderen Besitzer; Signatur Pflicht ({@link BesitzerSignatur})</li>
  *   <li>{@code POST /api/handy/v1/dienst {name: camera|acc|sentry, bestaetigt}} – nur Starten</li>
  *   <li>{@code POST /api/handy/v1/waechter {an, bestaetigt}} – wie Telegram {@code /waechter an|aus}</li>
+ *   <li>{@code POST /api/handy/v1/besitzer/einstellung {key, wertJson, bestaetigt, bestaetigtFeld?}} – 0.1.43.62: eine
+ *       Einstellung aus dem Katalog oder ein Schalter des Assistenten, nur Haupt-Handy, Signatur Pflicht</li>
  * </ul>
- * Nie hier: fremde Kopplungen (älter als 24 h) löschen, neue Geräte ohne Code koppeln, Zugang (Tailscale, Notzugang,
+ * 0.1.43.62: Das Haupt-Handy ({@code Kopplungen.istHauptHandy}) vergibt auch Nur-Display-Rechte und entfernt auch alte
+ * Kopplungen. Für andere Besitzer gilt: Nie hier: fremde Kopplungen (älter als 24 h) löschen, neue Geräte ohne Code koppeln, Zugang (Tailscale, Notzugang,
  * WireGuard, Brücke), Passwörter, Updates-Quelle, Dienste stoppen. Fahrzeug-Aktionen bleiben bei ihren eigenen Rechten.
  */
 public final class BesitzerApiHandler {
@@ -42,13 +45,15 @@ public final class BesitzerApiHandler {
             SELBST = "/api/handy/v1/besitzer/rechte",
             WAECHTER = "/api/handy/v1/waechter",
             // 0.1.43.28 (03.12.): Rechte eines ANDEREN Geräts setzen (nur Rechte, Signatur Pflicht)
-            GERAET_RECHTE = "/api/handy/v1/besitzer/geraet-rechte";
+            GERAET_RECHTE = "/api/handy/v1/besitzer/geraet-rechte",
+            // 0.1.43.62 (27.12.): eine Einstellung, auch „nur am Auto“-Felder; nur Haupt-Handy, Signatur Pflicht
+            EINSTELLUNG = "/api/handy/v1/besitzer/einstellung";
 
     public static final java.util.Set<String> LESEN = java.util.Collections.unmodifiableSet(
             new java.util.HashSet<>(java.util.Arrays.asList(LISTE, ANFRAGEN)));
     public static final java.util.Set<String> SCHREIBEN = java.util.Collections.unmodifiableSet(
             new java.util.HashSet<>(java.util.Arrays.asList(CODE, ENTSCHEIDEN, ENTFERNEN, WEITERGEBEN, ABGEBEN, DIENST,
-                    WAECHTER, SELBST, GERAET_RECHTE)));
+                    WAECHTER, SELBST, GERAET_RECHTE, EINSTELLUNG)));
 
     /** Arten, die das Besitzer-Handy koppeln darf (web nie: das ist die Telegram-Anmeldung). */
     static final List<String> CODE_ARTEN = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
@@ -102,6 +107,9 @@ public final class BesitzerApiHandler {
             JSONObject r = HaApiHandler.antwortAus(b);
             return r != null && r.optBoolean("success", false);
         }
+        default JSONObject einstellung(String key, Object wert, boolean feldBestaetigt, String kid) throws Exception {
+            return EinstellungenApiHandler.vomHauptHandy(key, wert, feldBestaetigt, kid);
+        }
         default void melde(String text) {
             BesitzerMeldung.melde(text);
         }
@@ -130,7 +138,10 @@ public final class BesitzerApiHandler {
         if (!k.istBesitzer(kid)) return fehler(403, "nur_besitzer");
         if (LESEN.contains(p)) {
             if (!"GET".equals(method)) return fehler(405, "nur_get");
-            if (LISTE.equals(p)) return new JSONObject().put("ok", true).put("ich", kid).put("geraete", k.alle(now));
+            if (LISTE.equals(p)) return new JSONObject().put("ok", true).put("ich", kid)
+                    .put("haupt", k.istHauptHandy(kid))
+                    .put("assistent", k.istHauptHandy(kid) ? new JSONObject().put("geraete", AssistentSchalter.geraete())
+                            .put("fensterKofferraum", AssistentSchalter.fensterKofferraum()) : null).put("geraete", k.alle(now));
             return new JSONObject().put("ok", true).put("anfragen", wirkung.anfragen(now));
         }
         if (!"POST".equals(method)) return fehler(405, "nur_post");
@@ -233,8 +244,10 @@ public final class BesitzerApiHandler {
                 List<String> an = new ArrayList<>();
                 JSONArray a = req.optJSONArray("rechte");
                 for (int i = 0; a != null && i < a.length(); i++) an.add(a.optString(i));
-                for (String x : an) if (Kopplungen.NUR_DISPLAY_RECHTE.contains(x)) return fehler(400, "recht_nur_display");
-                int e = k.besitzerSelbstRechte(kid, an);
+                boolean voll = req.optBoolean("voll", false);
+                if (voll && !k.istHauptHandy(kid)) return fehler(403, "nur_haupt");
+                if (!voll) for (String x : an) if (Kopplungen.NUR_DISPLAY_RECHTE.contains(x)) return fehler(400, "recht_nur_display");
+                int e = k.besitzerSelbstRechte(kid, an, voll);
                 if (e == Kopplungen.BESITZER_UNBEKANNT) return fehler(400, "recht");
                 if (e != Kopplungen.BESITZER_OK) return fehler(500, "speichern");
                 wirkung.melde(Messages.text("besitzer.rechte_selbst", "Besitzer-Handy {0} hat seine Rechte geändert: {1}.",
@@ -263,6 +276,21 @@ public final class BesitzerApiHandler {
                 wirkung.melde(Messages.text("besitzer.rechte_geraet", "Rechte von {0} geändert vom Besitzer-Handy {1}: {2}.",
                         k.anzeigeName(ziel), ich, jetzt.isEmpty() ? "-" : String.join(", ", jetzt)));
                 return new JSONObject().put("ok", true).put("id", ziel).put("rechte", new JSONArray(jetzt));
+            }
+            case EINSTELLUNG: {
+                if (!k.istHauptHandy(kid)) return fehler(403, "nur_haupt");
+                String key = req.optString("key", "");
+                Object wert;
+                try {
+                    JSONArray w = new JSONArray("[" + req.getString("wertJson") + "]");
+                    if (w.length() != 1) return fehler(400, "werte");
+                    wert = w.get(0);
+                } catch (Exception e) {
+                    return fehler(400, "werte");
+                }
+                JSONObject r = wirkung.einstellung(key, wert, req.optBoolean("bestaetigtFeld", false), kid);
+                BefehlsLog.ereignis("besitzer.einstellung", r.optBoolean("ok") ? "ok" : r.optString("grund", "fehler"), kid, ich);
+                return r;
             }
             case WAECHTER: {
                 if (!req.has("an")) return fehler(400, "an");

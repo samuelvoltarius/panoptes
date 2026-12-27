@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .tg-page .main-content { padding: 0; }
         .tw { padding: 0 28px 60px; max-width: 1100px; box-sizing: border-box; }
@@ -37,12 +37,12 @@
                 transition: background .2s; cursor: pointer; }
         .sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #EAF6F8; transition: transform .2s; }
         .sw input:checked + i { background: var(--sm-lime); }
-        .sw input:checked + i::after { transform: translateX(18px); background: #1d2a00; }
+        .sw input:checked + i::after { transform: translateX(18px); background: var(--sm-auf-lime, #1d2a00); }
         .sw input:disabled + i { cursor: not-allowed; }
         .sw input:focus-visible + i { outline: 2px solid var(--sm-aqua); outline-offset: 2px; }
         .gbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
                 padding: 10px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-        .gbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .gbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .gbtn.danger { color: var(--status-error, #ff8a80); }
         .gbtn.small { padding: 6px 10px; font-size: 14px; }
         .gbtn:disabled { opacity: .5; cursor: default; }
@@ -59,7 +59,7 @@
                                align-items: center; justify-content: center; margin-right: 8px; }
         .stepbar .sb.on { color: var(--on-surface); }
         .stepbar .sb.on span.n { border-color: var(--sm-aqua); color: var(--sm-aqua); }
-        .stepbar .sb.done span.n { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .stepbar .sb.done span.n { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .stepbar .sb .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .steps { margin: 0 0 14px; padding-left: 20px; color: var(--on-surface); font-size: 14px; line-height: 1.6; }
         .steps li { margin-bottom: 4px; }
@@ -240,7 +240,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script>
 // ES5 (Chrome 58 / Android 7.1 am Autoschirm).
 (function () {

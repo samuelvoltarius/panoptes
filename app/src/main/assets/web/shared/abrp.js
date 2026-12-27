@@ -411,7 +411,7 @@ const ABRP = {
                 statusEl.style.color = 'var(--text-secondary)';
             } else {
                 statusEl.textContent = BYD.i18n.t('abrp.driving');
-                statusEl.style.color = '#22c55e';
+                statusEl.style.color = 'var(--text-gruen, #22c55e)';
             }
         }
 

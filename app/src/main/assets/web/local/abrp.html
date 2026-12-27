@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-i18n="app.abrp_title">Routenplaner (fremd) – Panoptes</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <!--
       Bottom-tab manifest for ABRP. Three task-based tabs:
         Status    — Vehicle telemetry summary + service on/off + connection state
@@ -23,8 +23,8 @@
             { id: 'telemetry', label: 'Telemetry', i18n: 'abrp.tab_telemetry', svg: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>', readOnly: true }
         ];
     </script>
-    <script src="../shared/app-tabs.js?v=3"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-tabs.js?v=4"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         .telemetry-table { width: 100%; border-collapse: collapse; }
         .telemetry-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 14px; }
@@ -109,10 +109,10 @@
                                     <span id="vehicleSpeed" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- km/h</span>
                                 </div>
                                 <div style="font-size:14px;color:var(--text-secondary);">
-                                    <span id="vehicleTemp" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- °C</span> ext
+                                    <span id="vehicleTemp" style="font-family:'JetBrains Mono',monospace;color:var(--text-primary);">-- °C</span> <span data-i18n="abrp.aussen">außen</span>
                                 </div>
                                 <div style="font-size:14px;color:var(--text-secondary);">
-                                    <span id="vehicleBattTemp" style="font-family:'JetBrains Mono',monospace;color:var(--chart-warning);">-- °C</span> battery
+                                    <span id="vehicleBattTemp" style="font-family:'JetBrains Mono',monospace;color:var(--chart-warning);">-- °C</span> <span data-i18n="abrp.akku_temp">Akku</span>
                                 </div>
                             </div>
                         </div>
@@ -304,9 +304,9 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <script src="../shared/auth.js"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
-    <script src="../shared/abrp.js?v=apikey2"></script>
+    <script src="../shared/abrp.js?v=apikey3"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

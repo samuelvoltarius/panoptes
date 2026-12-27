@@ -9,9 +9,9 @@
     <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Panoptes">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* 0.1.28 P4 (Kern A): alle Meldungen auf einer Seite. REGEL DAU: je Thema zwei große Schalter, wenig Text. */
         .mw { padding: 0 28px 60px; max-width: 820px; box-sizing: border-box; }
@@ -32,7 +32,7 @@
                 transition: background .2s; cursor: pointer; }
         .sw i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #EAF6F8; transition: transform .2s; }
         .sw input:checked + i { background: var(--sm-lime); }
-        .sw input:checked + i::after { transform: translateX(24px); background: #1d2a00; }
+        .sw input:checked + i::after { transform: translateX(24px); background: var(--sm-auf-lime, #1d2a00); }
         .sw.teil i { background: rgba(198, 255, 0, .35); }
         .sw input:disabled + i { cursor: not-allowed; opacity: .4; }
         .sw input:focus-visible + i { outline: 2px solid var(--sm-aqua); outline-offset: 2px; }
@@ -43,7 +43,7 @@
         .hinweis span { flex: 1; min-width: 160px; margin-right: 10px; }
         .gbtn { border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
                 padding: 12px 16px; font: 700 15px var(--family-body, sans-serif); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; margin: 6px 8px 0 0; }
-        .gbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .gbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .times { display: flex; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: var(--on-surface); }
         .times input[type=time] { background: rgba(255, 255, 255, .07); border: 1px solid var(--sm-line); border-radius: 10px; color: var(--on-surface);
                                   font: 700 16px var(--family-body, sans-serif); padding: 9px 10px; margin: 4px 10px 4px 6px; }
@@ -107,7 +107,7 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script>
 // ES5 (Chrome 58 / Android 7.1 am Autoschirm). Daten: GET/POST /api/notifications/themen.
 (function () {

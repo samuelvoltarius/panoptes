@@ -104,6 +104,13 @@
     --sm-teal: #0B5C66;
     --sm-aqua: #5FD6E6;
     --sm-lime: #B5F23D;
+    /* Schrift auf Lime- bzw. Aqua-Flächen; hell dreht sie auf Weiß (0.1.43.62) */
+    --sm-auf-lime: #1D2A00;
+    --sm-auf-aqua: #04101B;
+    --text-gruen: #22C55E;
+    --text-blau: #60A5FA;
+    --text-rot: #F87171;
+    --text-himmel: #0EA5E9;
     --sm-line: rgba(160, 230, 240, 0.12);
     --sm-card: rgba(255, 255, 255, 0.045);
     --sm-page-bg: radial-gradient(1200px 700px at 85% -10%, rgba(11, 92, 102, 0.55), transparent 60%), radial-gradient(900px 600px at -10% 110%, rgba(95, 214, 230, 0.10), transparent 60%), linear-gradient(160deg, #0A2238, #071A2B 70%);
@@ -167,6 +174,14 @@
     --status-danger-container: rgba(179, 54, 27, 0.12);
     --status-info-container: rgba(0, 117, 138, 0.12);
 
+    --sm-aqua: #00758A;
+    --sm-lime: #3F7A00;
+    --sm-auf-lime: #FFFFFF;
+    --sm-auf-aqua: #FFFFFF;
+    --text-gruen: #1F6B3A;
+    --text-blau: #1D4ED8;
+    --text-rot: #B3361B;
+    --text-himmel: #075985;
     --sm-line: rgba(10, 34, 56, 0.10);
     --sm-card: rgba(255, 255, 255, 0.75);
     --sm-page-bg: linear-gradient(160deg, #F6FBFC, #E3F0F4 70%);

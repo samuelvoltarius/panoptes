@@ -155,7 +155,7 @@ html[data-cap-hud="0"] [data-needs~="hud"] { display: none !important; }
 .pn-mode-ctrl .pn-mode-btn { width: 29px; height: 29px; font: 700 14px var(--family-display, sans-serif); color: #EAF6F8; letter-spacing: .02em; }
 .pn-mode-ctrl .pn-mode-btn:hover { color: var(--sm-aqua); }
 .pn-luft-ctrl .pn-luft-btn { width: 29px; height: 29px; display: flex; align-items: center; justify-content: center; color: #EAF6F8; }
-.pn-luft-ctrl .pn-luft-btn[aria-pressed="true"] { color: #071a2b; background: var(--sm-aqua, #5FD6E6) !important; }
+.pn-luft-ctrl .pn-luft-btn[aria-pressed="true"] { color: var(--sm-auf-aqua, #071a2b); background: var(--sm-aqua, #5FD6E6) !important; }
 .pn-luft-nennung { background: rgba(10, 34, 56, .8); color: #EAF6F8; font-size: 14px; padding: 2px 8px; border-radius: 6px; }
 .pn-luft-nennung a { color: inherit; text-decoration: underline; }
 .pn-luft-box { position: absolute; z-index: 1100; top: 50%; left: 50%; transform: translate(-50%, -50%); box-sizing: border-box;
@@ -172,6 +172,17 @@ html[data-cap-hud="0"] [data-needs~="hud"] { display: none !important; }
 .maplibregl-ctrl-group button span { filter: invert(1); }
 .maplibregl-ctrl-attrib { background: rgba(10, 34, 56, .7) !important; color: var(--outline); }
 .maplibregl-ctrl-attrib a { color: var(--on-surface-variant); }
+/* 0.1.43.62 Hell: Marker und Knöpfe auf der hellen Karte */
+:root[data-theme="light"] .pn-marker { background: #FFFFFF; }
+:root[data-theme="light"] .pn-marker.pn-marker-via { background: var(--sm-aqua); }
+:root[data-theme="light"] .pn-marker.pn-marker-stop { background: var(--sm-lime); }
+:root[data-theme="light"] .pn-mode-ctrl .pn-mode-btn, :root[data-theme="light"] .pn-luft-ctrl .pn-luft-btn { color: #0A2238; }
+:root[data-theme="light"] .pn-luft-ctrl .pn-luft-btn[aria-pressed="true"] { color: #FFFFFF; }
+:root[data-theme="light"] .pn-luft-nennung { background: rgba(255, 255, 255, .88); color: #0A2238; }
+:root[data-theme="light"] .maplibregl-ctrl-group { background: rgba(255, 255, 255, .94) !important; }
+:root[data-theme="light"] .maplibregl-ctrl-group button span { filter: none; }
+:root[data-theme="light"] .maplibregl-ctrl-attrib { background: rgba(255, 255, 255, .85) !important; color: #3A5862; }
+:root[data-theme="light"] .panoptes-livequellen { background: rgba(255, 255, 255, .88) !important; color: #3A5862 !important; }
 
 /* === HANDY: LEISTE UNTEN ======================================== */
 @media (max-width: 720px) {
@@ -182,15 +193,15 @@ html[data-cap-hud="0"] [data-needs~="hud"] { display: none !important; }
         border-right: 0; border-top: 1px solid var(--sm-line);
         background: rgba(4, 16, 27, .88);
     }
+    html[data-pn-shell][data-theme="light"] .sidebar.pn-rail { background: rgba(255, 255, 255, .95); }
     html[data-pn-shell][dir="rtl"] .sidebar.pn-rail { right: 0; left: 0; border-left: 0; }
     .pn-brand, .pn-rail-spacer { display: none; }
     .pn-rail-nav { flex-direction: row; justify-content: space-around; }
     .pn-rail-nav > * + * { margin-top: 0; }
-    .pn-rail-link { width: auto; flex: 1; min-width: 0; font-size: 14px; padding: 6px 0 4px; }   /* 0.1.37: sieben Bereiche */
+    .pn-rail-link { width: auto; flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 6px 1px 4px; letter-spacing: -.01em; }   /* sieben Bereiche, Breite nach Wort */
     .pn-rail-link .pn-lang { display: none; }
-    .pn-rail-link .pn-kurz { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pn-rail-link .pn-kurz { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; }
     html[data-pn-shell] .main-content { margin-left: 0; margin-right: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-    html[data-pn-shell] #bydThemePicker { display: none !important; }
     html[data-pn-shell] .bottom-tabs { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
     .pn-head { padding: 16px 16px 0; }
     .pn-top h1 { font-size: 22px; }
@@ -310,3 +321,7 @@ html.shell-ready { visibility: visible; }
 .pn-tab-teil { font-weight: 600; }
 .pn-tab-teil-erst { margin-left: 2px; box-shadow: inset 2px 0 0 var(--sm-line); }
 .pn-tab-teil-erst.on { box-shadow: inset 0 -2px 0 var(--sm-aqua), inset 2px 0 0 var(--sm-line); }
+/* sehr schmale Handys: lange Wörter (z. B. polnisch) passen ohne Abschneiden */
+@media (max-width: 374px) { html[data-pn-shell] .pn-rail-link { font-size: 11px; letter-spacing: -.02em; padding-left: 0; padding-right: 0; } }
+/* Reiter ab Tablet-Breite umbrechen: nichts stößt rechts an oder verschwindet */
+@media (min-width: 721px) { .pn-subnav { flex-wrap: wrap; overflow-x: visible; } .pn-subnav .pn-tab { margin-bottom: 4px; } html[data-anzeige="auto"] .pn-subnav a.pn-tab { padding: 0 13px; } }

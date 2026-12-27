@@ -150,14 +150,14 @@ public class WebStilLauncherTest {
             String h = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
             if (!h.contains("styles.css")) continue;
             if (!h.contains("theme.js")) continue;   // eingebettete Launcher-Seiten ohne Panoptes-Thema
-            assertTrue(f.getName() + ": neue theme.js", h.contains("theme.js?v=16"));
+            assertTrue(f.getName() + ": neue theme.js", h.contains("theme.js?v=18"));
             assertFalse(f.getName(), h.contains("theme.js?v=13"));
             n++;
         }
         assertTrue("alle Hauptseiten", n >= 40);
         for (String haupt : new String[] { "index", "navi", "trips", "vehicle-control", "waechter", "recording", "automations", "apps", "display", "system" }) {
             String h = lies(WEB + "local/" + haupt + ".html");
-            assertTrue(haupt, h.contains("theme.js?v=16") && h.contains("styles.css"));
+            assertTrue(haupt, h.contains("theme.js?v=18") && h.contains("styles.css"));
         }
     }
 

@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Élesítve</string>
     <string name="waehle_dock">App választása a dokkba</string>
     <string name="waehle_schnell">App választása a sávba</string>
+    <string name="leiste_app">App hozzá</string>
     <string name="widget_akku">Akku</string>
     <string name="widget_fahrzeug">Jármű</string>
     <string name="widget_musik">Zene</string>

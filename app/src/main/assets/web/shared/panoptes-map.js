@@ -5,7 +5,7 @@
  *   community – die eigene Europakarte auf https://byd.serveone.at/tiles/ (PMTiles,
  *               Stil surfmate-dark.json, mit Gelände und Live-Belegung)
  *               Dazu auf Wunsch das Luftbild von basemap.at (luftbild.js, nur Österreich, ab Werk aus).
- *   osm       – Rasterkacheln von tile.openstreetmap.de, dunkel umgefärbt
+ *   osm       – Rasterkacheln von tile.openstreetmap.de, im dunklen Design umgefärbt
  *   keine     – keine Kacheln, Hinweis mit Knopf zum Wählen
  * Ist die gewählte Quelle nicht erreichbar, erscheint „Karte nicht erreichbar“.
  * Es gibt keinen stillen Wechsel auf eine andere Quelle.
@@ -153,6 +153,51 @@
                            'raster-hue-rotate': 180, 'raster-saturation': -0.45, 'raster-contrast': 0.05 } }
             ]
         };
+    }
+
+    // ---------------------------------------------------------------- Hell (0.1.43.62)
+    // Hell/Dunkel gilt auch für die Karte. Der Stil am Server bleibt der dunkle; hell werden nur Farben getauscht
+    // (setPaintProperty), beim Zurückschalten kommen die gemerkten dunklen Werte wieder. Ebenen, die es nicht gibt, fallen weg.
+    var HELL = {
+        'background': { 'background-color': '#EAF1F3' }, 'bg': { 'background-color': '#EAF1F3' },
+        'earth': { 'fill-color': '#F3F6F4' }, 'landcover-wood': { 'fill-color': '#D9EBD6' },
+        'landuse-resi': { 'fill-color': '#EBEFF0' }, 'landuse-wood': { 'fill-color': '#D3E8D0' }, 'landuse-park': { 'fill-color': '#CFE8CF' },
+        'hillshade': { 'hillshade-shadow-color': '#8FA6AD', 'hillshade-highlight-color': '#FFFFFF', 'hillshade-accent-color': '#B9CBD0' },
+        'water': { 'fill-color': '#A9D6E8' }, 'boundaries': { 'line-color': '#8A7FA8' },
+        'roads-path': { 'line-color': '#C9D3D6' }, 'roads-pedestrian': { 'line-color': '#C3CFD3' }, 'rail': { 'line-color': '#97A5AB' },
+        'roads-minor': { 'line-color': '#BCC9CE' }, 'roads-major': { 'line-color': '#E3B45C' }, 'roads-highway': { 'line-color': '#DB8440' },
+        'buildings-flat': { 'fill-color': '#DBE2E4' }, 'buildings-3d': { 'fill-extrusion-color': '#D3DCDF' },
+        'road-labels': { 'text-color': '#33505A', 'text-halo-color': '#FFFFFF' },
+        'water-labels': { 'text-color': '#1F6F8C', 'text-halo-color': '#EAF6FB' },
+        'pois': { 'text-color': '#00677A', 'text-halo-color': '#FFFFFF' }, 'pois-fahren': { 'text-color': '#00677A', 'text-halo-color': '#FFFFFF' },
+        'chargers': { 'text-color': '#2F6200', 'text-halo-color': '#FFFFFF' },   // chargers-live behält Grün/Rot/Grau mit dunklem Rand
+        'cameras': { 'text-color': '#B3361B', 'text-halo-color': '#FFFFFF' }, 'places': { 'text-color': '#0A2238', 'text-halo-color': '#FFFFFF' },
+        'osm': { 'raster-brightness-min': 0, 'raster-brightness-max': 1, 'raster-hue-rotate': 0, 'raster-saturation': -0.15, 'raster-contrast': 0 },
+        'demo-kern': { 'fill-color': '#DFE7EA' }, 'demo-park': { 'fill-color': '#CFE8CF' }, 'demo-strom': { 'line-color': '#A9D6E8' },
+        'demo-kanal': { 'line-color': '#A9D6E8' }, 'demo-neben': { 'line-color': '#C3CFD3' }, 'demo-haupt': { 'line-color': '#E3B45C' },
+        // Routen sind hellgrün oder hellblau: auf heller Karte mit dunklem Rand statt Schein
+        'pn-line-glow': { 'line-color': '#0A2238', 'line-width': 8, 'line-opacity': 0.8, 'line-blur': 0 },
+        'pn-car-glow': { 'fill-color': '#00758A' }
+    };
+    function istHell() { return document.documentElement.getAttribute('data-theme') === 'light'; }
+    function farbenAnwenden(api) {
+        var map = api.map, hell = istHell(), id, feld;
+        if (!map || (!hell && !api._dunkel)) return;
+        if (!api._dunkel) api._dunkel = {};
+        for (id in HELL) {
+            if (!HELL.hasOwnProperty(id) || !map.getLayer(id)) continue;
+            for (feld in HELL[id]) {
+                if (!HELL[id].hasOwnProperty(feld)) continue;
+                try {
+                    var k = id + '|' + feld;
+                    if (hell) {
+                        if (!(k in api._dunkel)) { var v = map.getPaintProperty(id, feld); api._dunkel[k] = v === undefined ? null : v; }
+                        map.setPaintProperty(id, feld, HELL[id][feld]);
+                    } else if (k in api._dunkel) map.setPaintProperty(id, feld, api._dunkel[k]);
+                } catch (e) { /* Ebene anderer Art: Farbe bleibt */ }
+            }
+        }
+        if (!hell) api._dunkel = null;
     }
 
     // 0.1.38.2 Demo-Profil (DemoProfil.java): vereinfachte Musterkarte Wien aus dem APK, ohne Netz.
@@ -326,7 +371,7 @@
                 umkreisUrl: UMKREIS,
                 sprache: sprache,
                 quellen: function (text) { quellenZeigen(api, text); },
-                beiDaten: function (stand) { api.liveStand = stand || api._live && api._live.stand; }
+                beiDaten: function (stand) { api.liveStand = stand || api._live && api._live.stand; if (istHell()) farbenAnwenden(api); }
             });
         }
         if (!window.fetch) { starten(); return; }
@@ -501,6 +546,7 @@
         };
         api.remove = function () {
             api._pending = [];
+            if (api._themaWache) { api._themaWache.disconnect(); api._themaWache = null; }
             if (api._live && api._live.stop) { try { api._live.stop(); } catch (e) {} }
             try { if (api.map) api.map.remove(); } catch (e) {}
             api.map = null; api.ready = false;
@@ -587,6 +633,15 @@
                              'fill-extrusion-vertical-gradient': true } });
                 map.on('zoomend', drawCar);
                 api.ready = true;
+                // Flussmitten sind Linien; als Fläche gefüllt wurden ganze Stadtteile zu Wasser (im dunklen Stil kaum zu sehen)
+                if (source === 'panoptes' && map.getLayer('water')) {
+                    try { map.setFilter('water', ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, false]); } catch (e) {}
+                }
+                farbenAnwenden(api);
+                if (window.MutationObserver) {
+                    api._themaWache = new MutationObserver(function () { farbenAnwenden(api); });
+                    api._themaWache.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+                }
                 api.setMode(api.mode, false);
                 if (opts.live !== false && source === 'panoptes') {
                     try { setupLive(api); } catch (e) { console.warn('[PanoptesMap] Live-Ebene', e); }

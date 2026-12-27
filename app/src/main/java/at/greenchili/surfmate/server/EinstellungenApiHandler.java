@@ -321,12 +321,8 @@ public final class EinstellungenApiHandler {
             HttpResponse.sendJson(out, ok ? 200 : 404, new JSONObject().put("ok", ok).toString());
             return true;
         }
-        // 0.1.33 Web-Aufsperren: Einrichten, Bestätigen und Zurücknehmen nur direkt am Autobildschirm, kein Login aus der Ferne
+        // 0.1.33 Web-Aufsperren: Einrichten, Bestätigen und Zurücknehmen nur direkt am Autobildschirm; fürs Haupt-Handy auch aus einer Vollzugriff-Sitzung
         if (pathOnly.startsWith("/api/kopplung/passkey/") && method.equals("POST")) {
-            if (!AuthMiddleware.isDirektAmAuto()) {
-                HttpResponse.sendJson(out, 403, HandyApiHandler.fehler("nur_am_auto").toString());
-                return true;
-            }
             JSONObject req;
             try {
                 req = new JSONObject(body == null || body.isEmpty() ? "{}" : body);
@@ -334,6 +330,10 @@ public final class EinstellungenApiHandler {
                 req = new JSONObject();
             }
             String id = req.optString("id", "");
+            if (!passkeyErlaubt(AuthMiddleware.isDirektAmAuto(), AuthMiddleware.isFernVollRequest(), Kopplungen.get().istHauptHandy(id))) {
+                HttpResponse.sendJson(out, 403, HandyApiHandler.fehler("nur_am_auto").toString());
+                return true;
+            }
             JSONObject r;
             switch (pathOnly) {
                 case "/api/kopplung/passkey/oeffnen":
@@ -341,6 +341,11 @@ public final class EinstellungenApiHandler {
                     break;
                 case "/api/kopplung/passkey/bestaetigen":
                     r = HandyApiHandler.passkeyBestaetigen(id, req.optBoolean("stimmt", false));
+                    if (r.optBoolean("ok") && req.optBoolean("stimmt", false) && !AuthMiddleware.isDirektAmAuto()) {
+                        BesitzerMeldung.melde(Messages.text("besitzer.schluessel_fern",
+                                "Face ID/Fingerabdruck für {0} wurde über den Vollzugriff freigegeben. Warst du das nicht? Dann das Gerät mit /kopplungen entfernen.",
+                                Kopplungen.get().anzeigeName(id)));
+                    }
                     break;
                 case "/api/kopplung/passkey/zuruecknehmen":
                     r = HandyApiHandler.passkeyZuruecknehmen(id);
@@ -602,6 +607,63 @@ public final class EinstellungenApiHandler {
         StringBuilder sb = new StringBuilder("a-");
         for (byte x : b) sb.append(String.format("%02x", x));
         return sb.toString();
+    }
+
+    /**
+     * 0.1.43.62 (27.12.): Face ID/Fingerabdruck des Haupt-Handys auch aus einer Vollzugriff-Sitzung freigeben (der
+     * Besitzer hat sie in Telegram bestätigt), nicht nur am Autobildschirm. Für jedes andere Handy weiter nur am Auto.
+     */
+    static boolean passkeyErlaubt(boolean amAuto, boolean fernvoll, boolean zielHaupt) {
+        return amAuto || (fernvoll && zielHaupt);
+    }
+
+    /**
+     * 0.1.43.62: eine Einstellung vom Haupt-Handy, signiert (prüft {@link BesitzerApiHandler}). Gleiche Prüfung und
+     * Nachwirkung wie am Autobildschirm. {@code assistent.geraete}/{@code assistent.fensterKofferraum} sind kein Katalog-Feld.
+     */
+    static final java.util.Set<String> HAUPT_LADEPLAN = new java.util.HashSet<>(java.util.Arrays.asList(
+            "freigabe", "ladepunkt", "vorklima", "akkuwarm"));
+
+    /** Woher Updates kommen, Server-Adressen und Schlüssel: auch fürs Haupt-Handy nur am Auto (gleiche Liste in der App). */
+    static final java.util.Set<String> HAUPT_NIE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "update.quelle", "update.repo", "update.token", "zaehlen.url", "ladekurve.url", "planner.memberToken"));
+
+    static JSONObject vomHauptHandy(String key, Object wert, boolean feldBestaetigt, String kid) throws Exception {
+        if (key.startsWith(AssistentSchalter.ABSCHNITT + ".")) {
+            boolean geraete = key.equals("assistent.geraete");
+            if (!geraete && !key.equals("assistent.fensterKofferraum")) return new JSONObject().put("ok", false).put("grund", "unbekannt").put("_status", 400);
+            if (!(wert instanceof Boolean)) return new JSONObject().put("ok", false).put("grund", "werte").put("_status", 400);
+            if (!AssistentSchalter.setzen(null, null, geraete ? null : (Boolean) wert, geraete ? (Boolean) wert : null)) {
+                return new JSONObject().put("ok", false).put("grund", "speichern").put("_status", 500);
+            }
+            BesitzerMeldung.melde(Messages.text("besitzer.einstellung_geaendert", "Einstellung {0} geändert vom Gerät {1}.",
+                    geraete ? Messages.text("besitzer.ki_geraete", "„KI darf auf meinen Geräten steuern“")
+                            : Messages.text("besitzer.ki_fenster", "„Fenster und Kofferraum per Assistent“"),
+                    Kopplungen.get().anzeigeName(kid)));
+            return new JSONObject().put("ok", true);
+        }
+        if (key.startsWith("ladeplan.")) {
+            // Freigabe, Ladepunkt, Klima und Akku-Heizen zur Abfahrt: sonst nur am Auto oder mit Login
+            String was = key.substring("ladeplan.".length());
+            if (!HAUPT_LADEPLAN.contains(was)) return new JSONObject().put("ok", false).put("grund", "unbekannt").put("_status", 400);
+            String f = at.greenchili.surfmate.ladeplan.Ladeplan.dienst().aendere(new JSONObject().put(was, wert), false);
+            if (f != null) return new JSONObject().put("ok", false).put("grund", "einstellung").put("fehler", new JSONObject().put(key, f)).put("_status", 400);
+            BesitzerMeldung.melde(Messages.text("besitzer.einstellung_geaendert", "Einstellung {0} geändert vom Gerät {1}.",
+                    Messages.text("besitzer.ladeplan", "„Ladeplan“"), Kopplungen.get().anzeigeName(kid)));
+            return new JSONObject().put("ok", true);
+        }
+        if (HAUPT_NIE.contains(key)) return new JSONObject().put("ok", false).put("grund", "einstellung").put("fehler", new JSONObject().put(key, "nurAmAuto")).put("_status", 400);
+        JSONObject root = UnifiedConfigManager.forceReload();
+        Katalog.Kontext k = kontext(root);
+        JSONObject req = new JSONObject().put("werte", new JSONObject().put(key, wert));
+        if (feldBestaetigt) req.put("bestaetigt", new org.json.JSONArray().put(key));
+        Einstellungen.Ergebnis e = Einstellungen.aendern(Katalog.felder(k), root, k, req,
+                Einstellungen.Stufe.LOGIN, EinstellungenApiHandler::schreibe, System.currentTimeMillis());
+        nachwirkungen(e);
+        BesitzerMeldung.einstellungen(Katalog.felder(k), e.gespeichert, kid);
+        JSONObject r = new JSONObject().put("ok", e.ok()).put("etag", e.etag);
+        if (!e.ok()) r.put("grund", "einstellung").put("fehler", e.fehler).put("_status", 400);
+        return r;
     }
 
     private static boolean schreibe(String abschnitt, Map<String, Object> werte) {

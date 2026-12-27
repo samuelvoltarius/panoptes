@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/theme.js?v=18"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* Events Page Specific Styles */
 
@@ -630,7 +630,7 @@
         }
         .recording-badge.live {
             background: rgba(95, 214, 230, 0.18);
-            color: #5FD6E6;
+            color: var(--sm-aqua);
         }
 
         /* Brief post-finalize highlight so the user can see the entry the
@@ -694,10 +694,11 @@
             background: rgba(239, 68, 68, 0.2);
             color: #ef4444;
         }
+        :root[data-theme="light"] .recording-badge.ereignis { color: var(--status-danger); }
 
         .recording-badge.verbunden {
             background: rgba(95, 214, 230, 0.18);
-            color: #5FD6E6;
+            color: var(--sm-aqua);
         }
 
         /* v3 severity badges + actor summary (item 6) */
@@ -774,6 +775,17 @@
             -ms-overflow-style: none;
         }
         .filter-tabs-row2::-webkit-scrollbar { display: none; }
+        /* Filter hinter einem Knopf: die Aufnahmen stehen sofort da */
+        .ev-filter-feld[hidden] { display: none; }
+        .ev-filter-feld > .filter-tabs { display: flex; flex-wrap: wrap; margin-top: 8px; }
+        .ev-filter-feld .filter-tabs-row2 { flex-wrap: wrap; overflow-x: visible; }
+        .ev-filter-knopf[aria-expanded="true"] { border-color: var(--sm-aqua, #5FD6E6); }
+        .ev-filter-zahl {
+            display: inline-block; min-width: 24px; margin-left: 8px; padding: 0 6px; border-radius: 12px;
+            line-height: 24px; text-align: center; font-weight: 700; box-sizing: border-box;
+            background: var(--sm-lime, #C6F432); color: var(--sm-auf-lime, #1d2a00);
+        }
+        .ev-filter-zahl[hidden] { display: none; }
         .filter-row-label {
             flex: 0 0 auto;
             padding: 0 4px 0 2px;
@@ -806,8 +818,8 @@
            badge palette (SD green, USB blue, internal neutral) so the filter
            selection and the badges read as the same vocabulary. */
         .filter-chip.storage-internal.active { background: rgba(255,255,255,0.10); }
-        .filter-chip.storage-sd.active       { background: rgba(16,185,129,0.18);  color: #34d399; border-color: rgba(16,185,129,0.38); }
-        .filter-chip.storage-usb.active      { background: rgba(59,130,246,0.18);  color: #60a5fa; border-color: rgba(59,130,246,0.38); }
+        .filter-chip.storage-sd.active       { background: rgba(16,185,129,0.18);  color: var(--text-gruen, #34d399); border-color: rgba(16,185,129,0.38); }
+        .filter-chip.storage-usb.active      { background: rgba(59,130,246,0.18);  color: var(--text-blau, #60a5fa); border-color: rgba(59,130,246,0.38); }
 
         /* Place chips can carry user-edited SafeLocation labels and
            Nominatim strings — both can be arbitrarily long ("Wonderfully
@@ -954,12 +966,12 @@
         .storage-chip.storage-sd {
             background: rgba(16,185,129,0.14);
             border-color: rgba(16,185,129,0.38);
-            color: #34d399;
+            color: var(--text-gruen, #34d399);
         }
         .storage-chip.storage-usb {
             background: rgba(59,130,246,0.14);
             border-color: rgba(59,130,246,0.38);
-            color: #60a5fa;
+            color: var(--text-blau, #60a5fa);
         }
 
         .recording-actions {
@@ -1074,17 +1086,6 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-        }
-
-        /* Belt-and-suspenders: while the video modal is open, also fully
-           hide the body-level theme FAB. The z-index bump above already
-           handles stacking, but on iOS Safari the native fullscreen API
-           creates a top-layer subtree that excludes body-level fixed
-           elements unless they're descendants — meaning the FAB would
-           re-appear inside the fullscreen world. Hiding via a class on
-           <html> is the universal off-switch. */
-        html.video-modal-open #bydThemePicker {
-            display: none !important;
         }
 
         .video-modal.active {
@@ -1996,7 +1997,7 @@
                         <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
                     </svg>
                 </button>
-                <span style="font-weight:600;" data-i18n="nav.events">Wächter-Clips</span>
+                <span style="font-weight:600;" data-i18n="nav.events">Aufnahmen</span>
                 <div style="width:40px;"></div>
             </div>
             <div class="events-container">
@@ -2013,15 +2014,10 @@
                         <span id="calendarBtnText" data-i18n="events.select_date">Tag wählen</span>
                     </button>
 
-                    <div class="filter-tabs">
-                        <button class="filter-tab active" data-filter="all" onclick="BYD.events.setFilter('all')" data-i18n="events.all">Alle</button>
-                        <button class="filter-tab" data-filter="sentry" onclick="BYD.events.setFilter('sentry')" data-i18n="events.badge_sentry">Wächter</button>
-                        <button class="filter-tab" data-filter="normal" onclick="BYD.events.setFilter('normal')" data-i18n="events.badge_normal">Fahrt</button>
-                        <button class="filter-tab" data-filter="proximity" onclick="BYD.events.setFilter('proximity')" data-i18n="events.badge_proximity">Annäherung</button>
-                        <button class="filter-tab" data-filter="replay" onclick="BYD.events.setFilter('replay')" data-i18n="events.tab_replays">Rückblicke</button>
-                        <button class="filter-tab" data-filter="ereignis" onclick="BYD.events.setFilter('ereignis')" data-i18n="events.tab_ereignisse">Ereignisse</button>
-                        <button class="filter-tab" data-filter="verbunden" onclick="BYD.events.setFilter('verbunden')" data-i18n="events.tab_verbunden">Verbunden</button>
-                    </div>
+                    <button class="calendar-toggle ev-filter-knopf" id="evFilterKnopf" type="button" aria-expanded="false" aria-controls="evFilterFeld">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
+                        <span data-i18n="events.filter_knopf">Filter</span><span class="ev-filter-zahl" id="evFilterZahl" hidden></span>
+                    </button>
 
                     <div class="storage-stats" id="storageStats">
                         <div class="storage-info">
@@ -2061,6 +2057,16 @@
                   calendar+type-tabs+storage stays uncluttered. Three labelled
                   rows below, each with its own "Any" to clear that dimension.
                 -->
+                <div id="evFilterFeld" class="ev-filter-feld" hidden>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all" onclick="BYD.events.setFilter('all')" data-i18n="events.all">Alle</button>
+                        <button class="filter-tab" data-filter="sentry" onclick="BYD.events.setFilter('sentry')" data-i18n="events.badge_sentry">Wächter</button>
+                        <button class="filter-tab" data-filter="normal" onclick="BYD.events.setFilter('normal')" data-i18n="events.badge_normal">Fahrt</button>
+                        <button class="filter-tab" data-filter="proximity" onclick="BYD.events.setFilter('proximity')" data-i18n="events.badge_proximity">Annäherung</button>
+                        <button class="filter-tab" data-filter="replay" onclick="BYD.events.setFilter('replay')" data-i18n="events.tab_replays">Rückblicke</button>
+                        <button class="filter-tab" data-filter="ereignis" onclick="BYD.events.setFilter('ereignis')" data-i18n="events.tab_ereignisse">Ereignisse</button>
+                        <button class="filter-tab" data-filter="verbunden" onclick="BYD.events.setFilter('verbunden')" data-i18n="events.tab_verbunden">Verbunden</button>
+                    </div>
                 <div class="actor-filter-rows">
                     <div class="filter-tabs filter-tabs-row2" data-filter-row="class">
                         <span class="filter-row-label" data-i18n="events.filter_what">Was:</span>
@@ -2144,7 +2150,8 @@
                         <span class="place-search-hits" id="placeSearchHits" aria-live="polite"></span>
                     </div>
                 </div>
-                
+                </div>
+
                 <!-- Recordings List -->
                 <div class="recordings-panel">
                     <div class="recordings-header">
@@ -2373,10 +2380,10 @@
 
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/events.js?v=zurueck14d2"></script>
     <script src="../shared/clips-verbinden.js?v=verb1"></script>
-    <script src="../shared/clip-keep.js?v=pn9"></script>
+    <script src="../shared/clip-keep.js?v=pn10"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
@@ -2404,6 +2411,34 @@
                 }
             });
         });
+    </script>
+    <script>
+    // Knopf „Filter“: Feld auf/zu und Zahl der gerade aktiven Filter (liest nur die vorhandenen Auswahlen)
+    (function () {
+        var knopf = document.getElementById('evFilterKnopf'), feld = document.getElementById('evFilterFeld');
+        var zahl = document.getElementById('evFilterZahl');
+        if (!knopf || !feld || !zahl) return;
+        function zaehlen() {
+            var n = 0, i, k = ['class', 'severity', 'proximity', 'storage', 'place'];
+            var art = feld.querySelector('.filter-tab.active');
+            if (art && art.getAttribute('data-filter') !== 'all') n++;
+            for (i = 0; i < k.length; i++) {
+                var an = feld.querySelector('.filter-chip.active[data-' + k[i] + ']');
+                if (an && an.getAttribute('data-' + k[i])) n++;
+            }
+            var suche = document.getElementById('placeSearchInput');
+            if (suche && suche.value) n++;
+            if (String(n) !== zahl.textContent) zahl.textContent = String(n);
+            zahl.hidden = !n;
+        }
+        knopf.onclick = function () {
+            feld.hidden = !feld.hidden;
+            knopf.setAttribute('aria-expanded', feld.hidden ? 'false' : 'true');
+        };
+        feld.addEventListener('input', zaehlen);
+        if (window.MutationObserver) new MutationObserver(zaehlen).observe(feld, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+        zaehlen();
+    })();
     </script>
 </body>
 </html>

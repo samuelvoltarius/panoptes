@@ -158,6 +158,9 @@
         setTimeout(function () { sperreBauen(); zurueckEinbauen(); }, 1500);
     }
 
-    window.PanoptesAnzeige = { pruefen: pruefen, fahrt: function () { return fahrt; } };
+    // app-shell.js legt unter demselben Namen die Auswahl-Helfer ab (display, waehler, setzenKern): ergänzen, nicht ersetzen
+    window.PanoptesAnzeige = window.PanoptesAnzeige || {};
+    window.PanoptesAnzeige.pruefen = pruefen;
+    window.PanoptesAnzeige.fahrt = function () { return fahrt; };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -103,6 +103,7 @@
     <string name="waechter_scharf">Armée</string>
     <string name="waehle_dock">Choisir une appli pour le dock</string>
     <string name="waehle_schnell">Choisir une appli pour la barre</string>
+    <string name="leiste_app">Ajouter appli</string>
     <string name="widget_akku">Batterie</string>
     <string name="widget_fahrzeug">Véhicule</string>
     <string name="widget_musik">Musique</string>

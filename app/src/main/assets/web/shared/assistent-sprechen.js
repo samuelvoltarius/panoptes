@@ -286,7 +286,7 @@
     function zeichnen(box, meldung) {
         box.textContent = '';
         if (!amAuto) {
-            box.appendChild(karte(t('titel', 'Frei sprechen'), t('nur_am_auto', 'Das stellst du am Bildschirm im Auto ein: Frag Panoptes → Sprechen.')));
+            box.appendChild(karte(t('titel', 'Frei sprechen'), t('nur_am_auto', 'Das stellst du am Bildschirm im Auto ein: Assistent → Sprechen.')));
             return;
         }
         var s = stand || {}, c = cloud || {};
@@ -480,7 +480,7 @@
             box.textContent = '';
             var k = karte(t('b_titel', 'Auto mit der KI steuern'), st.an
                 ? t('b_hilfe', 'Schreib, was passieren soll. Die KI schlägt es vor, und erst dein „Ja“ führt es aus.')
-                : t('b_aus', 'Am Auto unter Frag Panoptes → Sprechen einschalten.'));
+                : t('b_aus', 'Am Auto unter Assistent → Sprechen einschalten.'));
             box.appendChild(k);
             if (!st.an) return;
             var form = el('form', 'as-form'), feld = el('input', 'as-feld'), los = el('button', 'btn btn-primary as-knopf', t('b_los', 'Fragen'));

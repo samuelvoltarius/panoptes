@@ -1247,11 +1247,11 @@ BYD.core = {
         if (state === 'disconnected') {
             pill.textContent = i18nLookup('status.disconnected', 'Nicht verbunden');
             pill.style.background = 'rgba(239,68,68,0.18)';
-            pill.style.color = '#ef4444';
+            pill.style.color = 'var(--status-danger, #ef4444)';
         } else {
             pill.textContent = i18nLookup('status.stale', 'Nicht aktuell');
             pill.style.background = 'rgba(251,191,36,0.18)';
-            pill.style.color = '#f59e0b';
+            pill.style.color = 'var(--status-warning, #f59e0b)';
         }
         pill.style.display = '';
     },
@@ -1413,7 +1413,7 @@ BYD.core = {
         const evSohRow = document.getElementById('evSohRow');
         if (evSohEl && status.soh && status.soh.percent > 0) {
             evSohEl.textContent = status.soh.percent.toFixed(1) + '%';
-            evSohEl.style.color = status.soh.percent >= 90 ? '#22c55e' : status.soh.percent >= 80 ? '#5FD6E6' : status.soh.percent >= 70 ? '#fbbf24' : '#ef4444';
+            evSohEl.style.color = status.soh.percent >= 90 ? 'var(--text-gruen, #22c55e)' : status.soh.percent >= 80 ? 'var(--sm-aqua, #5FD6E6)' : status.soh.percent >= 70 ? 'var(--status-warning, #fbbf24)' : 'var(--status-danger, #ef4444)';
             if (evSohRow) evSohRow.style.display = '';
         }
 
@@ -1437,7 +1437,7 @@ BYD.core = {
                 if (fuelPercentEl) fuelPercentEl.textContent = Math.round(fuelPct) + '%';
                 if (fuelBarFill) fuelBarFill.style.width = Math.min(100, fuelPct) + '%';
                 if (fuelPercentEl) {
-                    fuelPercentEl.style.color = fuelPct <= 15 ? '#EF4444' : fuelPct <= 30 ? '#F59E0B' : '#FBBF24';
+                    fuelPercentEl.style.color = fuelPct <= 15 ? 'var(--status-danger, #EF4444)' : fuelPct <= 30 ? 'var(--status-warning, #F59E0B)' : 'var(--status-warning, #FBBF24)';
                 }
             } else {
                 fuelCard.style.display = 'none';

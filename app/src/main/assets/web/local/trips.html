@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <!--
       Bottom-tab manifest for Trips. Tabs apply to the LIST VIEW only;
       the DETAIL VIEW (#tripDetailView) is a sequential drill-in and
@@ -30,8 +30,8 @@
             { id: 'storage', label: 'Storage', i18n: 'trip.tab_storage', svg: '<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' }
         ];
     </script>
-    <script src="../shared/app-tabs.js?v=3"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <script src="../shared/app-tabs.js?v=4"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* ===== OLD WEBVIEW COMPAT (Chrome <88, Android 7.x) ===== */
         /* backdrop-filter needs -webkit- prefix on old Chrome */
@@ -153,7 +153,7 @@
             padding: 4px 16px;
             border-radius: var(--radius-full);
         }
-        .score-hero-label.excellent { color: #22C55E; background: rgba(34,197,94,0.1); }
+        .score-hero-label.excellent { color: var(--text-gruen, #22C55E); background: rgba(34,197,94,0.1); }
         .score-hero-label.good { color: var(--brand-primary); background: rgba(95,214,230,0.1); }
         .score-hero-label.average { color: var(--warning); background: rgba(245,158,11,0.1); }
         .score-hero-label.poor { color: var(--danger); background: rgba(239,68,68,0.1); }
@@ -196,7 +196,7 @@
             opacity: 0.5;
         }
         .score-tier-pill.active { opacity: 1; }
-        .score-tier-pill.t-excellent { background: rgba(34,197,94,0.15); color: #22C55E; }
+        .score-tier-pill.t-excellent { background: rgba(34,197,94,0.15); color: var(--text-gruen, #22C55E); }
         .score-tier-pill.t-good { background: rgba(95,214,230,0.15); color: var(--brand-primary); }
         .score-tier-pill.t-average { background: rgba(245,158,11,0.15); color: var(--warning); }
         .score-tier-pill.t-poor { background: rgba(239,68,68,0.15); color: var(--danger); }
@@ -269,7 +269,7 @@
             padding: 2px 8px;
             border-radius: var(--radius-full);
         }
-        .range-hero-delta.better { background: rgba(34,197,94,0.15); color: #22C55E; }
+        .range-hero-delta.better { background: rgba(34,197,94,0.15); color: var(--text-gruen, #22C55E); }
         .range-hero-delta.worse { background: rgba(239,68,68,0.15); color: var(--danger); }
         .range-hero-no-data {
             text-align: center;
@@ -352,9 +352,9 @@
             font-weight: 600;
             margin-top: 8px;
         }
-        .range-delta-capsule.better { background: rgba(34,197,94,0.15); color: #22C55E; }
+        .range-delta-capsule.better { background: rgba(34,197,94,0.15); color: var(--text-gruen, #22C55E); }
         .range-delta-capsule.worse { background: rgba(239,68,68,0.15); color: var(--danger); }
-        .range-delta-capsule.neutral { background: rgba(14,165,233,0.15); color: #0EA5E9; }
+        .range-delta-capsule.neutral { background: rgba(14,165,233,0.15); color: var(--text-himmel, #0EA5E9); }
         /* Cost formula capsule below circle */
         .cost-formula-capsule {
             display: inline-flex;
@@ -1267,7 +1267,7 @@
             padding: 2px 6px;
             border-radius: var(--radius-full);
         }
-        .route-comparison-delta.better { background: rgba(34,197,94,0.15); color: #22C55E; }
+        .route-comparison-delta.better { background: rgba(34,197,94,0.15); color: var(--text-gruen, #22C55E); }
         .route-comparison-delta.worse { background: rgba(239,68,68,0.15); color: var(--danger); }
 
         /* Trip Breakdown */
@@ -2149,10 +2149,10 @@
     </div>
 
     <script src="../shared/luftbild.js?v=1"></script>
-    <script src="../shared/panoptes-map.js?v=15"></script>
+    <script src="../shared/panoptes-map.js?v=16"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
-    <script src="../shared/core.js?v=pn11"></script>
+    <script src="../shared/core.js?v=pn12"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <script src="../shared/storage-budget.js?v=8"></script>
     <script src="../shared/ersparnis.js?v=3"></script>
@@ -2160,7 +2160,7 @@
     <script src="../shared/fahrtenbuch-zweck.js?v=1"></script>
     <script src="../shared/trip-zaehler.js?v=1"></script>
     <script src="../shared/pflege.js?v=2"></script>
-    <script src="../shared/trips.js?v=panoptes14"></script>
+    <script src="../shared/trips.js?v=panoptes15"></script>
     <script src="../shared/fahrt-statistik.js?v=7"></script>
     <script>
         function toggleSidebar() {

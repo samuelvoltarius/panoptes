@@ -11,11 +11,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0A2238">
-    <script src="../shared/theme.js?v=16"></script>
+    <script src="../shared/theme.js?v=18"></script>
     <script src="../shared/kartenquelle.js?v=7"></script>
-    <script src="../shared/app-shell.js?v=pn56"></script>
+    <script src="../shared/app-shell.js?v=pn58"></script>
     <script src="../shared/home-layout.js?v=2"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn21">
+    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
     <style>
         /* Startseite nach design/mockup/start.html */
         .home-page .main-content { padding: 0; }
@@ -86,8 +86,8 @@
                padding: 14px 6px; display: flex; flex-direction: column; align-items: center; font: 600 14px var(--family-body, sans-serif);
                cursor: pointer; text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent; }
         .act svg { width: 24px; height: 24px; color: var(--sm-aqua); margin-bottom: 8px; }
-        .act.primary { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
-        .act.primary svg { color: #1d2a00; }
+        .act.primary { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
+        .act.primary svg { color: var(--sm-auf-lime, #1d2a00); }
         .act.pending { opacity: .5; pointer-events: none; }
         .act[hidden] { display: none; }
         .act.on { border-color: var(--sm-aqua); background: rgba(67, 201, 219, .16); }
@@ -101,7 +101,7 @@
         .row .grow { flex: 1; }
         .hbtn { min-height: 48px; border: 1px solid var(--sm-line); background: rgba(255, 255, 255, .075); color: var(--on-surface); border-radius: 12px;
                 padding: 10px 14px; font: 600 14px var(--family-body, sans-serif); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
-        .hbtn.lime { background: var(--sm-lime); color: #1d2a00; border-color: transparent; }
+        .hbtn.lime { background: var(--sm-lime); color: var(--sm-auf-lime, #1d2a00); border-color: transparent; }
         .muted { color: var(--on-surface-variant); font-size: 14px; }
         /* Zustand */
         .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 10px; }
@@ -133,7 +133,7 @@
 
         /* Laden & Kosten, Fahrten */
         .big { font-family: var(--family-display); font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--on-surface); }
-        .spark { width: 100%; height: 70px; margin-top: 6px; display: block; }
+        .spark { color: var(--sm-lime); width: 100%; height: 70px; margin-top: 6px; display: block; }
         .list { list-style: none; margin: 0; padding: 0; }
         .list li { display: flex; align-items: center; padding: 11px 0; border-top: 1px solid var(--sm-line); font-size: 14px; color: var(--on-surface); }
         .list li:first-child { border-top: 0; }
@@ -267,6 +267,28 @@
             .gauge { width: 140px; height: 172px; border-radius: 70px 70px 28px 28px; }
             .map { height: 220px; }
         }
+        /* 0.1.43.62 Hell: eigene Flächen statt der dunklen Verläufe (27.12.) */
+        :root[data-theme="light"] .c-hero { background: linear-gradient(135deg, #FFFFFF, #DDEFF4); }
+        :root[data-theme="light"] .gauge { background: #557A86; border-color: rgba(0, 117, 138, .25); box-shadow: inset 0 0 28px rgba(10, 34, 56, .10); }
+        :root[data-theme="light"] .gauge .val { text-shadow: 0 1px 8px rgba(4, 16, 27, .75), 0 0 2px rgba(4, 16, 27, .6); }
+        :root[data-theme="light"] .gauge .val span { opacity: 1; }
+        :root[data-theme="light"] .gauge .water { background: linear-gradient(180deg, #1E9DB1, #0B5C66); }
+        :root[data-theme="light"] .gauge.low .water { background: linear-gradient(180deg, #D07A1F, #8a4b14); }
+        :root[data-theme="light"] .gauge.crit .water { background: linear-gradient(180deg, #D4502F, #7a2414); }
+        :root[data-theme="light"] .gauge .bolt { color: #B5F23D; }
+        :root[data-theme="light"] .band-bar { background: rgba(10, 34, 56, .10); }
+        :root[data-theme="light"] .map { background: #EAF1F3; }
+        :root[data-theme="light"] .stat { background: rgba(10, 34, 56, .05); }
+        :root[data-theme="light"] .act, :root[data-theme="light"] .hbtn { background: #FFFFFF; }
+        :root[data-theme="light"] .act.on { background: #D2EEF3; }
+        :root[data-theme="light"] .act.primary, :root[data-theme="light"] .hbtn.lime { background: var(--sm-lime); }
+        :root[data-theme="light"] .stopp.leise { color: var(--status-danger); border-color: var(--status-danger); }
+        html[data-theme="light"][data-home-layout="cockpit"] body.home-page { background: linear-gradient(145deg, #F4F8FB 0%, #E4EDF3 48%, #F1F6F9 100%); }
+        :root[data-theme="light"] .home-grid[data-home-layout="cockpit"] .hc { background: linear-gradient(145deg, #FFFFFF, #EEF4F8);
+            border-color: rgba(20, 50, 80, .16); box-shadow: 0 6px 18px rgba(20, 40, 70, .10); }
+        :root[data-theme="light"] .home-grid[data-home-layout="cockpit"] .hc h2 { color: var(--on-surface-variant); }
+        :root[data-theme="light"] .home-grid[data-home-layout="cockpit"] .vehicle-3d-entry { background: radial-gradient(circle at 50% 115%, rgba(73,170,220,.30), rgba(226,237,244,.9) 64%); }
+        :root[data-theme="light"] .home-grid[data-home-layout="cockpit"] .stat { background: rgba(10, 34, 56, .06); }
         [data-android-embed="1"] .home { padding-top: 16px; }
         /* 0.1.26 Heizen stoppen: groß und rot, solange Klima oder Akku heizt; leise, wenn der Klima-Zustand unbekannt ist */
         .stopp { display: block; width: 100%; min-height: 72px; margin: 0 0 14px; border: 0; border-radius: 18px; cursor: pointer;
@@ -393,9 +415,9 @@
                 <div class="big" id="hMonthCost">--</div>
                 <div class="muted" id="hMonthInfo">&nbsp;</div>
                 <svg class="spark" id="hSpark" viewBox="0 0 300 70" preserveAspectRatio="none">
-                    <defs><linearGradient id="hSparkG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B5F23D" stop-opacity=".45"/><stop offset="1" stop-color="#B5F23D" stop-opacity="0"/></linearGradient></defs>
+                    <defs><linearGradient id="hSparkG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
                     <path id="hSparkFill" d="" fill="url(#hSparkG)"/>
-                    <path id="hSparkLine" d="" fill="none" stroke="#B5F23D" stroke-width="2"/>
+                    <path id="hSparkLine" d="" fill="none" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <ul class="list" id="hChargeList"><li class="empty">&nbsp;</li></ul>
             </article>
@@ -435,12 +457,12 @@
 
 <script src="../shared/auth.js"></script>
 <script src="../shared/pwa-init.js?v=index2"></script>
-<script src="../shared/core.js?v=pn11"></script>
+<script src="../shared/core.js?v=pn12"></script>
 <script src="../shared/tacho-sicht.js?v=2"></script>
 <script src="../shared/ladeverlust-hinweis.js?v=2"></script>
 <script src="../shared/klima-stufe.js?v=2"></script>
 <script src="../shared/luftbild.js?v=1"></script>
-<script src="../shared/panoptes-map.js?v=15"></script>
+<script src="../shared/panoptes-map.js?v=16"></script>
 <script src="../shared/laden-nachfrage.js?v=2"></script>
 <script src="../shared/gewohnheit-karte.js?v=1"></script>
 <script src="../shared/start-karte.js?v=1"></script>
@@ -1106,6 +1128,11 @@
                 grid.textContent = '';
                 bs.forEach(function (b) {
                     if (!b || !b.id) return;
+                    // Schnellknopf, den es oben schon gibt (z. B. „Klima an“ als Favorit), nicht zweimal zeigen
+                    var a = b.action || {};
+                    var oben = a.type === 'vehicle' && Object.keys(a).length === 2
+                        ? { climate_on: 'hClimateBtn' }[a.command] : null;
+                    if (oben && $(oben) && $(oben).offsetParent) return;
                     var el = document.createElement('button');
                     el.type = 'button'; el.className = 'act';
                     el.innerHTML = '<svg><use href="#i-star"/></svg>';

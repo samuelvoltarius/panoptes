@@ -190,6 +190,7 @@ body.ot-tabs-on .toast-container { bottom: 96px; }
    centers against the tab cluster (icon-over-label) regardless of bar
    height, instead of riding stretched against the bar's full inner area
    which made the divider line and button feel off-center next to tabs. */
+.apply-kurz { display: none; }
 .bottom-tab-action {
     display: flex;
     align-items: center;
@@ -283,6 +284,9 @@ body.ot-tabs-on .toast-container { bottom: 96px; }
     .bottom-tab-action .btn > span {
         display: none;
     }
+    /* Der Haken behält am Handy einen Namen: „OK“ darunter, ohne breiter zu werden */
+    .bottom-tab-action #btnApply { -webkit-flex-direction: column; flex-direction: column; }
+    .bottom-tab-action #btnApply > span.apply-kurz { display: block; font-size: 12px; line-height: 14px; }
     .bottom-tab { min-width: 56px; padding: 6px 6px; }
     .bottom-tab-label { font-size: 14px; }
     .bottom-tab-icon { width: 20px; height: 20px; }

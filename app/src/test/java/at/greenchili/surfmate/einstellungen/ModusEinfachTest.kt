@@ -92,7 +92,7 @@ class ModusEinfachTest {
         assertEquals("jede Seite hat eine Stufe", Regex("""\{ href: '""").findAll(liste).count(), seiten.size)
         val einfach = seiten.filterValues { it == "a" }.keys
         assertEquals(setOf("index.html", "navi.html", "charging.html", "vehicle-control.html", "live-view.html",
-            "events.html", "waechter.html", "launcher.html", "system.html", "fehler-melden.html", "about.html"), einfach)
+            "events.html", "waechter.html", "display.html", "launcher.html", "system.html", "fehler-melden.html", "about.html"), einfach)
         // Notzugang und Fernzugang liegen auf system.html, „Alles zurück auf BYD“ beim Launcher, Rechtshinweise unter Über
         val sys = lies("app/src/main/assets/web/local/system.html")
         assertTrue(sys.contains("id=\"notzugang\"") || sys.contains("id='notzugang'") || sys.contains("notz.titel"))

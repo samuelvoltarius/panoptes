@@ -16,8 +16,8 @@
   "v": "13"
  },
  "abrp.js": {
-  "sha256": "17ffb0189e22b49910e2d2d46a25d5283d082a3c86f8ace6f47eff10c7234846",
-  "v": "apikey2"
+  "sha256": "e61ac1a74c18662c55429a39472c5416e98f785ce3394ce9e8c1144aae87054b",
+  "v": "apikey3"
  },
  "alles-verbinden.js": {
   "sha256": "287e7a5380f88cecea59a0fcc4c557e7679d6724da2b1659dc79ce633e17874b",
@@ -28,12 +28,12 @@
   "v": "2"
  },
  "anzeige.css": {
-  "sha256": "ff1102f56d96ebb05febfc441641498bd12221d57b08892e10ef0715294fd9a1",
-  "v": "6"
+  "sha256": "7d010407a18fd13df48ccd75268d959d2afe38453de1517dcad5829f30d64620",
+  "v": "7"
  },
  "anzeige.js": {
-  "sha256": "8cfb1342a2c44a82bce0acc308ec979115dc736259828a00448e9ab878c3c7dc",
-  "v": "6"
+  "sha256": "fe8e1c6df08d5f70782a9f3307637e256407716f789421ce9cf14962f6e1762d",
+  "v": "7"
  },
  "apk-installieren.js": {
   "sha256": "7ef163bdc68366f1bc880ceb183bdfece05133c3bdc0aed7df9e05b8bff6ab28",
@@ -48,28 +48,28 @@
   "v": "3"
  },
  "app-shell.css": {
-  "sha256": "71a2bfccbdea74f8b6b7f6fb9c169799e4676a990fc4d1c311c49ec585c6f005",
-  "v": "pn14"
+  "sha256": "c3c303ee4682aadb9da09e5b3f3bacc462e6d84eb5e04b2f352302e9ad923741",
+  "v": "pn16"
  },
  "app-shell.js": {
-  "sha256": "d269228dba19f525ad1b204d440ebc5e23f801ae485842f03b43b0722e3e8fed",
-  "v": "pn56"
+  "sha256": "8b2e52201065272feafa0c0315511b2bf5e46a6d2f95c04a9faa42fe530165bb",
+  "v": "pn58"
  },
  "app-tabs.css": {
-  "sha256": "861894cebd823663ca7126d7e04edf6d4f9d9133648f027f72e0295b0cea615a",
-  "v": "7"
+  "sha256": "0760166b434bc5f14bd859e18bd58b569fc74c4e27108041f8a1f8dde85cc0cc",
+  "v": "8"
  },
  "app-tabs.js": {
-  "sha256": "f7bb7722db90abefb6ceee53fb95248c737c691e52d134b59269c0d280a14d6c",
-  "v": "3"
+  "sha256": "ff7b2c4a3c3905d15b7e946227eb30985ade4ccd924f7f1339ab57b9d310810b",
+  "v": "4"
  },
  "app-updates.js": {
   "sha256": "5bbf6185832f1b126f33ce41917a043425c9a20fdb1f33498ea8e2a1d3725f5f",
   "v": "11"
  },
  "assistent-sprechen.js": {
-  "sha256": "06c6a530f5668729ce2ab7b37ef3a71d5400ff53817976b37b54725002d7970b",
-  "v": "1"
+  "sha256": "f60fabd544465a2e4dc732711fdae54456bd2ff6fb689927124dfec2487db8ee",
+  "v": "2"
  },
  "assistenz-hinweis.js": {
   "sha256": "eb08f98acf32bc2fe76d9c2a714ed24f642e57396b18b90d867056e0d6eb6821",
@@ -88,24 +88,24 @@
   "v": "1"
  },
  "automations.css": {
-  "sha256": "100f5873bdfa64ce6e4d73d5937e2fa13ab991b56d0bfb459b9eb1d91bda756a",
-  "v": "av57"
+  "sha256": "1c80b486dbdf1f477b34ca977e76d1a2230454556da1bb4b581f33bda31b7972",
+  "v": "av58"
  },
  "automations.js": {
   "sha256": "98a4155e5cc43d82795a4fb54c8bfbb612a8f50e696e97d3a57e14f205af85e6",
   "v": "av80"
  },
  "backup-flow.js": {
-  "sha256": "21c989a37d2833e450fe89fec5079600428a5b999b09ba461eb8bbe56b8005c5",
-  "v": "4"
+  "sha256": "c2e82a0ef92cea5311e84dab3b98e51e06b88cc61900bf7fa44258d705e56a58",
+  "v": "5"
  },
  "befehle-kacheln.css": {
-  "sha256": "315aa7d6b3f9891cf4370dd82df2298901dca06ec5ad625b6285dc8aae75ef2c",
-  "v": "2"
+  "sha256": "fcd81f6ca002a71a02310c6dfe1d6d3b60a7f8d279f5149474198b9eb7d2d808",
+  "v": "3"
  },
  "befehle-kacheln.js": {
-  "sha256": "d698afd70f201f6d9a5bf894d1ecc9c131ad969446b5c1499b3a39d657921e54",
-  "v": "1"
+  "sha256": "98018be0d6e0a57f50740fb30f2818149292c6bb64877ec4b53cbde1c8a167a5",
+  "v": "2"
  },
  "befehlslog.js": {
   "sha256": "71a01b30cfc9121696384828d02ad9cdc00b0115d0b2308c336d4aa4503fc82b",
@@ -140,8 +140,8 @@
   "v": "55"
  },
  "clip-keep.js": {
-  "sha256": "59c1f7e5a3ea6853ee577f292462feb76e83b85bbb34b7452ccdc13c3f37a72b",
-  "v": "pn9"
+  "sha256": "efa9d6b14e2457b0e82c8624ea4a0267c14ce549cd8005b761e019b6520980fd",
+  "v": "pn10"
  },
  "clips-verbinden.js": {
   "sha256": "36b049c38ca951d8ee3f203dc030706e83f0b73ab29125c3e66b54b3c11598fa",
@@ -156,8 +156,8 @@
   "v": "1"
  },
  "communicate.css": {
-  "sha256": "a153387b0a262ccf304779a964b477919b3f761fcef672cea773616ba9d45d47",
-  "v": "6"
+  "sha256": "828912daccbcb5b5f36e0736b52755953d55242f85e4ee1ccec2302daa7c22f2",
+  "v": "7"
  },
  "communicate.js": {
   "sha256": "154e21bbd739c05eb92d2cb65bf1329080bdd0b7829af9755450cd18cf913ebf",
@@ -176,12 +176,12 @@
   "v": "1"
  },
  "core.js": {
-  "sha256": "dc1466071aa9d3706bac1ab0759af6fe92a4bf06945adf6c0ccfe438c9c500e1",
-  "v": "pn11"
+  "sha256": "896a0fe62b91e9a4e806f877c5ff98b876d910b877d39948b407365004c9599a",
+  "v": "pn12"
  },
  "design-tokens.css": {
-  "sha256": "eca4436a29fec74ca1cd843b59cfa8904a477fc7abd83d6f645ff8d6631c5ea2",
-  "v": "pn3"
+  "sha256": "591bdc35b54935688b73ba691dd0f5c27d6904bb1b62eb6dc13f000bd4d54b06",
+  "v": "pn4"
  },
  "display-werkzeuge.js": {
   "sha256": "09eeb1ef2837386fa83fbeb3623bea32b049cd1fed049116c340398cf9ac8c83",
@@ -196,8 +196,8 @@
   "v": "16"
  },
  "einstellungen.js": {
-  "sha256": "00e44093af8c28f38c2c56ff622a652902e0d15d3412c486994d03b02c57f5ce",
-  "v": "pn10"
+  "sha256": "357c9dcf5228aa659975a869df7d91632795276a3b578a974ea2fc95fdf180a9",
+  "v": "pn11"
  },
  "ersparnis.js": {
   "sha256": "8ee818e8c0572222ff1980fc5ad73712b9f8a682cea6cb76024fc5091301a521",
@@ -244,12 +244,12 @@
   "v": "12"
  },
  "guard-trigger.js": {
-  "sha256": "c2a000a00c338eba277312791af77ea83887dbbb16762268eeec2cb40f60c805",
-  "v": "pn10"
+  "sha256": "5caefaf55107a640a63a421b1b3485dd5fb4f8e238baa965b67efe0104bbfff5",
+  "v": "pn11"
  },
  "hinweise.js": {
-  "sha256": "60e7575db3614dff45cfcb628945369a9b9ea0e049b54c5296073d0a7c41569c",
-  "v": "pn11"
+  "sha256": "d1ee845d85341e637e22d0314c4e15213c5241b8d1e61c21d6ae5e2c6039c61f",
+  "v": "pn12"
  },
  "home-layout.js": {
   "sha256": "394d5ba8d61ea21a86de0b4483c256d9af7417344907dc8d0ea08c8e53c24d1e",
@@ -324,8 +324,8 @@
   "v": "6"
  },
  "neuigkeiten.js": {
-  "sha256": "7ba8443e0ccf170162552d1e4b9a5ed8f5ba7f8780313a6786e4699cb52d7b0f",
-  "v": "4"
+  "sha256": "8b8785cc7f664fdb620223220b9df7c6574d89d946690203fb76067410d1b82b",
+  "v": "5"
  },
  "notif-log.js": {
   "sha256": "d7ed7c5ab16409ebe30058e5052a7dde6413af8dc81b59846d921404203e8234",
@@ -348,8 +348,8 @@
   "v": "2"
  },
  "panoptes-map.js": {
-  "sha256": "e66a3a629e83587051890a3ae336d670d91c03f925b653c349cfa5d0de438baf",
-  "v": "15"
+  "sha256": "5fa71f75fdd201b1dde828aca1f97b27f6b3adb7557e1d67c0b95e3bf19d7c73",
+  "v": "16"
  },
  "parking-settings.js": {
   "sha256": "86c739e08112f6af3e1ec951f7f00f4b40e0e0fe2b88edc5fa2eca4bb65a1fc3",
@@ -360,8 +360,8 @@
   "v": "12"
  },
  "performance.js": {
-  "sha256": "ad83073a992c88de114ade9710142a7553354aac5ab1bc8861bc5df8793611d8",
-  "v": "17"
+  "sha256": "ba5aff80eaccdfaf531c114601d13aa84253d0d00119c48667db02e86946313b",
+  "v": "18"
  },
  "pflege.js": {
   "sha256": "1636294cf8c9488831eed3ad9eb47ec1bda459961ae89a0de3f406fca371b5df",
@@ -380,8 +380,8 @@
   "v": "index2"
  },
  "recording.js": {
-  "sha256": "ee612eec10dd78bfd094ae758cf15ae9a651d597fe83b27d8a8071c380e66a86",
-  "v": "budget20"
+  "sha256": "eed4bb9dcd84ee4d72a0eb8391f33d5cd694a625fb522a29bf608ac7e0074142",
+  "v": "budget21"
  },
  "regel-satz.js": {
   "sha256": "c2f2132f148edfdd772898e55ef4b9b0ba59ae165e7504215d1712c57f885b83",
@@ -404,16 +404,16 @@
   "v": "zugriff1"
  },
  "roi-schedule.js": {
-  "sha256": "ca172c1964e9c4b2d2c92c60e381d5374b75c38e4ea33e43cb646d600b829f1c",
-  "v": "4"
+  "sha256": "530a3f4498c85b78bb5dc61f3fb04d3e0482dcebfc934e4961c102bc5fe6ae38",
+  "v": "5"
  },
  "safe-locations.js": {
   "sha256": "8e89341485a65db0203243f7e48f2b681e4c3af714157be5e503f1d92019b0fb",
   "v": "ml5"
  },
  "seat-positions.css": {
-  "sha256": "75aacff0c7def3e60597616a8da57ed0646cb0854dc69c191d2c6f55c05d0a5d",
-  "v": "10"
+  "sha256": "d9032157b067c475d9e3161c49c2abf605b76723bdb4145ae7319de252a65fe1",
+  "v": "11"
  },
  "seat-positions.js": {
   "sha256": "5450d4720800cdda6ec95f807243b940d2395ee676a74b6aa5636faeee7785cf",
@@ -452,12 +452,12 @@
   "v": "index6"
  },
  "styles.css": {
-  "sha256": "c5060206024557e7cf24fa48fe56cff078ebdc1e7bfbdac6094d024c99ad8c65",
-  "v": "pn21"
+  "sha256": "92a09a7107a4b87077d26f3a88e0d97d52663d073792d7fb8f8c08cce75810ca",
+  "v": "pn23"
  },
  "surveillance.js": {
-  "sha256": "73418a95682b963cfd3649a5c2085854fdab51b63b2445e483250ee69f74fac6",
-  "v": "survtoggle19"
+  "sha256": "74017078bf30a66a47b5f6c3020dbfdeae7db1fb467be3ddf731947e10fd4d60",
+  "v": "survtoggle20"
  },
  "system-overview.js": {
   "sha256": "0e692009d37d2331c2e367790fd20ed862de7c0f7a062b1d5607d3f8ad79f590",
@@ -524,8 +524,8 @@
   "v": "1"
  },
  "theme.js": {
-  "sha256": "21f62e54d9b287f5627c08368c8e494a30d14e39f38c330378fad753670f75ac",
-  "v": "16"
+  "sha256": "9feb7856bee7579ace5ef6ae942053e895deb7d2cd2bcab2cd564e9c16858672",
+  "v": "18"
  },
  "three.min.js": {
   "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95",
@@ -536,16 +536,16 @@
   "v": "1"
  },
  "trips.js": {
-  "sha256": "b61e9b9ee3b310c68fb70afb737f880f6b4efa4e887f342271ab1d50cbb70dd5",
-  "v": "panoptes14"
+  "sha256": "46a80e92a2e7e188e70850ab0d269877d646ead61e3206cbaa69da73cd5b83b5",
+  "v": "panoptes15"
  },
  "ts-https.js": {
   "sha256": "f2de951e18771994bb10e4468b7161f31fc98b6781d4c4c92ad8128ae1f180cc",
   "v": "4"
  },
  "vehicle-control.css": {
-  "sha256": "68cce358e1a97f015718119feaee67ceb3ef54407ca0e34d25a4652bef996627",
-  "v": "53"
+  "sha256": "de132f216091735baeb40d19d7c8aa5ff607dff70c21daecbab64d7c0ace05cb",
+  "v": "54"
  },
  "vehicle-control.js": {
   "sha256": "84d72d2b1a0555ef364987be46510002192f7f24ea1c382dd1ba110c4eba28ce",
@@ -580,8 +580,8 @@
   "v": "1"
  },
  "zaehlen-frage.js": {
-  "sha256": "2c63da9c1d63098463bf22205c6ec6e1443c2e424dcac5d6a5d44af8e2c1fd18",
-  "v": "1"
+  "sha256": "c3446f18055d00bc46ac18d56614510f622cfe7d379c871fed2cda57b4314d73",
+  "v": "2"
  },
  "zugangscode.js": {
   "sha256": "2620d4245abf1124595abfd433b6972e2f91d43b54424d558ab761fc8a24c920",
