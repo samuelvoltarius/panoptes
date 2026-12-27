@@ -57,8 +57,10 @@ static void rgbToGray(const uint8_t* rgb, uint8_t* gray, int width, int height) 
 static void extractInnerCoreTemplate(
     const uint8_t* gray, int width, int height,
     int x, int y, int w, int h,
-    uint8_t* templateOut)
+    TrackedObject& track)
 {
+    uint8_t* templateOut = track.templateData;
+    track.tmplOffX = track.tmplOffY = track.tmplW = track.tmplH = 0;
     // Shrink bbox by 15% on each side
     int shrinkX = (int)(w * INNER_CORE_SHRINK);
     int shrinkY = (int)(h * INNER_CORE_SHRINK);
@@ -89,6 +91,10 @@ static void extractInnerCoreTemplate(
         memset(templateOut, 128, TRACKER_TEMPLATE_SIZE * TRACKER_TEMPLATE_SIZE);
         return;
     }
+    track.tmplOffX = x1 - x;
+    track.tmplOffY = y1 - y;
+    track.tmplW = bw;
+    track.tmplH = bh;
 
 #ifdef USE_OPENCV_IMGPROC
     cv::Mat src(height, width, CV_8UC1, const_cast<uint8_t*>(gray));
@@ -113,72 +119,60 @@ static void extractInnerCoreTemplate(
 // around the last known position. At 10 FPS, a person moves at most ~40px
 // per frame. The search ROI is [lastBbox expanded by MAX_MOVEMENT_PER_FRAME].
 //
-// The search region is resized so the object appears at template scale,
-// then cv::matchTemplate finds the peak NCC score.
+// Vorlage und Suchbereich werden je Achse gleich skaliert (nie vergroessert),
+// dann sucht cv::matchTemplate die beste Stelle. Bis 0.1.43.57 wurde der
+// Suchbereich gleichmaessig, die Vorlage aber auf 64x64 verzerrt: bei hohen,
+// schmalen Rahmen (Menschen) passte das nie. Aufgefallen ist es nicht, weil
+// OpenCV fehlte und dieser Teil nie lief.
 // ============================================================================
 
 #ifdef USE_OPENCV_IMGPROC
 static float matchInMicroRoi(
     const uint8_t* gray, int width, int height,
-    const uint8_t* tmpl,
-    int lastX, int lastY, int lastW, int lastH,
+    const TrackedObject& t,
     int* outX, int* outY)
 {
-    // Micro-ROI: last bbox expanded by MAX_MOVEMENT_PER_FRAME on all sides
-    int roiX1 = std::max(0, lastX - MAX_MOVEMENT_PER_FRAME);
-    int roiY1 = std::max(0, lastY - MAX_MOVEMENT_PER_FRAME);
-    int roiX2 = std::min(width, lastX + lastW + MAX_MOVEMENT_PER_FRAME);
-    int roiY2 = std::min(height, lastY + lastH + MAX_MOVEMENT_PER_FRAME);
+    *outX = t.x;
+    *outY = t.y;
+    if (t.tmplW < 4 || t.tmplH < 4) return 0.0f;
+
+    // Suchbereich: letzte Lage des Vorlagen-Ausschnitts, je Seite um die groesste Bewegung erweitert
+    int innerX = t.x + t.tmplOffX;
+    int innerY = t.y + t.tmplOffY;
+    int roiX1 = std::max(0, innerX - MAX_MOVEMENT_PER_FRAME);
+    int roiY1 = std::max(0, innerY - MAX_MOVEMENT_PER_FRAME);
+    int roiX2 = std::min(width, innerX + t.tmplW + MAX_MOVEMENT_PER_FRAME);
+    int roiY2 = std::min(height, innerY + t.tmplH + MAX_MOVEMENT_PER_FRAME);
     int roiW = roiX2 - roiX1;
     int roiH = roiY2 - roiY1;
+    if (roiW < t.tmplW || roiH < t.tmplH) return 0.0f;
 
-    // ROI must be larger than template after scaling
-    if (roiW < lastW || roiH < lastH || lastW < 4 || lastH < 4) {
-        *outX = lastX;
-        *outY = lastY;
-        return 0.0f;
-    }
+    const float scaleX = std::min(1.0f, (float)TRACKER_TEMPLATE_SIZE / t.tmplW);
+    const float scaleY = std::min(1.0f, (float)TRACKER_TEMPLATE_SIZE / t.tmplH);
+    const int tw = std::max(4, (int)std::lround(t.tmplW * scaleX));
+    const int th = std::max(4, (int)std::lround(t.tmplH * scaleY));
+    const int sw = std::max(tw, (int)std::lround(roiW * scaleX));
+    const int sh = std::max(th, (int)std::lround(roiH * scaleY));
 
     cv::Mat frameMat(height, width, CV_8UC1, const_cast<uint8_t*>(gray));
-    cv::Mat roi = frameMat(cv::Rect(roiX1, roiY1, roiW, roiH));
+    cv::Mat scaledRoi, scaledTmpl;
+    cv::resize(frameMat(cv::Rect(roiX1, roiY1, roiW, roiH)), scaledRoi, cv::Size(sw, sh), 0, 0, cv::INTER_LINEAR);
+    cv::Mat tmplMat(TRACKER_TEMPLATE_SIZE, TRACKER_TEMPLATE_SIZE, CV_8UC1, const_cast<uint8_t*>(t.templateData));
+    cv::resize(tmplMat, scaledTmpl, cv::Size(tw, th), 0, 0, cv::INTER_LINEAR);
 
-    // Scale the ROI so the object appears at TRACKER_TEMPLATE_SIZE.
-    // This normalizes for the object's current size in the frame.
-    float scaleX = (float)TRACKER_TEMPLATE_SIZE / lastW;
-    float scaleY = (float)TRACKER_TEMPLATE_SIZE / lastH;
-    float scale = std::min(scaleX, scaleY);
+    // Einfarbige Vorlage: matchTemplate liefert dann ueberall 1,0 und die Spur wuerde wandern.
+    cv::Scalar mittel, streuung;
+    cv::meanStdDev(scaledTmpl, mittel, streuung);
+    if (streuung[0] < 1.0) return 0.0f;
 
-    // Clamp scale to prevent absurd resize (object too small or too large)
-    scale = std::max(0.1f, std::min(scale, 4.0f));
-
-    int scaledW = (int)(roiW * scale);
-    int scaledH = (int)(roiH * scale);
-
-    if (scaledW <= TRACKER_TEMPLATE_SIZE + 2 || scaledH <= TRACKER_TEMPLATE_SIZE + 2) {
-        *outX = lastX;
-        *outY = lastY;
-        return 0.0f;
-    }
-
-    cv::Mat scaledRoi;
-    cv::resize(roi, scaledRoi, cv::Size(scaledW, scaledH), 0, 0, cv::INTER_LINEAR);
-
-    cv::Mat tmplMat(TRACKER_TEMPLATE_SIZE, TRACKER_TEMPLATE_SIZE, CV_8UC1,
-                    const_cast<uint8_t*>(tmpl));
-
-    // NCC template matching
     cv::Mat result;
-    cv::matchTemplate(scaledRoi, tmplMat, result, cv::TM_CCOEFF_NORMED);
-
-    // Find peak
+    cv::matchTemplate(scaledRoi, scaledTmpl, result, cv::TM_CCOEFF_NORMED);
     double minVal, maxVal;
     cv::Point minLoc, maxLoc;
     cv::minMaxLoc(result, &minVal, &maxVal, &minLoc, &maxLoc);
 
-    // Map peak location back to original frame coordinates
-    *outX = roiX1 + (int)(maxLoc.x / scale);
-    *outY = roiY1 + (int)(maxLoc.y / scale);
-
+    *outX = roiX1 + (int)std::lround(maxLoc.x / scaleX) - t.tmplOffX;
+    *outY = roiY1 + (int)std::lround(maxLoc.y / scaleY) - t.tmplOffY;
     return (float)maxVal;
 }
 #endif
@@ -256,7 +250,7 @@ int tracker_startTrack(
     uint8_t grayBuf[320 * 240];
     if (width * height <= 320 * 240) {
         rgbToGray(frame, grayBuf, width, height);
-        extractInnerCoreTemplate(grayBuf, width, height, x, y, w, h, t.templateData);
+        extractInnerCoreTemplate(grayBuf, width, height, x, y, w, h, t);
     }
 
     return slot;
@@ -293,9 +287,7 @@ void tracker_update(
         // Run micro-ROI NCC template matching
         int newX, newY;
         float confidence = matchInMicroRoi(
-            grayBuf, width, height,
-            t.templateData,
-            t.x, t.y, t.w, t.h,
+            grayBuf, width, height, t,
             &newX, &newY);
 
         t.lastConfidence = confidence;
@@ -330,6 +322,8 @@ void tracker_update(
                 }
             }
         } else {
+            // Spur schwach: die KI gleich nachsehen lassen, statt sie nach 2 s still zu verlieren.
+            t.needsYoloVerification = true;
             t.lostFrameCount++;
             if (t.lostFrameCount >= TRACKER_LOST_FRAMES_MAX) {
                 t.active = false;
@@ -426,7 +420,7 @@ void tracker_refreshTemplate(
             if (width * height <= 320 * 240) {
                 rgbToGray(frame, grayBuf, width, height);
                 extractInnerCoreTemplate(grayBuf, width, height,
-                                         newX, newY, newW, newH, t.templateData);
+                                         newX, newY, newW, newH, t);
             }
             break;
         }

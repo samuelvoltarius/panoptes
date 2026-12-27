@@ -872,6 +872,17 @@ public class HttpServer {
                     return;
                 }
             }
+            // 26.12.2026 agent/2: Ausführung eines KI-Vorschlags. Nur wenn der Körper „agent_marke“ trägt; danach gelten alle
+            // Prüfungen des Endpunkts wie beim eigenen Knopf.
+            if (body != null && body.contains(BesitzerKiApi.MARKE)) {
+                org.json.JSONObject nein = BesitzerKiApi.pruefe(method, pathOnly, body, BesitzerKiApi.geraet(),
+                        LocaleManager.get(), System.currentTimeMillis());
+                if (nein != null) {
+                    HttpResponse.sendJson(out, 409, nein.toString());
+                    client.close();
+                    return;
+                }
+            }
             SchreibProtokoll.melde(method, path, AuthMiddleware.isExternRequest(), client.getInetAddress() != null && client.getInetAddress().isLoopbackAddress(),
                     AuthMiddleware.isExternRequest() ? AuthMiddleware.requestKopplungsId() : AuthMiddleware.requestWebKopplungsId(),
                     BefehlsLog.aktion());

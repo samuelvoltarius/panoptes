@@ -51,4 +51,11 @@
     <string name="sh_e_wo_bin_ich">Megnevezi a helyet, ha hálózat nélkül is ismert. Csak olvas.</string>
     <string name="sh_t_reichweite">Hatótáv</string>
     <string name="sh_e_reichweite">Megmondja az elektromos hatótávot km-ben. Csak olvas.</string>
+    <string name="sh_frei_titel">Kérdezz szabadon</string>
+    <string name="sh_frei_an">Koppints a „Beszélj most” gombra és kérdezz. Egy MI válaszol.</string>
+    <string name="sh_frei_aus">Egy MI-vel szabadon is kérdezhetsz. Ezt egyszer kell beállítani.</string>
+    <string name="sh_frei_fragen">Mennyit fogyasztottam ezen a héten?|Mennyibe került a töltés a múlt hónapban?|Eljutok Linzig?|Hol tölthetek a közelben?</string>
+    <string name="sh_frei_fenster">Nyisd ki a bal első ablakot</string>
+    <string name="sh_frei_fenster_ja">Az ablakok és a csomagtartó csak akkor mozdulnak, ha az „Igen” gombra koppintasz.</string>
+    <string name="sh_frei_einrichten">Beállítás</string>
 </resources>

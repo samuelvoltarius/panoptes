@@ -325,7 +325,8 @@ public class KiSperreTest {
             });
         }
         java.util.Collections.sort(nutzer);
-        assertEquals(java.util.Arrays.asList("GenAiAction.java", "GenAiAutomation.java"), nutzer);
+        // 26.12.2026: zwei neue KI-Wege benutzen die Sperre; Nutzer-Wege weiterhin keiner
+        assertEquals(java.util.Arrays.asList("AssistentAmAuto.java", "BesitzerKi.java", "GenAiAction.java", "GenAiAutomation.java"), nutzer);
     }
 
     // ------------------------------------------------------------------ Hilfen

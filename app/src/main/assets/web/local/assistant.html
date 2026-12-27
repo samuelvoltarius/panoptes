@@ -10,6 +10,7 @@
     <script>
         window.OT_TABS = [
             { id: 'assistant', label: 'Assistant', i18n: 'genai.tab_assistant', svg: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>' },
+            { id: 'sprechen', label: 'Speaking', i18n: 'sprechen.reiter', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/>' },
             { id: 'provider', label: 'Provider', i18n: 'genai.tab_provider', svg: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>' },
             { id: 'privacy', label: 'Privacy', i18n: 'genai.tab_privacy', svg: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' }
         ];
@@ -209,6 +210,24 @@
             color: #fff; border-color: transparent; background: var(--danger);
             box-shadow: 0 0 0 4px rgba(239, 68, 68, .18);
         }
+        /* Reiter „Sprechen“ und KI-Vorschläge im Browser (assistent-sprechen.js) */
+        .as-karte { margin-bottom: 14px; }
+        .as-titel { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .as-hilfe { display: block; font-size: 16px; line-height: 1.45; color: var(--text-secondary); margin: 2px 0 8px; }
+        .as-hinweis { font-size: 17px; line-height: 1.45; font-weight: 600; margin: 8px 0; }
+        .as-knopf { min-height: 56px; font-size: 17px; padding: 10px 18px; margin: 8px 8px 0 0; }
+        .as-schalter { display: flex; align-items: flex-start; min-height: 56px; padding: 8px 0; font-size: 18px; cursor: pointer; }
+        .as-schalter input { width: 30px; height: 30px; flex: none; margin: 2px 14px 0 0; }
+        .as-stufe { display: flex; align-items: center; min-height: 56px; padding: 6px 0; font-size: 18px; border-bottom: 1px solid var(--border-subtle); }
+        .as-stufe > span:nth-child(2) { flex: 1; min-width: 0; }
+        .as-nr { width: 34px; height: 34px; line-height: 34px; text-align: center; flex: none; margin-right: 14px; border-radius: 50%; font-weight: 700; background: var(--bg-elevated); color: var(--text-secondary); }
+        .as-stufe.is-ok .as-nr { background: var(--brand-primary-container); color: var(--brand-primary); }
+        .as-ok { font-size: 16px; margin-left: 10px; color: var(--text-secondary); }
+        .as-rueckfrage { margin: 12px 0; padding: 14px; border: 2px solid var(--brand-primary); border-radius: 12px; font-size: 18px; line-height: 1.45; }
+        .as-meldung { min-height: 24px; margin-top: 10px; font-size: 17px; }
+        .as-liste { margin: 6px 0; padding-left: 22px; font-size: 17px; line-height: 1.5; }
+        .as-wahl, .as-feld { min-height: 56px; font-size: 18px; padding: 8px 12px; margin-top: 8px; width: 100%; box-sizing: border-box; border-radius: 10px; border: 2px solid var(--border-color); background: var(--bg-elevated); color: var(--text-primary); }
+        .as-antwort { margin-top: 10px; font-size: 18px; line-height: 1.45; }
         .ai-voice-note { margin: 8px 2px 0; font-size: 14px; color: var(--text-muted); }
         .ai-voice-note.is-live { color: var(--danger); font-weight: 650; }
 
@@ -366,6 +385,9 @@
                         </div>
                     </div>
 
+                    <!-- Nur im Browser mit Vollzugriff: KI schlägt vor, Ausführung erst nach „Ja“ (agent/2) -->
+                    <div id="kiSteuern" hidden></div>
+
                     <div class="ai-local-grid">
                         <div class="card">
                             <div class="card-header">
@@ -426,7 +448,7 @@
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                                     </button>
                                 </form>
-                                <div class="ai-voice-note" id="genAiVoiceNote" data-i18n="genai.voice_note">Das Mikrofon erscheint nur bei Anbietern, die selbst live sprechen können. Panoptes baut keine eigene Spracherkennung dazwischen.</div>
+                                <div class="ai-voice-note" id="genAiVoiceNote" data-i18n="genai.voice_note">Zum Sprechen tippe auf „Sprechen“ und richte das Zuhören ein.</div>
                             </div>
                         </div>
                     </div>
@@ -572,6 +594,10 @@
                     </div>
                 </section>
 
+                <section data-tab="sprechen">
+                    <div id="assistentSprechen" data-tab="sprechen"></div>
+                </section>
+
                 <section data-tab="provider">
                     <div class="card" data-tab="provider">
                         <div class="card-header">
@@ -649,7 +675,7 @@
                                         <input class="md-input" id="genAiRealtimeModel" type="text" maxlength="200" autocomplete="off" placeholder=" ">
                                         <label class="md-label" for="genAiRealtimeModel" data-i18n="genai.custom_realtime_model">Eigener Modellname für Live-Sprache</label>
                                     </div>
-                                    <span class="md-supporting" data-i18n="genai.realtime_hint">Nur für Anbieter, die selbst live sprechen können. Panoptes schaltet nie eine eigene Spracherkennung dazwischen.</span>
+                                    <span class="md-supporting" data-i18n="genai.realtime_hint">Nur für Anbieter, die selbst live sprechen können. Mit allen anderen geht es über „Sprechen“.</span>
                                 </div>
                             </div>
 
@@ -714,7 +740,8 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/core.js?v=pn10"></script>
     <script src="../shared/klima-stufe.js?v=2"></script>
-    <script src="../shared/genai.js?v=14"></script>
+    <script src="../shared/genai.js?v=15"></script>
+    <script src="../shared/assistent-sprechen.js?v=1"></script>
     <script>
         // Datenschutz (0.1.8): an der Schlüssel-Eingabe klar sagen, wohin die Anfragen gehen.
         (function () {
@@ -750,6 +777,7 @@
             BYD.i18n.init().then(function () {
                 BYD.core.init();
                 GenAI.init();
+                PanoptesSprechen.start();
             });
         });
     </script>

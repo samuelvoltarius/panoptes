@@ -318,6 +318,16 @@ public final class SprachCloudApiHandler {
         synchronized void vergessen() { zeiten.clear(); }
     }
 
+    /** {Erkennung, Stimme}: freigegeben, gewählt und mit Schlüssel? */
+    static boolean[] bereit() {
+        try {
+            SprachCloudConfig c = cfg(kern);
+            return new boolean[]{c.sttBereit(), c.ttsBereit()};
+        } catch (Throwable t) {
+            return new boolean[]{false, false};
+        }
+    }
+
     /** Nur für Tests. */
     static void bremsenVergessen() {
         HOEREN.vergessen();

@@ -404,14 +404,16 @@
 
             var voice = document.getElementById('genAiVoiceBtn');
             var voiceNote = document.getElementById('genAiVoiceNote');
-            var voiceReady = !!s.enabled && !!s.nativeRealtimeAudioAvailable;
+            var diktat = this.diktatBereit();
+            var hoert = diktat && PanoptesSprechen.hoertZu();
+            var voiceReady = diktat || (!!s.enabled && !!s.nativeRealtimeAudioAvailable);
             if (voice) {
                 voice.disabled = !voiceReady
                     && !this.voiceActive && !this.voiceStarting;
-                voice.classList.toggle('is-live', this.voiceActive);
+                voice.classList.toggle('is-live', this.voiceActive || hoert);
                 voice.setAttribute(
                     'aria-pressed',
-                    this.voiceActive || this.voiceStarting ? 'true' : 'false');
+                    this.voiceActive || this.voiceStarting || hoert ? 'true' : 'false');
                 voice.setAttribute(
                     'aria-label',
                     this.voiceActive || this.voiceStarting
@@ -428,7 +430,9 @@
             if (voiceNote) {
                 voiceNote.classList.toggle(
                     'is-live', this.voiceActive || this.voiceStarting);
-                if (this.voiceStarting) {
+                if (diktat) {
+                    voiceNote.textContent = this.diktatText || t('sprechen.diktat_hinweis');
+                } else if (this.voiceStarting) {
                     voiceNote.textContent = t('genai.connecting_realtime');
                 } else if (this.voiceActive) {
                     var phase = this.voicePhase === 'speaking'
@@ -673,7 +677,35 @@
                 });
         },
 
+        /** Diktat für Anbieter ohne Live-Sprache: Erkennung und Stimme getrennt (assistent-sprechen.js). */
+        diktatBereit: function () {
+            return !!(window.PanoptesSprechen && PanoptesSprechen.diktatBereit()
+                && this.status && this.status.enabled && this.status.configured
+                && !this.status.nativeRealtimeAudioAvailable);
+        },
+
+        diktieren: function () {
+            var self = this;
+            if (this.busy) return;
+            var neu = !PanoptesSprechen.hoertZu();
+            var p = PanoptesSprechen.diktieren();
+            if (!neu) return;   // zweiter Tipp = fertig gesprochen
+            this.diktatText = t('sprechen.ich_hoere');
+            this.renderStatus();
+            p.then(function (r) {
+                self.diktatText = '';
+                self.renderStatus();
+                if (r.fehler) { self.toast(r.fehler, 'error'); return; }
+                var input = document.getElementById('genAiInput');
+                if (!r.text || !input) return;
+                input.value = r.text;
+                self.vorlesenFolgt = PanoptesSprechen.stimmeBereit();
+                self.send();
+            });
+        },
+
         toggleVoice: function () {
+            if (this.diktatBereit()) { this.diktieren(); return; }
             if (this.voiceActive || this.voiceStarting) {
                 this.stopVoice('Stopped', true);
             } else {
@@ -1681,7 +1713,7 @@
             var tab = String(window.location.hash || '')
                 .replace(/^#/, '').toLowerCase();
             if (tab === 'assistant'
-                    || tab === 'provider' || tab === 'privacy') {
+                    || tab === 'provider' || tab === 'privacy' || tab === 'sprechen') {
                 if (typeof window.OT_setActiveTab === 'function') {
                     window.OT_setActiveTab(tab);
                 }
@@ -1954,10 +1986,14 @@
             this.renderMessages(false);
             this.renderStatus();
             this.loadStatus();
+            // Gesprochene Frage: Antwort auch vorlesen (nur mit freigegebener Stimme)
+            if (this.vorlesenFolgt && reply && reply.content) PanoptesSprechen.vorlesen(reply.content);
+            this.vorlesenFolgt = false;
         },
 
         finishChatFailure: function (reason, generation) {
             if (generation !== this.chatGeneration) return;
+            this.vorlesenFolgt = false;
             ++this.chatGeneration;
             this.chatSocket = null;
             var reply = this.streamMessage;

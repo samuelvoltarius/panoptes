@@ -22,8 +22,8 @@ import android.widget.TextView
  *
  * Fenster: nur auf Tipp, nur im Stand, immer mit kurzer Bestätigung; gesendet wird über den engen Kern-Weg
  * `/api/launcher/v1/fenster` (der prüft Stand und Absender noch einmal).
- * 0.1.43.29: dazu die Pille „Alle“ (alle Seitenfenster auf, zu oder Spalt lüften) mit derselben Rückfrage; außerhalb
- * des Stands sind die Pillen grau und darunter steht der Grund ([FahrzeugStart.fensterSperre]).
+ * 0.1.43.29: dazu die Pille „Alle“ (alle Seitenfenster auf, zu oder Spalt lüften) mit derselben Rückfrage. Seitenfenster
+ * gehen auch während der Fahrt; nur die Dach-Pille ist dann grau und darunter steht der Grund ([FahrzeugStart.fensterSperre]).
  */
 class FahrzeugKacheln(
     private val ctx: Context,
@@ -248,20 +248,20 @@ class FahrzeugKacheln(
                 liste.forEach { f -> knoepfe.addView(pille(f), ui.lp(ui.bd(116), ui.bd(56), rechts = Mass.S + 2)) }   // L3: kompakte Pillen, mittig
                 if (FahrzeugStart.alleKnopf(s?.koerper)) knoepfe.addView(pille(LauncherContract.ALLE), ui.lp(ui.bd(116), ui.bd(56), rechts = Mass.S + 2))
             }
-            val grund = FahrzeugStart.fensterSperre(s?.gear, s?.acc, s?.speedKmh)
+            val grund = if (FahrzeugStart.DACH in liste) FahrzeugStart.fensterSperre(FahrzeugStart.DACH, s?.gear, s?.acc, s?.speedKmh) else null
             sperre.text = grund?.let { sperrText(it) } ?: ""
             sperre.visibility = if (grund != null && liste.isNotEmpty()) View.VISIBLE else View.GONE
             for (i in 0 until knoepfe.childCount) {
                 val v = knoepfe.getChildAt(i) as? TextView ?: continue
                 val f = v.tag as? String ?: continue
                 if (f == LauncherContract.ALLE) {
-                    v.text = ctx.getString(R.string.fenster_alle); v.setTextColor(ui.p.onSurface); v.alpha = if (grund == null) 1f else 0.45f
-                    v.contentDescription = ctx.getString(R.string.fenster_alle_titel) + (grund?.let { ", " + sperrText(it) } ?: "")
+                    v.text = ctx.getString(R.string.fenster_alle); v.setTextColor(ui.p.onSurface); v.alpha = 1f
+                    v.contentDescription = ctx.getString(R.string.fenster_alle_titel)
                     continue
                 }
                 val pct = s?.koerper?.fenster?.get(f)
                 v.text = kurz(f) + "  " + (pct?.let { "$it %" } ?: strich)
-                v.setTextColor(if (FahrzeugStart.offen(pct)) Signal.warnung(ui.p) else ui.p.onSurface); v.alpha = if (FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f
+                v.setTextColor(if (FahrzeugStart.offen(pct)) Signal.warnung(ui.p) else ui.p.onSurface); v.alpha = if (FahrzeugStart.darfFenster(f, s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f
                 v.contentDescription = name(f) + ", " + (pct?.let { "$it %" } ?: strich)
             }
             leer.visibility = if (liste.isEmpty()) View.VISIBLE else View.GONE
@@ -324,10 +324,10 @@ class FahrzeugKacheln(
         "vl" -> R.string.fenster_vl; "vr" -> R.string.fenster_vr; "hl" -> R.string.fenster_hl; "hr" -> R.string.fenster_hr; else -> R.string.fenster_dach
     })
 
-    /** Tipp auf einen Fenster-Knopf: nur im Stand, dann kurze Bestätigung (Öffnen / Schließen / Abbrechen). */
+    /** Tipp auf einen Fenster-Knopf (Dach nur im Stand), dann kurze Bestätigung (Öffnen / Schließen / Abbrechen). */
     fun fensterTipp(f: String) {
         val s = summary()
-        if (!FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) { hinweis(ctx.getString(R.string.fenster_nur_stand)); return }
+        if (!FahrzeugStart.darfFenster(f, s?.gear, s?.acc, s?.speedKmh)) { hinweis(ctx.getString(R.string.fenster_nur_stand)); return }
         val pct = s?.koerper?.fenster?.get(f)
         val vorschlag = FahrzeugStart.vorschlag(pct)
         val d = AlertDialog.Builder(ctx).setTitle(name(f))
@@ -341,13 +341,12 @@ class FahrzeugKacheln(
     }
 
     /**
-     * 0.1.43.29: Tipp auf „Alle“: nur im Stand (sonst der Grund als Hinweis), dann EINE Rückfrage mit drei großen Knöpfen
+     * 0.1.43.29: Tipp auf „Alle“ (nur Seitenfenster, auch während der Fahrt): EINE Rückfrage mit drei großen Knöpfen
      * „Alle auf“ / „Alle zu“ / „Spalt lüften“ und Abbrechen. Der Vorschlag (offen → zu) steht oben. Gesendet wird erst
-     * nach dem Tipp im Dialog, über [senden] mit erneuter Stand-Prüfung.
+     * nach dem Tipp im Dialog, über [senden].
      */
     fun alleTipp() {
         val s = summary()
-        FahrzeugStart.fensterSperre(s?.gear, s?.acc, s?.speedKmh)?.let { hinweis(sperrText(it)); return }
         val k = s?.koerper
         val offen = FahrzeugStart.SEITENFENSTER.count { FahrzeugStart.offen(k?.fenster?.get(it)) }
         val bekannt = FahrzeugStart.SEITENFENSTER.count { k?.fenster?.get(it) != null }
@@ -372,8 +371,8 @@ class FahrzeugKacheln(
 
     private fun senden(f: String, ziel: String) {
         val s = summary()
-        // zwischen Frage und Tipp losgefahren? Dann nicht senden.
-        if (!FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) { hinweis(ctx.getString(R.string.fenster_nur_stand)); return }
+        // Dach: zwischen Frage und Tipp losgefahren? Dann nicht senden.
+        if (!FahrzeugStart.darfFenster(f, s?.gear, s?.acc, s?.speedKmh)) { hinweis(ctx.getString(R.string.fenster_nur_stand)); return }
         val n = if (f == LauncherContract.ALLE) ctx.getString(R.string.fenster_alle_titel) else name(f)
         fensterSenden(f, ziel) { a ->
             hinweis(when {

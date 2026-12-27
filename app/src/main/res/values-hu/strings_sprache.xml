@@ -39,4 +39,14 @@
     <string name="sprache_schliessen">Bezárás</string>
     <string name="sprachmodell_kanal">Beszédmodell</string>
     <string name="sprachmodell_laedt">Beszédmodell letöltése …</string>
+    <string name="sprache_beispiel_frei">Kérdezz bátran. Például: „Mennyit fogyasztottam ezen a héten?” vagy „Hol tudok tölteni?”</string>
+    <string name="sprache_denke">Gondolkodom …</string>
+    <string name="sprache_noch_fragen">Új kérdés</string>
+    <string name="sprache_tippen">Írás</string>
+    <string name="sprache_senden">Kérdezés</string>
+    <string name="sprache_frage_feld">Írd be a kérdésed</string>
+    <string name="sprache_einrichten">Beállítás</string>
+    <string name="sprache_nur_tippen">Koppints az „Igen” gombra. A kimondott „igen” itt nem számít.</string>
+    <string name="sprache_ohne_erkennung">A beszédfelismerés még nincs beállítva. Beállíthatod, vagy álló autóban beírhatod a kérdésed.</string>
+    <string name="sprache_frei_einrichten">A szabad kérdéseket a „Beállítás” alatt kapcsolhatod be.</string>
 </resources>

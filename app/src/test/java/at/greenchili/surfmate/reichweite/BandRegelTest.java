@@ -50,6 +50,22 @@ public class BandRegelTest {
         return l;
     }
 
+    /** Pflichtangabe E-Control: steht dabei, sobald das Band eine Säule aus Österreich nennt; sonst nie. */
+    @Test
+    public void quelleBeiSaeulenAusOesterreich() {
+        BandRegel r = new BandRegel(DE);
+        RangeWatch.Lage l = lage(RangeWatch.Stufe.PASST, 22);
+        assertEquals("Ankunft mit 22 %", r.zeilen(l, null, null)[1]);
+        l.naechsterEControl = true;
+        assertEquals("Ankunft mit 22 % · Datenquelle: E-Control", r.zeilen(l, null, null)[1]);
+        RangeWatch.Lage n = lage(RangeWatch.Stufe.REICHT_NICHT, 3);
+        Neuplanung.Vorschlag v = new Neuplanung.Vorschlag();
+        v.art = "stopp"; v.name = "Säule"; v.kmAbHier = 12; v.eControl = true;
+        assertTrue(r.zeilen(n, null, v)[1].endsWith(" · Datenquelle: E-Control"));
+        v.eControl = false;
+        assertFalse(r.zeilen(n, null, v)[1].contains("E-Control"));
+    }
+
     @Test
     public void showsOnChangeAndEveryTenMinutesOnly() {
         BandRegel r = new BandRegel(DE);

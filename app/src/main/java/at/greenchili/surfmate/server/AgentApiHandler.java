@@ -69,13 +69,19 @@ public final class AgentApiHandler {
     static JSONObject werkzeuge(String kid) throws Exception {
         Kern k = kern;
         if (kid == null || !k.istHandy(kid)) return null;
-        return AgentWerkzeuge.liste(k.rechte(kid), k.agentAn(), k.agentAn() ? k.anbieter() : null);
+        // agent/2 (26.12.2026): alte Felder unverändert, dazu „vertraege“ und „steuern“ (nur Haupt-Handy an)
+        return AgentWerkzeuge.liste(k.rechte(kid), k.agentAn(), k.agentAn() ? k.anbieter() : null)
+                .put("vertraege", new JSONArray().put(AgentWerkzeuge.VERTRAG).put(at.greenchili.surfmate.genai.BesitzerKi.VERTRAG))
+                .put("steuern", BesitzerKiApi.steuern(BesitzerKiApi.Geraet.handy(kid)));
     }
 
     /** POST Frage; Antwort {@code {status, json}}. */
     static Object[] fragen(String kid, JSONObject in, long jetzt) throws Exception {
         Kern k = kern;
         if (kid == null || !k.istHandy(kid)) return new Object[]{403, fehler("nur_handy")};
+        if (at.greenchili.surfmate.genai.BesitzerKi.VERTRAG.equals(in.optString("vertrag"))) {
+            return BesitzerKiApi.fragen(BesitzerKiApi.Geraet.handy(kid), in, jetzt);
+        }
         if (!k.agentAn()) return new Object[]{409, fehler("agent_aus")};
         String text = in.optString("text", "").replaceAll("\\s+", " ").trim();
         if (text.isEmpty() || text.length() > MAX_TEXT) return new Object[]{400, fehler("text")};
@@ -143,7 +149,33 @@ public final class AgentApiHandler {
         }
     }
 
-    private static boolean bremse(String kid, long jetzt) {
+    /** Für {@code agent/2}: Verlauf dieses Geräts samt neuer Frage; {@code id[0]} ist danach die gültige Verlaufs-ID. */
+    static JSONArray nachrichten(String geraet, String[] id, String text, long jetzt) throws Exception {
+        Verlauf v = verlauf(geraet, id[0], jetzt);
+        if (v == null) {
+            v = new Verlauf(geraet, jetzt);
+            id[0] = UUID.randomUUID().toString();
+            synchronized (VERLAEUFE) { VERLAEUFE.put(id[0], v); }
+        }
+        JSONArray n = new JSONArray();
+        synchronized (VERLAEUFE) {
+            for (int i = Math.max(0, v.nachrichten.length() - 2 * (MAX_RUNDEN - 1)); i < v.nachrichten.length(); i++) n.put(v.nachrichten.get(i));
+        }
+        return n.put(new JSONObject().put("role", "user").put("content", text));
+    }
+
+    /** Für {@code agent/2}: Frage und Antwort in den Verlauf. */
+    static void merken(String id, String text, String antwort, long jetzt) throws Exception {
+        synchronized (VERLAEUFE) {
+            Verlauf v = VERLAEUFE.get(id);
+            if (v == null) return;
+            v.nachrichten.put(new JSONObject().put("role", "user").put("content", text));
+            v.nachrichten.put(new JSONObject().put("role", "assistant").put("content", antwort.isEmpty() ? "…" : antwort));
+            v.zeit = jetzt;
+        }
+    }
+
+    static boolean bremse(String kid, long jetzt) {
         synchronized (BREMSEN) {
             Deque<Long> z = BREMSEN.computeIfAbsent(kid, x -> new ArrayDeque<>());
             while (!z.isEmpty() && jetzt - z.peekFirst() > 3_600_000L) z.pollFirst();

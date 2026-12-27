@@ -197,7 +197,7 @@ class LauncherGestaltungTest {
         // Tempolimit nur belegt und frisch (Tempolimit.anzeige), Fenster-Pillen in Fahrt gedimmt
         val f = quelle("FahrzeugKacheln.kt")
         assertTrue(f.contains("val lim = Tempolimit.anzeige(s?.tempolimit, online())"))
-        assertTrue(f.contains("v.alpha = if (FahrzeugStart.darfFenster(s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f"))
+        assertTrue(f.contains("v.alpha = if (FahrzeugStart.darfFenster(f, s?.gear, s?.acc, s?.speedKmh)) 1f else 0.45f"))
         for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
             val x = File(basis(), "src/main/res/$d/strings.xml").readText()
             for (n in listOf("fs_tempolimit", "ansicht_fenster_offen")) assertTrue("$d $n", x.contains("name=\"$n\">"))

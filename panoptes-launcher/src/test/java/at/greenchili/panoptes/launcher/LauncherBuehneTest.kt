@@ -119,7 +119,8 @@ class LauncherBuehneTest {
         assertTrue(Buehne.dachDa(s)); assertFalse(Buehne.dachDa(summary()))
         assertNull("in P frei", Buehne.sperre(Buehne.FENSTER, s))
         assertEquals(FahrzeugStart.FensterSperre.FAHRT, Buehne.sperre(Buehne.DACH, summary(gear = "D", speed = 30.0)))
-        assertNotNull("unbekannter Gang bei Zündung an sperrt", Buehne.sperre(Buehne.FENSTER, summary(gear = null, speed = null)))
+        assertNotNull("unbekannter Gang bei Zündung an sperrt", Buehne.sperre(Buehne.DACH, summary(gear = null, speed = null)))
+        assertNull("Seitenfenster auch während der Fahrt", Buehne.sperre(Buehne.FENSTER, summary(gear = "D", speed = 90.0)))
         assertNull("Ton/Klima ohne Fenster-Sperre", Buehne.sperre(Buehne.TON, summary(gear = "D", speed = 30.0)))
     }
 

@@ -2,6 +2,7 @@ package at.greenchili.surfmate.sprache.cloud;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -137,6 +138,11 @@ public class SprachCloudAnbieterTest {
         assertEquals("klima an", m.erkennen(PCM, "de"));
         assertEquals("https://api.minimax.io/v1/speech_to_text", n.url);
         assertEquals("de", n.kopf.get("language"));
+        // Niederländisch und Ungarisch stehen nicht in der Liste von MiniMax: Kopf weglassen statt 400 riskieren
+        for (String sp : new String[] {"nl", "hu", "xx", ""}) {
+            m.erkennen(PCM, sp);
+            assertFalse(sp, n.kopf.containsKey("language"));
+        }
         assertTrue(n.rumpfText().contains("name=\"model\"\r\n\r\nasr-1.0"));
         assertGrund(new MiniMaxSprache(new Aufnahme(200, "{\"type\":\"error\",\"error\":{}}"), "https://api.minimax.io", "k", "m", "v"),
                 SprachCloudFehler.ANBIETER);

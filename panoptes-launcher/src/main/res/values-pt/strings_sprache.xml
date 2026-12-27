@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Diz o nome do lugar, se ele já for conhecido offline. Só lê.</string>
     <string name="sh_t_reichweite">Autonomia</string>
     <string name="sh_e_reichweite">Diz a autonomia elétrica em km. Só lê.</string>
+    <string name="sh_frei_titel">Pergunta à vontade</string>
+    <string name="sh_frei_an">Toca em «Fala agora» e pergunta. Uma IA responde.</string>
+    <string name="sh_frei_aus">Com uma IA também podes fazer perguntas livres. Configuras isto uma única vez.</string>
+    <string name="sh_frei_fragen">Quanto gastei esta semana?|Quanto custou carregar no mês passado?|Consigo chegar a Linz?|Onde posso carregar aqui perto?</string>
+    <string name="sh_frei_fenster">Abre o vidro da frente à esquerda</string>
+    <string name="sh_frei_fenster_ja">Os vidros e a bagageira só se mexem se tocares em «Sim».</string>
+    <string name="sh_frei_einrichten">Configurar</string>
 </resources>

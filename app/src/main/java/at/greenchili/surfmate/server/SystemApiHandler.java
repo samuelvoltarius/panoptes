@@ -447,6 +447,7 @@ public class SystemApiHandler {
         // 06.12.2026 Vertrag agent/1: Apps zeigen den Assistenten nur, wenn hier agent >= 1 steht.
         try {
             c.put("agent", 1);
+            c.put("agentMax", 2);   // 26.12.2026 agent/2: KI-Vorschläge für Haupt-Handy und Browser mit Vollzugriff
         } catch (Exception ignored) { }
         // 06.12.2026 Vertrag p3/1: Handy liest GET /api/handy/v1/p3 nur, wenn hier p3 >= 1 steht.
         try {

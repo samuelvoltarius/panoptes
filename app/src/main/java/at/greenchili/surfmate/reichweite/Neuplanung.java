@@ -33,12 +33,15 @@ public final class Neuplanung {
         public long erstelltMs;
         /** {@code lokal} (Reicht nicht) oder {@code abweichung} (0.1.16, Planer §17). */
         public String quelle = QUELLE_LOKAL;
+        /** Säule aus Österreich: Pflichtangabe „Datenquelle: E-Control“. */
+        public boolean eControl;
 
         public JSONObject alsJson() {
             JSONObject o = new JSONObject();
             try {
                 o.put("art", art);
                 o.put("quelle", quelle);
+                o.put("eControl", eControl);
                 if (name != null) o.put("name", name);
                 if (!Double.isNaN(kmAbHier)) o.put("km", Math.round(kmAbHier * 10) / 10.0);
                 if (kw > 0) o.put("kw", kw);
@@ -189,6 +192,7 @@ public final class Neuplanung {
         if (Double.isNaN(km) || km < 0) return v;
         v.art = "stopp";
         v.name = saeule.optString("name", "Ladesäule");
+        v.eControl = "AT".equals(saeule.optString("land", ""));
         v.lat = saeule.optDouble("lat", Double.NaN);
         v.lon = saeule.optDouble("lon", Double.NaN);
         v.kw = saeule.optDouble("kw", 0);

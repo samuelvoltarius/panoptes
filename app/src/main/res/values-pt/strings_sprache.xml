@@ -39,4 +39,14 @@
     <string name="sprache_schliessen">Fechar</string>
     <string name="sprachmodell_kanal">Modelo de voz</string>
     <string name="sprachmodell_laedt">A transferir o modelo de voz …</string>
+    <string name="sprache_beispiel_frei">Pergunta à vontade. Por exemplo: «Quanto gastei esta semana?» ou «Onde posso carregar?»</string>
+    <string name="sprache_denke">Estou a pensar …</string>
+    <string name="sprache_noch_fragen">Outra pergunta</string>
+    <string name="sprache_tippen">Escrever</string>
+    <string name="sprache_senden">Perguntar</string>
+    <string name="sprache_frage_feld">Escreve a tua pergunta</string>
+    <string name="sprache_einrichten">Configurar</string>
+    <string name="sprache_nur_tippen">Toca em «Sim». Um «sim» falado não conta aqui.</string>
+    <string name="sprache_ohne_erkennung">O reconhecimento de voz ainda não está configurado. Podes configurá-lo ou escrever a pergunta com o carro parado.</string>
+    <string name="sprache_frei_einrichten">Podes ligar as perguntas livres em «Configurar».</string>
 </resources>

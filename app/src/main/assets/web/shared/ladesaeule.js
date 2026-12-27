@@ -127,6 +127,12 @@
             hinweis.textContent = t;
         }
         box.appendChild(hinweis);
+        // Pflichtangabe der E-Control bei Säulen aus Österreich
+        if (window.PanoptesEControl && label(s) && PanoptesEControl.istAt(s)) {
+            var ec = el('div');
+            ec.innerHTML = PanoptesEControl.kasten();
+            box.appendChild(ec);
+        }
         var liste = el('div');
         liste.style.display = 'none';
         box.appendChild(liste);

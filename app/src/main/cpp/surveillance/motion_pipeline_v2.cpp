@@ -1531,10 +1531,17 @@ Java_at_greenchili_surfmate_surveillance_NativeMotion_trackerStartTrack(
             env->ReleaseByteArrayElements(frameRgb, frameData, JNI_ABORT);
             return -1;
         }
-        result = tracker_startTrack(
-            &g_trackerState,
-            (const uint8_t*)frameData, width, height,
-            quadrant, classId, x, y, w, h, (long long)nowMs);
+        // Seit 0.1.43.58 laeuft hier wirklich OpenCV: Eine cv::Exception darf nie ueber JNI hinaus,
+        // sonst beendet sich der Waechter-Dienst. Bei einem Fehler faellt nur diese Verfolgung weg.
+        try {
+            result = tracker_startTrack(
+                &g_trackerState,
+                (const uint8_t*)frameData, width, height,
+                quadrant, classId, x, y, w, h, (long long)nowMs);
+        } catch (...) {
+            tracker_dropTrack(&g_trackerState, quadrant);
+            result = -1;
+        }
     }
     
     env->ReleaseByteArrayElements(frameRgb, frameData, JNI_ABORT);
@@ -1553,10 +1560,14 @@ Java_at_greenchili_surfmate_surveillance_NativeMotion_trackerUpdate(
     {
         std::lock_guard<std::mutex> lock(g_tracker_mutex);  // audit R13-1a
         if (g_trackerInitialized) {
-            tracker_update(
-                &g_trackerState,
-                (const uint8_t*)frameData, width, height,
-                quadrant, (long long)nowMs);
+            try {
+                tracker_update(
+                    &g_trackerState,
+                    (const uint8_t*)frameData, width, height,
+                    quadrant, (long long)nowMs);
+            } catch (...) {
+                tracker_dropTrack(&g_trackerState, quadrant);
+            }
         }
     }
     
@@ -1634,10 +1645,14 @@ Java_at_greenchili_surfmate_surveillance_NativeMotion_trackerRefreshTemplate(
     {
         std::lock_guard<std::mutex> lock(g_tracker_mutex);  // audit R13-1a
         if (g_trackerInitialized) {
-            tracker_refreshTemplate(
-                &g_trackerState,
-                (const uint8_t*)frameData, width, height,
-                quadrant, newX, newY, newW, newH, (long long)nowMs);
+            try {
+                tracker_refreshTemplate(
+                    &g_trackerState,
+                    (const uint8_t*)frameData, width, height,
+                    quadrant, newX, newY, newW, newH, (long long)nowMs);
+            } catch (...) {
+                tracker_dropTrack(&g_trackerState, quadrant);
+            }
         }
     }
     

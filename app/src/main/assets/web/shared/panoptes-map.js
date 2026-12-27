@@ -295,12 +295,27 @@
     // Gemeinsames Modul panoptes-karte 1.1.1 (Vertrag https://byd.serveone.at/tiles/lib/README.md,
     // gebündelte Kopie, sha256 per Unit-Test geprüft). Abfrage über die App-Weiterleitung
     // /api/navi/umkreis (der Planer hat kein CORS); Pflicht-Namensnennung (live_quellen) zeigt
-    // das Modul unten links im Kartenfeld an.
+    // quellenZeigen unten links im Kartenfeld an.
     // 0.1.43.28 (03.12.): Eine Web-Sitzung ohne Recht „Route“ (z. B. per Telegram angemeldeter Browser, nur Recht „web“)
     // bekommt für /api/navi/umkreis 403 recht_fehlt. Die Live-Ebene fragte trotzdem alle 2 min nach – 362 Ablehnungen
     // an einem Tag im Befehls-Log. Darum erst GET /api/sitzung/rechte fragen (eine Quelle, WebSitzungRechte); gesperrt =
     // keine Live-Ebene, die OSM-Säulen bleiben. Login/Display ({web:false}) und Fehler beim Fragen: wie bisher.
     var UMKREIS = '/api/navi/umkreis';
+    // Zeile unten links wie im Modul, aber mit dem vorgeschriebenen Wortlaut der E-Control (Nutzungsbedingungen
+    // Ladestellen-API, Punkt 3): „Datenquelle: E-Control“ statt „E-Control Ladestellenverzeichnis (live) (…)“.
+    function quellenZeigen(api, text) {
+        var el = api._liveQuellen;
+        if (!el) {
+            el = api._liveQuellen = document.createElement('div');
+            el.className = 'panoptes-livequellen';
+            el.style.cssText = 'position:absolute;left:12px;bottom:8px;z-index:2;font:11px system-ui;color:#9fc4cc;'
+                + 'background:rgba(10,34,56,.8);padding:2px 6px;border-radius:6px;max-width:60%;pointer-events:auto';
+            api.map.getContainer().appendChild(el);
+        }
+        el.textContent = String(text || '').replace(/(?:Datenquelle: )?E-Control(?: Ladestellenverzeichnis)?(?: \(live\))?(?: \(E-Control[^)]*\))?/g,
+            'Datenquelle: E-Control');
+        el.style.display = text ? '' : 'none';
+    }
     function setupLive(api) {
         var PK = window.PanoptesKarte;
         if (!PK || !api.map.getLayer('chargers')) return;   // nur im eigenen Stil
@@ -310,6 +325,7 @@
             api._live = PK.liveEbene(api.map, {
                 umkreisUrl: UMKREIS,
                 sprache: sprache,
+                quellen: function (text) { quellenZeigen(api, text); },
                 beiDaten: function (stand) { api.liveStand = stand || api._live && api._live.stand; }
             });
         }

@@ -10,8 +10,8 @@ import android.view.View
 /**
  * 0.1.43.4 (Rang 4 „Fahrzeug antippen“): Tippzonen auf dem Fahrzeugbild.
  *
- * Fenster und Glasdach führen in den vorhandenen Fenster-Weg (nur im Stand, immer mit Rückfrage, der Kern prüft noch
- * einmal). **Türen, Kofferraum und Haube zeigen nur ihren Zustand** – kein Knopf, kein Kern-Aufruf; Bedienen kommt
+ * Fenster und Glasdach führen in den vorhandenen Fenster-Weg (immer mit Rückfrage, das Dach nur im Stand, der Kern
+ * prüft noch einmal). **Türen, Kofferraum und Haube zeigen nur ihren Zustand** – kein Knopf, kein Kern-Aufruf; Bedienen kommt
  * erst nach Alfreds Wort. Nie Hupe, Blinker, Licht oder Alarm (Regel A+).
  *
  * Zonen kommen aus zwei Quellen, beide in Pixeln der Ansicht:

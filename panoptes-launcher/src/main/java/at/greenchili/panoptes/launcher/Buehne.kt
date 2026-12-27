@@ -82,9 +82,9 @@ object Buehne {
         return k.dach && k.fenster[FahrzeugStart.DACH] != null
     }
 
-    /** Fenster/Dach: dieselbe Stand-Sperre wie die Fenster-Pillen (der Kern prüft noch einmal). null = frei. */
+    /** Dach: dieselbe Stand-Sperre wie die Fenster-Pillen (der Kern prüft noch einmal); Seitenfenster frei. null = frei. */
     fun sperre(knopf: String, s: LauncherSummary?): FahrzeugStart.FensterSperre? =
-        if (knopf == FENSTER || knopf == DACH) FahrzeugStart.fensterSperre(s?.gear, s?.acc, s?.speedKmh) else null
+        if (knopf == DACH) FahrzeugStart.fensterSperre(FahrzeugStart.DACH, s?.gear, s?.acc, s?.speedKmh) else null
 
     // ---------- Reifendruck ----------
 

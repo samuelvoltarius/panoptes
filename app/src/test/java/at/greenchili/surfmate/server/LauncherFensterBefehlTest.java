@@ -57,6 +57,26 @@ public class LauncherFensterBefehlTest {
         return (VehicleCommandRouter.WindowMoveCommand) LauncherFensterBefehl.befehl(f, z);
     }
 
+    /** Kofferraum (nur Assistent am Auto): Gang P und Tempo 0, sonst geht kein Befehl hinaus. */
+    @Test
+    public void kofferraumNurImStand() throws Exception {
+        Object[][] nein = {{"D", 0.0}, {"R", 0.0}, {"N", 0.0}, {null, 0.0}, {"P", 1.0}, {"P", null}};
+        for (Object[] n : nein) {
+            gang = (String) n[0];
+            tempo = (Double) n[1];
+            Object[] r = LauncherFensterBefehl.kofferraum(true, 1_000_000L, "test.");
+            assertEquals("nur_im_stand", ((JSONObject) r[1]).getString("grund"));
+        }
+        assertTrue(gesendet.isEmpty());
+        gang = "P";
+        tempo = 0.0;
+        assertTrue(((JSONObject) LauncherFensterBefehl.kofferraum(true, 1_000_000L, "test.")[1]).getBoolean("ok"));
+        assertTrue(gesendet.get(0) instanceof VehicleCommandRouter.TrunkOpenCommand);
+        assertEquals("ratenlimit", ((JSONObject) LauncherFensterBefehl.kofferraum(false, 1_000_001L, "test.")[1]).getString("grund"));
+        assertTrue(((JSONObject) LauncherFensterBefehl.kofferraum(false, 1_100_000L, "test.")[1]).getBoolean("ok"));
+        assertTrue(gesendet.get(1) instanceof VehicleCommandRouter.TrunkCloseCommand);
+    }
+
     @Test
     public void befehleWieVehicleControl() {
         VehicleCommandRouter.WindowMoveCommand c = w("vl", "auf");
@@ -95,12 +115,13 @@ public class LauncherFensterBefehlTest {
 
     @Test
     public void alleMitStandSperreRatenlimitUndLog() {
+        // Handy-App und jeder andere Weg: nur im Stand
         gang = "D";
-        assertEquals("fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"auf\"}", 1_000, 409).optString("grund"));
+        handyFahrt("alle", "auf");
         gang = "P"; tempo = 2.0;
-        assertEquals("fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"spalt\"}", 1_000, 409).optString("grund"));
+        handyFahrt("alle", "spalt");
         gang = null; tempo = null;
-        assertEquals("Gang unbekannt bei Zündung an", "fahrt", los("{\"fenster\":\"alle\",\"ziel\":\"zu\"}", 1_000, 409).optString("grund"));
+        handyFahrt("alle", "zu");
         assertTrue("nichts gesendet", gesendet.isEmpty());
         gang = "P"; tempo = 0.0;
         JSONObject o = los("{\"fenster\":\"alle\",\"ziel\":\"zu\"}", 10_000, 200);
@@ -113,6 +134,26 @@ public class LauncherFensterBefehlTest {
         Object[] h = LauncherFensterBefehl.ausfuehren("{\"fenster\":\"alle\",\"ziel\":\"auf\"}", 30_000, "handy.fenster.");
         assertEquals(400, ((Integer) h[0]).intValue());
         assertEquals(2, gesendet.size());
+    }
+
+    private void handyFahrt(String f, String z) {
+        Object[] r = LauncherFensterBefehl.ausfuehren("{\"fenster\":\"" + f + "\",\"ziel\":\"" + z + "\"}", 1_000, "handy.fenster.", true);
+        assertEquals(409, r[0]);
+        assertEquals("fahrt", ((JSONObject) r[1]).optString("grund"));
+    }
+
+    /** Projektinhaber 26.12.: Seitenfenster am Auto-Bildschirm auch während der Fahrt, Dach und andere Wege nicht. */
+    @Test
+    public void launcherSeitenfensterAuchWaehrendDerFahrt() {
+        gang = "D"; tempo = 90.0;
+        assertTrue(los("{\"fenster\":\"vl\",\"ziel\":\"auf\"}", 1_000, 200).optBoolean("ok"));
+        assertTrue(los("{\"fenster\":\"alle\",\"ziel\":\"zu\"}", 3_000, 200).optBoolean("ok"));
+        assertEquals(2, gesendet.size());
+        for (String f : new String[]{"vl", "vr", "hl", "hr", "alle"}) {
+            assertTrue(f, LauncherFensterBefehl.darf(true, f, "D", true, 90.0));
+            assertFalse(f, LauncherFensterBefehl.darf(false, f, "D", true, 90.0));
+        }
+        assertFalse(LauncherFensterBefehl.darf(true, "dach", "D", true, 90.0));
     }
 
     @Test
@@ -138,9 +179,11 @@ public class LauncherFensterBefehlTest {
         assertEquals("aktion", los("{\"fenster\":\"hupe\",\"ziel\":\"auf\"}", 1_000, 400).optString("grund"));
         assertEquals("aktion", los("kaputt", 1_000, 400).optString("grund"));
         gang = "D";
-        assertEquals("fahrt", los("{\"fenster\":\"vl\",\"ziel\":\"auf\"}", 1_000, 409).optString("grund"));
+        handyFahrt("vl", "auf");
+        assertEquals("Dach bleibt", "fahrt", los("{\"fenster\":\"dach\",\"ziel\":\"auf\"}", 1_000, 409).optString("grund"));
         gang = "P"; tempo = 8.0;
-        assertEquals("fahrt", los("{\"fenster\":\"vl\",\"ziel\":\"auf\"}", 1_000, 409).optString("grund"));
+        handyFahrt("vl", "auf");
+        assertEquals("fahrt", los("{\"fenster\":\"dach\",\"ziel\":\"zu\"}", 1_000, 409).optString("grund"));
         assertTrue("nichts gesendet", gesendet.isEmpty());
         tempo = 0.0;
         JSONObject o = los("{\"fenster\":\"vl\",\"ziel\":\"auf\"}", 10_000, 200);

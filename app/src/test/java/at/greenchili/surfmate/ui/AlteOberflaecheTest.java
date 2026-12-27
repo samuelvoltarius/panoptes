@@ -26,6 +26,7 @@ public class AlteOberflaecheTest {
         for (String z : NavigateZiel.ZIELE) {
             String p = NavigateZiel.pfad(z);
             assertNotNull(z, p);
+            p = p.split("#")[0];   // Reiter der Seite, für die Route ohne Belang
             if (p.equals("/")) continue;
             assertTrue(z + " → " + p + " ohne Route", http.contains("pathOnly.equals(\"" + p + "\")"));
         }

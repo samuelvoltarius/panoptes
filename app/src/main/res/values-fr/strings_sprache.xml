@@ -40,4 +40,14 @@
     <string name="sprache_schliessen">Fermer</string>
     <string name="sprachmodell_kanal">Modèle vocal</string>
     <string name="sprachmodell_laedt">Téléchargement du modèle vocal …</string>
+    <string name="sprache_beispiel_frei">Posez votre question. Par exemple : « Combien ai-je consommé cette semaine ? » ou « Où puis-je recharger ? »</string>
+    <string name="sprache_denke">Je réfléchis …</string>
+    <string name="sprache_noch_fragen">Autre question</string>
+    <string name="sprache_tippen">Écrire</string>
+    <string name="sprache_senden">Demander</string>
+    <string name="sprache_frage_feld">Écrivez votre question</string>
+    <string name="sprache_einrichten">Configurer</string>
+    <string name="sprache_nur_tippen">Touchez « Oui ». Un « oui » prononcé ne compte pas ici.</string>
+    <string name="sprache_ohne_erkennung">La reconnaissance vocale n’est pas encore configurée. Vous pouvez la configurer ou écrire votre question à l’arrêt.</string>
+    <string name="sprache_frei_einrichten">Vous pouvez activer les questions libres sous « Configurer ».</string>
 </resources>

@@ -20,7 +20,12 @@ data class SprachKatalog(
     val erkennbar: Boolean,
     val modellDa: Boolean,
     val befehle: List<SprachEintrag>,
-    val nie: List<String>
+    val nie: List<String>,
+    /** Freie Fragen an die KI eingerichtet und freigegeben (Kern). */
+    val assistent: Boolean = false,
+    /** Zuhören über einen freigegebenen Anbieter: geht in jeder Sprache, auch ohne Offline-Modell. */
+    val zuhoerenCloud: Boolean = false,
+    val fensterErlaubt: Boolean = false
 ) {
     /** Kategorien, die es wirklich gibt (in fester Reihenfolge); leere Gruppen fallen weg. */
     fun kategorien(): List<String> = Sprache.KATEGORIEN.filter { k -> befehle.any { it.kategorie == k } }
@@ -46,6 +51,7 @@ data class SprachKatalog(
     /** Was oben steht: aus, Modell fehlt, Sprache noch nicht, bereit. */
     fun zustand(): String = when {
         !an -> "aus"
+        zuhoerenCloud -> "bereit"
         !erkennbar -> "noch_nicht"
         !modellDa -> "kein_modell"
         else -> "bereit"
@@ -78,7 +84,8 @@ object Sprache {
         }
         val n = o.optJSONArray("nie") ?: org.json.JSONArray()
         SprachKatalog(o.optBoolean("an"), o.optBoolean("weckwort"), o.optString("weckwortSatz"), o.optString("sprache", "de"),
-            o.optBoolean("erkennbar"), o.optBoolean("modellDa"), liste, (0 until n.length()).map { n.optString(it) })
+            o.optBoolean("erkennbar"), o.optBoolean("modellDa"), liste, (0 until n.length()).map { n.optString(it) },
+            o.optBoolean("assistent"), o.optBoolean("zuhoerenCloud"), o.optBoolean("fensterErlaubt"))
     }.getOrNull()
 
     /** Schalter „Sprech-Knopf zeigen“ (Launcher, Standard an – wirkt nur, wenn Sprachbefehle in Panoptes an sind). */

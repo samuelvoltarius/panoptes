@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Names the place, if it is already known offline. Only reads.</string>
     <string name="sh_t_reichweite">Range</string>
     <string name="sh_e_reichweite">Says the electric range in km. Only reads.</string>
+    <string name="sh_frei_titel">Just ask freely</string>
+    <string name="sh_frei_an">Tap “Speak now” and ask. An AI answers.</string>
+    <string name="sh_frei_aus">With an AI you can also ask freely. You set this up once.</string>
+    <string name="sh_frei_fragen">How much did I use this week?|What did charging cost last month?|Can I make it to Linz?|Where can I charge nearby?</string>
+    <string name="sh_frei_fenster">Open the front left window</string>
+    <string name="sh_frei_fenster_ja">Windows and boot only move when you tap “Yes”.</string>
+    <string name="sh_frei_einrichten">Set up</string>
 </resources>

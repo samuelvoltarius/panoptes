@@ -26,7 +26,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import at.greenchili.surfmate.R;
 
 /**
- * 0.1.44 (P2) Sprachbefehl: hört einmal zu, zeigt groß, was verstanden wurde, fragt bei Fahrzeugbefehlen nach
+ * 26.12.2026 Ein Weg für alles: fester Satz → sofort wie bisher (auch offline); sonst geht der Text an den Assistenten im
+ * Kern ({@link SprachAgentKlient}, ab Werk aus). Antwort als Karte und, mit freigegebener Stimme, vorgelesen; Folgefragen
+ * im selben Fenster. Jede Stufe fällt für sich aus: ohne Stimme nur Text, ohne Erkennung tippen (nur im Stand). Fenster
+ * und Kofferraum brauchen einen echten Tipp auf „Ja“; dafür geht das Mikrofon gar nicht erst auf.
+ *
+ * <p>0.1.44 (P2) Sprachbefehl: hört einmal zu, zeigt groß, was verstanden wurde, fragt bei Fahrzeugbefehlen nach
  * („Klima einschalten? Ja/Nein“ – per Stimme oder großem Knopf; keine Antwort = Nein) und führt dann über den Kern aus
  * ({@code POST /api/sprache/v1/befehl}). Läuft im eigenen Prozess {@code :sprache}.
  *
@@ -51,6 +56,12 @@ public final class SprachActivity extends Activity {
     private boolean weck;
     /** 0.1.43.3: angetippter Befehl aus dem Launcher (geprüft) oder null = zuhören. */
     private String vorgabe;
+    /** Assistent im Kern bereit (freie Fragen) und Tippen erlaubt (Auto steht), je Durchgang neu gelesen. */
+    private volatile boolean assistent, tippenErlaubt;
+    private volatile String grundAssistent = "";
+    /** Verlauf für Folgefragen (nur Kennung; der Text liegt im Kern im Speicher). */
+    private volatile String verlauf = "";
+    private final AtomicBoolean durchgang = new AtomicBoolean(false);
     private TextView titel, text;
     private LinearLayout knoepfe;
     private volatile String rueckfrageAntwort;   // "ja"/"nein" per Knopf
@@ -71,7 +82,7 @@ public final class SprachActivity extends Activity {
         registerReceiver(ende, new IntentFilter(AKTION_ENDE));
         if (vorgabe != null) {
             // 0.1.43.3: angetippter Satz – kein Zuhören nötig; Rückfrage per Knopf (per Stimme nur mit Recht und Modell).
-            new Thread(() -> ablauf(), "Sprachbefehl").start();
+            starten(() -> ablauf());
             return;
         }
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -80,6 +91,16 @@ public final class SprachActivity extends Activity {
         } else {
             los();
         }
+    }
+
+    /** Noch ein Tipp auf „Sprechen“, während die letzte Antwort steht: gleich wieder zuhören (bzw. den Satz ausführen). */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        if (durchgang.get() && !SprachAusgabe.laeuft()) return;   // hört oder fragt gerade
+        String v = SprachStart.vorgabe(i.getStringExtra(SprachStart.EXTRA_BEFEHL));
+        nochmal(v == null ? () -> los() : () -> { vorgabe = v; starten(() -> ablauf()); });
     }
 
     @Override
@@ -92,29 +113,88 @@ public final class SprachActivity extends Activity {
     private void los() {
         boolean recht = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
         String nein = SprachRegeln.hoerenVerweigert(recht, sprache, SprachErkenner.modellDa(this, sprache));
-        if (nein != null) { zeigen(getString(R.string.sprache_titel), getString(SprachRegeln.textZuGrund(nein)), 6000); return; }
-        zeigen(getString(R.string.sprache_hoere), getString(R.string.sprache_beispiel), -1);
+        if (nein != null && !ohneModell(nein)) { zeigen(getString(R.string.sprache_titel), getString(SprachRegeln.textZuGrund(nein)), 6000); return; }
         SprachWeckDienst.pausieren();   // nie zwei Zuhörer am Mikrofon
-        new Thread(() -> { schlafenKurz(); ablauf(); }, "Sprachbefehl").start();
+        starten(() -> {
+            schlafenKurz();
+            if (nein == null) ablauf(); else ablaufOhneModell(nein);
+        });
+    }
+
+    private static boolean ohneModell(String grund) { return "kein_modell".equals(grund) || "keine_erkennung".equals(grund); }
+
+    /** Nie zwei Durchgänge zugleich; setzt Knopf-Antworten und eine geplante Schließung zurück. */
+    private void starten(Runnable r) {
+        if (beendet.get() || !durchgang.compareAndSet(false, true)) return;
+        haupt.removeCallbacksAndMessages(null);
+        abbruch.set(false);
+        rueckfrageAntwort = null;
+        new Thread(() -> { try { r.run(); } finally { durchgang.set(false); } }, "Sprachbefehl").start();
+    }
+
+    /** Stand der Cloud-Stufe und des Assistenten; liefert, ob die Cloud-Erkennung freigegeben ist. */
+    private boolean standLesen() {
+        boolean[] cloud = SprachCloudKlient.stand();
+        cloudTts = cloud[1];
+        JSONObject a = SprachAgentKlient.stand();
+        assistent = SprachAgentKlient.bereit(a);
+        grundAssistent = a == null ? "" : a.optString("grund", "");
+        tippenErlaubt = a != null && a.optBoolean("tippen", false);
+        return cloud[0];
+    }
+
+    /** Ohne Offline-Modell: mit freigegebener Cloud-Erkennung trotzdem zuhören, sonst tippen oder ehrlicher Hinweis. */
+    private void ablaufOhneModell(String nein) {
+        boolean cloud = standLesen();
+        if (abbruch.get()) return;
+        if (!cloud) {
+            if (!assistent) { post(getString(R.string.sprache_titel), getString(SprachRegeln.textZuGrund(nein)), 8000); return; }
+            haupt.post(() -> karte(getString(R.string.sprache_titel), getString(R.string.sprache_ohne_erkennung), true));
+            return;
+        }
+        post(getString(R.string.sprache_hoere), hinweisHoeren(), -1);
+        SprachMitschnitt mit = new SprachMitschnitt(assistent);
+        String gehoert = null;
+        try {
+            if (SprachErkenner.aufnehmen(SprachRegeln.FRAGE_MS, abbruch, mit)) gehoert = cloudText(mit);
+        } finally {
+            mit.nullen();
+        }
+        if (abbruch.get()) return;
+        weiter(gehoert == null ? "" : gehoert, gehoert == null ? null : SprachBefehle.befehlAusCloudText(sprache, gehoert));
+    }
+
+    private String hinweisHoeren() { return getString(assistent ? R.string.sprache_beispiel_frei : R.string.sprache_beispiel); }
+
+    /** Mitschnitt an die freigegebene Cloud-Erkennung; danach ist er genullt. */
+    private String cloudText(SprachMitschnitt mit) {
+        byte[] pcm = mit.bytes();
+        mit.nullen();
+        String t = SprachCloudKlient.hoeren(pcm, sprache);
+        java.util.Arrays.fill(pcm, (byte) 0);
+        return t;
     }
 
     /** Ein Durchgang: zuhören (oder angetippter Satz), verstehen, ggf. nachfragen, ausführen. */
     private void ablauf() {
         // Cloud-Stufe (BYOK): nur, wenn der Nutzer im Kern einen Anbieter samt Datenstandort freigegeben hat.
-        boolean[] cloud = SprachCloudKlient.stand();
-        cloudTts = cloud[1];
-        SprachMitschnitt mit = vorgabe == null && cloud[0] ? new SprachMitschnitt() : null;
+        boolean cloud = standLesen();
+        SprachMitschnitt mit = vorgabe == null && (cloud || assistent) ? new SprachMitschnitt(assistent) : null;
+        if (vorgabe == null) post(getString(R.string.sprache_hoere), hinweisHoeren(), -1);
         String befehl;
         String gehoert = vorgabe != null ? ersterSatz(vorgabe)
-                : SprachErkenner.hoeren(this, sprache, SprachBefehle.grammatik(sprache, false), SprachRegeln.HOEREN_MS, abbruch, mit);
+                : SprachErkenner.hoeren(this, sprache, SprachBefehle.grammatik(sprache, false),
+                        assistent ? SprachRegeln.FRAGE_MS : SprachRegeln.HOEREN_MS, abbruch, mit);
         try {
             if (abbruch.get()) return;
             befehl = vorgabe != null ? vorgabe : SprachBefehle.befehl(sprache, gehoert);
             if (befehl == null && mit != null && mit.laenge() > 0) {
-                // Vosk kennt den Satz nicht: einmal die Cloud-Erkennung fragen. Auch dann zählen nur die festen Sätze.
+                // Vosk kennt den Satz nicht: einmal die Cloud-Erkennung fragen. Als Befehl zählen auch dann nur die festen
+                // Sätze; alles andere geht als Frage an den Assistenten, wenn er eingeschaltet ist.
                 byte[] pcm = mit.bytes();
                 mit.nullen();
-                String text = SprachCloudKlient.hoeren(pcm, sprache);
+                String text = cloud ? SprachCloudKlient.hoeren(pcm, sprache) : null;
+                if ((text == null || text.isEmpty()) && assistent) text = SprachErkenner.freierText(this, sprache, pcm);
                 java.util.Arrays.fill(pcm, (byte) 0);
                 if (abbruch.get()) return;
                 if (text != null && !text.isEmpty()) {
@@ -130,6 +210,13 @@ public final class SprachActivity extends Activity {
 
     /** Zweiter Teil eines Durchgangs mit dem fertig erkannten Befehl (feste Werte für Lambdas). */
     private void weiter(final String gehoert, final String befehl) {
+        if (befehl == null && gehoert != null && !gehoert.trim().isEmpty() && assistent) { fragen(gehoert); return; }
+        if (befehl == null && (assistent || SprachAgentKlient.einrichten(grundAssistent))) {
+            boolean gehoertes = gehoert != null && !gehoert.trim().isEmpty();
+            haupt.post(() -> karte(getString(R.string.sprache_nicht_verstanden), assistent ? hinweisHoeren()
+                    : getString(R.string.sprache_beispiel) + (gehoertes ? "\n" + getString(R.string.sprache_frei_einrichten) : ""), !assistent));
+            return;
+        }
         if (befehl == null || SprachBefehle.JA.equals(befehl) || SprachBefehle.NEIN.equals(befehl)) {
             melden(getString(R.string.sprache_nicht_verstanden), getString(R.string.sprache_beispiel), 6000);
             return;
@@ -159,6 +246,159 @@ public final class SprachActivity extends Activity {
             a = kern(befehl, marke);
         }
         melden(gehoert, ergebnisText(befehl, a), 5000);
+    }
+
+    // ---- Assistent: freie Frage, Vorschlag, Folgefrage
+
+    private void fragen(String frage) {
+        String f = frage.trim();
+        if (f.length() > 300) f = f.substring(0, 300);
+        post(f, getString(R.string.sprache_denke), -1);
+        JSONObject a = SprachAgentKlient.fragen(f, verlauf, sprache);
+        if (beendet.get()) return;
+        if (a == null || !a.optBoolean("ok", false)) {
+            String grund = a == null ? "" : a.optString("grund", "");
+            String t = a == null ? "" : a.optString("text", "");
+            zeigeAntwort(f, t.isEmpty() ? getString(R.string.sprache_fehler) : t, SprachAgentKlient.einrichten(grund));
+            return;
+        }
+        verlauf = a.optString("verlauf_id", "");
+        JSONObject v = a.optJSONObject("vorschlag");
+        if (v != null) { vorschlag(f, v); return; }
+        JSONObject n = a.optJSONObject("navi");
+        if (n != null) {
+            startActivity(new Intent(this, SprachZiel.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .putExtra(SprachZiel.EXTRA_NAME, n.optString("name")).putExtra(SprachZiel.EXTRA_LAT, n.optDouble("lat"))
+                    .putExtra(SprachZiel.EXTRA_LON, n.optDouble("lon")));
+            melden(f, a.optString("antwort"), 3000);
+            return;
+        }
+        zeigeAntwort(f, a.optString("antwort"), false);
+    }
+
+    /** Fahrzeugbefehl: Karte sagt, was passiert. Komfort: tippen oder „Ja“ sagen; Fenster/Kofferraum: nur tippen. */
+    private void vorschlag(String f, JSONObject v) {
+        String frage = v.optString("frage");
+        boolean nurTippen = v.optBoolean("nurTippen", true);
+        rueckfrageAntwort = null;
+        haupt.post(() -> jaNein(frage, getString(nurTippen ? R.string.sprache_nur_tippen : R.string.sprache_ja_nein)));
+        if (cloudTts) vorlesen(frage);   // ein Tipp beendet das Vorlesen sofort
+        String antwort = rueckfrageAntwort;
+        if (antwort == null) antwort = nurTippen ? tippAbwarten() : antwortHolen();
+        // Ein Tipp zählt immer vor dem, was das Mikrofon verstanden hat.
+        boolean getippt = rueckfrageAntwort != null;
+        if (getippt) antwort = rueckfrageAntwort;
+        if (beendet.get()) return;
+        abbruch.set(false);
+        if (!SprachBefehle.JA.equals(antwort)) { zeigeAntwort(frage, getString(R.string.sprache_abgebrochen), false); return; }
+        post(frage, "…", -1);
+        JSONObject e = SprachAgentKlient.ausfuehren(v, getippt, sprache);
+        if (beendet.get()) return;
+        String t = e == null ? "" : e.optString("text", "");
+        zeigeAntwort(frage, t.isEmpty() ? getString(R.string.sprache_fehler) : t, false);
+    }
+
+    /** Nur Knöpfe, Mikrofon bleibt zu. Kein Tipp = Nein. */
+    private String tippAbwarten() {
+        long ende = System.currentTimeMillis() + SprachRegeln.TIPP_MS;
+        while (rueckfrageAntwort == null && !beendet.get() && System.currentTimeMillis() < ende) schlafenKurz();
+        return rueckfrageAntwort;
+    }
+
+    private void zeigeAntwort(String f, String antwort, boolean einrichten) {
+        haupt.post(() -> karte(f, antwort, einrichten));
+        if (cloudTts) vorlesen(antwort);
+    }
+
+    /** Satz für Satz vorlesen: der nächste wird geladen, während der vorige läuft. Fällt die Stimme aus, bleibt der Text. */
+    private void vorlesen(String antwort) {
+        java.util.concurrent.ExecutorService lader = java.util.concurrent.Executors.newSingleThreadExecutor();
+        try {
+            java.util.concurrent.Future<at.greenchili.surfmate.sprache.cloud.Ton> naechster = null;
+            java.util.List<String> teile = SprachAgentKlient.saetze(antwort);
+            for (int i = 0; i < teile.size() && !abbruch.get() && !beendet.get(); i++) {
+                at.greenchili.surfmate.sprache.cloud.Ton t = naechster != null ? naechster.get()
+                        : SprachCloudKlient.sprechen(teile.get(i), sprache);
+                String danach = i + 1 < teile.size() ? teile.get(i + 1) : null;
+                naechster = danach == null ? null : lader.submit(() -> {
+                    Thread.sleep(500);   // Ratenbremse des Kerns
+                    return SprachCloudKlient.sprechen(danach, sprache);
+                });
+                if (t == null) return;
+                SprachAusgabe.spielen(this, t, abbruch);
+            }
+        } catch (Exception e) {
+            // ohne Stimme bleibt die Antwort als Text stehen
+        } finally {
+            lader.shutdownNow();
+        }
+    }
+
+    /** Karte mit „Noch etwas fragen“, „Tippen“ (nur im Stand), „Einrichten“ und „Schließen“. */
+    private void karte(String t1, String t2, boolean einrichten) {
+        if (isFinishing()) return;
+        titel.setText(t1);
+        text.setText(t2);
+        knoepfe.removeAllViews();
+        if (einrichten) knoepfe.addView(knopf(getString(R.string.sprache_einrichten), v -> einrichten()));
+        if (assistent) {
+            if (tippenErlaubt) knoepfe.addView(knopf(getString(R.string.sprache_tippen), v -> tippen()));
+            knoepfe.addView(knopf(getString(R.string.sprache_noch_fragen), v -> nochmal(() -> los())));
+        }
+        knoepfe.addView(knopf(getString(R.string.sprache_schliessen), v -> { abbruch.set(true); beendet.set(true); schliessen(0); }));
+        haupt.removeCallbacksAndMessages(null);
+        schliessen(60_000);
+    }
+
+    /** Vorlesen beenden, dann den nächsten Durchgang beginnen (wartet höchstens 3 s auf den alten). */
+    private void nochmal(Runnable r) {
+        abbruch.set(true);
+        haupt.removeCallbacksAndMessages(null);
+        vorgabe = null;
+        long bis = System.currentTimeMillis() + 3000;
+        haupt.post(new Runnable() {
+            @Override public void run() {
+                if (isFinishing()) return;
+                if (durchgang.get() && System.currentTimeMillis() < bis) { haupt.postDelayed(this, 100); return; }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) r.run();
+                else requestPermissions(new String[] {android.Manifest.permission.RECORD_AUDIO}, RECHT_ANFRAGE);
+            }
+        });
+    }
+
+    /** Frage tippen statt sprechen (nur im Stand angeboten). */
+    private void tippen() {
+        abbruch.set(true);
+        haupt.removeCallbacksAndMessages(null);
+        titel.setText(getString(R.string.sprache_frage_feld));
+        text.setText("");
+        knoepfe.removeAllViews();
+        android.widget.EditText feld = new android.widget.EditText(this);
+        feld.setSingleLine();
+        feld.setTextColor(Color.WHITE);
+        feld.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        feld.setMinHeight(dp(72));
+        feld.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(300)});
+        feld.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEND);
+        knoepfe.addView(feld, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Runnable ab = () -> {
+            String f = feld.getText().toString().trim();
+            if (!f.isEmpty()) starten(() -> fragen(f));
+        };
+        feld.setOnEditorActionListener((v, id, e) -> { ab.run(); return true; });
+        knoepfe.addView(knopf(getString(R.string.sprache_senden), v -> ab.run()));
+        feld.requestFocus();
+        android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) feld.post(() -> imm.showSoftInput(feld, 0));
+    }
+
+    /** „Frag Panoptes“ → Sprechen in der Panoptes-App öffnen. */
+    private void einrichten() {
+        Intent i = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (i != null) startActivity(i.putExtra("navigate_to", "sprechen").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        abbruch.set(true);
+        beendet.set(true);
+        schliessen(0);
     }
 
     /** Anzeigen und (nur mit freigegebener Cloud-Stimme) vorlesen; danach schließt die Ansicht nach {@code ms}. */
@@ -292,9 +532,12 @@ public final class SprachActivity extends Activity {
         knoepfe.addView(knopf(getString(R.string.sprache_schliessen), v -> { abbruch.set(true); beendet.set(true); schliessen(0); }));
     }
 
-    private void rueckfrageZeigen(String befehl) {
-        titel.setText(frage(befehl));
-        text.setText(getString(R.string.sprache_ja_nein));
+    private void rueckfrageZeigen(String befehl) { jaNein(frage(befehl), getString(R.string.sprache_ja_nein)); }
+
+    private void jaNein(String frage, String hinweis) {
+        if (isFinishing()) return;
+        titel.setText(frage);
+        text.setText(hinweis);
         knoepfe.removeAllViews();
         knoepfe.addView(knopf(getString(R.string.sprache_nein), v -> { rueckfrageAntwort = SprachBefehle.NEIN; abbruch.set(true); }));
         knoepfe.addView(knopf(getString(R.string.sprache_ja), v -> { rueckfrageAntwort = SprachBefehle.JA; abbruch.set(true); }));

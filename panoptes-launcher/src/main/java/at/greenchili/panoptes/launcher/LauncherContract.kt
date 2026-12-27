@@ -103,8 +103,15 @@ data class LauncherNavi(
     val naechsterStopp: String?,
     val naechsterKm: Double?,
     val istZiel: Boolean,
-    val prognoseProzent: Double?
-)
+    val prognoseProzent: Double?,
+    /** Nächster Stopp ist eine Säule aus Österreich: Pflichtangabe [EC_QUELLE]; älterer Kern: false. */
+    val eControl: Boolean = false
+) {
+    companion object {
+        /** Vorgeschriebener Wortlaut (Nutzungsbedingungen der E-Control): nie übersetzen, daher nicht in strings.xml. */
+        const val EC_QUELLE = "Datenquelle: E-Control"
+    }
+}
 data class LauncherWaechter(val an: Boolean?, val scharf: Boolean?, val aufnahme: Boolean?, val zustand: String?)
 data class LauncherMedia(val title: String?, val artist: String?)
 
@@ -152,7 +159,8 @@ object LauncherContract {
                     it.nullableString("naechsterStopp"),
                     it.nullableDouble("naechsterKm"),
                     it.optBoolean("istZiel", false),
-                    it.nullableDouble("prognoseProzent")
+                    it.nullableDouble("prognoseProzent"),
+                    it.optBoolean("eControl", false)
                 )
             },
             waechter?.let {

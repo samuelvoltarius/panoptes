@@ -130,7 +130,7 @@ public class GenAiAssetContractTest {
                 "bottom: calc(90px + var(--safe-bottom, 0px))"));
         assertTrue(runtime.contains(
                 "Panoptes is the app name, not the user's name"));
-        assertTrue(html.contains("genai.js?v=14"));
+        assertTrue(html.contains("genai.js?v=15"));
         assertTrue(javascript.contains("BYD.utils.confirmDialog"));
     }
 

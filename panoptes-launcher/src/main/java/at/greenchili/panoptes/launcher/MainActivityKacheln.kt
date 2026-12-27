@@ -473,8 +473,8 @@ import java.util.Locale
         when (k) {
             Buehne.FENSTER, Buehne.DACH -> {
                 Buehne.sperre(k, s)?.let { zeigeHinweis(getString(if (it == FahrzeugStart.FensterSperre.FAHRT) R.string.buehne_sperre_fahrt else R.string.buehne_sperre_gang)); return }
-                if (!darfBedienen()) return
                 if (k == Buehne.DACH) {
+                    if (!darfBedienen()) return
                     if (!Buehne.dachDa(s)) { zeigeHinweis(getString(R.string.buehne_kein_dach)); return }
                     fahrzeugStart.fensterTipp(FahrzeugStart.DACH)
                 } else if (s?.koerper?.fenster?.isNotEmpty() == true) fahrzeugStart.alleTipp()
@@ -713,7 +713,8 @@ import java.util.Locale
             if (n != null && n.aktiv && n.naechsterStopp != null) {
                 km.text = n.naechsterKm?.let { getString(R.string.navi_km, nf.format(it)) } ?: "—"
                 stopp.text = getString(if (n.istZiel) R.string.navi_ziel else R.string.navi_stopp, n.naechsterStopp)
-                prog.text = n.prognoseProzent?.let { getString(R.string.navi_prognose, nf.format(it)) } ?: ""
+                prog.text = listOfNotNull(n.prognoseProzent?.let { getString(R.string.navi_prognose, nf.format(it)) },
+                    if (n.eControl) LauncherNavi.EC_QUELLE else null).joinToString(" · ")
             } else { km.text = "—"; stopp.text = getString(R.string.navi_keine); prog.text = "" }
         }
         return c

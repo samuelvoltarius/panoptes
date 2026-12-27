@@ -37,6 +37,18 @@ public class StoppBelegungTest {
         assertTrue(versatz + 2.0 <= a.getDouble("radius"));
     }
 
+    /** Pflichtangabe E-Control: nur Säulen mit Land AT, für Stopp und Ausweich-Säule getrennt. */
+    @Test
+    public void eControlNurFuerOesterreich() throws Exception {
+        String at = station("Stopp", SLAT, SLON, 150, 0, 2, true, 2).replace("{", "{\"land\":\"AT\",");
+        String de = station("Drüben", SLAT + 0.01, SLON, 150, 1, 2, true, 1).replace("{", "{\"land\":\"DE\",");
+        JSONObject j = StoppBelegung.auswerten(new JSONObject("{\"stationen\":[" + at + "," + de + "]}"), SLAT, SLON, 50).alsJson();
+        assertTrue(j.getBoolean("eControl"));
+        assertFalse(j.getJSONObject("ausweich").getBoolean("eControl"));
+        assertFalse("ohne Land keine Behauptung", StoppBelegung.auswerten(new JSONObject("{\"stationen\":["
+                + station("Stopp", SLAT, SLON, 150, 1, 2, true, 1) + "]}"), SLAT, SLON, 50).alsJson().getBoolean("eControl"));
+    }
+
     @Test
     public void fullStopWithNearestFreeAlternative() throws Exception {
         JSONObject res = new JSONObject("{\"stationen\":["

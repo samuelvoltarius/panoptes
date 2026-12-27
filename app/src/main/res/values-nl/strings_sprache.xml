@@ -40,4 +40,14 @@
     <string name="sprache_schliessen">Sluiten</string>
     <string name="sprachmodell_kanal">Spraakmodel</string>
     <string name="sprachmodell_laedt">Spraakmodel wordt geladen …</string>
+    <string name="sprache_beispiel_frei">Vraag maar. Bijvoorbeeld: ‘Hoeveel heb ik deze week verbruikt?’ of ‘Waar kan ik laden?’</string>
+    <string name="sprache_denke">Ik denk na …</string>
+    <string name="sprache_noch_fragen">Nog iets vragen</string>
+    <string name="sprache_tippen">Typen</string>
+    <string name="sprache_senden">Vragen</string>
+    <string name="sprache_frage_feld">Typ je vraag</string>
+    <string name="sprache_einrichten">Instellen</string>
+    <string name="sprache_nur_tippen">Tik op ‘Ja’. Een gesproken ‘ja’ telt hier niet.</string>
+    <string name="sprache_ohne_erkennung">De spraakherkenning is nog niet ingesteld. Je kunt die instellen of je vraag typen als de auto stilstaat.</string>
+    <string name="sprache_frei_einrichten">Vrije vragen kun je aanzetten onder ‘Instellen’.</string>
 </resources>

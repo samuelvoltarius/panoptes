@@ -201,11 +201,12 @@
 <script src="../shared/pwa-init.js?v=index2"></script>
 <script src="../shared/core.js?v=pn10"></script>
 <script src="../shared/belegung.js?v=2"></script>
+<script src="../shared/econtrol.js?v=1"></script>
 <script src="../shared/navi-etappen.js?v=1"></script>
 <script src="../shared/vendor/qrcode-generator-1.4.4.js"></script>
 <script src="../shared/ankunft-teilen.js?v=2"></script>
 <script src="../shared/luftbild.js?v=1"></script>
-<script src="../shared/panoptes-map.js?v=14"></script>
+<script src="../shared/panoptes-map.js?v=15"></script>
 <script src="../shared/einstellungen.js?v=pn10"></script>
 <script>
 (function () {
@@ -213,6 +214,8 @@
     function $(id) { return document.getElementById(id); }
     function t(key, fallback, vars) { return window.PanoptesShell ? PanoptesShell.tr(key, fallback, vars) : fallback; }
     function esc(s) { return BYD.core._esc(s); }
+    // Pflichtangabe direkt bei jeder Säule aus Österreich (shared/econtrol.js)
+    function ecZeile(s) { var z = PanoptesEControl.zeile(s); return z ? '<small>' + z + '</small>' : ''; }
     function lang() { return (window.BYD && BYD.i18n && BYD.i18n.getLang && BYD.i18n.getLang()) || 'de'; }
     function fmt(v, dg) { try { return Number(v).toLocaleString(lang(), { minimumFractionDigits: dg || 0, maximumFractionDigits: dg || 0 }); } catch (e) { return Number(v).toFixed(dg || 0); } }
     function dur(min) { min = Math.round(min || 0); return min >= 60 ? Math.floor(min / 60) + ' h ' + ('0' + (min % 60)).slice(-2) : min + ' min'; }
@@ -343,6 +346,8 @@
             var st = this.STUFE[d.stufe] || ['', ''];
             var n = d.naechsterStopp || {};
             var ziel = n.istZiel ? t('navi.uw_dest', 'Ziel') : (n.name || t('navi.uw_stop', 'Nächster Stopp'));
+            var ab = n.belegung && n.belegung.voll && n.belegung.ausweich;
+            var ec = !!(n.eControl || (ab && ab.eControl));   // Säule aus Österreich: Pflichtangaben
             var dPP = Number(d.delta) || 0;
             var abw = Math.round((Number(d.faktor || 1) - 1) * 100);
             function pct(v) { return Math.max(0, Math.min(100, Number(v) || 0)); }
@@ -358,8 +363,10 @@
                 + '<div class="ln">' + esc(abw === 0 ? t('navi.uw_cons_eq', 'Verbrauch wie geplant')
                     : t(abw > 0 ? 'navi.uw_cons_hi' : 'navi.uw_cons_lo', abw > 0 ? 'Verbrauch {x} % über Plan' : 'Verbrauch {x} % unter Plan', { x: Math.abs(abw) }))
                 + (d.reserve > 0 ? ' · ' + esc(t('navi.uw_reserve', 'Reserve {r} %', { r: fmt(d.reserve) })) : '') + '</div>'
-                + this.neu(d.neuPlanen) + this.belegung(n) + this.kurve(d.verlauf, d.reserve)
-                + '<details><summary>' + esc(t('navi.uw_settings', 'Einstellungen')) + '</summary><div id="nUwSet"></div></details>';
+                + this.neu(d.neuPlanen) + this.belegung(n)
+                + (ec ? '<div class="ln">' + PanoptesEControl.QUELLE + '</div>' : '') + this.kurve(d.verlauf, d.reserve)
+                + '<details><summary>' + esc(t('navi.uw_settings', 'Einstellungen')) + '</summary><div id="nUwSet"></div></details>'
+                + (ec ? PanoptesEControl.kasten() : '');
             box.innerHTML = html;
             box.querySelector('details').addEventListener('toggle', function () { if (this.open) UW.einstellungen(); });
             this.neuVerdrahten(box, d.neuPlanen);
@@ -895,7 +902,7 @@
                 + (bl ? '<small class="n-occ ' + (bl.frei > 0 ? 'ok' : 'warn') + '">'
                     + esc(t('navi.stop_frei', '{f} von {p} Ladepunkten frei', { f: bl.frei, p: bl.ladepunkte }))
                     + standHtml(PB.standMs(s.frei_stand_min == null ? null : s.frei_stand_min * 60, self.planEmpfangen))
-                    + '</small>' : '')
+                    + '</small>' : '') + ecZeile(s)
                 + '</span></li>';
         },
         // Etappen (Z und L in Fahrreihenfolge, wie die PR-Karte), je Etappe Länge und Akku bei der Ankunft
@@ -956,6 +963,7 @@
                     h += '<div class="n-occ-q">' + esc(t('navi.live_quelle', 'Belegung: {q}', { q: lq.join(', ') })) + '</div>';
                 }
             }
+            h += PanoptesEControl.kasten((d.stopps || []).map(function (st) { return st.saeule; }));
             h += this.autowerteHtml(d.autowerte);
             (d.warnungen || []).filter(function (w) { return w.indexOf('deckt nicht alle') < 0; }).slice(0, 2).forEach(function (w) {
                 h += '<div class="n-warn">' + esc(w) + '</div>';
@@ -1041,7 +1049,7 @@
                     ziele.push(s);
                     var km = PB.distKm(n.c.lat, n.c.lng, s.lat, s.lon);
                     h += '<li data-i="' + i + '"><span class="no">' + (i + 1) + '</span><span>' + esc(s.name) + ' · ' + esc(s.kw || '?') + ' kW'
-                        + '<small>' + fmt(km, 1) + ' km' + belegtHtml(PB.belegung(s), s) + '</small></span></li>';
+                        + '<small>' + fmt(km, 1) + ' km' + belegtHtml(PB.belegung(s), s) + '</small>' + ecZeile(s) + '</span></li>';
                 });
                 h += '</ul>';
             } else {
@@ -1057,7 +1065,7 @@
                         if (x.istNaechste) z += ' · ' + t('navi.nah_ist_naechste', 'nächste mit Preis');
                         else if (x.ersparnis >= 0.05) z += ' · ' + t('navi.nah_ersparnis', 'Ersparnis ~{e} € gegenüber nächster', { e: fmt(x.ersparnis, 2) });
                         h += '<li data-i="' + i + '"><span class="no">' + (i + 1) + '</span><span>' + esc(x.s.name) + ' · ' + esc(x.s.kw || '?') + ' kW'
-                            + '<small>' + esc(z) + belegtHtml(x.belegung, x.s) + '</small></span></li>';
+                            + '<small>' + esc(z) + belegtHtml(x.belegung, x.s) + '</small>' + ecZeile(x.s) + '</span></li>';
                     });
                     h += '</ul>';
                     var v = this.status && this.status.verbrauchKwh100;
@@ -1065,7 +1073,7 @@
                         { kwh: fmt(n.kwh), v: fmt(v >= 5 && v <= 60 ? v : PB.VERBRAUCH_RUECKFALL, 1) })) + '</div>';
                 }
             }
-            box.innerHTML = h;
+            box.innerHTML = h + PanoptesEControl.kasten(ziele);
             box.hidden = false;
             Array.prototype.forEach.call(box.querySelectorAll('[data-nah]'), function (b) {
                 b.onclick = function () { self.nahTab = b.getAttribute('data-nah'); self.nahZeigen(); };

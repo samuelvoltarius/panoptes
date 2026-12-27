@@ -39,4 +39,14 @@
     <string name="sprache_schliessen">Zamknij</string>
     <string name="sprachmodell_kanal">Model mowy</string>
     <string name="sprachmodell_laedt">Pobieranie modelu mowy …</string>
+    <string name="sprache_beispiel_frei">Po prostu zapytaj. Na przykład: „Ile zużyłem w tym tygodniu?” albo „Gdzie mogę naładować?”</string>
+    <string name="sprache_denke">Zastanawiam się …</string>
+    <string name="sprache_noch_fragen">Kolejne pytanie</string>
+    <string name="sprache_tippen">Napisz</string>
+    <string name="sprache_senden">Zapytaj</string>
+    <string name="sprache_frage_feld">Napisz swoje pytanie</string>
+    <string name="sprache_einrichten">Skonfiguruj</string>
+    <string name="sprache_nur_tippen">Dotknij „Tak”. Wypowiedziane „tak” tutaj się nie liczy.</string>
+    <string name="sprache_ohne_erkennung">Rozpoznawanie mowy nie jest jeszcze skonfigurowane. Możesz je skonfigurować albo napisać pytanie na postoju.</string>
+    <string name="sprache_frei_einrichten">Swobodne pytania włączysz w „Skonfiguruj”.</string>
 </resources>

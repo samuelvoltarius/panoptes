@@ -40,4 +40,14 @@
     <string name="sprache_schliessen">Schließen</string>
     <string name="sprachmodell_kanal">Sprachmodell</string>
     <string name="sprachmodell_laedt">Sprachmodell wird geladen …</string>
+    <string name="sprache_beispiel_frei">Frag einfach. Zum Beispiel: „Wie viel habe ich diese Woche verbraucht?“ oder „Wo kann ich laden?“</string>
+    <string name="sprache_denke">Ich denke nach …</string>
+    <string name="sprache_noch_fragen">Noch etwas fragen</string>
+    <string name="sprache_tippen">Tippen</string>
+    <string name="sprache_senden">Fragen</string>
+    <string name="sprache_frage_feld">Schreib deine Frage</string>
+    <string name="sprache_einrichten">Einrichten</string>
+    <string name="sprache_nur_tippen">Bitte „Ja“ antippen. Ein gesprochenes „Ja“ zählt hier nicht.</string>
+    <string name="sprache_ohne_erkennung">Zum Zuhören fehlt noch die Spracherkennung. Du kannst sie einrichten oder deine Frage im Stand tippen.</string>
+    <string name="sprache_frei_einrichten">Freie Fragen kannst du unter „Einrichten“ einschalten.</string>
 </resources>

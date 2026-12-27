@@ -403,7 +403,7 @@
     <string name="fenster_unbekannt">Az ablakállás nem olvasható</string>
     <string name="fenster_auf">Kinyitás</string>
     <string name="fenster_zu">Becsukás</string>
-    <string name="fenster_nur_stand">Ablakok csak álló autónál (P).</string>
+    <string name="fenster_nur_stand">Üvegtető csak álló autónál (P).</string>
     <string name="fenster_gesendet">%1$s: elküldve.</string>
     <string name="fenster_ging_nicht">%1$s: nem ment (%2$s).</string>
     <string name="fenster_alle">Mind</string>
@@ -413,7 +413,7 @@
     <string name="fenster_spalt">Résnyire szellőzés</string>
     <string name="fenster_alle_stand">%1$d / %2$d oldalablak nyitva.</string>
     <string name="fenster_alle_achtung">Ügyelj rá, hogy ne legyen kéz vagy állat az ablakban.</string>
-    <string name="fenster_sperre_fahrt">Menet közben letiltva – előbb állj meg.</string>
+    <string name="fenster_sperre_fahrt">Az üvegtető menet közben letiltva – előbb állj meg.</string>
     <string name="ansicht_verriegelt">Lezárva</string>
     <string name="ansicht_entriegelt">Feloldva</string>
     <string name="ansicht_tuer_offen">Ajtó nyitva</string>

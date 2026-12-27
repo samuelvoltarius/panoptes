@@ -1227,6 +1227,13 @@ var CHARGING = {
         grid.innerHTML = '';
         var self = this;
         var displayedSessions = this.sessions.slice(0);
+        // Erkannte Säulen aus Österreich in der Liste: Pflichtangaben der E-Control darunter
+        var ecBox = document.getElementById('sessionEControl');
+        if (ecBox && window.PanoptesEControl) {
+            ecBox.innerHTML = PanoptesEControl.kasten(displayedSessions.filter(function (s) {
+                return window.PanoptesLadesaeule && PanoptesLadesaeule.label(s);
+            }));
+        }
         displayedSessions.sort(function (a, b) {
             var at = a && a.startTime ? a.startTime : 0;
             var bt = b && b.startTime ? b.startTime : 0;

@@ -85,8 +85,22 @@ public final class BandRegel {
         return new Anzeige(z[0], z[1], l.stufe.name().toLowerCase(Locale.ROOT), SICHTBAR_MS, sprechen);
     }
 
-    /** Die zwei Zeilen nach F1_KONZEPT §5a. */
+    /** Vorgeschriebener Wortlaut (Nutzungsbedingungen der E-Control, Punkt 3 d): nie übersetzen, vgl. shared/econtrol.js. */
+    static final String EC_QUELLE = "Datenquelle: E-Control";
+
+    /** Die zwei Zeilen; nennt eine davon eine Säule aus Österreich, steht die Quelle dabei. */
     String[] zeilen(RangeWatch.Lage l, StoppBelegung b, Neuplanung.Vorschlag v) {
+        String[] z = zeilenOhneQuelle(l, b, v);
+        boolean voll = !l.naechsterIstZiel && b != null && b.voll;
+        boolean ausweich = voll && b.ausweichName != null;
+        boolean vorschlag = !ausweich && (voll || l.stufe == RangeWatch.Stufe.REICHT_NICHT)
+                && v != null && "stopp".equals(v.art) && v.name != null;
+        if (l.naechsterEControl || ausweich && b.ausweichEControl || vorschlag && v.eControl) z[1] += " · " + EC_QUELLE;
+        return z;
+    }
+
+    /** Die zwei Zeilen nach F1_KONZEPT §5a. */
+    private String[] zeilenOhneQuelle(RangeWatch.Lage l, StoppBelegung b, Neuplanung.Vorschlag v) {
         String ziel = l.naechsterName == null || l.naechsterName.isEmpty()
                 ? texte.get("notifications.f1_ziel") : l.naechsterName;
         long ankunft = Math.max(0, Math.round(l.prognoseProzent));

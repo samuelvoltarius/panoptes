@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Noemt de plaats als die offline al bekend is. Alleen lezen.</string>
     <string name="sh_t_reichweite">Actieradius</string>
     <string name="sh_e_reichweite">Zegt de elektrische actieradius in km. Alleen lezen.</string>
+    <string name="sh_frei_titel">Vraag gewoon vrijuit</string>
+    <string name="sh_frei_an">Tik op ‘Nu spreken’ en stel je vraag. Een AI antwoordt.</string>
+    <string name="sh_frei_aus">Met een AI kun je ook vrije vragen stellen. Dat stel je één keer in.</string>
+    <string name="sh_frei_fragen">Hoeveel heb ik deze week verbruikt?|Wat kostte het laden vorige maand?|Haal ik Linz?|Waar kan ik in de buurt laden?</string>
+    <string name="sh_frei_fenster">Doe het raam linksvoor open</string>
+    <string name="sh_frei_fenster_ja">Ramen en kofferbak bewegen pas als je op ‘Ja’ tikt.</string>
+    <string name="sh_frei_einrichten">Instellen</string>
 </resources>

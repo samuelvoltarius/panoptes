@@ -109,6 +109,8 @@ class SprachHilfeActivity : Activity() {
         seite.addView(ui.act(R.drawable.ic_pn_mikro, getString(R.string.sh_jetzt), primary = true) { startActivity(Sprache.intent()) }
             .apply { orientation = LinearLayout.HORIZONTAL; contentDescription = getString(R.string.sh_jetzt) }, ui.lp(-1, ui.bd(64), oben = 12))
 
+        seite.addView(assistentKarte(k), ui.lp(-1, -2, oben = 14))
+
         // Suche
         val feld = EditText(this).apply {
             hint = getString(R.string.sh_suche); textSize = 17f * ui.bedien; setSingleLine(); setTextColor(ui.p.onSurface); setHintTextColor(ui.p.onSurfaceVariant)
@@ -145,6 +147,20 @@ class SprachHilfeActivity : Activity() {
         // Regel A+
         seite.addView(ui.text(getString(R.string.sh_nie), 15f, 600, ui.p.onSurfaceVariant), ui.lp(-1, -2, oben = 16))
         setzen(seite)
+    }
+
+    /** „Frag einfach frei“: Beispielfragen an die KI bzw. der Weg zur Einrichtung. Fragen stellt und beantwortet Panoptes. */
+    private fun assistentKarte(k: SprachKatalog): View {
+        val c = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; background = ui.karte(); setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(14))
+        }
+        c.addView(ui.text(getString(R.string.sh_frei_titel), 18f, 700))
+        c.addView(ui.leise(getString(if (k.assistent) R.string.sh_frei_an else R.string.sh_frei_aus), 15f), ui.lp(-1, -2, oben = 4))
+        val fragen = getString(R.string.sh_frei_fragen).split("|") + if (k.fensterErlaubt) listOf(getString(R.string.sh_frei_fenster)) else emptyList()
+        fragen.forEach { c.addView(ui.text("„${it.trim()}“", 17f), ui.lp(-1, -2, oben = 8)) }
+        if (k.fensterErlaubt) c.addView(ui.leise(getString(R.string.sh_frei_fenster_ja), 15f), ui.lp(-1, -2, oben = 4))
+        if (!k.assistent) c.addView(ui.act(null, getString(R.string.sh_frei_einrichten)) { panoptesOeffnen("sprechen") }, ui.lp(-1, ui.bd(56), oben = 12))
+        return c
     }
 
     private fun setzen(seite: View) {
@@ -197,8 +213,8 @@ class SprachHilfeActivity : Activity() {
         setOnClickListener { runCatching { startActivity(Sprache.intent(befehl)) } }
     }
 
-    private fun panoptesOeffnen() {
+    private fun panoptesOeffnen(ziel: String = "system") {
         val i = packageManager.getLaunchIntentForPackage(Raster.PANOPTES) ?: return
-        runCatching { startActivity(i.putExtra("navigate_to", "system").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        runCatching { startActivity(i.putExtra("navigate_to", ziel).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 }

@@ -32,6 +32,8 @@ public final class StoppBelegung {
     public String ausweichName;
     public double ausweichKm = Double.NaN, ausweichKw;
     public int ausweichFrei;
+    /** Daten der Säule bzw. der Ausweich-Säule stammen von der E-Control (Land AT): Quelle anzeigen. */
+    public boolean eControl, ausweichEControl;
 
     private StoppBelegung() {}
 
@@ -68,6 +70,7 @@ public final class StoppBelegung {
         }
         if (treffer == null || best > ZUORDNUNG_KM) return b;
         b.gefunden = true;
+        b.eControl = "AT".equals(treffer.optString("land", ""));
         b.statusBekannt = treffer.optBoolean("status_bekannt", false);
         b.frei = treffer.optInt("frei", 0);
         b.ladepunkte = treffer.optInt("ladepunkte", 0);
@@ -91,6 +94,7 @@ public final class StoppBelegung {
                 b.ausweichKm = d;
                 b.ausweichKw = s.optDouble("kw", 0);
                 b.ausweichFrei = s.optInt("frei", 0);
+                b.ausweichEControl = "AT".equals(s.optString("land", ""));
             }
         }
         return b;
@@ -121,12 +125,14 @@ public final class StoppBelegung {
             o.put("defekt", defekt);
             o.put("alterS", alterS);
             o.put("voll", voll);
+            o.put("eControl", eControl);
             if (ausweichName != null) {
                 JSONObject a = new JSONObject();
                 a.put("name", ausweichName);
                 a.put("km", Math.round(ausweichKm * 10) / 10.0);
                 a.put("kw", ausweichKw);
                 a.put("frei", ausweichFrei);
+                a.put("eControl", ausweichEControl);
                 o.put("ausweich", a);
             }
         } catch (Exception ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("StoppBelegung").warn("StoppBelegung.alsJson: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }

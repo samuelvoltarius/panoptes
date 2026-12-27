@@ -9,6 +9,13 @@ final class SprachMitschnitt {
     /** 10 s bei 16 kHz (Grenze des Kerns {@code SprachCloudApiHandler.MAX_HOEREN_MS}). */
     static final int MAX_BYTES = 16_000 * 2 * 10;
 
+    /** Freie Fragen erlaubt: ein Satz mit unbekannten Wörtern zählt dann nie als fester Befehl. */
+    final boolean frei;
+
+    SprachMitschnitt() { this(false); }
+
+    SprachMitschnitt(boolean frei) { this.frei = frei; }
+
     private byte[] daten = new byte[64 * 1024];
     private int laenge;
 

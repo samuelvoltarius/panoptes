@@ -162,14 +162,7 @@ final class LauncherKlimaBefehl {
                 int idx = aktion.endsWith("_fahrer") ? 0 : 1;
                 int jetzt = sitzStufe(d, heizung, idx);
                 if (jetzt < 0) { grund[0] = "stufe_unbekannt"; return null; }
-                int ziel = (jetzt + 1) % 3;
-                int dh = d.seatHeat[0], ph = d.seatHeat[1], dv = d.seatCool[0], pv = d.seatCool[1];
-                if (heizung) { if (idx == 0) dh = ziel; else ph = ziel; }
-                else { if (idx == 0) dv = ziel; else pv = ziel; }
-                long stand = d.seatClimateAtMs;
-                return heizung
-                        ? new VehicleCommandRouter.SeatHeatCommand(idx + 1, ziel, dh, dv, ph, pv, true, stand)
-                        : new VehicleCommandRouter.SeatVentCommand(idx + 1, ziel, dh, dv, ph, pv, true, stand);
+                return sitzBefehl(d, heizung, idx, (jetzt + 1) % 3);
             }
             case "lenkrad": {
                 int jetzt = lenkradStand(d);
@@ -190,6 +183,56 @@ final class LauncherKlimaBefehl {
             case "nur_geblaese_an": return new VehicleCommandRouter.FanOnlyModeCommand(true);
             default: return new VehicleCommandRouter.FanOnlyModeCommand(false);   // nur_geblaese_aus
         }
+    }
+
+    /** Sitzheizung/-lüftung auf eine feste Stufe 0..2; trägt den gelesenen Stand der übrigen Zonen mit. */
+    private static VehicleCommand sitzBefehl(BydVehicleData d, boolean heizung, int idx, int ziel) {
+        int dh = d.seatHeat[0], ph = d.seatHeat[1], dv = d.seatCool[0], pv = d.seatCool[1];
+        if (heizung) { if (idx == 0) dh = ziel; else ph = ziel; }
+        else { if (idx == 0) dv = ziel; else pv = ziel; }
+        long stand = d.seatClimateAtMs;
+        return heizung
+                ? new VehicleCommandRouter.SeatHeatCommand(idx + 1, ziel, dh, dv, ph, pv, true, stand)
+                : new VehicleCommandRouter.SeatVentCommand(idx + 1, ziel, dh, dv, ph, pv, true, stand);
+    }
+
+    /**
+     * Assistent am Auto: Sitz auf Stufe oder Klima-Stufe (nur Stufen-Modelle). Ziel ist schon geprüft
+     * ({@code AssistentAmAuto.gueltig}).
+     */
+    static Object[] ausfuehrenDirekt(String aktion, String ziel, long jetzt, String log) throws Exception {
+        Auto a = auto;
+        VehicleCommand c = null;
+        String grund = "aktion";
+        if ("klima_stufe".equals(aktion)) {
+            if (a.stufenModell()) c = new VehicleCommandRouter.ClimateSetTempCommand(1, KlimaStufe.zuSdk(Integer.parseInt(ziel)));
+            else grund = "temperatur_unbekannt";
+        } else if ("sitzheizung".equals(aktion) || "sitzlueftung".equals(aktion)) {
+            boolean heizung = "sitzheizung".equals(aktion);
+            int idx = ziel.startsWith("beifahrer") ? 1 : 0;
+            BydVehicleData d = a.daten();
+            if (sitzStufe(d, heizung, idx) >= 0) c = sitzBefehl(d, heizung, idx, ziel.charAt(ziel.length() - 1) - '0');
+            else grund = "stufe_unbekannt";
+        }
+        return senden(c, grund, aktion, jetzt, log);
+    }
+
+    /** Fertigen Befehl mit demselben Ratenlimit, Router und Befehls-Log senden; {@code c} null = abgelehnt mit {@code grund}. */
+    static Object[] senden(VehicleCommand c, String grund, String aktion, long jetzt, String log) throws Exception {
+        JSONObject o = new JSONObject().put("ok", false).put("aktion", aktion);
+        boolean frei = c == null || ratenlimit(jetzt);
+        if (!frei) grund = "ratenlimit";
+        if (c == null || !frei) {
+            BefehlsLog.grund(grund);
+            BefehlsLog.ereignis(log + aktion, "abgelehnt", null, null);
+            return new Object[]{frei ? 409 : 429, o.put("grund", grund)};
+        }
+        BefehlsLog.ereignis(log + aktion, "ok", null, null);
+        Ergebnis e = auto.ausfuehren(c);
+        boolean ok = "success".equals(e.ausgang);
+        o.put("ok", ok).put("ausgang", e.ausgang).put("weg", e.weg);
+        if (!ok) o.put("grund", e.ausgang);
+        return new Object[]{200, o};
     }
 
     /** true = darf jetzt (und zählt mit), false = Ratenlimit. */

@@ -67,6 +67,27 @@ class LauncherSpracheTest {
         assertFalse("ab Werk (Sprachbefehle aus) kein Knopf", aus.knopfSichtbar(true))
         assertEquals("kein_modell", k.copy(modellDa = false).zustand())
         assertEquals("noch_nicht", k.copy(erkennbar = false).zustand())
+        // Zuhören über einen freigegebenen Anbieter braucht weder Modell noch eine der Offline-Sprachen
+        assertEquals("bereit", k.copy(modellDa = false, erkennbar = false, zuhoerenCloud = true).zustand())
+        assertEquals("aus", k.copy(an = false, zuhoerenCloud = true).zustand())
+    }
+
+    @Test
+    fun assistentNurZustandUndEinrichtungInPanoptes() {
+        // Ein älterer Kern kennt die Felder nicht: alles „nein“
+        val alt = Sprache.parse(json)!!
+        assertFalse(alt.assistent || alt.zuhoerenCloud || alt.fensterErlaubt)
+        val neu = Sprache.parse(json.replaceFirst("{", "{\"assistent\":true,\"zuhoerenCloud\":true,"))!!
+        assertTrue(neu.assistent && neu.zuhoerenCloud && !neu.fensterErlaubt)
+        val h = quelle("SprachHilfe.kt")
+        assertTrue(h.contains("if (!k.assistent) c.addView(ui.act(null, getString(R.string.sh_frei_einrichten)) { panoptesOeffnen(\"sprechen\") }"))
+        assertTrue("Fenster nur nennen, wenn erlaubt", h.contains("if (k.fensterErlaubt) listOf(getString(R.string.sh_frei_fenster))"))
+        for (f in listOf("Sprache.kt", "SprachHilfe.kt", "SprachKnopf.kt"))
+            for (v in listOf("/api/sprache/", "/api/genai", "apiKey", "schluessel")) assertFalse("$f: $v", quelle(f).contains(v))
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu")) {
+            val x = File(basis(), "src/main/res/$d/strings_sprache.xml").readText()
+            assertEquals(d, 4, x.substringAfter("name=\"sh_frei_fragen\">").substringBefore("</string>").split("|").size)
+        }
     }
 
     @Test

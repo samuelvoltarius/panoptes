@@ -142,11 +142,12 @@ public class LauncherApiSperreTest {
 
         JSONObject roh = new JSONObject().put("aktiv", true).put("prognoseProzent", 23.4).put("delta", 1.0)
                 .put("verlauf", new org.json.JSONArray().put(1))
-                .put("naechsterStopp", new JSONObject().put("name", "Ladepark Linz").put("km", 41.2).put("istZiel", false));
+                .put("naechsterStopp", new JSONObject().put("name", "Ladepark Linz").put("km", 41.2).put("istZiel", false).put("eControl", true));
         JSONObject an = (JSONObject) LauncherApiHandler.naviAus(roh);
         assertEquals("Ladepark Linz", an.getString("naechsterStopp"));
         assertEquals(41.2, an.getDouble("naechsterKm"), 1e-9);
         assertEquals(23.4, an.getDouble("prognoseProzent"), 1e-9);
+        assertTrue("Pflichtangabe E-Control", an.getBoolean("eControl"));
         assertFalse("kein Verlauf an den Launcher", an.has("verlauf"));
         assertEquals(JSONObject.NULL, LauncherApiHandler.naviAus(null));
     }

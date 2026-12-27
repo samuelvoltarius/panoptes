@@ -56,7 +56,7 @@ contained three files derived from [FAST_CAM_CAPTURE](https://github.com/frances
 
 | Component | Upstream | License |
 |-----------|----------|---------|
-| OpenCV | https://github.com/opencv/opencv | Apache-2.0 |
+| OpenCV 4.10.0 (static build from [opencv-mobile](https://github.com/nihui/opencv-mobile) v31, since 0.1.43.58) | https://github.com/opencv/opencv | Apache-2.0 |
 | OpenH264 | https://github.com/cisco/openh264 | BSD-2-Clause |
 | LiteRT (formerly TensorFlow Lite; `libtensorflowlite_jni.so`, from `com.google.ai.edge.litert:litert`, since 0.1.43.23) | https://github.com/google-ai-edge/LiteRT | Apache-2.0 |
 | Vosk (`libvosk.so`, from `com.alphacephei:vosk-android`) | https://github.com/alphacep/vosk-api | Apache-2.0; bundles Kaldi (Apache-2.0), OpenFst (Apache-2.0), OpenBLAS (BSD-3-Clause) |

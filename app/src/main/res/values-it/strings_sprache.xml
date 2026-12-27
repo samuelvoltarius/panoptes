@@ -40,4 +40,14 @@
     <string name="sprache_schliessen">Chiudi</string>
     <string name="sprachmodell_kanal">Modello vocale</string>
     <string name="sprachmodell_laedt">Download del modello vocale …</string>
+    <string name="sprache_beispiel_frei">Chiedi pure. Per esempio: «Quanto ho consumato questa settimana?» o «Dove posso ricaricare?»</string>
+    <string name="sprache_denke">Sto pensando …</string>
+    <string name="sprache_noch_fragen">Altra domanda</string>
+    <string name="sprache_tippen">Scrivi</string>
+    <string name="sprache_senden">Chiedi</string>
+    <string name="sprache_frage_feld">Scrivi la tua domanda</string>
+    <string name="sprache_einrichten">Configura</string>
+    <string name="sprache_nur_tippen">Tocca «Sì». Un «sì» detto a voce qui non vale.</string>
+    <string name="sprache_ohne_erkennung">Il riconoscimento vocale non è ancora configurato. Puoi configurarlo o scrivere la domanda da fermo.</string>
+    <string name="sprache_frei_einrichten">Puoi attivare le domande libere in «Configura».</string>
 </resources>

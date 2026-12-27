@@ -2603,10 +2603,10 @@
     },
     "anzeige": {
       "umfang": {
-          "title": "How much should Panoptes show?",
-          "help": "“Simple” shows only the pages and settings for everyday use, “All features” shows everything. Search always finds everything. New installations start with “Simple”.",
-          "einfach": "Simple",
-          "alle": "All features"
+        "title": "How much should Panoptes show?",
+        "help": "“Simple” shows only the pages and settings for everyday use, “All features” shows everything. Search always finds everything. New installations start with “Simple”.",
+        "einfach": "Simple",
+        "alle": "All features"
       },
       "darstellung": {
         "title": "Display in the car",
@@ -3466,6 +3466,94 @@
     "weg": {
       "telegram": "Telegram",
       "handy": "Panoptes app"
+    }
+  },
+  "assistent": {
+    "teil": {
+      "vl": "front left window",
+      "vr": "front right window",
+      "hl": "rear left window",
+      "hr": "rear right window",
+      "alle": "all windows",
+      "fahrer": "driver’s seat",
+      "beifahrer": "passenger seat",
+      "zuhause": "Home"
+    },
+    "frage": {
+      "klima_an": "Turn on the climate control?",
+      "klima_an_stufe": "Turn on the climate control at level {0}?",
+      "klima_aus": "Turn off the climate control?",
+      "klima_stufe": "Set the climate control to level {0}?",
+      "waermer": "One level warmer?",
+      "kaelter": "One level cooler?",
+      "entfrosten_vorn_an": "Defrost the windscreen?",
+      "entfrosten_vorn_aus": "Turn off front defrost?",
+      "entfrosten_hinten_an": "Defrost the rear window?",
+      "entfrosten_hinten_aus": "Turn off rear defrost?",
+      "sitzheizung": "Seat heating, {0}, to level {1}?",
+      "sitzheizung_aus": "Turn off seat heating, {0}?",
+      "sitzlueftung": "Seat ventilation, {0}, to level {1}?",
+      "sitzlueftung_aus": "Turn off seat ventilation, {0}?",
+      "rollo_auf": "Open the sunshade?",
+      "rollo_zu": "Close the sunshade?",
+      "kofferraum_auf": "Open the boot?",
+      "kofferraum_zu": "Close the boot?",
+      "fenster_auf": "Open {0}?",
+      "fenster_zu": "Close {0}?",
+      "fenster_spalt": "Open {0} a little?",
+      "zusperren": "Lock the car?",
+      "aufsperren": "Unlock the car?",
+      "licht": "Flash the lights?",
+      "auto_finden": "Make the car honk and flash?",
+      "warnblinker": "Turn on the hazard lights?",
+      "wallbox_start": "Start charging at the wallbox?",
+      "wallbox_stop": "Stop charging at the wallbox?",
+      "waechter_an": "Turn on the guard?",
+      "waechter_aus": "Turn off the guard? The car will then no longer be monitored.",
+      "automation": "Run the rule “{0}” now?"
+    },
+    "antwort": {
+      "unklar": "I did not quite understand that. Please say it differently.",
+      "erledigt": "Done.",
+      "ort_fehlt": "Which place do you mean?",
+      "keine_position": "The car does not know its position right now.",
+      "kein_zuhause": "No home is saved yet. You can add it in Panoptes under Places.",
+      "ort_unbekannt": "I cannot find “{0}”.",
+      "navi": "Destination: {0}. Tap “Start” on the map.",
+      "reicht": "Yes. It is {1} km to {0}. You will arrive with about {2} %.",
+      "reicht_ohne_wert": "Yes. It is {1} km to {0}.",
+      "reicht_mit_laden": "Only with charging. It is {1} km to {0}, charging stops: {2}.",
+      "reicht_nicht": "I cannot find a drivable route to {0} right now.",
+      "keine_saeule": "I cannot find a charging station near here.",
+      "saeule": "Nearest charging station: {0}, {1} km, up to {2} kW.",
+      "saeule_ohne_kw": "Nearest charging station: {0}, {1} km."
+    },
+    "grund": {
+      "schalter_aus": "Voice commands are turned off.",
+      "assistent_aus": "Free speech is not set up yet.",
+      "agent_aus": "No AI is set up yet.",
+      "freigabe_fehlt": "The AI was changed. Please agree again under “Set up”.",
+      "text": "Please ask a short question.",
+      "bremse": "That was a lot of questions. Please wait a moment.",
+      "anbieter": "The AI is not answering right now. Please try again later.",
+      "netz": "No connection to the map. Please try again later.",
+      "fehler": "That did not work.",
+      "daten_alt": "The car is not sending current values right now, so this is not possible.",
+      "nur_im_stand": "This only works when the car is parked in P.",
+      "fenster_aus": "Windows and boot by assistant are turned off.",
+      "keine_bewegung": "The car did not report any movement. Please check yourself.",
+      "ratenlimit": "That was too quick. Please wait a moment.",
+      "grenze": "That is as far as it goes.",
+      "stufe_unbekannt": "The car is not reporting the current level right now.",
+      "aktion": "The assistant cannot do that.",
+      "rueckfrage": "The question has expired. Please ask again.",
+      "nur_tippen": "You need to tap “Yes” for this.",
+      "marke": "The question has expired or does not match. Please ask again.",
+      "ki_steuern_aus": "Turn it on in the car under Ask Panoptes → Speak.",
+      "kein_besitzergeraet": "This only works with the owner’s device.",
+      "nicht_im_stand": "This only works when the car is standing still.",
+      "regel_geaendert": "The rule has been changed since. Please ask again.",
+      "bestaetigung_fehlt": "Please confirm with “Yes” first."
     }
   }
 }

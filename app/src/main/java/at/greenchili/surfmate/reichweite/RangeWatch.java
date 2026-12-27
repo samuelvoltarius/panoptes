@@ -43,10 +43,16 @@ public final class RangeWatch {
         public final double km, socAn, socAb;
         /** Lage und Leistung des Stopps (für die Live-Belegung); NaN/0, wenn unbekannt. */
         public final double lat, lon, kw;
+        /** Säule aus Österreich (EVSE-ID „AT*…“): Pflichtangabe „Datenquelle: E-Control“. */
+        public final boolean eControl;
         public Stopp(String name, double km, double socAn, double socAb) {
             this(name, km, socAn, socAb, Double.NaN, Double.NaN, 0);
         }
         public Stopp(String name, double km, double socAn, double socAb, double lat, double lon, double kw) {
+            this(name, km, socAn, socAb, lat, lon, kw, false);
+        }
+        public Stopp(String name, double km, double socAn, double socAb, double lat, double lon, double kw, boolean eControl) {
+            this.eControl = eControl;
             this.name = name; this.km = km; this.socAn = socAn; this.socAb = socAb;
             this.lat = lat; this.lon = lon; this.kw = kw;
         }
@@ -157,6 +163,8 @@ public final class RangeWatch {
         public String naechsterName;
         public double naechsterKm;     // Restkilometer bis dorthin
         public boolean naechsterIstZiel;
+        /** Nächster Stopp ist eine Säule aus Österreich (Pflichtangabe E-Control). */
+        public boolean naechsterEControl;
         public double reserveWirksam;
         /** Soll/Ist-Reihe für die Kurve im Web-Feld: {km, soll, ist}, höchstens {@link #VERLAUF_MAX}. */
         public java.util.List<double[]> verlauf = java.util.Collections.emptyList();
@@ -231,6 +239,7 @@ public final class RangeWatch {
         double zielKm = next != null ? next.km : plan.zielKm;
         l.naechsterIstZiel = next == null;
         l.naechsterName = next != null ? next.name : plan.zielName;
+        l.naechsterEControl = next != null && next.eControl;
         l.naechsterKm = Math.max(0, zielKm - s);
         l.prognoseProzent = soc - plan.planVerbrauch(s, zielKm) * f;
 

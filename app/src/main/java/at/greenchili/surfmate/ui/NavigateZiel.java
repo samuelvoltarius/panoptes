@@ -11,7 +11,7 @@ public final class NavigateZiel {
     /** Bekannte Ziele, auch für den Test. */
     public static final String[] ZIELE = {
             "trips", "charging", "roadsense", "recordings", "parking", "live", "vehicle",
-            "dashboard", "assistant", "waechter", "navi", "system", "display", "orte"};
+            "dashboard", "assistant", "waechter", "navi", "system", "display", "orte", "sprechen"};
 
     /** 0.1.28 Rückkehr-Karte: Ziel „eine Wächter-Aufnahme abspielen“, Kennung im Extra {@link #EXTRA_AUFNAHME}. */
     public static final String ZIEL_AUFNAHME = "aufnahme";
@@ -65,6 +65,8 @@ public final class NavigateZiel {
             case "display": return "/display.html";
             // 0.1.44 (P1): Launcher „Wohin?“ ohne Zuhause/Arbeit → Orte anlegen
             case "orte": return "/orte.html";
+            // 26.12.2026: Assistent einrichten (Karte „Sprechen“ im Auto und Launcher-Hilfe)
+            case "sprechen": return "/assistant#sprechen";
             default: return null;
         }
     }

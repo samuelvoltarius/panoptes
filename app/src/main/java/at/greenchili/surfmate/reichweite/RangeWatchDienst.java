@@ -237,6 +237,8 @@ public final class RangeWatchDienst {
         boolean frisch = belegung != null && belegung.voll && now - belegungStand < 2 * BELEGUNG_MS;
         RangeWatch.Lage l = watch.messung(now, g.getLatitude(), g.getLongitude(), soc, v.outsideTempC,
                 frisch ? belegungFuer : null);
+        if (l.aktiv && !l.naechsterIstZiel && belegung != null && belegung.eControl
+                && l.naechsterName.equals(belegungFuer)) l.naechsterEControl = true;   // Route ohne Säulen-Kennung
         JSONObject a = antwort(l);
         if (l.aktiv && !l.naechsterIstZiel && belegung != null && l.naechsterName.equals(belegungFuer)) {
             try {
@@ -350,6 +352,7 @@ public final class RangeWatchDienst {
             boolean mitVorschlag = vs != null && "stopp".equals(vs.art);
             String[] tz = ReichtNichtMeldung.text(at.greenchili.surfmate.server.Messages::text,
                     l.naechsterName, l.prognoseProzent, mitVorschlag);
+            if (l.naechsterEControl) tz[1] += " " + BandRegel.EC_QUELLE + ".";
             at.greenchili.surfmate.notifications.NotificationBus.get().publish(
                     new at.greenchili.surfmate.notifications.NotificationEvent(ReichtNichtMeldung.KATEGORIE,
                             at.greenchili.surfmate.notifications.NotificationEvent.Severity.INFO, tz[0], tz[1],
@@ -450,6 +453,7 @@ public final class RangeWatchDienst {
             n.put("name", l.naechsterName);
             n.put("km", runde(l.naechsterKm));
             n.put("istZiel", l.naechsterIstZiel);
+            n.put("eControl", l.naechsterEControl);
             o.put("naechsterStopp", n);
             org.json.JSONArray v = new org.json.JSONArray();
             for (double[] p : l.verlauf) {

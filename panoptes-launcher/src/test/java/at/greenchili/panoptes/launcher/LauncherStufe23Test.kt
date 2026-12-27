@@ -17,7 +17,7 @@ class LauncherStufe23Test {
         val s = LauncherContract.parseSummary(
             """{"vehicle":{"modelId":"seagull","color":"#E8E8EC"},"range":{"totalKm":300},"battery":{"socPct":61.5,"healthPct":97},
                "charging":{"active":true,"kw":7.2,"targetPct":80,"etaMin":null},
-               "navi":{"aktiv":true,"grund":null,"naechsterStopp":"Ladepark","naechsterKm":41.2,"istZiel":false,"prognoseProzent":23},
+               "navi":{"aktiv":true,"grund":null,"naechsterStopp":"Ladepark","naechsterKm":41.2,"istZiel":false,"prognoseProzent":23,"eControl":true},
                "waechter":{"an":true,"scharf":false,"aufnahme":null,"zustand":"bereit"},"media":null,
                "tyres":{"flBar":2.4,"frBar":2.5,"rlBar":null,"rrBar":2.3,"loBar":2.2,"hiBar":3.0},"air":null,
                "klima":{"sollC":22,"stufe":3,"innenC":null},
@@ -27,6 +27,7 @@ class LauncherStufe23Test {
         assertEquals(97.0, s.healthPct!!, 0.0)
         assertTrue(s.charging!!.active); assertNull(s.charging!!.etaMin)
         assertEquals("Ladepark", s.navi!!.naechsterStopp)
+        assertTrue(s.navi!!.eControl); assertEquals("Datenquelle: E-Control", LauncherNavi.EC_QUELLE)
         assertEquals(true, s.waechter!!.an); assertNull(s.waechter!!.aufnahme)
         assertEquals("seagull", s.modelId); assertEquals("#E8E8EC", s.farbe)
         assertEquals(48.0, s.speedKmh!!, 0.0)

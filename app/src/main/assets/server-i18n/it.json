@@ -2609,10 +2609,10 @@
     },
     "anzeige": {
       "umfang": {
-          "title": "Quanto deve mostrare Panoptes?",
-          "help": "«Semplice» mostra solo le pagine e le impostazioni di tutti i giorni, «Tutte le funzioni» mostra tutto. La ricerca trova sempre tutto. Le nuove installazioni partono con «Semplice».",
-          "einfach": "Semplice",
-          "alle": "Tutte le funzioni"
+        "title": "Quanto deve mostrare Panoptes?",
+        "help": "«Semplice» mostra solo le pagine e le impostazioni di tutti i giorni, «Tutte le funzioni» mostra tutto. La ricerca trova sempre tutto. Le nuove installazioni partono con «Semplice».",
+        "einfach": "Semplice",
+        "alle": "Tutte le funzioni"
       },
       "darstellung": {
         "title": "Visualizzazione in auto",
@@ -3472,6 +3472,94 @@
     "weg": {
       "telegram": "Telegram",
       "handy": "App Panoptes"
+    }
+  },
+  "assistent": {
+    "teil": {
+      "vl": "il finestrino anteriore sinistro",
+      "vr": "il finestrino anteriore destro",
+      "hl": "il finestrino posteriore sinistro",
+      "hr": "il finestrino posteriore destro",
+      "alle": "tutti i finestrini",
+      "fahrer": "sedile guidatore",
+      "beifahrer": "sedile passeggero",
+      "zuhause": "Casa"
+    },
+    "frage": {
+      "klima_an": "Accendere il climatizzatore?",
+      "klima_an_stufe": "Accendere il climatizzatore al livello {0}?",
+      "klima_aus": "Spegnere il climatizzatore?",
+      "klima_stufe": "Impostare il climatizzatore al livello {0}?",
+      "waermer": "Un livello più caldo?",
+      "kaelter": "Un livello più freddo?",
+      "entfrosten_vorn_an": "Sbrinare il parabrezza?",
+      "entfrosten_vorn_aus": "Spegnere lo sbrinamento anteriore?",
+      "entfrosten_hinten_an": "Sbrinare il lunotto?",
+      "entfrosten_hinten_aus": "Spegnere lo sbrinamento posteriore?",
+      "sitzheizung": "Riscaldamento {0} al livello {1}?",
+      "sitzheizung_aus": "Spegnere il riscaldamento {0}?",
+      "sitzlueftung": "Ventilazione {0} al livello {1}?",
+      "sitzlueftung_aus": "Spegnere la ventilazione {0}?",
+      "rollo_auf": "Aprire la tendina parasole?",
+      "rollo_zu": "Chiudere la tendina parasole?",
+      "kofferraum_auf": "Aprire il bagagliaio?",
+      "kofferraum_zu": "Chiudere il bagagliaio?",
+      "fenster_auf": "Aprire {0}?",
+      "fenster_zu": "Chiudere {0}?",
+      "fenster_spalt": "Socchiudere {0}?",
+      "zusperren": "Chiudere a chiave l’auto?",
+      "aufsperren": "Sbloccare l’auto?",
+      "licht": "Lampeggiare con i fari?",
+      "auto_finden": "Far suonare e lampeggiare l’auto?",
+      "warnblinker": "Accendere le quattro frecce?",
+      "wallbox_start": "Avviare la ricarica alla wallbox?",
+      "wallbox_stop": "Fermare la ricarica alla wallbox?",
+      "waechter_an": "Attivare il Guardiano?",
+      "waechter_aus": "Disattivare il Guardiano? L’auto non sarà più sorvegliata.",
+      "automation": "Avviare ora la regola «{0}»?"
+    },
+    "antwort": {
+      "unklar": "Non ho capito bene. Dillo in un altro modo.",
+      "erledigt": "Fatto.",
+      "ort_fehlt": "Quale luogo intendi?",
+      "keine_position": "L’auto al momento non conosce la sua posizione.",
+      "kein_zuhause": "Non è ancora salvata una casa. Puoi aggiungerla in Panoptes, in Luoghi.",
+      "ort_unbekannt": "Non trovo «{0}».",
+      "navi": "Destinazione: {0}. Tocca «Avvia» sulla mappa.",
+      "reicht": "Sì. {0} dista {1} km. Arrivi con circa il {2} %.",
+      "reicht_ohne_wert": "Sì. {0} dista {1} km.",
+      "reicht_mit_laden": "Solo ricaricando. {0} dista {1} km, soste di ricarica: {2}.",
+      "reicht_nicht": "Al momento non trovo un percorso possibile per {0}.",
+      "keine_saeule": "Non trovo colonnine di ricarica qui vicino.",
+      "saeule": "Colonnina più vicina: {0}, {1} km, fino a {2} kW.",
+      "saeule_ohne_kw": "Colonnina più vicina: {0}, {1} km."
+    },
+    "grund": {
+      "schalter_aus": "I comandi vocali sono disattivati.",
+      "assistent_aus": "Il parlato libero non è ancora configurato.",
+      "agent_aus": "Non è ancora configurata un’IA.",
+      "freigabe_fehlt": "L’IA è cambiata. Dai di nuovo il consenso in «Configura».",
+      "text": "Fai una domanda breve.",
+      "bremse": "Sono state molte domande. Aspetta un momento.",
+      "anbieter": "L’IA al momento non risponde. Riprova più tardi.",
+      "netz": "Nessuna connessione alla mappa. Riprova più tardi.",
+      "fehler": "Non ha funzionato.",
+      "daten_alt": "L’auto al momento non invia valori attuali, quindi ora non è possibile.",
+      "nur_im_stand": "Possibile solo con l’auto parcheggiata in P.",
+      "fenster_aus": "Finestrini e bagagliaio tramite assistente sono disattivati.",
+      "keine_bewegung": "L’auto non ha segnalato alcun movimento. Controlla tu stesso.",
+      "ratenlimit": "Troppo veloce. Aspetta un momento.",
+      "grenze": "Non si può andare oltre.",
+      "stufe_unbekannt": "L’auto al momento non comunica il livello attuale.",
+      "aktion": "L’assistente non può farlo.",
+      "rueckfrage": "La domanda è scaduta. Chiedi di nuovo.",
+      "nur_tippen": "Per questo devi toccare «Sì».",
+      "marke": "La domanda è scaduta o non corrisponde. Chiedi di nuovo.",
+      "ki_steuern_aus": "Attivalo in auto in Chiedi a Panoptes → Parlare.",
+      "kein_besitzergeraet": "Possibile solo con il dispositivo del proprietario.",
+      "nicht_im_stand": "Possibile solo con l’auto ferma.",
+      "regel_geaendert": "Nel frattempo la regola è stata modificata. Chiedi di nuovo.",
+      "bestaetigung_fehlt": "Conferma prima con «Sì»."
     }
   }
 }

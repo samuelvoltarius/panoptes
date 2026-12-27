@@ -403,7 +403,7 @@
     <string name="fenster_unbekannt">Nie można odczytać położenia szyby</string>
     <string name="fenster_auf">Otwórz</string>
     <string name="fenster_zu">Zamknij</string>
-    <string name="fenster_nur_stand">Szyby tylko na postoju (P).</string>
+    <string name="fenster_nur_stand">Szklany dach tylko na postoju (P).</string>
     <string name="fenster_gesendet">%1$s: wysłano.</string>
     <string name="fenster_ging_nicht">%1$s: nie udało się (%2$s).</string>
     <string name="fenster_alle">Wszystkie</string>
@@ -413,7 +413,7 @@
     <string name="fenster_spalt">Uchyl dla wietrzenia</string>
     <string name="fenster_alle_stand">Otwarte szyby boczne: %1$d z %2$d.</string>
     <string name="fenster_alle_achtung">Uważaj, aby w oknach nie było rąk ani zwierząt.</string>
-    <string name="fenster_sperre_fahrt">Niedostępne podczas jazdy – najpierw się zatrzymaj.</string>
+    <string name="fenster_sperre_fahrt">Szklany dach zablokowany podczas jazdy – najpierw się zatrzymaj.</string>
     <string name="ansicht_verriegelt">Zablokowane</string>
     <string name="ansicht_entriegelt">Odblokowane</string>
     <string name="ansicht_tuer_offen">Otwarte drzwi</string>

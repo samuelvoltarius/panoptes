@@ -28,7 +28,7 @@ public final class FernVollGuard {
     };
 
     /** Config-Abschnitte, die eine Vollzugriff-Sitzung roh nicht schreiben darf. */
-    static final String[] ROH_GESPERRT = {"auth", "kopplungen", "telegram", "fernvoll", "nativeShell"};
+    static final String[] ROH_GESPERRT = {"auth", "kopplungen", "telegram", "fernvoll", "nativeShell", AssistentSchalter.ABSCHNITT};
 
     /** true = für eine Vollzugriff-Sitzung gesperrt. */
     public static boolean blocks(String method, String pathOnly, String body) {

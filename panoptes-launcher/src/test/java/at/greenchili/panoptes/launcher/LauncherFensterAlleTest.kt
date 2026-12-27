@@ -21,19 +21,20 @@ class LauncherFensterAlleTest {
 
     @Test
     fun sperreMitGrund() {
-        assertNull("P, steht", FahrzeugStart.fensterSperre("P", "on", 0.0))
-        assertNull("P, Tempo unbekannt", FahrzeugStart.fensterSperre("P", "on", null))
-        assertNull("Zündung aus, Gang unbekannt", FahrzeugStart.fensterSperre(null, "off", null))
-        assertNull("bis 0,5 km/h gilt als Stand", FahrzeugStart.fensterSperre("P", "on", 0.5))
-        assertEquals(FahrzeugStart.FensterSperre.FAHRT, FahrzeugStart.fensterSperre("D", "on", 30.0))
-        assertEquals("Tempo sperrt auch in P", FahrzeugStart.FensterSperre.FAHRT, FahrzeugStart.fensterSperre("P", "on", 3.0))
-        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("D", "on", 0.0))
-        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("R", "on", null))
-        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("N", "on", 0.0))
-        assertEquals("Gang unbekannt bei Zündung an", FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre(null, "on", 0.0))
-        // dieselbe Regel wie die Einzelfenster: frei genau dann, wenn darfFenster
+        assertNull("P, steht", FahrzeugStart.fensterSperre("dach", "P", "on", 0.0))
+        assertNull("P, Tempo unbekannt", FahrzeugStart.fensterSperre("dach", "P", "on", null))
+        assertNull("Zündung aus, Gang unbekannt", FahrzeugStart.fensterSperre("dach", null, "off", null))
+        assertNull("bis 0,5 km/h gilt als Stand", FahrzeugStart.fensterSperre("dach", "P", "on", 0.5))
+        assertEquals(FahrzeugStart.FensterSperre.FAHRT, FahrzeugStart.fensterSperre("dach", "D", "on", 30.0))
+        assertEquals("Tempo sperrt auch in P", FahrzeugStart.FensterSperre.FAHRT, FahrzeugStart.fensterSperre("dach", "P", "on", 3.0))
+        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("dach", "D", "on", 0.0))
+        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("dach", "R", "on", null))
+        assertEquals(FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("dach", "N", "on", 0.0))
+        assertEquals("Gang unbekannt bei Zündung an", FahrzeugStart.FensterSperre.GANG, FahrzeugStart.fensterSperre("dach", null, "on", 0.0))
+        for (f in listOf("vl", "vr", "hl", "hr", "alle")) assertNull("Seitenfenster frei: $f", FahrzeugStart.fensterSperre(f, "D", "on", 90.0))
+        // dieselbe Regel wie darfFenster: frei genau dann, wenn darfFenster
         for (g in listOf("P", "R", "N", "D", null)) for (a in listOf("on", "off", null)) for (t in listOf(null, 0.0, 0.4, 1.0, 50.0))
-            assertEquals("$g/$a/$t", FahrzeugStart.darfFenster(g, a, t), FahrzeugStart.fensterSperre(g, a, t) == null)
+            assertEquals("$g/$a/$t", FahrzeugStart.darfFenster("dach", g, a, t), FahrzeugStart.fensterSperre("dach", g, a, t) == null)
     }
 
     @Test
@@ -68,7 +69,7 @@ class LauncherFensterAlleTest {
     fun rueckfrageVorDemSendenUndStandPruefung() {
         val k = quelle("FahrzeugKacheln.kt")
         val tipp = k.substringAfter("fun alleTipp()").substringBefore("private fun senden(")
-        assertTrue("Sperre vor dem Dialog", tipp.indexOf("fensterSperre") in 0 until tipp.indexOf("AlertDialog.Builder"))
+        assertFalse("nie das Dach über Alle", tipp.contains("FahrzeugStart.DACH"))
         assertFalse("Tipp sendet nie selbst", tipp.contains("fensterSenden("))
         assertTrue("erst nach dem Tipp im Dialog", tipp.contains("setOnClickListener { d.dismiss(); senden(LauncherContract.ALLE, z) }"))
         assertTrue("Abbrechen", tipp.contains("setNegativeButton(R.string.abbrechen, null)"))

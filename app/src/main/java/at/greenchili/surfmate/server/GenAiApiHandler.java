@@ -411,6 +411,8 @@ public final class GenAiApiHandler {
             return true;
         }
 
+        if (BesitzerKiApi.handleGenai(method, pathOnly, body, out)) return true;   // agent/2, nur Vollzugriff-Sitzung
+
         if ("/api/genai/action/execute".equals(pathOnly)
                 && "POST".equals(method)) {
             JSONObject input = parseBody(body, out);

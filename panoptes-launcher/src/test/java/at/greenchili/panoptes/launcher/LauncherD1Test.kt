@@ -64,12 +64,17 @@ class LauncherD1Test {
     }
 
     @Test
-    fun fensterNurImStandUndNurDieFuenf() {
-        assertTrue(FahrzeugStart.darfFenster("P", "on", 0.0))
-        assertTrue(FahrzeugStart.darfFenster(null, "off", null))
-        assertFalse(FahrzeugStart.darfFenster("D", "on", 0.0))
-        assertFalse(FahrzeugStart.darfFenster("P", "on", 12.0))
-        assertFalse("Gang unbekannt bei Zündung an", FahrzeugStart.darfFenster(null, "on", null))
+    fun dachNurImStandUndNurDieFuenf() {
+        assertTrue(FahrzeugStart.darfFenster("dach", "P", "on", 0.0))
+        assertTrue(FahrzeugStart.darfFenster("dach", null, "off", null))
+        assertFalse(FahrzeugStart.darfFenster("dach", "D", "on", 0.0))
+        assertFalse(FahrzeugStart.darfFenster("dach", "P", "on", 12.0))
+        assertFalse("Gang unbekannt bei Zündung an", FahrzeugStart.darfFenster("dach", null, "on", null))
+        // Projektinhaber 26.12.: Seitenfenster am Auto-Bildschirm auch während der Fahrt, das Dach nicht
+        for (f in listOf("vl", "vr", "hl", "hr", "alle")) {
+            assertTrue(f, FahrzeugStart.darfFenster(f, "D", "on", 90.0))
+            assertTrue(f, FahrzeugStart.darfFenster(f, null, "on", null))
+        }
         assertEquals("""{"fenster":"vl","ziel":"auf"}""", LauncherContract.fensterBody("vl", "auf"))
         for ((f, z) in listOf("hupe" to "auf", "vl" to "50", "alle" to "50", "vl" to "spalt", "licht" to "an"))
             assertTrue("$f/$z", runCatching { LauncherContract.fensterBody(f, z) }.isFailure)

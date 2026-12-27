@@ -436,7 +436,11 @@ public final class LauncherApiHandler {
         // 0.1.43.2 (Fix 9f5eacf0): das Modell laedt die App; der Kern kennt nur ihre letzte Meldung
         boolean modell = SprachModellKern.modellDa(k.optString("sprache"));
         String w = at.greenchili.surfmate.sprache.SprachBefehle.WECKWORT.get(k.optString("sprache"));
-        return k.put("an", an).put("weckwort", weck && an).put("weckwortSatz", w == null ? "" : w).put("modellDa", modell);
+        // Assistent (freie Fragen): nur Zustände, nie Anbieter, Schlüssel oder Text
+        JSONObject a = SprachAgentApiHandler.fuerLauncher();
+        return k.put("an", an).put("weckwort", weck && an).put("weckwortSatz", w == null ? "" : w).put("modellDa", modell)
+                .put("assistent", a.optBoolean("bereit")).put("zuhoerenCloud", an && a.optBoolean("zuhoerenCloud"))
+                .put("fensterErlaubt", a.optBoolean("fensterErlaubt"));
     }
     /** 0.1.44 (L1): Live-Umgebung im Launcher. */
     static final String UMGEBUNG_PFAD = "/api/launcher/v1/umgebung";
@@ -1837,6 +1841,7 @@ public final class LauncherApiHandler {
             o.put("naechsterStopp", n.has("name") ? n.optString("name") : JSONObject.NULL);
             o.put("naechsterKm", n.has("km") ? (Object) n.optDouble("km") : JSONObject.NULL);
             o.put("istZiel", n.optBoolean("istZiel", false));
+            o.put("eControl", n.optBoolean("eControl", false));   // Launcher zeigt „Datenquelle: E-Control“
         } else {
             o.put("naechsterStopp", JSONObject.NULL);
             o.put("naechsterKm", JSONObject.NULL);

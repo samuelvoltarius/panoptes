@@ -78,8 +78,13 @@ public final class SprachStart extends Activity {
         if (heim == null) { Toast.makeText(this, getString(at.greenchili.surfmate.R.string.sprache_kein_zuhause), Toast.LENGTH_LONG).show(); return; }
         java.util.List<at.greenchili.surfmate.navmap.nav.SearchResult> stopps = new java.util.ArrayList<>();
         stopps.add(heim);
-        at.greenchili.surfmate.navmap.NavTripStore.INSTANCE.save(this, stopps, false);
-        startActivity(new Intent(this, at.greenchili.surfmate.navmap.RoadSenseMapActivity.class)
+        karteZeigen(this, stopps);
+    }
+
+    /** Karte mit Vorschau zu diesen Zielen; geführt wird erst nach dem Tipp auf „Start“. */
+    static void karteZeigen(Activity a, java.util.List<at.greenchili.surfmate.navmap.nav.SearchResult> stopps) {
+        at.greenchili.surfmate.navmap.NavTripStore.INSTANCE.save(a, stopps, false);
+        a.startActivity(new Intent(a, at.greenchili.surfmate.navmap.RoadSenseMapActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 .putExtra(at.greenchili.surfmate.navmap.Fuehrung.EXTRA_NEU, true));
     }

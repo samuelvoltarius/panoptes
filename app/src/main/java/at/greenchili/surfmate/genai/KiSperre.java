@@ -118,7 +118,21 @@ public final class KiSperre {
         JSONObject alle = sicher(quelle.automationen());
         JSONObject regel = alle.optJSONObject(id.trim());
         if (regel == null) return null;
-        return regel(regel, alle, sicher(quelle.gruppen()), new HashSet<>(), new HashSet<>(), 0);
+        return regel(regel, alle, sicher(quelle.gruppen()), new HashSet<>(), new HashSet<>(), 0, ERLAUBT);
+    }
+
+    /**
+     * Nur für das Besitzergerät ({@link BesitzerKi}, Vertrag {@code agent/2}): dieselbe rekursive Prüfung gegen eine andere,
+     * dort geführte Erlaubnisliste. {@link #NIE} gilt auch dort. {@link #ERLAUBT} und alle anderen Wege bleiben unberührt.
+     */
+    static String automationGesperrt(String id, Quelle quelle, Set<String> erlaubt) {
+        if (id == null || id.trim().isEmpty()) return "unbekannt";
+        JSONObject alle = sicher(quelle.automationen());
+        JSONObject regel = alle.optJSONObject(id.trim());
+        if (regel == null) return "unbekannt";
+        Set<String> e = new HashSet<>(erlaubt);
+        e.removeAll(NIE);
+        return regel(regel, alle, sicher(quelle.gruppen()), new HashSet<>(), new HashSet<>(), 0, e);
     }
 
     /** Grund, warum eine (von der KI entworfene) Regel gesperrte Aktionen enthält, sonst {@code null}. */
@@ -129,39 +143,39 @@ public final class KiSperre {
     static String regelGesperrt(JSONObject regel, Quelle quelle) {
         if (regel == null) return null;
         return regel(regel, sicher(quelle.automationen()), sicher(quelle.gruppen()),
-                new HashSet<>(), new HashSet<>(), 0);
+                new HashSet<>(), new HashSet<>(), 0, ERLAUBT);
     }
 
     private static String regel(JSONObject regel, JSONObject alle, JSONObject gruppen,
-                                Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe) {
-        String g = liste(regel.optJSONArray("actions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe);
+                                Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe, Set<String> erlaubt) {
+        String g = liste(regel.optJSONArray("actions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe, erlaubt);
         if (g != null) return g;
-        return liste(regel.optJSONArray("elseActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe);
+        return liste(regel.optJSONArray("elseActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe, erlaubt);
     }
 
     private static String liste(JSONArray aktionen, JSONObject alle, JSONObject gruppen,
-                                Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe) {
+                                Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe, Set<String> erlaubt) {
         if (aktionen == null) return null;
         if (tiefe > MAX_TIEFE) return "zu_tief";
         for (int i = 0; i < aktionen.length(); i++) {
             JSONObject a = aktionen.optJSONObject(i);
             if (a == null) continue;
-            String g = aktion(a, alle, gruppen, regelnGesehen, gruppenGesehen, tiefe);
+            String g = aktion(a, alle, gruppen, regelnGesehen, gruppenGesehen, tiefe, erlaubt);
             if (g != null) return g;
         }
         return null;
     }
 
     private static String aktion(JSONObject a, JSONObject alle, JSONObject gruppen,
-                                 Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe) {
+                                 Set<String> regelnGesehen, Set<String> gruppenGesehen, int tiefe, Set<String> erlaubt) {
         String typ = a.optString("type", "").trim().toLowerCase(Locale.ROOT);
         JSONObject v = a.optJSONObject("variables");
         if (v == null) v = new JSONObject();
-        if (!ERLAUBT.contains(typ)) return typ.isEmpty() ? "unbekannt" : typ;
+        if (!erlaubt.contains(typ)) return typ.isEmpty() ? "unbekannt" : typ;
         // Wenn/Schleife: beide Zweige
-        String g = liste(a.optJSONArray("childActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1);
+        String g = liste(a.optJSONArray("childActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1, erlaubt);
         if (g != null) return g;
-        g = liste(a.optJSONArray("elseActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1);
+        g = liste(a.optJSONArray("elseActions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1, erlaubt);
         if (g != null) return g;
         if ("actiongroup".equals(typ)) {
             String gid = v.optString("groupId", "").trim();
@@ -169,7 +183,7 @@ public final class KiSperre {
             if (!gruppenGesehen.add(gid)) return null; // Zyklus, läuft nicht ein zweites Mal
             JSONObject gruppe = gruppen.optJSONObject(gid);
             if (gruppe == null) return "unbekannte_gruppe";
-            return liste(gruppe.optJSONArray("actions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1);
+            return liste(gruppe.optJSONArray("actions"), alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1, erlaubt);
         }
         if ("automationcontrol".equals(typ)) {
             // Ausschalten ist harmlos; Einschalten/Umschalten macht die Ziel-Regel lauffähig
@@ -178,7 +192,7 @@ public final class KiSperre {
             if (ziel.isEmpty() || !regelnGesehen.add(ziel)) return null;
             JSONObject zielRegel = alle.optJSONObject(ziel);
             if (zielRegel == null) return null; // unbekannte Regel: No-op zur Laufzeit
-            return regel(zielRegel, alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1);
+            return regel(zielRegel, alle, gruppen, regelnGesehen, gruppenGesehen, tiefe + 1, erlaubt);
         }
         return null;
     }

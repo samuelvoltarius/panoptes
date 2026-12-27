@@ -70,9 +70,7 @@ final class SprachErkenner {
         short[] buf = new short[ABTASTRATE / 10];   // 100 ms
         try {
             erk = new Recognizer(modell(ctx, sprache), (float) ABTASTRATE, grammatik);
-            int min = AudioRecord.getMinBufferSize(ABTASTRATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-            rec = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, ABTASTRATE, AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT, Math.max(min, buf.length * 4));
+            rec = mikrofon(buf.length);
             if (rec.getState() != AudioRecord.STATE_INITIALIZED) return "";
             rec.startRecording();
             long ende = System.currentTimeMillis() + maxMs;
@@ -82,13 +80,18 @@ final class SprachErkenner {
                 if (mitschnitt != null) mitschnitt.dazu(buf, n);
                 if (erk.acceptWaveForm(buf, n)) {
                     String roh = erk.getResult();
+                    boolean fremd = roh != null && roh.contains("[unk]");
+                    // Assistent an: „Reichweite bis Graz“ ist eine Frage und nicht der feste Befehl „Reichweite“
+                    if (mitschnitt != null && mitschnitt.frei && fremd) return "";
                     String t = SprachBefehle.text(roh);
                     if (!t.isEmpty()) return t;
-                    if (mitschnitt != null && roh != null && roh.contains("[unk]")) return "";
+                    if (mitschnitt != null && fremd) return "";
                 }
             }
             if (abbruch.get()) return "";
-            return SprachBefehle.text(erk.getFinalResult());
+            String rest = erk.getFinalResult();
+            if (mitschnitt != null && mitschnitt.frei && rest != null && rest.contains("[unk]")) return "";
+            return SprachBefehle.text(rest);
         } catch (Throwable t) {
             return "";
         } finally {
@@ -97,6 +100,60 @@ final class SprachErkenner {
                 try { rec.stop(); } catch (Throwable ignored) { }
                 try { rec.release(); } catch (Throwable ignored) { }
             }
+            if (erk != null) { try { erk.close(); } catch (Throwable ignored) { } }
+        }
+    }
+
+    private static AudioRecord mikrofon(int stueck) {
+        int min = AudioRecord.getMinBufferSize(ABTASTRATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        return new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, ABTASTRATE, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, Math.max(min, stueck * 4));
+    }
+
+    /**
+     * Nur aufnehmen, ohne Offline-Erkennung (kein Modell oder Sprache ohne Modell): bis zum Satzende oder höchstens
+     * {@code maxMs}. Der Ton steht danach nur in {@code mitschnitt}; der Aufrufer nullt ihn.
+     *
+     * @return true, wenn jemand gesprochen hat
+     */
+    static boolean aufnehmen(long maxMs, AtomicBoolean abbruch, SprachMitschnitt mitschnitt) {
+        if (SprachAusgabe.laeuft()) return false;
+        AudioRecord rec = null;
+        short[] buf = new short[ABTASTRATE / 10];
+        SprachStille stille = new SprachStille(ABTASTRATE);
+        try {
+            rec = mikrofon(buf.length);
+            if (rec.getState() != AudioRecord.STATE_INITIALIZED) return false;
+            rec.startRecording();
+            long ende = System.currentTimeMillis() + maxMs;
+            while (!abbruch.get() && System.currentTimeMillis() < ende) {
+                int n = rec.read(buf, 0, buf.length);
+                if (n <= 0) continue;
+                mitschnitt.dazu(buf, n);
+                if (stille.dazu(buf, n)) break;
+            }
+            return !abbruch.get() && stille.gesprochen();
+        } catch (Throwable t) {
+            return false;
+        } finally {
+            java.util.Arrays.fill(buf, (short) 0);
+            if (rec != null) {
+                try { rec.stop(); } catch (Throwable ignored) { }
+                try { rec.release(); } catch (Throwable ignored) { }
+            }
+        }
+    }
+
+    /** Freier Text aus einem Mitschnitt, offline und ohne feste Sätze (ungenauer als die Cloud); "" bei Fehler. */
+    static String freierText(Context ctx, String sprache, byte[] pcm) {
+        Recognizer erk = null;
+        try {
+            erk = new Recognizer(modell(ctx, sprache), (float) ABTASTRATE);
+            erk.acceptWaveForm(pcm, pcm.length);
+            return SprachBefehle.text(erk.getFinalResult());
+        } catch (Throwable t) {
+            return "";
+        } finally {
             if (erk != null) { try { erk.close(); } catch (Throwable ignored) { } }
         }
     }

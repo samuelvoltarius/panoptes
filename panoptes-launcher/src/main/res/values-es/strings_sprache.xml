@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Dice el nombre del lugar, si ya se conoce sin conexión. Solo lee.</string>
     <string name="sh_t_reichweite">Autonomía</string>
     <string name="sh_e_reichweite">Dice la autonomía eléctrica en km. Solo lee.</string>
+    <string name="sh_frei_titel">Pregunta con libertad</string>
+    <string name="sh_frei_an">Toca «Habla ahora» y pregunta. Responde una IA.</string>
+    <string name="sh_frei_aus">Con una IA también puedes hacer preguntas libres. Se configura una sola vez.</string>
+    <string name="sh_frei_fragen">¿Cuánto he consumido esta semana?|¿Cuánto costó cargar el mes pasado?|¿Llego hasta Linz?|¿Dónde puedo cargar cerca?</string>
+    <string name="sh_frei_fenster">Abre la ventanilla delantera izquierda</string>
+    <string name="sh_frei_fenster_ja">Las ventanillas y el maletero solo se mueven si tocas «Sí».</string>
+    <string name="sh_frei_einrichten">Configurar</string>
 </resources>

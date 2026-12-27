@@ -403,7 +403,7 @@
     <string name="fenster_unbekannt">Posición de la ventanilla no legible</string>
     <string name="fenster_auf">Abrir</string>
     <string name="fenster_zu">Cerrar</string>
-    <string name="fenster_nur_stand">Ventanillas solo con el coche aparcado (P).</string>
+    <string name="fenster_nur_stand">Techo solar solo con el coche aparcado (P).</string>
     <string name="fenster_gesendet">%1$s: enviado.</string>
     <string name="fenster_ging_nicht">%1$s: no funcionó (%2$s).</string>
     <string name="fenster_alle">Todas</string>
@@ -413,7 +413,7 @@
     <string name="fenster_spalt">Ventilar (rendija)</string>
     <string name="fenster_alle_stand">%1$d de %2$d ventanillas laterales abiertas.</string>
     <string name="fenster_alle_achtung">Asegúrate de que no haya manos ni animales en las ventanillas.</string>
-    <string name="fenster_sperre_fahrt">No permitido en marcha: detente primero.</string>
+    <string name="fenster_sperre_fahrt">Techo solar bloqueado en marcha: detente primero.</string>
     <string name="ansicht_verriegelt">Bloqueado</string>
     <string name="ansicht_entriegelt">Desbloqueado</string>
     <string name="ansicht_tuer_offen">Puerta abierta</string>

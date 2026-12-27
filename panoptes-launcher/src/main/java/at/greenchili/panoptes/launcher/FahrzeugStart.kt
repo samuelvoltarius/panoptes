@@ -74,16 +74,19 @@ object FahrzeugStart {
     /** Vorgeschlagenes Ziel im Bestätigungsfeld: offenes Fenster → zu, sonst auf. */
     fun vorschlag(pct: Int?): String = if (offen(pct)) "zu" else "auf"
 
-    /** Fenster bedienen nur im Stand – dieselbe Regel wie das Bedienen im Launcher (der Kern prüft noch einmal). */
-    fun darfFenster(gear: String?, acc: String?, speedKmh: Double?): Boolean =
-        Fahrsicherheit.bearbeitenErlaubt(gear, acc, speedKmh)
+    /**
+     * Seitenfenster (auch „alle“) dürfen am Auto-Bildschirm auch während der Fahrt, immer erst nach dem Tipp im Dialog
+     * (26.12.). Das Glasdach bleibt nur im Stand, wie das Bedienen im Launcher. Der Kern prüft noch einmal.
+     */
+    fun darfFenster(f: String, gear: String?, acc: String?, speedKmh: Double?): Boolean =
+        f != DACH || Fahrsicherheit.bearbeitenErlaubt(gear, acc, speedKmh)
 
     /** 0.1.43.29: Warum der Fenster-Knopf grau ist. null = frei. */
     enum class FensterSperre { FAHRT, GANG }
 
-    /** Grund zu [darfFenster]: Tempo über 0,5 km/h → [FensterSperre.FAHRT], sonst nicht P (oder Gang unbekannt bei Zündung an) → [FensterSperre.GANG]. */
-    fun fensterSperre(gear: String?, acc: String?, speedKmh: Double?): FensterSperre? = when {
-        darfFenster(gear, acc, speedKmh) -> null
+    /** Grund zu [darfFenster] (nur beim Dach): Tempo über 0,5 km/h → [FensterSperre.FAHRT], sonst nicht P (oder Gang unbekannt bei Zündung an) → [FensterSperre.GANG]. */
+    fun fensterSperre(f: String, gear: String?, acc: String?, speedKmh: Double?): FensterSperre? = when {
+        darfFenster(f, gear, acc, speedKmh) -> null
         speedKmh != null && speedKmh > 0.5 -> FensterSperre.FAHRT
         else -> FensterSperre.GANG
     }

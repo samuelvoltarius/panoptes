@@ -135,7 +135,8 @@ public final class LadeNachfrage {
                 double d = meter(lat, lng, s.optDouble("lat"), s.has("lng") ? s.optDouble("lng") : s.optDouble("lon"));
                 if (d > NAEHE_M) continue;
                 vorschlaege.put(new JSONObject().put("art", "planer_stopp").put("name", s.optString("name", ""))
-                        .put("cpo", s.optString("cpo", "")).put("preisKwh", JSONObject.NULL));
+                        .put("cpo", s.optString("cpo", "")).put("preisKwh", JSONObject.NULL)
+                        .put("eControl", s.optString("saeule_id", "").startsWith("AT*")));   // Pflichtangabe im Cockpit
                 if (ortName == null) ortName = s.optString("name", "");
             }
         }

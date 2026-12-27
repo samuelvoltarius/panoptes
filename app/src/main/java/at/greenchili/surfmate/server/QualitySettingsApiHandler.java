@@ -595,6 +595,11 @@ public class QualitySettingsApiHandler {
                 HttpResponse.sendJsonError(out, Messages.get("errors.quality_missing_section_or_data"));
                 return;
             }
+            // Schalter des Assistenten: nur am Autobildschirm über /api/sprache/v1/assistent, nie roh
+            if (AssistentSchalter.rohGesperrt(section)) {
+                HttpResponse.sendJson(out, 403, "{\"success\":false,\"grund\":\"nur_am_auto\"}");
+                return;
+            }
 
             // Blind-spot speed bounds: REJECT out-of-range / non-numeric input rather
             // than persisting it. The daemon gate clamps defensively too, but silently

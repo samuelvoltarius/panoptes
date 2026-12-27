@@ -2603,10 +2603,10 @@
     },
     "anzeige": {
       "umfang": {
-          "title": "Wie viel soll Panoptes zeigen?",
-          "help": "„Einfach“ zeigt nur die Seiten und Einstellungen für den Alltag, „Alle Funktionen“ zeigt alles. Die Suche findet immer alles. Neue Installationen starten mit „Einfach“.",
-          "einfach": "Einfach",
-          "alle": "Alle Funktionen"
+        "title": "Wie viel soll Panoptes zeigen?",
+        "help": "„Einfach“ zeigt nur die Seiten und Einstellungen für den Alltag, „Alle Funktionen“ zeigt alles. Die Suche findet immer alles. Neue Installationen starten mit „Einfach“.",
+        "einfach": "Einfach",
+        "alle": "Alle Funktionen"
       },
       "darstellung": {
         "title": "Darstellung im Auto",
@@ -3466,6 +3466,94 @@
     "weg": {
       "telegram": "Telegram",
       "handy": "Panoptes-App"
+    }
+  },
+  "assistent": {
+    "teil": {
+      "vl": "Fenster vorne links",
+      "vr": "Fenster vorne rechts",
+      "hl": "Fenster hinten links",
+      "hr": "Fenster hinten rechts",
+      "alle": "Alle Fenster",
+      "fahrer": "Fahrersitz",
+      "beifahrer": "Beifahrersitz",
+      "zuhause": "Zuhause"
+    },
+    "frage": {
+      "klima_an": "Klima einschalten?",
+      "klima_an_stufe": "Klima auf Stufe {0} einschalten?",
+      "klima_aus": "Klima ausschalten?",
+      "klima_stufe": "Klima auf Stufe {0} stellen?",
+      "waermer": "Eine Stufe wärmer?",
+      "kaelter": "Eine Stufe kälter?",
+      "entfrosten_vorn_an": "Frontscheibe entfrosten?",
+      "entfrosten_vorn_aus": "Entfrosten vorne ausschalten?",
+      "entfrosten_hinten_an": "Heckscheibe entfrosten?",
+      "entfrosten_hinten_aus": "Entfrosten hinten ausschalten?",
+      "sitzheizung": "Sitzheizung {0} auf Stufe {1}?",
+      "sitzheizung_aus": "Sitzheizung {0} ausschalten?",
+      "sitzlueftung": "Sitzlüftung {0} auf Stufe {1}?",
+      "sitzlueftung_aus": "Sitzlüftung {0} ausschalten?",
+      "rollo_auf": "Sonnenrollo öffnen?",
+      "rollo_zu": "Sonnenrollo schließen?",
+      "kofferraum_auf": "Kofferraum öffnen?",
+      "kofferraum_zu": "Kofferraum schließen?",
+      "fenster_auf": "{0} öffnen?",
+      "fenster_zu": "{0} schließen?",
+      "fenster_spalt": "{0} einen Spalt öffnen?",
+      "zusperren": "Auto zusperren?",
+      "aufsperren": "Auto aufsperren?",
+      "licht": "Lichthupe auslösen?",
+      "auto_finden": "Auto hupen und blinken lassen?",
+      "warnblinker": "Warnblinker einschalten?",
+      "wallbox_start": "Laden an der Wallbox starten?",
+      "wallbox_stop": "Laden an der Wallbox stoppen?",
+      "waechter_an": "Wächter einschalten?",
+      "waechter_aus": "Wächter ausschalten? Das Auto wird dann nicht mehr überwacht.",
+      "automation": "Regel „{0}“ jetzt starten?"
+    },
+    "antwort": {
+      "unklar": "Das habe ich nicht genau verstanden. Bitte sag es anders.",
+      "erledigt": "Erledigt.",
+      "ort_fehlt": "Welchen Ort meinst du?",
+      "keine_position": "Das Auto kennt gerade seinen Standort nicht.",
+      "kein_zuhause": "Es ist noch kein Zuhause eingetragen. Das geht in Panoptes unter Orte.",
+      "ort_unbekannt": "Ich finde „{0}“ nicht.",
+      "navi": "Ziel: {0}. Tippe auf der Karte auf „Start“.",
+      "reicht": "Ja. Bis {0} sind es {1} km. Du kommst mit etwa {2} % an.",
+      "reicht_ohne_wert": "Ja. Bis {0} sind es {1} km.",
+      "reicht_mit_laden": "Nur mit Laden. Bis {0} sind es {1} km, Ladestopps: {2}.",
+      "reicht_nicht": "Bis {0} finde ich gerade keine fahrbare Route.",
+      "keine_saeule": "Ich finde hier keine Ladesäule in der Nähe.",
+      "saeule": "Nächste Ladesäule: {0}, {1} km, bis {2} kW.",
+      "saeule_ohne_kw": "Nächste Ladesäule: {0}, {1} km."
+    },
+    "grund": {
+      "schalter_aus": "Die Sprachbefehle sind ausgeschaltet.",
+      "assistent_aus": "Freies Sprechen ist noch nicht eingerichtet.",
+      "agent_aus": "Es ist noch keine KI eingerichtet.",
+      "freigabe_fehlt": "Die KI wurde geändert. Bitte stimme unter „Einrichten“ neu zu.",
+      "text": "Bitte stell eine kurze Frage.",
+      "bremse": "Das waren viele Fragen. Bitte warte kurz.",
+      "anbieter": "Die KI antwortet gerade nicht. Bitte versuch es später.",
+      "netz": "Keine Verbindung zur Karte. Bitte versuch es später.",
+      "fehler": "Das hat nicht geklappt.",
+      "daten_alt": "Das Auto liefert gerade keine aktuellen Werte. Deshalb geht das jetzt nicht.",
+      "nur_im_stand": "Das geht nur, wenn das Auto in P steht.",
+      "fenster_aus": "Fenster und Kofferraum per Assistent sind ausgeschaltet.",
+      "keine_bewegung": "Das Auto hat keine Bewegung gemeldet. Bitte schau selbst nach.",
+      "ratenlimit": "Das war zu schnell hintereinander. Bitte warte kurz.",
+      "grenze": "Weiter geht es nicht.",
+      "stufe_unbekannt": "Das Auto meldet die aktuelle Stufe gerade nicht.",
+      "aktion": "Das geht nicht per Assistent.",
+      "rueckfrage": "Die Frage ist abgelaufen. Bitte frag noch einmal.",
+      "nur_tippen": "Dafür musst du auf „Ja“ tippen.",
+      "marke": "Die Frage ist abgelaufen oder passt nicht. Bitte frag noch einmal.",
+      "ki_steuern_aus": "Am Auto unter Frag Panoptes → Sprechen einschalten.",
+      "kein_besitzergeraet": "Das geht nur mit dem Gerät des Besitzers.",
+      "nicht_im_stand": "Das geht nur, wenn das Auto steht.",
+      "regel_geaendert": "Die Regel wurde inzwischen geändert. Bitte frag noch einmal.",
+      "bestaetigung_fehlt": "Bitte zuerst mit „Ja“ bestätigen."
     }
   }
 }

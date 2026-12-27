@@ -427,6 +427,7 @@
                         <p class="about-section-sub" data-i18n="about.licenses_sub">Panoptes baut auf MIT-lizenzierter Software auf und nutzt weitere Open-Source-Bibliotheken. Die vollständigen Lizenztexte findest du in der App am Auto unter Einstellungen → Über → Lizenz und in der mitgelieferten LICENSES.txt.</p>
                         <p class="about-section-sub"><strong data-i18n="about.licenses_models_title">3D-Automodelle</strong>: <span data-i18n="about.licenses_models_text">Nazh Design (sketchfab.com/NazhDesign), CC BY 4.0, verändert (Logos entfernt, vereinfacht).</span>
                             <a href="https://byd.serveone.at/tiles/models/MODELLE_LIZENZEN.md" target="_blank" rel="noopener" style="color:var(--brand-primary);text-decoration:underline;" data-i18n="about.licenses_models_link">Alle Modelle und ihre Lizenzen</a></p>
+                        <div class="about-section-sub" id="econtrolText"></div>
                     </section>
                     <!-- Backup & Restore: settings export/import (same device).
                          Rendered by backup-flow.js into #backupMount. -->
@@ -443,6 +444,7 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/pwa-init.js?v=index2"></script>
     <script src="../shared/core.js?v=pn10"></script>
+    <script src="../shared/econtrol.js?v=1"></script>
     <script src="../shared/backup-flow.js?v=4"></script>
     <script src="../shared/hinweise.js?v=pn11"></script>
     <script src="../shared/neuigkeiten.js?v=4"></script>
@@ -532,6 +534,7 @@
                         });
                     })();
                     if (window.PanoptesNeu) PanoptesNeu.liste(document.getElementById('neuText'));
+                    if (window.PanoptesEControl) document.getElementById('econtrolText').innerHTML = PanoptesEControl.kasten();
                     if (window.PanoptesHinweise) {
                         PanoptesHinweise.volltext(document.getElementById('hinweiseText'));
                         if (location.hash === '#hinweise') document.getElementById('hinweise').scrollIntoView();

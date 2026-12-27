@@ -51,4 +51,11 @@
     <string name="sh_e_wo_bin_ich">Podaje miejsce, jeśli jest już znane bez sieci. Tylko odczyt.</string>
     <string name="sh_t_reichweite">Zasięg</string>
     <string name="sh_e_reichweite">Podaje zasięg elektryczny w km. Tylko odczyt.</string>
+    <string name="sh_frei_titel">Pytaj swobodnie</string>
+    <string name="sh_frei_an">Dotknij „Teraz mów” i zapytaj. Odpowie AI.</string>
+    <string name="sh_frei_aus">Z AI możesz też pytać swobodnie. Konfigurujesz to raz.</string>
+    <string name="sh_frei_fragen">Ile zużyłem w tym tygodniu?|Ile kosztowało ładowanie w zeszłym miesiącu?|Czy dojadę do Linzu?|Gdzie mogę naładować w pobliżu?</string>
+    <string name="sh_frei_fenster">Otwórz lewe przednie okno</string>
+    <string name="sh_frei_fenster_ja">Okna i bagażnik poruszą się dopiero po dotknięciu „Tak”.</string>
+    <string name="sh_frei_einrichten">Skonfiguruj</string>
 </resources>

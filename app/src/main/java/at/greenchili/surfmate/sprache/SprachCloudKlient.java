@@ -47,7 +47,7 @@ final class SprachCloudKlient {
         }
     }
 
-    private static JSONObject rufe(String methode, String pfad, String rumpf, int lesenMs) {
+    static JSONObject rufe(String methode, String pfad, String rumpf, int lesenMs) {
         java.net.HttpURLConnection c = null;
         try {
             c = (java.net.HttpURLConnection) new java.net.URL(BASIS + pfad).openConnection();

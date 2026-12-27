@@ -46,6 +46,9 @@ struct TrackedObject {
     
     // Template (grayscale, resized to TRACKER_TEMPLATE_SIZE x TRACKER_TEMPLATE_SIZE)
     uint8_t templateData[TRACKER_TEMPLATE_SIZE * TRACKER_TEMPLATE_SIZE];
+    // Ausschnitt, aus dem die Vorlage stammt: Lage relativ zu x/y und echte Groesse in Pixeln.
+    // Die Vorlage ist auf 64x64 verzerrt, ohne diese Werte passt die Suche nur bei Quadraten.
+    int tmplOffX, tmplOffY, tmplW, tmplH;
     
     // Tracking state
     float lastConfidence;

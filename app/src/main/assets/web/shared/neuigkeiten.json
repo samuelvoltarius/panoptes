@@ -2763,6 +2763,45 @@
         "Nieuwe talen: Turks, Pools en Hongaars, automatisch vertaald. Afslagaanwijzingen blijven daar Engels.",
         "Een stoot tegen de geparkeerde auto staat nu bij de video van de Bewaker, zodat je erop kunt zoeken."
       ]
+    },
+    {
+      "version": "0.1.43.58",
+      "versionCode": 142,
+      "de": [
+        "Frag dein Auto einfach frei: Tippe auf „Sprechen“ und frag zum Beispiel nach Verbrauch, Ladekosten oder einer Ladesäule. Du brauchst eine KI mit eigenem Schlüssel. Ab Werk aus.",
+        "Zuhören, Verstehen und Vorlesen richtest du unter „Frag Panoptes“ → „Sprechen“ ein. Mit MiniMax reicht ein einziger Schlüssel; deren Server stehen außerhalb der EU.",
+        "Fenster und Kofferraum per Assistent: nur wenn du es einschaltest und jedes Mal auf „Ja“ tippst. Der Kofferraum geht nur in P.",
+        "Seitenfenster lassen sich am Bildschirm auch während der Fahrt bedienen, wenn dein Auto das zulässt.",
+        "Der Wächter behält Menschen besser im Blick, die am Auto stehen bleiben oder langsam vorbeigehen. Ein Baustein dafür fehlte bisher."
+      ],
+      "en": [
+        "Just ask your car freely: tap “Speak” and ask, for example, about consumption, charging costs or a charging station. You need an AI with your own key. Off by default.",
+        "Set up listening, understanding and reading aloud under “Ask Panoptes” → “Speak”. With MiniMax a single key is enough; their servers are outside the EU.",
+        "Windows and boot by assistant: only if you turn it on, and only when you tap “Yes” each time. The boot works only in P.",
+        "Side windows can also be operated on the screen while driving, if your car allows it.",
+        "The Guardian keeps better track of people who stop at the car or walk past slowly. A component for this was missing until now."
+      ],
+      "fr": [
+        "Interrogez votre voiture librement : touchez « Parler » et demandez par exemple la consommation, le coût de la recharge ou une borne. Il vous faut une IA avec votre propre clé. Désactivé par défaut.",
+        "L’écoute, la compréhension et la lecture se configurent sous « Demandez à Panoptes » → « Parler ». Avec MiniMax, une seule clé suffit ; ses serveurs sont hors de l’UE.",
+        "Vitres et coffre par l’assistant : seulement si vous l’activez et si vous touchez « Oui » à chaque fois. Le coffre ne s’ouvre qu’en P.",
+        "Les vitres latérales se commandent aussi en roulant sur l’écran, si votre voiture le permet.",
+        "Le Gardien suit mieux les personnes qui s’arrêtent près de la voiture ou passent lentement. Il manquait jusqu’ici un composant pour cela."
+      ],
+      "it": [
+        "Chiedi liberamente alla tua auto: tocca «Parla» e chiedi per esempio dei consumi, dei costi di ricarica o di una colonnina. Ti serve un’IA con una tua chiave. Disattivato di fabbrica.",
+        "Ascolto, comprensione e lettura si impostano in «Chiedi a Panoptes» → «Parlare». Con MiniMax basta una sola chiave; i suoi server sono fuori dall’UE.",
+        "Finestrini e bagagliaio con l’assistente: solo se lo attivi e tocchi «Sì» ogni volta. Il bagagliaio funziona solo in P.",
+        "I finestrini laterali si comandano dallo schermo anche in marcia, se la tua auto lo consente.",
+        "Il Guardiano segue meglio chi si ferma accanto all’auto o passa lentamente. Finora mancava un componente."
+      ],
+      "nl": [
+        "Vraag je auto vrijuit: tik op ‘Spreken’ en vraag bijvoorbeeld naar verbruik, laadkosten of een laadpaal. Je hebt een AI met een eigen sleutel nodig. Standaard uit.",
+        "Luisteren, begrijpen en voorlezen stel je in onder ‘Vraag Panoptes’ → ‘Spreken’. Met MiniMax is één sleutel genoeg; hun servers staan buiten de EU.",
+        "Ramen en kofferbak via de assistent: alleen als je het aanzet en elke keer op ‘Ja’ tikt. De kofferbak gaat alleen in P.",
+        "Zijramen kun je op het scherm ook tijdens het rijden bedienen, als je auto dat toelaat.",
+        "De Bewaker houdt mensen die bij de auto blijven staan of langzaam voorbijlopen beter in beeld. Daarvoor ontbrak tot nu toe een onderdeel."
+      ]
     }
   ]
 }

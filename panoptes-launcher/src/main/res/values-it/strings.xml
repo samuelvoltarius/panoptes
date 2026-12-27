@@ -412,7 +412,7 @@
     <string name="fenster_unbekannt">Posizione dei finestrini non leggibile</string>
     <string name="fenster_auf">Apri</string>
     <string name="fenster_zu">Chiudi</string>
-    <string name="fenster_nur_stand">Finestrini solo da fermo (P).</string>
+    <string name="fenster_nur_stand">Tetto in vetro solo da fermo (P).</string>
     <string name="fenster_gesendet">%1$s: inviato.</string>
     <string name="fenster_ging_nicht">%1$s: non è riuscito (%2$s).</string>
     <string name="fenster_alle">Tutti</string>
@@ -422,7 +422,7 @@
     <string name="fenster_spalt">Arieggia (fessura)</string>
     <string name="fenster_alle_stand">%1$d di %2$d finestrini laterali aperti.</string>
     <string name="fenster_alle_achtung">Assicurati che non ci siano mani o animali nei finestrini.</string>
-    <string name="fenster_sperre_fahrt">Bloccato in marcia – prima fermati.</string>
+    <string name="fenster_sperre_fahrt">Tetto in vetro bloccato in marcia – prima fermati.</string>
     <string name="ansicht_verriegelt">Bloccato</string>
     <string name="ansicht_entriegelt">Sbloccato</string>
     <string name="ansicht_tuer_offen">Porta aperta</string>

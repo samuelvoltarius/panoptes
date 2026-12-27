@@ -42,9 +42,8 @@ elseif(EXISTS "${OPENCV_LIB_DIR}/libopencv_java4.so")
     add_library(opencv SHARED IMPORTED)
     set_target_properties(opencv PROPERTIES IMPORTED_LOCATION "${OPENCV_LIB_DIR}/libopencv_java4.so")
 else()
-    message(WARNING "OpenCV not found or incomplete. Libs: ${OPENCV_LIB_DIR}, Headers: ${OPENCV_INCLUDE_DIR}/opencv2")
-    message(WARNING "Run: ./gradlew :app:downloadOpenCV")
-    set(OPENCV_AVAILABLE FALSE)
+    # Ohne OpenCV fehlt dem Waechter still eine Funktion, deshalb kein Bau ohne.
+    message(FATAL_ERROR "OpenCV fehlt. Libs: ${OPENCV_LIB_DIR}, Header: ${OPENCV_INCLUDE_DIR}/opencv2 (./gradlew :app:downloadOpenCV)")
 endif()
 
 # ==================== Surveillance Library ====================

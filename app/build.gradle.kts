@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -59,91 +61,55 @@ tasks.matching { it.name.contains("CMake") || it.name.contains("ExternalNative")
     dependsOn("downloadOpenH264", "downloadOpenCV", "downloadFastCam")
 }
 
-// OpenCV-mobile version for surveillance module (minimal build, ~3MB vs ~20MB)
+// OpenCV-mobile fuer den Waechter (MOG2-Hintergrundmodell), statisch gelinkt, Apache-2.0.
 // https://github.com/nihui/opencv-mobile
+// Bis 0.1.43.57 fehlte es still in jeder Fassung: Das Release-Tag heisst v31 (nicht v4.10.0), und die
+// Bibliotheken liegen unter sdk/native/. Fehlt es heute, bricht der Bau ab, statt ohne weiterzumachen.
 val opencvMobileVersion = "4.10.0"
+val opencvMobileTag = "v31"
+val opencvMobileSha256 = "1fd97600f3ed7a0ea17fbd6d009bb9902eec9d968e7b74d5141285b6d7ce3412"
 tasks.register("downloadOpenCV") {
     val opencvDir = file("src/main/cpp/opencv")
-    
+
     doLast {
         val libDir = file("${opencvDir}/lib/arm64-v8a")
-        libDir.mkdirs()
         val includeDir = file("${opencvDir}/include")
-        
-        // opencv-mobile uses static library (.a)
-        val staticLib = file("${libDir}/libopencv_core.a")
-        
-        if (!staticLib.exists()) {
-            println("Downloading opencv-mobile ${opencvMobileVersion} for Android...")
-            
-            // Correct URL format: /releases/download/vVERSION/
-            val zipUrl = "https://github.com/nihui/opencv-mobile/releases/download/v${opencvMobileVersion}/opencv-mobile-${opencvMobileVersion}-android.zip"
-            val zipFile = file("${opencvDir}/opencv-mobile-android.zip")
-            
-            try {
-                // Download opencv-mobile
-                println("Downloading from: $zipUrl")
-                ant.invokeMethod("get", mapOf(
-                    "src" to zipUrl,
-                    "dest" to zipFile.absolutePath
-                ))
-                
-                if (zipFile.exists() && zipFile.length() > 100000) {
-                    println("Extracting opencv-mobile (${zipFile.length() / 1024 / 1024}MB)...")
-                    
-                    ant.invokeMethod("unzip", mapOf(
-                        "src" to zipFile.absolutePath,
-                        "dest" to opencvDir.absolutePath
-                    ))
-                    
-                    // List extracted contents for debugging
-                    opencvDir.listFiles()?.forEach { println("  Found: ${it.name}") }
-                    
-                    // opencv-mobile extracts to opencv-mobile-VERSION-android/
-                    val extractedDir = file("${opencvDir}/opencv-mobile-${opencvMobileVersion}-android")
-                    
-                    if (extractedDir.exists()) {
-                        // Copy arm64-v8a static libs
-                        val extractedLibDir = file("${extractedDir}/arm64-v8a/lib")
-                        if (extractedLibDir.exists()) {
-                            extractedLibDir.listFiles()?.forEach { f ->
-                                println("  Copying lib: ${f.name}")
-                                f.copyTo(file("${libDir}/${f.name}"), overwrite = true)
-                            }
-                            println("✓ opencv-mobile libraries copied")
-                        } else {
-                            println("⚠ Lib dir not found: ${extractedLibDir}")
-                        }
-                        
-                        // Copy headers
-                        val extractedInclude = file("${extractedDir}/arm64-v8a/include")
-                        if (extractedInclude.exists()) {
-                            if (includeDir.exists()) includeDir.deleteRecursively()
-                            extractedInclude.copyRecursively(includeDir, overwrite = true)
-                            println("✓ opencv-mobile headers copied")
-                        } else {
-                            println("⚠ Include dir not found: ${extractedInclude}")
-                        }
-                        
-                        // Cleanup
-                        zipFile.delete()
-                        extractedDir.deleteRecursively()
-                        
-                        println("✓ opencv-mobile ${opencvMobileVersion} installed (~3MB vs ~20MB)")
-                    } else {
-                        println("⚠ Extracted dir not found: ${extractedDir}")
-                        println("  Available: ${opencvDir.listFiles()?.map { it.name }}")
-                    }
-                } else {
-                    println("⚠ Download failed or file too small: ${zipFile.length()} bytes")
-                }
-            } catch (e: Exception) {
-                println("⚠ opencv-mobile download failed: ${e.message}")
-                e.printStackTrace()
-            }
-        } else {
-            println("✓ opencv-mobile found at ${libDir}")
+        val libs = listOf("libopencv_core.a", "libopencv_imgproc.a", "libopencv_video.a")
+        // Zuletzt geschrieben: steht nur da, wenn Bibliotheken UND Header vollstaendig sind.
+        val marke = file("${opencvDir}/.stand")
+        val vollstaendig = marke.exists() && marke.readText().trim() == opencvMobileSha256 &&
+            libs.all { file("${libDir}/$it").exists() } && file("${includeDir}/opencv2/opencv.hpp").exists()
+        if (vollstaendig) {
+            println("✓ opencv-mobile $opencvMobileVersion ($opencvMobileTag) vorhanden")
+            return@doLast
         }
+
+        opencvDir.mkdirs()
+        val name = "opencv-mobile-${opencvMobileVersion}-android"
+        val zipFile = file("${opencvDir}/$name.zip")
+        val zipUrl = "https://github.com/nihui/opencv-mobile/releases/download/$opencvMobileTag/$name.zip"
+        println("Lade $zipUrl")
+        ant.invokeMethod("get", mapOf("src" to zipUrl, "dest" to zipFile.absolutePath))
+        val summe = MessageDigest.getInstance("SHA-256")
+            .digest(zipFile.readBytes()).joinToString("") { b -> "%02x".format(b) }
+        if (summe != opencvMobileSha256) {
+            zipFile.delete()
+            throw GradleException("opencv-mobile: Pruefsumme stimmt nicht ($summe)")
+        }
+
+        ant.invokeMethod("unzip", mapOf("src" to zipFile.absolutePath, "dest" to opencvDir.absolutePath))
+        val sdk = file("${opencvDir}/$name/sdk/native")
+        libDir.mkdirs()
+        libs.forEach { file("${sdk}/staticlibs/arm64-v8a/$it").copyTo(file("${libDir}/$it"), overwrite = true) }
+        if (includeDir.exists()) includeDir.deleteRecursively()
+        file("${sdk}/jni/include").copyRecursively(includeDir, overwrite = true)
+        if (!file("${includeDir}/opencv2/opencv.hpp").exists()) {
+            throw GradleException("opencv-mobile: Header fehlen im Paket")
+        }
+        zipFile.delete()
+        file("${opencvDir}/$name").deleteRecursively()
+        marke.writeText(opencvMobileSha256)
+        println("✓ opencv-mobile $opencvMobileVersion ($opencvMobileTag) eingerichtet")
     }
 }
 
@@ -348,8 +314,8 @@ android {
         // value (e.g. `-PsurfmateVersionName=27.4 -PsurfmateVersionCode=12`)
         // without a source edit per release; the defaults track the current
         // rolling head so a plain local build is still accurate.
-        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 141
-        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.57"
+        versionCode = (project.findProperty("surfmateVersionCode") as? String)?.toIntOrNull() ?: 142
+        versionName = (project.findProperty("surfmateVersionName") as? String) ?: "0.1.43.58"
         // The public release identity is separate from Android's versionName:
         // versionName intentionally stays semver-only for compatibility, while
         // users must still be able to distinguish stable and test artifacts.

@@ -46,7 +46,8 @@ public final class PlanLeser {
             double km = s.optDouble("km", Double.NaN), an = s.optDouble("soc_an", Double.NaN), ab = s.optDouble("soc_ab", Double.NaN);
             if (Double.isNaN(km) || Double.isNaN(an) || Double.isNaN(ab)) continue;
             stopps.add(new RangeWatch.Stopp(s.optString("name", "Ladestopp"), km, an, ab,
-                    s.optDouble("lat", Double.NaN), s.optDouble("lon", Double.NaN), s.optDouble("kw", 0)));
+                    s.optDouble("lat", Double.NaN), s.optDouble("lon", Double.NaN), s.optDouble("kw", 0),
+                    s.optString("saeule_id", "").startsWith("AT*")));
         }
         double reserve = !Double.isNaN(reserveUeberschrieben) && reserveUeberschrieben > 0 ? reserveUeberschrieben
                 : plan.optDouble("soc_ziel_min", RESERVE_STANDARD);

@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Nennt den Ort, wenn er ohne Netz schon bekannt ist. Liest nur.</string>
     <string name="sh_t_reichweite">Reichweite</string>
     <string name="sh_e_reichweite">Sagt die elektrische Reichweite in km. Liest nur.</string>
+    <string name="sh_frei_titel">Frag einfach frei</string>
+    <string name="sh_frei_an">Tippe auf „Jetzt sprechen“ und frag. Eine KI antwortet.</string>
+    <string name="sh_frei_aus">Mit einer KI kannst du auch frei fragen. Das richtest du einmal ein.</string>
+    <string name="sh_frei_fragen">Wie viel habe ich diese Woche verbraucht?|Was hat das Laden im letzten Monat gekostet?|Komme ich bis nach Linz?|Wo kann ich in der Nähe laden?</string>
+    <string name="sh_frei_fenster">Mach das Fenster vorne links auf</string>
+    <string name="sh_frei_fenster_ja">Fenster und Kofferraum bewegen sich erst, wenn du auf „Ja“ tippst.</string>
+    <string name="sh_frei_einrichten">Einrichten</string>
 </resources>

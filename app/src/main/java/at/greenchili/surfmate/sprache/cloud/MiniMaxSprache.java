@@ -21,6 +21,9 @@ public final class MiniMaxSprache implements SttAnbieter, TtsAnbieter {
 
     static final int TTS_RATE = 24_000;
     static final String STT_MODELL = "asr-1.0";
+    /** App-Sprachen, die MiniMax laut Doku als Kopf {@code language} kennt; Niederländisch und Ungarisch erkennt es selbst. */
+    static final java.util.Set<String> STT_SPRACHEN = java.util.Collections.unmodifiableSet(new java.util.HashSet<>(
+            java.util.Arrays.asList("de", "en", "fr", "it", "es", "pt", "tr", "pl")));
 
     private final Netz netz;
     private final String basis, schluessel, ttsModell, stimme;
@@ -57,7 +60,7 @@ public final class MiniMaxSprache implements SttAnbieter, TtsAnbieter {
                 .feld("response_format", "json")
                 .datei("file", "sprache.wav", "audio/wav", Paket.wav(pcm16k, 16_000));
         Map<String, String> k = kopf(f.typ());
-        if (sprache != null && !sprache.isEmpty()) k.put("language", sprache);
+        if (sprache != null && STT_SPRACHEN.contains(sprache)) k.put("language", sprache);
         Netz.Antwort a = senden(basis + "/v1/speech_to_text", k, f.bytes());
         try {
             JSONObject o = new JSONObject(a.text());

@@ -24,6 +24,10 @@ public final class SprachRegeln {
     public static final int HOEREN_MS = 7000;
     /** Rückfrage: so lange auf Ja/Nein hören; keine Antwort = Nein. */
     public static final int RUECKFRAGE_MS = 6000;
+    /** Freie Frage (nur mit eingeschaltetem Assistenten): etwas länger, höchstens so lang wie der Mitschnitt. */
+    public static final int FRAGE_MS = 10_000;
+    /** So lange wartet die Karte auf den Tipp bei Fenster und Kofferraum; danach gilt Nein. */
+    public static final int TIPP_MS = 20_000;
     /** Weckwort hört höchstens so lange am Stück (eine Fahrt), dann aus; neu einschalten per Tipp. */
     public static final int WECK_MAX_MIN = 120;
 

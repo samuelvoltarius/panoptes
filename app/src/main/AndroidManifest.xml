@@ -749,6 +749,14 @@
             android:taskAffinity="at.greenchili.surfmate.sprache"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
             android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
+        <!-- 26.12.2026: Ziel aus dem Assistenten auf der Karte zeigen (App-Prozess, ohne Ansicht) -->
+        <activity
+            android:name="at.greenchili.surfmate.sprache.SprachZiel"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="at.greenchili.surfmate.sprache"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- 0.1.43.2 (Fix E2E M2): Sprachmodell lädt die App selbst in ihren eigenen Ordner (dort liest die Erkennung).
              Start nur durch den Kern über am start-foreground-service (DUMP), nur nach dem Tipp in der Oberfläche. -->
         <service

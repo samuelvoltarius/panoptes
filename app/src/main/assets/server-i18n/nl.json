@@ -2609,10 +2609,10 @@
     },
     "anzeige": {
       "umfang": {
-          "title": "Hoeveel moet Panoptes tonen?",
-          "help": "„Eenvoudig” toont alleen de pagina’s en instellingen voor elke dag, „Alle functies” toont alles. Zoeken vindt altijd alles. Nieuwe installaties starten met „Eenvoudig”.",
-          "einfach": "Eenvoudig",
-          "alle": "Alle functies"
+        "title": "Hoeveel moet Panoptes tonen?",
+        "help": "„Eenvoudig” toont alleen de pagina’s en instellingen voor elke dag, „Alle functies” toont alles. Zoeken vindt altijd alles. Nieuwe installaties starten met „Eenvoudig”.",
+        "einfach": "Eenvoudig",
+        "alle": "Alle functies"
       },
       "darstellung": {
         "title": "Weergave in de auto",
@@ -3472,6 +3472,94 @@
     "weg": {
       "telegram": "Telegram",
       "handy": "Panoptes-app"
+    }
+  },
+  "assistent": {
+    "teil": {
+      "vl": "raam linksvoor",
+      "vr": "raam rechtsvoor",
+      "hl": "raam linksachter",
+      "hr": "raam rechtsachter",
+      "alle": "alle ramen",
+      "fahrer": "bestuurdersstoel",
+      "beifahrer": "passagiersstoel",
+      "zuhause": "Thuis"
+    },
+    "frage": {
+      "klima_an": "Klimaatregeling aanzetten?",
+      "klima_an_stufe": "Klimaatregeling aanzetten op stand {0}?",
+      "klima_aus": "Klimaatregeling uitzetten?",
+      "klima_stufe": "Klimaatregeling op stand {0} zetten?",
+      "waermer": "Eén stand warmer?",
+      "kaelter": "Eén stand kouder?",
+      "entfrosten_vorn_an": "Voorruit ontdooien?",
+      "entfrosten_vorn_aus": "Ontdooien voor uitzetten?",
+      "entfrosten_hinten_an": "Achterruit ontdooien?",
+      "entfrosten_hinten_aus": "Ontdooien achter uitzetten?",
+      "sitzheizung": "Stoelverwarming {0} op stand {1}?",
+      "sitzheizung_aus": "Stoelverwarming {0} uitzetten?",
+      "sitzlueftung": "Stoelventilatie {0} op stand {1}?",
+      "sitzlueftung_aus": "Stoelventilatie {0} uitzetten?",
+      "rollo_auf": "Zonnescherm openen?",
+      "rollo_zu": "Zonnescherm sluiten?",
+      "kofferraum_auf": "Kofferbak openen?",
+      "kofferraum_zu": "Kofferbak sluiten?",
+      "fenster_auf": "{0} openen?",
+      "fenster_zu": "{0} sluiten?",
+      "fenster_spalt": "{0} op een kier zetten?",
+      "zusperren": "Auto op slot doen?",
+      "aufsperren": "Auto van het slot halen?",
+      "licht": "Met de lichten knipperen?",
+      "auto_finden": "Auto laten toeteren en knipperen?",
+      "warnblinker": "Alarmlichten aanzetten?",
+      "wallbox_start": "Laden bij de wallbox starten?",
+      "wallbox_stop": "Laden bij de wallbox stoppen?",
+      "waechter_an": "Bewaker aanzetten?",
+      "waechter_aus": "Bewaker uitzetten? De auto wordt dan niet meer bewaakt.",
+      "automation": "Regel ‘{0}’ nu starten?"
+    },
+    "antwort": {
+      "unklar": "Dat heb ik niet goed begrepen. Zeg het anders.",
+      "erledigt": "Klaar.",
+      "ort_fehlt": "Welke plaats bedoel je?",
+      "keine_position": "De auto weet nu niet waar hij is.",
+      "kein_zuhause": "Er is nog geen thuis opgeslagen. Dat kan in Panoptes onder Plaatsen.",
+      "ort_unbekannt": "Ik vind ‘{0}’ niet.",
+      "navi": "Bestemming: {0}. Tik op de kaart op ‘Start’.",
+      "reicht": "Ja. Naar {0} is het {1} km. Je komt aan met ongeveer {2} %.",
+      "reicht_ohne_wert": "Ja. Naar {0} is het {1} km.",
+      "reicht_mit_laden": "Alleen met laden. Naar {0} is het {1} km, laadstops: {2}.",
+      "reicht_nicht": "Ik vind nu geen haalbare route naar {0}.",
+      "keine_saeule": "Ik vind hier geen laadpaal in de buurt.",
+      "saeule": "Dichtstbijzijnde laadpaal: {0}, {1} km, tot {2} kW.",
+      "saeule_ohne_kw": "Dichtstbijzijnde laadpaal: {0}, {1} km."
+    },
+    "grund": {
+      "schalter_aus": "Spraakopdrachten staan uit.",
+      "assistent_aus": "Vrij spreken is nog niet ingesteld.",
+      "agent_aus": "Er is nog geen AI ingesteld.",
+      "freigabe_fehlt": "De AI is gewijzigd. Geef opnieuw toestemming onder ‘Instellen’.",
+      "text": "Stel een korte vraag.",
+      "bremse": "Dat waren veel vragen. Wacht even.",
+      "anbieter": "De AI antwoordt nu niet. Probeer het later opnieuw.",
+      "netz": "Geen verbinding met de kaart. Probeer het later opnieuw.",
+      "fehler": "Dat is niet gelukt.",
+      "daten_alt": "De auto geeft nu geen actuele waarden door. Daarom kan dit nu niet.",
+      "nur_im_stand": "Dit kan alleen als de auto in P staat.",
+      "fenster_aus": "Ramen en kofferbak via de assistent staan uit.",
+      "keine_bewegung": "De auto heeft geen beweging gemeld. Kijk zelf even.",
+      "ratenlimit": "Dat ging te snel. Wacht even.",
+      "grenze": "Verder gaat het niet.",
+      "stufe_unbekannt": "De auto meldt nu niet welke stand actief is.",
+      "aktion": "Dat kan de assistent niet.",
+      "rueckfrage": "De vraag is verlopen. Vraag het opnieuw.",
+      "nur_tippen": "Hiervoor moet je op ‘Ja’ tikken.",
+      "marke": "De vraag is verlopen of klopt niet. Vraag het opnieuw.",
+      "ki_steuern_aus": "Zet het in de auto aan onder Vraag Panoptes → Spreken.",
+      "kein_besitzergeraet": "Dit kan alleen met het apparaat van de eigenaar.",
+      "nicht_im_stand": "Dit kan alleen als de auto stilstaat.",
+      "regel_geaendert": "De regel is intussen gewijzigd. Vraag het opnieuw.",
+      "bestaetigung_fehlt": "Bevestig eerst met ‘Ja’."
     }
   }
 }

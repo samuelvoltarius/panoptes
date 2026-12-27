@@ -67,6 +67,10 @@
   "sha256": "1691d297fe40ef7d9ee034b74c42e0bbca509a32aee765e0daecfc1c781a4048",
   "v": "10"
  },
+ "assistent-sprechen.js": {
+  "sha256": "06c6a530f5668729ce2ab7b37ef3a71d5400ff53817976b37b54725002d7970b",
+  "v": "1"
+ },
  "assistenz-hinweis.js": {
   "sha256": "eb08f98acf32bc2fe76d9c2a714ed24f642e57396b18b90d867056e0d6eb6821",
   "v": "1"
@@ -128,8 +132,8 @@
   "v": "3"
  },
  "charging.js": {
-  "sha256": "f832e3266c025e5038949966d6d1e40343b05cc54385c46eb0d61d924a0823b5",
-  "v": "54"
+  "sha256": "56b17505124b33e4b2aac7e972256047ed6fd54e261f8a5c13864b4060798ef8",
+  "v": "55"
  },
  "clip-keep.js": {
   "sha256": "59c1f7e5a3ea6853ee577f292462feb76e83b85bbb34b7452ccdc13c3f37a72b",
@@ -179,6 +183,10 @@
   "sha256": "09eeb1ef2837386fa83fbeb3623bea32b049cd1fed049116c340398cf9ac8c83",
   "v": "3"
  },
+ "econtrol.js": {
+  "sha256": "1782a7c7aee7012d136b30f10e094e5bee36bdd9cea8758faf619c54832375f2",
+  "v": "1"
+ },
  "einrichtung-web.js": {
   "sha256": "09bfb9b7fccba01f321337c01ae5e6a40f80038806bdf48877d38bb23250f7c7",
   "v": "16"
@@ -220,8 +228,8 @@
   "v": "3"
  },
  "genai.js": {
-  "sha256": "8054970a81d3137f140d42f4094cfba997a06f7398c607b906a30d0fdbcddb91",
-  "v": "14"
+  "sha256": "9727a375a38021382f35a1c3045742d4b970868a9aba981a37fa71a90396cb95",
+  "v": "15"
  },
  "gewohnheit-karte.js": {
   "sha256": "c8bb589c66b0e423fc37e2ac99940388baf3f0e6941534ad0279b563ef3975eb",
@@ -268,8 +276,8 @@
   "v": "3"
  },
  "ladesaeule.js": {
-  "sha256": "f9205cd934485ddb4d791141dff0791f4eade7c3af7d8a8082ea609c4b5f9682",
-  "v": "1"
+  "sha256": "9f10a9891c219838f75cfca78be85eeea57068343967961fc0984375e9fb5558",
+  "v": "2"
  },
  "ladeverlust-hinweis.js": {
   "sha256": "6ac8fd6dd3b9241766f7c287b19fdae8b489f8bde21a0fa0ee2225c1d190a944",
@@ -336,8 +344,8 @@
   "v": "2"
  },
  "panoptes-map.js": {
-  "sha256": "f85f4a428908307de54a1739866047c253517f4ed926b863a81c1cf2c6b17fda",
-  "v": "14"
+  "sha256": "e66a3a629e83587051890a3ae336d670d91c03f925b653c349cfa5d0de438baf",
+  "v": "15"
  },
  "parking-settings.js": {
   "sha256": "86c739e08112f6af3e1ec951f7f00f4b40e0e0fe2b88edc5fa2eca4bb65a1fc3",

@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Yer zaten çevrimdışı biliniyorsa adını söyler. Yalnızca okur.</string>
     <string name="sh_t_reichweite">Menzil</string>
     <string name="sh_e_reichweite">Elektrikli menzili km olarak söyler. Yalnızca okur.</string>
+    <string name="sh_frei_titel">Serbestçe sor</string>
+    <string name="sh_frei_an">“Şimdi konuş”a dokun ve sor. Bir yapay zekâ yanıtlar.</string>
+    <string name="sh_frei_aus">Yapay zekâ ile serbest sorular da sorabilirsin. Bunu bir kez ayarlarsın.</string>
+    <string name="sh_frei_fragen">Bu hafta ne kadar tükettim?|Geçen ay şarj ne kadar tuttu?|Linz’e kadar gidebilir miyim?|Yakında nerede şarj edebilirim?</string>
+    <string name="sh_frei_fenster">Sol ön camı aç</string>
+    <string name="sh_frei_fenster_ja">Camlar ve bagaj yalnızca “Evet”e dokunduğunda hareket eder.</string>
+    <string name="sh_frei_einrichten">Ayarla</string>
 </resources>

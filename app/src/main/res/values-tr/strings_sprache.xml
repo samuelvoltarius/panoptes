@@ -39,4 +39,14 @@
     <string name="sprache_schliessen">Kapat</string>
     <string name="sprachmodell_kanal">Konuşma modeli</string>
     <string name="sprachmodell_laedt">Konuşma modeli indiriliyor …</string>
+    <string name="sprache_beispiel_frei">İstediğini sor. Örneğin: “Bu hafta ne kadar tükettim?” veya “Nerede şarj edebilirim?”</string>
+    <string name="sprache_denke">Düşünüyorum …</string>
+    <string name="sprache_noch_fragen">Başka soru</string>
+    <string name="sprache_tippen">Yaz</string>
+    <string name="sprache_senden">Sor</string>
+    <string name="sprache_frage_feld">Sorunu yaz</string>
+    <string name="sprache_einrichten">Ayarla</string>
+    <string name="sprache_nur_tippen">“Evet”e dokun. Söylenen “evet” burada sayılmaz.</string>
+    <string name="sprache_ohne_erkennung">Ses tanıma henüz ayarlanmadı. Ayarlayabilir veya araç dururken sorunu yazabilirsin.</string>
+    <string name="sprache_frei_einrichten">Serbest soruları “Ayarla” bölümünden açabilirsin.</string>
 </resources>

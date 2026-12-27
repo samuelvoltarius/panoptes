@@ -2609,10 +2609,10 @@
     },
     "anzeige": {
       "umfang": {
-          "title": "Que doit afficher Panoptes ?",
-          "help": "« Simple » n’affiche que les pages et réglages du quotidien, « Toutes les fonctions » affiche tout. La recherche trouve toujours tout. Les nouvelles installations démarrent en « Simple ».",
-          "einfach": "Simple",
-          "alle": "Toutes les fonctions"
+        "title": "Que doit afficher Panoptes ?",
+        "help": "« Simple » n’affiche que les pages et réglages du quotidien, « Toutes les fonctions » affiche tout. La recherche trouve toujours tout. Les nouvelles installations démarrent en « Simple ».",
+        "einfach": "Simple",
+        "alle": "Toutes les fonctions"
       },
       "darstellung": {
         "title": "Affichage dans la voiture",
@@ -3472,6 +3472,94 @@
     "weg": {
       "telegram": "Telegram",
       "handy": "Application Panoptes"
+    }
+  },
+  "assistent": {
+    "teil": {
+      "vl": "la vitre avant gauche",
+      "vr": "la vitre avant droite",
+      "hl": "la vitre arrière gauche",
+      "hr": "la vitre arrière droite",
+      "alle": "toutes les vitres",
+      "fahrer": "siège conducteur",
+      "beifahrer": "siège passager",
+      "zuhause": "Domicile"
+    },
+    "frage": {
+      "klima_an": "Allumer la climatisation ?",
+      "klima_an_stufe": "Allumer la climatisation au niveau {0} ?",
+      "klima_aus": "Éteindre la climatisation ?",
+      "klima_stufe": "Régler la climatisation au niveau {0} ?",
+      "waermer": "Un niveau plus chaud ?",
+      "kaelter": "Un niveau plus froid ?",
+      "entfrosten_vorn_an": "Dégivrer le pare-brise ?",
+      "entfrosten_vorn_aus": "Arrêter le dégivrage avant ?",
+      "entfrosten_hinten_an": "Dégivrer la lunette arrière ?",
+      "entfrosten_hinten_aus": "Arrêter le dégivrage arrière ?",
+      "sitzheizung": "Chauffage du {0} au niveau {1} ?",
+      "sitzheizung_aus": "Éteindre le chauffage du {0} ?",
+      "sitzlueftung": "Ventilation du {0} au niveau {1} ?",
+      "sitzlueftung_aus": "Éteindre la ventilation du {0} ?",
+      "rollo_auf": "Ouvrir le store pare-soleil ?",
+      "rollo_zu": "Fermer le store pare-soleil ?",
+      "kofferraum_auf": "Ouvrir le coffre ?",
+      "kofferraum_zu": "Fermer le coffre ?",
+      "fenster_auf": "Ouvrir {0} ?",
+      "fenster_zu": "Fermer {0} ?",
+      "fenster_spalt": "Entrouvrir {0} ?",
+      "zusperren": "Verrouiller la voiture ?",
+      "aufsperren": "Déverrouiller la voiture ?",
+      "licht": "Faire un appel de phares ?",
+      "auto_finden": "Faire klaxonner et clignoter la voiture ?",
+      "warnblinker": "Allumer les feux de détresse ?",
+      "wallbox_start": "Démarrer la charge à la wallbox ?",
+      "wallbox_stop": "Arrêter la charge à la wallbox ?",
+      "waechter_an": "Activer le Gardien ?",
+      "waechter_aus": "Désactiver le Gardien ? La voiture ne sera alors plus surveillée.",
+      "automation": "Lancer la règle « {0} » maintenant ?"
+    },
+    "antwort": {
+      "unklar": "Je n’ai pas bien compris. Dites-le autrement.",
+      "erledigt": "C’est fait.",
+      "ort_fehlt": "De quel lieu parlez-vous ?",
+      "keine_position": "La voiture ne connaît pas sa position en ce moment.",
+      "kein_zuhause": "Aucun domicile n’est enregistré. Vous pouvez l’ajouter dans Panoptes, sous Lieux.",
+      "ort_unbekannt": "Je ne trouve pas « {0} ».",
+      "navi": "Destination : {0}. Touchez « Démarrer » sur la carte.",
+      "reicht": "Oui. {0} est à {1} km. Vous arriverez avec environ {2} %.",
+      "reicht_ohne_wert": "Oui. {0} est à {1} km.",
+      "reicht_mit_laden": "Seulement en rechargeant. {0} est à {1} km, arrêts de charge : {2}.",
+      "reicht_nicht": "Je ne trouve pas d’itinéraire possible vers {0} pour le moment.",
+      "keine_saeule": "Je ne trouve pas de borne de recharge à proximité.",
+      "saeule": "Borne la plus proche : {0}, {1} km, jusqu’à {2} kW.",
+      "saeule_ohne_kw": "Borne la plus proche : {0}, {1} km."
+    },
+    "grund": {
+      "schalter_aus": "Les commandes vocales sont désactivées.",
+      "assistent_aus": "La parole libre n’est pas encore configurée.",
+      "agent_aus": "Aucune IA n’est encore configurée.",
+      "freigabe_fehlt": "L’IA a changé. Donnez à nouveau votre accord sous « Configurer ».",
+      "text": "Posez une question courte.",
+      "bremse": "Cela fait beaucoup de questions. Attendez un instant.",
+      "anbieter": "L’IA ne répond pas pour le moment. Réessayez plus tard.",
+      "netz": "Pas de connexion à la carte. Réessayez plus tard.",
+      "fehler": "Cela n’a pas fonctionné.",
+      "daten_alt": "La voiture n’envoie pas de valeurs actuelles, c’est donc impossible maintenant.",
+      "nur_im_stand": "Possible seulement quand la voiture est garée en P.",
+      "fenster_aus": "Les vitres et le coffre par assistant sont désactivés.",
+      "keine_bewegung": "La voiture n’a signalé aucun mouvement. Vérifiez vous-même.",
+      "ratenlimit": "C’était trop rapide. Attendez un instant.",
+      "grenze": "On ne peut pas aller plus loin.",
+      "stufe_unbekannt": "La voiture n’indique pas le niveau actuel en ce moment.",
+      "aktion": "L’assistant ne peut pas faire cela.",
+      "rueckfrage": "La question a expiré. Demandez à nouveau.",
+      "nur_tippen": "Pour cela, vous devez toucher « Oui ».",
+      "marke": "La question a expiré ou ne correspond pas. Demandez à nouveau.",
+      "ki_steuern_aus": "À activer dans la voiture sous Demandez à Panoptes → Parler.",
+      "kein_besitzergeraet": "Possible seulement avec l’appareil du propriétaire.",
+      "nicht_im_stand": "Possible seulement quand la voiture est à l’arrêt.",
+      "regel_geaendert": "La règle a été modifiée entre-temps. Demandez à nouveau.",
+      "bestaetigung_fehlt": "Confirmez d’abord avec « Oui »."
     }
   }
 }

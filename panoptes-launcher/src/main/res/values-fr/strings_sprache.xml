@@ -52,4 +52,11 @@
     <string name="sh_e_wo_bin_ich">Indique le lieu s’il est déjà connu hors ligne. Lecture seule.</string>
     <string name="sh_t_reichweite">Autonomie</string>
     <string name="sh_e_reichweite">Indique l’autonomie électrique en km. Lecture seule.</string>
+    <string name="sh_frei_titel">Posez votre question librement</string>
+    <string name="sh_frei_an">Touchez « Parler maintenant » et posez votre question. Une IA répond.</string>
+    <string name="sh_frei_aus">Avec une IA, vous pouvez aussi poser des questions libres. Cela se configure une seule fois.</string>
+    <string name="sh_frei_fragen">Combien ai-je consommé cette semaine ?|Combien a coûté la recharge le mois dernier ?|Est-ce que j’arrive jusqu’à Linz ?|Où puis-je recharger à proximité ?</string>
+    <string name="sh_frei_fenster">Ouvre la vitre avant gauche</string>
+    <string name="sh_frei_fenster_ja">Les vitres et le coffre ne bougent que si vous touchez « Oui ».</string>
+    <string name="sh_frei_einrichten">Configurer</string>
 </resources>

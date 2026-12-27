@@ -40,4 +40,14 @@
     <string name="sprache_schliessen">Close</string>
     <string name="sprachmodell_kanal">Speech model</string>
     <string name="sprachmodell_laedt">Downloading speech model …</string>
+    <string name="sprache_beispiel_frei">Just ask. For example: “How much did I use this week?” or “Where can I charge?”</string>
+    <string name="sprache_denke">Thinking …</string>
+    <string name="sprache_noch_fragen">Ask something else</string>
+    <string name="sprache_tippen">Type</string>
+    <string name="sprache_senden">Ask</string>
+    <string name="sprache_frage_feld">Type your question</string>
+    <string name="sprache_einrichten">Set up</string>
+    <string name="sprache_nur_tippen">Please tap “Yes”. Saying “yes” does not count here.</string>
+    <string name="sprache_ohne_erkennung">Speech recognition is not set up yet. You can set it up, or type your question while parked.</string>
+    <string name="sprache_frei_einrichten">You can turn on free questions under “Set up”.</string>
 </resources>
