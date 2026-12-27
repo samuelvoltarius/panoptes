@@ -38,7 +38,9 @@ public final class BesitzerKi {
 
     /** Haupt-Handy ({@code /api/handy/v1/aktion}, Wächter eigener Weg). */
     public static final Set<String> HANDY = set("klima_an", "klima_aus", "sitzheizung", "entfrosten", "zusperren", "fenster",
-            "licht", "auto_finden", "warnblinker", "wallbox", "aufsperren", "kofferraum", "waechter");
+            "licht", "auto_finden", "warnblinker", "wallbox", "aufsperren", "kofferraum", "waechter", "route");
+    /** Nur, wenn die App sie in {@code kann} nennt: ältere Fassungen lehnen unbekannte Vorschläge ab. */
+    public static final Set<String> NUR_MIT_KANN = set("route");
     /** Browser mit Vollzugriff ({@code /api/vehicle/*}, Wächter, Regeln). */
     public static final Set<String> BROWSER = set("klima_an", "klima_aus", "entfrosten", "sitzheizung", "sitzlueftung", "rollo",
             "zusperren", "fenster", "kofferraum", "licht", "auto_finden", "warnblinker", "waechter", AUTOMATION);
@@ -80,7 +82,7 @@ public final class BesitzerKi {
         JSONArray a = AssistentAmAuto.liste(AssistentAmAuto.KEINE);
         for (String x : aktionen) a.put(x);
         JSONObject zahl = new JSONObject().put("type", "integer");
-        return AssistentAmAuto.objekt(new JSONObject()
+        JSONObject felder = new JSONObject()
                 .put("antwort", AssistentAmAuto.text())
                 .put("aktion", AssistentAmAuto.wahl(a))
                 .put("ziel", AssistentAmAuto.wahl(AssistentAmAuto.liste("keine", "auf", "zu", "spalt", "an", "aus", "vorn_an",
@@ -88,7 +90,9 @@ public final class BesitzerKi {
                 .put("fenster", AssistentAmAuto.wahl(AssistentAmAuto.liste("keine", "vl", "vr", "hl", "hr", "alle")))
                 .put("sitz", AssistentAmAuto.wahl(AssistentAmAuto.liste("keine", "fahrer", "beifahrer")))
                 .put("stufe", zahl)
-                .put("regel", new JSONObject().put("type", "integer")));
+                .put("regel", new JSONObject().put("type", "integer"));
+        if (aktionen.contains("route")) AgentWerkzeuge.ortsfelder(felder);
+        return AssistentAmAuto.objekt(felder);
     }
 
     public static String anweisung(List<String> aktionen, boolean browser) {
@@ -102,6 +106,7 @@ public final class BesitzerKi {
                 + "alle und ziel auf, zu, bei alle auch spalt. kofferraum: ziel auf" + (browser ? " oder zu. rollo: ziel auf oder zu. "
                 + "automation: regel = die Nummer aus \"regeln\" im Kontext; frag nach, wenn keine eindeutig passt. " : ". wallbox: ziel "
                 + "start oder stop. ") + "waechter: ziel an oder aus. Passt ein Feld nicht, nimm \"keine\" oder 0. "
+                + (aktionen.contains("route") ? AgentWerkzeuge.ROUTE_REGEL : "")
                 + "Steht etwas nicht in der Liste, sag, dass es hier nicht per Assistent geht. Ladegrenze, Shell-Befehle, Apps, "
                 + "Fahrsysteme, Fahrmodus, Löschen, Sicherungen und Zugänge gehen nie per Assistent.";
     }
@@ -115,6 +120,13 @@ public final class BesitzerKi {
     }
 
     private static final String AKTION_PFAD = "/api/handy/v1/aktion";
+
+    /** Route mit schon aufgelösten Orten ({@code AssistentRoute}); ins Navi geht sie erst am Autobildschirm. */
+    public static Befehl route(JSONObject werte, String frage) throws Exception {
+        JSONObject k = new JSONObject().put("aktion", "route").put("ziel", werte.getJSONObject("ziel"));
+        if (werte.has("zwischenziele")) k.put("zwischenziele", werte.getJSONArray("zwischenziele"));
+        return tipp(AKTION_PFAD, k, frage);
+    }
 
     private static Befehl handy(String aktion, JSONObject ki, String s) throws Exception {
         String z = ki.optString("ziel", "");
@@ -370,6 +382,10 @@ public final class BesitzerKi {
             StringBuilder b = new StringBuilder("[");
             for (int i = 0; i < ((JSONArray) o).length(); i++) b.append(kanon(((JSONArray) o).opt(i))).append(',');
             return b.append(']').toString();
+        }
+        // 16.0 kommt nach dem Weg über JSON als 16 zurück
+        if (o instanceof Double && (Double) o == Math.rint((Double) o) && Math.abs((Double) o) < 1e15) {
+            return String.valueOf(((Double) o).longValue());
         }
         return o instanceof String ? JSONObject.quote((String) o) : String.valueOf(o);
     }

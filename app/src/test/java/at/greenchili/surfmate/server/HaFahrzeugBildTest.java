@@ -50,6 +50,22 @@ public class HaFahrzeugBildTest {
         }
     }
 
+    /** 0.1.43.61 (27.12.): Autobild mittig über die ganze Karte, Akku heizen direkt auf der Startseite. */
+    @Test
+    public void startseite_bildMittig_undAkkuHeizenMitRueckfrage() throws Exception {
+        String h = lies("app/src/main/assets/web/local/index.html").replace("\r\n", "\n");
+        assertTrue(h.contains("data-home-widget=\"hero\">\n                <img class=\"h-bild\" id=\"hBydBild\""));
+        assertTrue(h.contains(".h-bild { display: block; grid-column: 1 / -1; justify-self: center;"));
+        assertTrue(h.contains("onclick=\"Home.batteryHeat(this,'/api/vehicle/battery-heat')\""));
+        assertTrue(h.contains("this.command(btn, url, { enabled: an }, an ? 'home.confirm_battery_heat' : 'home.confirm_battery_heat_off')"));
+        for (String l : new String[] {"de", "en", "fr", "it", "nl", "es", "pt", "tr", "pl", "hu"}) {
+            JSONObject home = new JSONObject(lies("app/src/main/assets/web/i18n/" + l + ".json")).getJSONObject("home");
+            for (String k : new String[] {"battery_heat", "battery_heat_off", "confirm_battery_heat", "confirm_battery_heat_off"}) {
+                assertFalse(l + " " + k, home.getString(k).trim().isEmpty());
+            }
+        }
+    }
+
     private static String lies(String rel) throws Exception {
         java.nio.file.Path p = at.greenchili.surfmate.testutil.RepoWurzel.hoch(java.nio.file.Paths.get("").toAbsolutePath()).resolve(rel);
         return new String(java.nio.file.Files.readAllBytes(p), java.nio.charset.StandardCharsets.UTF_8);

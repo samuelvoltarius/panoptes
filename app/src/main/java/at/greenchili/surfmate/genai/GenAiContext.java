@@ -572,9 +572,19 @@ public final class GenAiContext {
             if (out.length() == 0) {
                 return unavailable("No vehicle values are available yet.");
             }
-            return out;
+            return AssistentZustand.mitReichweite(out, berechneteReichweite());
         } catch (Throwable t) {
             return unavailable("Vehicle values are unavailable.");
+        }
+    }
+
+    private static JSONObject berechneteReichweite() {
+        try {
+            TripAnalyticsManager m = CameraDaemon.getTripAnalyticsManager();
+            return m == null ? null : new TripApiHandler(m).handleRequest(
+                    "/api/trips/range", "GET", new HashMap<>(), null).optJSONObject("range");
+        } catch (Throwable t) {
+            return null;
         }
     }
 

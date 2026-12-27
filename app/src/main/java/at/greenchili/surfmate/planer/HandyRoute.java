@@ -24,7 +24,7 @@ import java.util.concurrent.Executor;
  */
 public final class HandyRoute {
 
-    static final int MAX_ZWISCHEN = 5;
+    public static final int MAX_ZWISCHEN = 5;
 
     /** Netz, Auto und Ablage (im Test nachgebaut). */
     public interface Umgebung {
@@ -91,13 +91,19 @@ public final class HandyRoute {
             JSONArray l = at.greenchili.surfmate.orte.OrteDaemon.dienst().abgleichen(System.currentTimeMillis());
             for (int i = 0; l != null && i < l.length(); i++) {
                 JSONObject o = l.optJSONObject(i);
-                if (o != null && id.equals(o.optString("id")) && istFavorit(o)) {
+                if (o != null && id.equals(o.optString("id")) && (istFavorit(o) || istZuhause(o))) {
                     return new JSONObject().put("lat", o.optDouble("lat")).put("lon", o.optDouble("lon"))
                             .put("name", o.optString("name", ""));
                 }
             }
         } catch (Throwable ignored) { at.greenchili.surfmate.logging.DaemonLogger.getInstance("HandyRoute").warn("HandyRoute.favoritAusOrten: Ausnahme ignoriert (" + ignored.getClass().getSimpleName() + ")"); }
         return null;
+    }
+
+    /** 0.1.43.61: „nach Hause“ über den Assistenten geht auch, wenn Zuhause kein Favorit ist (nur ID und Name am Handy). */
+    static boolean istZuhause(JSONObject ort) {
+        JSONObject e = ort.optJSONObject("eigenschaften");
+        return e != null && e.optBoolean("zuhause", false);
     }
 
     /** Ort mit {@code eigenschaften.favorit}. */

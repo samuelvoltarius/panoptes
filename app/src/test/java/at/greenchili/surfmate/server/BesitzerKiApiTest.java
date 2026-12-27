@@ -193,7 +193,9 @@ public class BesitzerKiApiTest {
     public void koerperPassenZurListeDerHandyApp() throws Exception {
         Set<String> namen = new HashSet<>();
         for (String[] z : APP_LISTE) namen.add(z[0]);
-        assertEquals("genau die 13 Aktionen der App", namen, BesitzerKi.HANDY);
+        namen.add("route");   // 0.1.43.61: eigener Fall, siehe AssistentRouteTest
+        assertEquals("genau die Aktionen der App", namen, BesitzerKi.HANDY);
+        namen.remove("route");
         assertEquals(13, namen.size());
         String[] ziele = {"keine", "auf", "zu", "spalt", "an", "aus", "vorn_an", "vorn_aus", "hinten_an", "hinten_aus", "start", "stop", "", "x"};
         java.util.Map<String, Set<String>> gesehen = new java.util.TreeMap<>();
@@ -373,5 +375,36 @@ public class BesitzerKiApiTest {
         int p = s.indexOf("BesitzerKiApi.pruefe(");
         assertTrue(p > s.indexOf("WebSitzungRechte.pruefe(") && p > s.indexOf("FernVollGuard.blocks("));
         assertTrue(p < s.indexOf("SchreibProtokoll.melde(method, path"));
+    }
+
+    /** Route nur für Apps, die sie kennen; die Marke hält den Weg über JSON aus (16.0 → 16), andere Orte gelten nicht. */
+    @Test
+    public void routeNurMitKannUndGebunden() throws Exception {
+        AssistentRoute.Karte alt = AssistentRoute.karte;
+        AssistentRoute.karte = AssistentRouteTest.karte(new java.util.ArrayList<>());
+        try {
+            String antwort = ki("route", "ort", "Neudorf", "zwischenstopps", "HOME");
+            assertFalse("alte App", frage(HAUPT, antwort).has("vorschlag"));
+            assertFalse(hinaus.contains("zwischenstopps"));
+            ki = antwort;
+            uhr += 2000;
+            JSONObject o = (JSONObject) BesitzerKiApi.fragen(HAUPT, new JSONObject().put("text", "nach Neudorf").put("sprache", "de")
+                    .put("kann", new JSONArray().put("route")), uhr)[1];
+            JSONObject v = o.getJSONObject("vorschlag"), k = koerper(v);
+            assertEquals("tipp", v.getString("schutz"));
+            assertEquals(16.0, k.getJSONObject("ziel").getDouble("lon"), 0);
+            assertFalse("Zuhause ohne Koordinaten", k.getJSONArray("zwischenziele").getJSONObject(0).has("lat"));
+            uhr += 1000;
+            assertNull(grund(HAUPT, v, new JSONObject(k.toString())));
+            uhr += 2000;
+            v = ((JSONObject) BesitzerKiApi.fragen(HAUPT, new JSONObject().put("text", "x").put("kann", new JSONArray().put("route")), uhr)[1])
+                    .getJSONObject("vorschlag");
+            k = koerper(v);
+            k.getJSONObject("ziel").put("lat", 47.0);
+            uhr += 1000;
+            assertEquals("marke", grund(HAUPT, v, k));
+        } finally {
+            AssistentRoute.karte = alt;
+        }
     }
 }

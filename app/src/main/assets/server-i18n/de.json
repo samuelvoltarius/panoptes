@@ -3493,6 +3493,8 @@
       "zuhause": "Zuhause"
     },
     "frage": {
+      "route": "Route nach {0} ins Auto schicken?",
+      "route_ueber": "Route nach {0} über {1} ins Auto schicken?",
       "klima_an": "Klima einschalten?",
       "klima_an_stufe": "Klima auf Stufe {0} einschalten?",
       "klima_aus": "Klima ausschalten?",
@@ -3526,6 +3528,12 @@
       "automation": "Regel „{0}“ jetzt starten?"
     },
     "antwort": {
+      "route_daten": "{0} km, Ladestopps: {1}, Ankunft mit etwa {2} %.",
+      "route_daten_ohne_akku": "{0} km, Ladestopps: {1}.",
+      "route_am_auto": "Am Auto erscheint dann „Route übernehmen?“.",
+      "route_ohne_rechnung": "Die Strecke konnte ich gerade nicht vorab berechnen. Am Auto erscheint dann „Route übernehmen?“.",
+      "zu_viele_stopps": "Höchstens {0} Zwischenstopps gehen auf einmal.",
+      "navi_ueber": "Ziel: {0} über {1}. Tippe auf der Karte auf „Start“.",
       "unklar": "Das habe ich nicht genau verstanden. Bitte sag es anders.",
       "erledigt": "Erledigt.",
       "ort_fehlt": "Welchen Ort meinst du?",

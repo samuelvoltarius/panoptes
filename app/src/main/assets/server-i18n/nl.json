@@ -3499,6 +3499,8 @@
       "zuhause": "Thuis"
     },
     "frage": {
+      "route": "Route naar {0} naar de auto sturen?",
+      "route_ueber": "Route naar {0} via {1} naar de auto sturen?",
       "klima_an": "Klimaatregeling aanzetten?",
       "klima_an_stufe": "Klimaatregeling aanzetten op stand {0}?",
       "klima_aus": "Klimaatregeling uitzetten?",
@@ -3532,6 +3534,12 @@
       "automation": "Regel ‘{0}’ nu starten?"
     },
     "antwort": {
+      "route_daten": "{0} km, laadstops: {1}, aankomst met ongeveer {2}%.",
+      "route_daten_ohne_akku": "{0} km, laadstops: {1}.",
+      "route_am_auto": "De auto vraagt daarna of je de route wilt gebruiken.",
+      "route_ohne_rechnung": "Ik kon de route nu niet vooraf berekenen. De auto vraagt daarna of je de route wilt gebruiken.",
+      "zu_viele_stopps": "Maximaal {0} tussenstops tegelijk.",
+      "navi_ueber": "Bestemming: {0} via {1}. Tik op de kaart op ‘Start’.",
       "unklar": "Dat heb ik niet goed begrepen. Zeg het anders.",
       "erledigt": "Klaar.",
       "ort_fehlt": "Welke plaats bedoel je?",

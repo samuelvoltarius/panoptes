@@ -2875,6 +2875,45 @@
         "De AI-assistent antwoordt nu ook bij de tweede en derde vraag betrouwbaarder.",
         "De gegevens over licenties en beeldbronnen zijn bijgewerkt."
       ]
+    },
+    {
+      "version": "0.1.43.61",
+      "versionCode": 145,
+      "de": [
+        "Sag oder schreib dem Assistenten „Navigiere mich nach Wien über Linz“. Am Handy zeigt er Kilometer, Ladestopps und Akku bei der Ankunft und schickt die Route nach deinem „Ja“ ins Auto.",
+        "Der Assistent rechnet jetzt mit der Reichweite aus deinen eigenen Fahrten statt mit der Anzeige im Auto.",
+        "Behoben: Fragst du „Komme ich bis Wien?“, nennt der Assistent jetzt auch nötige Ladestopps. Bisher ließ er sie weg.",
+        "„Akku heizen“ ist jetzt ein Knopf auf der Startseite. Ob dein Auto den Befehl annimmt, ist noch nicht am echten Auto bestätigt.",
+        "Das Bild deines Autos sitzt auf der Startseite wieder in der Mitte."
+      ],
+      "en": [
+        "Say or type to the assistant: “Navigate to Vienna via Linz”. On the phone it shows kilometres, charging stops and the battery on arrival, and sends the route to the car after your “Yes”.",
+        "The assistant now uses the range from your own trips instead of the range shown by the car.",
+        "Fixed: when you ask “Can I make it to Vienna?”, the assistant now also names the charging stops you need. Until now it left them out.",
+        "“Heat battery” is now a button on the home page. It is not yet confirmed on a real car that the car accepts the command.",
+        "The picture of your car is centred on the home page again."
+      ],
+      "fr": [
+        "Dites ou écrivez à l’assistant : « Navigue vers Vienne via Linz ». Sur le téléphone, il indique les kilomètres, les arrêts de recharge et la batterie à l’arrivée, puis envoie l’itinéraire à la voiture après votre « Oui ».",
+        "L’assistant utilise désormais l’autonomie tirée de vos propres trajets au lieu de celle affichée par la voiture.",
+        "Corrigé : si vous demandez « Est-ce que j’arrive jusqu’à Vienne ? », l’assistant indique maintenant aussi les arrêts de recharge nécessaires. Jusqu’ici, il les omettait.",
+        "« Chauffer la batterie » est maintenant un bouton sur la page d’accueil. Il n’est pas encore confirmé sur une vraie voiture qu’elle accepte la commande.",
+        "L’image de votre voiture est de nouveau centrée sur la page d’accueil."
+      ],
+      "it": [
+        "Di’ o scrivi all’assistente: «Naviga verso Vienna passando per Linz». Sul telefono mostra i chilometri, le soste di ricarica e la batteria all’arrivo e, dopo il tuo «Sì», invia il percorso all’auto.",
+        "L’assistente ora usa l’autonomia ricavata dai tuoi viaggi invece di quella mostrata dall’auto.",
+        "Corretto: se chiedi «Arrivo fino a Vienna?», l’assistente ora indica anche le soste di ricarica necessarie. Finora le ometteva.",
+        "«Riscalda batteria» è ora un pulsante nella pagina iniziale. Non è ancora confermato su un’auto vera che il comando venga accettato.",
+        "L’immagine della tua auto è di nuovo al centro della pagina iniziale."
+      ],
+      "nl": [
+        "Zeg of typ tegen de assistent: ‘Navigeer naar Wenen via Linz’. Op de telefoon toont hij de kilometers, laadstops en de accu bij aankomst, en na je ‘Ja’ stuurt hij de route naar de auto.",
+        "De assistent rekent nu met het bereik uit je eigen ritten in plaats van met de weergave in de auto.",
+        "Opgelost: vraag je ‘Haal ik Wenen?’, dan noemt de assistent nu ook de nodige laadstops. Tot nu toe liet hij ze weg.",
+        "‘Accu verwarmen’ is nu een knop op de startpagina. Of de auto de opdracht aanneemt, is nog niet op een echte auto bevestigd.",
+        "De afbeelding van je auto staat op de startpagina weer in het midden."
+      ]
     }
   ]
 }

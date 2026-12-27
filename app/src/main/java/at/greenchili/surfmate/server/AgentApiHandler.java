@@ -78,6 +78,7 @@ public final class AgentApiHandler {
 
     /** POST Frage; Antwort {@code {status, json}}. */
     static Object[] fragen(String kid, JSONObject in, long jetzt) throws Exception {
+        long ab = System.nanoTime();
         Kern k = kern;
         if (kid == null || !k.istHandy(kid)) return new Object[]{403, fehler("nur_handy")};
         if (at.greenchili.surfmate.genai.BesitzerKi.VERTRAG.equals(in.optString("vertrag"))) {
@@ -115,7 +116,16 @@ public final class AgentApiHandler {
         String aktion = ki.optString("aktion", "keine");
         JSONObject o = new JSONObject().put("vertrag", AgentWerkzeuge.VERTRAG).put("verlauf_id", id).put("antwort", antwort);
         // Zweite Sperre: nur Aktionen dieser Kopplung, nie NIE – egal, was die KI schreibt.
-        if (aktionen.contains(aktion) && !AgentWerkzeuge.NIE.contains(aktion)) {
+        boolean route = AssistentRoute.ROUTE.equals(aktion) || AssistentRoute.REICHT_ES.equals(aktion);
+        if (aktionen.contains(aktion) && route) {
+            JSONObject r = AssistentRoute.antwort(aktion, ki, sprache);
+            antwort = r.getString("text");
+            o.put("antwort", antwort);
+            if (r.has("frage")) {
+                o.put("vorschlag", new JSONObject().put("aktion", aktion).put("werte", r.getJSONObject("werte"))
+                        .put("marke", MARKEN.frage(aktion, ziel(kid), jetzt + seit(ab))).put("gueltig_s", 120).put("frage", r.getString("frage")));
+            }
+        } else if (aktionen.contains(aktion) && !AgentWerkzeuge.NIE.contains(aktion)) {
             String marke = MARKEN.frage(aktion, ziel(kid), jetzt);
             o.put("vorschlag", new JSONObject().put("aktion", aktion).put("werte", AgentWerkzeuge.werte(aktion, ki))
                     .put("marke", marke).put("gueltig_s", 120).put("frage", AgentWerkzeuge.frage(aktion, sprache)));
@@ -137,6 +147,9 @@ public final class AgentApiHandler {
         return marke != null && !marke.isEmpty() && aktion != null && kid != null
                 && MARKEN.bestaetigt(marke, aktion, ziel(kid), jetzt);
     }
+
+    /** Millisekunden seit {@code ab}: Die Frist fürs „Ja“ beginnt erst nach dem Rechnen der Route. */
+    static long seit(long ab) { return (System.nanoTime() - ab) / 1_000_000L; }
 
     private static String ziel(String kid) { return "agent:" + kid; }
 

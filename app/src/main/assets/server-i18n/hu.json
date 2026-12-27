@@ -3499,6 +3499,8 @@
       "zuhause": "Otthon"
     },
     "frage": {
+      "route": "Elküldjem az útvonalat az autónak? Cél: {0}.",
+      "route_ueber": "Elküldjem az útvonalat az autónak? Cél: {0}, útközben: {1}.",
       "klima_an": "Bekapcsoljam a klímát?",
       "klima_an_stufe": "Bekapcsoljam a klímát {0}. fokozaton?",
       "klima_aus": "Kikapcsoljam a klímát?",
@@ -3532,6 +3534,12 @@
       "automation": "Elindítsam most a(z) „{0}” szabályt?"
     },
     "antwort": {
+      "route_daten": "{0} km, töltőmegállók: {1}, érkezés kb. {2}%-kal.",
+      "route_daten_ohne_akku": "{0} km, töltőmegállók: {1}.",
+      "route_am_auto": "Az autó ezután megkérdezi, hogy használja-e az útvonalat.",
+      "route_ohne_rechnung": "Az útvonalat most nem tudtam előre kiszámolni. Az autó ezután megkérdezi, hogy használja-e.",
+      "zu_viele_stopps": "Egyszerre legfeljebb {0} megálló lehet.",
+      "navi_ueber": "Cél: {0}, útközben: {1}. Koppints a térképen a „Start” gombra.",
       "unklar": "Ezt nem értettem pontosan. Mondd másképp.",
       "erledigt": "Kész.",
       "ort_fehlt": "Melyik helyre gondolsz?",

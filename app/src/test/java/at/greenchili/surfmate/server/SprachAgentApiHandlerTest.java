@@ -1,6 +1,7 @@
 package at.greenchili.surfmate.server;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -85,7 +86,7 @@ public class SprachAgentApiHandlerTest {
                     if ("orte".equals(op)) return new JSONObject().put("orte", new JSONArray().put(new JSONObject()
                             .put("kurz", "Musterstadt").put("lat", 48.5).put("lon", 9.5)));
                     if ("plan".equals(op)) return new JSONObject().put("fahrbar", true).put("km", 81.4)
-                            .put("akku", new JSONObject().put("soc_ankunft", 37.6)).put("stopps", new JSONArray());
+                            .put("akku", new JSONObject().put("soc_ankunft", 37.6)).put("etappen", new JSONArray());
                     return new JSONObject().put("stationen", new JSONArray().put(new JSONObject().put("name", "Säule A")
                             .put("entfernung_km", 1.2).put("kw", 50)));
                 } catch (Exception e) { return null; }
@@ -387,5 +388,29 @@ public class SprachAgentApiHandlerTest {
     public void koerperAusNaviAntwort() throws Exception {
         assertEquals(1, SprachAgentKern.koerper("HTTP/1.1 200 OK\r\nA: b\r\n\r\n{\"x\":1}").getInt("x"));
         assertNull(SprachAgentKern.koerper("HTTP/1.1 503 X\r\n\r\n{\"x\":1}"));
+    }
+
+    /** 0.1.43.61: „nach Musterstadt über Zuhause“ zeigt beide Punkte auf der Karte, Ziel zuletzt. */
+    @Test
+    public void naviMitZwischenstopp() throws Exception {
+        JSONObject n = j(frage(ki("navi", "ort", "Musterstadt", "zwischenstopps", "HOME"))).getJSONObject("navi");
+        assertEquals("Musterstadt", n.getString("name"));
+        assertEquals(1, n.getJSONArray("stopps").length());
+        assertEquals(48.2, n.getJSONArray("stopps").getJSONObject(0).getDouble("lat"), 0);
+    }
+
+    /** Form der echten Planer-Antwort (ausgabe „kompakt“): Ladestopps stehen in „etappen“, ein Feld „stopps“ gibt es nicht. */
+    @Test
+    public void ladestoppsAusEtappen() throws Exception {
+        JSONObject laden = new JSONObject().put("art", "laden");
+        JSONObject plan = new JSONObject().put("fahrbar", true).put("km", 405.5).put("akku", new JSONObject().put("soc_ankunft", 17.9))
+                .put("etappen", new JSONArray().put(laden).put(laden)
+                        .put(new JSONObject().put("art", "zwischenziel").put("laden", JSONObject.NULL))
+                        .put(new JSONObject().put("art", "zwischenziel").put("laden", new JSONObject().put("lade_min", 20))).put(laden));
+        assertEquals(4, SprachAgentApiHandler.ladestopps(plan));
+        assertEquals(0, SprachAgentApiHandler.ladestopps(new JSONObject()));
+        String mit = SprachAgentApiHandler.reichtEs(plan, "Musterstadt", "de");
+        plan.put("etappen", new JSONArray());
+        assertNotEquals(mit, SprachAgentApiHandler.reichtEs(plan, "Musterstadt", "de"));
     }
 }

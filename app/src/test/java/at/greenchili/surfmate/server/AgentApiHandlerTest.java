@@ -101,7 +101,7 @@ public class AgentApiHandlerTest {
 
     @Test
     public void kiKannNieUndFremdesNichtVorschlagen() throws Exception {
-        for (String a : new String[] {"ladegrenze", "aufsperren", "fenster", "klima_aus_und_mehr", "warnblinker"}) {
+        for (String a : new String[] {"route", "reicht_es", "ladegrenze", "aufsperren", "fenster", "klima_aus_und_mehr", "warnblinker"}) {
             AgentApiHandler.vergessen();
             kiAntwort = new JSONObject().put("antwort", "x").put("aktion", a).put("stufe", 9).toString();
             JSONObject o = j(AgentApiHandler.fragen("h1", new JSONObject().put("text", "mach " + a), 0));
@@ -163,7 +163,7 @@ public class AgentApiHandlerTest {
             if (!AgentWerkzeuge.KOMFORT.equals(w.art)) continue;
             assertTrue(w.name + ": Wirkung immer mit Rückfrage", w.rueckfrage);
             assertEquals(w.name + ": Recht wie Handy/Web-Sitzung", WebSitzungRechte.fuerHandyAktion(w.name), w.recht);
-            assertNotNull(w.name, AgentWerkzeuge.frage(w.name, "de"));
+            if (!"route".equals(w.name)) assertNotNull(w.name, AgentWerkzeuge.frage(w.name, "de"));   // Route: Frage mit Ortsnamen
         }
         for (String nie : SprachBefehle.NIE_PER_SPRACHE) assertTrue(nie, AgentWerkzeuge.NIE.contains(nie));
     }

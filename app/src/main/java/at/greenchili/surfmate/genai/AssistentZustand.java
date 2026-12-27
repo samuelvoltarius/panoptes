@@ -51,6 +51,25 @@ public final class AssistentZustand {
      * @param waechter     Wächter laut HA-Vertrag (scharf|startet|pausiert|aus|fehler) oder null
      * @param stufenModell true = Klima-Sollwert als Stufe zeigen (Surf), false = °C (andere Modelle)
      */
+    /**
+     * 0.1.43.61 (27.12.2026): Die Anzeige im Auto ist oft viel zu hoch. Liegt eine aus den eigenen Fahrten
+     * berechnete Reichweite vor ({@code /api/trips/range}), bekommt die KI beide Werte und nimmt die berechnete.
+     */
+    static JSONObject mitReichweite(JSONObject o, JSONObject berechnet) {
+        double km = berechnet == null || berechnet.optBoolean("lerntNoch", false) ? Double.NaN : zahl(berechnet, "predictedRangeKm", 1, 1016);
+        if (Double.isNaN(km)) return o;
+        try {
+            double von = zahl(berechnet, "lowerBoundKm", 1, 1016), bis = zahl(berechnet, "upperBoundKm", 1, 1016);
+            Object anzeige = o.remove("range");
+            o.put("calculated range", "about " + Math.round(km) + " km"
+                    + (Double.isNaN(von) || Double.isNaN(bis) ? "" : " (" + Math.round(von) + " to " + Math.round(bis) + " km)"));
+            if (anzeige != null) o.put("range on the car display", anzeige);
+            o.put("range hint", "The calculated range comes from this driver's own trips and is the realistic one. Always answer "
+                    + "with it. Mention the car display only if asked about it.");
+        } catch (Exception ignored) { /* ohne berechneten Wert bleibt die Anzeige */ }
+        return o;
+    }
+
     public static JSONObject aus(JSONObject roh, String waechter, boolean stufenModell, long jetztMs, ZoneId zone) {
         JSONObject o = new JSONObject();
         try {

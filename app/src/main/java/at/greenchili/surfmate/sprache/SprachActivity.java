@@ -269,7 +269,8 @@ public final class SprachActivity extends Activity {
         if (n != null) {
             startActivity(new Intent(this, SprachZiel.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     .putExtra(SprachZiel.EXTRA_NAME, n.optString("name")).putExtra(SprachZiel.EXTRA_LAT, n.optDouble("lat"))
-                    .putExtra(SprachZiel.EXTRA_LON, n.optDouble("lon")));
+                    .putExtra(SprachZiel.EXTRA_LON, n.optDouble("lon"))
+                    .putExtra(SprachZiel.EXTRA_STOPPS, String.valueOf(n.optJSONArray("stopps"))));
             melden(f, a.optString("antwort"), 3000);
             return;
         }

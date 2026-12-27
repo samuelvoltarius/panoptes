@@ -3499,6 +3499,8 @@
       "zuhause": "Ev"
     },
     "frage": {
+      "route": "{0} rotası araca gönderilsin mi?",
+      "route_ueber": "{1} üzerinden {0} rotası araca gönderilsin mi?",
       "klima_an": "Klima açılsın mı?",
       "klima_an_stufe": "Klima {0}. kademede açılsın mı?",
       "klima_aus": "Klima kapatılsın mı?",
@@ -3532,6 +3534,12 @@
       "automation": "“{0}” kuralı şimdi başlatılsın mı?"
     },
     "antwort": {
+      "route_daten": "{0} km, şarj molası: {1}, varışta yaklaşık %{2}.",
+      "route_daten_ohne_akku": "{0} km, şarj molası: {1}.",
+      "route_am_auto": "Araç daha sonra rotanın kullanılıp kullanılmayacağını sorar.",
+      "route_ohne_rechnung": "Rotayı şu anda önceden hesaplayamadım. Araç daha sonra rotanın kullanılıp kullanılmayacağını sorar.",
+      "zu_viele_stopps": "Aynı anda en fazla {0} ara durak olabilir.",
+      "navi_ueber": "Hedef: {1} üzerinden {0}. Haritada “Başlat”a dokun.",
       "unklar": "Bunu tam anlamadım. Başka şekilde söyle.",
       "erledigt": "Tamam.",
       "ort_fehlt": "Hangi yeri kastediyorsun?",

@@ -174,13 +174,25 @@ final class SprachAgentKern implements SprachAgentApiHandler.Kern {
 
     @Override
     public double[] zuhause() {
+        JSONObject o = zuhauseOrt();
+        return o == null ? null : new double[]{o.optDouble("lat"), o.optDouble("lon")};
+    }
+
+    @Override
+    public String zuhauseId() {
+        JSONObject o = zuhauseOrt();
+        String id = o == null ? "" : o.optString("id", "");
+        return id.isEmpty() ? null : id;
+    }
+
+    private static JSONObject zuhauseOrt() {
         JSONArray l = at.greenchili.surfmate.orte.OrteDaemon.listeOhneAbgleich();
         for (int i = 0; l != null && i < l.length(); i++) {
             JSONObject o = l.optJSONObject(i);
             JSONObject e = o == null ? null : o.optJSONObject("eigenschaften");
             if (e == null || !e.optBoolean("zuhause")) continue;
             double lat = o.optDouble("lat", Double.NaN), lon = o.optDouble("lon", Double.NaN);
-            if (!Double.isNaN(lat) && !Double.isNaN(lon)) return new double[]{lat, lon};
+            if (!Double.isNaN(lat) && !Double.isNaN(lon)) return o;
         }
         return null;
     }

@@ -61,7 +61,7 @@ final class SprachAgentApiHandler {
     }
 
     /** KI, Auto und Karte (im Test nachgebaut). */
-    interface Kern {
+    interface Kern extends AssistentRoute.Karte {
         boolean agentAn();
         /** {@code anbieter|host} der eingestellten Text-KI oder null. */
         String kiZiel();
@@ -77,12 +77,6 @@ final class SprachAgentApiHandler {
         Object[] fenster(String fenster, String ziel, long jetzt) throws Exception;
         Object[] kofferraum(boolean auf, long jetzt) throws Exception;
         boolean medientaste(String taste);
-        /** Karte und Planer ({@code orte}, {@code umkreis}, {@code plan}); null = nicht erreichbar. */
-        JSONObject navi(String op, JSONObject anfrage, long hoechstensMs);
-        double[] position();
-        Integer soc();
-        /** Ort mit Eigenschaft „Zuhause“ ({lat, lon}) oder null; verlässt den Kern nur Richtung Karte in der App. */
-        double[] zuhause();
     }
 
     static volatile Kern kern = new SprachAgentKern();
@@ -216,7 +210,7 @@ final class SprachAgentApiHandler {
         // Egal, was die KI schreibt: nur Aktionen der Liste, nur feste Ziele.
         if (aktionen.contains(aktion)) {
             if (AssistentAmAuto.AUSKUNFT.contains(aktion)) {
-                antwort = auskunft(k, aktion, ki.optString("ort", ""), sprache, o);
+                antwort = auskunft(k, aktion, ki.optString("ort", ""), ki.optString("zwischenstopps", ""), sprache, o);
                 merken = "(" + aktion + ")";
             } else {
                 String ziel = AssistentAmAuto.ziel(aktion, ki);
@@ -315,58 +309,54 @@ final class SprachAgentApiHandler {
 
     // ---- Karte: Navi-Vorschau, „komme ich bis …“, Ladesäulen (rechnet Panoptes, nichts davon an die KI)
 
-    static final String HOME = "HOME";
-
-    private static String auskunft(Kern k, String aktion, String ort, String sprache, JSONObject o) throws Exception {
-        String suche = ort.replaceAll("[\\p{Cntrl}\\s]+", " ").trim();
-        if (suche.length() > 120) suche = suche.substring(0, 120);
+    private static String auskunft(Kern k, String aktion, String ort, String stopps, String sprache, JSONObject o) throws Exception {
         boolean saeulen = AssistentAmAuto.LADESAEULEN.equals(aktion);
-        String name;
-        double[] ziel;
-        if (suche.isEmpty()) {
-            if (!saeulen) return AssistentTexte.t(sprache, "antwort.ort_fehlt");
-            ziel = k.position();
-            name = "";
-            if (ziel == null) return AssistentTexte.t(sprache, "antwort.keine_position");
-        } else if (HOME.equals(suche)) {
-            ziel = k.zuhause();
-            name = AssistentTexte.t(sprache, "teil.zuhause");
-            if (ziel == null) return AssistentTexte.t(sprache, "antwort.kein_zuhause");
-        } else {
-            JSONObject r = k.navi("orte", new JSONObject().put("q", suche).put("limit", 1), 15_000L);
-            JSONArray l = r == null ? null : r.optJSONArray("orte");
-            if (l == null) return AssistentTexte.t(sprache, "grund.netz");
-            JSONObject t = l.optJSONObject(0);
-            if (t == null || Double.isNaN(t.optDouble("lat")) || Double.isNaN(t.optDouble("lon"))) {
-                return AssistentTexte.t(sprache, "antwort.ort_unbekannt", suche);
-            }
-            ziel = new double[]{t.getDouble("lat"), t.getDouble("lon")};
-            name = t.optString("kurz", t.optString("name", suche));
+        if (saeulen && ort.trim().isEmpty()) {
+            double[] hier = k.position();
+            return hier == null ? AssistentTexte.t(sprache, "antwort.keine_position") : saeulen(k, hier, sprache);
         }
-        if (saeulen) return saeulen(k, ziel, sprache);
+        AssistentRoute.Punkte p = AssistentRoute.aufloesen(k, ort, saeulen ? "" : stopps, sprache);
+        if (p.fehler != null) return p.fehler;
+        JSONObject z = p.ziel();
+        if (saeulen) return saeulen(k, new double[]{z.getDouble("lat"), z.getDouble("lon")}, sprache);
         if (AssistentAmAuto.NAVI.equals(aktion)) {
             // Nur Vorschau: die App zeigt das Ziel, los geht es erst mit „Start“ auf der Karte.
-            o.put("navi", new JSONObject().put("name", name).put("lat", ziel[0]).put("lon", ziel[1]));
-            return AssistentTexte.t(sprache, "antwort.navi", name);
+            o.put("navi", new JSONObject(z.toString()).put("stopps", p.stopps()));
+            return p.alle.size() > 1 ? AssistentTexte.t(sprache, "antwort.navi_ueber", p.zielName(), p.stoppNamen())
+                    : AssistentTexte.t(sprache, "antwort.navi", p.zielName());
         }
         double[] pos = k.position();
         Integer soc = k.soc();
         if (pos == null) return AssistentTexte.t(sprache, "antwort.keine_position");
         if (soc == null) return AssistentTexte.t(sprache, "grund.daten_alt");
-        JSONObject plan = k.navi("plan", new JSONObject().put("start", new JSONArray().put(pos[0]).put(pos[1]))
-                .put("ziel", new JSONArray().put(ziel[0]).put(ziel[1])).put("soc_start", soc.intValue())
-                .put("ausgabe", "kompakt").put("geometrie", "kurz"), 40_000L);
-        return reichtEs(plan, name, sprache);
+        return reichtEs(AssistentRoute.plan(k, p, pos, soc), p.zielName(), sprache);
+    }
+
+    /** Akku bei der Ankunft in Prozent oder NaN. */
+    static double ankunft(JSONObject plan) {
+        JSONObject akku = plan.optJSONObject("akku");
+        return akku != null ? akku.optDouble("soc_ankunft", Double.NaN) : plan.optDouble("soc_ankunft", Double.NaN);
+    }
+
+    /** Ladestopps der kompakten Planer-Antwort: Etappen der Art „laden“, dazu Zwischenziele, an denen geladen wird. */
+    static int ladestopps(JSONObject plan) {
+        JSONArray e = plan.optJSONArray("etappen");
+        if (e == null) return 0;
+        int n = 0;
+        for (int i = 0; i < e.length(); i++) {
+            JSONObject x = e.optJSONObject(i);
+            if (x != null && ("laden".equals(x.optString("art")) || x.optJSONObject("laden") != null)) n++;
+        }
+        return n;
     }
 
     static String reichtEs(JSONObject plan, String name, String sprache) {
         if (plan == null || !plan.has("fahrbar")) return AssistentTexte.t(sprache, "grund.netz");
         if (!plan.optBoolean("fahrbar")) return AssistentTexte.t(sprache, "antwort.reicht_nicht", name);
         String km = String.valueOf(Math.round(plan.optDouble("km", 0)));
-        JSONArray st = plan.optJSONArray("stopps");
-        if (st != null && st.length() > 0) return AssistentTexte.t(sprache, "antwort.reicht_mit_laden", name, km, String.valueOf(st.length()));
-        JSONObject akku = plan.optJSONObject("akku");
-        double an = akku != null ? akku.optDouble("soc_ankunft", Double.NaN) : plan.optDouble("soc_ankunft", Double.NaN);
+        int laden = ladestopps(plan);
+        if (laden > 0) return AssistentTexte.t(sprache, "antwort.reicht_mit_laden", name, km, String.valueOf(laden));
+        double an = ankunft(plan);
         return Double.isNaN(an) ? AssistentTexte.t(sprache, "antwort.reicht_ohne_wert", name, km)
                 : AssistentTexte.t(sprache, "antwort.reicht", name, km, String.valueOf(Math.round(an)));
     }

@@ -1,6 +1,6 @@
 # Codekarte Panoptes
 
-**Stand: Version 0.1.43.60, Commit 4e8036a6**
+**Stand: Version 0.1.43.61, Commit 302dab1a**
 
 Wegweiser durch den Code. Zuerst hier suchen, dann gezielt die genannte Datei öffnen.
 Die Karte nennt Dateien und Klassen, keine Zeilennummern. Kurze Pfade gelten ab
@@ -78,7 +78,7 @@ Jedes Paket steht hier, auch Unterpakete. Pfade ab dem Wurzelpaket. Lose Dateien
 | `einrichtung/` | Selbsttest, Einrichtungs-Helfer; 0.1.43.20 BYD-Hilfe-Knöpfe `BydSeiten` (BYDs Seiten Autostart, Berechtigungen, Softwarestand nur öffnen; Knopf nur, wenn die Action zu einer BYD-Activity auflöst); 0.1.43.21 Satz „Schalter AUS lassen“ nur auf DiLink 3 / Dolphin Surf (`BydSeiten.autostartBelegt`, Brücke `bydAutostartBelegt`), sonst neutral, im Assistenten auf „Panoptes erlauben“ (`WeitereSchritte.kt`), im Web in der Karte Fahrzeugwerkzeuge von `system.html` über die Brücke `bydSeiten`/`bydSeiteOeffnen` (`WebViewFragment`) |
 | `einstellungen/` | Einstellungs-Katalog und Schema |
 | `fahrtenbuch/` | Fahrtenbuch verschlüsselt abholen (Postfach) |
-| `genai/` | „Frag Panoptes“ (KI-Assistent); 0.1.43.60 `AgentAntwort` (Antwort der KI lesen: JSON oder bloßer Text, dann ohne Aktion); `AgentWerkzeuge` (Vertrag agent/1: Werkzeuge je Kopplungsrecht, `NIE` u. a. Ladegrenze, Wirkung nur als Vorschlag); `AssistentAmAuto` (freies Sprechen am Autobildschirm: Erlaubnisliste, Anweisung, `saeubern` = was an die KI geht), `BesitzerKi` (Vertrag agent/2: Erlaubnisliste Besitzergeräte), `AssistentTexte` |
+| `genai/` | „Frag Panoptes“ (KI-Assistent); 0.1.43.60 `AgentAntwort` (Antwort der KI lesen: JSON oder bloßer Text, dann ohne Aktion); `AgentWerkzeuge` (Vertrag agent/1: Werkzeuge je Kopplungsrecht, `NIE` u. a. Ladegrenze, Wirkung nur als Vorschlag); `AssistentAmAuto` (freies Sprechen am Autobildschirm: Erlaubnisliste, Anweisung, `saeubern` = was an die KI geht), `BesitzerKi` (Vertrag agent/2: Erlaubnisliste Besitzergeräte), `AssistentTexte`; 0.1.43.61 `server/AssistentRoute` (Ziel und Zwischenstopps aus dem Gespräch auflösen, rechnen lassen, Handy-Aktion `route` vorschlagen; Zuhause nur als `ort_id`), `AssistentZustand.mitReichweite` (berechnete vor angezeigter Reichweite) |
 | `geo/` | Geokodierung, Orts-Zwischenspeicher; `GpsZeit` (0.1.43.51: GPS-Stempel nach dem Tiefschlaf) |
 | `gesundheit/` | Gesundheitswächter; 0.1.43.27 `AppSpeicherProtokoll` (Zeile `MEM-APP` im App-Log: RSS/HWM/Swap, PSS-Aufteilung inkl. Grafik, nach 5 s/30 s/2 min/10 min, dann 30 min und bei Trim); 0.1.43.59 `AutoSoftware` (Version der Auto-Software gemerkt; Wechsel: eine Meldung, Rechte-Selbstheilung und Gesundheitswächter laufen sofort) |
 | `gewohnheiten/` | Gewohnheiten erkennen, Regel vorschlagen |

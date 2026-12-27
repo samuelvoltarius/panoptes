@@ -12,7 +12,7 @@ import at.greenchili.surfmate.navmap.nav.SearchResult;
  */
 public final class SprachZiel extends Activity {
 
-    static final String EXTRA_NAME = "name", EXTRA_LAT = "lat", EXTRA_LON = "lon";
+    static final String EXTRA_NAME = "name", EXTRA_LAT = "lat", EXTRA_LON = "lon", EXTRA_STOPPS = "stopps";
 
     static boolean gueltig(double lat, double lon) {
         return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180 && !(lat == 0 && lon == 0);
@@ -27,6 +27,14 @@ public final class SprachZiel extends Activity {
             if (gueltig(lat, lon)) {
                 String name = i.getStringExtra(EXTRA_NAME);
                 java.util.List<SearchResult> stopps = new java.util.ArrayList<>();
+                String via = i.getStringExtra(EXTRA_STOPPS);   // Zwischenstopps in Fahrtrichtung, Ziel zuletzt
+                org.json.JSONArray l = via == null || !via.startsWith("[") ? new org.json.JSONArray() : new org.json.JSONArray(via);
+                for (int n = 0; n < l.length(); n++) {
+                    org.json.JSONObject s = l.getJSONObject(n);
+                    if (gueltig(s.getDouble("lat"), s.getDouble("lon"))) {
+                        stopps.add(new SearchResult(s.optString("name"), s.getDouble("lat"), s.getDouble("lon")));
+                    }
+                }
                 stopps.add(new SearchResult(name == null ? "" : name, lat, lon));
                 SprachStart.karteZeigen(this, stopps);
             }

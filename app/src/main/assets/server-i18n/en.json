@@ -3493,6 +3493,8 @@
       "zuhause": "Home"
     },
     "frage": {
+      "route": "Send the route to {0} to the car?",
+      "route_ueber": "Send the route to {0} via {1} to the car?",
       "klima_an": "Turn on the climate control?",
       "klima_an_stufe": "Turn on the climate control at level {0}?",
       "klima_aus": "Turn off the climate control?",
@@ -3526,6 +3528,12 @@
       "automation": "Run the rule “{0}” now?"
     },
     "antwort": {
+      "route_daten": "{0} km, charging stops: {1}, arrival with about {2}%.",
+      "route_daten_ohne_akku": "{0} km, charging stops: {1}.",
+      "route_am_auto": "The car will then ask whether to use the route.",
+      "route_ohne_rechnung": "I could not calculate the route in advance just now. The car will then ask whether to use the route.",
+      "zu_viele_stopps": "At most {0} stops are possible at once.",
+      "navi_ueber": "Destination: {0} via {1}. Tap “Start” on the map.",
       "unklar": "I did not quite understand that. Please say it differently.",
       "erledigt": "Done.",
       "ort_fehlt": "Which place do you mean?",

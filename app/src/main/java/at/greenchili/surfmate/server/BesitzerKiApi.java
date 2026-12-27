@@ -157,6 +157,7 @@ final class BesitzerKiApi {
 
     /** Frage nach {@code agent/2}; Antwort {@code {status, json}}. */
     static Object[] fragen(Geraet g, JSONObject in, long jetzt) throws Exception {
+        long ab = System.nanoTime();
         AgentApiHandler.Kern k = AgentApiHandler.kern;
         if (!k.agentAn()) return ab(409, "agent_aus");
         String text = in.optString("text", "").replaceAll("\\s+", " ").trim();
@@ -168,6 +169,9 @@ final class BesitzerKiApi {
 
         String sperre = sperre(g);
         List<String> aktionen = sperre == null ? aktionen(g) : new ArrayList<>();
+        String kann = String.valueOf(in.optJSONArray("kann"));
+        for (String a : BesitzerKi.NUR_MIT_KANN) if (!kann.contains("\"" + a + "\"")) aktionen.remove(a);
+        if (aktionen.contains(AssistentRoute.ROUTE)) aktionen.add(AssistentRoute.REICHT_ES);
         List<String> regeln = aktionen.contains(BesitzerKi.AUTOMATION) ? BesitzerKi.regeln() : new ArrayList<>();
         if (regeln.isEmpty()) aktionen.remove(BesitzerKi.AUTOMATION);
         JSONObject ki;
@@ -184,11 +188,15 @@ final class BesitzerKiApi {
         String antwort = ki.optString("antwort", "").trim(), aktion = ki.optString("aktion", "");
         JSONObject o = new JSONObject().put("vertrag", BesitzerKi.VERTRAG).put("verlauf_id", id[0]).put("steuern", kurz(sperre));
         // Zweite Sperre: nur die Liste dieses Geräts, egal was die KI schreibt.
-        BesitzerKi.Befehl b = aktionen.contains(aktion) ? BesitzerKi.befehl(aktion, ki, g.browser, regeln, sprache) : null;
+        JSONObject route = aktionen.contains(aktion) && (AssistentRoute.ROUTE.equals(aktion) || AssistentRoute.REICHT_ES.equals(aktion))
+                ? AssistentRoute.antwort(aktion, ki, sprache) : null;
+        if (route != null) antwort = route.getString("text");
+        BesitzerKi.Befehl b = route != null ? route.has("frage") ? BesitzerKi.route(route.getJSONObject("werte"), route.getString("frage")) : null
+                : aktionen.contains(aktion) ? BesitzerKi.befehl(aktion, ki, g.browser, regeln, sprache) : null;
         if (b != null && BesitzerKi.NUR_IM_STAND.contains(aktion) && !kern.imStand()) {
             antwort = AssistentTexte.t(sprache, "grund.nicht_im_stand");
         } else if (b != null) {
-            String marke = MARKEN.frage("POST " + b.pfad, ziel(g, b.koerper), jetzt);
+            String marke = MARKEN.frage("POST " + b.pfad, ziel(g, b.koerper), route == null ? jetzt : jetzt + AgentApiHandler.seit(ab));
             if (b.regelId != null) REGELN.put(marke, new String[]{b.regelId, BesitzerKi.fingerabdruck(b.regelId)});
             o.put("vorschlag", new JSONObject().put("aktion", aktion).put("frage", b.frage).put("inhalt", new JSONArray(b.inhalt))
                     .put("schutz", b.schutz).put("marke", marke).put("gueltig_s", Rueckfrage.GILT_MS / 1000)

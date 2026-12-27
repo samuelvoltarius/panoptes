@@ -22,7 +22,7 @@ import java.util.Set;
  *       Web-Sitzung ({@code WebSitzungRechte.fuerHandyAktion}, im Test verglichen).</li>
  *   <li>{@link #NIE} (u. a. Ladegrenze, 06.12.2026) gibt es nie, auch nicht mit Recht.</li>
  * </ul>
- * Version 1 kennt als Wirkung nur Klima an/aus; weitere Aktionen kommen einzeln dazu (Test hält NIE und Rückfrage).
+ * Version 1 kennt als Wirkung Klima an/aus und (0.1.43.61) eine Route ins Auto schicken; weitere Aktionen kommen einzeln dazu (Test hält NIE und Rückfrage).
  */
 public final class AgentWerkzeuge {
 
@@ -59,7 +59,8 @@ public final class AgentWerkzeuge {
     public static final List<Werkzeug> ALLE = Collections.unmodifiableList(Arrays.asList(
             new Werkzeug("fahrzeug_stand", LESEN, null, false, false),
             new Werkzeug("klima_an", KOMFORT, "klima", true, false),
-            new Werkzeug("klima_aus", KOMFORT, "klima", true, false)));
+            new Werkzeug("klima_aus", KOMFORT, "klima", true, false),
+            new Werkzeug("route", KOMFORT, "route", true, false)));
 
     /** Werkzeuge, die eine Kopplung mit diesen Rechten hat (ohne Recht: Werkzeug fehlt ganz). */
     public static List<Werkzeug> fuer(Set<String> rechte) {
@@ -84,6 +85,7 @@ public final class AgentWerkzeuge {
     public static List<String> aktionen(Set<String> rechte) {
         List<String> a = new ArrayList<>();
         for (Werkzeug w : fuer(rechte)) if (KOMFORT.equals(w.art)) a.add(w.name);
+        if (a.contains("route")) a.add("reicht_es");   // nur Auskunft, kein Vorschlag
         return a;
     }
 
@@ -95,10 +97,26 @@ public final class AgentWerkzeuge {
                 .put("antwort", new JSONObject().put("type", "string"))
                 .put("aktion", new JSONObject().put("type", "string").put("enum", e))
                 .put("stufe", new JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 17));
+        JSONArray pflicht = new JSONArray().put("antwort").put("aktion").put("stufe");
+        if (aktionen.contains("route")) {
+            ortsfelder(props);
+            pflicht.put("ort").put("zwischenstopps");
+        }
         return new JSONObject().put("type", "object").put("properties", props)
-                .put("required", new JSONArray().put("antwort").put("aktion").put("stufe"))
+                .put("required", pflicht)
                 .put("additionalProperties", false);
     }
+
+    /** Felder für „route“ und „reicht_es“ (alle Assistenten): nur Namen, nie Koordinaten. */
+    static JSONObject ortsfelder(JSONObject props) throws Exception {
+        return props.put("ort", AssistentAmAuto.text()).put("zwischenstopps", AssistentAmAuto.text());
+    }
+
+    static final String ORTE_REGEL = "ort = das genannte Ziel, bei \"nach Hause\" genau HOME; zwischenstopps = genannte "
+            + "Zwischenziele in Fahrtrichtung, mit Strichpunkt getrennt, sonst leer. Ladestopps plant Panoptes selbst dazu. ";
+
+    static final String ROUTE_REGEL = "route: navigieren oder eine Route planen. reicht_es: reicht der Akku bis zu einem Ort. "
+            + "Bei beiden: " + ORTE_REGEL + "Strecke, Verbrauch und Laden rechnet Panoptes, schätze sie nie selbst. ";
 
     /** Arbeitsanweisung für die KI (deutsch; Antwortsprache setzt {@code GenAiContext.withResponseLanguage}). */
     public static String anweisung(List<String> aktionen) {
@@ -107,6 +125,7 @@ public final class AgentWerkzeuge {
                 + "Wenn der Nutzer eine Wirkung am Auto möchte, wähle genau eine Aktion aus dieser Liste, sonst \"keine\": "
                 + aktionen + ". Die Aktion wird nur vorgeschlagen; der Nutzer bestätigt sie selbst. "
                 + "Für klima_an gib eine Stufe von 1 (kalt) bis 17 (warm) an, 9 ist neutral; sonst 9. "
+                + (aktionen.contains("route") ? ROUTE_REGEL : "")
                 + "Ladegrenze, Fenster, Türen, Kofferraum, Licht, Hupe und Warnblinker gehen nie per Assistent; sag das dann so.";
     }
 

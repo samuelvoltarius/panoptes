@@ -170,4 +170,19 @@ public class AssistentZustandTest {
             assertTrue(s, stil.contains(s));
         }
     }
+
+    /** 0.1.43.61: Die KI rechnet mit der Reichweite aus den eigenen Fahrten, nicht mit der Anzeige im Auto. */
+    @Test
+    public void berechneteReichweiteVorAnzeige() throws Exception {
+        JSONObject r = new JSONObject().put("predictedRangeKm", 99.7).put("lowerBoundKm", 92.0).put("upperBoundKm", 111.2).put("lerntNoch", false);
+        JSONObject o = AssistentZustand.mitReichweite(new JSONObject().put("range", "189 km"), r);
+        assertEquals("about 100 km (92 to 111 km)", o.getString("calculated range"));
+        assertEquals("189 km", o.getString("range on the car display"));
+        org.junit.Assert.assertFalse(o.has("range"));
+        JSONObject sauber = AssistentAmAuto.saeubern(o);
+        org.junit.Assert.assertTrue(sauber.has("calculated range") && sauber.has("range hint"));
+        for (JSONObject x : new JSONObject[]{null, new JSONObject(), new JSONObject(r.toString()).put("lerntNoch", true)}) {
+            assertEquals("189 km", AssistentZustand.mitReichweite(new JSONObject().put("range", "189 km"), x).getString("range"));
+        }
+    }
 }

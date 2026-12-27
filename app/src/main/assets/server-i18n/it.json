@@ -3499,6 +3499,8 @@
       "zuhause": "Casa"
     },
     "frage": {
+      "route": "Inviare all’auto il percorso per {0}?",
+      "route_ueber": "Inviare all’auto il percorso per {0} passando per {1}?",
       "klima_an": "Accendere il climatizzatore?",
       "klima_an_stufe": "Accendere il climatizzatore al livello {0}?",
       "klima_aus": "Spegnere il climatizzatore?",
@@ -3532,6 +3534,12 @@
       "automation": "Avviare ora la regola «{0}»?"
     },
     "antwort": {
+      "route_daten": "{0} km, soste di ricarica: {1}, arrivo con circa il {2} %.",
+      "route_daten_ohne_akku": "{0} km, soste di ricarica: {1}.",
+      "route_am_auto": "L’auto chiederà poi se usare il percorso.",
+      "route_ohne_rechnung": "Non sono riuscito a calcolare prima il percorso. L’auto chiederà poi se usarlo.",
+      "zu_viele_stopps": "Al massimo {0} tappe alla volta.",
+      "navi_ueber": "Destinazione: {0} passando per {1}. Tocca «Avvia» sulla mappa.",
       "unklar": "Non ho capito bene. Dillo in un altro modo.",
       "erledigt": "Fatto.",
       "ort_fehlt": "Quale luogo intendi?",

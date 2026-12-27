@@ -142,6 +142,7 @@ public final class AssistentAmAuto {
                 .put("sitz", wahl(liste(KEINE, "fahrer", "beifahrer")))
                 .put("stufe", new JSONObject().put("type", "integer"))
                 .put("ort", text())
+                .put("zwischenstopps", text())
                 .put("nachsehen", wahl(n));
         return objekt(p);
     }
@@ -174,7 +175,7 @@ public final class AssistentAmAuto {
                 + "oder 2; ohne genannten Sitz fahrer. entfrosten_vorn, entfrosten_hinten: ziel an oder aus. rollo: ziel auf oder zu. "
                 + "musik: ziel weiter, zurueck oder pause. "
                 + "navi (Ziel auf der Karte zeigen), reicht_es (reicht der Akku bis zu einem Ort) und ladesaeulen (Ladesäulen in der "
-                + "Nähe): ort = der genannte Ort, bei \"nach Hause\" genau HOME; diese drei beantwortet Panoptes selbst, antwort bleibt leer. "
+                + "Nähe): " + AgentWerkzeuge.ORTE_REGEL + "Diese drei beantwortet Panoptes selbst, antwort bleibt leer. "
                 + (fensterKofferraum ? "fenster: fenster vl (vorne links), vr, hl (hinten links), hr oder alle; ziel auf, zu, bei alle auch "
                 + "spalt; vl ist das Fahrerfenster, frag nach, wenn unklar ist, welches Fenster gemeint ist. kofferraum: ziel auf oder zu. "
                 : "Fenster und Kofferraum sind ausgeschaltet; sag, dass man sie unter Frag Panoptes, Sprechen einschalten kann. ")
