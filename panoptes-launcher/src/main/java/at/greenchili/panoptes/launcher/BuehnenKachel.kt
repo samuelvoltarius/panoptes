@@ -98,28 +98,44 @@ class BuehnenKachel(
         root.addView(leiste(), FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { setMargins(ui.dp(10), 0, ui.dp(10), ui.dp(8)) })
 
         halter.ersatz = ring; halter.ring = ring
+        this.nennung = nennung
         var fuer: String? = null
         reg {
             val s = summary()
             val m = s?.modelId
             val schluessel = m + "|" + s?.farbe
-            if (schluessel != fuer) { fuer = schluessel; bildLaden(ring, nennung, m, s?.farbe) }
+            if (schluessel != fuer) { fuer = schluessel; bildLaden(ring, m, s?.farbe) }
             ring.laedt = s?.charging?.active == true   // Rückfall: Ring grün beim Laden, wie in 3D
             dreiD(webFlaeche, root, s)
             zustandSenden(s)
+            nennungZeigen()
         }
         return root
     }
 
-    private fun bildLaden(ersatz: LichtRing, nennung: TextView, m: String?, farbe: String?) {
+    private var nennung: TextView? = null
+    /** Nennung zum Launcher-Bild (Rückfall) und Modell dazu; solange das 3D steht, gilt die des Kern-Modells. */
+    private var bildNennung: String? = null
+    private var nennungFuer: String? = null
+
+    private fun nennungZeigen() {
+        val t = nennung ?: return
+        val m = nennungFuer
+        val roh = if (halter.bereit && m != null && FahrzeugBild.hat(ctx, m)) FahrzeugBild.nennung3d(ctx, m) else bildNennung
+        val nn = roh?.let { Namensnennung.lokal(ctx, it) }
+        if (t.text.toString() != (nn ?: "")) t.text = nn ?: ""
+        t.visibility = if (nn != null) View.VISIBLE else View.GONE
+    }
+
+    private fun bildLaden(ersatz: LichtRing, m: String?, farbe: String?) {
+        nennungFuer = m; bildNennung = null
         if (m == null) return
         val render = FahrzeugBild.hat(ctx, m)
         if (!render && !FahrzeugBild.hatFoto(ctx, m)) return
         val fertig: (android.graphics.Bitmap?) -> Unit = { bmp ->
             if (bmp != null) ersatz.bild = bmp
-            val roh = if (bmp == null) null else if (render) FahrzeugBild.namensnennung(ctx, m) else FahrzeugBild.fotoNennung(ctx, m)
-            val nn = roh?.let { Namensnennung.lokal(ctx, it) }
-            nennung.text = nn ?: ""; nennung.visibility = if (nn != null) View.VISIBLE else View.GONE
+            bildNennung = if (bmp == null) null else if (render) FahrzeugBild.namensnennung(ctx, m) else FahrzeugBild.fotoNennung(ctx, m)
+            nennungZeigen()
         }
         if (render) FahrzeugBild.holen(ctx, m, FahrzeugStart.lack(farbe, ui.p), fertig) else FahrzeugBild.fotoHolen(ctx, m, fertig)
     }

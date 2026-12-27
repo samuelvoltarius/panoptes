@@ -806,7 +806,7 @@ public class VehicleControlApiHandler {
 
         // 0.1.43.25: Cloud-Zusatz (Ladegrenze/Ladeende als Rückfall, Felder mit offener Bedeutung nur roh,
         // Wochenkurve und Fahrzeugbild aus dem Speicher) – holt nichts aus dem Netz
-        response.put("bydCloud", bydCloudBlock());
+        response.put("bydCloud", bydCloudHinweise(bydCloudBlock(), data));
 
         // Sunroof
         JSONObject sunroof = new JSONObject();
@@ -833,6 +833,10 @@ public class VehicleControlApiHandler {
         if (data.evMileageKm != BydVehicleData.UNAVAILABLE) odometer.put("evKm", data.evMileageKm);
         if (data.hevMileageKm != BydVehicleData.UNAVAILABLE) odometer.put("hevKm", data.hevMileageKm);
         response.put("odometer", odometer);
+
+        // 0.1.43.59: Service-Rest laut Auto; fehlt ganz, wenn nichts Sicheres bekannt ist (liest hier nie vom Auto)
+        JSONObject service = at.greenchili.surfmate.pflege.ServiceRestLeser.alsJson();
+        if (service != null) response.put("service", service);
 
         // Lights
         JSONObject lights = new JSONObject();
@@ -1101,7 +1105,7 @@ public class VehicleControlApiHandler {
         // Kick off the refresh in the background — don't block the HTTP
         // response on a BYD round-trip (REST + login can take seconds).
         // The provider applies its own staleness check + cooldown.
-        new Thread(provider::refreshLockStateIfStale, "CloudLockRefresh").start();
+        new Thread(provider::refreshLockStateSeite, "CloudLockRefresh").start();
 
         JSONObject response = new JSONObject();
         response.put("success", true);
@@ -1446,6 +1450,17 @@ public class VehicleControlApiHandler {
             if ("power_off".equals(action)) {
                 at.greenchili.surfmate.byd.VorheizenEntfrosten.vorKlimaAusFallsAktiv();   // Entfrosten zuerst aus
             }
+            // 0.1.43.59: eigene Gebläse-Wahl für den Fernstart (nur Cloud-Weg). Fehlt sie, bleibt der Befehl wie bisher;
+            // ein ungültiger Wert wird abgelehnt, nie gerundet. Rechte, Gate und Ablauf bleiben dieselben.
+            at.greenchili.surfmate.byd.cloud.FernGeblaese fernGeblaese = at.greenchili.surfmate.byd.cloud.FernGeblaese.AUTO;
+            if ("power_on".equals(action)) {
+                try {
+                    fernGeblaese = at.greenchili.surfmate.byd.cloud.FernGeblaese.ausAnfrage(req);
+                } catch (IllegalArgumentException e) {
+                    sendClimateInputError(out, response, "fernGeblaese: {stufe 1..7, richtung 1..5, kuehlung true/false}");
+                    return;
+                }
+            }
             // 0.1.38.8: ein Stopp ohne ausdrücklichen Weg schickt bei schlafendem Auto nie einen lokalen Befehl (weckt Auto und
             // Display): mit Fern-Sitzung über die Cloud, sonst „nichts zu stoppen“ ohne jeden Befehl
             if ("power_off".equals(action) && !req.optBoolean("remote", false)) {
@@ -1487,7 +1502,7 @@ public class VehicleControlApiHandler {
                         return;
                     }
                     fern = new VehicleCommandRouter.ClimateRemoteOnCommand((int) Math.round(t.doubleValue()),
-                            dauer.intValue());
+                            dauer.intValue(), fernGeblaese);
                 } else {
                     fern = new VehicleCommandRouter.ClimateRemoteOffCommand();
                 }
@@ -1558,7 +1573,7 @@ public class VehicleControlApiHandler {
                                 + at.greenchili.surfmate.byd.AcAutoOffTimer.MAX_MINUTES);
                         return;
                     }
-                    cmd = new VehicleCommandRouter.ClimateOnCommand(t, remoteDuration.intValue());
+                    cmd = new VehicleCommandRouter.ClimateOnCommand(t, remoteDuration.intValue(), fernGeblaese);
                     break;
                 }
                 case "power_off":
@@ -3898,7 +3913,7 @@ public class VehicleControlApiHandler {
                 // runs asynchronously; the *current* snapshot is used to render
                 // this response, but the next request will see fresh data.
                 if (cloudAuffrischen) {
-                    new Thread(provider::refreshLockStateIfStale, "CloudLockRefresh").start();
+                    new Thread(provider::refreshLockStateSeite, "CloudLockRefresh").start();
                 }
                 at.greenchili.surfmate.byd.cloud.VehicleCloudSnapshot cs = provider.getSnapshot();
                 if (cs != null && cs.isLockStateFresh() && cs.hasValidLockState()) {
@@ -3985,6 +4000,24 @@ public class VehicleControlApiHandler {
                 }
             }
         return doors;
+    }
+
+    /** 0.1.43.59: BYD-Update und „wartet auf den Ladeplan“ für die Startseite, nur aus dem Speicher. */
+    private static JSONObject bydCloudHinweise(JSONObject o, BydVehicleData data) {
+        try {
+            long jetzt = System.currentTimeMillis();
+            VehicleCloudSnapshot s = at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getSnapshot();
+            JSONObject u = at.greenchili.surfmate.byd.cloud.BydCloudConfig.fromUnifiedConfig().isVerified()
+                    ? at.greenchili.surfmate.byd.cloud.CloudZusatz.updateKurz(
+                            at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard().update(jetzt)) : null;
+            o.put("update", u == null ? JSONObject.NULL : u);
+            o.put("wartetAufLadeplan", at.greenchili.surfmate.byd.cloud.SchlafSchonung.wartetAufLadeplan(
+                    data.chargingGunState, data.chargingState, s == null ? -1 : s.chargingState,
+                    s == null ? -1L : jetzt - s.receivedAt));
+        } catch (Throwable e) {
+            logger.debug("bydCloud hints failed: " + e.getMessage());
+        }
+        return o;
     }
 
     /** 0.1.43.25: Block {@code bydCloud} für state (und HA): nur Speicher, kein Netz. */

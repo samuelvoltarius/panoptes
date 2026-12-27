@@ -32,7 +32,7 @@ public final class MeldeAbstand {
             "vehicle.charging.started", "vehicle.charging.stopped", "vehicle.charging.full",
             "vehicle.health.soh.frame_mismatch",
             "network.hotspot.limit",
-            "system.updates",
+            "system.updates", "vehicle.byd_update",
             "pflege.faellig")));
 
     /** Wahl einer Kopplung. {@code bt} = Kurzwert des Bluetooth-Geräts ({@code HandyBluetooth.kurzwert}) oder leer. */

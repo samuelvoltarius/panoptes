@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "No se ha podido guardar la disuasión",
     "screen_deterrent_save_failed": "No se ha podido guardar la disuasión en pantalla",
     "low_soc_cutoff_save_failed": "No se ha podido guardar el límite de batería",
-    "screen_deterrent_server_error": "El servidor responde con"
+    "screen_deterrent_server_error": "El servidor responde con",
+    "byd_charge_waiting": "Esperando la hora de carga programada"
   },
   "mqtt": {
     "tab_connections": "Conexiones",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "El modelo tarda demasiado. Toca «Reintentar».",
     "ohne_bild": "Todavía no hay imagen del vehículo. Elige tu modelo.",
     "modell_waehlen": "Elegir modelo",
-    "modell_liste_fehlt": "Ahora mismo no se puede acceder a la lista de modelos. Inténtalo más tarde."
+    "modell_liste_fehlt": "Ahora mismo no se puede acceder a la lista de modelos. Inténtalo más tarde.",
+    "fern_titel": "Ventilador en el arranque a distancia",
+    "fern_auto": "Automático (como hasta ahora)",
+    "fern_richtung": "Hacia dónde va el aire",
+    "fern_r1": "Aire a la cara",
+    "fern_r2": "Aire a la cara y los pies",
+    "fern_r3": "Aire a los pies",
+    "fern_r4": "Aire al parabrisas y los pies",
+    "fern_r5": "Aire al parabrisas",
+    "fern_kuehlung": "Refrigeración",
+    "fern_k_auto": "Refrigeración: decide el coche",
+    "fern_k_an": "Refrigeración encendida",
+    "fern_k_aus": "Solo ventilador, sin refrigeración",
+    "fern_hinweis": "Vale para «Clima encendido» cuando el coche está apagado. Aún no se ha probado en un coche real."
   },
   "roi": {
     "editing": "EDITAR",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Elige cuánto tiempo va a valer este acceso.",
     "recommend_step_6": "Cierra sesión en la app de BYD. Después regístrate con el segundo correo: introduce el código y crea una contraseña.",
     "recommend_step_7": "En la app de BYD, toca Bloquear o Desbloquear. Allí te pedirá un PIN de control.",
-    "recommend_step_8": "Introduce ahora en Panoptes el segundo correo, la contraseña y el PIN de control."
+    "recommend_step_8": "Introduce ahora en Panoptes el segundo correo, la contraseña y el PIN de control.",
+    "update_title": "Software de tu coche",
+    "update_da": "BYD tiene una actualización para tu coche",
+    "update_keins": "No hay ninguna actualización nueva de BYD",
+    "update_unbekannt": "Aún no se ha consultado. Panoptes consulta una vez al día.",
+    "update_version": "Versión nueva: {v}",
+    "update_jetzt": "Ahora en el coche: {v}",
+    "update_status_geplant": "La actualización ya está programada.",
+    "update_status_laeuft": "La actualización está en marcha.",
+    "update_status_bereit": "La actualización está lista.",
+    "update_dauer": "Según BYD tarda unos {n} minutos.",
+    "update_neues": "¿Qué hay de nuevo? (texto de BYD)",
+    "update_hinweis": "La actualización la inicias tú, en la pantalla del coche o en la app de BYD. Después comprueba que Panoptes siga funcionando.",
+    "update_stand": "Consultado: {zeit}",
+    "update_mehr": "Más información",
+    "update_weg": "Entendido",
+    "update_meldung": "Avisarme de una actualización nueva",
+    "update_meldung_desc": "Te envía un aviso por versión, al móvil y a Telegram."
   },
   "telegram": {
     "page_title": "Avisos de Telegram",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "La versión nueva está en marcha. Panoptes la vigila unos minutos más.",
     "upd_ph_back": "La versión nueva no funcionó bien. Panoptes ha vuelto a la anterior.",
     "upd_auto_planned": "Llegará sola cuando el coche lleve al menos 10 minutos aparcado.",
-    "upd_regeln": "Así llegan las actualizaciones: nunca en marcha. Si la inicias tú (aquí, en la pantalla, en Telegram o en el móvil), se instala al momento si el coche está en P y el Vigilante no está grabando, incluso con el contacto puesto; si no, unos 10 minutos después de aparcar. Sola, solo si el coche lleva al menos 10 minutos apagado. Mientras tanto, el Vigilante está apagado unos minutos. Si la versión nueva no funciona bien, Panoptes vuelve a la anterior como máximo a los 30 minutos. Después, Panoptes vuelve a autorizar solo el autoarranque.",
+    "upd_regeln": "Así llegan las actualizaciones: nunca en marcha. Si la inicias tú (aquí, en la pantalla, en Telegram o en el móvil), se instala al momento si el coche está en P y el Vigilante no está grabando, incluso con el contacto puesto; si no, unos 10 minutos después de aparcar. Sola, solo si el coche lleva al menos 10 minutos apagado. Mientras tanto, el Vigilante está apagado unos minutos. Si la versión nueva no funciona bien, Panoptes vuelve a la anterior como máximo a los 30 minutos. Después, Panoptes vuelve a autorizar solo el autoarranque. Sola, nunca entre las 01:45 y las 03:15, entre las 22:00 y las 22:20 ni cerca del reinicio diario del coche. Si el Panoptes Launcher está instalado, también se actualiza.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "no instalado",
     "upd_launcher_hinweis": "Panoptes Launcher no está instalado. No es un error. Puedes configurarlo en Apps y pantalla → Configurar el launcher.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Gafas",
     "paired_art_dienst": "Servicio",
-    "paired_art_web": "Interfaz web"
+    "paired_art_web": "Interfaz web",
+    "upd_ruhe": "En espera por el horario de descanso. La actualización llega sola a partir de las {zeit}, cuando el coche lleve al menos 10 minutos apagado."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Crea tus juegos de ruedas y, después del cambio, toca «Montado». Panoptes cuenta los kilómetros de cada juego.",
     "seit": "montado desde {datum}",
     "montiert": "Montado",
-    "rad_dazu": "Añadir juego de ruedas"
+    "rad_dazu": "Añadir juego de ruedas",
+    "service_titel": "Revisión según el coche",
+    "service_hinweis": "Esto es lo que falta para la próxima revisión, según el coche. Cuenta lo que llegue antes.",
+    "service_tage": "Quedan {tage} días",
+    "service_km": "Quedan {km} km",
+    "service_stand": "Leído del coche el {datum}",
+    "service_erinnern": "Recordármelo en el móvil",
+    "service_erinnern_hinweis": "Una vez 30 días o 1.000 km antes y otra cuando toque la revisión."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Una grabación solo llega a tu móvil si tocas allí «Descargar al móvil».",

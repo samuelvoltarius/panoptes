@@ -59,7 +59,7 @@ public class VehicleControlAssetTest {
         String css = readRepositoryFile("app/src/main/assets/web/shared/vehicle-control.css");
 
         // Rundgang 08.12.2026: Karte „Noch kein Fahrzeugbild“ (U-7)
-        assertTrue(html.contains("vehicle-control.css?v=52"));
+        assertTrue(html.contains("vehicle-control.css?v=53"));
         assertTrue(css.contains("order: 3;"));
         assertTrue(css.contains("flex: 0 0 100%;"));
         assertTrue(css.contains(".vc-bar { left: 0; right: 0; bottom: 0; }"));
@@ -658,7 +658,7 @@ public class VehicleControlAssetTest {
                 + count(html, "data-state=\"4\" disabled")
                 + count(html, "data-state=\"5\" disabled"));
         // Rundgang 08.12.2026: Karte „Noch kein Fahrzeugbild“ (U-7)
-        assertTrue(html.contains("vehicle-control.js?v=vclite47"));
+        assertTrue(html.contains("vehicle-control.js?v=vclite48"));
         assertTrue(script.contains("fetch('/api/vehicle/ac-charge-current-limit')"));
         assertTrue(script.contains("self.apiPost('/api/vehicle/ac-charge-current-limit'"));
         assertTrue(script.contains("startAcChargeCurrentSync: function()"));

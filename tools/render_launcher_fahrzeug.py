@@ -1,7 +1,7 @@
 """0.1.43.4 (Rang 1): Fahrzeugbild für den Panoptes Launcher aus den Modellen des Katalogs rendern.
 
-Im Launcher nur die fünf CC-BY-Vorlagen (seagull, seal, seal-u, dolphin, atto3; 13.11.), Quelle in
-MODELLE_LIZENZEN.md. Keine KI-Bilder.
+Im Launcher nur fünf Modelle (13.11.): seagull aus dem eigenen Modell, seal, seal-u, dolphin und atto3 aus den
+CC-BY-Vorlagen; Quelle in MODELLE_LIZENZEN.md. Keine KI-Bilder.
 
 Normal über tools/launcher_fahrzeugbilder.py (eine Modellquelle: manifest.json, "top": true). Aufruf je Modell:
   blender -b --factory-startup -P tools/render_launcher_fahrzeug.py -- <modell.glb> <ausgabe-ordner> <id> <lack-hinweis>
@@ -63,6 +63,22 @@ for o in autos:
     o.select_set(False)
 
 
+def heisst(o, wort):
+    """Trägt das Teil oder einer seiner Elternknoten das Wort im Namen?"""
+    while o is not None:
+        if wort in o.name.lower():
+            return True
+        o = o.parent
+    return False
+
+
+# Kein Markenzeichen im Bild: Schriftzug-Teile der eigenen Modelle (Knoten „schriftzug_*“) bleiben weg
+for o in [o for o in autos if heisst(o, "schriftzug")]:
+    print("PN_WEG", o.name)
+    autos.remove(o)
+    bpy.data.objects.remove(o, do_unlink=True)
+
+
 def huelle(objs):
     lo = Vector((1e9, 1e9, 1e9))
     hi = Vector((-1e9, -1e9, -1e9))
@@ -94,6 +110,12 @@ if not laengs_y:
     lo, hi = huelle(autos)
     groesse = hi - lo
 L, B, H = groesse.y, groesse.x, groesse.z
+# Breite ohne einzeln benannte Spiegel (eigene Modelle): sonst wäre das Auto kleiner als die anderen und die Ankerpunkte
+# der Türen lägen neben dem Blech
+ohne_spiegel = [o for o in autos if not heisst(o, "spiegel")]
+if ohne_spiegel and len(ohne_spiegel) < len(autos):
+    lo, hi = huelle(ohne_spiegel)
+    B = (hi - lo).x
 VORN = 1.0  # +Y ist vorn (glTF −Z)
 
 # ---------------------------------------------------------------- Lack finden

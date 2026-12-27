@@ -607,4 +607,5 @@
     <string name="acc_aus">Gyújtás ki</string>
     <string name="nennung_veraendert">módosítva</string>
     <string name="nennung_bearbeitet">szerkesztve</string>
+    <string name="nennung_eigen">3D: saját modell</string>
 </resources>

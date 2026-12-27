@@ -13,6 +13,8 @@ import java.io.OutputStream;
  *   <li>{@code GET /api/pflege} – Kilometerstand, Einträge mit Stufe, Radsätze mit Kilometern</li>
  *   <li>{@code POST /api/pflege/{eintrag|erledigt|loeschen|rad|rad-montieren|rad-loeschen}} – Antwort wie GET;
  *       {@code kmStand} von Hand, wenn der Kilometerstand nicht lesbar ist</li>
+ *   <li>0.1.43.59: GET trägt {@code service} ({@link ServiceRest#alsJson} oder null) und {@code serviceErinnern};
+ *       {@code POST /api/pflege/service {an}} schaltet die Erinnerung (ab Werk aus)</li>
  * </ul>
  */
 public final class PflegeApiHandler {

@@ -450,6 +450,10 @@
       "navi_reicht_nicht": {
         "label": "Charge will not reach – new route?",
         "note": "During a guided route, once per route when the battery will not reach the next stop or destination. Only the name and arrival in percent, never a location. Nothing goes into the navigation automatically."
+      },
+      "vehicle_byd_update": {
+        "label": "BYD update for the car",
+        "note": "Only if you turn it on on the “BYD account” page. Once per version."
       }
     },
     "cloud_uebergabe_titel": "“{0}” wants to hand over the BYD cloud",
@@ -509,7 +513,10 @@
     "launcher_installiert": "Launcher {0} is installed.",
     "update_verfuegbar": "Panoptes {0} is available",
     "update_zurueck": "The update did not work, Panoptes is back on {0}.",
-    "neuer_pc_band_titel": "New PC: {0}"
+    "neuer_pc_band_titel": "New PC: {0}",
+    "pflege_service": "Service according to the car",
+    "byd_update_titel": "BYD has an update for your car",
+    "byd_update_text": "Version {0}. After the update, check that Panoptes still runs."
   },
   "parking": {
     "notify": {
@@ -2499,6 +2506,10 @@
       "nachtNachSekunden": {
         "title": "Night screen after",
         "help": "Without a touch the screen turns into the dark night screen after this many seconds."
+      },
+      "cloudGeblaese": {
+        "title": "Send the fan level through the BYD cloud",
+        "help": "Only applies when Panoptes heats through the BYD cloud while the car is off. Off: the car controls the fan itself, as before. Not yet tested on a real car."
       }
     },
     "tiermodus": {
@@ -3354,7 +3365,9 @@
     "autostart_titel": "Autostart",
     "autostart_fehlt": "After the update Panoptes needs the autostart permission once more. Please tap “Turn autostart back on” on the Panoptes start page on the car display.",
     "autostart_pruefen": "After the update: how the BYD autostart switch works differs between models. Panoptes changed nothing there. Switch the car off and on once and check whether Panoptes starts by itself.",
-    "launcher_home": "After the update the Panoptes launcher is no longer your home screen. Open the launcher once and choose it again as home screen."
+    "launcher_home": "After the update the Panoptes launcher is no longer your home screen. Open the launcher once and choose it again as home screen.",
+    "auto_software_titel": "Car software changed",
+    "auto_software_text": "BYD has changed the car software: {0} → {1}. Panoptes is now checking its permissions and the cameras."
   },
   "pc": {
     "push_neu": "New PC signed in: {0}",

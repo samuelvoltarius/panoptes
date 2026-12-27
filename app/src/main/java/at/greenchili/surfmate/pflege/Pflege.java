@@ -14,7 +14,8 @@ import java.time.temporal.ChronoUnit;
 /**
  * 0.1.43.51 Wartung und Räder: Speicher (Konfig-Abschnitt {@code pflege}) und Erinnerung. Geprüft wird nur beim Ausschalten
  * des Autos ({@link #beiAccAus()}), kein Zeitgeber, kein Wachhalten. Fällig wird je Termin einmal „bald“ und einmal „fällig“
- * gemeldet (Kategorie {@link #KATEGORIE}, INFO, nur Handy-Benachrichtigung).
+ * gemeldet (Kategorie {@link #KATEGORIE}, INFO, nur Handy-Benachrichtigung). 0.1.43.59: ebenso der {@link ServiceRest} vom
+ * Auto, wenn {@code serviceErinnern} eingeschaltet ist (ab Werk aus).
  */
 public final class Pflege {
 
@@ -34,6 +35,9 @@ public final class Pflege {
         LocalDate heute();
 
         void melden(String titel, String text);
+
+        /** Service-Rest vom Auto oder null. */
+        default ServiceRest service() { return null; }
     }
 
     private static final Umgebung ECHT = new Umgebung() {
@@ -51,6 +55,10 @@ public final class Pflege {
 
         @Override public LocalDate heute() {
             return LocalDate.now();
+        }
+
+        @Override public ServiceRest service() {
+            return ServiceRestLeser.echt().jetzt(System.currentTimeMillis());
         }
 
         @Override public void melden(String titel, String text) {
@@ -93,7 +101,7 @@ public final class Pflege {
         try {
             JSONObject a = ECHT.laden();
             JSONArray e = a == null ? null : a.optJSONArray("eintraege");
-            if (e == null || e.length() == 0) return;
+            if ((e == null || e.length() == 0) && !serviceErinnern(a)) return;
             Thread t = new Thread(() -> {
                 try {
                     echt().erinnern();
@@ -108,6 +116,10 @@ public final class Pflege {
         }
     }
 
+    private static boolean serviceErinnern(JSONObject a) {
+        return a != null && a.optBoolean("serviceErinnern", false);
+    }
+
     private static JSONArray liste(JSONObject a, String name) {
         JSONArray l = a == null ? null : a.optJSONArray(name);
         return l == null ? new JSONArray() : l;
@@ -116,7 +128,8 @@ public final class Pflege {
     /** Fällige Einträge einmal je Stufe melden. @return Zahl der gemeldeten Einträge */
     int erinnern() throws JSONException {
         synchronized (SPERRE) {
-            JSONArray alt = liste(u.laden(), "eintraege"), neu = new JSONArray();
+            JSONObject a = u.laden(), sichern = new JSONObject();
+            JSONArray alt = liste(a, "eintraege"), neu = new JSONArray();
             double km = u.km();
             LocalDate heute = u.heute();
             StringBuilder text = new StringBuilder();
@@ -134,8 +147,22 @@ public final class Pflege {
                 }
                 neu.put(e);
             }
+            if (n > 0) sichern.put("eintraege", neu);
+            ServiceRest s = serviceErinnern(a) ? u.service() : null;
+            String vorher = a == null ? "" : a.optString("serviceGemeldet", "");
+            if (s != null && !s.stufe().equals(vorher.isEmpty() ? PflegeRegel.OK : vorher)) {
+                String stufe = s.stufe();
+                sichern.put("serviceGemeldet", PflegeRegel.OK.equals(stufe) ? "" : stufe);   // nach dem Service wieder scharf
+                if (!PflegeRegel.OK.equals(stufe)) {
+                    String name = Messages.text("notifications.pflege_service", "Service");
+                    text.append(n++ == 0 ? "" : ", ").append(PflegeRegel.FAELLIG.equals(stufe)
+                            ? Messages.text("notifications.pflege_faellig", "{0}: due", name)
+                            : Messages.text("notifications.pflege_bald", "{0}: due soon", name));
+                }
+            }
+            if (sichern.length() == 0) return 0;
             // erst merken, dann melden: lieber eine Erinnerung zu wenig als bei jedem Abstellen dieselbe
-            if (n == 0 || !u.speichern(new JSONObject().put("eintraege", neu))) return 0;
+            if (!u.speichern(sichern) || n == 0) return 0;
             u.melden(Messages.text("notifications.pflege_titel", "Car care"), text.toString());
             return n;
         }
@@ -167,7 +194,9 @@ public final class Pflege {
                     .put("km", Math.round(PflegeRegel.radKm(o, km))).put("montiert", PflegeRegel.montiert(o))
                     .put("seitDatum", o.optString("seitDatum", "")));
         }
-        return new JSONObject().put("ok", true).put("km", PflegeRegel.kmGueltig(km) ? Math.round(km) : JSONObject.NULL)
+        ServiceRest s = u.service();
+        return new JSONObject().put("ok", true).put("service", s == null ? JSONObject.NULL : s.alsJson())
+                .put("serviceErinnern", serviceErinnern(a)).put("km", PflegeRegel.kmGueltig(km) ? Math.round(km) : JSONObject.NULL)
                 .put("eintraege", e).put("raeder", r);
     }
 
@@ -175,6 +204,11 @@ public final class Pflege {
     String aendern(String was, JSONObject req) throws JSONException {
         synchronized (SPERRE) {
             JSONObject a = u.laden();
+            if ("service".equals(was)) {
+                if (!(req.opt("an") instanceof Boolean)) return "eingabe";
+                return u.speichern(new JSONObject().put("serviceErinnern", req.getBoolean("an")).put("serviceGemeldet", ""))
+                        ? null : "speichern";
+            }
             boolean raeder = was.startsWith("rad");
             String name = raeder ? "raeder" : "eintraege", id = req.optString("id", "");
             JSONArray l = new JSONArray(liste(a, name).toString());

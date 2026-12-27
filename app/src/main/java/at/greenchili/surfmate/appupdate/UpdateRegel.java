@@ -63,15 +63,20 @@ public final class UpdateRegel {
         if (l.verfuegbar == null || l.verfuegbar.versionCode <= l.installiert) return "kein_update";
         if (l.installiert < l.verfuegbar.minVersion) return "zu_alt";
         if (l.laeuftSchon) return "laeuft_schon";
-        if (l.kmh > 0.5) return "faehrt";
-        if (!l.autoAus) {
-            // power_level sagt „an“ → nie überstimmen; nur fehlende/alte Lesung darf der zweite Nachweis ersetzen
-            if ("cloud_gate_car_on".equals(l.gateGrund)) return "zuendung_an";
-            if (l.zweiterNachweis) return null;
-            return "zustand_unbekannt";
-        }
+        String an = nichtAus(l);
+        if (an != null) return an;
+        if (!l.autoAus) return null;   // zweiter Nachweis
         if (wartetWlan(l.nurWlan, l.mobilEinmal, l.netz)) return WARTET_WLAN;
         return null;
+    }
+
+    /** Grund, warum das Auto nicht nachweislich aus ist, oder null (= aus). */
+    static String nichtAus(Lage l) {
+        if (l.kmh > 0.5) return "faehrt";
+        if (l.autoAus) return null;
+        // power_level sagt „an“ → nie überstimmen; nur fehlende/alte Lesung darf der zweite Nachweis ersetzen
+        if ("cloud_gate_car_on".equals(l.gateGrund)) return "zuendung_an";
+        return l.zweiterNachweis ? null : "zustand_unbekannt";
     }
 
     /**

@@ -81,6 +81,11 @@ public class BydCloudApiHandler {
         status.put("hasCommandPwd", !config.commandPwd.isEmpty());
 
         // Cloud push status
+        // 0.1.43.59: letzter BYD-Update-Stand aus dem Speicher; stößt höchstens den täglichen Abruf im Hintergrund an
+        at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().tagesAbrufAnstossen();
+        JSONObject update = !config.isVerified() ? null : at.greenchili.surfmate.byd.cloud.CloudTagesAbruf.standard()
+                .update(System.currentTimeMillis());
+        status.put("bydUpdate", update == null ? JSONObject.NULL : update);
         status.put("cloudPush", at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().getStatusJson());
 
         response.put("status", status);
@@ -107,6 +112,10 @@ public class BydCloudApiHandler {
             JSONObject delta = new JSONObject();
             if (req.has("cloudDataMerge")) {
                 delta.put("cloudDataMerge", req.optBoolean("cloudDataMerge", false));
+            }
+
+            if (req.has("updateMeldung")) {
+                delta.put("updateMeldung", req.optBoolean("updateMeldung", false));
             }
 
             boolean persisted = UnifiedConfigManager.updateSection("bydCloud", delta);

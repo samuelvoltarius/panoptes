@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "No llega: ¿ruta nueva?",
         "note": "Durante una ruta guiada, una vez por ruta, si la batería no llega hasta la próxima parada o el destino. Solo nombre y llegada en porcentaje, nunca un lugar. Nada pasa a la navegación automáticamente."
+      },
+      "vehicle_byd_update": {
+        "label": "Actualización de BYD para el coche",
+        "note": "Solo si lo activas en la página «Cuenta BYD». Una vez por versión."
       }
     },
     "cloud_uebergabe_titel": "«{0}» quiere entregar la nube de BYD",
@@ -515,7 +519,10 @@
     "launcher_installiert": "El launcher {0} está instalado.",
     "update_verfuegbar": "Ya está aquí Panoptes {0}",
     "update_zurueck": "La actualización ha fallado; Panoptes vuelve a funcionar con {0}.",
-    "neuer_pc_band_titel": "Nuevo PC: {0}"
+    "neuer_pc_band_titel": "Nuevo PC: {0}",
+    "pflege_service": "Revisión según el coche",
+    "byd_update_titel": "BYD tiene una actualización para tu coche",
+    "byd_update_text": "Versión {0}. Después de la actualización, comprueba que Panoptes siga funcionando."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Pantalla nocturna tras",
         "help": "Si no se toca, la pantalla pasa a la pantalla nocturna oscura tras estos segundos."
+      },
+      "cloudGeblaese": {
+        "title": "Enviar también el ventilador por la nube de BYD",
+        "help": "Solo vale cuando Panoptes calienta por la nube de BYD con el coche apagado. Desactivado: el coche regula el ventilador, como hasta ahora. Aún no se ha probado en un coche real."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Inicio automático",
     "autostart_fehlt": "Tras la actualización, Panoptes necesita una vez el permiso de inicio automático. En la pantalla del coche, en la página de inicio de Panoptes, toca «Reactivar inicio automático».",
     "autostart_pruefen": "Tras la actualización: cómo actúa el interruptor de inicio automático de BYD varía según el modelo. Panoptes no ha cambiado nada allí. Apaga y vuelve a encender el coche una vez y mira si Panoptes arranca solo.",
-    "launcher_home": "Tras la actualización, el Panoptes Launcher ya no es tu pantalla de inicio. Abre el launcher una vez y vuelve a elegirlo como pantalla de inicio."
+    "launcher_home": "Tras la actualización, el Panoptes Launcher ya no es tu pantalla de inicio. Abre el launcher una vez y vuelve a elegirlo como pantalla de inicio.",
+    "auto_software_titel": "Software del coche cambiado",
+    "auto_software_text": "BYD ha cambiado el software del coche: {0} → {1}. Panoptes comprueba ahora sus permisos y las cámaras."
   },
   "pc": {
     "push_neu": "Nuevo PC conectado: {0}",

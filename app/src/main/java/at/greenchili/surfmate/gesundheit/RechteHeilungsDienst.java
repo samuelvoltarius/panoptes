@@ -170,7 +170,25 @@ public final class RechteHeilungsDienst {
                 logger.warn("takt: " + t.getMessage());
             }
         }, ERSTE_PRUEFUNG_S, MELDE_WIEDER_S, TimeUnit.SECONDS);
+        ausfuehrer = exec;
         instance = d;
+    }
+
+    private static volatile ScheduledExecutorService ausfuehrer;
+
+    /** 0.1.43.59: Heilung jetzt außer der Reihe (nach einem Wechsel der Auto-Software); ohne laufenden Dienst nichts. */
+    public static void anstossen() {
+        RechteHeilungsDienst d = instance;
+        ScheduledExecutorService exec = ausfuehrer;
+        if (d == null || exec == null) return;
+        exec.execute(() -> {
+            try {
+                d.naechsteHeilungMs = -1;
+                d.tick(System.currentTimeMillis());
+            } catch (Throwable t) {
+                logger.warn("angestoßen: " + t.getMessage());
+            }
+        });
     }
 
     /** Letzter Befund ({@code zustand}, {@code offen}, {@code repariert}, {@code ts}); leer vor der ersten Prüfung. */

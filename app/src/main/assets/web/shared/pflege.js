@@ -162,6 +162,31 @@
             return x;
         }
 
+        /** 0.1.43.59: Resttage und Rest-Kilometer laut Auto; ohne sicheren Wert gibt es die Karte nicht. */
+        function service() {
+            var s = daten.service;
+            if (!s) return null;
+            var x = karteKopf(t('service_titel', null, 'Service laut Auto'), t('service_hinweis', null,
+                'So viel ist es laut Auto noch bis zum nächsten Service. Was zuerst kommt, zählt.'));
+            if (s.stufe === 'faellig') x.appendChild(el('div', 'font-size:15px;font-weight:600;color:var(--status-danger,#ff6f5e);', t('faellig', null, 'Fällig')));
+            if (s.stufe === 'bald') x.appendChild(el('div', 'font-size:15px;font-weight:600;color:var(--status-warning,#f59e0b);', t('bald', null, 'Bald fällig')));
+            if (s.restTage !== null) x.appendChild(el('div', 'font-size:17px;font-weight:600;', t('service_tage', { tage: zahl(s.restTage) }, 'Noch ' + zahl(s.restTage) + ' Tage')));
+            if (s.restKm !== null) x.appendChild(el('div', 'font-size:17px;font-weight:600;', t('service_km', { km: zahl(s.restKm) }, 'Noch ' + zahl(s.restKm) + ' km')));
+            var am = new Date(s.stand).toLocaleDateString(sprache(), { day: '2-digit', month: '2-digit', year: 'numeric' });
+            x.appendChild(el('div', 'font-size:14px;color:var(--text-muted);margin-top:4px;', t('service_stand', { datum: am }, 'Vom Auto gelesen am ' + am)));
+            var l = el('label', 'display:flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;font-size:16px;');
+            var c = el('input', 'width:24px;height:24px;flex:none;');
+            c.type = 'checkbox';
+            c.checked = daten.serviceErinnern === true;
+            c.onchange = function () { hole('service', { an: c.checked }).then(function () { c.checked = daten.serviceErinnern === true; }); };
+            l.appendChild(c);
+            l.appendChild(el('span', '', t('service_erinnern', null, 'Am Handy erinnern')));
+            x.appendChild(l);
+            x.appendChild(el('div', 'font-size:14px;color:var(--text-secondary);', t('service_erinnern_hinweis', null,
+                'Einmal 30 Tage oder 1.000 km vorher und einmal, wenn der Service fällig ist.')));
+            return x;
+        }
+
         function raeder() {
             var x = karteKopf(t('raeder', null, 'Räder'), t('raeder_hinweis', null,
                 'Leg deine Radsätze an und tipp nach dem Wechsel auf „Montiert“. Panoptes zählt die Kilometer je Satz.'));
@@ -184,6 +209,8 @@
             k.textContent = '';
             k.appendChild(el('div', 'font-size:16px;margin:4px 0 14px;', t('stand', null, 'Kilometerstand') + ': '
                 + (daten.km === null ? t('unbekannt', null, 'gerade nicht lesbar') : zahl(daten.km) + ' km')));
+            var s = service();
+            if (s) k.appendChild(s);
             k.appendChild(eintraege());
             k.appendChild(raeder());
         }

@@ -50,6 +50,8 @@ public final class CloudTagesAbruf {
          */
         String[] fahrzeugMeta() throws IOException;
         byte[] bild(String url) throws IOException;
+        /** 0.1.43.59: entschlüsselte Antwort von {@code getOtaVersion} (nur lesen); null = nicht unterstützt. */
+        default JSONObject update() throws IOException { return null; }
     }
 
     // ------------------------------------------------------------------ Fahrzeug-Metadaten (aus der Fahrzeugliste)
@@ -167,7 +169,50 @@ public final class CloudTagesAbruf {
 
     /** Ist heute noch ein Abruf offen (Kurve oder Bild)? Ohne Netz, billig. */
     public synchronized boolean faellig(long jetzt) {
-        return kurveFaellig(jetzt) || bildFaellig(jetzt) || satzFaellig(jetzt);
+        return kurveFaellig(jetzt) || bildFaellig(jetzt) || satzFaellig(jetzt) || updateFaellig(jetzt);
+    }
+
+    /** 0.1.43.59: BYD-Update-Stand fällig? Höchstens einmal am Tag, ein Fehler zählt als Versuch. */
+    synchronized boolean updateFaellig(long jetzt) {
+        long v = stand().optLong("updateVersuch", 0L);
+        return v <= 0L || v > jetzt || jetzt - v >= TAG_MS;
+    }
+
+    private void updateHolen(Netz netz, long jetzt) throws Exception {
+        stand().put("updateVersuch", jetzt);
+        speichern();
+        try {
+            JSONObject h = BydUpdateHinweis.auswerten(netz.update(), jetzt);
+            if (h == null) {
+                logger.info("BYD-Update: Antwort ohne Version, alter Stand bleibt");
+                return;
+            }
+            stand().put("update", h);
+            logger.info("BYD-Update: " + (h.optBoolean("da") ? "neue Version da" : "keine neue Version")
+                    + ", Status " + h.optString("status"));
+            speichern();
+        } catch (Exception e) {
+            logger.warn("BYD-Update-Stand nicht geholt, alter Stand bleibt: " + e.getMessage());
+        }
+    }
+
+    /** 0.1.43.59: letzter BYD-Update-Stand aus dem Speicher (höchstens 14 Tage alt) oder null. Kein Netz. */
+    public synchronized JSONObject update(long jetzt) {
+        return BydUpdateHinweis.gueltig(stand().optJSONObject("update"), jetzt);
+    }
+
+    /** Version, die jetzt gemeldet werden soll, sonst null. Merkt sie sich vorher: lieber keine als doppelte Meldungen. */
+    synchronized String updateMeldenJetzt(boolean schalter, long jetzt) {
+        String v = BydUpdateHinweis.zuMelden(schalter, stand().optJSONObject("update"),
+                stand().optString("updateGemeldet", ""), jetzt);
+        if (v == null) return null;
+        try {
+            stand().put("updateGemeldet", v);
+        } catch (Exception e) {
+            return null;
+        }
+        speichern();
+        return v;
     }
 
     synchronized boolean kurveFaellig(long jetzt) {
@@ -202,8 +247,10 @@ public final class CloudTagesAbruf {
     public synchronized void abrufen(Netz netz, long jetzt) {
         if (netz == null) return;
         boolean kurve = kurveFaellig(jetzt);
-        if (!kurve && !bildFaellig(jetzt) && !satzFaellig(jetzt)) return;
+        boolean update = updateFaellig(jetzt);
+        if (!kurve && !update && !bildFaellig(jetzt) && !satzFaellig(jetzt)) return;
         try {
+            if (update) updateHolen(netz, jetzt);
             if (kurve) {
                 stand().put("energieVersuch", jetzt);
                 speichern();

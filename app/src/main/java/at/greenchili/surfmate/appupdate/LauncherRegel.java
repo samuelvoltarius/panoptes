@@ -8,7 +8,8 @@ package at.greenchili.surfmate.appupdate;
  * nicht P, oder eine Fahrsperre mit belegtem Grund). Ein unbekannter Zustand ohne Bewegungshinweis sperrt nicht,
  * sonst ginge es auf Autos ohne lesbares ACC nie. Mobilfunk wie beim Panoptes-Update ({@link UpdateRegel#wartetWlan},
  * 0.1.38.10): {@code update.mobilfunk} an = auch über Mobilnetz, aus = nur im WLAN oder mit Einwilligung für genau
- * diesen Download. Installiert wird nur auf Tipp, nie von selbst.
+ * diesen Download. Installiert wird auf Tipp; ab 0.1.43.59 auch zusammen mit einem Panoptes-Update, das von selbst kommt
+ * (nur wenn der Launcher schon installiert ist, dann zusätzlich nur bei „Auto aus“ und außerhalb der {@link UpdateRuhe}).
  *
  * <p>0.1.43.42 (Befund Auto 09.12., Entscheidung Koordination): {@link Lage#gangP} kommt aus dem FRISCHEN Gang
  * ({@code GearMonitor.gangFrisch}, siehe {@link #gangP(int)}), nicht aus dem rohen Snapshot. Nach Zündung aus bleibt

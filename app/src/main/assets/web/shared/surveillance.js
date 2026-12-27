@@ -5778,6 +5778,8 @@ window.BydCloud = {
         BYD.surveillance.updateDeterrentUI();
         BYD.surveillance.applyDi5CloudKeepAliveUI();
 
+        if (window.PanoptesBydUpdate) PanoptesBydUpdate.zeigen(status);   // 0.1.43.59
+
         // Cloud push status
         var pushSection = document.getElementById('bydCloudPushSection');
         var mergeSection = document.getElementById('bydCloudMergeSection');
@@ -5838,7 +5840,7 @@ window.BydCloud = {
             }
             if (pushCharging) {
                 if (cp.chargingState && cp.chargingState !== 'unknown') {
-                    var chgLabel = { 'not_charging': BYD.i18n.t('surveillance.byd_charge_not_charging'), 'charging': BYD.i18n.t('surveillance.byd_charge_charging') };
+                    var chgLabel = { 'not_charging': BYD.i18n.t('surveillance.byd_charge_not_charging'), 'charging': BYD.i18n.t('surveillance.byd_charge_charging'), 'waiting_schedule': BYD.i18n.t('surveillance.byd_charge_waiting') };
                     pushCharging.textContent = '\u26A1 ' + (chgLabel[cp.chargingState] || cp.chargingState);
                 } else {
                     pushCharging.textContent = '';

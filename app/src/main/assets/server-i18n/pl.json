@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Nie wystarczy – nowa trasa?",
         "note": "Podczas prowadzonej trasy, raz na trasę, gdy bateria nie wystarczy do następnego postoju lub celu. Tylko nazwa i stan przy dojeździe w procentach, nigdy miejsce. Nic nie trafia do nawigacji automatycznie."
+      },
+      "vehicle_byd_update": {
+        "label": "Aktualizacja BYD dla auta",
+        "note": "Tylko jeśli włączysz to na stronie „Konto BYD”. Raz na wersję."
       }
     },
     "cloud_uebergabe_titel": "„{0}” chce przekazać chmurę BYD",
@@ -515,7 +519,10 @@
     "launcher_installiert": "Launcher {0} jest zainstalowany.",
     "update_verfuegbar": "Jest nowy Panoptes {0}",
     "update_zurueck": "Aktualizacja się nie udała, Panoptes działa znów w wersji {0}.",
-    "neuer_pc_band_titel": "Nowy komputer: {0}"
+    "neuer_pc_band_titel": "Nowy komputer: {0}",
+    "pflege_service": "Serwis według auta",
+    "byd_update_titel": "BYD ma aktualizację dla Twojego auta",
+    "byd_update_text": "Wersja {0}. Po aktualizacji sprawdź, czy Panoptes nadal działa."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Ekran nocny po",
         "help": "Bez dotykania ekran po tylu sekundach przechodzi w ciemny ekran nocny."
+      },
+      "cloudGeblaese": {
+        "title": "Wysyłaj też siłę nawiewu przez chmurę BYD",
+        "help": "Działa tylko, gdy Panoptes grzeje przez chmurę BYD przy wyłączonym aucie. Wyłączone: auto samo steruje nawiewem, jak dotąd. Jeszcze nie sprawdzono na prawdziwym aucie."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Autostart",
     "autostart_fehlt": "Po aktualizacji Panoptes potrzebuje jeszcze raz zgody na autostart. Na ekranie auta, na stronie Start Panoptes, dotknij „Włącz ponownie autostart”.",
     "autostart_pruefen": "Po aktualizacji: działanie przełącznika autostartu BYD zależy od modelu. Panoptes niczego tam nie przestawił. Wyłącz i włącz raz auto i sprawdź, czy Panoptes uruchamia się sam.",
-    "launcher_home": "Po aktualizacji Panoptes Launcher nie jest już ekranem startowym. Otwórz raz launcher i wybierz go ponownie jako ekran startowy."
+    "launcher_home": "Po aktualizacji Panoptes Launcher nie jest już ekranem startowym. Otwórz raz launcher i wybierz go ponownie jako ekran startowy.",
+    "auto_software_titel": "Zmieniono oprogramowanie auta",
+    "auto_software_text": "BYD zmienił oprogramowanie auta: {0} → {1}. Panoptes sprawdza teraz swoje uprawnienia i kamery."
   },
   "pc": {
     "push_neu": "Zalogował się nowy komputer: {0}",

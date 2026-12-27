@@ -145,6 +145,9 @@
                 txt = t('system.upd_rolled_back', 'Diese Version lief hier schon einmal nicht sauber; Panoptes ist damals zurückgekehrt. Installieren nur, wenn du es noch einmal versuchen willst.');
             } else if (v && d.vorgemerkt) {
                 txt = t('system.upd_vorgemerkt', 'Vorgemerkt: Panoptes installiert das Update etwa 10 Minuten, nachdem du das Auto abgestellt hast. Der Wächter ist dabei ein paar Minuten aus.');
+            } else if (v && d.automatischGeplant && d.ruhezeit) {
+                txt = t('system.upd_ruhe', 'Wartet wegen der Ruhezeit. Das Update kommt von selbst ab {zeit}, sobald das Auto mindestens 10 Minuten aus ist.',
+                    { zeit: new Date(d.ruhezeit.bis).toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit' }) });
             } else if (v && d.automatischGeplant) {
                 txt = t('system.upd_auto_planned', 'Kommt von selbst, sobald das Auto mindestens 10 Minuten abgestellt ist.');
             } else if (v && d.mobilFrage) {

@@ -623,4 +623,5 @@
     <string name="acc_aus">Ignition off</string>
     <string name="nennung_veraendert">modified</string>
     <string name="nennung_bearbeitet">edited</string>
+    <string name="nennung_eigen">3D: our own model</string>
 </resources>

@@ -64,8 +64,8 @@
   "v": "3"
  },
  "app-updates.js": {
-  "sha256": "1691d297fe40ef7d9ee034b74c42e0bbca509a32aee765e0daecfc1c781a4048",
-  "v": "10"
+  "sha256": "5bbf6185832f1b126f33ce41917a043425c9a20fdb1f33498ea8e2a1d3725f5f",
+  "v": "11"
  },
  "assistent-sprechen.js": {
   "sha256": "06c6a530f5668729ce2ab7b37ef3a71d5400ff53817976b37b54725002d7970b",
@@ -122,6 +122,10 @@
  "blitzer.js": {
   "sha256": "3d96e79a30681b69b4fde3de7d7b77538b9eb967063f5b6c6a69e03846423c6e",
   "v": "5"
+ },
+ "byd-update.js": {
+  "sha256": "566a755fb4187399783bd7c563c18db7beeaf40474db73ededf366b0b7ae6533",
+  "v": "1"
  },
  "cabin-audio-worklet.js": {
   "sha256": "f3be766012b4ea240ec6f9ea355f1a3ad135db2fd528571b7c6229b53d99553b",
@@ -360,8 +364,8 @@
   "v": "17"
  },
  "pflege.js": {
-  "sha256": "aeebdf2602cdf7638c3f4c5a8506377507f326f6582246e532f4e54edfa5b79e",
-  "v": "1"
+  "sha256": "1636294cf8c9488831eed3ad9eb47ec1bda459961ae89a0de3f406fca371b5df",
+  "v": "2"
  },
  "pip.js": {
   "sha256": "67678203b950ee124e67f530d0855cbfcdc9b18fa7716bdf7a41e048337578bf",
@@ -452,8 +456,8 @@
   "v": "pn21"
  },
  "surveillance.js": {
-  "sha256": "9be137025856319dacb4611490556e493921e06a50d485408e7b4f2c4739ab23",
-  "v": "survtoggle18"
+  "sha256": "73418a95682b963cfd3649a5c2085854fdab51b63b2445e483250ee69f74fac6",
+  "v": "survtoggle19"
  },
  "system-overview.js": {
   "sha256": "0e692009d37d2331c2e367790fd20ed862de7c0f7a062b1d5607d3f8ad79f590",
@@ -540,12 +544,12 @@
   "v": "4"
  },
  "vehicle-control.css": {
-  "sha256": "875b022bca587091a7081e467ddf5494e28819ca2c19942118d721e30080583d",
-  "v": "52"
+  "sha256": "68cce358e1a97f015718119feaee67ceb3ef54407ca0e34d25a4652bef996627",
+  "v": "53"
  },
  "vehicle-control.js": {
-  "sha256": "c2df0bcc8a95bb515db943700bacee49d4a381921f85ef2625afc0b1f534bea5",
-  "v": "vclite47"
+  "sha256": "75b0775b258f694f095e0ba9036ffe981ec89e8aa88b30ca86f0afbc1175e928",
+  "v": "vclite48"
  },
  "waechter-radar.js": {
   "sha256": "500f8caac712f33a91d4f3828801aaae04d7e2154edac966832492467806c2fa",

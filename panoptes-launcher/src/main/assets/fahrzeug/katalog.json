@@ -88,9 +88,58 @@
       "sha256": "778e5795c32c5c768f629aba4f4ba3315f9fac79a3f033875fcf24151779a4cc"
     },
     "seagull": {
-      "lizenz": "CC-BY-4.0",
-      "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
-      "sha256": "a01ee0700e071f4ddd04941d1e7db006be1698ea2043b0a83e0e8d3637ef3e86"
+      "fotovorlagen": [
+        {
+          "datei": "BYD_Dolphin_Surf_IAA_2025_DSC_2118.jpg",
+          "lizenz": "CC-BY-SA-4.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2118.jpg",
+          "urheber": "Alexander-93"
+        },
+        {
+          "datei": "BYD_Dolphin_Surf_165911.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_165911.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Dolphin_Surf_184412.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_184412.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Dolphin_Surf_170120.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_170120.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "BYD_Dolphin_Surf_192057886.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_192057886.jpg",
+          "urheber": "Trop86"
+        },
+        {
+          "datei": "2025_BYD_Dolphin_Surf.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Dolphin_Surf.jpg",
+          "urheber": "Pamsimhaho"
+        },
+        {
+          "datei": "BYD_Seagull_009.jpg",
+          "lizenz": "CC0-1.0",
+          "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seagull_009.jpg",
+          "urheber": "Quzhouliulian"
+        }
+      ],
+      "kern": {
+        "lizenz": "CC-BY-4.0",
+        "namensnennung": "3D: Nazh Design · CC BY 4.0 · verändert",
+        "sha256": "a01ee0700e071f4ddd04941d1e7db006be1698ea2043b0a83e0e8d3637ef3e86"
+      },
+      "lizenz": "eigenes Modell",
+      "namensnennung": "3D: eigenes Modell",
+      "sha256": "97ccc02637382f8dfc0857e05a1e9d898bb336d978d909dfa1eb0fb7d1991ea6"
     },
     "seal": {
       "lizenz": "CC-BY-4.0",

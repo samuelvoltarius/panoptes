@@ -21,6 +21,7 @@ public class PflegeTest {
     private double km = 10_000;
     private LocalDate heute = LocalDate.of(2027, 1, 10);
     private boolean schreibbar = true;
+    private ServiceRest service;
     private final List<String> meldungen = new ArrayList<>();
 
     private final Pflege p = new Pflege(new Pflege.Umgebung() {
@@ -40,6 +41,7 @@ public class PflegeTest {
         }
         @Override public double km() { return km; }
         @Override public LocalDate heute() { return heute; }
+        @Override public ServiceRest service() { return service; }
         @Override public void melden(String titel, String text) { meldungen.add(text); }
     });
 
@@ -63,6 +65,38 @@ public class PflegeTest {
         assertEquals(0, ruf("", null).getJSONArray("eintraege").length());
         assertEquals(0, p.erinnern());
         assertTrue(meldungen.isEmpty());
+    }
+
+    @Test
+    public void serviceLautAuto_anzeigeUndErinnerungAbWerkAus() throws Exception {
+        assertTrue(ruf("", null).isNull("service"));
+        service = ServiceRest.aus(20, 28373, 5);
+        JSONObject j = ruf("", null);
+        assertEquals("bald", j.getJSONObject("service").getString("stufe"));
+        assertFalse(j.getBoolean("serviceErinnern"));
+        assertEquals(0, p.erinnern());
+        assertTrue("ab Werk aus", meldungen.isEmpty());
+
+        ruf("service", "{\"an\":\"ja\"}");
+        assertEquals(400, status);
+        assertTrue(ruf("service", "{\"an\":true}").getBoolean("serviceErinnern"));
+        schreibbar = false;
+        assertEquals("nicht gemerkt, nicht gemeldet", 0, p.erinnern());
+        schreibbar = true;
+        assertEquals(1, p.erinnern());
+        assertEquals("einmal je Stufe", 0, p.erinnern());
+        service = null;   // gerade nicht bekannt: nichts erfinden, nichts vergessen
+        assertEquals(0, p.erinnern());
+        service = ServiceRest.aus(0, 28000, 5);
+        assertEquals(1, p.erinnern());
+        service = ServiceRest.aus(365, 30000, 5);   // nach dem Service
+        assertEquals(0, p.erinnern());
+        service = ServiceRest.aus(30, 30000, 5);
+        assertEquals(1, p.erinnern());
+        assertEquals(3, meldungen.size());
+        assertFalse(ruf("service", "{\"an\":false}").getBoolean("serviceErinnern"));
+        service = ServiceRest.aus(0, 100, 5);
+        assertEquals(0, p.erinnern());
     }
 
     @Test

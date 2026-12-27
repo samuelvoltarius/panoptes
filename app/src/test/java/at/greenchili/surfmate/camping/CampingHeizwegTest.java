@@ -81,6 +81,35 @@ public class CampingHeizwegTest {
 
     // ------------------------------------------------------------ RouterHeizweg
 
+    /** 0.1.43.59: ohne den Schalter geht nie eine Gebläse-Stufe an die Cloud. */
+    @Test
+    public void cloudGeblaeseNurMitSchalter() {
+        assertTrue(RouterHeizweg.fernGeblaese(false, 5).istAuto());
+        assertTrue(RouterHeizweg.fernGeblaese(null, 5).istAuto());
+        assertTrue(RouterHeizweg.fernGeblaese(true, 0).istAuto());
+        assertEquals(5, RouterHeizweg.fernGeblaese(true, 5).stufe);
+        assertEquals(7, RouterHeizweg.fernGeblaese(true, 9).stufe);
+        assertEquals(Boolean.FALSE, at.greenchili.surfmate.einstellungen.Katalog.finde(
+                at.greenchili.surfmate.einstellungen.Katalog.felder(new at.greenchili.surfmate.einstellungen.Katalog.Kontext()),
+                "camping.cloudGeblaese").standard);
+    }
+
+    /** Derselbe Weg, dieselben Sperren: nur das Gebläse kommt dazu, wenn der Schalter an ist. */
+    @Test
+    public void cloudBefehlMitUndOhneSchalter() {
+        gate = CloudPowerGate.evaluate("climate-remote-on", 0, NOW, true, false, NOW);
+        router.antwort = VehicleCommandRouter.CommandResult.success(VehicleCommandRouter.Path.CLOUD, "", 1);
+        weg().ein(25, 3, 15, lage(0, 5000, NOW), true);
+        assertTrue(((VehicleCommandRouter.ClimateRemoteOnCommand) router.befehle.get(0)).geblaese.istAuto());
+        router.befehle.clear();
+        weg().mitCloudGeblaese(() -> true).ein(25, 3, 15, lage(0, 5000, NOW), true);
+        assertEquals(3, ((VehicleCommandRouter.ClimateRemoteOnCommand) router.befehle.get(0)).geblaese.stufe);
+        router.befehle.clear();
+        gate = CloudPowerGate.evaluate("climate-remote-on", 2, NOW, true, false, NOW);
+        weg().mitCloudGeblaese(() -> true).ein(25, 3, 15, lage(0, 5000, NOW), true);
+        assertEquals("Sperre gilt auch mit Gebläse", 0, router.befehle.size());
+    }
+
     @Test
     public void h1LokalMitGeblaese() {
         Heizweg.Ergebnis e = weg().ein(29, 2, 15, lage(2, 10_000, NOW), false);

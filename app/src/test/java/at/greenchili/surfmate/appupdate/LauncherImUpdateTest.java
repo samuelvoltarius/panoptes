@@ -142,12 +142,12 @@ public class LauncherImUpdateTest {
     }
 
     @Test
-    public void stillesPanoptesUpdateMeldetDenLauncherSelbst() throws Exception {
+    public void stillesPanoptesUpdateBringtDenLauncherStillMit() throws Exception {
         cfg.put("modus", UpdateRegel.MODUS_KORREKTUREN);
-        freigabe("0.1.7.1", 9);                          // klein, kommt still, der Launcher kommt nie von selbst mit
+        freigabe("0.1.7.1", 9);                          // klein, kommt still; 0.1.43.59: der Launcher ebenso
         assertEquals(0, gemeldet.size());
         d.updateMeldungTakt(jetzt);
-        assertTrue(meldungen.toString(), meldungen.contains(UpdateMeldung.LAUNCHER_VERFUEGBAR));
+        assertFalse(meldungen.toString(), meldungen.contains(UpdateMeldung.LAUNCHER_VERFUEGBAR));
     }
 
     @Test
@@ -170,9 +170,9 @@ public class LauncherImUpdateTest {
     public void textUndWegeImCode() throws Exception {
         String dienst = UpdateHinweisTest.lies("src/main/java/at/greenchili/surfmate/appupdate/AppUpdateDienst.java");
         assertTrue("Telegram + Push", dienst.contains("String mit = UpdateHinweis.launcherSatz(f, installierterVc(), launcherStand());"));
-        // 0.1.43.3 (U1): darf nur aus Tipp/Vormerkung; ob er mitkommt, entscheidet der frische Stand vor dem Skript
-        assertTrue("von selbst nie: nur Tipp oder Vormerkung",
-                dienst.contains("laufDarfLauncher = alsVorgemerkt;")
+        // 0.1.43.59: auch bei einem Update von selbst; ob er mitkommt, entscheidet der frische Stand vor dem Skript (U1)
+        assertTrue("Tipp, Vormerkung und von selbst",
+                dienst.contains("laufVonSelbst = !alsVorgemerkt;")
                         && dienst.contains("if (!darf) return UEBERSPRUNGEN_NICHT_GETIPPT;"));
         // 0.1.38.10: eine Mobilfunk-Quelle für Panoptes und Launcher, im Lauf dieselbe Einwilligung wie Panoptes
         assertTrue(dienst.contains("mobil = l.mobilEinmal;"));

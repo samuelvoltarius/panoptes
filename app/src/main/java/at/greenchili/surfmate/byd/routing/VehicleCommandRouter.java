@@ -579,9 +579,14 @@ public final class VehicleCommandRouter {
         /** Requested cloud preconditioning duration; local HVAC ignores this setting. */
         public final int remoteDurationMinutes;
         public ClimateOnCommand(double t) { this(t, 20); }
-        public ClimateOnCommand(double t, int remoteDurationMinutes) {
+        /** 0.1.43.59: Gebläse nur für den Cloud-Weg; ab Werk AUTO = Befehl wie bisher. */
+        public final at.greenchili.surfmate.byd.cloud.FernGeblaese geblaese;
+        public ClimateOnCommand(double t, int remoteDurationMinutes) { this(t, remoteDurationMinutes, null); }
+        public ClimateOnCommand(double t, int remoteDurationMinutes,
+                                at.greenchili.surfmate.byd.cloud.FernGeblaese geblaese) {
             this.tempCelsius = t;
             this.remoteDurationMinutes = remoteDurationMinutes;
+            this.geblaese = geblaese == null ? at.greenchili.surfmate.byd.cloud.FernGeblaese.AUTO : geblaese;
         }
         public String name() { return "climate-on"; }
         public Capability cloudCapability() {
@@ -597,7 +602,7 @@ public final class VehicleCommandRouter {
                 return CloudOutcome.unsupported();
             }
             return remoteCommand(client, vin, "OPENAIR",
-                    BydCloudClient.climateStartParams(tempCelsius, remoteDurationMinutes));
+                    BydCloudClient.climateStartParams(tempCelsius, remoteDurationMinutes, geblaese));
         }
         public boolean executeViaSdk(BydDataCollector c) {
             // 15/16 C are valid OPENAIR targets but the local dial cannot represent them.
@@ -702,9 +707,14 @@ public final class VehicleCommandRouter {
     public static final class ClimateRemoteOnCommand extends VehicleCommand {
         public final int tempCelsius;
         public final int dauerMinuten;
-        public ClimateRemoteOnCommand(int tempCelsius, int dauerMinuten) {
+        /** 0.1.43.59: ab Werk AUTO = Befehl wie bisher. */
+        public final at.greenchili.surfmate.byd.cloud.FernGeblaese geblaese;
+        public ClimateRemoteOnCommand(int tempCelsius, int dauerMinuten) { this(tempCelsius, dauerMinuten, null); }
+        public ClimateRemoteOnCommand(int tempCelsius, int dauerMinuten,
+                                      at.greenchili.surfmate.byd.cloud.FernGeblaese geblaese) {
             this.tempCelsius = tempCelsius;
             this.dauerMinuten = dauerMinuten;
+            this.geblaese = geblaese == null ? at.greenchili.surfmate.byd.cloud.FernGeblaese.AUTO : geblaese;
         }
         public String name() { return "climate-remote-on"; }
         public Capability cloudCapability() { return gueltig() ? Capability.AVAILABLE : Capability.NONE; }
@@ -713,7 +723,7 @@ public final class VehicleCommandRouter {
         public CloudOutcome executeViaCloud(BydCloudClient client, String vin) throws Exception {
             if (!gueltig()) return CloudOutcome.unsupported();
             return remoteCommand(client, vin, "OPENAIR",
-                    BydCloudClient.climateStartParams(tempCelsius, dauerMinuten));
+                    BydCloudClient.climateStartParams(tempCelsius, dauerMinuten, geblaese));
         }
         public CloudCapabilities.Feature cloudFeature() { return CloudCapabilities.Feature.CLIMATE; }
         public boolean gueltig() {

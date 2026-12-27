@@ -170,7 +170,8 @@ public final class Camping {
             lernen = new HeizLernen();
         }
         regler = tabelle == null ? null : new CampingRegler(tabelle, istProbe(heizwegEinstellung()));
-        if (tabelle != null && heizweg == null) heizweg = new RouterHeizweg(tabelle.cloudTemperatur, this::cloudProtokoll, () -> daten.get());
+        if (tabelle != null && heizweg == null) heizweg = new RouterHeizweg(tabelle.cloudTemperatur, this::cloudProtokoll, () -> daten.get())
+                .mitCloudGeblaese(Camping::cloudGeblaeseEinstellung);
         try {
             String z = lies(ZUSTAND_DATEI);
             if (z != null) {
@@ -411,7 +412,8 @@ public final class Camping {
             tabelleLaden();
             if (tabelle != null) {
                 regler = new CampingRegler(tabelle, istProbe(heizwegEinstellung()));
-                if (heizweg == null) heizweg = new RouterHeizweg(tabelle.cloudTemperatur, this::cloudProtokoll, () -> daten.get());
+                if (heizweg == null) heizweg = new RouterHeizweg(tabelle.cloudTemperatur, this::cloudProtokoll, () -> daten.get())
+                .mitCloudGeblaese(Camping::cloudGeblaeseEinstellung);
             }
         }
         planAusfuehren();
@@ -548,6 +550,17 @@ public final class Camping {
     static String heizwegEinstellung() {
         String w = heizwegQuelle.get();
         return WEG_PROBE.equals(w) || WEG_MIT_CLOUD.equals(w) || WEG_AUTO_AN.equals(w) ? w : WEG_PROBE;
+    }
+
+    /** 0.1.43.59 Einstellung camping.cloudGeblaese (ab Werk aus). Unlesbar = aus. */
+    static boolean cloudGeblaeseEinstellung() {
+        try {
+            JSONObject root = UnifiedConfigManager.loadConfig();
+            JSONObject c = root == null ? null : root.optJSONObject("camping");
+            return c != null && c.optBoolean("cloudGeblaese", false);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static String heizwegAusKonfig() {

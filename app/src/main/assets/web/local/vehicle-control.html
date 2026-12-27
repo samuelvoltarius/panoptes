@@ -33,7 +33,7 @@
     </script>
     <script src="../shared/app-shell.js?v=pn56"></script>
     <link rel="stylesheet" href="../shared/styles.css?v=pn21">
-    <link rel="stylesheet" href="../shared/vehicle-control.css?v=52">
+    <link rel="stylesheet" href="../shared/vehicle-control.css?v=53">
     <link rel="stylesheet" href="../shared/befehle-kacheln.css?v=2">
 </head>
 <body>
@@ -296,6 +296,34 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- 0.1.43.59: eigene Gebläse-Wahl für den Fernstart (OPENAIR); „Automatisch“ = Befehl wie bisher.
+                                 Bewusst nicht gespeichert: nach dem Neuladen gilt wieder „Automatisch“. -->
+                            <section class="vc-block vc-block--full vc-block--divider" id="fernGeblaeseSection" style="display:none;">
+                                <div class="vc-block-head">
+                                    <span class="vc-block-title" data-i18n="vehicle.fern_titel">Gebläse beim Fernstart</span>
+                                </div>
+                                <div class="vc-block-row">
+                                    <select id="fernStufe" class="vc-fern-wahl" aria-label="Gebläse beim Fernstart" data-i18n-attr="aria-label:vehicle.fern_titel">
+                                        <option value="" data-i18n="vehicle.fern_auto">Automatisch (wie bisher)</option>
+                                        <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                                        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                                        <option value="7">7</option>
+                                    </select>
+                                    <select id="fernRichtung" class="vc-fern-wahl" disabled aria-label="Wohin die Luft geht" data-i18n-attr="aria-label:vehicle.fern_richtung">
+                                        <option value="1" data-i18n="vehicle.fern_r1">Luft ins Gesicht</option>
+                                        <option value="2" data-i18n="vehicle.fern_r2" selected>Luft ins Gesicht und zu den Füßen</option>
+                                        <option value="3" data-i18n="vehicle.fern_r3">Luft zu den Füßen</option>
+                                        <option value="4" data-i18n="vehicle.fern_r4">Luft an die Scheibe und zu den Füßen</option>
+                                        <option value="5" data-i18n="vehicle.fern_r5">Luft an die Scheibe</option>
+                                    </select>
+                                    <select id="fernKuehlung" class="vc-fern-wahl" disabled aria-label="Kühlung" data-i18n-attr="aria-label:vehicle.fern_kuehlung">
+                                        <option value="" data-i18n="vehicle.fern_k_auto">Kühlung: Auto entscheidet</option>
+                                        <option value="an" data-i18n="vehicle.fern_k_an">Kühlung an</option>
+                                        <option value="aus" data-i18n="vehicle.fern_k_aus">Nur Gebläse, keine Kühlung</option>
+                                    </select>
+                                </div>
+                                <p class="vc-hint" data-i18n="vehicle.fern_hinweis">Gilt für „Klima an“, wenn das Auto aus ist. Noch nicht am echten Auto geprüft.</p>
+                            </section>
                             <!-- ── Remote preconditioning (cloud BOOKINGAIR) ──
                                  One scheduled remote-AC session: time, temperature and one of
                                  the OEM's five session lengths. Cloud-only — there is no local
@@ -729,7 +757,7 @@
             ];
             var chain = window.VC_LITE ? [] : window.VC_VENDOR_CHAIN.slice();
             chain.push('../shared/fahrzeug-foto.js?v=4');
-            chain.push('../shared/vehicle-control.js?v=vclite47');
+            chain.push('../shared/vehicle-control.js?v=vclite48');
             for (var i = 0; i < chain.length; i++) {
                 var s = document.createElement('script');
                 s.src = chain[i];

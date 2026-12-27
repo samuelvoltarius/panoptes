@@ -224,6 +224,31 @@
                     </div>
                 </div>
 
+                <!-- 0.1.43.59: Software-Update von BYD fürs Auto – nur Anzeige, startet nie eines -->
+                <div class="card" data-tab="status" id="bydUpdateCard" style="display:none;">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span data-i18n="byd_cloud.update_title">Software deines Autos</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="bydUpdateInhalt" role="status"></div>
+                        <div class="setting-row" style="border-bottom:none;">
+                            <div class="setting-info">
+                                <div class="setting-name" data-i18n="byd_cloud.update_meldung">Bei einem neuen Update Bescheid geben</div>
+                                <div class="setting-desc" data-i18n="byd_cloud.update_meldung_desc">Schickt dir einmal je Version eine Meldung aufs Handy und an Telegram.</div>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="bydUpdateMeldung" disabled onchange="PanoptesBydUpdate.meldung(this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Vehicle Data Source -->
                 <div class="card" data-tab="status" id="bydCloudMergeCard" style="display:none;">
                     <div class="card-header">
@@ -287,7 +312,8 @@
     <script src="../shared/core.js?v=pn10"></script>
     <script src="../shared/settings-hydration.js?v=1"></script>
     <!-- BydCloud module + SurvSettings stubs live in surveillance.js. -->
-    <script src="../shared/surveillance.js?v=survtoggle18"></script>
+    <script src="../shared/byd-update.js?v=1"></script>
+    <script src="../shared/surveillance.js?v=survtoggle19"></script>
     <script>
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');

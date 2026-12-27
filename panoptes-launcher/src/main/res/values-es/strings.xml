@@ -607,4 +607,5 @@
     <string name="acc_aus">Contacto quitado</string>
     <string name="nennung_veraendert">modificado</string>
     <string name="nennung_bearbeitet">editado</string>
+    <string name="nennung_eigen">3D: modelo propio</string>
 </resources>

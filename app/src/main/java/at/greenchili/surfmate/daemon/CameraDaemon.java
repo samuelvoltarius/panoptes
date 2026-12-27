@@ -1228,6 +1228,8 @@ public class CameraDaemon {
         at.greenchili.surfmate.gesundheit.GesundheitsDienst.start();
         // Rechte-Selbstheilung: 5 min nach dem Start und täglich prüfen, mit pm grant/appops wiederherstellen, sonst melden
         at.greenchili.surfmate.gesundheit.RechteHeilungsDienst.start(APP_PACKAGE_NAME());
+        // 0.1.43.59: Wechsel der Auto-Software erkennen, Service-Rest selten lesen (nur bei Auto an)
+        at.greenchili.surfmate.gesundheit.AutoSoftware.start();
         at.greenchili.surfmate.appupdate.AppUpdateDienst.start();
         // 0.1.21: nach jedem bestätigten Update einmal die BYD-Autostart-Freigabe wiederherstellen
         at.greenchili.surfmate.appupdate.AutostartNachUpdate.starteWaechter();
@@ -6650,6 +6652,11 @@ public class CameraDaemon {
         return result.get();
     }
 
+    /** 0.1.43.59: eine lokale Schloss-Lesung (0 unbekannt, 1 offen, 2 zu) für die Cloud-Schonung; nur lesen. */
+    public static int schlossRohLesen() {
+        return readDoorLockStatus();
+    }
+
     private static int readDoorLockStatusUnbounded() {
         if (sharedAppContext == null) return DOOR_STATE_INVALID;
         try {
@@ -6732,6 +6739,7 @@ public class CameraDaemon {
                 // removed.
                 try {
                     int state = readDoorLockStatus();
+                    at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance().merkeSchloss(state);
                     if (state == DOOR_STATE_LOCK) {
                         consecutiveUnlockReads = 0;
                         applyLockEvent(true, "ota-poll", transitionGeneration);
@@ -6763,7 +6771,7 @@ public class CameraDaemon {
                     restPollCounter = 0;
                     try {
                         at.greenchili.surfmate.byd.cloud.BydCloudDataProvider.getInstance()
-                                .refreshLockStateIfStale();
+                                .refreshLockStateAutomatik();   // 0.1.43.59: schont ein schlafendes Auto am Kabel
                         // The data provider fires its CloudLockStateListener
                         // automatically when the fetch reveals a transition,
                         // which we attached via attachCloudLockSource().

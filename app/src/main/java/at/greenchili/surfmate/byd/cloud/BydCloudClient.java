@@ -71,9 +71,17 @@ public final class BydCloudClient {
      * VOR dem Senden darf weiter den nächsten Weg (Proxy → direkt) nehmen.
      */
     private JSONObject postEinmal(String endpoint, JSONObject outer) throws IOException {
+        letzterFernbefehlMs = System.currentTimeMillis();
         TestPost t = testPost;
         if (t != null) return t.post(endpoint, outer, true);
         return transport.postSecureEinmal(endpoint, outer);
+    }
+
+    /** 0.1.43.59: wann zuletzt ein Fernbefehl hinausging (für {@link SchlafSchonung}); 0 = keiner. */
+    private static volatile long letzterFernbefehlMs;
+
+    static long letzterFernbefehlMs() {
+        return letzterFernbefehlMs;
     }
 
     private static final long CAPABILITY_CACHE_TTL_MS = 30L * 60L * 1000L;
@@ -354,6 +362,37 @@ public final class BydCloudClient {
         return BydCloudTransport.decryptRespondData(respondData, gesendet[0].contentKey);
     }
 
+    /** 0.1.43.59: nur lesen. Das Gegenstück zum Schreiben ({@code syncAutoUpgrade}) gibt es hier absichtlich nicht. */
+    static final String OTA_ENDPOINT = "/control/otaUpgrade/getOtaVersion";
+
+    /**
+     * 0.1.43.59: Software-Stand des Autos laut BYD (Feldnamen: pyBYD, MIT). Liest den bei BYD gespeicherten Stand, weckt
+     * das Auto nicht und startet nichts. Nur aus dem Tagesabruf ({@link CloudTagesAbruf}), höchstens einmal am Tag.
+     */
+    public JSONObject fetchOtaVersion(final String vin) throws IOException {
+        if (vin == null || vin.isEmpty()) throw new IOException("vin required");
+        BydCloudSession s = ensureSession();
+        final TokenEnvelope[] gesendet = new TokenEnvelope[1];
+        JSONObject response = postFahrzeugLesen(OTA_ENDPOINT, vin, s, new InnerBau() {
+            @Override
+            public JSONObject bau(long nowMs) throws Exception {
+                return otaInner(buildInner(nowMs), vin, config.language);
+            }
+        }, 0L, gesendet);
+        String code = response.optString("code", "");
+        if (!"0".equals(code)) throw new IOException("OTA version fetch failed: code=" + code);
+        String respondData = response.optString("respondData", "");
+        if (respondData.isEmpty() || gesendet[0] == null) throw new IOException("OTA version: empty respondData");
+        return BydCloudTransport.decryptRespondData(respondData, gesendet[0].contentKey);
+    }
+
+    /** Inneres Paket; {@code language} ist Pflicht (ohne antwortet BYD mit 1010), darum nie leer. */
+    static JSONObject otaInner(JSONObject basis, String vin, String sprache) throws Exception {
+        basis.put("vin", vin);
+        basis.put("language", sprache == null || sprache.trim().isEmpty() ? "en" : sprache.trim());
+        return basis;
+    }
+
     static final String ENERGY_ENDPOINT = "/vehicleInfo/vehicle/getEnergyConsumption";
 
     /** Inneres Paket der Energy-Abfrage (wie pyBYD); rein für den Test. */
@@ -596,6 +635,22 @@ public final class BydCloudClient {
             params.put("airSet", JSONObject.NULL);
         } catch (Exception e) {
             throw new IOException("Failed to build OPENAIR control parameters", e);
+        }
+        return params;
+    }
+
+    /**
+     * 0.1.43.59: wie oben, dazu die eigene Wahl für das Gebläse. {@link FernGeblaese#AUTO} (und null) ergibt genau
+     * denselben Befehl wie ohne Wahl.
+     */
+    public static JSONObject climateStartParams(double tempCelsius, int durationMinutes, FernGeblaese geblaese)
+            throws IOException {
+        JSONObject params = climateStartParams(tempCelsius, durationMinutes);
+        if (geblaese == null || geblaese.istAuto()) return params;
+        try {
+            geblaese.eintragen(params);
+        } catch (Exception e) {
+            throw new IOException("Failed to build OPENAIR fan parameters", e);
         }
         return params;
     }

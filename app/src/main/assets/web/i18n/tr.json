@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "Caydırma seçimi kaydedilemedi",
     "screen_deterrent_save_failed": "Ekran caydırması kaydedilemedi",
     "low_soc_cutoff_save_failed": "Batarya sınırı kaydedilemedi",
-    "screen_deterrent_server_error": "Sunucunun yanıtı:"
+    "screen_deterrent_server_error": "Sunucunun yanıtı:",
+    "byd_charge_waiting": "Şarj planını bekliyor"
   },
   "mqtt": {
     "tab_connections": "Bağlantılar",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Model yükleme çok uzun sürdü. “Tekrar dene” düğmesine dokun.",
     "ohne_bild": "Henüz araç görseli yok. Modelini seç.",
     "modell_waehlen": "Model seç",
-    "modell_liste_fehlt": "Model listesine şu an ulaşılamıyor. Sonra tekrar dene."
+    "modell_liste_fehlt": "Model listesine şu an ulaşılamıyor. Sonra tekrar dene.",
+    "fern_titel": "Uzaktan başlatmada fan",
+    "fern_auto": "Otomatik (eskisi gibi)",
+    "fern_richtung": "Havanın yönü",
+    "fern_r1": "Hava yüze",
+    "fern_r2": "Hava yüze ve ayaklara",
+    "fern_r3": "Hava ayaklara",
+    "fern_r4": "Hava ön cama ve ayaklara",
+    "fern_r5": "Hava ön cama",
+    "fern_kuehlung": "Soğutma",
+    "fern_k_auto": "Soğutma: araba karar verir",
+    "fern_k_an": "Soğutma açık",
+    "fern_k_aus": "Yalnızca fan, soğutma yok",
+    "fern_hinweis": "Araba kapalıyken “Klimayı aç” için geçerlidir. Henüz gerçek arabada denenmedi."
   },
   "roi": {
     "editing": "DÜZENLEME",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Bu erişimin ne kadar süreceğini seç.",
     "recommend_step_6": "BYD uygulamasından çık. Sonra ikinci e-postayla kaydol: gelen kodu gir ve bir parola belirle.",
     "recommend_step_7": "BYD uygulamasında Kilitle veya Kilidi aç’a dokun. Senden bir kumanda PIN’i oluşturman istenir.",
-    "recommend_step_8": "Şimdi ikinci e-postayı, parolayı ve kumanda PIN’ini Panoptes’e yaz."
+    "recommend_step_8": "Şimdi ikinci e-postayı, parolayı ve kumanda PIN’ini Panoptes’e yaz.",
+    "update_title": "Arabanın yazılımı",
+    "update_da": "BYD'nin araban için bir güncellemesi var",
+    "update_keins": "BYD'den yeni güncelleme yok",
+    "update_unbekannt": "Henüz sorulmadı. Panoptes günde bir kez sorar.",
+    "update_version": "Yeni sürüm: {v}",
+    "update_jetzt": "Şu an arabada: {v}",
+    "update_status_geplant": "Güncelleme zaten planlandı.",
+    "update_status_laeuft": "Güncelleme şu an sürüyor.",
+    "update_status_bereit": "Güncelleme hazır.",
+    "update_dauer": "BYD'ye göre yaklaşık {n} dakika sürer.",
+    "update_neues": "Yenilikler neler? (BYD'nin metni)",
+    "update_hinweis": "Güncellemeyi araç ekranından veya BYD uygulamasından kendin başlatırsın. Sonra Panoptes'in hâlâ çalıştığını kontrol et.",
+    "update_stand": "Soruldu: {zeit}",
+    "update_mehr": "Daha fazlası",
+    "update_weg": "Anladım",
+    "update_meldung": "Yeni güncelleme olunca haber ver",
+    "update_meldung_desc": "Her sürüm için bir kez telefonuna ve Telegram'a mesaj gönderir."
   },
   "telegram": {
     "page_title": "Telegram bildirimleri",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "Yeni sürüm çalışıyor. Panoptes onu birkaç dakika daha izliyor.",
     "upd_ph_back": "Yeni sürüm düzgün çalışmadı. Panoptes öncekine döndü.",
     "upd_auto_planned": "Araç en az 10 dakika park halinde kalınca kendiliğinden gelir.",
-    "upd_regeln": "Güncellemeler şöyle gelir: Sürüş sırasında asla. Sen başlatırsan (burada, ekranda, Telegram’da veya telefonda) araç P’deyse ve Bekçi o an kayıt yapmıyorsa hemen olur, kontak açıkken de; aksi halde park ettikten yaklaşık 10 dakika sonra. Kendiliğinden yalnızca araç en az 10 dakika kapalıysa. Bu sırada Bekçi birkaç dakika kapalıdır. Yeni sürüm düzgün çalışmazsa Panoptes en geç 30 dakika içinde öncekine döner. Otomatik başlatmayı da sonrasında Panoptes kendisi yeniden açar.",
+    "upd_regeln": "Güncellemeler şöyle gelir: Sürüş sırasında asla. Sen başlatırsan (burada, ekranda, Telegram’da veya telefonda) araç P’deyse ve Bekçi o an kayıt yapmıyorsa hemen olur, kontak açıkken de; aksi halde park ettikten yaklaşık 10 dakika sonra. Kendiliğinden yalnızca araç en az 10 dakika kapalıysa. Bu sırada Bekçi birkaç dakika kapalıdır. Yeni sürüm düzgün çalışmazsa Panoptes en geç 30 dakika içinde öncekine döner. Otomatik başlatmayı da sonrasında Panoptes kendisi yeniden açar. Kendiliğinden 01:45 ile 03:15 arasında, 22:00 ile 22:20 arasında ve aracın günlük yeniden başlatması sırasında asla gelmez. Panoptes Launcher yüklüyse o da güncellenir.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "yüklü değil",
     "upd_launcher_hinweis": "Panoptes Launcher yüklü değil. Bu bir hata değil. Uygulamalar ve ekran → Launcher’ı ayarla altından kurabilirsin.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Gözlük",
     "paired_art_dienst": "Hizmet",
-    "paired_art_web": "Web arayüzü"
+    "paired_art_web": "Web arayüzü",
+    "upd_ruhe": "Sessiz saat nedeniyle bekliyor. Araç en az 10 dakika kapalı kalınca güncelleme {zeit} itibarıyla kendiliğinden gelir."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Tekerlek takımlarını ekle ve değiştirdikten sonra “Takılı”ya dokun. Panoptes her takımın kilometresini sayar.",
     "seit": "takılı olduğu tarih: {datum}",
     "montiert": "Takılı",
-    "rad_dazu": "Tekerlek takımı ekle"
+    "rad_dazu": "Tekerlek takımı ekle",
+    "service_titel": "Araca göre servis",
+    "service_hinweis": "Araca göre bir sonraki servise bu kadar kaldı. Hangisi önce gelirse o geçerli.",
+    "service_tage": "{tage} gün kaldı",
+    "service_km": "{km} km kaldı",
+    "service_stand": "Araçtan okunma tarihi: {datum}",
+    "service_erinnern": "Telefonda hatırlat",
+    "service_erinnern_hinweis": "Bir kez 30 gün veya 1.000 km önce, bir kez de servis zamanı gelince."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Kayıt telefonuna yalnızca orada “Telefona indir”e dokunursan gelir.",

@@ -420,13 +420,21 @@ public final class VehicleCloudSnapshot {
     }
 
     // ── Charging state translation ──────────────────────────────────────
-    // Cloud: -1=UNKNOWN, 0=NOT_CHARGING, 1=CHARGING, 15=CONNECTED
+    // Cloud: -1=UNKNOWN, 0=NOT_CHARGING, 1=CHARGING, 9=wartet auf den Ladeplan (pyBYD Issue 20), 15=CONNECTED
     // SDK:   0=ready, 1=charging, 2=finished, 3=discharging
+
+    /** 0.1.43.59: angesteckt, das Laden beginnt erst zur geplanten Zeit. */
+    public static final int LADEN_WARTET_AUF_PLAN = 9;
+
+    public boolean wartetAufLadeplan() {
+        return chargingState == LADEN_WARTET_AUF_PLAN;
+    }
 
     public int getChargingStateAsSdk() {
         switch (chargingState) {
             case 0:  return 0; // NOT_CHARGING → ready
             case 1:  return 1; // CHARGING → charging
+            case LADEN_WARTET_AUF_PLAN: return 0; // lädt (noch) nicht – wie 15, damit keine Ladesitzung entsteht
             case 15: return 0; // CONNECTED (not charging) → ready
             default: return -1;
         }

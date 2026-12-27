@@ -87,7 +87,7 @@ class FahrzeugBildTest {
 
     @Test
     fun namensnennungNurFuerCcByUndZustandAnDenAnkern() {
-        for (a in alle) assertEquals(a, NAZH, katalog.nennung[a])
+        for (a in alle) assertEquals(a, if (a == "seagull") KernModelle.EIGEN else NAZH, katalog.nennung[a])
         assertEquals("seagull", bild("Dolphin Surf")); assertEquals("seagull", bild("dolphin-surf"))
         assertNull(bild("shark"))
         assertEquals("seal-u", bild("Seal U"))
@@ -147,6 +147,7 @@ class FahrzeugBildTest {
         val roh = org.json.JSONObject(lies("src/main/assets/fahrzeug/katalog.json"))
         assertEquals(manifest.getInt("version"), roh.getInt("manifestVersion"))
         val modelle = roh.getJSONObject("modelle")
+        val eigene = org.json.JSONObject(File(basis(), "../tools/launcher_eigene_modelle.json").readText())
         val top = HashSet<String>()
         val liste = manifest.getJSONArray("models")
         for (i in 0 until liste.length()) {
@@ -154,9 +155,12 @@ class FahrzeugBildTest {
             if (!m.optBoolean("top", false) || !m.optBoolean("verfuegbar", true)) continue
             val id = m.getString("id"); top += id
             val e = modelle.getJSONObject(id)
-            assertEquals("$id: dieselbe GLB wie Panoptes", m.getString("sha256"), e.getString("sha256"))
-            assertEquals(id, m.getString("license"), e.getString("lizenz"))
-            assertEquals(id, m.getString("license").startsWith("CC-BY"), !e.isNull("namensnennung"))
+            // Eigenes Launcher-Bild: „kern“ hält fest, was Panoptes für dasselbe Auto als 3D liefert
+            val k = e.optJSONObject("kern") ?: e
+            assertEquals("$id: eigenes Bild nur mit Eintrag", eigene.has(id), k !== e)
+            assertEquals("$id: dieselbe GLB wie Panoptes", m.getString("sha256"), k.getString("sha256"))
+            assertEquals(id, m.getString("license"), k.getString("lizenz"))
+            assertEquals(id, m.getString("license").startsWith("CC-BY"), !k.isNull("namensnennung"))
             assertTrue("$id: Datei im Katalog", m.getString("file") == "$id.glb")
         }
         assertEquals("katalog.json = Manifest-Einträge mit top", top, alle)
@@ -174,6 +178,44 @@ class FahrzeugBildTest {
         assertEquals(manifest.getString("modellBitteUrl"), roh.getString("bitteUrl"))
         val w = File(basis(), "../tools/launcher_fahrzeugbilder.py").readText()
         assertTrue(w.contains("m.get(\"top\") is True") && w.contains("sha(p + \".teil\") != m[\"sha256\"]"))
+    }
+
+    /** Dolphin Surf: Bild aus dem eigenen Modell, Fotovorlagen in beiden Listen; unter dem 3D-Auto steht der Urheber des Kern-Modells. */
+    @Test
+    fun eigenesSurfBildUndEhrlicheNennungUnterDem3d() {
+        val eigen = org.json.JSONObject(File(basis(), "../tools/launcher_eigene_modelle.json").readText()).getJSONObject("seagull")
+        val e = org.json.JSONObject(lies("src/main/assets/fahrzeug/katalog.json")).getJSONObject("modelle").getJSONObject("seagull")
+        assertEquals(eigen.getString("sha256"), e.getString("sha256"))
+        val fotos = eigen.getJSONArray("fotovorlagen")
+        assertEquals(7, fotos.length())
+        val listen = listOf(lies("src/main/assets/fahrzeug/QUELLEN.md"), File(basis(), "../app/src/main/assets/licenses/MODELLE_LIZENZEN.md").readText())
+        for (i in 0 until fotos.length()) for (l in listen) {
+            val f = fotos.getJSONObject(i)
+            assertTrue(f.getString("datei"), l.contains(f.getString("quelle")) && l.contains("von " + f.getString("urheber")))
+        }
+        // 3D-Seite: Stand beim Bau, dann die Liste des laufenden Kerns; andere Modelle wie das Bild
+        assertEquals(mapOf("seagull" to NAZH), katalog.kern)
+        assertEquals(NAZH, FahrzeugBild.nennung3d(katalog, "seagull", null))
+        assertEquals(KernModelle.EIGEN, FahrzeugBild.nennung3d(katalog, "seagull", KernModelle.EIGEN))
+        assertEquals(NAZH, FahrzeugBild.nennung3d(katalog, "seal", null))
+        assertNull("CC0 braucht keine", FahrzeugBild.nennung3d(katalog, "seagull", ""))
+        val manifest = File(basis(), "../app/src/main/assets/web/shared/models/manifest.json").readText()
+        assertEquals("gleiche Nennung wie das Werkzeug", katalog.kern["seagull"], KernModelle.lesen(manifest)!!["seagull"])
+        assertEquals(mapOf("a" to KernModelle.EIGEN, "b" to ""), KernModelle.lesen("""{"models":[{"id":"a","license":"eigenes Modell"},{"id":"b","license":"CC0-1.0"}]}"""))
+        assertNull(KernModelle.lesen("kaputt")); assertNull(KernModelle.lesen(null))
+        // Abfrage gedrosselt, ein Fehler löscht nichts
+        KernModelle.leeren(); var fragen = 0
+        KernModelle.holen(1_000) { fragen++; """{"models":[{"id":"seagull","license":"eigenes Modell"}]}""" }
+        KernModelle.holen(2_000) { fragen++; null }
+        KernModelle.holen(1_000 + KernModelle.NEU_MS) { fragen++; null }
+        KernModelle.holen(2_000 + KernModelle.NEU_MS) { fragen++; null }
+        assertEquals(2, fragen); assertEquals(KernModelle.EIGEN, KernModelle.nennung("seagull"))
+        KernModelle.leeren()
+        assertEquals("3D: our own model", Namensnennung.lokal(KernModelle.EIGEN, "a", "b", "3D: our own model"))
+        for (d in listOf("values", "values-de", "values-fr", "values-it", "values-nl", "values-es", "values-pt", "values-tr", "values-pl", "values-hu"))
+            assertTrue(d, lies("src/main/res/$d/strings.xml").contains("name=\"nennung_eigen\""))
+        assertTrue(lies("src/main/java/at/greenchili/panoptes/launcher/FahrtAnsicht.kt").contains("FahrzeugBild.nennung3d(a, m)"))
+        assertTrue(lies("src/main/java/at/greenchili/panoptes/launcher/BuehnenKachel.kt").contains("FahrzeugBild.nennung3d(ctx, m)"))
     }
 
     /** Projektinhaber 13.11.: Modell ohne gutes 3D → frei lizenziertes Foto mit Namensnennung und Bitte um ein 3D-Modell. */

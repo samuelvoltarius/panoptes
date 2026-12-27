@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "The warn-off choice was not stored",
     "screen_deterrent_save_failed": "The screen warn-off was not stored",
     "low_soc_cutoff_save_failed": "The battery limit was not stored",
-    "screen_deterrent_server_error": "The server replied with"
+    "screen_deterrent_server_error": "The server replied with",
+    "byd_charge_waiting": "Waiting for the charging schedule"
   },
   "mqtt": {
     "tab_connections": "Links",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Model load timed out. Tap Retry.",
     "ohne_bild": "No car picture yet. Choose your model.",
     "modell_waehlen": "Choose model",
-    "modell_liste_fehlt": "The model list is not reachable right now. Please try again later."
+    "modell_liste_fehlt": "The model list is not reachable right now. Please try again later.",
+    "fern_titel": "Fan for remote start",
+    "fern_auto": "Automatic (as before)",
+    "fern_richtung": "Where the air goes",
+    "fern_r1": "Air to the face",
+    "fern_r2": "Air to the face and feet",
+    "fern_r3": "Air to the feet",
+    "fern_r4": "Air to the windscreen and feet",
+    "fern_r5": "Air to the windscreen",
+    "fern_kuehlung": "Cooling",
+    "fern_k_auto": "Cooling: the car decides",
+    "fern_k_an": "Cooling on",
+    "fern_k_aus": "Fan only, no cooling",
+    "fern_hinweis": "Applies to “Climate on” when the car is off. Not yet tested on a real car."
   },
   "roi": {
     "editing": "EDIT MODE",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Pick how long this access should last.",
     "recommend_step_6": "Sign out of the BYD app. Then register with the second email: enter the code you receive and set a password.",
     "recommend_step_7": "In the BYD app, tap Lock or Unlock. It asks you to create a control PIN.",
-    "recommend_step_8": "Now type the second email, the password and the control PIN into Panoptes."
+    "recommend_step_8": "Now type the second email, the password and the control PIN into Panoptes.",
+    "update_title": "Your car's software",
+    "update_da": "BYD has an update for your car",
+    "update_keins": "No new update from BYD",
+    "update_unbekannt": "Not checked yet. Panoptes checks once a day.",
+    "update_version": "New version: {v}",
+    "update_jetzt": "Now in the car: {v}",
+    "update_status_geplant": "The update is already scheduled.",
+    "update_status_laeuft": "The update is running now.",
+    "update_status_bereit": "The update is ready.",
+    "update_dauer": "Takes about {n} minutes according to BYD.",
+    "update_neues": "What is new? (text from BYD)",
+    "update_hinweis": "You start the update yourself, on the car screen or in the BYD app. Afterwards, check that Panoptes still runs.",
+    "update_stand": "Checked: {zeit}",
+    "update_mehr": "More about it",
+    "update_weg": "Got it",
+    "update_meldung": "Tell me about a new update",
+    "update_meldung_desc": "Sends you one message per version, to your phone and to Telegram."
   },
   "telegram": {
     "page_title": "Telegram alerts",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "New version is running. Panoptes keeps an eye on it for a few minutes.",
     "upd_ph_back": "The new version did not run properly. Panoptes went back to the previous one.",
     "upd_auto_planned": "Arrives on its own once the car has been parked for at least 10 minutes.",
-    "upd_regeln": "How updates arrive: never while driving. Started by you (here, on the display, in Telegram or on the phone) it runs right away when the car is in P and the guard is not recording, also with the ignition on; otherwise about 10 minutes after you park. On its own only when the car has been off for at least 10 minutes. The guard is off for a few minutes meanwhile. If the new version does not run properly, Panoptes goes back to the previous one within 30 minutes. Afterwards Panoptes turns autostart back on by itself.",
+    "upd_regeln": "How updates arrive: never while driving. Started by you (here, on the display, in Telegram or on the phone) it runs right away when the car is in P and the guard is not recording, also with the ignition on; otherwise about 10 minutes after you park. On its own only when the car has been off for at least 10 minutes. The guard is off for a few minutes meanwhile. If the new version does not run properly, Panoptes goes back to the previous one within 30 minutes. Afterwards Panoptes turns autostart back on by itself. On its own never between 01:45 and 03:15, between 22:00 and 22:20, or around the daily restart of the car. If the Panoptes Launcher is installed, it is updated too.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "not installed",
     "upd_launcher_hinweis": "The Panoptes launcher is not installed. That is not an error. You can set it up under Apps & display → Set up launcher.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Glasses",
     "paired_art_dienst": "Service",
-    "paired_art_web": "Web interface"
+    "paired_art_web": "Web interface",
+    "upd_ruhe": "Waiting because of the quiet time. The update arrives on its own from {zeit}, once the car has been off for at least 10 minutes."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Add your sets of wheels and tap “Fitted” after changing them. Panoptes counts the kilometres for each set.",
     "seit": "fitted since {datum}",
     "montiert": "Fitted",
-    "rad_dazu": "Add set of wheels"
+    "rad_dazu": "Add set of wheels",
+    "service_titel": "Service according to the car",
+    "service_hinweis": "This is how much is left until the next service, according to the car. Whichever comes first counts.",
+    "service_tage": "{tage} days left",
+    "service_km": "{km} km left",
+    "service_stand": "Read from the car on {datum}",
+    "service_erinnern": "Remind me on my phone",
+    "service_erinnern_hinweis": "Once 30 days or 1,000 km before, and once when the service is due."
   },
   "einrichtung_p10": {
     "ereignis_handy": "A clip only goes to your phone when you tap “Save to phone” there.",

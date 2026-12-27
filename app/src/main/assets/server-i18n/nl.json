@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Reikt niet – nieuwe route?",
         "note": "Tijdens een begeleide route, één keer per route als de accu niet tot de volgende stop of het doel reikt. Alleen de naam en aankomst in procent, nooit een locatie. Er gaat niets automatisch naar de navigatie."
+      },
+      "vehicle_byd_update": {
+        "label": "BYD-update voor de auto",
+        "note": "Alleen als je het aanzet op de pagina ‘BYD-account’. Eén keer per versie."
       }
     },
     "cloud_uebergabe_titel": "‘{0}’ wil de BYD-cloud overdragen",
@@ -515,7 +519,10 @@
     "launcher_installiert": "Launcher {0} is geïnstalleerd.",
     "update_verfuegbar": "Panoptes {0} is beschikbaar",
     "update_zurueck": "De update is niet gelukt, Panoptes draait weer op {0}.",
-    "neuer_pc_band_titel": "Nieuwe pc: {0}"
+    "neuer_pc_band_titel": "Nieuwe pc: {0}",
+    "pflege_service": "Onderhoudsbeurt volgens de auto",
+    "byd_update_titel": "BYD heeft een update voor je auto",
+    "byd_update_text": "Versie {0}. Kijk na de update of Panoptes nog werkt."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Nachtscherm na",
         "help": "Zonder aanraking wordt het scherm na zoveel seconden het donkere nachtscherm."
+      },
+      "cloudGeblaese": {
+        "title": "Ventilator meesturen via de BYD-cloud",
+        "help": "Geldt alleen als Panoptes via de BYD-cloud verwarmt terwijl de auto uit is. Uit: de auto regelt de ventilator zelf, zoals voorheen. Nog niet op een echte auto getest."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Autostart",
     "autostart_fehlt": "Na de update heeft Panoptes nog één keer de autostart-toestemming nodig. Tik op het display van de auto op de startpagina van Panoptes op „Automatisch starten weer aanzetten”.",
     "autostart_pruefen": "Na de update: hoe de BYD-autostartschakelaar werkt, verschilt per model. Panoptes heeft daar niets veranderd. Zet de auto één keer uit en weer aan en kijk of Panoptes vanzelf start.",
-    "launcher_home": "Na de update is de Panoptes-launcher niet meer je startscherm. Open de launcher één keer en kies hem opnieuw als startscherm."
+    "launcher_home": "Na de update is de Panoptes-launcher niet meer je startscherm. Open de launcher één keer en kies hem opnieuw als startscherm.",
+    "auto_software_titel": "Autosoftware gewijzigd",
+    "auto_software_text": "BYD heeft de software van de auto gewijzigd: {0} → {1}. Panoptes controleert nu zijn rechten en de camera’s."
   },
   "pc": {
     "push_neu": "Nieuwe pc aangemeld: {0}",

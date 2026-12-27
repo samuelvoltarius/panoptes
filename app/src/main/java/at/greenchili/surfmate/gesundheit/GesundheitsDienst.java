@@ -55,7 +55,25 @@ public final class GesundheitsDienst {
                 logger.warn("takt: " + t.getMessage());
             }
         }, 90, TAKT_MS / 1000, TimeUnit.SECONDS);
+        ausfuehrer = exec;
         instance = d;
+    }
+
+    private static volatile ScheduledExecutorService ausfuehrer;
+
+    /** 0.1.43.59: eine Prüfung (Kamerabilder, Wächter) jetzt außer der Reihe, gleiche Regeln wie im Takt. */
+    public static void anstossen() {
+        GesundheitsDienst d = instance;
+        ScheduledExecutorService exec = ausfuehrer;
+        if (d == null || exec == null) return;
+        exec.execute(() -> {
+            try {
+                d.takt(System.currentTimeMillis());
+                logger.info("angestoßen: " + d.letzterStand);
+            } catch (Throwable t) {
+                logger.warn("angestoßen: " + t.getMessage());
+            }
+        });
     }
 
     /** GET /api/gesundheit. */

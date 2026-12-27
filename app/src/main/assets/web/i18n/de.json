@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "Die Abschreckung ließ sich nicht speichern",
     "screen_deterrent_save_failed": "Die Bildschirm-Abschreckung ließ sich nicht speichern",
     "low_soc_cutoff_save_failed": "Die Akku-Grenze ließ sich nicht speichern",
-    "screen_deterrent_server_error": "Der Server antwortet mit"
+    "screen_deterrent_server_error": "Der Server antwortet mit",
+    "byd_charge_waiting": "Wartet auf den Ladeplan"
   },
   "mqtt": {
     "tab_connections": "Verbindungen",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Das Modell braucht zu lange. Tippe auf „Nochmal“.",
     "ohne_bild": "Noch kein Fahrzeugbild. Wähle dein Modell.",
     "modell_waehlen": "Modell wählen",
-    "modell_liste_fehlt": "Die Modellliste ist gerade nicht erreichbar. Versuch es später nochmal."
+    "modell_liste_fehlt": "Die Modellliste ist gerade nicht erreichbar. Versuch es später nochmal.",
+    "fern_titel": "Gebläse beim Fernstart",
+    "fern_auto": "Automatisch (wie bisher)",
+    "fern_richtung": "Wohin die Luft geht",
+    "fern_r1": "Luft ins Gesicht",
+    "fern_r2": "Luft ins Gesicht und zu den Füßen",
+    "fern_r3": "Luft zu den Füßen",
+    "fern_r4": "Luft an die Scheibe und zu den Füßen",
+    "fern_r5": "Luft an die Scheibe",
+    "fern_kuehlung": "Kühlung",
+    "fern_k_auto": "Kühlung: Auto entscheidet",
+    "fern_k_an": "Kühlung an",
+    "fern_k_aus": "Nur Gebläse, keine Kühlung",
+    "fern_hinweis": "Gilt für „Klima an“, wenn das Auto aus ist. Noch nicht am echten Auto geprüft."
   },
   "roi": {
     "editing": "BEARBEITEN",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Wähle, wie lange dieser Zugang gelten soll.",
     "recommend_step_6": "Melde dich in der BYD-App ab. Registriere dich dann mit der zweiten E-Mail: Code eingeben und ein Passwort festlegen.",
     "recommend_step_7": "Tippe in der BYD-App auf Sperren oder Entsperren. Dort wirst du nach einer Steuer-PIN gefragt.",
-    "recommend_step_8": "Gib die zweite E-Mail, das Passwort und die Steuer-PIN jetzt in Panoptes ein."
+    "recommend_step_8": "Gib die zweite E-Mail, das Passwort und die Steuer-PIN jetzt in Panoptes ein.",
+    "update_title": "Software deines Autos",
+    "update_da": "BYD hat ein Update für dein Auto",
+    "update_keins": "Kein neues Update von BYD",
+    "update_unbekannt": "Noch nicht abgefragt. Panoptes fragt einmal am Tag.",
+    "update_version": "Neue Version: {v}",
+    "update_jetzt": "Jetzt im Auto: {v}",
+    "update_status_geplant": "Das Update ist schon geplant.",
+    "update_status_laeuft": "Das Update läuft gerade.",
+    "update_status_bereit": "Das Update ist bereit.",
+    "update_dauer": "Dauert laut BYD etwa {n} Minuten.",
+    "update_neues": "Was ist neu? (Text von BYD)",
+    "update_hinweis": "Das Update startest du selbst, am Autobildschirm oder in der BYD-App. Schau danach, ob Panoptes noch läuft.",
+    "update_stand": "Abgefragt: {zeit}",
+    "update_mehr": "Mehr dazu",
+    "update_weg": "Verstanden",
+    "update_meldung": "Bei einem neuen Update Bescheid geben",
+    "update_meldung_desc": "Schickt dir einmal je Version eine Meldung aufs Handy und an Telegram."
   },
   "telegram": {
     "page_title": "Telegram-Meldungen",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "Neue Version läuft. Panoptes beobachtet sie noch ein paar Minuten.",
     "upd_ph_back": "Die neue Version lief nicht sauber. Panoptes ist zur vorigen zurückgekehrt.",
     "upd_auto_planned": "Kommt von selbst, sobald das Auto mindestens 10 Minuten abgestellt ist.",
-    "upd_regeln": "So kommen Updates: Nie während der Fahrt. Selbst gestartet (hier, am Display, in Telegram oder am Handy) geht es sofort, wenn das Auto in P steht und der Wächter nicht gerade aufnimmt, auch mit Zündung an; sonst etwa 10 Minuten nach dem Abstellen. Von selbst nur, wenn das Auto mindestens 10 Minuten aus ist. Der Wächter ist dabei ein paar Minuten aus. Läuft die neue Version nicht sauber, kehrt Panoptes nach spätestens 30 Minuten zur vorigen zurück. Den Autostart gibt Panoptes danach selbst wieder frei.",
+    "upd_regeln": "So kommen Updates: Nie während der Fahrt. Selbst gestartet (hier, am Display, in Telegram oder am Handy) geht es sofort, wenn das Auto in P steht und der Wächter nicht gerade aufnimmt, auch mit Zündung an; sonst etwa 10 Minuten nach dem Abstellen. Von selbst nur, wenn das Auto mindestens 10 Minuten aus ist. Der Wächter ist dabei ein paar Minuten aus. Läuft die neue Version nicht sauber, kehrt Panoptes nach spätestens 30 Minuten zur vorigen zurück. Den Autostart gibt Panoptes danach selbst wieder frei. Von selbst nie zwischen 01:45 und 03:15, zwischen 22:00 und 22:20 und rund um den täglichen Neustart des Autos. Ist der Panoptes Launcher installiert, kommt er mit.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "nicht installiert",
     "upd_launcher_hinweis": "Der Panoptes Launcher ist nicht installiert. Das ist kein Fehler. Einrichten kannst du ihn unter Apps & Display → Launcher einrichten.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Brille",
     "paired_art_dienst": "Dienst",
-    "paired_art_web": "Weboberfläche"
+    "paired_art_web": "Weboberfläche",
+    "upd_ruhe": "Wartet wegen der Ruhezeit. Das Update kommt von selbst ab {zeit}, sobald das Auto mindestens 10 Minuten aus ist."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Leg deine Radsätze an und tipp nach dem Wechsel auf „Montiert“. Panoptes zählt die Kilometer je Satz.",
     "seit": "montiert seit {datum}",
     "montiert": "Montiert",
-    "rad_dazu": "Radsatz hinzufügen"
+    "rad_dazu": "Radsatz hinzufügen",
+    "service_titel": "Service laut Auto",
+    "service_hinweis": "So viel ist es laut Auto noch bis zum nächsten Service. Was zuerst kommt, zählt.",
+    "service_tage": "Noch {tage} Tage",
+    "service_km": "Noch {km} km",
+    "service_stand": "Vom Auto gelesen am {datum}",
+    "service_erinnern": "Am Handy erinnern",
+    "service_erinnern_hinweis": "Einmal 30 Tage oder 1.000 km vorher und einmal, wenn der Service fällig ist."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Auf dein Handy kommt ein Clip nur, wenn du dort auf „Aufs Handy laden“ tippst.",

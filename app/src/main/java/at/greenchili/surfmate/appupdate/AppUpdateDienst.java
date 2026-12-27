@@ -126,6 +126,10 @@ public final class AppUpdateDienst {
          * ein veralteter Gang (Zündung aus, Poller gestoppt) ist null = unbekannt. Standard: wie {@link #gangP()}.
          */
         default Boolean gangPFrisch() { return gangP(); }
+        /** 0.1.43.59: Zeitzone für die {@link UpdateRuhe}; null = keine Ruhezeiten (nur in Tests). */
+        default java.time.ZoneId ruheZone() { return null; }
+        /** 0.1.43.59: Rohwert von {@link UpdateRuhe#NEUSTART_EIGENSCHAFT} oder null. */
+        default String neustartZeit() { return null; }
         /** 0.1.43.20: BYDs Stromverwaltung legt das System belegt gerade schlafen (zusätzliche Bremse, unbekannt = false). */
         default boolean bydSchlaeftGleich() { return false; }
         /** Update-Hinweis zeigen; true = steht wirklich am Display. */
@@ -300,11 +304,12 @@ public final class AppUpdateDienst {
             }
         }
         // 0.1.38.9: kommt der Launcher mit einem gemeldeten Panoptes-Update mit, sagt das schon dessen Meldung
+        // 0.1.43.59: mit einem stillen Update kommt er ebenso still mit
         boolean mit;
-        synchronized (lock) { mit = launcherKommtMit(verfuegbar, env.installierterVc(), st) && !lautlos(verfuegbar); }
+        synchronized (lock) { mit = launcherKommtMit(verfuegbar, env.installierterVc(), st); }
         for (UpdateMeldung.Meldung me : raus) {
             if (mit && UpdateMeldung.LAUNCHER_VERFUEGBAR.equals(me.art)) {
-                logger.info("Update-Meldung: " + me + " steht schon in der Panoptes-Meldung");
+                logger.info("Update-Meldung: " + me + " kommt mit dem Panoptes-Update");
                 continue;
             }
             logger.info("Update-Meldung: " + me);
@@ -549,8 +554,8 @@ public final class AppUpdateDienst {
 
     /**
      * 0.1.38.9 (04.11.: der Launcher soll dort stehen, wo man Panoptes updatet): Kommt der Launcher mit dem
-     * nächsten getippten Panoptes-Update mit? Nur wenn er installiert ist, die Freigabe neuer ist und Panoptes selbst
-     * ein neueres Update hat. Von selbst (automatisch, still) kommt er nie mit (LauncherRegel: nur auf Tipp).
+     * nächsten Panoptes-Update mit? Nur wenn er installiert ist, die Freigabe neuer ist und Panoptes selbst
+     * ein neueres Update hat. Ab 0.1.43.59 gilt das auch für ein Panoptes-Update, das von selbst kommt.
      */
     static boolean launcherKommtMit(Freigabe f, int installiertVc, LauncherPaket.Stand st) {
         return f != null && f.versionCode > installiertVc && f.launcher != null && f.launcher.apkUrl() != null
@@ -633,7 +638,11 @@ public final class AppUpdateDienst {
                 long geladen = geladenBytes();
                 o.put("geladenBytes", geladen > 0 ? geladen : JSONObject.NULL);
                 long ab = UpdateRegel.automatischAb(l, automatischFuer(verfuegbar), pruefenAn(), ausSeit);
-                o.put("automatischGeplant", ab > 0 ? ab : JSONObject.NULL);
+                // 0.1.43.59: in einer Ruhezeit verschoben: Grund (nacht|abend|neustart) und ab wann es wieder geht
+                String ruhe = ab > 0 ? ruheGrund() : null;
+                long frei = ruhe == null ? -1 : UpdateRuhe.freiAb(env.jetzt(), env.ruheZone(), neustartSek());
+                o.put("ruhezeit", ruhe == null ? JSONObject.NULL : new JSONObject().put("grund", ruhe).put("bis", frei));
+                o.put("automatischGeplant", ab > 0 ? Math.max(ab, frei) : JSONObject.NULL);
                 o.put("vorgemerkt", vorgemerkt());
                 o.put("launcher", launcherTeil(verfuegbar, env.installierterVc(), lst)
                         // 0.1.43.3 (U1): warum der Launcher beim letzten Lauf nicht mitkam; unbekannter Stand sichtbar
@@ -851,6 +860,11 @@ public final class AppUpdateDienst {
     void takt() {
         long now = env.jetzt();
         try {
+            launcherNachSelbstUpdate();   // vor der Update-Meldung, sie löscht die Marke stillVc
+        } catch (Throwable t) {
+            logger.warn("Launcher nach Selbst-Update: " + t.getMessage());
+        }
+        try {
             updateMeldungTakt(now);
         } catch (Throwable t) {
             logger.warn("Update-Meldung: " + t.getMessage());
@@ -878,14 +892,23 @@ public final class AppUpdateDienst {
                     ? UpdateHinweis.vorgemerktAb(l, hinweis, kanal(), vorgemerktFrei(), now, ausSeit)
                     : UpdateRegel.automatischAb(l, automatischFuer(verfuegbar), pruefenAn(), ausSeit);
             if (ab < 0 || now < ab || installiertGerade) return;
+            // 0.1.43.59: von selbst nie in einer Ruhezeit; eine Vormerkung kommt aus einem Tipp und bleibt erlaubt
+            String ruhe = alsVorgemerkt ? null : ruheGrund();
+            if (ruhe != null) {
+                if (!ruhe.equals(ruheProtokolliert)) logger.info("automatisch: verschoben, Ruhezeit (" + ruhe + ")");
+                ruheProtokolliert = ruhe;
+                return;
+            }
+            ruheProtokolliert = null;
             installiertGerade = true;
             laufVorgemerkt = alsVorgemerkt;
             laufGetippt = false;
             laufGescheitert = false;
             f = verfuegbar;
-            // 0.1.38.9: eine Vormerkung kommt aus einem Tipp, dann kommt der Launcher mit; von selbst nie
-            // 0.1.43.3 (U1): ob er mitkommt, entscheidet launcherMitnehmen direkt vor dem Skript mit frischem Stand
-            laufDarfLauncher = alsVorgemerkt;
+            // 0.1.43.59 (Befund Auto 27.12.: Launcher blieb beim Selbst-Update auf vC 52): er kommt auch mit, wenn Panoptes
+            // von selbst kommt. Ob er wirklich mitkommt, entscheidet launcherMitnehmen direkt vor dem Skript (U1)
+            laufDarfLauncher = true;
+            laufVonSelbst = !alsVorgemerkt;
             // 0.1.38.8: kleines Update von selbst: danach keine Meldung (Marke übersteht den Neustart des Daemons)
             still = !alsVorgemerkt && lautlos(f);
             if (still) {
@@ -911,13 +934,40 @@ public final class AppUpdateDienst {
                 }
                 laufVorgemerkt = false;
                 laufDarfLauncher = false;
+                laufVonSelbst = false;
             }
         }
     }
 
+    /** 0.1.43.59: dieser Lauf kam weder aus einem Tipp noch aus einer Vormerkung: {@link UpdateRuhe} gilt bis zum Start. */
+    volatile boolean laufVonSelbst;   // paketweit nur für Tests
+    private String ruheProtokolliert;
+
+    private long neustartSek() {
+        return UpdateRuhe.neustartSek(env.neustartZeit());
+    }
+
+    /** Ruhezeit jetzt ({@link UpdateRuhe#sperre}) oder null. */
+    private String ruheGrund() {
+        return UpdateRuhe.sperre(env.jetzt(), env.ruheZone(), neustartSek());
+    }
+
+    /** Warum der Launcher jetzt nicht von selbst installiert werden darf (Auto nicht aus, Ruhezeit) oder null. */
+    private String selbstGrund() {
+        String an;
+        synchronized (lock) { an = UpdateRegel.nichtAus(lage()); }
+        return an != null ? an : ruheAlsGrund();
+    }
+
+    /** Wie {@link #ruheGrund}, als Launcher-Grund {@code ruhezeit_nacht|abend|neustart}. */
+    private String ruheAlsGrund() {
+        String r = ruheGrund();
+        return r == null ? null : "ruhezeit_" + r;
+    }
+
     /**
-     * 0.1.38.9: Dieser Lauf darf den Launcher mitbringen (aus einem Tipp oder einer Vormerkung aus einem Tipp; von
-     * selbst nie). 0.1.43.3 (U1): ob er wirklich mitkommt, entscheidet {@link #launcherMitnehmen} mit frischem Stand.
+     * 0.1.38.9: Dieser Lauf darf den Launcher mitbringen (Tipp, Vormerkung und ab 0.1.43.59 auch von selbst).
+     * 0.1.43.3 (U1): ob er wirklich mitkommt, entscheidet {@link #launcherMitnehmen} mit frischem Stand.
      */
     volatile boolean laufDarfLauncher;   // paketweit nur für Tests
 
@@ -987,6 +1037,7 @@ public final class AppUpdateDienst {
             }
             launcherUebersprungenGrund = grund != null ? grund : tor;
             launcherUebersprungenUm = env.jetzt();
+            speichern();   // 0.1.43.59: der Grund ging sonst mit dem Neustart gleich danach verloren (Status zeigte null)
             if (st != null && st.bekannt) {
                 launcherStandCache = st;   // frisch und sicher: gleich für Status und Karte
                 launcherStandZeit = env.jetzt();
@@ -998,7 +1049,7 @@ public final class AppUpdateDienst {
         if (grund != null) {
             String z = "Launcher nicht mitgenommen: " + grund + " (am Gerät " + am + ", Freigabe " + fl + ")";
             logger.info(z);
-            // von selbst / ohne Launcher in der Freigabe ist der Normalfall – nur echte Lücken ins update.log
+            // ohne Launcher in der Freigabe ist der Normalfall – nur echte Lücken ins update.log
             if (!UEBERSPRUNGEN_NICHT_GETIPPT.equals(grund) && !UEBERSPRUNGEN_KEIN_LAUNCHER.equals(grund)) env.updateLog(z);
             return;
         }
@@ -1009,7 +1060,7 @@ public final class AppUpdateDienst {
             logger.warn(z);
             env.updateLog(z);
             launcherEreignis(f.launcher.versionCode, "fehler@" + tor);
-            nachholenMerken(f, tor);
+            nachholenMerken(f, tor, laufVonSelbst);
             return;
         }
         String ende = null;
@@ -1017,7 +1068,7 @@ public final class AppUpdateDienst {
             String z = "Launcher " + fl + " kommt mit dem Panoptes-Update mit (am Gerät " + am + ")";
             logger.info(z);
             env.updateLog(z);
-            ende = launcherAusfuehren(f.launcher, mobil);
+            ende = launcherAusfuehren(f.launcher, mobil, laufVonSelbst);
         } catch (Throwable t) {
             ende = "ausnahme";
             String z = "Launcher " + fl + " mit Panoptes abgebrochen (ausnahme): " + kurz(t.getMessage());
@@ -1036,7 +1087,7 @@ public final class AppUpdateDienst {
             nachholenVergessen("installiert");
         } else if (nachholbar(ende)) {
             env.updateLog("Launcher " + fl + " wird nach dem Panoptes-Update nachgeholt (" + ende + ")");
-            nachholenMerken(f, ende);
+            nachholenMerken(f, ende, laufVonSelbst);
         }
     }
 
@@ -1048,7 +1099,9 @@ public final class AppUpdateDienst {
      * {@link #launcherNachholenTakt} ihn nach, sobald Panoptes auf der Version des Laufs steht, keine Deploy-Sperre
      * mehr liegt (Selbstbestätigung fertig) und das Launcher-Tor offen ist. Gleiche Prüfungen wie immer (Adresse,
      * sha256, Signatur, {@link LauncherRegel}); höchstens {@value #NACHHOLEN_MAX_VERSUCHE} Versuche in
-     * {@value #NACHHOLEN_GUELTIG_STD} h. Die Einwilligung ist die des Tipps für dieses Update – von selbst nie.
+     * {@value #NACHHOLEN_GUELTIG_STD} h. Die Einwilligung ist die des Tipps für dieses Update. 0.1.43.59: nach einem
+     * Update von selbst ({@link #nachholenSelbst}) nur, solange der Modus das erlaubt, bei „Auto aus“ seit mindestens
+     * 10 Minuten und außerhalb der {@link UpdateRuhe}.
      */
     static final int NACHHOLEN_MAX_VERSUCHE = 3;
     static final int NACHHOLEN_GUELTIG_STD = 24;
@@ -1060,13 +1113,52 @@ public final class AppUpdateDienst {
     private long nachholenSeit;
     private int nachholenVersuche;
     private String nachholenGrund;
+    /** 0.1.43.59: gemerkt aus einem Lauf von selbst (strengeres Tor). */
+    private boolean nachholenSelbst;
+    /** Seit wann das Auto für ein Nachholen von selbst ununterbrochen aus ist (−1 = nicht). */
+    private long nachholenAusSeit = -1;
+    private boolean selbstUpdateGeprueft;
+
+    /**
+     * 0.1.43.59: Diese Panoptes-Version kam still von selbst ({@link #stillVc}), der Launcher derselben Freigabe aber
+     * nicht mit – so macht es der Updater bis 0.1.43.58, der das Update auf diese Version noch ausführt. Einmal je Start
+     * zum Nachholen vormerken; ob er installiert und älter ist, prüft {@link #nachholenEntscheid}.
+     */
+    void launcherNachSelbstUpdate() {
+        Freigabe f;
+        synchronized (lock) {
+            if (selbstUpdateGeprueft) return;
+            selbstUpdateGeprueft = true;
+            f = verfuegbar;
+            if (stillVc <= 0 || stillVc != env.installierterVc() || nachholenVc > 0) return;
+            if (f == null || f.versionCode != stillVc || f.launcher == null || f.launcher.apkUrl() == null) return;
+        }
+        LauncherPaket.Stand st = launcherStandGemerkt();
+        if (st.bekannt && (!st.installiert() || !LauncherRegel.neuer(f.launcher, st.versionCode))) return;
+        nachholenMerken(f, "von_selbst", true);
+        env.updateLog("Launcher " + f.launcher.versionName + " (vC " + f.launcher.versionCode
+                + ") kam beim Update von selbst nicht mit – wird nachgeholt");
+    }
+
+    /** Zusätzliches Tor fürs Nachholen von selbst: Grund oder null. Mit {@code lock} aufrufen. */
+    private String nachholenSelbstTor(long now) {
+        if (!pruefenAn() || !automatisch() && !korrekturen()) return "modus";
+        String an = UpdateRegel.nichtAus(lage());
+        if (an != null) {
+            nachholenAusSeit = -1;
+            return an;
+        }
+        if (nachholenAusSeit < 0) nachholenAusSeit = now;
+        if (now - nachholenAusSeit < UpdateRegel.AUTOMATISCH_NACH_MS) return "auto_gerade_aus";
+        return ruheAlsGrund();
+    }
 
     /** Lohnt ein späterer Versuch? Nie nach falscher Signatur (das wird nicht besser). */
     static boolean nachholbar(String grund) {
         return grund != null && !"signatur".equals(grund);
     }
 
-    private void nachholenMerken(Freigabe f, String grund) {
+    private void nachholenMerken(Freigabe f, String grund, boolean selbst) {
         if (f == null || f.launcher == null) return;
         synchronized (lock) {
             if (nachholenVc != f.launcher.versionCode) {
@@ -1074,7 +1166,10 @@ public final class AppUpdateDienst {
                 nachholenPanoptesVc = f.versionCode;
                 nachholenSeit = env.jetzt();
                 nachholenVersuche = 0;
+                nachholenSelbst = selbst;
+                nachholenAusSeit = -1;
             }
+            nachholenSelbst &= selbst;   // ein Tipp genügt, danach gilt das Tor für Getipptes
             nachholenGrund = grund;
             speichern();
         }
@@ -1090,6 +1185,7 @@ public final class AppUpdateDienst {
             nachholenSeit = 0;
             nachholenVersuche = 0;
             nachholenGrund = null;
+            nachholenSelbst = false;
             speichern();
         }
         String z = "Launcher-Nachholen (vC " + vc + ") beendet: " + warum;
@@ -1125,6 +1221,7 @@ public final class AppUpdateDienst {
         int pvc;
         long seit;
         int versuche;
+        boolean selbst;
         Freigabe f;
         boolean panoptesLaeuft;
         synchronized (lock) {
@@ -1133,6 +1230,7 @@ public final class AppUpdateDienst {
             pvc = nachholenPanoptesVc;
             seit = nachholenSeit;
             versuche = nachholenVersuche;
+            selbst = nachholenSelbst;
             f = verfuegbar;
             panoptesLaeuft = installiertGerade || phase != null || launcherLaeuft
                     || new File(env.basis(), ".deploy.lock").exists();
@@ -1149,6 +1247,10 @@ public final class AppUpdateDienst {
             synchronized (lock) {
                 LauncherRegel.Lage l = launcherLage();
                 tor = LauncherRegel.nichtWeil(l, false);   // ohne WLAN-Einwilligung: wartet dann aufs WLAN
+                if (selbst) {
+                    String zu = nachholenSelbstTor(env.jetzt());
+                    if (tor == null) tor = zu;
+                }
             }
         }
         String e = nachholenEntscheid(vc, pvc, seit, versuche, env.jetzt(), env.installierterVc(), f, st,
@@ -1171,7 +1273,7 @@ public final class AppUpdateDienst {
         env.updateLog(z);
         String ende;
         try {
-            ende = launcherAusfuehren(f.launcher, false);
+            ende = launcherAusfuehren(f.launcher, false, selbst);
         } catch (Throwable t) {
             ende = "ausnahme";
             env.updateLog("Launcher-Nachholen abgebrochen (ausnahme): " + kurz(t.getMessage()));
@@ -1506,7 +1608,7 @@ public final class AppUpdateDienst {
             }
             // 0.1.15: altes und neues Panoptes-Zertifikat (Rotation mit Lineage), nie zurück von neu auf alt.
             // Passt es nicht, würde pm install scheitern – Daemons gar nicht erst stoppen.
-            String grund = Freigabe.signaturPasst(ApkZertifikat.sha256(teil), env.installiertesZertifikat());
+            String grund = Freigabe.signaturPasst(panoptesZertifikatLeser.apply(teil), env.installiertesZertifikat());
             if (grund != null) {
                 scheitern("signatur", grund, teil);
                 return;
@@ -1518,6 +1620,7 @@ public final class AppUpdateDienst {
                     return;   // Teildatei bleibt geprüft liegen, kein zweiter Download
                 }
             }
+            if (inRuhezeitVerschoben()) return;   // langer Download: Teildatei bleibt geprüft liegen
             apk.delete();
             if (!teil.renameTo(apk)) {
                 scheitern("nicht_erreichbar", "Umbenennen fehlgeschlagen", teil);
@@ -1534,6 +1637,11 @@ public final class AppUpdateDienst {
                     apk.delete();
                     return;
                 }
+            }
+            if (inRuhezeitVerschoben()) {   // der Launcher-Download davor kann gedauert haben
+                //noinspection ResultOfMethodCallIgnored
+                apk.renameTo(teil);
+                return;
             }
             File sperre = new File(env.basis(), ".deploy.lock");
             if (!sperre.mkdir()) {
@@ -1566,6 +1674,15 @@ public final class AppUpdateDienst {
         } catch (Exception e) {
             scheitern("nicht_erreichbar", e.getMessage(), teil);
         }
+    }
+
+    /** 0.1.43.59: Lauf von selbst in einer Ruhezeit? Dann Phase zurück, der nächste Takt danach macht weiter. */
+    private boolean inRuhezeitVerschoben() {
+        String ruhe = laufVonSelbst ? ruheGrund() : null;
+        if (ruhe == null) return false;
+        synchronized (lock) { phase = null; prozent = null; }
+        logger.info("Installation verschoben: Ruhezeit (" + ruhe + ")");
+        return true;
     }
 
     /** Teildatei je Version und erwarteter Prüfsumme – nie zwei Stände in einer Datei. */
@@ -1781,6 +1898,11 @@ public final class AppUpdateDienst {
      * sonst der Grund des Abbruchs (steht dann auch in update.log, im Log und als Ereignis).
      */
     String launcherAusfuehren(Freigabe.Launcher f, boolean mobil) {
+        return launcherAusfuehren(f, mobil, false);
+    }
+
+    /** {@code vonSelbst} (0.1.43.59): zusätzlich nur bei „Auto aus“ und nie in einer Ruhezeit laden oder installieren. */
+    private String launcherAusfuehren(Freigabe.Launcher f, boolean mobil, boolean vonSelbst) {
         File dd = env.arbeitsordner();
         //noinspection ResultOfMethodCallIgnored
         dd.mkdirs();
@@ -1801,6 +1923,7 @@ public final class AppUpdateDienst {
                     l.laeuft = false;
                     nicht = LauncherRegel.nichtWeil(l, mobil);
                 }
+                if (nicht == null && vonSelbst) nicht = selbstGrund();
                 if (nicht != null) {
                     return launcherScheitern(f, nicht, "Download pausiert bei " + teil.length() + " B", null);
                 }
@@ -1831,6 +1954,8 @@ public final class AppUpdateDienst {
             if (!Freigabe.zulaessig(cert) || eigen == null || !eigen.equals(cert)) {
                 return launcherScheitern(f, "signatur", "Zertifikat " + cert, teil);
             }
+            String zu = vonSelbst ? selbstGrund() : null;
+            if (zu != null) return launcherScheitern(f, zu, "verschoben, fertig geladen", null);   // Teildatei bleibt
             synchronized (lock) { launcherPhase = "installiert"; }
             File apk = new File(dd, "neu-launcher-" + f.versionCode + ".apk");
             //noinspection ResultOfMethodCallIgnored
@@ -1890,6 +2015,8 @@ public final class AppUpdateDienst {
      * hier eine Attrappe ein (die Prüfung dahinter – Panoptes-Zertifikat und gleich wie das installierte – bleibt).
      */
     java.util.function.Function<File, String> launcherZertifikatLeser = ApkZertifikat::sha256;
+    /** 0.1.43.59: ebenso für die Panoptes-APK (nur Tests setzen etwas anderes ein, die Prüfung bleibt). */
+    java.util.function.Function<File, String> panoptesZertifikatLeser = ApkZertifikat::sha256;
 
     /**
      * 0.1.43.43 (Befund Auto 09.12., .41 → .42: „kommt mit“ stand da, „installiert“ nicht): Die Erfolgszeile in
@@ -2081,6 +2208,10 @@ public final class AppUpdateDienst {
             nachholenSeit = j.optLong("launcherNachholenSeit", 0);
             nachholenVersuche = j.optInt("launcherNachholenVersuche", 0);
             nachholenGrund = j.isNull("launcherNachholenGrund") ? null : j.optString("launcherNachholenGrund", null);
+            nachholenSelbst = j.optBoolean("launcherNachholenSelbst", false);
+            launcherUebersprungenGrund = j.isNull("launcherUebersprungenGrund") ? null
+                    : j.optString("launcherUebersprungenGrund", null);
+            launcherUebersprungenUm = j.optLong("launcherUebersprungenUm", -1);
         } catch (Exception e) {
             verfuegbar = null;
         }
@@ -2108,7 +2239,11 @@ public final class AppUpdateDienst {
                     .put("umstellungMelden", umstellungMelden).put("umstellungKarte", umstellungKarte)
                     .put("launcherNachholenVc", nachholenVc).put("launcherNachholenPanoptesVc", nachholenPanoptesVc)
                     .put("launcherNachholenSeit", nachholenSeit).put("launcherNachholenVersuche", nachholenVersuche)
-                    .put("launcherNachholenGrund", nachholenGrund == null ? JSONObject.NULL : nachholenGrund);
+                    .put("launcherNachholenGrund", nachholenGrund == null ? JSONObject.NULL : nachholenGrund)
+                    .put("launcherNachholenSelbst", nachholenSelbst)
+                    .put("launcherUebersprungenGrund", launcherUebersprungenGrund == null ? JSONObject.NULL
+                            : launcherUebersprungenGrund)
+                    .put("launcherUebersprungenUm", launcherUebersprungenUm);
             File f = standDatei();
             File tmp = new File(f.getPath() + ".tmp");
             Files.write(tmp.toPath(), j.toString().getBytes(StandardCharsets.UTF_8));
@@ -2396,6 +2531,10 @@ public final class AppUpdateDienst {
         }
 
         @Override public long jetzt() { return System.currentTimeMillis(); }
+        @Override public java.time.ZoneId ruheZone() { return java.time.ZoneId.systemDefault(); }
+        @Override public String neustartZeit() {
+            return at.greenchili.surfmate.util.SystemWert.lies(UpdateRuhe.NEUSTART_EIGENSCHAFT);
+        }
 
         @Override
         public boolean setzeConfig(java.util.Map<String, Object> werte) {

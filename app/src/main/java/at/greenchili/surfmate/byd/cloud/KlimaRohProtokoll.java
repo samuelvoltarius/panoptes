@@ -83,6 +83,10 @@ public final class KlimaRohProtokoll {
                     .append(" timeSpan=").append(p.opt("timeSpan"))
                     .append(" remoteMode=").append(p.opt("remoteMode"))
                     .append(" cycleMode=").append(p.opt("cycleMode"));
+            // 0.1.43.59: eigene Gebläse-Wahl, damit der Test am Auto im Protokoll nachlesbar ist
+            for (String k : new String[]{"windLevel", "windMode", "acSwitch"}) {
+                if (p.has(k)) b.append(' ').append(k).append('=').append(p.opt(k));
+            }
         }
         return b.toString();
     }

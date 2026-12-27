@@ -375,6 +375,15 @@
       "severity": "warn",
       "defaultClickUrl": "/local/vehicle-control.html",
       "note": "0.1.43.57: only with the opt-in battery heating before departure, once when switching it off failed after several tries."
+    },
+    {
+      "id": "vehicle.byd_update",
+      "label": "BYD update for the car",
+      "group": "Vehicle",
+      "defaultEnabled": true,
+      "severity": "info",
+      "defaultClickUrl": "/local/byd-cloud.html#status",
+      "note": "0.1.43.59: only with the opt-in switch on the BYD account page (off by default), once per version. Panoptes never starts a BYD update. TelegramSink sends it with category UPDATE."
     }
   ],
   "telegramHinweis": "Telegram-Kategorien (0.1.11, Koordination): NUR Ein/Aus je Kategorie; stufe dient nur der Sortierung/Anzeige. Eine Quelle für Web, Cockpit und Kern. key = Schlüssel im Abschnitt telegram.",
@@ -673,7 +682,8 @@
       "id": "updates",
       "label": "Updates",
       "push": [
-        "system.updates"
+        "system.updates",
+        "vehicle.byd_update"
       ],
       "telegram": [
         "updateAlerts"

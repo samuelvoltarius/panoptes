@@ -280,6 +280,7 @@ public class WebSitzungRechteTest {
             public boolean an() { return true; }
             public int tagesMb() { return PcZugang.TAGES_MB; }
         };
+        PcZugang.vergessen();   // ein anderer Test im selben Prozess kann „aus“ gemerkt haben
         String pc = k.anlegenGebunden("PC", Kopplungen.ART_PC, Collections.singletonList(Kopplungen.RECHT_WEB), 1L, 0L);
         assertNotNull(pc);
         Set<String> zu = menge(WebSitzungRechte.stand(true, pc, k).getJSONArray("gesperrt"));

@@ -55,6 +55,11 @@ public final class TelegramSink implements NotificationBus.Sink {
             if ("system.updates".equals(event.category)) {
                 return;
             }
+            // 0.1.43.59: BYD-Update fürs Auto – kommt nur mit eigenem Schalter (ab Werk aus), dann wie „Updates“
+            if (at.greenchili.surfmate.byd.cloud.BydUpdateMeldung.KATEGORIE.equals(event.category)) {
+                TelegramNotifier.sendMessage("🚗 *" + md(event.title) + "*\n" + md(event.body), "UPDATE");
+                return;
+            }
             // 0.1.38.8 Fahrzeug-Aktionen (FahrzeugAktionen) melden Telegram selbst (CRITICAL), hier nur Push
             if (at.greenchili.surfmate.byd.routing.FahrzeugAktionen.PUSH_KATEGORIE.equals(event.category)) {
                 return;

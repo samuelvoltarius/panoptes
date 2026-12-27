@@ -450,6 +450,10 @@
       "navi_reicht_nicht": {
         "label": "Reicht nicht – neue Route?",
         "note": "Während einer geführten Route einmal je Route, wenn der Akku bis zum nächsten Stopp oder Ziel nicht reicht. Nur Name und Ankunft in Prozent, nie ein Ort. Ins Navi geht nichts automatisch."
+      },
+      "vehicle_byd_update": {
+        "label": "BYD-Update fürs Auto",
+        "note": "Nur wenn du es auf der Seite „BYD-Konto“ einschaltest. Einmal je Version."
       }
     },
     "cloud_uebergabe_titel": "„{0}“ will die BYD-Cloud übergeben",
@@ -509,7 +513,10 @@
     "launcher_installiert": "Launcher {0} ist installiert.",
     "update_verfuegbar": "Panoptes {0} ist da",
     "update_zurueck": "Update hat nicht geklappt, Panoptes läuft wieder auf {0}.",
-    "neuer_pc_band_titel": "Neuer PC: {0}"
+    "neuer_pc_band_titel": "Neuer PC: {0}",
+    "pflege_service": "Service laut Auto",
+    "byd_update_titel": "BYD hat ein Update für dein Auto",
+    "byd_update_text": "Version {0}. Schau nach dem Update, ob Panoptes noch läuft."
   },
   "parking": {
     "notify": {
@@ -2499,6 +2506,10 @@
       "nachtNachSekunden": {
         "title": "Nachtbildschirm nach",
         "help": "Ohne Berührung wird der Bildschirm nach so vielen Sekunden zum dunklen Nachtbildschirm."
+      },
+      "cloudGeblaese": {
+        "title": "Gebläse über die BYD-Cloud mitschicken",
+        "help": "Gilt nur, wenn Panoptes bei ausgeschaltetem Auto über die BYD-Cloud heizt. Aus: Das Auto regelt das Gebläse selbst, wie bisher. Noch nicht am echten Auto geprüft."
       }
     },
     "tiermodus": {
@@ -3354,7 +3365,9 @@
     "autostart_titel": "Autostart",
     "autostart_fehlt": "Nach dem Update braucht Panoptes einmal die Autostart-Freigabe. Bitte am Auto-Display auf der Startseite von Panoptes „Autostart wieder einschalten“ antippen.",
     "autostart_pruefen": "Nach dem Update: Wie der Autostart-Schalter bei BYD wirkt, ist je nach Modell verschieden. Panoptes hat dort nichts umgestellt. Schalte das Auto einmal aus und wieder ein und schau, ob Panoptes von selbst startet.",
-    "launcher_home": "Nach dem Update ist der Panoptes Launcher nicht mehr dein Startbildschirm. Öffne den Launcher einmal und wähle ihn wieder als Startbildschirm."
+    "launcher_home": "Nach dem Update ist der Panoptes Launcher nicht mehr dein Startbildschirm. Öffne den Launcher einmal und wähle ihn wieder als Startbildschirm.",
+    "auto_software_titel": "Auto-Software geändert",
+    "auto_software_text": "BYD hat die Software des Autos geändert: {0} → {1}. Panoptes prüft jetzt seine Rechte und die Kameras."
   },
   "pc": {
     "push_neu": "Neuer PC angemeldet: {0}",

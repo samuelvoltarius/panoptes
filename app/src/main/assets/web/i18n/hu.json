@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "Az elriasztás beállítását nem sikerült menteni",
     "screen_deterrent_save_failed": "A képernyős elriasztást nem sikerült menteni",
     "low_soc_cutoff_save_failed": "Az akkuhatárt nem sikerült menteni",
-    "screen_deterrent_server_error": "A szerver válasza:"
+    "screen_deterrent_server_error": "A szerver válasza:",
+    "byd_charge_waiting": "Az ütemezett töltésre vár"
   },
   "mqtt": {
     "tab_connections": "Kapcsolatok",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "A modell betöltése túl sokáig tart. Koppints az „Újra” gombra.",
     "ohne_bild": "Még nincs autókép. Válaszd ki a modelled.",
     "modell_waehlen": "Modell választása",
-    "modell_liste_fehlt": "A modelllista most nem érhető el. Próbáld meg később."
+    "modell_liste_fehlt": "A modelllista most nem érhető el. Próbáld meg később.",
+    "fern_titel": "Ventilátor távoli indításkor",
+    "fern_auto": "Automatikus (mint eddig)",
+    "fern_richtung": "Merre fújjon a levegő",
+    "fern_r1": "Levegő az arcra",
+    "fern_r2": "Levegő az arcra és a lábra",
+    "fern_r3": "Levegő a lábra",
+    "fern_r4": "Levegő a szélvédőre és a lábra",
+    "fern_r5": "Levegő a szélvédőre",
+    "fern_kuehlung": "Hűtés",
+    "fern_k_auto": "Hűtés: az autó dönt",
+    "fern_k_an": "Hűtés be",
+    "fern_k_aus": "Csak ventilátor, hűtés nélkül",
+    "fern_hinweis": "A(z) „Klíma be” gombra érvényes, ha az autó ki van kapcsolva. Valódi autón még nincs kipróbálva."
   },
   "roi": {
     "editing": "SZERKESZTÉS",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Válaszd ki, meddig legyen érvényes ez a hozzáférés.",
     "recommend_step_6": "Jelentkezz ki a BYD appból. Utána regisztrálj a második e-maillel: add meg a kapott kódot, és állíts be jelszót.",
     "recommend_step_7": "A BYD appban koppints a Lezárás vagy a Feloldás gombra. Ott kér majd egy vezérlő PIN-t.",
-    "recommend_step_8": "Most írd be a Panoptesbe a második e-mailt, a jelszót és a vezérlő PIN-t."
+    "recommend_step_8": "Most írd be a Panoptesbe a második e-mailt, a jelszót és a vezérlő PIN-t.",
+    "update_title": "Az autód szoftvere",
+    "update_da": "A BYD-nek van egy frissítése az autódhoz",
+    "update_keins": "Nincs új frissítés a BYD-től",
+    "update_unbekannt": "Még nincs lekérdezve. A Panoptes naponta egyszer kérdezi le.",
+    "update_version": "Új verzió: {v}",
+    "update_jetzt": "Most az autóban: {v}",
+    "update_status_geplant": "A frissítés már be van ütemezve.",
+    "update_status_laeuft": "A frissítés éppen fut.",
+    "update_status_bereit": "A frissítés készen áll.",
+    "update_dauer": "A BYD szerint körülbelül {n} percig tart.",
+    "update_neues": "Mi az újdonság? (a BYD szövege)",
+    "update_hinweis": "A frissítést te indítod el, az autó képernyőjén vagy a BYD alkalmazásban. Utána nézd meg, hogy a Panoptes még fut-e.",
+    "update_stand": "Lekérdezve: {zeit}",
+    "update_mehr": "Továbbiak",
+    "update_weg": "Értem",
+    "update_meldung": "Szólj, ha új frissítés van",
+    "update_meldung_desc": "Verziónként egy üzenetet küld a telefonodra és a Telegramra."
   },
   "telegram": {
     "page_title": "Telegram-értesítések",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "Fut az új verzió. A Panoptes még pár percig figyeli.",
     "upd_ph_back": "Az új verzió nem futott rendesen. A Panoptes visszaállt az előzőre.",
     "upd_auto_planned": "Magától megérkezik, amint az autó legalább 10 perce le van parkolva.",
-    "upd_regeln": "Így jönnek a frissítések: menet közben soha. Ha te indítod (itt, a kijelzőn, Telegramban vagy telefonon), azonnal megy, ha az autó P-ben áll és az Őr épp nem vesz fel, bekapcsolt gyújtás mellett is; egyébként kb. 10 perccel a leparkolás után. Magától csak akkor, ha az autó legalább 10 perce ki van kapcsolva. Az Őr közben pár percre leáll. Ha az új verzió nem fut rendesen, a Panoptes legkésőbb 30 percen belül visszaáll az előzőre. Az automatikus indítást utána a Panoptes magától újra engedélyezi.",
+    "upd_regeln": "Így jönnek a frissítések: menet közben soha. Ha te indítod (itt, a kijelzőn, Telegramban vagy telefonon), azonnal megy, ha az autó P-ben áll és az Őr épp nem vesz fel, bekapcsolt gyújtás mellett is; egyébként kb. 10 perccel a leparkolás után. Magától csak akkor, ha az autó legalább 10 perce ki van kapcsolva. Az Őr közben pár percre leáll. Ha az új verzió nem fut rendesen, a Panoptes legkésőbb 30 percen belül visszaáll az előzőre. Az automatikus indítást utána a Panoptes magától újra engedélyezi. Magától soha 01:45 és 03:15 között, 22:00 és 22:20 között, valamint az autó napi újraindítása körül. Ha a Panoptes Launcher telepítve van, az is frissül.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "nincs telepítve",
     "upd_launcher_hinweis": "A Panoptes Launcher nincs telepítve. Ez nem hiba. Itt állíthatod be: Appok és kijelző → Launcher beállítása.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Szemüveg",
     "paired_art_dienst": "Szolgáltatás",
-    "paired_art_web": "Webfelület"
+    "paired_art_web": "Webfelület",
+    "upd_ruhe": "A csendes időszak miatt vár. A frissítés magától jön {zeit} után, amint az autó legalább 10 perce ki van kapcsolva."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Vedd fel a kerékgarnitúráidat, és csere után koppints a „Felszerelve” gombra. A Panoptes garnitúránként számolja a kilométereket.",
     "seit": "felszerelve: {datum}",
     "montiert": "Felszerelve",
-    "rad_dazu": "Garnitúra hozzáadása"
+    "rad_dazu": "Garnitúra hozzáadása",
+    "service_titel": "Szerviz az autó szerint",
+    "service_hinweis": "Az autó szerint ennyi van hátra a következő szervizig. Az számít, amelyik előbb jön el.",
+    "service_tage": "Még {tage} nap",
+    "service_km": "Még {km} km",
+    "service_stand": "Az autóból kiolvasva: {datum}",
+    "service_erinnern": "Emlékeztessen a telefonon",
+    "service_erinnern_hinweis": "Egyszer 30 nappal vagy 1000 km-rel előtte, és egyszer, amikor a szerviz esedékes."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Felvétel csak akkor kerül a telefonodra, ha ott a „Letöltés telefonra” gombra koppintasz.",

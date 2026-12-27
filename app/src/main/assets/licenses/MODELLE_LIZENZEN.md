@@ -65,12 +65,25 @@ Die Bilder `vehicle_*.webp` sind für Panoptes mit `tools/render_vehicle_art.py`
 
 Der Panoptes Launcher zeigt eine Dreiviertel-Ansicht des eigenen Autos, gerendert mit Blender aus denselben Modellen
 wie oben (eine Modellquelle: `web/shared/models/manifest.json`, Einträge mit `"top": true`, gleiche GLB per SHA-256;
-`tools/launcher_fahrzeugbilder.py`): CC-BY-Modelle von Nazh Design (seagull, seal, seal-u, dolphin, atto3) mit
-sichtbarer Namensnennung „3D: Nazh Design · CC BY 4.0 · verändert“. Nur diese fünf; die Panoptes-Eigenbauten haben
-dort kein Rendering (13.11.). Verändert:
+`tools/launcher_fahrzeugbilder.py`): CC-BY-Modelle von Nazh Design (seal, seal-u, dolphin, atto3) mit
+sichtbarer Namensnennung „3D: Nazh Design · CC BY 4.0 · verändert“ und der Dolphin Surf aus einem eigenen Modell („3D: eigenes
+Modell“, siehe unten). Nur diese fünf; die übrigen Panoptes-Eigenbauten haben dort kein Rendering (13.11.). Verändert:
 eigene Kamera und Studiolicht, Lack als eigener Auszug (die echte Lackfarbe rechnet der Launcher ein), Zuschnitt 16:9.
 Dazu eigene Szenen-Hintergründe aus selbst gebauten Blender-Szenen (`tools/render_launcher_szenen.py`). Keine KI-Bilder,
 keine fremden Bilder. Liste im Launcher: `assets/fahrzeug/QUELLEN.md`.
+
+Dolphin Surf im Launcher-Bild: selbst gebautes 3D-Modell (Panoptes, 27.12.2026), ohne Schriftzug und Markenzeichen. Die Form
+ist an diesen Fotos von Wikimedia Commons vermessen; die Fotos selbst sind weder im Modell noch im Bild enthalten:
+- „BYD Dolphin Surf IAA 2025 DSC 2118.jpg“ von Alexander-93, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2118.jpg
+- „BYD Dolphin Surf 165911.jpg“ von Trop86, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_165911.jpg
+- „BYD Dolphin Surf 184412.jpg“ von Trop86, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_184412.jpg
+- „BYD Dolphin Surf 170120.jpg“ von Trop86, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_170120.jpg
+- „BYD Dolphin Surf 192057886.jpg“ von Trop86, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_192057886.jpg
+- „2025 BYD Dolphin Surf.jpg“ von Pamsimhaho, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:2025_BYD_Dolphin_Surf.jpg
+- „BYD Seagull 009.jpg“ von Quzhouliulian, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), Quelle https://commons.wikimedia.org/wiki/File:BYD_Seagull_009.jpg
+
+Das Bild auf der Fahrzeugseite von Panoptes ist dasselbe. Das drehbare 3D-Modell (`seagull.glb`) ist weiterhin „2023 BYD
+Seagull“ von Nazh Design (oben). Zeigt der Launcher dieses 3D-Modell, steht dort auch dessen Namensnennung.
 
 Fotos statt Zeichnung (13.11.): Modelle ohne gutes 3D-Modell können im Manifest ein frei lizenziertes Foto
 tragen (`"photo"`: Datei, SHA-256, Urheber, Lizenz, Quelle). Erlaubt sind nur CC0, gemeinfrei, CC BY und CC BY-SA;
@@ -78,8 +91,8 @@ die Namensnennung „Foto: <Urheber> · <Lizenz>“ steht sichtbar unter dem Fot
 Veränderung. Urheber und Quelle stehen je Foto im Manifest und in `assets/fahrzeug/katalog.json`.
 Freigestellt (0.1.43.5): Das Auto ist aus dem Foto ausgeschnitten (Werkzeug BiRefNet lite, MIT, nur beim Erzeugen, nicht in der App) und mit einem weichen Bodenschatten auf transparenten Grund gesetzt, in Größe und Lage wie die Renderings; Schilder und Aufbauten, die mit ausgeschnitten würden, sind entfernt (`"weg"` im Manifest). Freistellen, Zuschnitt und Unkenntlichmachen sind Bearbeitungen; bei CC BY-SA steht das Ergebnis wieder unter CC BY-SA 4.0, die Namensnennung trägt deshalb „bearbeitet“.
 Panoptes (Fahrzeugseite, `/api/models/art`) zeigt seit 0.1.43.5 dieselben Bilder wie der Launcher: die Renderings der
-fünf CC-BY-Modelle (Ebenen `web/shared/models/bilder/<id>_grund.webp` und `_lack.webp`, Lackfarbe eingerechnet, „3D:
-Nazh Design · CC BY 4.0 · verändert“) und die freigestellten Fotos, jeweils mit der Namensnennung darunter.
+fünf Modelle (Ebenen `web/shared/models/bilder/<id>_grund.webp` und `_lack.webp`, Lackfarbe eingerechnet, „3D:
+Nazh Design · CC BY 4.0 · verändert“, beim Dolphin Surf „3D: eigenes Modell“) und die freigestellten Fotos, jeweils mit der Namensnennung darunter.
 
 Dieselben Fotos zeigt auch Panoptes statt des 3D-Modells (`web/shared/models/fotos/<id>.webp`), mit derselben
 Namensnennung. Fotos (Wikimedia Commons, Lizenz und Urheber am 13.11.2026 geprüft):

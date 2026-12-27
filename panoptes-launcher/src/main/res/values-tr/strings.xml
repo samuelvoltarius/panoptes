@@ -607,4 +607,5 @@
     <string name="acc_aus">Kontak kapalı</string>
     <string name="nennung_veraendert">değiştirildi</string>
     <string name="nennung_bearbeitet">düzenlendi</string>
+    <string name="nennung_eigen">3D: kendi modelimiz</string>
 </resources>

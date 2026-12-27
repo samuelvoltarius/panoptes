@@ -251,4 +251,10 @@ public final class CloudZusatz {
         o.put("fahrzeugBild", bildDa ? FahrzeugBild.API_PFAD : JSONObject.NULL);
         return o;
     }
+
+    /** 0.1.43.59 für die Startseite: {@code {neu}} bei einem BYD-Update, sonst null. Keine fremden Texte. */
+    public static JSONObject updateKurz(JSONObject hinweis) throws Exception {
+        return hinweis == null || !hinweis.optBoolean("da", false) ? null
+                : new JSONObject().put("neu", BydUpdateHinweis.version(hinweis.opt("neu")));
+    }
 }

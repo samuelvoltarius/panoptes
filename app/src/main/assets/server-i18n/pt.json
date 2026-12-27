@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Não chega – nova rota?",
         "note": "Durante uma rota guiada, uma vez por rota, se a bateria não chegar à próxima paragem ou ao destino. Só o nome e a chegada em percentagem, nunca um local. Nada vai automaticamente para a navegação."
+      },
+      "vehicle_byd_update": {
+        "label": "Atualização da BYD para o carro",
+        "note": "Só se o ativares na página «Conta BYD». Uma vez por versão."
       }
     },
     "cloud_uebergabe_titel": "«{0}» quer entregar a BYD Cloud",
@@ -515,7 +519,10 @@
     "launcher_installiert": "O launcher {0} está instalado.",
     "update_verfuegbar": "O Panoptes {0} já chegou",
     "update_zurueck": "A atualização falhou, o Panoptes voltou a funcionar na {0}.",
-    "neuer_pc_band_titel": "Novo PC: {0}"
+    "neuer_pc_band_titel": "Novo PC: {0}",
+    "pflege_service": "Revisão segundo o carro",
+    "byd_update_titel": "A BYD tem uma atualização para o teu carro",
+    "byd_update_text": "Versão {0}. Depois da atualização, verifica se o Panoptes ainda funciona."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Ecrã noturno após",
         "help": "Sem toques, o ecrã passa ao ecrã noturno escuro após estes segundos."
+      },
+      "cloudGeblaese": {
+        "title": "Enviar também o ventilador pela nuvem da BYD",
+        "help": "Só se aplica quando o Panoptes aquece pela nuvem da BYD com o carro desligado. Desligado: o carro regula o ventilador, como até agora. Ainda não foi testado num carro real."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Arranque automático",
     "autostart_fehlt": "Após a atualização, o Panoptes precisa uma vez da autorização de arranque automático. Toca no ecrã do carro, na página inicial do Panoptes, em «Voltar a ligar o arranque automático».",
     "autostart_pruefen": "Após a atualização: o efeito do interruptor de arranque automático da BYD varia conforme o modelo. O Panoptes não alterou nada aí. Desliga e volta a ligar o carro uma vez e vê se o Panoptes arranca sozinho.",
-    "launcher_home": "Após a atualização, o Panoptes Launcher já não é o teu ecrã inicial. Abre o Launcher uma vez e escolhe-o de novo como ecrã inicial."
+    "launcher_home": "Após a atualização, o Panoptes Launcher já não é o teu ecrã inicial. Abre o Launcher uma vez e escolhe-o de novo como ecrã inicial.",
+    "auto_software_titel": "Software do carro alterado",
+    "auto_software_text": "A BYD alterou o software do carro: {0} → {1}. O Panoptes está agora a verificar as suas permissões e as câmaras."
   },
   "pc": {
     "push_neu": "Novo PC com sessão iniciada: {0}",

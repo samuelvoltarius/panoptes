@@ -12,13 +12,15 @@ import java.util.concurrent.Executors
 /**
  * 0.1.43.4 (Rang 1, Koordination 13.11.: „Fahrzeugbild und Szenen“): Dreiviertel-Ansicht des eigenen Autos als
  * vorgerendertes Bild aus den Modellen des Panoptes-Katalogs (Blender, `tools/render_launcher_fahrzeug.py`).
- * Nur die fünf CC-BY-Vorlagen (Nazh Design: Dolphin Surf, Seal, Seal U, Dolphin, Atto 3; 13.11.: „nur die 5
- * guten Modelle“), Quelle in `MODELLE_LIZENZEN.md`; keine KI-Bilder, keine Fremdbilder. Die Eigenbau-Modelle haben
+ * Nur fünf Modelle (13.11.: „nur die 5 guten Modelle“): Dolphin Surf aus dem eigenen Modell, Seal, Seal U,
+ * Dolphin und Atto 3 aus den CC-BY-Vorlagen von Nazh Design. Quelle in `MODELLE_LIZENZEN.md`; keine KI-Bilder, keine Fremdbilder. Die Eigenbau-Modelle haben
  * kein Bild hier und fallen auf das Kern-Renderbild bzw. die gezeichnete Form zurück.
  *
  * Eine Modellquelle: Welche Modelle ein Bild haben, steht nicht hier im Code, sondern in `assets/fahrzeug/katalog.json`.
  * Das schreibt `tools/launcher_fahrzeugbilder.py` aus dem Panoptes-Modellkatalog (`web/shared/models/manifest.json`,
  * Einträge mit `"top": true`) – dieselben GLB-Dateien (SHA-256), die Panoptes als 3D zeigt, und dieselbe Lizenzliste.
+ * Ausnahme sind die eigenen Modelle aus `tools/launcher_eigene_modelle.json`: ihr Bild kommt aus dem eigenen Modell. Was der
+ * Kern für dieses Auto als 3D liefert, steht im Katalog unter `"kern"` ([Katalog.kern], aktuell gelesen von [KernModelle]).
  *
  * Fotos (13.11.): Modelle ohne gutes 3D-Modell, aber mit frei lizenziertem Foto im Manifest (`"photo"`), zeigen
  * statt der Zeichnung `<id>_foto.webp` mit Namensnennung (Urheber, Lizenz) und der Bitte um ein 3D-Modell. Seit 0.1.43.5
@@ -48,7 +50,9 @@ object FahrzeugBild {
     data class Katalog(
         val asset: Map<String, String>, val nennung: Map<String, String>,
         val foto: Map<String, String> = emptyMap(), val fotoNennung: Map<String, String> = emptyMap(),
-        val bitteUrl: String? = null
+        val bitteUrl: String? = null,
+        /** Nur bei eigenen Bildern: Namensnennung des 3D-Modells, das Panoptes zum Bauzeitpunkt für dieses Auto liefert. */
+        val kern: Map<String, String> = emptyMap()
     )
 
     private fun nennungen(o: JSONObject?, ziel: HashMap<String, String>, ids: HashMap<String, String>) {
@@ -71,6 +75,9 @@ object FahrzeugBild {
         val foto = HashMap<String, String>(); val fotoNennung = HashMap<String, String>()
         nennungen(modelle, nennung, asset)
         nennungen(fotos, fotoNennung, foto)
+        val kern = HashMap<String, String>()
+        for (id in modelle.keys()) modelle.optJSONObject(id)?.optJSONObject("kern")?.optString("namensnennung", "")
+            ?.takeIf { it.isNotBlank() && it != "null" }?.let { kern[id] = it }
         val alias = o.optJSONObject("alias")
         if (alias != null) {
             val a = alias.keys()
@@ -83,7 +90,7 @@ object FahrzeugBild {
         for (k in asset.keys) foto.remove(k)
         foto.values.retainAll(fotoNennung.keys)
         val url = o.optString("bitteUrl", "").takeIf { it.startsWith("https://") }
-        return Katalog(asset, nennung, foto, fotoNennung, url)
+        return Katalog(asset, nennung, foto, fotoNennung, url, kern)
     }
 
     @Volatile private var katalog: Katalog? = null
@@ -97,6 +104,18 @@ object FahrzeugBild {
 
     /** Sichtbare Namensnennung aus dem Katalog (CC BY verlangt sie); CC0 und ohne eigenes Bild keine. */
     fun namensnennung(ctx: Context, modell: String?): String? = asset(ctx, modell)?.let { katalog(ctx).nennung[it] }
+
+    /**
+     * Namensnennung, solange die 3D-Seite von Panoptes das Auto zeichnet: Dort steht das Modell des Kerns, nicht das Bild
+     * des Launchers. Beides kann von verschiedenen Urhebern sein (Dolphin Surf).
+     */
+    fun nennung3d(ctx: Context, modell: String?): String? = asset(ctx, modell)?.let { nennung3d(katalog(ctx), it, KernModelle.nennung(it)) }
+
+    /** Rein: zuerst die Liste des laufenden Kerns, sonst der Stand beim Bau, sonst wie das Bild. */
+    fun nennung3d(k: Katalog, id: String, vomKern: String?): String? = (vomKern ?: k.kern[id] ?: k.nennung[id])?.ifEmpty { null }
+
+    /** Muss der Launcher für dieses Auto die Modellliste des Kerns kennen? Nur bei eigenen Bildern. */
+    fun fragtKern(ctx: Context, modell: String?): Boolean = asset(ctx, modell)?.let { it in katalog(ctx).kern } == true
 
     /** Foto-Asset (nur wenn es kein Rendering gibt), seine Namensnennung und der Link für die Bitte um ein 3D-Modell. */
     fun foto(ctx: Context, modell: String?): String? = katalog(ctx).foto[FahrzeugModelle.norm(modell)]

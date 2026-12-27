@@ -2748,7 +2748,8 @@
     "deterrent_action_save_failed": "Nie udało się zapisać wyboru odstraszania",
     "screen_deterrent_save_failed": "Nie udało się zapisać odstraszania na ekranie",
     "low_soc_cutoff_save_failed": "Nie udało się zapisać limitu baterii",
-    "screen_deterrent_server_error": "Serwer odpowiada"
+    "screen_deterrent_server_error": "Serwer odpowiada",
+    "byd_charge_waiting": "Czeka na zaplanowane ładowanie"
   },
   "mqtt": {
     "tab_connections": "Połączenia",
@@ -3491,7 +3492,20 @@
     "model_load_timeout": "Model wczytuje się zbyt długo. Dotknij „Ponów”.",
     "ohne_bild": "Nie ma jeszcze obrazu auta. Wybierz swój model.",
     "modell_waehlen": "Wybierz model",
-    "modell_liste_fehlt": "Lista modeli jest teraz niedostępna. Spróbuj później."
+    "modell_liste_fehlt": "Lista modeli jest teraz niedostępna. Spróbuj później.",
+    "fern_titel": "Nawiew przy zdalnym starcie",
+    "fern_auto": "Automatycznie (jak dotąd)",
+    "fern_richtung": "Kierunek nawiewu",
+    "fern_r1": "Powietrze na twarz",
+    "fern_r2": "Powietrze na twarz i stopy",
+    "fern_r3": "Powietrze na stopy",
+    "fern_r4": "Powietrze na szybę i stopy",
+    "fern_r5": "Powietrze na szybę",
+    "fern_kuehlung": "Chłodzenie",
+    "fern_k_auto": "Chłodzenie: decyduje auto",
+    "fern_k_an": "Chłodzenie włączone",
+    "fern_k_aus": "Tylko nawiew, bez chłodzenia",
+    "fern_hinweis": "Dotyczy „Włącz klimę”, gdy auto jest wyłączone. Jeszcze nie sprawdzono na prawdziwym aucie."
   },
   "roi": {
     "editing": "EDYCJA",
@@ -3749,7 +3763,24 @@
     "recommend_step_5": "Wybierz, jak długo ten dostęp ma obowiązywać.",
     "recommend_step_6": "Wyloguj się z aplikacji BYD. Potem zarejestruj się drugim adresem e-mail: wpisz kod i ustaw hasło.",
     "recommend_step_7": "W aplikacji BYD dotknij Zablokuj lub Odblokuj. Aplikacja poprosi o utworzenie PIN sterowania.",
-    "recommend_step_8": "Teraz wpisz w Panoptes drugi adres e-mail, hasło i PIN sterowania."
+    "recommend_step_8": "Teraz wpisz w Panoptes drugi adres e-mail, hasło i PIN sterowania.",
+    "update_title": "Oprogramowanie Twojego auta",
+    "update_da": "BYD ma aktualizację dla Twojego auta",
+    "update_keins": "Brak nowej aktualizacji od BYD",
+    "update_unbekannt": "Jeszcze nie sprawdzono. Panoptes sprawdza raz dziennie.",
+    "update_version": "Nowa wersja: {v}",
+    "update_jetzt": "Teraz w aucie: {v}",
+    "update_status_geplant": "Aktualizacja jest już zaplanowana.",
+    "update_status_laeuft": "Aktualizacja właśnie trwa.",
+    "update_status_bereit": "Aktualizacja jest gotowa.",
+    "update_dauer": "Według BYD trwa około {n} minut.",
+    "update_neues": "Co nowego? (tekst od BYD)",
+    "update_hinweis": "Aktualizację uruchamiasz samodzielnie na ekranie auta lub w aplikacji BYD. Potem sprawdź, czy Panoptes nadal działa.",
+    "update_stand": "Sprawdzono: {zeit}",
+    "update_mehr": "Więcej na ten temat",
+    "update_weg": "Rozumiem",
+    "update_meldung": "Powiadom o nowej aktualizacji",
+    "update_meldung_desc": "Wysyła jedną wiadomość na wersję, na telefon i na Telegram."
   },
   "telegram": {
     "page_title": "Powiadomienia Telegram",
@@ -5588,7 +5619,7 @@
     "upd_ph_watch": "Nowa wersja działa. Panoptes obserwuje ją jeszcze przez kilka minut.",
     "upd_ph_back": "Nowa wersja nie działała poprawnie. Panoptes wrócił do poprzedniej.",
     "upd_auto_planned": "Przyjdzie sama, gdy auto postoi wyłączone co najmniej 10 minut.",
-    "upd_regeln": "Jak przychodzą aktualizacje: nigdy podczas jazdy. Po uruchomieniu przez ciebie (tutaj, na ekranie, w Telegram lub na telefonie) startuje od razu, gdy auto stoi na P i Strażnik akurat nie nagrywa, także przy włączonym zapłonie; w przeciwnym razie około 10 minut po zaparkowaniu. Sama tylko wtedy, gdy auto jest wyłączone co najmniej 10 minut. Strażnik jest wtedy wyłączony przez kilka minut. Jeśli nowa wersja nie działa poprawnie, Panoptes najpóźniej po 30 minutach wraca do poprzedniej. Potem Panoptes sam znów włącza autostart.",
+    "upd_regeln": "Jak przychodzą aktualizacje: nigdy podczas jazdy. Po uruchomieniu przez ciebie (tutaj, na ekranie, w Telegram lub na telefonie) startuje od razu, gdy auto stoi na P i Strażnik akurat nie nagrywa, także przy włączonym zapłonie; w przeciwnym razie około 10 minut po zaparkowaniu. Sama tylko wtedy, gdy auto jest wyłączone co najmniej 10 minut. Strażnik jest wtedy wyłączony przez kilka minut. Jeśli nowa wersja nie działa poprawnie, Panoptes najpóźniej po 30 minutach wraca do poprzedniej. Potem Panoptes sam znów włącza autostart. Sama nigdy między 01:45 a 03:15, między 22:00 a 22:20 ani w porze codziennego restartu auta. Jeśli Panoptes Launcher jest zainstalowany, też zostanie zaktualizowany.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "nie zainstalowano",
     "upd_launcher_hinweis": "Panoptes Launcher nie jest zainstalowany. To nie błąd. Możesz go ustawić w Aplikacje i ekran → Skonfiguruj launcher.",
@@ -5835,7 +5866,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Okulary",
     "paired_art_dienst": "Usługa",
-    "paired_art_web": "Strona WWW"
+    "paired_art_web": "Strona WWW",
+    "upd_ruhe": "Czeka z powodu ciszy. Aktualizacja przyjdzie sama od {zeit}, gdy auto będzie wyłączone co najmniej 10 minut."
   },
   "guardLegal": {
     "standard": {
@@ -7477,7 +7509,14 @@
     "raeder_hinweis": "Dodaj swoje komplety kół i po wymianie dotknij „Założone”. Panoptes liczy kilometry dla każdego kompletu.",
     "seit": "założone od {datum}",
     "montiert": "Założone",
-    "rad_dazu": "Dodaj komplet kół"
+    "rad_dazu": "Dodaj komplet kół",
+    "service_titel": "Serwis według auta",
+    "service_hinweis": "Tyle według auta zostało do następnego serwisu. Liczy się to, co nastąpi wcześniej.",
+    "service_tage": "Pozostało dni: {tage}",
+    "service_km": "Pozostało {km} km",
+    "service_stand": "Odczytano z auta {datum}",
+    "service_erinnern": "Przypomnij na telefonie",
+    "service_erinnern_hinweis": "Raz 30 dni lub 1000 km wcześniej i raz, gdy nadejdzie termin serwisu."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Nagranie trafia na twój telefon tylko po dotknięciu tam „Pobierz na telefon”.",

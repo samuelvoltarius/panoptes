@@ -296,6 +296,8 @@
     <main class="main-content">
         <!-- 0.1.38.10: Karte „Start“ mit Häkchen je Stufe, nur am Display, solange nicht alles bereit ist -->
         <div class="hc" id="hStart" style="display:none;margin:0 0 14px;padding:18px 20px;"></div>
+        <!-- 0.1.43.59: ruhiger Hinweis auf ein BYD-Update (je Version einmal wegtippen), nur Anzeige -->
+        <div class="hc" id="hBydUpdate" style="display:none;margin:0 0 14px;padding:16px 18px;"></div>
         <!-- 0.1.10: ruhige Karte „Wo hast du geladen?“ nur bei jetztZeigen (Auto in P); kein Ton, kein Popup -->
         <div class="hc" id="hNachfrage" style="display:none;margin:0 0 14px;padding:16px 18px;"></div>
         <!-- 0.1.21 Autostart nach Update: nur am Display, nur wenn die automatische Freigabe nicht geklappt hat -->
@@ -440,6 +442,7 @@
 <script src="../shared/gewohnheit-karte.js?v=1"></script>
 <script src="../shared/start-karte.js?v=1"></script>
 <script src="../shared/auto-meldungen.js?v=1"></script>
+<script src="../shared/byd-update.js?v=1"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         var go = function () {
@@ -555,6 +558,10 @@
                 if (c.timeToFullMin > 0) bits.push(t('home.full_in', 'voll in {t}', { t: Math.floor(c.timeToFullMin / 60) + ' h ' + (c.timeToFullMin % 60) + ' min' }));
                 if (c.sessionKwh > 0) bits.push('+' + (c.sessionEnergyEstimated ? '~' : '') + fmt(c.sessionKwh, 1) + ' kWh');
                 ch.textContent = t('home.charging_now', 'Lädt') + (bits.length ? ' · ' + bits.join(' · ') : '');
+                ch.className = 'h-charge on';
+            } else if (this.vstate && this.vstate.bydCloud && this.vstate.bydCloud.wartetAufLadeplan === true) {
+                // 0.1.43.59: angesteckt, das Laden beginnt erst zur geplanten Zeit
+                ch.textContent = t('surveillance.byd_charge_waiting', 'Wartet auf den Ladeplan');
                 ch.className = 'h-charge on';
             } else ch.className = 'h-charge';
 
@@ -709,6 +716,7 @@
             this.vehicleStateFailureCount = 0;
             this.vstate = d;
             this.fahrzeugBild(d.bydCloud && d.bydCloud.fahrzeugBild);
+            if (window.PanoptesBydUpdate) PanoptesBydUpdate.start($('hBydUpdate'), d.bydCloud);
             var doors = d.doors || {}, open = d.doorOpen || {};
             var openNames = [];
             var names = { lf: t('home.door_lf', 'Fahrer'), rf: t('home.door_rf', 'Beifahrer'), lr: t('home.door_lr', 'hinten links'),

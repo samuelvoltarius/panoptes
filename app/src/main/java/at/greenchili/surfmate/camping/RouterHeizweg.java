@@ -1,6 +1,7 @@
 package at.greenchili.surfmate.camping;
 
 import at.greenchili.surfmate.byd.BydVehicleData;
+import at.greenchili.surfmate.byd.cloud.FernGeblaese;
 import at.greenchili.surfmate.byd.routing.CloudPowerGate;
 import at.greenchili.surfmate.byd.routing.VehicleCommandRouter;
 import at.greenchili.surfmate.logging.DaemonLogger;
@@ -68,6 +69,8 @@ final class RouterHeizweg implements Heizweg {
     private long messungFuerMs;
     private int messungDauerMin;
     private String letztesErgebnis;
+    /** 0.1.43.59: Gebläse der Heiztabelle auch über die Cloud mitschicken (eigene Wahl, ab Werk aus). */
+    private Supplier<Boolean> cloudGeblaese = () -> Boolean.FALSE;
 
     RouterHeizweg(int cloudTemperatur, Consumer<JSONObject> protokoll, Supplier<BydVehicleData> daten) {
         this(v -> VehicleCommandRouter.getInstance().execute(v), CloudPowerGate::evaluateLive,
@@ -88,6 +91,18 @@ final class RouterHeizweg implements Heizweg {
         this.cloudTemperatur = Math.max(17, Math.min(33, cloudTemperatur));   // 0.1.26: SDK-Skala (Stufe 1–17)
         this.protokoll = protokoll;
         this.daten = daten;
+    }
+
+    /** 0.1.43.59: Schalter „stärkeres Gebläse über die Cloud“; ohne ihn bleibt der Cloud-Befehl wie bisher. */
+    RouterHeizweg mitCloudGeblaese(Supplier<Boolean> schalter) {
+        if (schalter != null) cloudGeblaese = schalter;
+        return this;
+    }
+
+    /** Rein: Gebläse für die Cloud-Sitzung. Schalter aus, unlesbar oder keine Stufe → AUTO (Befehl wie bisher). */
+    static FernGeblaese fernGeblaese(Boolean schalter, int geblaese) {
+        return Boolean.TRUE.equals(schalter) && geblaese >= FernGeblaese.STUFE_MIN
+                ? FernGeblaese.stufe(Math.min(FernGeblaese.STUFE_MAX, geblaese)) : FernGeblaese.AUTO;
     }
 
     static boolean autoAn(CampingRegler.Lage l) {
@@ -142,9 +157,10 @@ final class RouterHeizweg implements Heizweg {
                 } else {
                     weg2VorCloud = weg2Lebt.get();
                     int dauer = cloudDauer(dauerMin);
+                    FernGeblaese fern = fernGeblaese(cloudGeblaese.get(), geblaese);
                     long t0 = System.currentTimeMillis();
                     VehicleCommandRouter.CommandResult r = router.apply(
-                            new VehicleCommandRouter.ClimateRemoteOnCommand(cloudTemperatur, dauer));
+                            new VehicleCommandRouter.ClimateRemoteOnCommand(cloudTemperatur, dauer, fern));
                     weckungen++;
                     letzteCloudMs = l.jetztMs;
                     // SUCCESS nur mit BYD-Endergebnis (Cloud-Bestätigung); alles andere ist ein Fehlschlag
@@ -165,6 +181,7 @@ final class RouterHeizweg implements Heizweg {
                     }
                     put(eintrag, "temperatur", cloudTemperatur);
                     put(eintrag, "dauerMin", dauer);
+                    put(eintrag, "geblaese", fern.toString());
                     put(eintrag, "weckung", weckungen);
                     put(eintrag, "outcome", r == null ? "null" : r.outcome.name().toLowerCase(java.util.Locale.ROOT));
                     put(eintrag, "pfad", r == null || r.path == null ? "null" : r.path.name().toLowerCase(java.util.Locale.ROOT));

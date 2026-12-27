@@ -607,4 +607,5 @@
     <string name="acc_aus">Zapłon wyłączony</string>
     <string name="nennung_veraendert">zmienione</string>
     <string name="nennung_bearbeitet">edytowane</string>
+    <string name="nennung_eigen">3D: własny model</string>
 </resources>

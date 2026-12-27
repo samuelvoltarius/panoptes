@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Yetmez – yeni rota mı?",
         "note": "Yönlendirmeli rotada batarya sonraki durağa veya hedefe yetmeyecekse rota başına bir kez. Yalnızca ad ve yüzde olarak varış, asla yer. Navigasyona otomatik hiçbir şey gitmez."
+      },
+      "vehicle_byd_update": {
+        "label": "Araba için BYD güncellemesi",
+        "note": "Yalnızca “BYD hesabı” sayfasında açarsan. Her sürüm için bir kez."
       }
     },
     "cloud_uebergabe_titel": "“{0}” BYD bulutunu devretmek istiyor",
@@ -515,7 +519,10 @@
     "launcher_installiert": "Launcher {0} kuruldu.",
     "update_verfuegbar": "Panoptes {0} hazır",
     "update_zurueck": "Güncelleme olmadı, Panoptes yine {0} sürümünde.",
-    "neuer_pc_band_titel": "Yeni PC: {0}"
+    "neuer_pc_band_titel": "Yeni PC: {0}",
+    "pflege_service": "Araca göre servis",
+    "byd_update_titel": "BYD'nin araban için bir güncellemesi var",
+    "byd_update_text": "Sürüm {0}. Güncellemeden sonra Panoptes’in hâlâ çalıştığını kontrol et."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Gece ekranı süresi",
         "help": "Dokunulmazsa ekran bu kadar saniye sonra koyu gece ekranına geçer."
+      },
+      "cloudGeblaese": {
+        "title": "Fan kademesini de BYD bulutuyla gönder",
+        "help": "Yalnızca araba kapalıyken Panoptes BYD bulutuyla ısıttığında geçerlidir. Kapalı: fanı eskisi gibi araba ayarlar. Henüz gerçek arabada denenmedi."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Otomatik başlatma",
     "autostart_fehlt": "Güncellemeden sonra Panoptes’in otomatik başlatma iznine bir kez daha ihtiyacı var. Araç ekranında Panoptes ana sayfasında “Otomatik başlatmayı yeniden aç” düğmesine dokun.",
     "autostart_pruefen": "Güncellemeden sonra: BYD otomatik başlatma anahtarının etkisi modele göre değişir. Panoptes orada hiçbir şey değiştirmedi. Aracı bir kez kapatıp aç ve Panoptes’in kendiliğinden başlayıp başlamadığına bak.",
-    "launcher_home": "Güncellemeden sonra Panoptes Launcher artık ana ekranın değil. Launcher’ı bir kez aç ve yeniden ana ekran olarak seç."
+    "launcher_home": "Güncellemeden sonra Panoptes Launcher artık ana ekranın değil. Launcher’ı bir kez aç ve yeniden ana ekran olarak seç.",
+    "auto_software_titel": "Araç yazılımı değişti",
+    "auto_software_text": "BYD araç yazılımını değiştirdi: {0} → {1}. Panoptes şimdi izinlerini ve kameraları kontrol ediyor."
   },
   "pc": {
     "push_neu": "Yeni PC oturum açtı: {0}",

@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "Non è stato possibile salvare la scelta di dissuasione",
     "screen_deterrent_save_failed": "Non è stato possibile salvare la dissuasione sullo schermo",
     "low_soc_cutoff_save_failed": "Non è stato possibile salvare il limite della batteria",
-    "screen_deterrent_server_error": "Il server risponde con"
+    "screen_deterrent_server_error": "Il server risponde con",
+    "byd_charge_waiting": "In attesa dell'orario di ricarica"
   },
   "mqtt": {
     "tab_connections": "Collegamenti",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Il caricamento del modello è troppo lento. Tocca Riprova.",
     "ohne_bild": "Ancora nessuna immagine dell'auto. Scegli il tuo modello.",
     "modell_waehlen": "Scegli modello",
-    "modell_liste_fehlt": "L'elenco dei modelli non è raggiungibile ora. Riprova più tardi."
+    "modell_liste_fehlt": "L'elenco dei modelli non è raggiungibile ora. Riprova più tardi.",
+    "fern_titel": "Ventola con l'avvio a distanza",
+    "fern_auto": "Automatico (come prima)",
+    "fern_richtung": "Dove va l'aria",
+    "fern_r1": "Aria al viso",
+    "fern_r2": "Aria al viso e ai piedi",
+    "fern_r3": "Aria ai piedi",
+    "fern_r4": "Aria al parabrezza e ai piedi",
+    "fern_r5": "Aria al parabrezza",
+    "fern_kuehlung": "Raffreddamento",
+    "fern_k_auto": "Raffreddamento: decide l'auto",
+    "fern_k_an": "Raffreddamento acceso",
+    "fern_k_aus": "Solo ventola, senza raffreddamento",
+    "fern_hinweis": "Vale per «Clima acceso» quando l'auto è spenta. Non ancora provato su un'auto vera."
   },
   "roi": {
     "editing": "MODALITÀ MODIFICA",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Scegli per quanto tempo deve durare questo accesso.",
     "recommend_step_6": "Esci dall'app BYD. Poi registrati con la seconda email: inserisci il codice che ricevi e imposta una password.",
     "recommend_step_7": "Nell'app BYD tocca Blocca o Sblocca. Ti chiede di creare un PIN di controllo.",
-    "recommend_step_8": "Ora inserisci in Panoptes la seconda email, la password e il PIN di controllo."
+    "recommend_step_8": "Ora inserisci in Panoptes la seconda email, la password e il PIN di controllo.",
+    "update_title": "Software della tua auto",
+    "update_da": "BYD ha un aggiornamento per la tua auto",
+    "update_keins": "Nessun nuovo aggiornamento da BYD",
+    "update_unbekannt": "Non ancora controllato. Panoptes controlla una volta al giorno.",
+    "update_version": "Nuova versione: {v}",
+    "update_jetzt": "Ora nell'auto: {v}",
+    "update_status_geplant": "L'aggiornamento è già programmato.",
+    "update_status_laeuft": "L'aggiornamento è in corso.",
+    "update_status_bereit": "L'aggiornamento è pronto.",
+    "update_dauer": "Secondo BYD dura circa {n} minuti.",
+    "update_neues": "Cosa c'è di nuovo? (testo di BYD)",
+    "update_hinweis": "L'aggiornamento lo avvii tu, sullo schermo dell'auto o nell'app BYD. Poi controlla che Panoptes funzioni ancora.",
+    "update_stand": "Controllato: {zeit}",
+    "update_mehr": "Maggiori informazioni",
+    "update_weg": "Ho capito",
+    "update_meldung": "Avvisami di un nuovo aggiornamento",
+    "update_meldung_desc": "Ti invia un messaggio per versione, sul telefono e su Telegram."
   },
   "telegram": {
     "page_title": "Avvisi Telegram",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "La nuova versione è in funzione. Panoptes la tiene d'occhio ancora per qualche minuto.",
     "upd_ph_back": "La nuova versione non ha funzionato bene. Panoptes è tornato a quella precedente.",
     "upd_auto_planned": "Arriva da sola quando l’auto è parcheggiata da almeno 10 minuti.",
-    "upd_regeln": "Come arrivano gli aggiornamenti: mai durante la guida. Avviato da te (qui, sul display, in Telegram o sul telefono) parte subito se l’auto è in P e il guardiano non sta registrando, anche con il quadro acceso; altrimenti circa 10 minuti dopo lo spegnimento. Da solo solo quando l’auto è spenta da almeno 10 minuti. Nel frattempo il guardiano resta spento per qualche minuto. Se la nuova versione non funziona bene, Panoptes torna alla precedente entro 30 minuti. Dopo Panoptes riattiva da solo l’avvio automatico.",
+    "upd_regeln": "Come arrivano gli aggiornamenti: mai durante la guida. Avviato da te (qui, sul display, in Telegram o sul telefono) parte subito se l’auto è in P e il guardiano non sta registrando, anche con il quadro acceso; altrimenti circa 10 minuti dopo lo spegnimento. Da solo solo quando l’auto è spenta da almeno 10 minuti. Nel frattempo il guardiano resta spento per qualche minuto. Se la nuova versione non funziona bene, Panoptes torna alla precedente entro 30 minuti. Dopo Panoptes riattiva da solo l’avvio automatico. Da solo mai tra le 01:45 e le 03:15, tra le 22:00 e le 22:20 e intorno al riavvio giornaliero dell’auto. Se il Panoptes Launcher è installato, viene aggiornato anche lui.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "non installato",
     "upd_launcher_hinweis": "Il launcher Panoptes non è installato. Non è un errore. Puoi configurarlo in App & display → Configura il launcher.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Occhiali",
     "paired_art_dienst": "Servizio",
-    "paired_art_web": "Interfaccia web"
+    "paired_art_web": "Interfaccia web",
+    "upd_ruhe": "In attesa per la fascia di riposo. L’aggiornamento arriva da solo dalle {zeit}, quando l’auto è spenta da almeno 10 minuti."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Aggiungi i tuoi set di ruote e tocca “Montato” dopo il cambio. Panoptes conta i chilometri di ogni set.",
     "seit": "montato dal {datum}",
     "montiert": "Montato",
-    "rad_dazu": "Aggiungi set di ruote"
+    "rad_dazu": "Aggiungi set di ruote",
+    "service_titel": "Tagliando secondo l’auto",
+    "service_hinweis": "Ecco quanto manca al prossimo tagliando secondo l’auto. Vale quello che arriva prima.",
+    "service_tage": "Ancora {tage} giorni",
+    "service_km": "Ancora {km} km",
+    "service_stand": "Letto dall’auto il {datum}",
+    "service_erinnern": "Ricordamelo sul telefono",
+    "service_erinnern_hinweis": "Una volta 30 giorni o 1.000 km prima e una volta quando il tagliando è scaduto."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Un clip arriva sul telefono solo se lì tocchi «Salva sul telefono».",

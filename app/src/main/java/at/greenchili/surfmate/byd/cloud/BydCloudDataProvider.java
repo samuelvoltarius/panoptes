@@ -1034,10 +1034,13 @@ public final class BydCloudDataProvider {
                 BydCloudClient client = getOrCreateClient();
                 if (client == null) return;
 
-                JSONObject vehicleInfo = client.fetchVehicleRealtime(pollVin);
-                if (vehicleInfo != null) {
-                    updateFromVehicleInfo(vehicleInfo, null, updateSequence);
-                    logger.info("REST realtime poll: data updated");
+                // 0.1.43.59: ein angestecktes, schlafendes Auto höchstens einmal pro Stunde wecken (SchlafSchonung)
+                if (automatikDarf("Poller")) {
+                    JSONObject vehicleInfo = realtime(client, pollVin);
+                    if (vehicleInfo != null) {
+                        updateFromVehicleInfo(vehicleInfo, null, updateSequence);
+                        logger.info("REST realtime poll: data updated");
+                    }
                 }
                 // 0.1.43.25: höchstens einmal am Tag Wochenkurve/Fahrzeugbild – hintereinander im selben Thread,
                 // nie parallel zur Realtime-Abfrage (Zwei-Poller-Regel, 6024)
@@ -1056,6 +1059,104 @@ public final class BydCloudDataProvider {
             realtimePoller = null;
             logger.info("REST realtime poller stopped");
         }
+    }
+
+    // ── 0.1.43.59 Schlafendes Auto am Kabel (SchlafSchonung) ────────────
+
+    /** Letzte Realtime-Abfrage (weckt das Auto), egal von wem; ohne den eigens gewählten DiLink-5-Herzschlag. */
+    private volatile long letzteRealtimeMs;
+    private volatile int schlossRoh;
+    private volatile long schlossMs;
+    private volatile boolean schontGerade;
+    private long seiteBesuchSeit;
+    private long seiteLetzte;
+
+    private JSONObject realtime(BydCloudClient client, String vin) throws java.io.IOException {
+        letzteRealtimeMs = System.currentTimeMillis();
+        return client.fetchVehicleRealtime(vin);
+    }
+
+    /** Gültige lokale Schloss-Lesung (1 offen, 2 zu) aus der 5-s-Abfrage des Wächters; anderes zählt nicht. */
+    public void merkeSchloss(int roh) {
+        if (roh != 1 && roh != 2) return;
+        schlossRoh = roh;
+        schlossMs = System.currentTimeMillis();
+    }
+
+    private SchlafSchonung.Lage lage(long jetzt) {
+        SchlafSchonung.Lage l = new SchlafSchonung.Lage();
+        l.sofortmeldung = mqttConnected;
+        l.accAusSeitMs = at.greenchili.surfmate.monitor.AccMonitor.accAusSeitMs();
+        at.greenchili.surfmate.byd.BydVehicleData d =
+                at.greenchili.surfmate.byd.BydDataCollector.getInstance().getData();
+        if (d != null) {
+            l.powerLevel = d.powerLevel;
+            l.powerLevelAlterMs = d.powerLevelAtMs > 0L ? jetzt - d.powerLevelAtMs : -1L;
+            l.stecker = d.chargingGunState;
+            l.laden = d.chargingState;
+        }
+        long befehl = BydCloudClient.letzterFernbefehlMs();
+        if (befehl > 0L) l.befehlAlterMs = Math.max(0L, jetzt - befehl);
+        VehicleCloudSnapshot s = snapshot.get();
+        if (s != null) {
+            if (s.hasChargingState()) l.cloudLaden = s.chargingState;
+            l.cloudOffen = s.isAnyUnlocked();
+        }
+        if (schlossMs <= 0L || jetzt - schlossMs > SchlafSchonung.SCHLOSS_MAX_ALTER_MS) {
+            // Die Wächter-Abfrage läuft nicht (Wächter aus): einmal selbst lesen, sonst bliebe das Schloss unbekannt
+            merkeSchloss(at.greenchili.surfmate.daemon.CameraDaemon.schlossRohLesen());
+        }
+        if (schlossMs > 0L) {
+            l.schlossZu = schlossRoh == 2;
+            l.schlossAlterMs = Math.max(0L, System.currentTimeMillis() - schlossMs);
+        }
+        return l;
+    }
+
+    /** Darf eine automatische Realtime-Abfrage raus? Bei jedem Fehler: ja, wie bisher. */
+    private boolean automatikDarf(String wer) {
+        try {
+            long jetzt = System.currentTimeMillis();
+            if (letzteRealtimeMs <= 0L || jetzt - letzteRealtimeMs >= SchlafSchonung.PAUSE_MS) return true;
+            boolean darf = SchlafSchonung.automatikDarf(lage(jetzt), letzteRealtimeMs, jetzt);
+            if (darf == schontGerade) {
+                schontGerade = !darf;
+                logger.info(darf ? "Schlafendes Auto am Kabel: wieder normaler Takt (" + wer + ")"
+                        : "Schlafendes Auto am Kabel: automatische Abfragen höchstens jede Stunde (" + wer + ")");
+            }
+            return darf;
+        } catch (Throwable t) {
+            logger.debug("SchlafSchonung: " + t.getMessage());
+            return true;
+        }
+    }
+
+    /**
+     * Automatischer Aufruf (Wächter-Schleife, einmal pro Minute): wie {@link #refreshLockStateIfStale()}, aber mit
+     * Rücksicht auf ein schlafendes Auto am Kabel.
+     */
+    public boolean refreshLockStateAutomatik() {
+        if (updateMeldungAn()) tagesAbrufAnstossen();   // sonst käme die gewünschte Meldung nur bei offener Seite
+        if (lockStandFrisch() || !automatikDarf("Schloss")) return false;
+        return refreshLockStateIfStale();
+    }
+
+    /** Aufruf von einer offenen Seite: beim Öffnen sofort, danach (Seite fragt alle paar Sekunden) wie die Automatik. */
+    public boolean refreshLockStateSeite() {
+        long jetzt = System.currentTimeMillis();
+        boolean nutzer;
+        synchronized (this) {
+            seiteBesuchSeit = SchlafSchonung.besuchSeit(seiteBesuchSeit, seiteLetzte, jetzt);
+            seiteLetzte = jetzt;
+            nutzer = SchlafSchonung.vomNutzer(seiteBesuchSeit, jetzt);
+        }
+        if (lockStandFrisch() || !nutzer && !automatikDarf("Seite")) return false;
+        return refreshLockStateIfStale();
+    }
+
+    private boolean lockStandFrisch() {
+        VehicleCloudSnapshot s = snapshot.get();
+        return s != null && s.isLockStateFresh() && s.hasValidLockState();
     }
 
     /**
@@ -1097,6 +1198,7 @@ public final class BydCloudDataProvider {
                 if (client == null) return false;
 
                 long updateSequence = vehicleInfoUpdateSequence.incrementAndGet();
+                letzteRealtimeMs = System.currentTimeMillis();
                 JSONObject vehicleInfo = client.fetchVehicleRealtime(config.vin);
                 if (vehicleInfo != null) {
                     // Diagnostic: log door/lock fields so we can confirm the
@@ -1145,7 +1247,11 @@ public final class BydCloudDataProvider {
                 @Override public byte[] bild(String url) throws java.io.IOException {
                     return FahrzeugBild.laden(url);
                 }
+                @Override public JSONObject update() throws java.io.IOException {
+                    return client.fetchOtaVersion(vin);
+                }
             }, jetzt);
+            BydUpdateMeldung.pruefen(t, updateMeldungAn(), jetzt);
         } catch (Throwable e) {
             logger.warn("Tagesabruf fehlgeschlagen: " + e.getMessage());
         }
@@ -1181,6 +1287,16 @@ public final class BydCloudDataProvider {
             t.setDaemon(true);
             t.start();
         } catch (Throwable ignored) { }
+    }
+
+    /** 0.1.43.59 eigener Schalter {@code bydCloud.updateMeldung}, ab Werk aus. Unlesbar = aus. */
+    public static boolean updateMeldungAn() {
+        try {
+            JSONObject c = at.greenchili.surfmate.config.UnifiedConfigManager.loadConfig().optJSONObject("bydCloud");
+            return c != null && c.optBoolean("updateMeldung", false);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private BydCloudClient getOrCreateClient() {
@@ -1280,6 +1396,8 @@ public final class BydCloudDataProvider {
                     switch (s.chargingState) {
                         case 0: status.put("chargingState", "not_charging"); break;
                         case 1: status.put("chargingState", "charging"); break;
+                        case VehicleCloudSnapshot.LADEN_WARTET_AUF_PLAN:
+                            status.put("chargingState", "waiting_schedule"); break;
                         case 15: status.put("chargingState", "not_charging"); break; // 15 is unreliable — does not reflect actual plug state
                         default: break; // don't report unknown states
                     }
@@ -1293,6 +1411,7 @@ public final class BydCloudDataProvider {
 
             BydCloudConfig config = BydCloudConfig.fromUnifiedConfig();
             status.put("cloudDataMerge", config.cloudDataMerge);
+            status.put("updateMeldung", updateMeldungAn());
         } catch (Exception ignored) {}
         return status;
     }

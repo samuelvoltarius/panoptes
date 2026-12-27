@@ -623,4 +623,5 @@
     <string name="acc_aus">Quadro spento</string>
     <string name="nennung_veraendert">modificato</string>
     <string name="nennung_bearbeitet">ritoccato</string>
+    <string name="nennung_eigen">3D: modello nostro</string>
 </resources>

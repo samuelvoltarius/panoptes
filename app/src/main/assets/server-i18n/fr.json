@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Autonomie insuffisante – nouvel itinéraire ?",
         "note": "Pendant un itinéraire guidé, une fois par itinéraire si la batterie ne suffit pas jusqu’au prochain arrêt ou à la destination. Seulement le nom et l’arrivée en pourcentage, jamais de position. Rien n’est envoyé automatiquement à la navigation."
+      },
+      "vehicle_byd_update": {
+        "label": "Mise à jour BYD pour la voiture",
+        "note": "Seulement si tu l'actives sur la page « Compte BYD ». Une fois par version."
       }
     },
     "cloud_uebergabe_titel": "« {0} » veut transmettre le cloud BYD",
@@ -515,7 +519,10 @@
     "launcher_installiert": "Le launcher {0} est installé.",
     "update_verfuegbar": "Panoptes {0} est disponible",
     "update_zurueck": "La mise à jour n’a pas marché, Panoptes tourne de nouveau en {0}.",
-    "neuer_pc_band_titel": "Nouveau PC : {0}"
+    "neuer_pc_band_titel": "Nouveau PC : {0}",
+    "pflege_service": "Révision selon la voiture",
+    "byd_update_titel": "BYD a une mise à jour pour ta voiture",
+    "byd_update_text": "Version {0}. Après la mise à jour, vérifie que Panoptes fonctionne encore."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Écran de nuit après",
         "help": "Sans contact, l'écran passe à l'écran de nuit sombre après ce nombre de secondes."
+      },
+      "cloudGeblaese": {
+        "title": "Envoyer aussi la ventilation par le cloud BYD",
+        "help": "Vaut seulement quand Panoptes chauffe par le cloud BYD, voiture éteinte. Désactivé : la voiture règle elle-même la ventilation, comme avant. Pas encore testé sur une vraie voiture."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Démarrage auto",
     "autostart_fehlt": "Après la mise à jour, Panoptes a besoin une fois de l’autorisation de démarrage automatique. Touche « Réactiver le démarrage auto » sur la page d’accueil de Panoptes à l’écran de la voiture.",
     "autostart_pruefen": "Après la mise à jour : l’effet de l’interrupteur de démarrage auto BYD varie selon le modèle. Panoptes n’y a rien changé. Éteignez puis rallumez la voiture une fois et vérifiez que Panoptes démarre tout seul.",
-    "launcher_home": "Après la mise à jour, le launcher Panoptes n’est plus ton écran d’accueil. Ouvre le launcher une fois et choisis-le de nouveau comme écran d’accueil."
+    "launcher_home": "Après la mise à jour, le launcher Panoptes n’est plus ton écran d’accueil. Ouvre le launcher une fois et choisis-le de nouveau comme écran d’accueil.",
+    "auto_software_titel": "Logiciel de la voiture modifié",
+    "auto_software_text": "BYD a modifié le logiciel de la voiture : {0} → {1}. Panoptes vérifie maintenant ses autorisations et les caméras."
   },
   "pc": {
     "push_neu": "Nouveau PC connecté : {0}",

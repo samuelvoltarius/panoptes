@@ -1,0 +1,54 @@
+{
+  "seagull": {
+    "file": "dolphin-surf-fein.glb",
+    "sha256": "97ccc02637382f8dfc0857e05a1e9d898bb336d978d909dfa1eb0fb7d1991ea6",
+    "license": "eigenes Modell",
+    "author": "Panoptes (Eigenbau)",
+    "paintMeshHint": "bodypaint",
+    "stand": "panoptes-modelle-neu 2b9c385",
+    "fotovorlagen": [
+      {
+        "datei": "BYD_Dolphin_Surf_IAA_2025_DSC_2118.jpg",
+        "urheber": "Alexander-93",
+        "lizenz": "CC-BY-SA-4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IAA_2025_DSC_2118.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_Surf_165911.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_165911.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_Surf_184412.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_184412.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_Surf_170120.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_170120.jpg"
+      },
+      {
+        "datei": "BYD_Dolphin_Surf_192057886.jpg",
+        "urheber": "Trop86",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_192057886.jpg"
+      },
+      {
+        "datei": "2025_BYD_Dolphin_Surf.jpg",
+        "urheber": "Pamsimhaho",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2025_BYD_Dolphin_Surf.jpg"
+      },
+      {
+        "datei": "BYD_Seagull_009.jpg",
+        "urheber": "Quzhouliulian",
+        "lizenz": "CC0-1.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BYD_Seagull_009.jpg"
+      }
+    ]
+  }
+}

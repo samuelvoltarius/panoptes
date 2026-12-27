@@ -26,6 +26,11 @@ Ablauf: GLB holen und prüfen → Blender (tools/render_launcher_fahrzeug.py) je
 SHA-256 → tools/launcher_bilder_bauen.py → panoptes-launcher/src/main/assets/fahrzeug/ (alte Modelle werden entfernt)
 → katalog.json (Modell → Lizenz, Namensnennung, SHA-256, Aliase), das der Launcher liest.
 
+Eigene Modelle (tools/launcher_eigene_modelle.json, Modell-ID → Datei, SHA-256, Lizenz, Fotovorlagen): Hat ein "top"-Modell
+dort einen Eintrag, kommt das Launcher-Bild aus dieser GLB (nur aus --glb ORDNER, sie liegt auf keinem Server). Im Katalog
+steht dann das eigene Modell und unter "kern", was Panoptes selbst als 3D liefert. Die Bilder für Panoptes (BILDER_APP)
+bleiben für diese Modelle unverändert, bis das Manifest dasselbe Modell nennt; dann den Eintrag hier löschen.
+
 Aufruf (aus dem Repo-Wurzelordner):
   python tools/launcher_fahrzeugbilder.py [--blender PFAD] [--glb ORDNER]... [--foto ORDNER]... [--cache ORDNER] [--neu]
                                          [--nur-katalog]
@@ -50,6 +55,7 @@ BILDER_APP = os.path.join(WURZEL, "app", "src", "main", "assets", "web", "shared
 EBENEN_APP = ("_grund.webp", "_lack.webp")
 RENDER = os.path.join(WURZEL, "tools", "render_launcher_fahrzeug.py")
 BAUEN = os.path.join(WURZEL, "tools", "launcher_bilder_bauen.py")
+EIGENE = os.path.join(WURZEL, "tools", "launcher_eigene_modelle.json")
 ENDUNGEN = ("_grund.webp", "_lack.webp", "_punkte.json")
 FOTO = "_foto.webp"
 
@@ -63,8 +69,20 @@ def auswahl(manifest):
     return [m for m in manifest["models"] if m.get("top") is True and m.get("verfuegbar", True) is not False]
 
 
+def eigene_modelle():
+    with open(EIGENE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def bildquelle(m, eigene):
+    """Woraus das Launcher-Bild entsteht: eigenes Modell, sonst das Modell aus dem Manifest."""
+    return dict(eigene[m["id"]], id=m["id"]) if m["id"] in eigene else m
+
+
 def namensnennung(m):
     lizenz = m.get("license", "")
+    if lizenz == "eigenes Modell":
+        return "3D: eigenes Modell"
     if lizenz.startswith("CC-BY"):
         return "3D: %s · CC BY %s · verändert" % (m.get("author", "?"), lizenz.split("-")[-1])
     return None  # CC0: keine Namensnennung nötig
@@ -215,10 +233,19 @@ def gemeinsame_modelle():
         return json.load(f)["modelle"]
 
 
+def eintrag(m):
+    return {"sha256": m["sha256"], "lizenz": m.get("license"), "namensnennung": namensnennung(m)}
+
+
 def katalog(manifest):
     modelle, fotos, alias = {}, {}, {}
+    eigene = eigene_modelle()
     for m in auswahl(manifest):
-        modelle[m["id"]] = {"sha256": m["sha256"], "lizenz": m.get("license"), "namensnennung": namensnennung(m)}
+        q = bildquelle(m, eigene)
+        modelle[m["id"]] = eintrag(q)
+        if q is not m:
+            modelle[m["id"]]["kern"] = eintrag(m)
+            modelle[m["id"]]["fotovorlagen"] = q["fotovorlagen"]
         for a in m.get("aliases", []):
             alias[norm(a)] = m["id"]
     for m in foto_auswahl(manifest):
@@ -293,6 +320,8 @@ def glb_holen(m, base_url, ordner, cache):
     p = os.path.join(cache, "glb", m["file"])
     if os.path.isfile(p) and sha(p) == m["sha256"]:
         return p
+    if base_url is None:
+        sys.exit("FEHLER: eigenes Modell %s mit passender SHA-256 nicht gefunden (--glb ORDNER)" % m["file"])
     os.makedirs(os.path.dirname(p), exist_ok=True)
     url = base_url + m["file"]
     print("lade", url)
@@ -327,6 +356,8 @@ def main():
     with open(MANIFEST, encoding="utf-8") as f:
         manifest = json.load(f)
     wahl = auswahl(manifest)
+    eigene = eigene_modelle()
+    fremd = [m for m in wahl if m["id"] not in eigene]   # Bild und Kern-Modell sind dasselbe
     if not wahl:
         sys.exit("FEHLER: kein Modell mit \"top\": true im Manifest")
     print("Modelle:", ", ".join(m["id"] for m in wahl))
@@ -336,10 +367,10 @@ def main():
         stufe = os.path.join(a.cache, "stufe")
         shutil.rmtree(stufe, ignore_errors=True)
         os.makedirs(stufe)
-        for m in wahl:
+        for m in [bildquelle(m, eigene) for m in wahl]:
             roh = os.path.join(a.cache, "roh", "%s-%s" % (m["id"], m["sha256"][:16]))
             if a.neu or not os.path.isfile(os.path.join(roh, m["id"] + "_punkte.json")):
-                glb = glb_holen(m, manifest["baseUrl"], a.glb, a.cache)
+                glb = glb_holen(m, None if m["id"] in eigene else manifest["baseUrl"], a.glb, a.cache)
                 env = dict(os.environ, PN_PROBEN=os.environ.get("PN_PROBEN", "128"),
                            PN_BELICHTUNG=os.environ.get("PN_BELICHTUNG", "-0.25"))
                 r = subprocess.run([blender, "-b", "--factory-startup", "-P", RENDER, "--", glb, roh, m["id"],
@@ -387,7 +418,7 @@ def main():
             if not any(p.endswith(e) and p[:-len(e)] in ids for e in EBENEN_APP):
                 os.remove(os.path.join(BILDER_APP, p))
                 print("entfernt", "bilder/" + p)
-    for m in wahl:
+    for m in fremd:
         for e in EBENEN_APP:
             q, z = os.path.join(ZIEL, m["id"] + e), os.path.join(BILDER_APP, m["id"] + e)
             if not os.path.isfile(z) or sha(z) != sha(q):

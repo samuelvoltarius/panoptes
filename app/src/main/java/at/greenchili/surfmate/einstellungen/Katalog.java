@@ -812,6 +812,8 @@ public final class Katalog {
             weg.optionen.add(new Feld.Option(o, "settings.camping.heizweg." + o));
         }
         l.add(camping(weg, r += 5));
+        // 0.1.43.59: nur für Cloud-Sitzungen; ab Werk aus, noch nicht am echten Auto geprüft
+        l.add(camping(zahlOhneStopp("camping.cloudGeblaese", Feld.Typ.BOOL, false, null, null, null, null), r += 1));
         l.add(camping(zahlOhneStopp("camping.vorheizenMinuten", Feld.Typ.INT, 30, 0.0, 60.0, 5.0, "min"), r += 10));
         l.add(camping(zahlOhneStopp("camping.morgensHeizen", Feld.Typ.BOOL, false, null, null, null, null), r += 10));
         Feld weck = new Feld("camping.weckzeit", Feld.Typ.ZEIT);

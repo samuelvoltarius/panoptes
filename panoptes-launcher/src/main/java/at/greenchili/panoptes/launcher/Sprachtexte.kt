@@ -29,12 +29,14 @@ object Namensnennung {
     const val VERAENDERT = " · verändert"
     const val BEARBEITET = " · bearbeitet"
 
-    fun lokal(roh: String, veraendert: String, bearbeitet: String): String = when {
+    /** [eigen] ersetzt den Text des eigenen Modells ([KernModelle.EIGEN]). */
+    fun lokal(roh: String, veraendert: String, bearbeitet: String, eigen: String = KernModelle.EIGEN): String = when {
+        roh == KernModelle.EIGEN -> eigen
         roh.endsWith(VERAENDERT) -> roh.dropLast(VERAENDERT.length) + " · " + veraendert
         roh.endsWith(BEARBEITET) -> roh.dropLast(BEARBEITET.length) + " · " + bearbeitet
         else -> roh
     }
 
     fun lokal(ctx: Context, roh: String): String =
-        lokal(roh, ctx.getString(R.string.nennung_veraendert), ctx.getString(R.string.nennung_bearbeitet))
+        lokal(roh, ctx.getString(R.string.nennung_veraendert), ctx.getString(R.string.nennung_bearbeitet), ctx.getString(R.string.nennung_eigen))
 }

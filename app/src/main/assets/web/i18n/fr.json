@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "Le choix de dissuasion n'a pas été enregistré",
     "screen_deterrent_save_failed": "La dissuasion sur l'écran n'a pas été enregistrée",
     "low_soc_cutoff_save_failed": "La limite de batterie n'a pas été enregistrée",
-    "screen_deterrent_server_error": "Le serveur a répondu :"
+    "screen_deterrent_server_error": "Le serveur a répondu :",
+    "byd_charge_waiting": "Attend l'heure de charge prévue"
   },
   "mqtt": {
     "tab_connections": "Liens",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Le chargement du modèle prend trop de temps. Touchez Réessayer.",
     "ohne_bild": "Pas encore d'image du véhicule. Choisissez votre modèle.",
     "modell_waehlen": "Choisir le modèle",
-    "modell_liste_fehlt": "La liste des modèles n'est pas disponible pour le moment. Réessayez plus tard."
+    "modell_liste_fehlt": "La liste des modèles n'est pas disponible pour le moment. Réessayez plus tard.",
+    "fern_titel": "Ventilation au démarrage à distance",
+    "fern_auto": "Automatique (comme avant)",
+    "fern_richtung": "Direction de l'air",
+    "fern_r1": "Air vers le visage",
+    "fern_r2": "Air vers le visage et les pieds",
+    "fern_r3": "Air vers les pieds",
+    "fern_r4": "Air vers le pare-brise et les pieds",
+    "fern_r5": "Air vers le pare-brise",
+    "fern_kuehlung": "Refroidissement",
+    "fern_k_auto": "Refroidissement : la voiture décide",
+    "fern_k_an": "Refroidissement activé",
+    "fern_k_aus": "Ventilation seule, sans refroidissement",
+    "fern_hinweis": "Vaut pour « Climatisation activée » quand la voiture est éteinte. Pas encore testé sur une vraie voiture."
   },
   "roi": {
     "editing": "MODE ÉDITION",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Choisissez la durée de validité de cet accès.",
     "recommend_step_6": "Déconnectez-vous de l'appli BYD. Inscrivez-vous ensuite avec le deuxième e-mail : saisissez le code reçu et définissez un mot de passe.",
     "recommend_step_7": "Dans l'appli BYD, touchez Verrouiller ou Déverrouiller. Elle vous demande de créer un code PIN de commande.",
-    "recommend_step_8": "Saisissez maintenant le deuxième e-mail, le mot de passe et le code PIN de commande dans Panoptes."
+    "recommend_step_8": "Saisissez maintenant le deuxième e-mail, le mot de passe et le code PIN de commande dans Panoptes.",
+    "update_title": "Logiciel de ta voiture",
+    "update_da": "BYD a une mise à jour pour ta voiture",
+    "update_keins": "Pas de nouvelle mise à jour de BYD",
+    "update_unbekannt": "Pas encore vérifié. Panoptes vérifie une fois par jour.",
+    "update_version": "Nouvelle version : {v}",
+    "update_jetzt": "Actuellement dans la voiture : {v}",
+    "update_status_geplant": "La mise à jour est déjà planifiée.",
+    "update_status_laeuft": "La mise à jour est en cours.",
+    "update_status_bereit": "La mise à jour est prête.",
+    "update_dauer": "Dure environ {n} minutes selon BYD.",
+    "update_neues": "Quoi de neuf ? (texte de BYD)",
+    "update_hinweis": "Tu lances la mise à jour toi-même, sur l'écran de la voiture ou dans l'app BYD. Vérifie ensuite que Panoptes fonctionne encore.",
+    "update_stand": "Vérifié : {zeit}",
+    "update_mehr": "En savoir plus",
+    "update_weg": "Compris",
+    "update_meldung": "Me prévenir d'une nouvelle mise à jour",
+    "update_meldung_desc": "T'envoie un message par version, sur ton téléphone et sur Telegram."
   },
   "telegram": {
     "page_title": "Alertes Telegram",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "La nouvelle version fonctionne. Panoptes la surveille pendant quelques minutes.",
     "upd_ph_back": "La nouvelle version ne fonctionnait pas correctement. Panoptes est revenu à la précédente.",
     "upd_auto_planned": "Arrive toute seule dès que la voiture est garée depuis au moins 10 minutes.",
-    "upd_regeln": "Comment arrivent les mises à jour : jamais en roulant. Lancée par toi (ici, à l’écran, dans Telegram ou sur le téléphone), elle démarre tout de suite si la voiture est sur P et que le gardien n’enregistre pas, même contact mis ; sinon environ 10 minutes après l’arrêt. Toute seule seulement quand la voiture est éteinte depuis au moins 10 minutes. Le gardien est coupé quelques minutes pendant ce temps. Si la nouvelle version ne tourne pas bien, Panoptes revient à la précédente en 30 minutes au plus. Ensuite Panoptes réactive lui-même le démarrage automatique.",
+    "upd_regeln": "Comment arrivent les mises à jour : jamais en roulant. Lancée par toi (ici, à l’écran, dans Telegram ou sur le téléphone), elle démarre tout de suite si la voiture est sur P et que le gardien n’enregistre pas, même contact mis ; sinon environ 10 minutes après l’arrêt. Toute seule seulement quand la voiture est éteinte depuis au moins 10 minutes. Le gardien est coupé quelques minutes pendant ce temps. Si la nouvelle version ne tourne pas bien, Panoptes revient à la précédente en 30 minutes au plus. Ensuite Panoptes réactive lui-même le démarrage automatique. Toute seule, jamais entre 01:45 et 03:15, entre 22:00 et 22:20, ni autour du redémarrage quotidien de la voiture. Si le Panoptes Launcher est installé, il est mis à jour aussi.",
     "upd_launcher": "Lanceur",
     "upd_launcher_none": "non installé",
     "upd_launcher_hinweis": "Le lanceur Panoptes n’est pas installé. Ce n’est pas une erreur. Tu peux le configurer sous Apps & écran → Configurer le lanceur.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / PC",
     "paired_art_brille": "Lunettes",
     "paired_art_dienst": "Service",
-    "paired_art_web": "Interface web"
+    "paired_art_web": "Interface web",
+    "upd_ruhe": "En attente à cause de la période calme. La mise à jour arrive toute seule à partir de {zeit}, dès que la voiture est éteinte depuis au moins 10 minutes."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Ajoutez vos jeux de roues et appuyez sur « Monté » après le changement. Panoptes compte les kilomètres de chaque jeu.",
     "seit": "monté depuis le {datum}",
     "montiert": "Monté",
-    "rad_dazu": "Ajouter un jeu de roues"
+    "rad_dazu": "Ajouter un jeu de roues",
+    "service_titel": "Révision selon la voiture",
+    "service_hinweis": "Voici ce qu’il reste avant la prochaine révision, selon la voiture. Le premier terme atteint compte.",
+    "service_tage": "Encore {tage} jours",
+    "service_km": "Encore {km} km",
+    "service_stand": "Lu dans la voiture le {datum}",
+    "service_erinnern": "Me le rappeler sur le téléphone",
+    "service_erinnern_hinweis": "Une fois 30 jours ou 1 000 km avant, et une fois quand la révision est à faire."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Un clip n’arrive sur votre téléphone que si vous y touchez « Enregistrer sur le téléphone ».",

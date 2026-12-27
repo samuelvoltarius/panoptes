@@ -2802,6 +2802,45 @@
         "Zijramen kun je op het scherm ook tijdens het rijden bedienen, als je auto dat toelaat.",
         "De Bewaker houdt mensen die bij de auto blijven staan of langzaam voorbijlopen beter in beeld. Daarvoor ontbrak tot nu toe een onderdeel."
       ]
+    },
+    {
+      "version": "0.1.43.59",
+      "versionCode": 143,
+      "de": [
+        "Panoptes zeigt unter „Fahrten“ → „Pflege“, wie viele Tage und Kilometer es laut Auto noch bis zum Service sind.",
+        "Hat BYD ein Update für dein Auto, siehst du das auf der Startseite. Starten musst du es selbst. Danach prüft Panoptes seine Rechte und die Kameras.",
+        "Steckt dein Auto am Kabel und schläft, weckt Panoptes es viel seltener.",
+        "Zum Ausprobieren: Beim Fernstart der Klima kannst du das Gebläse selbst wählen. Noch nicht am echten Auto geprüft.",
+        "Updates kommen nicht mehr von selbst mitten in der Nacht. Der Launcher kommt jetzt von selbst mit, wenn er installiert ist."
+      ],
+      "en": [
+        "Under “Trips” → “Car care”, Panoptes shows how many days and kilometres are left until the next service, according to the car.",
+        "If BYD has an update for your car, the home page tells you. You start it yourself. Afterwards Panoptes checks its permissions and the cameras.",
+        "When your car is plugged in and asleep, Panoptes wakes it far less often.",
+        "To try out: you can choose the fan level when starting the climate remotely. Not yet tested on a real car.",
+        "Updates no longer arrive on their own in the middle of the night. The Launcher now comes along on its own if it is installed."
+      ],
+      "fr": [
+        "Panoptes indique combien de jours et de kilomètres il reste avant l’entretien, selon la voiture.",
+        "Si BYD propose une mise à jour pour votre voiture, la page d’accueil l’affiche. Vous la lancez vous-même. Ensuite, Panoptes vérifie ses autorisations et les caméras.",
+        "Quand votre voiture est branchée et en veille, Panoptes la réveille beaucoup moins souvent.",
+        "À essayer : au démarrage à distance de la climatisation, vous pouvez choisir la ventilation. Pas encore vérifié sur une vraie voiture.",
+        "Les mises à jour ne s’installent plus d’elles-mêmes au milieu de la nuit. Le Launcher, s’il est installé, suit maintenant automatiquement."
+      ],
+      "it": [
+        "Panoptes mostra quanti giorni e chilometri mancano al tagliando secondo l’auto.",
+        "Se BYD ha un aggiornamento per la tua auto, lo vedi nella pagina iniziale. Lo avvii tu. Dopo, Panoptes controlla i suoi permessi e le telecamere.",
+        "Quando l’auto è collegata al cavo e dorme, Panoptes la sveglia molto meno spesso.",
+        "Da provare: all’avvio a distanza del clima puoi scegliere la ventilazione. Non ancora verificato su un’auto vera.",
+        "Gli aggiornamenti non arrivano più da soli nel cuore della notte. Il Launcher, se installato, ora si aggiorna insieme."
+      ],
+      "nl": [
+        "Panoptes toont hoeveel dagen en kilometers het volgens de auto nog is tot de onderhoudsbeurt.",
+        "Heeft BYD een update voor je auto, dan zie je dat op de startpagina. Je start hem zelf. Daarna controleert Panoptes zijn rechten en de camera’s.",
+        "Hangt je auto aan de kabel en slaapt hij, dan maakt Panoptes hem veel minder vaak wakker.",
+        "Om te proberen: bij het op afstand starten van de airco kun je de ventilator zelf kiezen. Nog niet op een echte auto getest.",
+        "Updates komen niet meer vanzelf midden in de nacht. De Launcher komt nu vanzelf mee als hij geïnstalleerd is."
+      ]
     }
   ]
 }

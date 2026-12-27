@@ -621,6 +621,7 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
                     }
                 }
                 runCatching { hausUndSitzHolen(s, now) }   // 0.1.44 (P4): nur lesen
+                if (FahrzeugBild.fragtKern(this, s.modelId)) KernModelle.holen(now) { client.modelle() }
                 main.post { neueDaten(s, trafficValue, a, true); homeAbgleichen(homeWunsch) }
             } catch (_: Exception) {
                 eigenUpdatePruefen(System.currentTimeMillis())

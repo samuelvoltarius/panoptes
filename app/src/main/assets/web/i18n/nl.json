@@ -2736,7 +2736,8 @@
     "deterrent_action_save_failed": "De keuze voor afschrikking is niet opgeslagen",
     "screen_deterrent_save_failed": "De afschrikking op het scherm is niet opgeslagen",
     "low_soc_cutoff_save_failed": "De accugrens is niet opgeslagen",
-    "screen_deterrent_server_error": "De server antwoordt met"
+    "screen_deterrent_server_error": "De server antwoordt met",
+    "byd_charge_waiting": "Wacht op het laadschema"
   },
   "mqtt": {
     "tab_connections": "Koppelingen",
@@ -3479,7 +3480,20 @@
     "model_load_timeout": "Het laden van het model duurt te lang. Tik op Opnieuw proberen.",
     "ohne_bild": "Nog geen afbeelding van de auto. Kies je model.",
     "modell_waehlen": "Model kiezen",
-    "modell_liste_fehlt": "De modellenlijst is nu niet bereikbaar. Probeer het later opnieuw."
+    "modell_liste_fehlt": "De modellenlijst is nu niet bereikbaar. Probeer het later opnieuw.",
+    "fern_titel": "Ventilator bij starten op afstand",
+    "fern_auto": "Automatisch (zoals voorheen)",
+    "fern_richtung": "Waar de lucht heen gaat",
+    "fern_r1": "Lucht naar het gezicht",
+    "fern_r2": "Lucht naar gezicht en voeten",
+    "fern_r3": "Lucht naar de voeten",
+    "fern_r4": "Lucht naar voorruit en voeten",
+    "fern_r5": "Lucht naar de voorruit",
+    "fern_kuehlung": "Koeling",
+    "fern_k_auto": "Koeling: de auto beslist",
+    "fern_k_an": "Koeling aan",
+    "fern_k_aus": "Alleen ventilator, geen koeling",
+    "fern_hinweis": "Geldt voor ‘Klimaat aan’ als de auto uit is. Nog niet op een echte auto getest."
   },
   "roi": {
     "editing": "BEWERKEN",
@@ -3737,7 +3751,24 @@
     "recommend_step_5": "Kies hoe lang deze toegang moet gelden.",
     "recommend_step_6": "Log uit in de BYD-app. Registreer je daarna met het tweede e-mailadres: voer de code in die je krijgt en kies een wachtwoord.",
     "recommend_step_7": "Tik in de BYD-app op Vergrendelen of Ontgrendelen. Daar wordt gevraagd een bedieningspincode aan te maken.",
-    "recommend_step_8": "Voer nu het tweede e-mailadres, het wachtwoord en de bedieningspincode in bij Panoptes."
+    "recommend_step_8": "Voer nu het tweede e-mailadres, het wachtwoord en de bedieningspincode in bij Panoptes.",
+    "update_title": "Software van je auto",
+    "update_da": "BYD heeft een update voor je auto",
+    "update_keins": "Geen nieuwe update van BYD",
+    "update_unbekannt": "Nog niet opgevraagd. Panoptes kijkt één keer per dag.",
+    "update_version": "Nieuwe versie: {v}",
+    "update_jetzt": "Nu in de auto: {v}",
+    "update_status_geplant": "De update is al gepland.",
+    "update_status_laeuft": "De update is nu bezig.",
+    "update_status_bereit": "De update staat klaar.",
+    "update_dauer": "Duurt volgens BYD ongeveer {n} minuten.",
+    "update_neues": "Wat is er nieuw? (tekst van BYD)",
+    "update_hinweis": "Je start de update zelf, op het autoscherm of in de BYD-app. Kijk daarna of Panoptes nog werkt.",
+    "update_stand": "Opgevraagd: {zeit}",
+    "update_mehr": "Meer hierover",
+    "update_weg": "Begrepen",
+    "update_meldung": "Laat het weten bij een nieuwe update",
+    "update_meldung_desc": "Stuurt je één melding per versie, naar je telefoon en Telegram."
   },
   "telegram": {
     "page_title": "Telegram-meldingen",
@@ -5576,7 +5607,7 @@
     "upd_ph_watch": "Nieuwe versie draait. Panoptes houdt haar nog een paar minuten in de gaten.",
     "upd_ph_back": "De nieuwe versie liep niet goed. Panoptes is teruggegaan naar de vorige.",
     "upd_auto_planned": "Komt vanzelf zodra de auto minstens 10 minuten geparkeerd staat.",
-    "upd_regeln": "Zo komen updates: nooit tijdens het rijden. Zelf gestart (hier, op het display, in Telegram of op de telefoon) gaat het meteen als de auto in P staat en de bewaker niet opneemt, ook met contact aan; anders ongeveer 10 minuten na het parkeren. Vanzelf alleen als de auto minstens 10 minuten uit staat. De bewaker staat dan een paar minuten uit. Draait de nieuwe versie niet goed, dan gaat Panoptes binnen 30 minuten terug naar de vorige. Daarna zet Panoptes de autostart zelf weer aan.",
+    "upd_regeln": "Zo komen updates: nooit tijdens het rijden. Zelf gestart (hier, op het display, in Telegram of op de telefoon) gaat het meteen als de auto in P staat en de bewaker niet opneemt, ook met contact aan; anders ongeveer 10 minuten na het parkeren. Vanzelf alleen als de auto minstens 10 minuten uit staat. De bewaker staat dan een paar minuten uit. Draait de nieuwe versie niet goed, dan gaat Panoptes binnen 30 minuten terug naar de vorige. Daarna zet Panoptes de autostart zelf weer aan. Vanzelf nooit tussen 01:45 en 03:15, tussen 22:00 en 22:20 en rond de dagelijkse herstart van de auto. Is de Panoptes Launcher geïnstalleerd, dan gaat die mee.",
     "upd_launcher": "Launcher",
     "upd_launcher_none": "niet geïnstalleerd",
     "upd_launcher_hinweis": "De Panoptes-launcher is niet geïnstalleerd. Dat is geen fout. Je kunt hem instellen onder Apps & scherm → Launcher instellen.",
@@ -5823,7 +5854,8 @@
     "paired_art_cockpit": "Cockpit / pc",
     "paired_art_brille": "Bril",
     "paired_art_dienst": "Dienst",
-    "paired_art_web": "Webinterface"
+    "paired_art_web": "Webinterface",
+    "upd_ruhe": "Wacht vanwege de rusttijd. De update komt vanzelf vanaf {zeit}, zodra de auto minstens 10 minuten uit staat."
   },
   "guardLegal": {
     "standard": {
@@ -7465,7 +7497,14 @@
     "raeder_hinweis": "Voeg je wielsets toe en tik na het wisselen op “Gemonteerd”. Panoptes telt de kilometers per set.",
     "seit": "gemonteerd sinds {datum}",
     "montiert": "Gemonteerd",
-    "rad_dazu": "Wielset toevoegen"
+    "rad_dazu": "Wielset toevoegen",
+    "service_titel": "Onderhoudsbeurt volgens de auto",
+    "service_hinweis": "Zoveel is er volgens de auto nog tot de volgende beurt. Wat het eerst komt, telt.",
+    "service_tage": "Nog {tage} dagen",
+    "service_km": "Nog {km} km",
+    "service_stand": "Uit de auto gelezen op {datum}",
+    "service_erinnern": "Herinner mij op de telefoon",
+    "service_erinnern_hinweis": "Eén keer 30 dagen of 1.000 km vooraf en één keer als de beurt nodig is."
   },
   "einrichtung_p10": {
     "ereignis_handy": "Een clip komt alleen op je telefoon als je daar op „Op telefoon opslaan” tikt.",

@@ -287,7 +287,9 @@ class FahrtAnsicht(private val a: MainActivity) {
 
     private fun autoNennung(): String? {
         val m = a.summary?.modelId ?: return null
-        val roh = if (FahrzeugBild.hat(a, m)) FahrzeugBild.namensnennung(a, m) else FahrzeugBild.fotoNennung(a, m)
+        // Steht das Auto aus der 3D-Seite da, gilt dessen Urheber, sonst der des Launcher-Bilds (siehe autoBildZeigen)
+        val bildDa = teile?.auto?.visibility == View.VISIBLE
+        val roh = if (FahrzeugBild.hat(a, m)) (if (bildDa) FahrzeugBild.namensnennung(a, m) else FahrzeugBild.nennung3d(a, m)) else FahrzeugBild.fotoNennung(a, m)
         return roh?.let { Namensnennung.lokal(a, it) }
     }
 

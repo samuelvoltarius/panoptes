@@ -456,6 +456,10 @@
       "navi_reicht_nicht": {
         "label": "Nem elég – új útvonal?",
         "note": "Vezetett útvonal közben útvonalanként egyszer, ha az akku nem elég a következő megállóig vagy célig. Csak név és érkezési százalék, hely soha. A navigációba semmi nem kerül automatikusan."
+      },
+      "vehicle_byd_update": {
+        "label": "BYD-frissítés az autóhoz",
+        "note": "Csak ha bekapcsolod a(z) „BYD-fiók” oldalon. Verziónként egyszer."
       }
     },
     "cloud_uebergabe_titel": "„{0}” át akarja adni a BYD-felhőt",
@@ -515,7 +519,10 @@
     "launcher_installiert": "A Launcher {0} telepítve.",
     "update_verfuegbar": "Megjelent: Panoptes {0}",
     "update_zurueck": "A frissítés nem sikerült, a Panoptes újra ezen fut: {0}.",
-    "neuer_pc_band_titel": "Új PC: {0}"
+    "neuer_pc_band_titel": "Új PC: {0}",
+    "pflege_service": "Szerviz az autó szerint",
+    "byd_update_titel": "A BYD-nek van egy frissítése az autódhoz",
+    "byd_update_text": "{0} verzió. A frissítés után nézd meg, hogy a Panoptes még fut-e."
   },
   "parking": {
     "notify": {
@@ -2505,6 +2512,10 @@
       "nachtNachSekunden": {
         "title": "Éjszakai képernyő ennyi után",
         "help": "Érintés nélkül ennyi másodperc után a képernyő sötét éjszakai képernyőre vált."
+      },
+      "cloudGeblaese": {
+        "title": "A ventilátor fokozatának küldése a BYD-felhőn át",
+        "help": "Csak akkor érvényes, ha a Panoptes kikapcsolt autónál a BYD-felhőn át fűt. Kikapcsolva: az autó maga szabályozza a ventilátort, mint eddig. Valódi autón még nincs kipróbálva."
       }
     },
     "tiermodus": {
@@ -3360,7 +3371,9 @@
     "autostart_titel": "Automatikus indítás",
     "autostart_fehlt": "A frissítés után a Panoptesnek egyszer újra kell az automatikus indítás engedélye. Koppints az autó kijelzőjén, a Panoptes kezdőlapján az „Automatikus indítás bekapcsolása” gombra.",
     "autostart_pruefen": "A frissítés után: a BYD automatikus indítás kapcsolója modellenként eltérően működik. A Panoptes ott semmit nem állított át. Kapcsold ki egyszer az autót, majd be, és nézd meg, hogy a Panoptes magától elindul-e.",
-    "launcher_home": "A frissítés után a Panoptes Launcher már nem a kezdőképernyőd. Nyisd meg egyszer a Launchert, és válaszd újra kezdőképernyőnek."
+    "launcher_home": "A frissítés után a Panoptes Launcher már nem a kezdőképernyőd. Nyisd meg egyszer a Launchert, és válaszd újra kezdőképernyőnek.",
+    "auto_software_titel": "Megváltozott az autó szoftvere",
+    "auto_software_text": "A BYD módosította az autó szoftverét: {0} → {1}. A Panoptes most ellenőrzi az engedélyeit és a kamerákat."
   },
   "pc": {
     "push_neu": "Új PC jelentkezett be: {0}",

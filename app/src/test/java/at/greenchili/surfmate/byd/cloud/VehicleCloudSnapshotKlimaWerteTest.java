@@ -89,7 +89,7 @@ public class VehicleCloudSnapshotKlimaWerteTest {
 
     @Test
     public void fernstartBleibtUnveraendert_keinWindLevel() throws Exception {
-        // Senden der Lüfterstufe ist am Surf nicht gesichert (Koordination 17.11.): OPENAIR wie bisher
+        // Ohne eigene Wahl bleibt OPENAIR wie bisher; die Wahl selbst prüft FernGeblaeseTest (0.1.43.59)
         JSONObject p = BydCloudClient.climateStartParams(25, 20);
         assertFalse(p.has("windLevel"));
         assertEquals(2, p.getInt("cycleMode"));

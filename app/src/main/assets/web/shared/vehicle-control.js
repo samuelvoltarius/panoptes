@@ -3214,11 +3214,19 @@ var VC = {
             // falls through to OPENAIR — a timed remote session. It shares BYD's
             // timeSpan wire field with the booking below, so one control sets both
             // rather than the page hardcoding the 20-minute default.
-            submitClimatePower(true, {
+            var anfrage = {
                 action: 'power_on',
                 temp: self.vehicleState.acTemp,
                 remoteDurationMinutes: self._remoteSessionMinutes()
-            });
+            };
+            var fern = self._fernGeblaese();
+            if (fern) anfrage.fernGeblaese = fern;
+            submitClimatePower(true, anfrage);
+        });
+        var fernStufe = document.getElementById('fernStufe');
+        if (fernStufe) fernStufe.addEventListener('change', function() {
+            document.getElementById('fernRichtung').disabled = !fernStufe.value;
+            document.getElementById('fernKuehlung').disabled = !fernStufe.value;
         });
         this.bindBtn('btnAcOff', function() {
             self.flashBodyColor(new THREE.Color(0x71717A), 0.15, 1, null);
@@ -5076,6 +5084,8 @@ var VC = {
 
     updateClimateScheduleUI: function() {
         var s = this.vehicleState.climateSchedule || {};
+        var fern = document.getElementById('fernGeblaeseSection');
+        if (fern) fern.style.display = this.vehicleState.cloudConfigured ? '' : 'none';
         var section = document.getElementById('climateScheduleSection');
         // Shown whenever the feature could work: an explicit supported=false from the
         // server hides it, and so does having no cloud account at all. A not-yet-probed
@@ -5265,6 +5275,22 @@ var VC = {
         var m = s ? s.durationMinutes : null;
         if (m === 10 || m === 15 || m === 20 || m === 25 || m === 30) return m;
         return 20;
+    },
+
+    /**
+     * 0.1.43.59: eigene Gebläse-Wahl für den Fernstart oder null („Automatisch“: der Befehl bleibt wie bisher).
+     * Der Server nutzt sie nur auf dem Cloud-Weg und prüft jeden Wert selbst.
+     */
+    _fernGeblaese: function() {
+        var stufe = document.getElementById('fernStufe');
+        if (!stufe || !stufe.value) return null;
+        var o = {
+            stufe: parseInt(stufe.value, 10),
+            richtung: parseInt(document.getElementById('fernRichtung').value, 10)
+        };
+        var k = document.getElementById('fernKuehlung').value;
+        if (k) o.kuehlung = k === 'an';
+        return o;
     },
 
     /** First key present on `obj` with a non-null value, else null. */
