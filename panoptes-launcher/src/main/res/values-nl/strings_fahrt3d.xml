@@ -16,7 +16,7 @@
     <string name="fahrt3d_androidauto">Android Auto openen</string>
     <string name="fahrt3d_navi">Navigatie openen</string>
     <string name="fahrt3d_abseits">Van de route af</string>
-    <string name="fahrt3d_abseits_text">Tik: kaart openen, die rekent opnieuw</string>
+    <string name="fahrt3d_abseits_text">Route wordt opnieuw berekend</string>
     <string name="fahrt3d_angekommen">Bestemming bereikt</string>
     <string name="fahrt3d_ankunft">Aankomst</string>
     <string name="fahrt3d_min">%1$s min</string>

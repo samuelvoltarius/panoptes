@@ -45,7 +45,9 @@ data class LauncherSummary(
     /** 0.1.44 (P1): Live-Steigung (nur frisch, nur wenn eine Steigungs-Anzeige sichtbar ist), null = kein Wert. */
     val steigung: LauncherSteigung? = null,
     /** 0.1.43.52 „Fahrt 3D“: Außentemperatur in °C (Kern env.tempC: Wetter am Ort, sonst Autofühler), null = kein Wert. */
-    val aussenC: Double? = null
+    val aussenC: Double? = null,
+    /** 0.1.43.64: führt Panoptes gerade (oder startet es)? Dann fragt der Launcher den Fahrtstand ab. */
+    val fuehrung: Boolean = false
 )
 
 /** 0.1.43.4 (Rang 4): true = angelegt, false = nicht angelegt, null = unbekannt (Beifahrer nur bei belegtem Sitz). */
@@ -195,7 +197,8 @@ object LauncherContract {
             tempolimit = Tempolimit.parse(root.optJSONObject("tempolimit")),
             tempoWarnung = root.optBoolean("tempoWarnung", false),
             gurt = root.optJSONObject("gurt")?.let { gurt(it) },
-            steigung = Steigung.parse(root.optJSONObject("steigung"))
+            steigung = Steigung.parse(root.optJSONObject("steigung")),
+            fuehrung = root.optBoolean("fuehrung", false)
         )
     }
 

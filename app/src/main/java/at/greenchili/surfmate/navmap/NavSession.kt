@@ -23,7 +23,9 @@ object NavSession {
     data class State(
         val route: NavRoute?,
         val destLabel: String,
-        val navigating: Boolean
+        val navigating: Boolean,
+        /** Nur bei route == null: die Fahrt endete am Ziel (nicht abgebrochen). */
+        val angekommen: Boolean = false
     )
 
     @Volatile
@@ -60,10 +62,10 @@ object NavSession {
         update(State(route, destLabel, navigating = false))
     }
 
-    /** Clear the active trip (route ended / cancelled). */
-    fun clear() {
+    /** Clear the active trip (route ended / cancelled). [angekommen] = am Ziel, der Launcher zeigt es noch kurz. */
+    fun clear(angekommen: Boolean = false) {
         if (state.route == null && !state.navigating) return
-        update(State(null, "", false))
+        update(State(null, "", false, angekommen))
     }
 
     private fun update(next: State) {

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Yer veya adres ara</string>
+    <string name="navi_g_fahrt">Yazma yalnızca araç dururken. Kayıtlı hedefler sürüşte de çalışır.</string>
+    <string name="navi_g_offline">Panoptes yanıt vermiyor. Birazdan yeniden dene.</string>
+    <string name="navi_g_position">Araç konumunu henüz bilmiyor. Açık havada yeniden dene.</string>
+    <string name="navi_g_verbinden">Yönlendirme için Panoptes\'te Navigasyon altında rota planlayıcıyı bir kez bağla.</string>
+    <string name="navi_g_oft">Çok fazla istek. Bir dakika bekle.</string>
+    <string name="navi_g_netz">Rota planlayıcıya bağlantı yok. İnterneti kontrol et.</string>
+    <string name="navi_g_alt">Bu önizleme çok eski. Hedefi yeniden seç.</string>
+    <string name="navi_g_demo">Demoda kullanılamaz.</string>
+    <string name="navi_g_route">Rota hesaplanamadı.</string>
+    <string name="navi_rechnet">Rota hesaplanıyor…</string>
+    <string name="navi_rechnet_lang">Şarj molalarıyla bu iki dakikaya kadar sürebilir.</string>
+    <string name="navi_orte_leer">Henüz kayıtlı yer yok. Panoptes\'te Yerler altında ekleyebilirsin.</string>
+    <string name="navi_nichts">Sonuç yok</string>
+    <string name="navi_grosse_karte">Büyük harita</string>
+    <string name="navi_ohne_plan_text">Yine de gidebilirsin, ama rotada şarj molası olmaz.</string>
+    <string name="navi_ohne_plan">Şarj planı olmadan</string>
+    <string name="navi_strecke">Mesafe</string>
+    <string name="navi_dauer">Süre</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Varışta batarya</string>
+    <string name="navi_prozent">%%%1$s</string>
+    <string name="navi_nicht_fahrbar">Planlayıcıya göre batarya bu rota için yetmiyor.</string>
+    <string name="navi_ohne_laden">Şarj molası gerekmiyor</string>
+    <string name="navi_ladestopps">Şarj molaları: %1$d · %2$d dk</string>
+    <string name="navi_von_bis">%%%1$s → %2$s</string>
+    <string name="navi_nur_erste">Yönlendirme %2$d şarj molasının ilk %1$d tanesine uğrar. Sonra yeniden planla.</string>
+    <string name="navi_los">Başlat</string>
+    <string name="navi_beendet">Navigasyon durduruldu</string>
+    <string name="navi_auslassen">Molayı atla</string>
+    <string name="navi_neu">Yeni hedef</string>
+    <string name="navi_beenden">Bitir</string>
+    <string name="navi_ankunft_um">Varış %1$s</string>
+</resources>

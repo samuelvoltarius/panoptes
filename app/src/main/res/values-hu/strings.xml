@@ -548,6 +548,9 @@
     <string name="roadsense_map_arrived">Megérkeztél.</string>
     <string name="roadsense_map_nav_started">Irány: %1$s</string>
     <string name="roadsense_map_nav_ended">Navigáció leállítva</string>
+    <string name="navi_dienst_titel">Navigáció</string>
+    <string name="navi_dienst_rechnet">Útvonal számítása…</string>
+    <string name="navi_dienst_beenden">Befejezés</string>
     <string name="roadsense_map_end_nav">Navigáció befejezése</string>
     <string name="roadsense_map_zoom_in">Nagyítás</string>
     <string name="roadsense_map_zoom_out">Kicsinyítés</string>

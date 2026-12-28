@@ -13,7 +13,7 @@ import org.json.JSONObject
  * `{plan_id?, ziel{name,lat,lon}, etappen[{art:"zwischenziel",name,lat,lon}]}` – keine Route und keine Position. Die
  * Bridge legt daraus die Stopps in [NavTripStore] ab (nicht navigierend) und öffnet [RoadSenseMapActivity] mit
  * [EXTRA_NEU]; die Activity zeigt die Vorschau, geführt wird erst nach dem Tipp auf Start (A+). Ladestopps (art
- * "laden") gehen erst mit G6 in die Führung und werden hier übersprungen.
+ * "laden") aus navi.html werden hier übersprungen; der Launcher gibt sie seit 0.1.43.64 als Zwischenziele mit (`LauncherNavi`).
  *
  * <p>[verfuegbar] entscheidet, ob navi.html die Führung anbietet oder wie bisher das Werksnavi; G3 ersetzt nur
  * diesen Rumpf, sobald das Routing über den Kern läuft. [stand] liefert das Band „Führung läuft“ (nur Name und Anzahl,
@@ -110,9 +110,19 @@ object Fuehrung {
         return o
     }
 
-    /** Laufende oder gemerkte Führung verwerfen. */
+    /** Laufende oder gemerkte Führung verwerfen; seit 0.1.43.64 kann sie auch ohne offene Karte laufen ([FuehrungsBesitz]). */
     @JvmStatic
     fun beenden(context: Context) {
+        try {
+            android.os.Handler(android.os.Looper.getMainLooper()).post { FuehrungsBesitz.wer?.fuehrungBeenden() }
+        } catch (e: Throwable) {
+            Log.w(TAG, "beenden: ${e.message}")
+        }
+        vergessen(context)
+    }
+
+    /** Nur die gemerkte Fahrt löschen. */
+    fun vergessen(context: Context) {
         NavTripStore.clear(context)
         try {
             prefs(context).edit().remove(KEY_PLAN_ID).apply()

@@ -198,6 +198,17 @@ public final class LauncherApiHandler {
             }
             // 0.1.43.52 Vorlage „Fahrt 3D“: Position, Kartenquelle und laufende Panoptes-Route (FahrtRoute). NUR LESEN, nur GET, nur
             // Launcher-APK (genaue Position). Die Führung rechnet nur bei dieser Abfrage weiter, kein eigener Takt.
+            // 0.1.43.64 Navigieren im Launcher: Suche, Vorschau, Führung starten/beenden (LauncherNavi); nur Launcher-APK, nur POST
+            if (cleanPath.startsWith(LauncherNavi.PFAD)) {
+                if (!launcherDarf(out)) return true;
+                if (!"POST".equals(method)) {
+                    HttpResponse.sendJson(out, 405, "{\"ok\":false,\"grund\":\"nur_post\"}");
+                    return true;
+                }
+                Object[] r = LauncherNavi.ausfuehren(cleanPath.substring(LauncherNavi.PFAD.length()), body, System.currentTimeMillis());
+                HttpResponse.sendJson(out, (int) r[0], r[1].toString());
+                return true;
+            }
             if (cleanPath.equals(FAHRT_PFAD)) {
                 if (!launcherDarf(out)) return true;
                 if (!"GET".equals(method)) {
@@ -553,6 +564,8 @@ public final class LauncherApiHandler {
             kmh = speedOrNull(vd == null ? Double.NaN : vd.speedKmh);
         } catch (Throwable ignored) { }
         o.put("kmh", kmh);
+        JSONObject f = LauncherNavi.stand(jetzt);   // 0.1.43.64: startet/laeuft/fehler, offene Zwischenstopps
+        o.put("fuehrung", f == null ? JSONObject.NULL : f);
         // Belegtes Limit der Route auch in summary.tempolimit (dieselbe Quelle wie bei offener Karte)
         JSONObject r = o.optJSONObject("route");
         if (r != null && r.optInt("limit") > 0) {
@@ -692,6 +705,7 @@ public final class LauncherApiHandler {
         root.put("media",     JSONObject.NULL);   // no daemon-side MediaSession source (see report)
         root.put("env",       buildEnv());
         root.put("navi",      buildNavi());
+        root.put("fuehrung",  LauncherNavi.aktiv());   // 0.1.43.64: läuft eine Panoptes-Führung? (nur ja/nein)
         root.put("waechter",  buildWaechter());
         root.put("klima",     buildKlima());
         root.put("tacho",     buildTacho());

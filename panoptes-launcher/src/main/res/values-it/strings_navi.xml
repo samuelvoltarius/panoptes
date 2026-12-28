@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Cerca un luogo o un indirizzo</string>
+    <string name="navi_g_fahrt">Puoi scrivere solo da fermo. Le destinazioni salvate funzionano anche in marcia.</string>
+    <string name="navi_g_offline">Panoptes non risponde. Riprova tra un momento.</string>
+    <string name="navi_g_position">L\'auto non conosce ancora la sua posizione. Riprova all\'aperto.</string>
+    <string name="navi_g_verbinden">Per la guida collega una volta il pianificatore in Panoptes, alla voce Navigazione.</string>
+    <string name="navi_g_oft">Troppe richieste. Attendi un minuto.</string>
+    <string name="navi_g_netz">Nessuna connessione al pianificatore. Controlla internet.</string>
+    <string name="navi_g_alt">L\'anteprima è troppo vecchia. Scegli di nuovo la destinazione.</string>
+    <string name="navi_g_demo">Non disponibile nella demo.</string>
+    <string name="navi_g_route">Non è stato possibile calcolare un percorso.</string>
+    <string name="navi_rechnet">Calcolo del percorso…</string>
+    <string name="navi_rechnet_lang">Con le soste di ricarica può richiedere fino a due minuti.</string>
+    <string name="navi_orte_leer">Nessun luogo salvato. Puoi aggiungerli in Panoptes, alla voce Luoghi.</string>
+    <string name="navi_nichts">Nessun risultato</string>
+    <string name="navi_grosse_karte">Mappa grande</string>
+    <string name="navi_ohne_plan_text">Puoi andarci comunque, ma senza soste di ricarica nel percorso.</string>
+    <string name="navi_ohne_plan">Senza piano di ricarica</string>
+    <string name="navi_strecke">Distanza</string>
+    <string name="navi_dauer">Durata</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Batteria all\'arrivo</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Secondo il pianificatore la batteria non basta per questo percorso.</string>
+    <string name="navi_ohne_laden">Nessuna ricarica necessaria</string>
+    <string name="navi_ladestopps">Soste di ricarica: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">La guida passa per le prime %1$d di %2$d soste di ricarica. Poi pianifica di nuovo.</string>
+    <string name="navi_los">Avvia</string>
+    <string name="navi_beendet">Navigazione terminata</string>
+    <string name="navi_auslassen">Salta la sosta</string>
+    <string name="navi_neu">Nuova destinazione</string>
+    <string name="navi_beenden">Termina</string>
+    <string name="navi_ankunft_um">Arrivo %1$s</string>
+</resources>

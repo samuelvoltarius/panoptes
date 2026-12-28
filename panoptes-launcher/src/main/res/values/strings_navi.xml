@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Search for a place or address</string>
+    <string name="navi_g_fahrt">Typing only when stationary. Saved destinations still work.</string>
+    <string name="navi_g_offline">Panoptes is not answering. Please try again in a moment.</string>
+    <string name="navi_g_position">The car has no position yet. Please try again outdoors.</string>
+    <string name="navi_g_verbinden">For guidance, connect the route planner once under Navigation in Panoptes.</string>
+    <string name="navi_g_oft">Too many requests. Please wait a minute.</string>
+    <string name="navi_g_netz">No connection to the route planner. Please check the internet connection.</string>
+    <string name="navi_g_alt">This preview is too old. Please choose the destination again.</string>
+    <string name="navi_g_demo">Not available in the demo.</string>
+    <string name="navi_g_route">No route could be calculated.</string>
+    <string name="navi_rechnet">Calculating route…</string>
+    <string name="navi_rechnet_lang">With charging stops this can take up to two minutes.</string>
+    <string name="navi_orte_leer">No saved places yet. You can add them in Panoptes under Places.</string>
+    <string name="navi_nichts">Nothing found</string>
+    <string name="navi_grosse_karte">Large map</string>
+    <string name="navi_ohne_plan_text">You can still drive there, but without charging stops in the route.</string>
+    <string name="navi_ohne_plan">Without charging plan</string>
+    <string name="navi_strecke">Distance</string>
+    <string name="navi_dauer">Duration</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Battery on arrival</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">According to the planner, the battery is not enough for this route.</string>
+    <string name="navi_ohne_laden">No charging stop needed</string>
+    <string name="navi_ladestopps">Charging stops: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">Guidance covers the first %1$d of %2$d charging stops. After that, please plan again.</string>
+    <string name="navi_los">Go</string>
+    <string name="navi_beendet">Navigation stopped</string>
+    <string name="navi_auslassen">Skip stop</string>
+    <string name="navi_neu">New destination</string>
+    <string name="navi_beenden">Stop</string>
+    <string name="navi_ankunft_um">Arrival %1$s</string>
+</resources>

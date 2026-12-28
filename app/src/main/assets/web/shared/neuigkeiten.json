@@ -2997,6 +2997,40 @@
         "De tabbladen bovenaan blijven op hun plaats als je een pagina opent.",
         "De tekst bij laadpalen met live status is goed leesbaar op de lichte kaart."
       ]
+    },
+    {
+      "version": "0.1.43.64",
+      "versionCode": 148,
+      "de": [
+        "Im Launcher kannst du jetzt navigieren, ohne ihn zu verlassen: „Karte“ öffnet die Zielwahl mit Suche, Zuhause, Arbeit und deinen Orten. Tippen geht nur im Stand.",
+        "Vor dem Losfahren siehst du Strecke, Dauer, Ankunft, Ladestopps und den Akku am Ziel. Die Führung fährt über die Ladestopps (höchstens fünf), einzelne kannst du auslassen.",
+        "Die Führung läuft weiter, wenn der Launcher oder eine andere App vorne ist: Abbiegehinweise und eine neue Route, wenn du anders fährst. Gesprochen wird nur, wenn du die Ansagen einschaltest und dein Auto eine Sprachausgabe hat.",
+        "Nächstes Abbiegen, Ankunft und „Beenden“ stehen oben im Launcher. Hast du eine eigene Navi-App gewählt, bleibt es dabei."
+      ],
+      "en": [
+        "You can now navigate without leaving the launcher: “Map” opens the destination picker with search, home, work and your places. Typing only works when stationary.",
+        "Before you set off you see distance, duration, arrival, charging stops and the battery on arrival. Guidance includes the charging stops (five at most), and you can skip any of them.",
+        "Guidance keeps running while the launcher or another app is in front: turn directions and a new route if you drive differently. It only speaks if you turn on voice prompts and your car has a text-to-speech engine.",
+        "The next turn, arrival time and “Stop” are shown at the top of the launcher. If you chose your own navigation app, nothing changes."
+      ],
+      "fr": [
+        "Vous pouvez maintenant naviguer sans quitter le launcher : « Carte » ouvre le choix de destination avec recherche, domicile, travail et vos lieux. La saisie n’est possible qu’à l’arrêt.",
+        "Avant de partir, vous voyez la distance, la durée, l’arrivée, les arrêts recharge et la batterie à l’arrivée. Le guidage passe par les arrêts recharge (cinq au maximum) et vous pouvez en ignorer.",
+        "Le guidage continue quand le launcher ou une autre appli est au premier plan : indications et nouvel itinéraire si vous roulez autrement. Les annonces ne sont parlées que si vous les activez et si la voiture a une synthèse vocale.",
+        "Le prochain virage, l’arrivée et « Arrêter » s’affichent en haut du launcher. Si vous avez choisi votre propre appli de navigation, rien ne change."
+      ],
+      "it": [
+        "Ora puoi navigare senza uscire dal launcher: “Mappa” apre la scelta della destinazione con ricerca, casa, lavoro e i tuoi luoghi. Si può scrivere solo da fermo.",
+        "Prima di partire vedi distanza, durata, arrivo, soste di ricarica e batteria all’arrivo. La guida passa per le soste di ricarica (al massimo cinque) e puoi saltarle.",
+        "La guida continua anche con il launcher o un’altra app in primo piano: indicazioni e un nuovo percorso se cambi strada. Parla solo se attivi gli annunci e se l’auto ha una sintesi vocale.",
+        "La prossima svolta, l’arrivo e “Termina” sono in alto nel launcher. Se hai scelto una tua app di navigazione, non cambia nulla."
+      ],
+      "nl": [
+        "Je kunt nu navigeren zonder de launcher te verlaten: “Kaart” opent de bestemmingskeuze met zoeken, thuis, werk en je plaatsen. Typen kan alleen bij stilstand.",
+        "Voor vertrek zie je afstand, duur, aankomst, laadstops en de accu bij aankomst. De begeleiding rijdt langs de laadstops (maximaal vijf) en je kunt er een overslaan.",
+        "De begeleiding loopt door als de launcher of een andere app vooraan staat: aanwijzingen en een nieuwe route als je anders rijdt. Er wordt alleen gesproken als je de meldingen aanzet en je auto spraakuitvoer heeft.",
+        "De volgende afslag, aankomst en “Stoppen” staan bovenaan in de launcher. Heb je zelf een navigatie-app gekozen, dan verandert er niets."
+      ]
     }
   ]
 }

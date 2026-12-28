@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Buscar lugar o dirección</string>
+    <string name="navi_g_fahrt">Escribir solo con el coche parado. Los destinos guardados siguen disponibles.</string>
+    <string name="navi_g_offline">Panoptes no responde. Inténtalo de nuevo en un momento.</string>
+    <string name="navi_g_position">El coche aún no conoce su posición. Inténtalo de nuevo al aire libre.</string>
+    <string name="navi_g_verbinden">Para la guía, conecta una vez el planificador de rutas en Panoptes, en Navegación.</string>
+    <string name="navi_g_oft">Demasiadas solicitudes. Espera un minuto.</string>
+    <string name="navi_g_netz">Sin conexión con el planificador de rutas. Comprueba internet.</string>
+    <string name="navi_g_alt">La vista previa es demasiado antigua. Elige el destino de nuevo.</string>
+    <string name="navi_g_demo">No disponible en la demo.</string>
+    <string name="navi_g_route">No se pudo calcular ninguna ruta.</string>
+    <string name="navi_rechnet">Calculando la ruta…</string>
+    <string name="navi_rechnet_lang">Con paradas de carga puede tardar hasta dos minutos.</string>
+    <string name="navi_orte_leer">Aún no hay lugares guardados. Añádelos en Panoptes, en Lugares.</string>
+    <string name="navi_nichts">No se ha encontrado nada</string>
+    <string name="navi_grosse_karte">Mapa grande</string>
+    <string name="navi_ohne_plan_text">Puedes ir igualmente, pero sin paradas de carga en la ruta.</string>
+    <string name="navi_ohne_plan">Sin plan de carga</string>
+    <string name="navi_strecke">Distancia</string>
+    <string name="navi_dauer">Duración</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Batería al llegar</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Según el planificador, la batería no alcanza para esta ruta.</string>
+    <string name="navi_ohne_laden">No hace falta cargar</string>
+    <string name="navi_ladestopps">Paradas de carga: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">La guía pasa por las primeras %1$d de %2$d paradas de carga. Después, planifica de nuevo.</string>
+    <string name="navi_los">Iniciar</string>
+    <string name="navi_beendet">Navegación finalizada</string>
+    <string name="navi_auslassen">Omitir parada</string>
+    <string name="navi_neu">Nuevo destino</string>
+    <string name="navi_beenden">Finalizar</string>
+    <string name="navi_ankunft_um">Llegada %1$s</string>
+</resources>

@@ -162,6 +162,9 @@ public final class DemoProfil {
         l.put("/api/navi/plan", "navi_plan.json");     // feste Muster-Antwort plan-ergebnis/1, kein Planer-Aufruf
         l.put("/api/navi/orte", "navi_orte.json");
         l.put("/api/navi/adresse", "navi_adresse.json");
+        // 0.1.43.64 Zielwahl im Launcher: Suche und Vorschau aus dem Muster, Starten bleibt gesperrt (schreibend)
+        l.put("/api/launcher/v1/navi/suche", "launcher_navi_suche.json");
+        l.put("/api/launcher/v1/navi/plan", "launcher_navi_plan.json");
         LESE_POSTS = Collections.unmodifiableMap(l);
 
         Map<String, String> g = new LinkedHashMap<>();

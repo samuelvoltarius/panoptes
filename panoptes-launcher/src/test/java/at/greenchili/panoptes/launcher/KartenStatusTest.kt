@@ -96,7 +96,8 @@ class KartenStatusTest {
         val m = MainQuelle.text()
         // 0.1.43.63: ohne eigene Navi-Wahl die Panoptes-Navigation, sonst wie bisher
         assertTrue(m.contains("reiter_karte, false) { karteOeffnen() }"))
-        assertTrue(m.contains("if (naviWahl() == null) oeffnePanoptes(\"navi\") else karteMitStatus()"))
+        // 0.1.43.64: ohne eigene Wahl die Zielwahl im Launcher
+        assertTrue(m.contains("if (naviWahl() != null) karteMitStatus() else if (KernVerbindung.ohnePanoptes()) oeffnePanoptes(\"navi\") else naviFeld()"))
         val k = m.substring(m.indexOf("internal fun MainActivity.karteMitStatus()"), m.indexOf("internal fun MainActivity.leisteErlaubenFragen(")) +
             m.substringAfter("internal fun karteVollbildMitLeiste(").substringBefore("\n    }\n")
         assertTrue("Split über den Kern", k.contains("client.nebenOeffnen(p)"))

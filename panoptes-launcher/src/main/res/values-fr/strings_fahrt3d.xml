@@ -16,7 +16,7 @@
     <string name="fahrt3d_androidauto">Ouvrir Android Auto</string>
     <string name="fahrt3d_navi">Ouvrir la navigation</string>
     <string name="fahrt3d_abseits">Hors itinéraire</string>
-    <string name="fahrt3d_abseits_text">Toucher : ouvrir la carte, elle recalcule</string>
+    <string name="fahrt3d_abseits_text">Recalcul de l\'itinéraire</string>
     <string name="fahrt3d_angekommen">Destination atteinte</string>
     <string name="fahrt3d_ankunft">Arrivée</string>
     <string name="fahrt3d_min">%1$s min</string>

@@ -16,7 +16,7 @@
     <string name="fahrt3d_androidauto">Open Android Auto</string>
     <string name="fahrt3d_navi">Open navigation</string>
     <string name="fahrt3d_abseits">Off route</string>
-    <string name="fahrt3d_abseits_text">Tap: open the map, it recalculates</string>
+    <string name="fahrt3d_abseits_text">Recalculating the route</string>
     <string name="fahrt3d_angekommen">Destination reached</string>
     <string name="fahrt3d_ankunft">Arrival</string>
     <string name="fahrt3d_min">%1$s min</string>

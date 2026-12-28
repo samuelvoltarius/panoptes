@@ -39,6 +39,10 @@ final class LauncherZiele {
         return e == null ? new JSONObject() : e;
     }
 
+    private static boolean gleich(JSONObject a, JSONObject b) {
+        return b != null && a.optDouble("lat") == b.optDouble("lat") && a.optDouble("lon") == b.optDouble("lon");
+    }
+
     /** Nur Name und Lage; ungültige Lage = kein Ziel. */
     static JSONObject ziel(JSONObject o) {
         if (o == null) return null;
@@ -53,7 +57,10 @@ final class LauncherZiele {
         }
     }
 
-    /** {zuhause: {name, lat, lon} | null, arbeit: … | null}. */
+    /** 0.1.43.64: höchstens so viele gespeicherte Orte für die Zielwahl im Launcher. */
+    static final int MAX_ORTE = 12;
+
+    /** {zuhause: {name, lat, lon} | null, arbeit: … | null, orte: [{name, lat, lon}]} (Zuhause und Arbeit nicht doppelt). */
     static JSONObject aus(JSONArray orte) {
         JSONObject zuhause = null, arbeit = null, arbeitNachName = null;
         for (int i = 0; orte != null && i < orte.length(); i++) {
@@ -69,6 +76,13 @@ final class LauncherZiele {
         try {
             r.put("zuhause", zuhause == null ? JSONObject.NULL : zuhause);
             r.put("arbeit", arbeit == null ? JSONObject.NULL : arbeit);
+            JSONArray rest = new JSONArray();
+            for (int i = 0; orte != null && i < orte.length() && rest.length() < MAX_ORTE; i++) {
+                JSONObject z = ziel(orte.optJSONObject(i));
+                if (z == null || z.optString("name").isEmpty() || gleich(z, zuhause) || gleich(z, arbeit)) continue;
+                rest.put(z);
+            }
+            r.put("orte", rest);
         } catch (Exception ignored) { }
         return r;
     }

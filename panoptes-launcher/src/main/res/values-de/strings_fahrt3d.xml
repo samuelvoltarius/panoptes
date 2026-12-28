@@ -16,7 +16,7 @@
     <string name="fahrt3d_androidauto">Android Auto öffnen</string>
     <string name="fahrt3d_navi">Navigation öffnen</string>
     <string name="fahrt3d_abseits">Route verlassen</string>
-    <string name="fahrt3d_abseits_text">Tippen: Karte öffnen, sie rechnet neu</string>
+    <string name="fahrt3d_abseits_text">Route wird neu berechnet</string>
     <string name="fahrt3d_angekommen">Ziel erreicht</string>
     <string name="fahrt3d_ankunft">Ankunft</string>
     <string name="fahrt3d_min">%1$s min</string>

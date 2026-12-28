@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "demo": true,
+  "nr": "demo",
+  "ziel": "Wien",
+  "km": 173.5,
+  "min": 133,
+  "lade_min": 21,
+  "akku_an": 31,
+  "gefuehrt": 1,
+  "verbunden": true,
+  "stopps": [
+    {
+      "name": "Musterstrom Ladepark St. Pölten",
+      "km": 113.1,
+      "kw": 150,
+      "akku_an": 14,
+      "akku_ab": 58,
+      "min": 21
+    }
+  ]
+}

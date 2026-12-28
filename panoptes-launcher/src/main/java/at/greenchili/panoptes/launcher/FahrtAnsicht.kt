@@ -300,14 +300,14 @@ class FahrtAnsicht(private val a: MainActivity) {
     private fun kopf(z: MutableList<(Long) -> Unit>): View {
         val r = zeile().apply { setPadding(0, ui.dp(16), ui.dp(RAND), 0) }
         val luecke = View(a); r.addView(luecke, LinearLayout.LayoutParams(0, 1))
-        val uhr = ui.zahl("", 30f); r.addView(uhr, ui.lp(rechts = 14))
+        val uhr = ui.zahl("", 30f).apply { isSingleLine = true }; r.addView(uhr, ui.lp(rechts = 14))
         val datum = ui.leise("", 16f).apply { maxLines = 1 }; r.addView(datum)
         r.addView(View(a), ui.lp(0, 1, 1f))
         val wlan = ui.icon(R.drawable.ic_pn_wifi, ui.p.onSurfaceVariant, 20); r.addView(wlan, ui.lp(ui.dp(20), ui.dp(20), rechts = 14))
         val bt = ui.icon(R.drawable.ic_pn_bt, ui.p.onSurfaceVariant, 20); r.addView(bt, ui.lp(ui.dp(20), ui.dp(20), rechts = 18))
         val alt = ui.text("", 15f, 700, ui.p.warning).apply { maxLines = 1 }; r.addView(alt, ui.lp(rechts = 14))
         r.addView(ui.icon(R.drawable.ic_pn_thermo, ui.p.onSurfaceVariant, 20), ui.lp(ui.dp(20), ui.dp(20), rechts = 6))
-        val temp = ui.zahl("", 20f); r.addView(temp)
+        val temp = ui.zahl("", 20f).apply { isSingleLine = true }; r.addView(temp)
         val tagFormat = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMMM"), Locale.getDefault())
         z += { jetzt ->
             val links = if (fahren) Math.round(a.resources.displayMetrics.widthPixels * (STREIFEN + 0.02f)) else ui.dp(RAND)
@@ -337,18 +337,18 @@ class FahrtAnsicht(private val a: MainActivity) {
         val weg = zeile()
         val pfeil = ImageView(a).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
         weg.addView(pfeil, ui.lp(ui.dp(64), ui.dp(64), rechts = 12))
-        val strecke = ui.zahl("", 38f); weg.addView(strecke)
+        val strecke = ui.zahl("", 38f).apply { isSingleLine = true }; weg.addView(strecke)
         links.addView(weg, ui.lp(-1, -2, oben = 8))
-        val anweisung = ui.text("", 17f, 600).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }
+        val anweisung = ui.text("", 17f, 600).apply { maxLines = 3; ellipsize = android.text.TextUtils.TruncateAt.END }
         links.addView(anweisung, ui.lp(-1, -2, oben = 6))
         val zusatz = ui.leise("", 14f).apply { maxLines = 2 }
         links.addView(zusatz, ui.lp(-1, -2, oben = 2))
         streifen.addView(links, FrameLayout.LayoutParams(-1, -2).apply { leftMargin = ui.dp(RAND); topMargin = ui.dp(20); rightMargin = ui.dp(140) })
-        links.setOnClickListener { if (stand?.route != null) a.oeffnePanoptes("navi") }
+        links.setOnClickListener { if (stand?.route != null || stand?.fuehrung != null) a.naviFuehrungFeld() }   // 0.1.43.64: dort auch „Beenden“ und „Große Karte“
 
         // Rechts am Streifen: Tempo groß, darunter das Schild
         val rechts = spalte(Gravity.END)
-        val tempo = ui.zahl(LeerWert.STRICH, 58f)
+        val tempo = ui.zahl(LeerWert.STRICH, 58f).apply { isSingleLine = true }
         rechts.addView(tempo, ui.lp())
         rechts.addView(ui.leise(a.getString(R.string.fahrt3d_kmh), 15f), ui.lp())
         val schild = Tempolimit.schild(a, ui, 56)
@@ -375,7 +375,7 @@ class FahrtAnsicht(private val a: MainActivity) {
         // Über der Karte: Ankunft bzw. der Weg zur Navigation
         val ankunft = spalte()
         ankunft.addView(ui.titel(a.getString(R.string.fahrt3d_ankunft)))
-        val zeit = ui.zahl(LeerWert.STRICH, 38f); ankunft.addView(zeit, ui.lp(oben = 4))
+        val zeit = ui.zahl(LeerWert.STRICH, 38f).apply { isSingleLine = true }; ankunft.addView(zeit, ui.lp(oben = 4))
         val rest = ui.text("", 17f, 600).apply { maxLines = 1 }; ankunft.addView(rest, ui.lp(oben = 4))
         val ziel = ui.leise("", 14f).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END }; ankunft.addView(ziel, ui.lp(oben = 2))
         val unten = FrameLayout.LayoutParams((m.widthPixels * 0.24f).toInt(), -2, Gravity.BOTTOM or Gravity.START)
@@ -406,10 +406,10 @@ class FahrtAnsicht(private val a: MainActivity) {
                 Fahrt3d.Hinweis.ABSEITS -> a.getString(R.string.fahrt3d_abseits)
                 Fahrt3d.Hinweis.ANGEKOMMEN -> a.getString(R.string.fahrt3d_angekommen)
                 Fahrt3d.Hinweis.OHNE_POSITION -> a.getString(R.string.fahrt3d_position)
-                Fahrt3d.Hinweis.OHNE_ROUTE -> ""
+                Fahrt3d.Hinweis.OHNE_ROUTE -> if (s?.fuehrung != null) a.getString(NaviZiel.meldung(s, jetzt) ?: R.string.navi_rechnet) else ""
             })
             anweisung.zeigen(anweisung.text.isNotEmpty())
-            zusatz.setze(if (h == Fahrt3d.Hinweis.ABSEITS) a.getString(R.string.fahrt3d_abseits_text) else ""); zusatz.zeigen(zusatz.text.isNotEmpty())
+            zusatz.setze(if (h == Fahrt3d.Hinweis.ABSEITS) a.getString(NaviZiel.meldung(s, jetzt)?.takeIf { it != R.string.fahrt3d_abseits } ?: R.string.fahrt3d_abseits_text) else ""); zusatz.zeigen(zusatz.text.isNotEmpty())
 
             val v = Fahrt3d.tempo(s, a.summary?.speedKmh, jetzt)
             val limit = Fahrt3d.limit(s, Tempolimit.anzeige(a.summary?.tempolimit, a.online), jetzt)
@@ -419,7 +419,7 @@ class FahrtAnsicht(private val a: MainActivity) {
             if (limit != null) { schild.setze(limit.toString()); schild.contentDescription = a.getString(R.string.tempolimit_beschreibung, limit) }
 
             val mitRest = r != null && (h == Fahrt3d.Hinweis.ANWEISUNG)
-            ankunft.zeigen(mitRest); ohne.zeigen(r == null)
+            ankunft.zeigen(mitRest); ohne.zeigen(r == null && s?.fuehrung == null)
             if (mitRest) {
                 zeit.setze(r!!.restS?.let { uhrzeit(jetzt + (it * 1000).toLong()) } ?: LeerWert.STRICH)
                 rest.setze(restText(r)); ziel.setze(r.ziel.orEmpty()); ziel.zeigen(r.ziel != null)
@@ -444,7 +444,7 @@ class FahrtAnsicht(private val a: MainActivity) {
     /** Reichweite groß, darunter Akkubalken und Prozent; grün beim Laden. */
     private fun akkuBlock(c: LinearLayout, z: MutableList<(Long) -> Unit>, sp: Float) {
         val reihe = zeile(Gravity.BOTTOM)
-        val km = ui.zahl(LeerWert.STRICH, sp); reihe.addView(km)
+        val km = ui.zahl(LeerWert.STRICH, sp).apply { isSingleLine = true }; reihe.addView(km)
         reihe.addView(ui.leise("km", 16f).apply { setPadding(ui.dp(5), 0, 0, 0) })
         c.addView(reihe)
         val balken = AkkuBalken(a, ui)
@@ -473,7 +473,7 @@ class FahrtAnsicht(private val a: MainActivity) {
     }
 
     private fun naviText(p: String?) = when (p) { null -> R.string.fahrt3d_navi; Raster.CARPLAY -> R.string.fahrt3d_carplay; else -> R.string.fahrt3d_androidauto }
-    private fun naviOeffnen(p: String?) { if (p != null) a.starteProjektion(p) else a.starteNavi() }
+    private fun naviOeffnen(p: String?) { if (p != null) a.starteProjektion(p) else if (a.panoptesFuehrt()) a.naviFeld() else a.starteNavi() }
 
     // ---------- Parkansicht ----------
 
@@ -502,7 +502,7 @@ class FahrtAnsicht(private val a: MainActivity) {
             addView(View(a), ui.lp(-1, 0, 1f))
             val los = ui.text("", 16f, 700, ui.p.aqua).apply { maxLines = 1; gravity = Gravity.CENTER_VERTICAL }; addView(los, ui.lp(-1, ui.dp(28)))
             isClickable = true; foreground = ui.welle()
-            setOnClickListener { if (stand?.route != null) a.oeffnePanoptes("navi") else naviOeffnen(p) }
+            setOnClickListener { if (stand?.route != null || stand?.fuehrung != null) a.naviFuehrungFeld() else naviOeffnen(p) }
             z += { _ ->
                 val r = stand?.route?.takeIf { it.status != "angekommen" }
                 gross.setze(if (r != null) r.ziel ?: restText(r) else a.getString(R.string.fahrt3d_ohne_route))
@@ -552,7 +552,7 @@ class FahrtAnsicht(private val a: MainActivity) {
         karte(0) {
             addView(ui.titel(a.getString(R.string.fahrt3d_letzte)))
             val reihe = zeile(Gravity.BOTTOM)
-            val km = ui.zahl("", 34f); reihe.addView(km)
+            val km = ui.zahl("", 34f).apply { isSingleLine = true }; reihe.addView(km)
             val kmText = ui.leise("km", 16f).apply { setPadding(ui.dp(5), 0, 0, 0) }; reihe.addView(kmText)
             addView(reihe, ui.lp(-1, -2, oben = 12))
             val leer = ui.text(a.getString(R.string.fahrt3d_keine_fahrt), 19f, 700); addView(leer, ui.lp(-1, -2, oben = 10))
@@ -584,6 +584,7 @@ class FahrtAnsicht(private val a: MainActivity) {
         }, ui.lp(ui.bd(72), -1))
         knopf(R.drawable.ic_pn_home, a.getString(R.string.byd_home)) { a.zumBydStart() }
         knopf(R.drawable.ic_pn_apps, a.getString(R.string.reiter_apps)) { a.schublade(null) }
+        if (!KernVerbindung.ohnePanoptes()) knopf(R.drawable.ic_pn_nav, a.getString(R.string.widget_navi)) { a.naviFeld() }   // 0.1.43.64: auch neben CarPlay erreichbar
         knopf(R.drawable.ic_pn_settings, a.getString(R.string.reiter_einstellungen)) { a.einstellungen() }
         if (a.layout.seiten.size > 1) knopf(R.drawable.ic_pn_seiten, a.getString(R.string.fahrt3d_seiten)) { a.seite = (a.seite + 1) % a.layout.seiten.size; a.zeichneSeite(1) }
         if (!auto(a)) knopf(if (fahren) R.drawable.ic_pn_car else R.drawable.ic_pn_map, a.getString(if (fahren) R.string.fahrt3d_zu_parken else R.string.fahrt3d_zu_fahren)) {
@@ -598,7 +599,7 @@ class FahrtAnsicht(private val a: MainActivity) {
         z.addView(View(a), ui.lp(0, 1, 1f))
         if (a.layout.zeigeKlima && !KernVerbindung.ohnePanoptes()) {
             val breite = Math.round(a.resources.displayMetrics.widthPixels / a.resources.displayMetrics.density)
-            val kompakt = 5 * 72 * ui.bedien + 230 + DockPlatz.klimaBreite(ui.bedien, false) + 14 > breite
+            val kompakt = 6 * 72 * ui.bedien + 230 + DockPlatz.klimaBreite(ui.bedien, false) + 14 > breite
             z.addView(a.leisteAlsKachel { a.klimaLeiste(kompakt) }, ui.lp(-2, ui.bd(66)))
         }
         return z

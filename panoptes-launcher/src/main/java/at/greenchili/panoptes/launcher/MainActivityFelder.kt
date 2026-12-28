@@ -310,10 +310,11 @@ import java.util.Locale
 
     /**
      * 0.1.43.63 Reiter „Karte“ (UI-Rundgang, 28.12.): ohne eigene Wahl die Panoptes-Navigation; eine in „Navi-App“
-     * gewählte App öffnet wie bisher neben dem Launcher. Kachel „Navi“, „Wohin?“ und die Selbststeuerung bleiben, wie sie sind.
+     * gewählte App öffnet wie bisher neben dem Launcher. Kachel „Navi“ und die Selbststeuerung bleiben, wie sie sind.
+     * 0.1.43.64: Zielwahl und Führung im Launcher selbst ([naviFeld]); „Große Karte“ darin öffnet Panoptes.
      */
     internal fun MainActivity.karteOeffnen() {
-        if (naviWahl() == null) oeffnePanoptes("navi") else karteMitStatus()
+        if (naviWahl() != null) karteMitStatus() else if (KernVerbindung.ohnePanoptes()) oeffnePanoptes("navi") else naviFeld()
     }
 
     /**
@@ -461,6 +462,7 @@ import java.util.Locale
 
     /** „Wohin?“: Ziel in der gewählten Navi-App starten (sonst wählt Android); nie automatisch, nur auf Tipp. */
     internal fun MainActivity.wohinLos(z: Wohin.Ziel) {
+        if (panoptesFuehrt()) { naviVorschau(z); return }   // 0.1.43.64: ohne gewählte Navi-App führt Panoptes, der Launcher bleibt vorne
         val p = Fahrsicherheit.naviZiel(naviWahl(), summary?.naviGewaehlt, summary?.naviBekannt.orEmpty()) { startbar(it) }
         try { startActivity(Wohin.intent(z, p)) } catch (_: Exception) {
             try { startActivity(Wohin.intent(z, null)) } catch (_: Exception) { zeigeHinweis(getString(R.string.navi_keine_app)) }

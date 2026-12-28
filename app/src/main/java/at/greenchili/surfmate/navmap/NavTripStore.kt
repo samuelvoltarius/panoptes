@@ -33,6 +33,9 @@ object NavTripStore {
     /** Whether the persisted trip was actively navigating (vs just previewed). */
     private const val KEY_NAVIGATING = "trip_navigating"
 
+    /** Uhrzeit des letzten Speicherns; der Führungsdienst nimmt nach einem Neustart keine alte Fahrt wieder auf. */
+    private const val KEY_ZEIT = "trip_zeit"
+
     private const val KEY_LABEL = "label"
     private const val KEY_LAT = "lat"
     private const val KEY_LNG = "lng"
@@ -63,6 +66,7 @@ object NavTripStore {
             prefs(context).edit()
                 .putString(KEY_STOPS, arr.toString())
                 .putBoolean(KEY_NAVIGATING, navigating)
+                .putLong(KEY_ZEIT, System.currentTimeMillis())
                 .apply()
         } catch (e: Throwable) {
             Log.w(TAG, "save failed: ${e.message}")
@@ -93,10 +97,18 @@ object NavTripStore {
         }
     }
 
+    /** Wurde die gemerkte Fahrt in den letzten [maxMs] geschrieben? Ohne Zeit (ältere Fassung): nein. */
+    fun frisch(context: Context, maxMs: Long): Boolean = try {
+        val z = prefs(context).getLong(KEY_ZEIT, 0L)
+        z > 0 && System.currentTimeMillis() - z in 0..maxMs
+    } catch (e: Throwable) {
+        false
+    }
+
     /** Clear the saved trip (on arrival / cancel). Never throws. */
     fun clear(context: Context) {
         try {
-            prefs(context).edit().remove(KEY_STOPS).remove(KEY_NAVIGATING).apply()
+            prefs(context).edit().remove(KEY_STOPS).remove(KEY_NAVIGATING).remove(KEY_ZEIT).apply()
         } catch (e: Throwable) {
             Log.w(TAG, "clear failed: ${e.message}")
         }

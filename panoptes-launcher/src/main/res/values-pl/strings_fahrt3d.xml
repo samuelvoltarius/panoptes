@@ -15,7 +15,7 @@
     <string name="fahrt3d_androidauto">Otwórz Android Auto</string>
     <string name="fahrt3d_navi">Otwórz nawigację</string>
     <string name="fahrt3d_abseits">Poza trasą</string>
-    <string name="fahrt3d_abseits_text">Dotknij: otwórz mapę, wyznaczy trasę od nowa</string>
+    <string name="fahrt3d_abseits_text">Wyznaczanie nowej trasy</string>
     <string name="fahrt3d_angekommen">Cel osiągnięty</string>
     <string name="fahrt3d_ankunft">Przyjazd</string>
     <string name="fahrt3d_min">%1$s min</string>

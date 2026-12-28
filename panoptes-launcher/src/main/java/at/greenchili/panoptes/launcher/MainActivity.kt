@@ -135,6 +135,7 @@ class MainActivity : AppCompatActivity() {
     private val buehnenHalter = BuehnenKachel.Halter()
     /** 0.1.43.52 Vorlage „Fahrt 3D“ (Fahrt3d.kt, FahrtAnsicht.kt): Fahr- und Parkansicht über den ganzen Bildschirm. */
     internal val fahrtAnsicht = FahrtAnsicht(this)
+    internal val fuehrungsLeiste = FuehrungsLeiste(this)   // 0.1.43.64
     internal lateinit var spalteAnsicht: View
     internal var webAutoUrl: String? = null
     internal var bildGeladen = false
@@ -320,12 +321,14 @@ class MainActivity : AppCompatActivity() {
             webAuto?.onResume()
             buehnenHalter.pausieren(false)
             fahrtAnsicht.ruhen(false)
+            fuehrungsLeiste.ruhen(false)
         } else {
             videoStopp()
             // 3D nur, wenn sichtbar: WebView anhalten (Renderer pausiert zusätzlich bei verdeckter Seite)
             webAuto?.onPause()
             buehnenHalter.pausieren(true)
             fahrtAnsicht.ruhen(true)
+            fuehrungsLeiste.ruhen(true)
         }
         if (Ruhe.taktLaeuft(stopped, bildAn, fokus)) { taktStand = ""; main.post(takt) }
     }
@@ -454,6 +457,8 @@ class MainActivity : AppCompatActivity() {
         updateHost = FrameLayout(this)
         spalte.addView(updateHost, ui.lp(-1, -2, oben = 4))
         zeichneUpdateKarte()
+        val fuehrungHost = FrameLayout(this)   // 0.1.43.64: nächstes Abbiegen, solange Panoptes führt
+        spalte.addView(fuehrungHost, ui.lp(-1, -2))
         seitenHost = Wischer()
         spalte.addView(seitenHost, ui.lp(-1, 0, 1f, oben = 6))
         punkte = LinearLayout(this).apply { gravity = Gravity.CENTER }
@@ -478,6 +483,7 @@ class MainActivity : AppCompatActivity() {
         zeichneSeite()
         steigungSichtbarSetzen()
         hintergrundAnwenden()
+        fuehrungsLeiste.einhaengen(fuehrungHost)
         rueckBalkenZeigen()   // D-3: „Rückgängig“ übersteht Neuaufbau und Neustart der Activity
     }
 

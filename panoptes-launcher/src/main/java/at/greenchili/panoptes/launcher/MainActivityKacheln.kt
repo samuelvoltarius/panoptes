@@ -65,6 +65,7 @@ import java.util.Locale
             }, ui.lp(ui.dp(if (i == seite) 22 else 8), ui.dp(8), rechts = 6))
         }
         fahrtAnsicht.anwenden()   // 0.1.43.52: Seite „Fahrt 3D“ über den ganzen Bildschirm
+        fuehrungsLeiste.anstossen()
         aktualisierer.forEach { it() }
         steigungSichtbarSetzen()
     }
@@ -337,7 +338,7 @@ import java.util.Locale
             Kachel.SCHNELLKNOEPFE -> buehnen.knoepfe(e.h >= 2) { buehnenKnopf(it) }
             // 0.1.44 (P1 Lücken-Paket): Live-Steigung, „Wohin?“, Studio-Startseite
             Kachel.STEIGUNG -> SteigungKachel(this, ui, { reg(it) }, { summary }, gross)
-            Kachel.WOHIN -> WohinKachel(this, ui, client, e.b <= 2 && e.h >= 2, { starteNavi() }, { z -> wohinLos(z) }, { orteAnlegen() })
+            Kachel.WOHIN -> WohinKachel(this, ui, client, e.b <= 2 && e.h >= 2, { if (panoptesFuehrt()) naviFeld() else starteNavi() }, { z -> wohinLos(z) }, { orteAnlegen() })
             Kachel.STUDIO -> StudioKachel(this, ui, { reg(it) }, { summary }, { Buehne.einheit(this) })
             // 0.1.43.52: als Kachel nur ein Hinweis; allein auf einer Seite füllt „Fahrt 3D“ den ganzen Bildschirm (fahrtAnsicht)
             Kachel.FAHRT3D -> spalte(20).apply {
@@ -349,7 +350,7 @@ import java.util.Locale
         when (k) {
             Kachel.FAHRZEUG -> v.setOnClickListener { fahrzeugInfo() }
             Kachel.AKKU -> v.setOnClickListener { akkuInfo() }
-            Kachel.NAVI -> v.setOnClickListener { starteNavi() }
+            Kachel.NAVI -> v.setOnClickListener { if (summary?.fuehrung == true) naviFuehrungFeld() else starteNavi() }
             Kachel.WAECHTER -> v.setOnClickListener { waechterInfo() }
             // 0.1.40: Befehle nie aus dem Launcher (Regel A+); nur auf Tipp, im Stand, mit Rückfrage nach Panoptes
             Kachel.SCHLOSS -> v.setOnClickListener { schlossFrage() }

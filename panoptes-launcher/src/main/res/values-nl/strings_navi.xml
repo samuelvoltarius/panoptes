@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Plaats of adres zoeken</string>
+    <string name="navi_g_fahrt">Typen kan alleen bij stilstand. Opgeslagen bestemmingen werken ook tijdens het rijden.</string>
+    <string name="navi_g_offline">Panoptes antwoordt niet. Probeer het zo nog eens.</string>
+    <string name="navi_g_position">De auto kent zijn positie nog niet. Probeer het buiten nog eens.</string>
+    <string name="navi_g_verbinden">Verbind voor de begeleiding één keer de routeplanner in Panoptes onder Navigatie.</string>
+    <string name="navi_g_oft">Te veel aanvragen. Wacht een minuut.</string>
+    <string name="navi_g_netz">Geen verbinding met de routeplanner. Controleer het internet.</string>
+    <string name="navi_g_alt">Dit voorbeeld is te oud. Kies de bestemming opnieuw.</string>
+    <string name="navi_g_demo">Niet beschikbaar in de demo.</string>
+    <string name="navi_g_route">Er kon geen route worden berekend.</string>
+    <string name="navi_rechnet">Route wordt berekend…</string>
+    <string name="navi_rechnet_lang">Met laadstops kan dit tot twee minuten duren.</string>
+    <string name="navi_orte_leer">Nog geen plaatsen opgeslagen. Voeg ze toe in Panoptes onder Plaatsen.</string>
+    <string name="navi_nichts">Niets gevonden</string>
+    <string name="navi_grosse_karte">Grote kaart</string>
+    <string name="navi_ohne_plan_text">Je kunt er toch heen rijden, maar zonder laadstops in de route.</string>
+    <string name="navi_ohne_plan">Zonder laadplan</string>
+    <string name="navi_strecke">Afstand</string>
+    <string name="navi_dauer">Duur</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Accu bij aankomst</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Volgens de planner is de accu niet genoeg voor deze route.</string>
+    <string name="navi_ohne_laden">Geen laadstop nodig</string>
+    <string name="navi_ladestopps">Laadstops: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">De begeleiding rijdt langs de eerste %1$d van %2$d laadstops. Plan daarna opnieuw.</string>
+    <string name="navi_los">Start</string>
+    <string name="navi_beendet">Navigatie gestopt</string>
+    <string name="navi_auslassen">Stop overslaan</string>
+    <string name="navi_neu">Nieuwe bestemming</string>
+    <string name="navi_beenden">Stoppen</string>
+    <string name="navi_ankunft_um">Aankomst %1$s</string>
+</resources>

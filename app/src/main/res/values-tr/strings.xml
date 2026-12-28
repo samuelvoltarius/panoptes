@@ -548,6 +548,9 @@
     <string name="roadsense_map_arrived">Hedefe vardın.</string>
     <string name="roadsense_map_nav_started">Hedef: %1$s</string>
     <string name="roadsense_map_nav_ended">Navigasyon bitti</string>
+    <string name="navi_dienst_titel">Navigasyon</string>
+    <string name="navi_dienst_rechnet">Rota hesaplanıyor…</string>
+    <string name="navi_dienst_beenden">Bitir</string>
     <string name="roadsense_map_end_nav">Navigasyonu bitir</string>
     <string name="roadsense_map_zoom_in">Büyüt</string>
     <string name="roadsense_map_zoom_out">Küçült</string>

@@ -548,6 +548,9 @@
     <string name="roadsense_map_arrived">Has llegado a tu destino.</string>
     <string name="roadsense_map_nav_started">Rumbo a %1$s</string>
     <string name="roadsense_map_nav_ended">Navegación finalizada</string>
+    <string name="navi_dienst_titel">Navegación</string>
+    <string name="navi_dienst_rechnet">Calculando la ruta…</string>
+    <string name="navi_dienst_beenden">Finalizar</string>
     <string name="roadsense_map_end_nav">Terminar navegación</string>
     <string name="roadsense_map_zoom_in">Acercar</string>
     <string name="roadsense_map_zoom_out">Alejar</string>

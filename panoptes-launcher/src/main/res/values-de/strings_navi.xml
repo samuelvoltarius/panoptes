@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Ort oder Adresse suchen</string>
+    <string name="navi_g_fahrt">Tippen nur im Stand. Gespeicherte Ziele gehen auch während der Fahrt.</string>
+    <string name="navi_g_offline">Panoptes antwortet nicht. Bitte gleich noch einmal versuchen.</string>
+    <string name="navi_g_position">Das Auto kennt seine Position noch nicht. Bitte im Freien noch einmal versuchen.</string>
+    <string name="navi_g_verbinden">Für die Führung bitte einmal in Panoptes unter Navigation den Routenplaner verbinden.</string>
+    <string name="navi_g_oft">Zu viele Anfragen. Bitte eine Minute warten.</string>
+    <string name="navi_g_netz">Keine Verbindung zum Routenplaner. Bitte Internet prüfen.</string>
+    <string name="navi_g_alt">Die Vorschau ist zu alt. Bitte das Ziel noch einmal wählen.</string>
+    <string name="navi_g_demo">In der Demo nicht möglich.</string>
+    <string name="navi_g_route">Es konnte keine Route berechnet werden.</string>
+    <string name="navi_rechnet">Route wird berechnet…</string>
+    <string name="navi_rechnet_lang">Mit Ladestopps kann das bis zu zwei Minuten dauern.</string>
+    <string name="navi_orte_leer">Noch keine Orte gespeichert. Du legst sie in Panoptes unter „Orte“ an.</string>
+    <string name="navi_nichts">Nichts gefunden</string>
+    <string name="navi_grosse_karte">Große Karte</string>
+    <string name="navi_ohne_plan_text">Du kannst trotzdem hinfahren, aber ohne Ladestopps in der Route.</string>
+    <string name="navi_ohne_plan">Ohne Ladeplan</string>
+    <string name="navi_strecke">Strecke</string>
+    <string name="navi_dauer">Dauer</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Akku am Ziel</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Laut Planer reicht der Akku für diese Strecke nicht.</string>
+    <string name="navi_ohne_laden">Kein Ladestopp nötig</string>
+    <string name="navi_ladestopps">Ladestopps: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">Die Führung fährt die ersten %1$d von %2$d Ladestopps an. Danach bitte neu planen.</string>
+    <string name="navi_los">Los</string>
+    <string name="navi_beendet">Navigation beendet</string>
+    <string name="navi_auslassen">Stopp auslassen</string>
+    <string name="navi_neu">Neues Ziel</string>
+    <string name="navi_beenden">Beenden</string>
+    <string name="navi_ankunft_um">Ankunft %1$s</string>
+</resources>

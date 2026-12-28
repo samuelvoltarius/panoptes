@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Szukaj miejsca lub adresu</string>
+    <string name="navi_g_fahrt">Pisanie tylko na postoju. Zapisane cele działają też podczas jazdy.</string>
+    <string name="navi_g_offline">Panoptes nie odpowiada. Spróbuj ponownie za chwilę.</string>
+    <string name="navi_g_position">Auto nie zna jeszcze swojej pozycji. Spróbuj ponownie na otwartej przestrzeni.</string>
+    <string name="navi_g_verbinden">Aby korzystać z prowadzenia, połącz raz planer trasy w Panoptes w sekcji Nawigacja.</string>
+    <string name="navi_g_oft">Za dużo zapytań. Odczekaj minutę.</string>
+    <string name="navi_g_netz">Brak połączenia z planerem trasy. Sprawdź internet.</string>
+    <string name="navi_g_alt">Ten podgląd jest za stary. Wybierz cel jeszcze raz.</string>
+    <string name="navi_g_demo">Niedostępne w wersji demo.</string>
+    <string name="navi_g_route">Nie udało się wyznaczyć trasy.</string>
+    <string name="navi_rechnet">Obliczanie trasy…</string>
+    <string name="navi_rechnet_lang">Z postojami na ładowanie może to potrwać do dwóch minut.</string>
+    <string name="navi_orte_leer">Brak zapisanych miejsc. Dodasz je w Panoptes w sekcji Miejsca.</string>
+    <string name="navi_nichts">Nic nie znaleziono</string>
+    <string name="navi_grosse_karte">Duża mapa</string>
+    <string name="navi_ohne_plan_text">Możesz mimo to jechać, ale bez postojów na ładowanie na trasie.</string>
+    <string name="navi_ohne_plan">Bez planu ładowania</string>
+    <string name="navi_strecke">Odległość</string>
+    <string name="navi_dauer">Czas</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Bateria u celu</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Według planera bateria nie wystarczy na tę trasę.</string>
+    <string name="navi_ohne_laden">Ładowanie niepotrzebne</string>
+    <string name="navi_ladestopps">Postoje na ładowanie: %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">Prowadzenie obejmuje pierwsze %1$d z %2$d postojów na ładowanie. Potem zaplanuj ponownie.</string>
+    <string name="navi_los">Start</string>
+    <string name="navi_beendet">Nawigacja zakończona</string>
+    <string name="navi_auslassen">Pomiń postój</string>
+    <string name="navi_neu">Nowy cel</string>
+    <string name="navi_beenden">Zakończ</string>
+    <string name="navi_ankunft_um">Przyjazd %1$s</string>
+</resources>

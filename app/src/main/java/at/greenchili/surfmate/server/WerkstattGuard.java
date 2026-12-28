@@ -55,7 +55,7 @@ final class WerkstattGuard {
     static final String[] PRIVAT_SONST = {"/video", "/thumb", "/parking/asset", "/ws/"};
 
     /** Teile der Launcher-Übersicht, die Orte oder Fahrten zeigen. */
-    static final String[] LAUNCHER_PRIVAT = {"trip", "env", "navi", "naviApp"};
+    static final String[] LAUNCHER_PRIVAT = {"trip", "env", "navi", "naviApp", "fuehrung"};
 
     static boolean privat(String method, String pathOnly) {
         if (pathOnly == null) return true;

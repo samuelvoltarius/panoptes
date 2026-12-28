@@ -779,6 +779,17 @@
             android:exported="true"
             android:permission="android.permission.DUMP" />
 
+        <!-- 0.1.43.64 Navi-Dienst: führt weiter, wenn der Launcher oder eine andere App vorne ist. Start nur über den Kern (DUMP). -->
+        <service
+            android:name="at.greenchili.surfmate.navmap.NaviDienst"
+            android:foregroundServiceType="specialUse|dataSync"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Turn-by-turn guidance started by the driver while another app is in front" />
+        </service>
+
         <!-- Vehicle Actuator Service - runs existing BYD SDK writes from the real app UID.
              exported=true is REQUIRED: the
              CameraDaemon (shell uid 2000) reaches it via

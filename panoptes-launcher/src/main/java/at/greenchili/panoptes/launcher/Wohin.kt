@@ -14,28 +14,29 @@ import java.util.concurrent.Executors
 
 /**
  * 0.1.44 (P1 Lücken-Paket): Karte „Wohin?“ – ein Tipp auf „Zuhause“ oder „Arbeit“ startet die Navigation in der
- * gewählten Navi-App. Die Ziele kommen aus den Panoptes-Orten (Kern `GET /api/launcher/v1/ziele`, nur für die
+ * gewählten Navi-App; ohne eigene Wahl zeigt der Launcher seit 0.1.43.64 die Vorschau von Panoptes (MainActivityNavi.kt). Die Ziele kommen aus den Panoptes-Orten (Kern `GET /api/launcher/v1/ziele`, nur für die
  * Launcher-APK am Auto; Zuhause = Ort mit Eigenschaft „Zuhause“, Arbeit = Ort „Arbeit“/„Büro“ …). Fehlt ein Ziel, öffnet
  * der Knopf die Orte in Panoptes zum Anlegen – nichts wird geraten. Koordinaten bleiben im Speicher des Launchers.
  */
 object Wohin {
-    data class Ziel(val name: String, val lat: Double, val lon: Double)
-    data class Ziele(val zuhause: Ziel?, val arbeit: Ziel?)
+    data class Ziel(val name: String, val lat: Double, val lon: Double, val zusatz: String? = null)
+    data class Ziele(val zuhause: Ziel?, val arbeit: Ziel?, val orte: List<Ziel> = emptyList())
 
     const val GOOGLE_MAPS = "com.google.android.apps.maps"
     /** Ziele höchstens so lange merken (Orte ändern sich selten). */
     const val MERKEN_MS = 5 * 60_000L
 
-    private fun ziel(o: JSONObject?): Ziel? {
+    internal fun ziel(o: JSONObject?): Ziel? {
         if (o == null) return null
         val lat = o.optDouble("lat", Double.NaN); val lon = o.optDouble("lon", Double.NaN)
         if (lat.isNaN() || lon.isNaN() || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null
-        return Ziel(o.optString("name", "").take(40), lat, lon)
+        return Ziel(o.optString("name", "").take(80), lat, lon, o.optString("zusatz", "").take(120).ifEmpty { null })
     }
 
     fun parse(json: String?): Ziele? = try {
         val o = JSONObject(json ?: "")
-        Ziele(ziel(o.optJSONObject("zuhause")), ziel(o.optJSONObject("arbeit")))
+        Ziele(ziel(o.optJSONObject("zuhause")), ziel(o.optJSONObject("arbeit")),
+            o.optJSONArray("orte")?.let { a -> (0 until minOf(a.length(), 12)).mapNotNull { ziel(a.optJSONObject(it)) } } ?: emptyList())
     } catch (_: Exception) { null }
 
     /**

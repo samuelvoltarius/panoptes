@@ -6,8 +6,8 @@ import org.json.JSONObject
 /**
  * 0.1.43.52 Launcher-Vorlage „Fahrt 3D“: die laufende Panoptes-Route im Speicher des Kerns.
  *
- * Die Führung (RoadSenseMapActivity) läuft im App-Prozess und hält an, sobald die Karte im Hintergrund ist, also genau dann,
- * wenn der Launcher vorne steht. Darum schickt sie ihre Route EINMAL je Änderung an den eigenen Kern
+ * Die Führung läuft im App-Prozess: in der großen Karte (RoadSenseMapActivity) oder, wenn etwas anderes vorne ist, seit
+ * 0.1.43.64 im Führungsdienst (NaviDienst). Sie schickt ihre Route EINMAL je Änderung an den eigenen Kern
  * ([FahrtRouteMelder], nur Loopback); hier läuft dieselbe [NavGuidanceEngine] mit, aber nur, wenn der Launcher fragt
  * (`GET /api/launcher/v1/fahrt`) – kein eigener Takt, kein Wachhalter.
  *
@@ -32,7 +32,11 @@ class FahrtRoute {
     @Synchronized
     fun setze(koerper: String?, jetztMs: Long): Boolean {
         val j = try { JSONObject(koerper ?: return false) } catch (_: Exception) { return false }
-        if (j.isNull("form")) { leeren(); return true }
+        if (j.isNull("form")) {
+            // 0.1.43.64: am Ziel bleibt „angekommen“ noch kurz stehen, abgebrochen ist sofort weg
+            if (j.optBoolean("angekommen") && route != null) angekommenMs = jetztMs else leeren()
+            return true
+        }
         val (r, z) = FahrtRouteCodec.lesen(j) ?: return false
         engine.stop()
         engine.start(r)
@@ -50,6 +54,10 @@ class FahrtRoute {
 
     @Synchronized
     fun aktiv(): Boolean = route != null
+
+    /** Route da und noch nicht am Ziel. */
+    @Synchronized
+    fun fuehrt(): Boolean = route != null && angekommenMs == 0L
 
     /**
      * Antwort für den Launcher: `{ok, pos, karte, route}`. [bekannt] = Nummer der Route, deren Form der Launcher schon hat;
@@ -142,8 +150,8 @@ object FahrtRouteCodec {
         sb.append((v + 63).toInt().toChar())
     }
 
-    fun schreibe(route: NavRoute?, ziel: String): String {
-        if (route == null || route.points.size < 2) return "{\"form\":null}"
+    fun schreibe(route: NavRoute?, ziel: String, angekommen: Boolean = false): String {
+        if (route == null || route.points.size < 2) return if (angekommen) "{\"form\":null,\"angekommen\":true}" else "{\"form\":null}"
         val m = JSONArray()
         for (x in route.maneuvers) m.put(JSONArray().put(x.type).put(x.beginShapeIndex).put(x.lengthMeters).put(x.timeSeconds)
             .put(x.roundaboutExitCount).put(x.instruction))

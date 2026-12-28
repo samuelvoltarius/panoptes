@@ -683,6 +683,7 @@ import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
         gpsAnwenden()   // Paket S: GPS nur ohne Panoptes
         messUhr.daten(ok, jetzt).forEach { Messpunkte.log(it) }
         summary = if (ok) s else frische.alt(jetzt); traffic = t; online = ok
+        if (summary?.fuehrung == true) fuehrungsLeiste.anstossen()
         selbstSteuern(); standUhrPruefen()   // 0.1.42 (L48)
         bearbeitenSperren()   // 0.1.44 (E2): Bearbeiten nur im Stand
         if (angebotPruefen) startAngebot()   // E5: Startbildschirm-Angebot, sobald der Stand bekannt ist

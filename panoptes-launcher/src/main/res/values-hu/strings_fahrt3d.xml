@@ -15,7 +15,7 @@
     <string name="fahrt3d_androidauto">Android Auto megnyitása</string>
     <string name="fahrt3d_navi">Navigáció megnyitása</string>
     <string name="fahrt3d_abseits">Letértél az útról</string>
-    <string name="fahrt3d_abseits_text">Koppints: megnyílik a térkép, újratervez</string>
+    <string name="fahrt3d_abseits_text">Útvonal újraszámítása</string>
     <string name="fahrt3d_angekommen">Cél elérve</string>
     <string name="fahrt3d_ankunft">Érkezés</string>
     <string name="fahrt3d_min">%1$s perc</string>

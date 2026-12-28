@@ -95,6 +95,18 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
             org.json.JSONObject().put("an", an).toString(), 15_000))
     } catch (_: Exception) { false }
 
+    /** 0.1.43.64 Navigieren im Launcher: Ortssuche, Vorschau, Führung. Suchtext und Lage nur im Körper. */
+    fun naviSuche(q: String): NaviZiel.Suche = NaviZiel.suche(navi("suche", org.json.JSONObject().put("q", q.take(80)), 20_000))
+    /** Ein Ladeplan darf im Planer bis zu zwei Minuten rechnen. */
+    fun naviPlan(z: Wohin.Ziel): NaviZiel.Vorschau = NaviZiel.vorschau(navi("plan", org.json.JSONObject().put("ziel", naviOrt(z)), 135_000))
+    fun naviStart(nr: String?, z: Wohin.Ziel): String? =
+        NaviZiel.befehl(navi("start", org.json.JSONObject().apply { if (nr != null) put("nr", nr) else put("ziel", naviOrt(z)) }, 10_000))
+    /** „ende“ oder „auslassen“; null = angenommen, sonst der Grund. */
+    fun naviBefehl(was: String): String? = NaviZiel.befehl(navi(was, org.json.JSONObject(), 10_000))
+    private fun naviOrt(z: Wohin.Ziel) = org.json.JSONObject().put("name", z.name).put("lat", z.lat).put("lon", z.lon)
+    private fun navi(was: String, o: org.json.JSONObject, lesenMs: Int): String? =
+        try { requestMitFehler("POST", "/api/launcher/v1/navi/$was", o.toString(), lesenMs) } catch (_: Exception) { null }
+
     fun update(): UpdateStand = LauncherContract.parseUpdate(get("/api/launcher/v1/update"))
     /** 0.1.43.3 (Rang 7): Katalog der Sprachbefehle (nur lesen); null, wenn Panoptes nicht antwortet. */
     fun sprache(): SprachKatalog? = Sprache.parse(get("/api/launcher/v1/sprache"))

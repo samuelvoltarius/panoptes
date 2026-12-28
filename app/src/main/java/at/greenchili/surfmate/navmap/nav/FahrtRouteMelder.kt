@@ -44,10 +44,11 @@ object FahrtRouteMelder {
         if (r === gemeldet) return
         gemeldet = r
         val ziel = s.destLabel
+        val angekommen = s.angekommen
         pool.execute {
             for (versuch in 0..1) {
                 try {
-                    val req = Request.Builder().url(URL).post(FahrtRouteCodec.schreibe(r, ziel).toRequestBody(JSON)).build()
+                    val req = Request.Builder().url(URL).post(FahrtRouteCodec.schreibe(r, ziel, angekommen).toRequestBody(JSON)).build()
                     if (http.newCall(req).execute().use { it.isSuccessful }) return@execute
                 } catch (t: Throwable) {
                     Log.w(TAG, "melden: ${t.javaClass.simpleName}")   // kein Inhalt im Log

@@ -11,7 +11,9 @@ data class FahrtRouteStand(val id: Long, val ziel: String?, val form: String?, v
 
 /** Antwort von `GET /api/launcher/v1/fahrt`; [empfangenMs] = wann sie hier ankam (für das wahre Alter der Position). */
 data class FahrtStand(val lat: Double?, val lng: Double?, val alterMs: Long, val kurs: Double?, val karte: String,
-                      val kmh: Double?, val route: FahrtRouteStand?, val empfangenMs: Long)
+                      val kmh: Double?, val route: FahrtRouteStand?, val empfangenMs: Long,
+                      /** 0.1.43.64: Stand der Führung (startet, läuft, Fehler), null = keine. */
+                      val fuehrung: NaviZiel.Fuehrung? = null)
 
 /**
  * 0.1.43.52 Vorlage „Fahrt 3D“: reine Regeln (Unit-Test LauncherFahrt3dTest). Ansicht: [FahrtAnsicht].
@@ -48,7 +50,7 @@ object Fahrt3d {
             val karte = o.optString("karte").takeIf { it == "community" || it == "osm" } ?: "keine"
             FahrtStand(if (da) lat else null, if (da) lng else null, p?.optLong("alterMs", Long.MAX_VALUE) ?: Long.MAX_VALUE,
                 p?.zahl("kurs")?.takeIf { it in 0.0..360.0 }, karte, o.zahl("kmh")?.takeIf { it in 0.0..300.0 },
-                route(o.optJSONObject("route"), alt?.route), jetztMs)
+                route(o.optJSONObject("route"), alt?.route), jetztMs, NaviZiel.fuehrung(o.optJSONObject("fuehrung")))
         }
     } catch (_: Exception) { null }
 

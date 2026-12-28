@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Hely vagy cím keresése</string>
+    <string name="navi_g_fahrt">Gépelni csak álló autónál lehet. A mentett célok menet közben is működnek.</string>
+    <string name="navi_g_offline">A Panoptes nem válaszol. Próbáld újra egy pillanat múlva.</string>
+    <string name="navi_g_position">Az autó még nem ismeri a helyzetét. Próbáld újra a szabadban.</string>
+    <string name="navi_g_verbinden">A navigációhoz egyszer csatlakoztasd az útvonaltervezőt a Panoptesben, a Navigáció alatt.</string>
+    <string name="navi_g_oft">Túl sok kérés. Várj egy percet.</string>
+    <string name="navi_g_netz">Nincs kapcsolat az útvonaltervezővel. Ellenőrizd az internetet.</string>
+    <string name="navi_g_alt">Az előnézet túl régi. Válaszd ki újra a célt.</string>
+    <string name="navi_g_demo">A demóban nem érhető el.</string>
+    <string name="navi_g_route">Nem sikerült útvonalat számítani.</string>
+    <string name="navi_rechnet">Útvonal számítása…</string>
+    <string name="navi_rechnet_lang">Töltési megállókkal ez akár két percig is tarthat.</string>
+    <string name="navi_orte_leer">Még nincs mentett hely. A Panoptesben, a Helyek alatt adhatsz hozzá.</string>
+    <string name="navi_nichts">Nincs találat</string>
+    <string name="navi_grosse_karte">Nagy térkép</string>
+    <string name="navi_ohne_plan_text">Így is elindulhatsz, de töltési megállók nélkül.</string>
+    <string name="navi_ohne_plan">Töltési terv nélkül</string>
+    <string name="navi_strecke">Távolság</string>
+    <string name="navi_dauer">Időtartam</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Töltöttség érkezéskor</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">A tervező szerint az akkumulátor nem elég erre az útra.</string>
+    <string name="navi_ohne_laden">Nem kell tölteni</string>
+    <string name="navi_ladestopps">Töltési megállók: %1$d · %2$d perc</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">A navigáció az első %1$d töltési megállót érinti a(z) %2$d közül. Utána tervezz újra.</string>
+    <string name="navi_los">Indulás</string>
+    <string name="navi_beendet">Navigáció befejezve</string>
+    <string name="navi_auslassen">Megálló kihagyása</string>
+    <string name="navi_neu">Új cél</string>
+    <string name="navi_beenden">Befejezés</string>
+    <string name="navi_ankunft_um">Érkezés: %1$s</string>
+</resources>

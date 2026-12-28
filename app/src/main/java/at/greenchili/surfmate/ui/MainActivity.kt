@@ -522,6 +522,11 @@ open class MainActivity : AppCompatActivity() {
         setIntent(intent)
         val kamera = intent.getStringExtra(NavigateZiel.EXTRA_KAMERA)
         intent.removeExtra(NavigateZiel.EXTRA_KAMERA)
+        // 0.1.43.64 „Große Karte“ im Launcher: führt schon der Dienst, gleich auf die laufende Karte statt auf die Zielseite
+        if (target == "navi" && at.greenchili.surfmate.navmap.NaviDienst.fuehrt()) {
+            startActivity(android.content.Intent(this, at.greenchili.surfmate.navmap.RoadSenseMapActivity::class.java))
+            return
+        }
         val pfad = (when (target) {
             NavigateZiel.ZIEL_AUFNAHME -> NavigateZiel.aufnahmePfad(aufnahme)
             NavigateZiel.ZIEL_AUFNAHME_ALLE -> NavigateZiel.aufnahmePfadAlle(aufnahme)

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 0.1.43.64 Navigieren im Launcher (Zielwahl, Vorschau, Führung) -->
+<resources>
+    <string name="navi_suche">Rechercher un lieu ou une adresse</string>
+    <string name="navi_g_fahrt">Saisie uniquement à l\'arrêt. Vos destinations enregistrées restent disponibles.</string>
+    <string name="navi_g_offline">Panoptes ne répond pas. Veuillez réessayer dans un instant.</string>
+    <string name="navi_g_position">La voiture ne connaît pas encore sa position. Veuillez réessayer en plein air.</string>
+    <string name="navi_g_verbinden">Pour le guidage, connectez une fois le planificateur d\'itinéraire dans Panoptes, sous Navigation.</string>
+    <string name="navi_g_oft">Trop de demandes. Veuillez patienter une minute.</string>
+    <string name="navi_g_netz">Pas de connexion au planificateur d\'itinéraire. Veuillez vérifier votre accès internet.</string>
+    <string name="navi_g_alt">Cet aperçu est trop ancien. Veuillez choisir à nouveau la destination.</string>
+    <string name="navi_g_demo">Indisponible dans la démo.</string>
+    <string name="navi_g_route">Aucun itinéraire n\'a pu être calculé.</string>
+    <string name="navi_rechnet">Calcul de l\'itinéraire…</string>
+    <string name="navi_rechnet_lang">Avec des arrêts recharge, cela peut prendre jusqu\'à deux minutes.</string>
+    <string name="navi_orte_leer">Aucun lieu enregistré. Vous pouvez en ajouter dans Panoptes, sous Lieux.</string>
+    <string name="navi_nichts">Aucun résultat</string>
+    <string name="navi_grosse_karte">Grande carte</string>
+    <string name="navi_ohne_plan_text">Vous pouvez quand même y aller, mais sans arrêt recharge dans l\'itinéraire.</string>
+    <string name="navi_ohne_plan">Sans plan de recharge</string>
+    <string name="navi_strecke">Distance</string>
+    <string name="navi_dauer">Durée</string>
+    <string name="navi_km_wert">%1$s km</string>
+    <string name="navi_akku_an">Batterie à l\'arrivée</string>
+    <string name="navi_prozent">%1$s %%</string>
+    <string name="navi_nicht_fahrbar">Selon le planificateur, la batterie ne suffit pas pour ce trajet.</string>
+    <string name="navi_ohne_laden">Aucune recharge nécessaire</string>
+    <string name="navi_ladestopps">Arrêts recharge : %1$d · %2$d min</string>
+    <string name="navi_von_bis">%1$s → %2$s %%</string>
+    <string name="navi_nur_erste">Le guidage passe par les %1$d premiers arrêts recharge sur %2$d. Ensuite, veuillez planifier à nouveau.</string>
+    <string name="navi_los">Démarrer</string>
+    <string name="navi_beendet">Navigation arrêtée</string>
+    <string name="navi_auslassen">Ignorer l\'arrêt</string>
+    <string name="navi_neu">Nouvelle destination</string>
+    <string name="navi_beenden">Arrêter</string>
+    <string name="navi_ankunft_um">Arrivée %1$s</string>
+</resources>

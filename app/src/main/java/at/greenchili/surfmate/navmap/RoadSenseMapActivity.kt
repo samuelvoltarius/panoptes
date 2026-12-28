@@ -92,7 +92,7 @@ import java.util.concurrent.Executors
  * severity 1..3, confidence 0..1, status 0=candidate/1=local/2=cloud,
  * observations, humanVerified, heading, updatedMs}.
  */
-open class RoadSenseMapActivity : AppCompatActivity() {
+open class RoadSenseMapActivity : AppCompatActivity(), FuehrungsBesitz.Fuehrer {
 
     // ---------------------------------------------------------------------
     // View / map state
@@ -567,6 +567,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
 
     private val karteFehltPruefung = Runnable {
         if (isFinishing || isDestroyed || clusterMode || didRestoreTrip) return@Runnable
+        if (NaviDienst.fuehrt()) return@Runnable   // 0.1.43.64: der Dienst führt ohne Karte weiter, die Meldung wäre falsch
         val stopps = try { NavTripStore.load(applicationContext)?.stops?.size ?: 0 } catch (_: Throwable) { 0 }
         if (stopps > 0) showSnackbar(getString(R.string.roadsense_map_fuehrung_keine_karte))
     }
@@ -3190,6 +3191,19 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         didRestoreTrip = true
         val trip = NavTripStore.load(applicationContext) ?: return
         if (trip.stops.isEmpty()) return
+        if (!trip.navigating && intent?.getBooleanExtra(Fuehrung.EXTRA_NEU, false) == true) {
+            // neuer Auftrag aus navi.html: eine Führung im Dienst endet, dann wie immer die Vorschau
+            if (FuehrungsBesitz.wer != null) {
+                FuehrungsBesitz.wer?.fuehrungBeenden()
+                NavTripStore.save(applicationContext, trip.stops, false)
+            }
+        } else NaviDienst.abgeben()?.let { u ->
+            // Der Dienst führt schon: gleiche Route übernehmen, ohne neue Anfrage
+            sucheOhneFokus()
+            uebergabeAnnehmen(u)
+            startGuidance(u.route, u.label)
+            return
+        }
         // 0.1.38.14 (P3): Auftrag aus navi.html → gleich die Vorschau mit Start, nie die Suche mit Tastatur
         sucheOhneFokus()
         // Need an origin to recompute. Use the last fix if we have one, else fetch.
@@ -3880,6 +3894,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             }
             mainHandler.post {
                 if (isFinishing || isDestroyed) return@post
+                if (!clusterMode && navigating && !FuehrungsBesitz.hat(this)) return@post   // inzwischen führt der Dienst
                 if (routes.isEmpty()) {
                     showSnackbar(routeFailureMessage())
                     return@post
@@ -4559,6 +4574,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
 
     /** Begin turn-by-turn: arm the engine, enter immersive view, start tick + voice. */
     private fun startGuidance(route: NavRoute, destLabel: String) {
+        if (!clusterMode) { NaviDienst.still(); FuehrungsBesitz.nimm(this) }   // 0.1.43.64: es führt nur einer
         guidance.start(route)
         navigating = true
         resetRouteTrim()   // nav start → route fully visible, trim begins from 0
@@ -4593,6 +4609,65 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         findViewById<FloatingActionButton>(R.id.fabEndNav)?.visibility = View.VISIBLE
         mainHandler.removeCallbacks(guidanceRunnable)
         mainHandler.post(guidanceRunnable)
+        if (imHintergrund) anDienstGeben()   // die Route kam erst, als schon etwas anderes vorne war
+    }
+
+    // ---- 0.1.43.64: Führung läuft weiter, wenn die Karte nicht vorne ist (NaviDienst) ----
+
+    private var imHintergrund = false
+    /** Der Dienst hat von dieser Karte übernommen; bei der Rückkehr holt sie sich die Führung wieder. */
+    private var anDienst = false
+
+    private fun anDienstGeben() {
+        if (clusterMode || !navigating || !FuehrungsBesitz.hat(this) || routeStops.isEmpty()) return
+        val route = previewRoutes.getOrNull(previewSelectedIdx) ?: return
+        anDienst = NaviDienst.uebernehmen(applicationContext, this,
+            NaviDienst.Uebergabe(route, ArrayList(routeStops), previewDestLabel, lastSpokenInstruction))
+        if (anDienst) mainHandler.removeCallbacks(guidanceRunnable)
+    }
+
+    /** Zurück auf der Karte: Route und Reststopps vom Dienst holen; hat er inzwischen aufgehört, hört auch die Karte auf. */
+    private fun vomDienstHolen() {
+        if (!anDienst) return
+        anDienst = false
+        if (!navigating) return
+        val u = NaviDienst.abgeben()
+        if (u != null) {
+            FuehrungsBesitz.nimm(this)
+            uebergabeAnnehmen(u)
+            guidance.start(u.route)
+            resetRouteTrim()
+            return
+        }
+        val neuesZiel = NaviDienst.fuehrt()   // im Launcher wurde ein anderes Ziel gestartet, die Route wird noch gerechnet
+        stopGuidance()
+        if (neuesZiel) { didRestoreTrip = false; restoreTripIfAny() }
+    }
+
+    private fun uebergabeAnnehmen(u: NaviDienst.Uebergabe) {
+        routeStops.clear()
+        routeStops.addAll(u.stopps)
+        lockedDestLat = u.stopps.last().lat
+        lockedDestLng = u.stopps.last().lng
+        previewDestLabel = u.label
+        lastSpokenInstruction = u.gesprochen
+        if (previewRoutes.getOrNull(previewSelectedIdx) !== u.route) {
+            previewRoutes = listOf(u.route)
+            previewSelectedIdx = 0
+        }
+        drawRoutePreview(previewRoutes, previewSelectedIdx)
+    }
+
+    override fun fuehrungBeenden() {
+        if (!navigating) { FuehrungsBesitz.gibAb(this); return }
+        stopGuidance()
+        clearRoutePreview()
+    }
+
+    override fun stoppAuslassen() {
+        if (!navigating || routeStops.size <= 1) return
+        routeStops.removeAt(0)
+        recomputeItinerary()
     }
 
     /**
@@ -4803,6 +4878,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                 ?: return@execute
             mainHandler.post {
                 if (isFinishing || isDestroyed || !navigating) return@post
+                if (!clusterMode && !FuehrungsBesitz.hat(this)) return@post   // inzwischen führt der Dienst
                 // NavGuidanceEngine is single-thread-contract — advance it on the
                 // main thread (same thread that start()/stop() it), not the IO thread.
                 // Pass heading+speed+clock so the windowed map-matcher + adaptive
@@ -4879,7 +4955,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                     if (state.arrived || nearStopArrived || puckArrivedConfirmed) {
                         speakOnce(getString(R.string.roadsense_map_arrived))
                         showSnackbar(getString(R.string.roadsense_map_arrived))
-                        stopGuidance()
+                        stopGuidance(angekommen = true)
                         return@post
                     }
                     if (state.offRoute && !gpsAlt) {
@@ -4919,8 +4995,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
                     // Prefer Valhalla's verbal_pre phrasing (purpose-built for TTS)
                     // over the on-screen text when present. (Single-shot — unchanged
                     // behaviour; no staging.)
-                    if (state.distanceToManeuverM <= MANEUVER_ANNOUNCE_M && m.instruction != lastSpokenInstruction) {
-                        speakOnce(m.verbalPre.ifBlank { m.instruction })
+                    if (state.distanceToManeuverM <= at.greenchili.surfmate.navmap.nav.FuehrungsLauf.ansageAbM(fix.bestSpeedMps, m.type) && m.instruction != lastSpokenInstruction) {
+                        speakOnce(at.greenchili.surfmate.navmap.nav.FuehrungsLauf.ansageText(m.verbalPre.ifBlank { m.instruction }, state.distanceToManeuverM))
                         lastSpokenInstruction = m.instruction
                     }
                 }
@@ -5491,6 +5567,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
             mainHandler.post {
                 rerouting = false
                 if (isFinishing || isDestroyed || !navigating) return@post
+                if (!clusterMode && !FuehrungsBesitz.hat(this)) return@post
                 if (routes.isEmpty()) {
                     // Alte Route behalten, aber sagen, warum nichts kommt, und die verlangte Wartezeit einhalten.
                     rerouteFehler = true
@@ -5528,11 +5605,15 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         persistTrip()
     }
 
-    private fun stopGuidance() {
+    private fun stopGuidance(angekommen: Boolean = false) {
         navigating = false
+        anDienst = false
         rerouteFehler = false
         rerouteWarteBisMs = 0L
-        if (!clusterMode) {
+        FuehrungsBesitz.gibAb(this)
+        // Führt gerade der Dienst (neues Ziel aus dem Launcher), gehören ihm Tacho, Meldungen und die gemerkte Fahrt
+        val gemeinsam = !clusterMode && !NaviDienst.fuehrt()
+        if (gemeinsam) {
             at.greenchili.surfmate.navmap.oem.OemNavigationClient.stop()
             at.greenchili.surfmate.tacho.TachoAnsichtManoever.loesche()
             at.greenchili.surfmate.navmap.nav.TempolimitMelder.beenden()
@@ -5540,7 +5621,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         }
         // Nav ended (arrived / end-nav) → drop the persisted trip so a later re-entry
         // opens fresh, not back into a finished route.
-        if (!clusterMode) NavTripStore.clear(applicationContext)
+        if (gemeinsam) NavTripStore.clear(applicationContext)
         mainHandler.removeCallbacks(guidanceRunnable)
         guidance.stop()
         // Stop the 30 fps dead-reckon render tick + reset the estimator on BOTH the
@@ -5554,7 +5635,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // SINGLE puck writer. The head unit hands back to its idle follow below.
         stopMotionFollow()
         motionEstimator.reset()
-        if (!clusterMode) NavSession.clear()   // tell the cluster mirror nav ended
+        if (gemeinsam) NavSession.clear(angekommen)   // tell the cluster mirror nav ended
         lastSpokenInstruction = null
         smoothedBearing = Double.NaN   // reset bearing EMA so the next trip starts clean
         smoothedZoom = Double.NaN       // reset zoom EMA too
@@ -5906,6 +5987,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // uninitialized lateinit here threw UninitializedPropertyAccessException and
         // crashed the whole app — the intermittent "clicking Map crashes SurfMate".
         // Guard every forward with ::mapView.isInitialized.
+        imHintergrund = false
         if (::mapView.isInitialized) mapView.onStart()
         // (C) Start the app-side gyro tap for crisp-turn heading fusion. Idempotent +
         // self-disabling when no real gyro — safe to call unconditionally. Paired with
@@ -5959,6 +6041,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // it immediately so the post-reset puck appears at the current position promptly.
         startDirectGps()
         // Resume the camera/guidance loops suspended in onStop (state was kept).
+        vomDienstHolen()
         if (navigating) {
             mainHandler.removeCallbacks(guidanceRunnable); mainHandler.post(guidanceRunnable)
             startMotionFollow()   // resume the dead-reckoning render tick
@@ -6005,6 +6088,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         if (clusterMode || !intent.getBooleanExtra(Fuehrung.EXTRA_NEU, false)) return
         val neu = NavTripStore.load(applicationContext) ?: return
         if (navigating) stopGuidance()
+        FuehrungsBesitz.wer?.fuehrungBeenden()   // lief sie im Dienst, endet sie hier genauso
         NavTripStore.save(applicationContext, neu.stops, false)
         didRestoreTrip = false
         restoreTripIfAny()
@@ -6016,7 +6100,9 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // animateCamera every second just drains the SoC / contends with the
         // daemon encoder for nothing. The `navigating`/`clusterMode` flags are KEPT
         // so onResume restarts seamlessly.
+        imHintergrund = true
         mainHandler.removeCallbacks(guidanceRunnable)
+        anDienstGeben()
         mainHandler.removeCallbacks(clusterFollowRunnable)
         mainHandler.removeCallbacks(clusterKeepWarmRunnable)   // suspend the keep-warm repaint nudge
         mainHandler.removeCallbacks(idleFollowRunnable)
@@ -6097,7 +6183,8 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // Clear it here so the cluster ends too. Guarded !clusterMode: the cluster
         // instance is a pure consumer and must never publish/clear (and clear() is a
         // no-op when already idle, so this is safe even when not navigating).
-        if (!clusterMode) {
+        // 0.1.43.64: führt inzwischen der Dienst (oder eine neuere Karte), bleibt der gemeinsame Stand stehen.
+        if (!clusterMode && (FuehrungsBesitz.gibAb(this) || (FuehrungsBesitz.wer == null && !NaviDienst.fuehrt()))) {
             NavSession.clear()
             at.greenchili.surfmate.navmap.nav.TempolimitMelder.beenden()
         }
@@ -6283,7 +6370,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
          *  away-and-back. */
         const val RESUME_SNAP_AFTER_MS = 1200L
         const val GUIDANCE_CAM_ANIM_MS = 1000
-        const val MANEUVER_ANNOUNCE_M = 180.0
+        const val MANEUVER_ANNOUNCE_M = at.greenchili.surfmate.navmap.nav.FuehrungsLauf.ANSAGE_AB_M
 
         // Cluster maneuver-banner text sizes (sp) — larger than the head-unit's
         // TitleLarge/BodyMedium for glanceability on the driver cluster.
@@ -6409,7 +6496,7 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         const val LOOKAHEAD_SECONDS = 4.0
         const val LOOKAHEAD_MIN_M = 30.0
         const val LOOKAHEAD_MAX_M = 220.0
-        const val REROUTE_MIN_INTERVAL_MS = 8000L // min gap between auto-reroutes
+        const val REROUTE_MIN_INTERVAL_MS = at.greenchili.surfmate.navmap.nav.FuehrungsLauf.NEU_ABSTAND_MS // min gap between auto-reroutes
 
         // Near-stop arrival: when the along-route remainder is inside this band AND
         // the car has slowed to (near) a stop, declare arrival even if GPS parks us
@@ -6417,9 +6504,9 @@ open class RoadSenseMapActivity : AppCompatActivity() {
         // end nav near the destination instead of rerouting" behaviour — pairs with
         // NavGuidanceEngine.NEAR_DEST_NO_REROUTE_M which suppresses reroutes in the
         // same band so a slow final-approach wander can't trigger a recompute.
-        const val NEAR_STOP_ARRIVAL_M = 60.0 // inside the "final 50-100 m" the user flagged
-        const val NEAR_STOP_SPEED_MPS = 1.5  // ~5.4 km/h — genuinely stopped, not a slow crawl
-        const val NEAR_STOP_ARRIVAL_TICKS = 2 // consecutive near-stop ticks (≈2s at 1Hz) to confirm
+        const val NEAR_STOP_ARRIVAL_M = at.greenchili.surfmate.navmap.nav.FuehrungsLauf.NAHE_ZIEL_M // inside the "final 50-100 m" the user flagged
+        const val NEAR_STOP_SPEED_MPS = at.greenchili.surfmate.navmap.nav.FuehrungsLauf.STEHT_MPS // ~5.4 km/h — genuinely stopped, not a slow crawl
+        const val NEAR_STOP_ARRIVAL_TICKS = at.greenchili.surfmate.navmap.nav.FuehrungsLauf.STEHT_TAKTE // consecutive near-stop ticks (≈2s at 1Hz) to confirm
 
         // Camera follow dead-band: skip the per-FRAME moveCamera when the puck has
         // barely moved + barely turned since the last frame. With the 80 ms render

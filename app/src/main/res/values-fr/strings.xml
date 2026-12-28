@@ -550,6 +550,9 @@
     <string name="roadsense_map_arrived">Vous voilà arrivé.</string>
     <string name="roadsense_map_nav_started">En route vers %1$s</string>
     <string name="roadsense_map_nav_ended">Navigation arrêtée</string>
+    <string name="navi_dienst_titel">Navigation</string>
+    <string name="navi_dienst_rechnet">Calcul de l\'itinéraire…</string>
+    <string name="navi_dienst_beenden">Arrêter</string>
     <string name="roadsense_map_end_nav">Arrêter la navigation</string>
     <string name="roadsense_map_zoom_in">Zoom avant</string>
     <string name="roadsense_map_zoom_out">Zoom arrière</string>

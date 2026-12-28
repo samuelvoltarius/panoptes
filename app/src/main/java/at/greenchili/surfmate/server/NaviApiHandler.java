@@ -116,7 +116,34 @@ public class NaviApiHandler {
             }
             boolean ok = body != null && body.length() <= at.greenchili.surfmate.navmap.nav.FahrtRouteCodec.MAX_KOERPER
                     && at.greenchili.surfmate.navmap.nav.FahrtRoute.LAUFZEIT.setze(body, System.currentTimeMillis());
+            if (ok && !at.greenchili.surfmate.navmap.nav.FahrtRoute.LAUFZEIT.fuehrt()) LauncherNavi.routeWeg();
             HttpResponse.sendJson(out, ok ? 200 : 400, ok ? "{\"ok\":true}" : "{\"ok\":false,\"grund\":\"json\"}");
+            return true;
+        }
+        // 0.1.43.64 Führungsdienst der App (NaviDienst): Stand für den Launcher (nur Kennwörter) und Abholen des Auftrags mit der
+        // Einmal-Kennung aus LauncherNavi. Nur vom Auto selbst, nichts davon im Log.
+        if (path.equals("/api/navi/fahrt/stand") || path.equals("/api/navi/auftrag")) {
+            if (!"POST".equals(method)) {
+                HttpResponse.sendError(out, 405, "Method Not Allowed");
+                return true;
+            }
+            if (AuthMiddleware.isExternRequest()) {
+                HttpResponse.sendJson(out, 403, "{\"ok\":false,\"grund\":\"verboten\"}");
+                return true;
+            }
+            JSONObject req;
+            try {
+                req = new JSONObject(body == null || body.isEmpty() || body.length() > 256 ? "{}" : body);
+            } catch (Exception e) {
+                req = new JSONObject();
+            }
+            if (path.endsWith("/stand")) {
+                boolean ok = LauncherNavi.melden(req, System.currentTimeMillis());
+                HttpResponse.sendJson(out, ok ? 200 : 400, "{\"ok\":" + ok + "}");
+            } else {
+                String a = LauncherNavi.auftragAbholen(req.optString("kennung", null), System.currentTimeMillis());
+                HttpResponse.sendJson(out, a == null ? 404 : 200, a == null ? "{\"ok\":false}" : a);
+            }
             return true;
         }
         // 0.1.43.39 (V-5) „Ankunft teilen“: die Führung (App-Prozess, Loopback) meldet Restzeit + Namen, keine Position;
