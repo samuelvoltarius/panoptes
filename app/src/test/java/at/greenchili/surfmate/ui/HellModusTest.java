@@ -122,4 +122,15 @@ public class HellModusTest {
         }
         throw new AssertionError("Could not locate repository file: " + relativePath);
     }
+
+    /** 0.1.43.63 (28.12.: „ich kann nicht mehr auf dunkel umschalten“): fester Knopf in jeder Kopfzeile. */
+    @Test
+    public void umschaltknopfInDerKopfzeile() throws Exception {
+        String shell = read(WEB + "shared/app-shell.js");
+        String kopf = shell.substring(shell.indexOf("function buildTopbar("), shell.indexOf("function themaKnopfZeigen("));
+        assertTrue(kopf.contains("id=\"pnThema\""));
+        assertTrue("Handy und PC: nur dieses Gerät", shell.contains("if (!dstDisplay()) { BYD.theme.set(z); return; }"));
+        assertTrue("Auto-Display: im Kern speichern", shell.contains("BYD.theme.kernSetzen(z)"));
+        assertTrue(read(WEB + "shared/app-shell.css").contains(".pn-thema { min-height: 48px;"));
+    }
 }

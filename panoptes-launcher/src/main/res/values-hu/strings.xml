@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Beállítások</string>
     <string name="reiter_karte">Térkép</string>
     <string name="reiter_status">Állapot</string>
-    <string name="reiter_steuerung">Klíma</string>
+    <string name="reiter_steuerung">Vezérlés</string>
     <string name="rueckweg_hinweis">A dokk bal szélén lévő ház ikon mindig visszavisz a BYD kezdőképernyőre. Nem távolítható el.</string>
     <string name="seite_neu">Új oldal</string>
     <string name="seite_weg">Oldal eltávolítása</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Itt nem megy egymás mellett. Megnyitás teljes képernyőn.</string>
     <string name="tacho_normal">Műszerfal újra normál</string>
     <string name="tacho_normal_ok">A műszerfal újra a szokásos kijelzést mutatja.</string>
-    <string name="klima_feld_titel">Klíma</string>
+    <string name="klima_feld_titel">Vezérlés</string>
     <string name="klima_runter">Kevesebb</string>
     <string name="klima_hoch">Több</string>
     <string name="klima_temp">Hőmérséklet</string>
@@ -609,4 +609,17 @@
     <string name="nennung_veraendert">módosítva</string>
     <string name="nennung_bearbeitet">szerkesztve</string>
     <string name="nennung_eigen">3D: saját modell</string>
+    <string name="auto_zusperren">Bezárás</string>
+    <string name="auto_zugesperrt">Bezárva</string>
+    <string name="auto_zusperren_frage">Bezárod az autót a BYD-felhőn keresztül? Vidd magaddal a kulcsot.</string>
+    <string name="auto_akku">Akku fűtése</string>
+    <string name="auto_akku_frage">Fűtöd az akkut a BYD-felhőn keresztül? Ez az akku energiáját használja.</string>
+    <string name="auto_akku_an">Fűtés</string>
+    <string name="auto_akku_aus">Leállítás</string>
+    <string name="auto_nur_aus">Ez csak kikapcsolt autónál működik.</string>
+    <string name="auto_unklar">A Panoptes most nem tudja biztosan, hogy az autó ki van-e kapcsolva. Próbáld újra kicsit később.</string>
+    <string name="auto_sendet">Küldés …</string>
+    <string name="auto_gesendet">Kérés elküldve az autónak.</string>
+    <string name="auto_fehler">Nem sikerült. Be van jelentkezve a BYD-fiók a Panoptesben?</string>
+    <string name="navi_app_hilfe">„Automatikus” esetén a „Térkép” a Panoptes navigációt nyitja meg. Ha appot választasz, a „Térkép” azt nyitja meg.</string>
 </resources>

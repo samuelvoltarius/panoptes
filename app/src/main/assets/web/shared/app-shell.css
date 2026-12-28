@@ -81,6 +81,12 @@ html[data-pn-shell] .sidebar-overlay { display: none !important; }
     background: var(--sm-card); border: 1px solid var(--sm-line); color: var(--on-surface-variant);
 }
 .pn-pill:hover { color: var(--on-surface); }
+/* Hell/Dunkel: fester Knopf, 48 px hoch (Zielgruppe 50+) */
+.pn-pills { align-items: center; }
+.pn-thema { min-height: 48px; padding: 7px 16px; font-family: inherit; color: var(--on-surface); cursor: pointer; }
+.pn-thema svg { width: 20px; height: 20px; margin-right: 8px; flex: none; }
+.pn-thema:focus-visible { outline: 2px solid var(--sm-aqua); outline-offset: 2px; }
+.pn-thema[disabled] { opacity: .5; }
 .pn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--outline); margin-right: 7px; flex: none; }
 .pn-dot.ok { background: var(--sm-lime); box-shadow: 0 0 0 4px rgba(181, 242, 61, .15); }
 .pn-dot.aq { background: var(--sm-aqua); }

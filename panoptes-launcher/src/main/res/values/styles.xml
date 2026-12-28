@@ -4,7 +4,13 @@
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:colorAccent">#5EE6D0</item>
+        <item name="android:alertDialogTheme">@style/PanoptesDialog</item>
         <item name="android:navigationBarColor">#07121D</item>
         <item name="android:statusBarColor">#07121D</item>
+    </style>
+    <!-- 0.1.43.63: Knöpfe in Android-Fenstern lesbar – auf Weiß dunkles Petrol, auf Dunkel Aqua (vorher überall Aqua) -->
+    <style name="PanoptesDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="android:colorAccent">@color/dialog_akzent</item>
+        <item name="colorAccent">@color/dialog_akzent</item>
     </style>
 </resources>

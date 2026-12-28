@@ -43,6 +43,7 @@ import java.io.OutputStream;
  *   <li>{@code /api/launcher/v1/vehicle/*} — gesperrt, 404 (0.1.37, REGEL A+)</li>
  *   <li>{@code GET  /api/launcher/v1/fahrt?route=<id>} — 0.1.43.52: Position + laufende Route, nur Launcher-APK, nur lesen</li>
  *   <li>{@code POST /api/launcher/v1/klima} — nur Klima, nur Launcher-APK ({@link LauncherKlimaBefehl})</li>
+ *   <li>{@code POST /api/launcher/v1/auto} — 0.1.43.63: nur Zusperren und Akku heizen bei ausgeschaltetem Auto, nur Launcher-APK ({@link LauncherAutoBefehl})</li>
  *   <li>{@code POST /api/launcher/v1/fenster} — 0.1.44: nur Fenster auf/zu im Stand, nur Launcher-APK ({@link LauncherFensterBefehl})</li>
  *   <li>{@code GET  /api/launcher/v1/update}, {@code POST …/update/installieren} — Update-Karte (Stufe 4)</li>
  *   <li>{@code GET  /api/launcher/v1/appearance}  — theme + locale + material + launcherMode (§2.5)</li>
@@ -134,6 +135,12 @@ public final class LauncherApiHandler {
                 JSONObject o = (JSONObject) r[1];
                 if ((int) r[0] == 200) o.put("klima", buildKlima());
                 HttpResponse.sendJson(out, (int) r[0], o.toString());
+                return true;
+            }
+            if (cleanPath.equals(AUTO_PFAD) && "POST".equals(method)) {
+                if (!launcherDarf(out)) return true;
+                Object[] r = LauncherAutoBefehl.ausfuehren(body, System.currentTimeMillis());
+                HttpResponse.sendJson(out, (int) r[0], r[1].toString());
                 return true;
             }
             // 0.1.44 (D1): Fenster-Schnellknöpfe der Fahrzeug-Startseite – nur vl/vr/hl/hr/dach auf/zu, nur im Stand,
@@ -417,6 +424,8 @@ public final class LauncherApiHandler {
         }
     }
 
+    /** 0.1.43.63: Zusperren und Akku heizen ({@link LauncherAutoBefehl}). */
+    static final String AUTO_PFAD = "/api/launcher/v1/auto";
     static final String KLIMA_PFAD = "/api/launcher/v1/klima";
     /** 0.1.43.3 (Rang 7): „Was kann ich sagen?“ – Befehle aus den Sprachbefehlen, Schalter, Modell. Nur lesen. */
     static final String SPRACHE_PFAD = "/api/launcher/v1/sprache";

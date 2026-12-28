@@ -104,7 +104,8 @@
     }
 
     // Web-Feinschliff 07.12.2026 (Befund C, höchstens 2 Ebenen am PC): auf breiten Bildschirmen keine untere Leiste – die Reiter der
-    // Seite stehen in der Reiter-Reihe oben, direkt hinter dem Reiter dieser Seite. Am Auto-Display und am Handy bleibt
+    // Seite stehen oben im Kopf. 0.1.43.63 (UI-Rundgang): in einer eigenen Zeile unter der Reiter-Reihe – mitten in der Reihe
+    // schoben sie die übrigen Reiter bei jedem Seitenwechsel zur Seite. Am Auto-Display und am Handy bleibt
     // die Leiste unten (dort gibt es keine Leiste links). Klassen bleiben gleich, die Seiten-Skripte merken nichts.
     function obenAmPc() {
         var de = document.documentElement;
@@ -113,13 +114,7 @@
     }
 
     function obenEinhaengen(nav) {
-        var sub = document.querySelector('.pn-head .pn-subnav');
         var head = document.querySelector('.pn-head');
-        if (sub) {
-            var on = sub.querySelector('.pn-tab.on');
-            if (on && on.nextSibling) sub.insertBefore(nav, on.nextSibling); else sub.appendChild(nav);
-            return true;
-        }
         if (head) { head.appendChild(nav); return true; }
         return false;
     }
@@ -362,8 +357,8 @@
             // the main content. CSS pins it to position:fixed bottom.
             document.body.appendChild(nav);
         } else {
-            // Wird die Reiter-Reihe neu gebaut (Modus „Einfach / Alle“), wieder einhängen
-            document.addEventListener('panoptes:umfang', function () { if (!nav.parentNode || !document.body.contains(nav)) obenEinhaengen(nav); });
+            // Wird die Reiter-Reihe neu gebaut (Modus „Einfach / Alle“), wieder darunter stellen
+            document.addEventListener('panoptes:umfang', function () { obenEinhaengen(nav); });
         }
 
         applyActive(tabs, active, main);

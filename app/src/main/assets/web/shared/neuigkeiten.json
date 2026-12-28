@@ -2958,6 +2958,45 @@
         "Licht en donker wissel je nu bij de scherminstellingen. De zwevende knop is weg. Licht is nu echt licht: ook de startpagina, navigatie en kaarten wisselen mee, en links en knoppen zijn goed leesbaar.",
         "Launcher: bij de accu staat nu dat het om de accugezondheid gaat, en bij het plusteken staat dat je een app toevoegt."
       ]
+    },
+    {
+      "version": "0.1.43.63",
+      "versionCode": 147,
+      "de": [
+        "Hell und dunkel schaltest du jetzt mit einem festen Knopf oben auf jeder Seite mit Kopfzeile um.",
+        "Im Launcher heißt „Klima“ jetzt „Steuerung“. Dort gibt es neu „Zusperren“ und „Akku heizen“. Beides geht nur, wenn das Auto aus ist, und braucht das BYD-Konto.",
+        "„Karte“ im Launcher öffnet jetzt die Panoptes-Navigation. Möchtest du lieber eine andere App, wähle sie in den Launcher-Einstellungen unter „Navi-App“.",
+        "Die Reiter oben bleiben an ihrem Platz, wenn du eine Seite öffnest.",
+        "Die Beschriftung der Ladesäulen mit Live-Anzeige ist auf der hellen Karte gut lesbar."
+      ],
+      "en": [
+        "Switch between light and dark with a fixed button at the top of every page that has a header.",
+        "In the launcher, “Climate” is now called “Controls”. It adds “Lock” and “Heat battery”. Both only work once the car is off and need the BYD account.",
+        "“Map” in the launcher now opens the Panoptes navigation. If you prefer another app, choose it in the launcher settings under “Navigation app”.",
+        "The tabs at the top stay in place when you open a page.",
+        "Labels of chargers with live status are easy to read on the light map."
+      ],
+      "fr": [
+        "Un bouton fixe en haut de chaque page avec en-tête permet de passer du clair au sombre.",
+        "Dans le launcher, « Climatisation » s’appelle désormais « Commandes ». On y trouve « Verrouiller » et « Chauffer la batterie ». Les deux ne fonctionnent que voiture éteinte et demandent le compte BYD.",
+        "« Carte » dans le launcher ouvre maintenant la navigation Panoptes. Si vous préférez une autre appli, choisissez-la dans les réglages du launcher, sous « Appli de navigation ».",
+        "Les onglets en haut restent en place quand vous ouvrez une page.",
+        "Les étiquettes des bornes avec état en direct sont bien lisibles sur la carte claire."
+      ],
+      "it": [
+        "Un pulsante fisso in alto, su ogni pagina con intestazione, passa dal chiaro allo scuro.",
+        "Nel launcher “Clima” ora si chiama “Comandi”. Trovi anche “Chiudi” e “Scalda batteria”. Funzionano solo ad auto spenta e richiedono l’account BYD.",
+        "“Mappa” nel launcher apre ora la navigazione Panoptes. Se preferisci un’altra app, sceglila nelle impostazioni del launcher, alla voce “App di navigazione”.",
+        "Le schede in alto restano al loro posto quando apri una pagina.",
+        "Le scritte delle colonnine con stato in tempo reale si leggono bene sulla mappa chiara."
+      ],
+      "nl": [
+        "Met een vaste knop bovenaan elke pagina met kop wissel je tussen licht en donker.",
+        "In de launcher heet “Klimaat” nu “Bediening”. Nieuw zijn “Vergrendelen” en “Accu verwarmen”. Beide werken alleen als de auto uit is en hebben het BYD-account nodig.",
+        "“Kaart” in de launcher opent nu de Panoptes-navigatie. Wil je liever een andere app, kies die dan in de launcherinstellingen onder “Navigatie-app”.",
+        "De tabbladen bovenaan blijven op hun plaats als je een pagina opent.",
+        "De tekst bij laadpalen met live status is goed leesbaar op de lichte kaart."
+      ]
     }
   ]
 }

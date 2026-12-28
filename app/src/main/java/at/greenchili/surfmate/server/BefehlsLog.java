@@ -75,6 +75,7 @@ public final class BefehlsLog {
             "/api/tacho/abschnitte", "/api/tacho/optionen", "/api/tacho/mitte/", "/api/tacho/hud",   // 0.1.43.28 Tacho-Ausbau
             "/api/launcher/v1/layout",   // 0.1.38: Launcher-Layout (ohne Inhalt)
             "/api/launcher/v1/seitenblick",   // 0.1.41 LC: Seitenblick beim Blinken ein/aus
+            "/api/launcher/v1/auto",   // 0.1.43.63 Zusperren, Akku heizen
             "/api/launcher/v1/fenster",   // 0.1.44 D1: Fenster-Schnellknöpfe der Fahrzeug-Startseite
             "/api/aufnahmen/webdav",   // 0.1.43.51 Kopie auf eigenen Speicher (ohne Inhalt)
             "/api/support/paket",   // 0.1.43.28 Support-Paket: Erstellen, Bild, Freigeben, Telegram, Löschen

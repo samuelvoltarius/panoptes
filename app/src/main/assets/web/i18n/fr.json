@@ -5050,6 +5050,8 @@
     "umfang_titel": "Que doit afficher Panoptes ?",
     "umfang_hilfe": "« Simple » n’affiche que l’essentiel au quotidien. « Toutes les fonctions » affiche tout. La recherche trouve toujours tout.",
     "umfang_fehler": "Échec – veuillez réessayer",
+    "thema_zu_hell": "Passer en clair",
+    "thema_zu_dunkel": "Passer en sombre",
     "page_display": "Écran",
     "page_fernansicht": "Écran de la voiture sur le téléphone"
   },

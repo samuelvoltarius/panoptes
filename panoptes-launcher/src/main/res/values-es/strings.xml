@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Ajustes</string>
     <string name="reiter_karte">Mapa</string>
     <string name="reiter_status">Estado</string>
-    <string name="reiter_steuerung">Clima</string>
+    <string name="reiter_steuerung">Controles</string>
     <string name="rueckweg_hinweis">El icono de la casa, a la izquierda del todo en el dock, siempre lleva de vuelta a la pantalla de inicio de BYD. No se puede quitar.</string>
     <string name="seite_neu">Nueva página</string>
     <string name="seite_weg">Eliminar página</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Aquí no se pueden mostrar dos apps a la vez. Se abre a pantalla completa.</string>
     <string name="tacho_normal">Cuadro de instrumentos de nuevo normal</string>
     <string name="tacho_normal_ok">El cuadro de instrumentos vuelve a mostrar los indicadores normales.</string>
-    <string name="klima_feld_titel">Clima</string>
+    <string name="klima_feld_titel">Controles</string>
     <string name="klima_runter">Menos</string>
     <string name="klima_hoch">Más</string>
     <string name="klima_temp">Temperatura</string>
@@ -609,4 +609,17 @@
     <string name="nennung_veraendert">modificado</string>
     <string name="nennung_bearbeitet">editado</string>
     <string name="nennung_eigen">3D: modelo propio</string>
+    <string name="auto_zusperren">Cerrar</string>
+    <string name="auto_zugesperrt">Cerrado</string>
+    <string name="auto_zusperren_frage">¿Cerrar el coche mediante la nube de BYD? Llévate la llave.</string>
+    <string name="auto_akku">Calentar batería</string>
+    <string name="auto_akku_frage">¿Calentar la batería mediante la nube de BYD? Consume energía de la batería.</string>
+    <string name="auto_akku_an">Calentar</string>
+    <string name="auto_akku_aus">Parar</string>
+    <string name="auto_nur_aus">Solo funciona con el coche apagado.</string>
+    <string name="auto_unklar">Panoptes no sabe ahora con seguridad si el coche está apagado. Inténtalo de nuevo en un momento.</string>
+    <string name="auto_sendet">Enviando …</string>
+    <string name="auto_gesendet">Orden enviada al coche.</string>
+    <string name="auto_fehler">No ha funcionado. ¿Está iniciada la cuenta BYD en Panoptes?</string>
+    <string name="navi_app_hilfe">Con «Automático», «Mapa» abre la navegación de Panoptes. Si eliges una app, «Mapa» abre esa app.</string>
 </resources>

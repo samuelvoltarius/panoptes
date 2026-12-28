@@ -27,8 +27,9 @@ class LauncherEinfachTest {
 
     @Test
     fun beschriftungPasstZumZiel() {
-        assertTrue("Reiter öffnet nur das Klima-Feld", MainQuelle.roh().contains("R.string.reiter_steuerung, false) { klimaFeld() }"))
-        assertTrue(wert("values-de", "reiter_steuerung") == "Klima")
+        // 0.1.43.63: das Feld hat jetzt auch Zusperren und Akku heizen, deshalb „Steuerung“ statt „Klima“
+        assertTrue("Reiter öffnet das Steuer-Feld", MainQuelle.roh().contains("R.string.reiter_steuerung, false) { klimaFeld() }"))
+        assertTrue(wert("values-de", "reiter_steuerung") == "Steuerung")
         assertTrue(wert("values-de", "vorlage_zuruecksetzen") == "Andere Vorlage wählen")
         assertTrue(wert("values-de", "hilfe_einstellung").contains("Letzte App"))
         for (k in listOf("kombi_einstellung", "kombi_knopf", "kombi_normal", "kombi_info", "kombi_geht_nicht", "kombi_freigeben",

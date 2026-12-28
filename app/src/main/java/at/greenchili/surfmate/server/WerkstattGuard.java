@@ -36,7 +36,7 @@ final class WerkstattGuard {
             "/api/navi/fahrt", "/api/navi/tempolimit", "/api/navi/ankunft/stand",
             "/api/automations/event", "/api/einrichtung", "/api/i18n/lang", "/api/weckwort-messung", "/api/demo",
             "/api/display/sperre", "/api/display/hintergrund/bild",
-            "/api/launcher/v1/apps", "/api/launcher/v1/fenster", "/api/launcher/v1/klima", "/api/launcher/v1/sitz",
+            "/api/launcher/v1/apps", "/api/launcher/v1/auto", "/api/launcher/v1/fenster", "/api/launcher/v1/klima", "/api/launcher/v1/sitz",
             "/api/launcher/v1/home", "/api/launcher/v1/taste", "/api/launcher/v1/musik", "/api/launcher/v1/tacho",
             "/api/launcher/v1/update", "/api/launcher/v1/vehicle"};
 

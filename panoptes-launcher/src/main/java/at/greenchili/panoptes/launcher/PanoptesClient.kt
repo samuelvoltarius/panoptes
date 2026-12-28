@@ -51,6 +51,13 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
     fun klima(aktion: String): KlimaAntwort =
         LauncherContract.parseKlima(requestMitFehler("POST", "/api/launcher/v1/klima", LauncherContract.klimaBody(aktion), KLIMA_LESEN_MS))
 
+    /** 0.1.43.63: Zusperren / Akku heizen über die BYD-Cloud (nur bei ausgeschaltetem Auto, prüft der Kern). */
+    fun auto(aktion: String): AutoBefehl.Antwort = try {
+        AutoBefehl.parse(requestMitFehler("POST", "/api/launcher/v1/auto", AutoBefehl.body(aktion), AUTO_LESEN_MS))
+    } catch (_: Exception) {
+        AutoBefehl.Antwort(false, "offline")
+    }
+
     /** 0.1.44 (D1): ein Fenster auf/zu über den engen Kern-Weg (nur im Stand, nur vl/vr/hl/hr/dach; 0.1.43.29 auch „alle“). */
     fun fenster(fenster: String, ziel: String): FensterAntwort = try {
         LauncherContract.parseFenster(requestMitFehler("POST", "/api/launcher/v1/fenster", LauncherContract.fensterBody(fenster, ziel),
@@ -261,6 +268,8 @@ class PanoptesClient(private val baseUrl: String = "http://127.0.0.1:8180") {
         private const val MAX_BILD = 15L * 1024 * 1024
         /** Klima an wartet im Kern auf das Echo der Anlage (einige Sekunden). */
         private const val KLIMA_LESEN_MS = 15_000
+        /** Der Cloud-Weg braucht einige Sekunden. */
+        private const val AUTO_LESEN_MS = 45_000
         /** Fenster warten im Kern auf das Echo (FENSTER_ECHO_MS). */
         private const val FENSTER_LESEN_MS = 20_000
         /** 0.1.43.29: Spalt fährt vier Fenster nacheinander auf 15 % und wartet dann aufs Echo. */

@@ -5050,6 +5050,8 @@
     "umfang_titel": "Quanto deve o Panoptes mostrar?",
     "umfang_hilfe": "«Simples» mostra só o que se precisa no dia a dia. «Todas as funções» mostra tudo. A pesquisa encontra sempre tudo.",
     "umfang_fehler": "Não deu – tenta de novo",
+    "thema_zu_hell": "Mudar para claro",
+    "thema_zu_dunkel": "Mudar para escuro",
     "page_display": "Ecrã",
     "page_fernansicht": "Ecrã do carro no telemóvel"
   },

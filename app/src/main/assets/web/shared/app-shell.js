@@ -1324,11 +1324,54 @@
             + '<div class="pn-top-sub"><span id="pnVehicle">&nbsp;</span><span id="pnState"></span></div></div>'
             + '<div class="pn-top-grow"></div>'
             + '<div class="pn-pills">'
+            // 0.1.43.63 (28.12.: „ich kann nicht mehr auf dunkel umschalten“): fester Knopf statt des schwebenden
+            +   '<button type="button" class="pn-pill pn-thema" id="pnThema"></button>'
             +   '<a class="pn-pill" id="pnPillGuard" href="surveillance.html"><i class="pn-dot"></i><span>' + esc(tr('shell.pill_guard', 'Wächter')) + '</span></a>'
             +   '<a class="pn-pill" id="pnPillTail" href="system.html#tailscaleKarte"><i class="pn-dot"></i><span>' + esc(tr('shell.pill_fern', 'Fernzugang')) + '</span></a>'
             +   '<a class="pn-pill" id="pnPillNet" href="network.html" title="Netz"><span>' + esc(tr('shell.pill_net', 'Netz')) + '</span></a>'
             +   '<a class="pn-pill" id="pnPillReq" href="system.html#kopplung" hidden><i class="pn-dot warn"></i><span>' + esc(tr('system.req_pill', 'Gerät will sich verbinden')) + '</span></a>'
             + '</div></header>';
+    }
+
+    // Hell/Dunkel-Knopf der Kopfzeile: zeigt, wohin ein Tipp führt. Am Auto-Display gilt der Kern-Wert (anzeige.thema), an
+    // Handy und PC nur dieses Gerät (BYD.theme.set merkt die eigene Wahl).
+    var THEMA_BILD = {
+        light: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5" stroke-linecap="round"/>',
+        dark: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" stroke-linejoin="round"/>'
+    };
+    function themaZiel() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; }
+    function themaKnopfZeigen() {
+        var k = document.getElementById('pnThema');
+        if (!k) return;
+        var z = themaZiel(), hell = z === 'light';
+        k.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' + THEMA_BILD[z] + '</svg><span>'
+            + esc(hell ? tr('display.thema_hell', 'Hell') : tr('display.thema_dunkel', 'Dunkel')) + '</span>';
+        var name = hell ? tr('shell.thema_zu_hell', 'Auf hell umschalten') : tr('shell.thema_zu_dunkel', 'Auf dunkel umschalten');
+        k.setAttribute('aria-label', name); k.title = name;
+    }
+    // Handy: die Reiter-Reihe scrollt, der offene Reiter muss zu sehen sein (nochmals, sobald Übersetzung und Schrift da sind)
+    function reiterInSicht() {
+        var reihe = document.querySelector('.pn-head .pn-subnav'), offen = reihe && reihe.querySelector('.pn-tab.on');
+        if (!offen || reihe.scrollWidth <= reihe.clientWidth) return;
+        reihe.scrollLeft += offen.getBoundingClientRect().left - reihe.getBoundingClientRect().left - (reihe.clientWidth - offen.offsetWidth) / 2;
+    }
+    function themaKnopfStarten() {
+        var k = document.getElementById('pnThema');
+        if (!k || !window.BYD || !BYD.theme) { if (k) k.hidden = true; return; }
+        k.onclick = function () {
+            var z = themaZiel();
+            if (!dstDisplay()) { BYD.theme.set(z); return; }
+            k.disabled = true;
+            BYD.theme.kernSetzen(z).then(function (ok) {
+                k.disabled = false;
+                if (ok) { BYD.theme.kernAnwenden(z); return; }
+                var t = tr('display.thema_fehler', 'Speichern hat nicht geklappt. Hell oder dunkel im Auto ist unverändert.');
+                if (BYD.utils && BYD.utils.toast) BYD.utils.toast(t, 'error');
+            });
+        };
+        themaKnopfZeigen();
+        if (window.MutationObserver) new MutationObserver(themaKnopfZeigen)
+            .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
     // Ausgeblendet: versteckte Seiten, am Display auch die nur für die Fernbedienung (fern, 0.1.43 S3).
@@ -1354,9 +1397,9 @@
             if (seiteAus(p) && p.href !== base) continue;
             if (!zeigeSeite(p, base)) continue;   // E4: Modus „Einfach“
             var label = p.label, key = p.i18n, on = p.href === base;
-            // Web-Feinschliff 07.12.2026 (Befund C, höchstens 2 Ebenen): der offene Teil zeigt seine Seiten direkt in dieser Reihe,
-            // statt eine zweite Reihe „Unterreiter“ darunter. Andere Teile bleiben ein Reiter.
-            if (p.teil && found.page && found.page.teil === p.teil) {
+            // Web-Feinschliff 07.12.2026 (Befund C, höchstens 2 Ebenen): die Seiten eines Teils stehen direkt in dieser Reihe.
+            // 0.1.43.63 (UI-Rundgang): bei JEDEM Teil, nicht nur beim offenen – sonst verschieben sich die Reiter beim Öffnen.
+            if (p.teil) {
                 var seiten = teilSeiten(found.section, p.teil, base);
                 if (seiten.length > 1) {
                     if (gesehen[p.teil]) continue;
@@ -1365,7 +1408,9 @@
                         var q = seiten[j], qOn = q.href === base;
                         n++;
                         html += '<a href="' + q.href + '" class="pn-tab pn-tab-teil' + (qOn ? ' on' : '') + (j === 0 ? ' pn-tab-teil-erst' : '') + '"'
-                            + (qOn ? ' aria-current="page"' : '') + ' data-i18n="' + q.i18n + '">' + esc(q.label) + '</a>';
+                            + (qOn ? ' aria-current="page"' : '') + '>'
+                            + (j === 0 && TEILE[p.teil].label !== q.label ? '<span data-i18n="' + TEILE[p.teil].i18n + '">' + esc(TEILE[p.teil].label) + '</span><span> · </span>' : '')
+                            + '<span data-i18n="' + q.i18n + '">' + esc(q.label) + '</span></a>';
                     }
                     continue;
                 }
@@ -1789,6 +1834,9 @@
             wrap.innerHTML = (NO_TOPBAR[base] ? '' : buildTopbar(found, base)) + buildSubnav(found, base);
             if (wrap.innerHTML) main.insertBefore(wrap, main.firstChild);
             if (!NO_TOPBAR[base]) doppelteUeberschriftWeg(main);
+            themaKnopfStarten();
+            reiterInSicht();
+            window.addEventListener('load', reiterInSicht);
         }
         fensterTitel(found, base);
 
@@ -1826,6 +1874,8 @@
                 if (g) g.textContent = greeting();
                 fensterTitel(found, base);
                 renderProfile();
+                themaKnopfZeigen();
+                reiterInSicht();
                 syncGuardPill();
             });
         }

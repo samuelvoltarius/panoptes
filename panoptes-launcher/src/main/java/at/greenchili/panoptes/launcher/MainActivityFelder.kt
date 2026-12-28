@@ -1,6 +1,7 @@
 package at.greenchili.panoptes.launcher
 
 import android.app.AlertDialog
+import at.greenchili.panoptes.launcher.MainActivity.Frageknopf
 import android.content.Context.AUDIO_SERVICE
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
@@ -63,14 +64,24 @@ import java.util.Locale
         }.apply { orientation = LinearLayout.HORIZONTAL; (getChildAt(1) as? TextView)?.apply { textSize = 18f; setPadding(ui.dp(12), 0, 0, 0) } }
         c.addView(anAus, ui.lp(-1, ui.dp(GROSS_KNOPF), oben = 20))
         val stand = ui.leise("", 16f); c.addView(stand, ui.lp(oben = 14))
-        c.addView(ui.act(R.drawable.ic_pn_thermo, getString(R.string.komfort_oeffnen)) { komfortFeld() }
-            .apply { orientation = LinearLayout.HORIZONTAL; (getChildAt(1) as? TextView)?.apply { textSize = 18f; setPadding(ui.dp(12), 0, 0, 0) } },
-            ui.lp(-1, ui.dp(GROSS_KNOPF), oben = 14))
-        c.addView(ui.act(R.drawable.ic_pn_car, getString(R.string.mehr_in_panoptes)) { schliesseOverlay(); oeffnePanoptes("vehicle") }
-            .apply { orientation = LinearLayout.HORIZONTAL; (getChildAt(1) as? TextView)?.setPadding(ui.dp(12), 0, 0, 0) },
-            ui.lp(-1, ui.dp(64), oben = 14))
+        // 0.1.43.63: „Zusperren“ und „Akku heizen“ gehen nur bei ausgeschaltetem Auto (BYD-Cloud); sonst grau, der Tipp sagt warum
+        fun halb(res: Int, t: Int, f: () -> Unit) = ui.act(res, getString(t)) { f() }.apply {
+            orientation = LinearLayout.HORIZONTAL
+            (getChildAt(1) as? TextView)?.apply { textSize = 18f; maxLines = 2; setPadding(ui.dp(12), 0, 0, 0) }
+        }
+        fun paarZeile(a: View, b: View, hoehe: Int = GROSS_KNOPF) = LinearLayout(this).apply {
+            addView(a, ui.lp(0, ui.dp(hoehe), 1f, rechts = 14)); addView(b, ui.lp(0, ui.dp(hoehe), 1f))
+        }
+        val schloss = halb(R.drawable.ic_pn_lock, R.string.auto_zusperren) { zusperrenFragen() }
+        val akku = halb(R.drawable.ic_pn_battery, R.string.auto_akku) { akkuHeizenFragen() }
+        c.addView(paarZeile(schloss, akku), ui.lp(-1, -2, oben = 14))
+        c.addView(paarZeile(halb(R.drawable.ic_pn_thermo, R.string.komfort_oeffnen) { komfortFeld() },
+            halb(R.drawable.ic_pn_car, R.string.mehr_in_panoptes) { schliesseOverlay(); oeffnePanoptes("vehicle") }, 72), ui.lp(-1, -2, oben = 14))
         val zeichnen = {
             val k = summary?.klima
+            val autoAn = AutoBefehl.autoAn(summary?.acc)
+            schloss.alpha = if (autoAn) 0.45f else 1f; akku.alpha = if (autoAn) 0.45f else 1f
+            (schloss.getChildAt(1) as? TextView)?.text = getString(if (summary?.locked == true) R.string.auto_zugesperrt else R.string.auto_zusperren)
             soll.text = sollText(k) ?: "—"
             tempKnoepfe.forEach { it.alpha = if (k?.tempArt == "unbekannt") 0.35f else 1f }
             luft.text = k?.stufe?.toString() ?: "—"
@@ -81,6 +92,30 @@ import java.util.Locale
         zeichnen(); klimaFeldZeichnen = zeichnen
         zeigeOverlay(c, breit = false)
         (c.parent as? View)?.layoutParams = FrameLayout.LayoutParams(ui.dp(640), -2, Gravity.CENTER)
+    }
+
+    /** 0.1.43.63: Rückfrage vor jedem Senden; bei laufendem Auto nur der Hinweis (der Kern prüft das noch einmal). */
+    internal fun MainActivity.zusperrenFragen() {
+        if (AutoBefehl.autoAn(summary?.acc)) { zeigeHinweis(getString(R.string.auto_nur_aus)); return }
+        frage(getString(R.string.auto_zusperren), getString(R.string.auto_zusperren_frage), listOf(
+            Frageknopf(getString(R.string.abbrechen)) {},
+            Frageknopf(getString(R.string.auto_zusperren), hervor = true) { autoSenden(AutoBefehl.ZUSPERREN) }))
+    }
+
+    internal fun MainActivity.akkuHeizenFragen() {
+        if (AutoBefehl.autoAn(summary?.acc)) { zeigeHinweis(getString(R.string.auto_nur_aus)); return }
+        frage(getString(R.string.auto_akku), getString(R.string.auto_akku_frage), listOf(
+            Frageknopf(getString(R.string.abbrechen)) {},
+            Frageknopf(getString(R.string.auto_akku_aus)) { autoSenden(AutoBefehl.AKKU_AUS) },
+            Frageknopf(getString(R.string.auto_akku_an), hervor = true) { autoSenden(AutoBefehl.AKKU_AN) }))
+    }
+
+    private fun MainActivity.autoSenden(aktion: String) {
+        zeigeHinweis(getString(R.string.auto_sendet))
+        io.execute {
+            val a = client.auto(aktion)
+            main.post { zeigeHinweis(getString(AutoBefehl.text(a))) }
+        }
     }
 
     /**
@@ -271,6 +306,14 @@ import java.util.Locale
         val p = Fahrsicherheit.naviZiel(naviWahl(), summary?.naviGewaehlt, summary?.naviBekannt.orEmpty()) { startbar(it) }
         if (p != null) { starteApp(p); return }
         zeigeHinweis(getString(R.string.navi_keine_app)); oeffnePanoptes("navi")
+    }
+
+    /**
+     * 0.1.43.63 Reiter „Karte“ (UI-Rundgang, 28.12.): ohne eigene Wahl die Panoptes-Navigation; eine in „Navi-App“
+     * gewählte App öffnet wie bisher neben dem Launcher. Kachel „Navi“, „Wohin?“ und die Selbststeuerung bleiben, wie sie sind.
+     */
+    internal fun MainActivity.karteOeffnen() {
+        if (naviWahl() == null) oeffnePanoptes("navi") else karteMitStatus()
     }
 
     /**
@@ -553,7 +596,7 @@ import java.util.Locale
         kandidaten.forEach { p -> punkte += ((if (p == naviWahl()) "✓ " else "") + appName(p)) to {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(KEY_NAVI, p).apply(); einstellungen()
         } }
-        auswahl(getString(R.string.navi_app), punkte, fuss = if (kandidaten.isEmpty()) getString(R.string.navi_keine_app) else null)
+        auswahl(getString(R.string.navi_app), punkte, fuss = getString(if (kandidaten.isEmpty()) R.string.navi_keine_app else R.string.navi_app_hilfe))
     }
 
     internal fun MainActivity.startbar(p: String) = appsNachPaket.containsKey(p) ||

@@ -5050,6 +5050,8 @@
     "umfang_titel": "Wie viel soll Panoptes zeigen?",
     "umfang_hilfe": "„Einfach“ zeigt nur, was man im Alltag braucht. „Alle Funktionen“ zeigt alles. Die Suche findet immer alles.",
     "umfang_fehler": "Ging nicht – bitte nochmal",
+    "thema_zu_hell": "Auf hell umschalten",
+    "thema_zu_dunkel": "Auf dunkel umschalten",
     "page_display": "Display",
     "page_fernansicht": "Auto-Bildschirm am Handy"
   },

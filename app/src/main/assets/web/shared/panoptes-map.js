@@ -170,7 +170,9 @@
         'road-labels': { 'text-color': '#33505A', 'text-halo-color': '#FFFFFF' },
         'water-labels': { 'text-color': '#1F6F8C', 'text-halo-color': '#EAF6FB' },
         'pois': { 'text-color': '#00677A', 'text-halo-color': '#FFFFFF' }, 'pois-fahren': { 'text-color': '#00677A', 'text-halo-color': '#FFFFFF' },
-        'chargers': { 'text-color': '#2F6200', 'text-halo-color': '#FFFFFF' },   // chargers-live behält Grün/Rot/Grau mit dunklem Rand
+        'chargers': { 'text-color': '#2F6200', 'text-halo-color': '#FFFFFF' },
+        // Live-Belegung: gleiche Bedeutung (frei grün, belegt rot, sonst grau), auf heller Karte dunkle Schrift mit weißem Rand
+        'chargers-live': { 'text-color': ['match', ['get', 'zustand'], 'belegt', '#B3261E', ['aus', 'unbekannt'], '#4A5F68', '#2F6200'], 'text-halo-color': '#FFFFFF' },
         'cameras': { 'text-color': '#B3361B', 'text-halo-color': '#FFFFFF' }, 'places': { 'text-color': '#0A2238', 'text-halo-color': '#FFFFFF' },
         'osm': { 'raster-brightness-min': 0, 'raster-brightness-max': 1, 'raster-hue-rotate': 0, 'raster-saturation': -0.15, 'raster-contrast': 0 },
         'demo-kern': { 'fill-color': '#DFE7EA' }, 'demo-park': { 'fill-color': '#CFE8CF' }, 'demo-strom': { 'line-color': '#A9D6E8' },

@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Settings</string>
     <string name="reiter_karte">Map</string>
     <string name="reiter_status">Status</string>
-    <string name="reiter_steuerung">Climate</string>
+    <string name="reiter_steuerung">Controls</string>
     <string name="rueckweg_hinweis">The house icon at the far left of the dock always leads back to the BYD home screen. It cannot be removed.</string>
     <string name="seite_neu">New page</string>
     <string name="seite_weg">Remove page</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Side by side does not work here. Opening full screen.</string>
     <string name="tacho_normal">Cluster back to normal</string>
     <string name="tacho_normal_ok">The driver display shows the normal gauges again.</string>
-    <string name="klima_feld_titel">Climate</string>
+    <string name="klima_feld_titel">Controls</string>
     <string name="klima_runter">Less</string>
     <string name="klima_hoch">More</string>
     <string name="klima_temp">Temperature</string>
@@ -625,4 +625,17 @@
     <string name="nennung_veraendert">modified</string>
     <string name="nennung_bearbeitet">edited</string>
     <string name="nennung_eigen">3D: our own model</string>
+    <string name="auto_zusperren">Lock</string>
+    <string name="auto_zugesperrt">Locked</string>
+    <string name="auto_zusperren_frage">Lock the car through the BYD cloud? Take the key with you.</string>
+    <string name="auto_akku">Heat battery</string>
+    <string name="auto_akku_frage">Heat the battery through the BYD cloud? This uses energy from the battery.</string>
+    <string name="auto_akku_an">Heat</string>
+    <string name="auto_akku_aus">Stop</string>
+    <string name="auto_nur_aus">This only works once the car is off.</string>
+    <string name="auto_unklar">Panoptes is not sure right now whether the car is off. Please try again in a moment.</string>
+    <string name="auto_sendet">Sending …</string>
+    <string name="auto_gesendet">Request sent to the car.</string>
+    <string name="auto_fehler">That did not work. Is the BYD account signed in in Panoptes?</string>
+    <string name="navi_app_hilfe">With “Automatic”, “Map” opens the Panoptes navigation. If you choose an app, “Map” opens that app.</string>
 </resources>

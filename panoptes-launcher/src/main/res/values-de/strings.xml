@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Einstellungen</string>
     <string name="reiter_karte">Karte</string>
     <string name="reiter_status">Status</string>
-    <string name="reiter_steuerung">Klima</string>
+    <string name="reiter_steuerung">Steuerung</string>
     <string name="rueckweg_hinweis">Das Haus ganz links im Dock führt immer zurück zum BYD-Startbildschirm. Es lässt sich nicht entfernen.</string>
     <string name="seite_neu">Neue Seite</string>
     <string name="seite_weg">Seite entfernen</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Nebeneinander geht hier nicht. Öffne im Vollbild.</string>
     <string name="tacho_normal">Tacho wieder normal</string>
     <string name="tacho_normal_ok">Der Tacho zeigt wieder die normale Anzeige.</string>
-    <string name="klima_feld_titel">Klima</string>
+    <string name="klima_feld_titel">Steuerung</string>
     <string name="klima_runter">Weniger</string>
     <string name="klima_hoch">Mehr</string>
     <string name="klima_temp">Temperatur</string>
@@ -625,4 +625,17 @@
     <string name="nennung_veraendert">verändert</string>
     <string name="nennung_bearbeitet">bearbeitet</string>
     <string name="nennung_eigen">3D: eigenes Modell</string>
+    <string name="auto_zusperren">Zusperren</string>
+    <string name="auto_zugesperrt">Zugesperrt</string>
+    <string name="auto_zusperren_frage">Das Auto über die BYD-Cloud zusperren? Nimm den Schlüssel mit.</string>
+    <string name="auto_akku">Akku heizen</string>
+    <string name="auto_akku_frage">Den Akku über die BYD-Cloud heizen? Das kostet Strom aus dem Akku.</string>
+    <string name="auto_akku_an">Heizen</string>
+    <string name="auto_akku_aus">Stoppen</string>
+    <string name="auto_nur_aus">Das geht erst, wenn das Auto aus ist.</string>
+    <string name="auto_unklar">Panoptes weiß gerade nicht sicher, ob das Auto aus ist. Bitte gleich noch einmal versuchen.</string>
+    <string name="auto_sendet">Wird gesendet …</string>
+    <string name="auto_gesendet">Auftrag ans Auto geschickt.</string>
+    <string name="auto_fehler">Das hat nicht geklappt. Ist das BYD-Konto in Panoptes angemeldet?</string>
+    <string name="navi_app_hilfe">„Karte“ öffnet bei „Automatisch“ die Panoptes-Navigation. Wählst du eine App, öffnet „Karte“ diese App.</string>
 </resources>

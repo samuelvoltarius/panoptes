@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Réglages</string>
     <string name="reiter_karte">Carte</string>
     <string name="reiter_status">État</string>
-    <string name="reiter_steuerung">Climatisation</string>
+    <string name="reiter_steuerung">Commandes</string>
     <string name="rueckweg_hinweis">La maison tout à gauche du dock ramène toujours à l’écran d’accueil BYD. Elle ne peut pas être retirée.</string>
     <string name="seite_neu">Nouvelle page</string>
     <string name="seite_weg">Supprimer la page</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Côte à côte impossible ici. Ouverture en plein écran.</string>
     <string name="tacho_normal">Compteur normal</string>
     <string name="tacho_normal_ok">L’écran conducteur affiche de nouveau les compteurs normaux.</string>
-    <string name="klima_feld_titel">Climatisation</string>
+    <string name="klima_feld_titel">Commandes</string>
     <string name="klima_runter">Moins</string>
     <string name="klima_hoch">Plus</string>
     <string name="klima_temp">Température</string>
@@ -625,4 +625,17 @@
     <string name="nennung_veraendert">modifié</string>
     <string name="nennung_bearbeitet">retouché</string>
     <string name="nennung_eigen">3D : notre propre modèle</string>
+    <string name="auto_zusperren">Verrouiller</string>
+    <string name="auto_zugesperrt">Verrouillée</string>
+    <string name="auto_zusperren_frage">Verrouiller la voiture via le cloud BYD ? Prenez la clé avec vous.</string>
+    <string name="auto_akku">Chauffer la batterie</string>
+    <string name="auto_akku_frage">Chauffer la batterie via le cloud BYD ? Cela consomme l’énergie de la batterie.</string>
+    <string name="auto_akku_an">Chauffer</string>
+    <string name="auto_akku_aus">Arrêter</string>
+    <string name="auto_nur_aus">Possible seulement quand la voiture est éteinte.</string>
+    <string name="auto_unklar">Panoptes ne sait pas encore si la voiture est éteinte. Réessayez dans un instant.</string>
+    <string name="auto_sendet">Envoi …</string>
+    <string name="auto_gesendet">Demande envoyée à la voiture.</string>
+    <string name="auto_fehler">Cela n’a pas fonctionné. Le compte BYD est-il connecté dans Panoptes ?</string>
+    <string name="navi_app_hilfe">En « Automatique », « Carte » ouvre la navigation Panoptes. Si vous choisissez une appli, « Carte » ouvre cette appli.</string>
 </resources>

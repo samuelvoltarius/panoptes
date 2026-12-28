@@ -842,7 +842,7 @@ import java.util.Locale
     internal fun MainActivity.uhrKachel(gross: Boolean): View {
         val c = spalte().apply { gravity = Gravity.CENTER_VERTICAL }
         c.addView(ui.titel(getString(R.string.widget_uhr)))
-        val zeit = ui.zahl("", if (gross) 64f else 44f); c.addView(zeit, ui.lp(oben = 4))
+        val zeit = ui.zahl("", if (gross) 64f else 34f); c.addView(zeit, ui.lp(oben = 2))   // 34: das Datum passt darunter
         val datum = ui.leise("", 15f); c.addView(datum)
         reg {
             val d = Date()

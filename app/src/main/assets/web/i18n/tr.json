@@ -5050,6 +5050,8 @@
     "umfang_titel": "Panoptes ne kadarını göstersin?",
     "umfang_hilfe": "“Basit” yalnızca günlük gerekenleri gösterir. “Tüm işlevler” her şeyi gösterir. Arama her zaman her şeyi bulur.",
     "umfang_fehler": "Olmadı, tekrar dene",
+    "thema_zu_hell": "Açık görünüme geç",
+    "thema_zu_dunkel": "Koyu görünüme geç",
     "page_display": "Ekran",
     "page_fernansicht": "Telefonda araç ekranı"
   },

@@ -8,8 +8,8 @@
  * translucent panel-overlays, layout dimensions) and the actual CSS rules.
  */
 @import url("design-tokens.css?v=pn4");
-@import url("app-shell.css?v=pn16");
-@import url("app-tabs.css?v=8");
+@import url("app-shell.css?v=pn17");
+@import url("app-tabs.css?v=9");
 @import url("app-collapse.css?v=pn3");
 
 :root {

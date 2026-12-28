@@ -309,12 +309,12 @@ body.ot-tabs-on .toast-container { bottom: 96px; }
 /* Web-Feinschliff 07.12.2026 (Befund B3): bis die Übersetzung da ist, keine (englischen) Beschriftungen zeigen */
 .bottom-tabs.ot-wartet .bottom-tab-label { visibility: hidden; }
 
-/* Web-Feinschliff 07.12.2026 (Befund C): am PC (≥ 1100 px) stehen die Reiter der Seite in der Reiter-Reihe oben, direkt hinter dem
-   Reiter dieser Seite – eine Ebene weniger, keine Leiste unten. Gleiche Klassen, damit die Seiten-Skripte weiterlaufen. */
+/* Web-Feinschliff 07.12.2026 (Befund C): am PC (≥ 1100 px) stehen die Reiter der Seite oben im Kopf, seit 0.1.43.63 in einer
+   eigenen Zeile unter der Reiter-Reihe (die Reihe selbst bleibt fest), keine Leiste unten. Gleiche Klassen, damit die Seiten-Skripte weiterlaufen. */
 .bottom-tabs.ot-oben {
-    position: static; display: inline-flex; flex: none; align-items: center; height: auto; overflow: visible;
-    margin: 0 8px 0 -4px; padding: 0 0 0 10px; z-index: auto;
-    background: none; border: 0; border-left: 2px solid var(--sm-aqua, var(--primary));
+    position: static; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; width: auto; height: auto; overflow: visible;
+    margin: 4px 0 10px; padding: 0; z-index: auto;
+    background: none; border: 0;
     -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .bottom-tabs.ot-oben::before { display: none; }

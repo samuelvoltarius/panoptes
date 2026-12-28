@@ -5050,6 +5050,8 @@
     "umfang_titel": "How much should Panoptes show?",
     "umfang_hilfe": "“Simple” shows only what you need every day. “All features” shows everything. Search always finds everything.",
     "umfang_fehler": "Didn’t work – please try again",
+    "thema_zu_hell": "Switch to light",
+    "thema_zu_dunkel": "Switch to dark",
     "page_display": "Display",
     "page_fernansicht": "Car screen on your phone"
   },

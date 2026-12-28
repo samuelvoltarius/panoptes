@@ -6,8 +6,8 @@
     <title data-i18n="shell.page_display">Display</title>
     <link rel="icon" type="image/webp" href="../shared/app-icon-dark.webp">
     <script src="../shared/theme.js?v=18"></script>
-    <script src="../shared/app-shell.js?v=pn58"></script>
-    <link rel="stylesheet" href="../shared/styles.css?v=pn23">
+    <script src="../shared/app-shell.js?v=pn59"></script>
+    <link rel="stylesheet" href="../shared/styles.css?v=pn24">
     <style>
         /* 0.1.38 „Apps & Display → Display“: alles, was das Display im Auto betrifft, auf einer Seite (REGEL 50+). */
         .dp-sprung { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
@@ -377,7 +377,9 @@
                     az.waehler(document.getElementById('fahrzeugWahl'), 'fahrzeugAnsicht', 'geraet');
                 });
             }
-            document.getElementById('ausGeraet').hidden = false;
+            var geraet = document.getElementById('ausGeraet'), fuersAuto = document.getElementById('ausAuto');
+            geraet.hidden = false;
+            fuersAuto.parentNode.insertBefore(geraet, fuersAuto);   // 0.1.43.63: erst dieses Gerät, dann das Auto
             var themen = document.querySelectorAll('[data-thema]');
             var markiere = function () {
                 var jetzt = window.BYD && BYD.theme && BYD.theme.get ? BYD.theme.get() : 'dark';

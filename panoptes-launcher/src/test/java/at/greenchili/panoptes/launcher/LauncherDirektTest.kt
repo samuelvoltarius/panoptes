@@ -61,7 +61,7 @@ class LauncherDirektTest {
         assertFalse(widget.contains("oeffnePanoptes"))
         listOf("fahrzeugInfo()", "akkuInfo()", "starteNavi()", "waechterInfo()").forEach { assertTrue(it, widget.contains(it)) }
         val reiter = main.substring(main.indexOf("internal fun reiterZeile()"), main.indexOf("internal fun reiterZeile()") + 2500)
-        assertTrue("0.1.39 (L1): Reiter „Karte“ = Karte + Status", reiter.contains("{ karteMitStatus() }"))
+        assertTrue("0.1.43.63: Reiter „Karte“", reiter.contains("{ karteOeffnen() }"))
         assertTrue(reiter.contains("{ klimaFeld() }"))
         // Panoptes nur noch über „Mehr in Panoptes“ (Info-/Klima-Feld) und die Navi-Notlösung ohne Navi-App
         val info = main.substring(main.indexOf("internal fun MainActivity.infoFeld("), main.indexOf("internal fun MainActivity.fahrzeugInfo()"))

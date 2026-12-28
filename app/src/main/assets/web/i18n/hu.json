@@ -5050,6 +5050,8 @@
     "umfang_titel": "Mennyit mutasson a Panoptes?",
     "umfang_hilfe": "Az „Egyszerű” csak a mindennapiakat mutatja. A „Minden funkció” mindent. A keresés mindig mindent megtalál.",
     "umfang_fehler": "Nem sikerült – próbáld újra",
+    "thema_zu_hell": "Váltás világosra",
+    "thema_zu_dunkel": "Váltás sötétre",
     "page_display": "Kijelző",
     "page_fernansicht": "Autó képernyője a telefonon"
   },

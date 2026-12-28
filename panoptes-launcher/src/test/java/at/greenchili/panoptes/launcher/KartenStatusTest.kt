@@ -94,7 +94,9 @@ class KartenStatusTest {
     @Test
     fun splitZuerstSonstSichererRueckfall() {
         val m = MainQuelle.text()
-        assertTrue(m.contains("reiter_karte, false) { karteMitStatus() }"))
+        // 0.1.43.63: ohne eigene Navi-Wahl die Panoptes-Navigation, sonst wie bisher
+        assertTrue(m.contains("reiter_karte, false) { karteOeffnen() }"))
+        assertTrue(m.contains("if (naviWahl() == null) oeffnePanoptes(\"navi\") else karteMitStatus()"))
         val k = m.substring(m.indexOf("internal fun MainActivity.karteMitStatus()"), m.indexOf("internal fun MainActivity.leisteErlaubenFragen(")) +
             m.substringAfter("internal fun karteVollbildMitLeiste(").substringBefore("\n    }\n")
         assertTrue("Split über den Kern", k.contains("client.nebenOeffnen(p)"))

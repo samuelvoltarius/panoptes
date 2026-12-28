@@ -67,6 +67,16 @@ public class WebEineStelleTest {
         assertTrue(lies("shared/app-tabs.js").contains("if (!leiste) nav.style.display = 'none';"));
     }
 
+    /** 0.1.43.63 (UI-Rundgang): die Reiter-Reihe ist auf allen Seiten eines Bereichs gleich, nichts springt. */
+    @Test
+    public void reiterReiheBleibtFest() throws Exception {
+        String shell = lies("shared/app-shell.js");
+        String reihe = shell.substring(shell.indexOf("function buildSubnav("), shell.indexOf("pn-subnav\" aria-label"));
+        assertFalse("jeder Teil ist aufgeklappt, nicht nur der offene", reihe.contains("if (p.teil && found.page"));
+        String tabs = lies("shared/app-tabs.js");
+        assertFalse("Unterpunkte der Seite stehen unter der Reihe, nicht darin", tabs.contains("sub.insertBefore(nav"));
+    }
+
     @Test
     public void menuepunkteSindUnterscheidbar() throws Exception {
         String shell = lies("shared/app-shell.js");

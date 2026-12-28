@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Instellingen</string>
     <string name="reiter_karte">Kaart</string>
     <string name="reiter_status">Status</string>
-    <string name="reiter_steuerung">Klimaat</string>
+    <string name="reiter_steuerung">Bediening</string>
     <string name="rueckweg_hinweis">Het huisje helemaal links in het dock brengt je altijd terug naar het BYD-startscherm. Het kan niet worden verwijderd.</string>
     <string name="seite_neu">Nieuwe pagina</string>
     <string name="seite_weg">Pagina verwijderen</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Naast elkaar lukt hier niet. Openen op volledig scherm.</string>
     <string name="tacho_normal">Teller weer normaal</string>
     <string name="tacho_normal_ok">Het bestuurdersscherm toont weer de normale meters.</string>
-    <string name="klima_feld_titel">Klimaat</string>
+    <string name="klima_feld_titel">Bediening</string>
     <string name="klima_runter">Minder</string>
     <string name="klima_hoch">Meer</string>
     <string name="klima_temp">Temperatuur</string>
@@ -625,4 +625,17 @@
     <string name="nennung_veraendert">aangepast</string>
     <string name="nennung_bearbeitet">bewerkt</string>
     <string name="nennung_eigen">3D: eigen model</string>
+    <string name="auto_zusperren">Vergrendelen</string>
+    <string name="auto_zugesperrt">Vergrendeld</string>
+    <string name="auto_zusperren_frage">De auto via de BYD-cloud vergrendelen? Neem de sleutel mee.</string>
+    <string name="auto_akku">Accu verwarmen</string>
+    <string name="auto_akku_frage">De accu via de BYD-cloud verwarmen? Dat kost stroom uit de accu.</string>
+    <string name="auto_akku_an">Verwarmen</string>
+    <string name="auto_akku_aus">Stoppen</string>
+    <string name="auto_nur_aus">Dit kan pas als de auto uit is.</string>
+    <string name="auto_unklar">Panoptes weet nu niet zeker of de auto uit is. Probeer het zo nog eens.</string>
+    <string name="auto_sendet">Wordt verzonden …</string>
+    <string name="auto_gesendet">Opdracht naar de auto gestuurd.</string>
+    <string name="auto_fehler">Dat is niet gelukt. Is het BYD-account in Panoptes aangemeld?</string>
+    <string name="navi_app_hilfe">Bij “Automatisch” opent “Kaart” de Panoptes-navigatie. Kies je een app, dan opent “Kaart” die app.</string>
 </resources>

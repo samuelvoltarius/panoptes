@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Ayarlar</string>
     <string name="reiter_karte">Harita</string>
     <string name="reiter_status">Durum</string>
-    <string name="reiter_steuerung">Klima</string>
+    <string name="reiter_steuerung">Kontrol</string>
     <string name="rueckweg_hinweis">Dock’un en solundaki ev simgesi seni her zaman BYD ana ekranına geri götürür. Kaldırılamaz.</string>
     <string name="seite_neu">Yeni sayfa</string>
     <string name="seite_weg">Sayfayı kaldır</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Yan yana gösterim burada çalışmıyor. Tam ekran açılıyor.</string>
     <string name="tacho_normal">Gösterge paneli yeniden normal</string>
     <string name="tacho_normal_ok">Sürücü ekranı yeniden normal göstergeleri gösteriyor.</string>
-    <string name="klima_feld_titel">Klima</string>
+    <string name="klima_feld_titel">Kontrol</string>
     <string name="klima_runter">Az</string>
     <string name="klima_hoch">Çok</string>
     <string name="klima_temp">Sıcaklık</string>
@@ -609,4 +609,17 @@
     <string name="nennung_veraendert">değiştirildi</string>
     <string name="nennung_bearbeitet">düzenlendi</string>
     <string name="nennung_eigen">3D: kendi modelimiz</string>
+    <string name="auto_zusperren">Kilitle</string>
+    <string name="auto_zugesperrt">Kilitli</string>
+    <string name="auto_zusperren_frage">Araç BYD bulutu üzerinden kilitlensin mi? Anahtarı yanına al.</string>
+    <string name="auto_akku">Bataryayı ısıt</string>
+    <string name="auto_akku_frage">Batarya BYD bulutu üzerinden ısıtılsın mı? Bu, bataryadan enerji harcar.</string>
+    <string name="auto_akku_an">Isıt</string>
+    <string name="auto_akku_aus">Durdur</string>
+    <string name="auto_nur_aus">Bu yalnızca araç kapalıyken çalışır.</string>
+    <string name="auto_unklar">Panoptes şu anda aracın kapalı olduğundan emin değil. Lütfen birazdan yeniden dene.</string>
+    <string name="auto_sendet">Gönderiliyor …</string>
+    <string name="auto_gesendet">İstek araca gönderildi.</string>
+    <string name="auto_fehler">Olmadı. Panoptes’te BYD hesabı açık mı?</string>
+    <string name="navi_app_hilfe">“Otomatik” seçiliyken “Harita” Panoptes navigasyonunu açar. Bir uygulama seçersen “Harita” onu açar.</string>
 </resources>

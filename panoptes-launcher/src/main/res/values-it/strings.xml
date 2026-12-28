@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Impostazioni</string>
     <string name="reiter_karte">Mappa</string>
     <string name="reiter_status">Stato</string>
-    <string name="reiter_steuerung">Clima</string>
+    <string name="reiter_steuerung">Comandi</string>
     <string name="rueckweg_hinweis">La casa a sinistra nel dock riporta sempre alla schermata home BYD. Non si può rimuovere.</string>
     <string name="seite_neu">Nuova pagina</string>
     <string name="seite_weg">Rimuovi pagina</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Affiancato non è possibile qui. Apro a schermo intero.</string>
     <string name="tacho_normal">Quadro di nuovo normale</string>
     <string name="tacho_normal_ok">Il display del conducente mostra di nuovo gli strumenti normali.</string>
-    <string name="klima_feld_titel">Clima</string>
+    <string name="klima_feld_titel">Comandi</string>
     <string name="klima_runter">Meno</string>
     <string name="klima_hoch">Più</string>
     <string name="klima_temp">Temperatura</string>
@@ -625,4 +625,17 @@
     <string name="nennung_veraendert">modificato</string>
     <string name="nennung_bearbeitet">ritoccato</string>
     <string name="nennung_eigen">3D: modello nostro</string>
+    <string name="auto_zusperren">Chiudi</string>
+    <string name="auto_zugesperrt">Chiusa</string>
+    <string name="auto_zusperren_frage">Chiudere l’auto tramite il cloud BYD? Porta con te la chiave.</string>
+    <string name="auto_akku">Scalda batteria</string>
+    <string name="auto_akku_frage">Scaldare la batteria tramite il cloud BYD? Consuma energia della batteria.</string>
+    <string name="auto_akku_an">Scalda</string>
+    <string name="auto_akku_aus">Ferma</string>
+    <string name="auto_nur_aus">Funziona solo quando l’auto è spenta.</string>
+    <string name="auto_unklar">Panoptes non sa ancora con certezza se l’auto è spenta. Riprova tra poco.</string>
+    <string name="auto_sendet">Invio …</string>
+    <string name="auto_gesendet">Richiesta inviata all’auto.</string>
+    <string name="auto_fehler">Non ha funzionato. L’account BYD è collegato in Panoptes?</string>
+    <string name="navi_app_hilfe">Con “Automatica”, “Mappa” apre la navigazione Panoptes. Se scegli un’app, “Mappa” apre quella.</string>
 </resources>

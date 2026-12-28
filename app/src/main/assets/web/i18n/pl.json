@@ -5062,6 +5062,8 @@
     "umfang_titel": "Ile ma pokazywać Panoptes?",
     "umfang_hilfe": "„Prosty” pokazuje tylko to, czego potrzeba na co dzień. „Wszystkie funkcje” pokazuje wszystko. Wyszukiwarka zawsze znajduje wszystko.",
     "umfang_fehler": "Nie udało się – spróbuj jeszcze raz",
+    "thema_zu_hell": "Przełącz na jasny",
+    "thema_zu_dunkel": "Przełącz na ciemny",
     "page_display": "Ekran",
     "page_fernansicht": "Ekran auta na telefonie"
   },

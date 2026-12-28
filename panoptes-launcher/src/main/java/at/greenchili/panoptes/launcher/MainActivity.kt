@@ -619,7 +619,7 @@ class MainActivity : AppCompatActivity() {
             isClickable = true; foreground = ui.welle(); setOnClickListener { f() }
         }
         z.addView(reiter(R.drawable.ic_pn_car, R.string.reiter_status, true) { seite = 0; zeichneSeite() }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 4))
-        z.addView(reiter(R.drawable.ic_pn_map, R.string.reiter_karte, false) { karteMitStatus() }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 4))
+        z.addView(reiter(R.drawable.ic_pn_map, R.string.reiter_karte, false) { karteOeffnen() }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 4))
         z.addView(reiter(R.drawable.ic_pn_fan, R.string.reiter_steuerung, false) { klimaFeld() }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 4))
         z.addView(reiter(R.drawable.ic_pn_apps, R.string.reiter_apps, false) { schublade(null) }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 4))
         z.addView(reiter(R.drawable.ic_pn_settings, R.string.reiter_einstellungen, false) { einstellungen() }, ui.lp(-2, ui.bd(Mass.TIPPFLAECHE - 8), rechts = 6))
@@ -640,8 +640,8 @@ class MainActivity : AppCompatActivity() {
             z.addView(appKnopf(p, mitName = true, gross = 44) { lange -> if (lange) leistenMenue(p, schnell = true) else starteApp(p) }, ui.lp(ui.dp(96), -1, rechts = 4))
         }
         // U-8 (Rundgang 08.12.): „Hinzufügen“ steht schon im Dock; hier das Plus mit „App dazu“ (Ansage „App für die Leiste wählen“)
-        z.addView(ui.act(R.drawable.ic_pn_plus, getString(R.string.leiste_app)) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { contentDescription = getString(R.string.waehle_schnell) },
-            ui.lp(-2, ui.bd(80)))
+        z.addView(ui.act(R.drawable.ic_pn_plus, getString(R.string.leiste_app)) { if (darfBedienen()) schublade(Ziel.SCHNELL) }.apply { contentDescription = getString(R.string.waehle_schnell); (getChildAt(1) as? TextView)?.maxLines = 2 },
+            ui.lp(ui.bd(112), ui.bd(80)))   // 0.1.43.63: feste Breite, vorher stand nur „App“ bzw. „Ajou“ da
         return z
     }
 

@@ -84,7 +84,7 @@
     <string name="reiter_einstellungen">Ustawienia</string>
     <string name="reiter_karte">Mapa</string>
     <string name="reiter_status">Stan</string>
-    <string name="reiter_steuerung">Klima</string>
+    <string name="reiter_steuerung">Sterowanie</string>
     <string name="rueckweg_hinweis">Domek na samym lewym końcu doku zawsze prowadzi z powrotem do ekranu głównego BYD. Nie da się go usunąć.</string>
     <string name="seite_neu">Nowa strona</string>
     <string name="seite_weg">Usuń stronę</string>
@@ -144,7 +144,7 @@
     <string name="neben_geht_nicht">Obok siebie tu się nie da. Otwieram na pełnym ekranie.</string>
     <string name="tacho_normal">Zegary znów normalne</string>
     <string name="tacho_normal_ok">Zegary znów pokazują zwykły widok.</string>
-    <string name="klima_feld_titel">Klima</string>
+    <string name="klima_feld_titel">Sterowanie</string>
     <string name="klima_runter">Mniej</string>
     <string name="klima_hoch">Więcej</string>
     <string name="klima_temp">Temperatura</string>
@@ -609,4 +609,17 @@
     <string name="nennung_veraendert">zmienione</string>
     <string name="nennung_bearbeitet">edytowane</string>
     <string name="nennung_eigen">3D: własny model</string>
+    <string name="auto_zusperren">Zamknij</string>
+    <string name="auto_zugesperrt">Zamknięty</string>
+    <string name="auto_zusperren_frage">Zamknąć auto przez chmurę BYD? Zabierz kluczyk.</string>
+    <string name="auto_akku">Grzej baterię</string>
+    <string name="auto_akku_frage">Ogrzać baterię przez chmurę BYD? To zużywa energię z baterii.</string>
+    <string name="auto_akku_an">Grzej</string>
+    <string name="auto_akku_aus">Zatrzymaj</string>
+    <string name="auto_nur_aus">Działa dopiero, gdy auto jest wyłączone.</string>
+    <string name="auto_unklar">Panoptes nie ma teraz pewności, czy auto jest wyłączone. Spróbuj ponownie za chwilę.</string>
+    <string name="auto_sendet">Wysyłanie …</string>
+    <string name="auto_gesendet">Polecenie wysłane do auta.</string>
+    <string name="auto_fehler">Nie udało się. Czy konto BYD jest zalogowane w Panoptes?</string>
+    <string name="navi_app_hilfe">Przy „Automatycznie” „Mapa” otwiera nawigację Panoptes. Jeśli wybierzesz aplikację, „Mapa” otworzy ją.</string>
 </resources>

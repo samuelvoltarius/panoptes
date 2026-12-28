@@ -77,8 +77,8 @@ class LauncherFix0143bTest {
         assertTrue("feste Breite statt Inhaltsbreite", d.contains("z.addView(klimaBedienung(kompakt, mitKomfort), ui.lp(ui.dp(DockPlatz.klimaBreite(ui.bedien, kompakt)), ui.bd(DockPlatz.KLIMA_HOEHE), rechts = 10))"))
         assertFalse(d.contains("z.addView(klimaBedienung(), ui.lp(-2"))
         assertTrue("Mindestbreite der Temperatur passt zur Rechnung", main.contains("minWidth = ui.dp(64); gravity = Gravity.CENTER; maxLines = 1"))
-        // Plus in der Reiterleiste: Höhe wächst mit (ui.bd), keine feste Breite; UI-Rundgang: das Plus hat jetzt „App dazu“ als Text
-        assertTrue(main.contains("ui.lp(-2, ui.bd(80)))"))
+        // Plus in der Reiterleiste: Höhe und Breite wachsen mit (ui.bd); „App dazu“ steht ganz da (0.1.43.63, vorher abgeschnitten)
+        assertTrue(main.contains("ui.lp(ui.bd(112), ui.bd(80)))"))
         assertFalse(main.contains("schublade(Ziel.SCHNELL) }, ui.lp(ui.dp(104), ui.dp(80)))"))
     }
 
